@@ -1,0 +1,108 @@
+{
+  "status": "KEEPER_PROVENANCE_PARTIAL",
+  "coverage": [
+    {
+      "year": 2020,
+      "picks": 150,
+      "explicitKeepers": 0,
+      "missingFlags": 150
+    },
+    {
+      "year": 2021,
+      "picks": 150,
+      "explicitKeepers": 0,
+      "missingFlags": 150
+    },
+    {
+      "year": 2022,
+      "picks": 150,
+      "explicitKeepers": 0,
+      "missingFlags": 150
+    },
+    {
+      "year": 2023,
+      "picks": 150,
+      "explicitKeepers": 0,
+      "missingFlags": 150
+    },
+    {
+      "year": 2024,
+      "picks": 150,
+      "explicitKeepers": 0,
+      "missingFlags": 150
+    },
+    {
+      "year": 2025,
+      "picks": 150,
+      "explicitKeepers": 20,
+      "missingFlags": 130
+    },
+    {
+      "year": 2026,
+      "picks": 150,
+      "explicitKeepers": 20,
+      "missingFlags": 130
+    }
+  ],
+  "confirmedTradeCarryover": [
+    {
+      "tradeSeason": 2024,
+      "player": "Malik Nabers",
+      "id": "11632",
+      "from": "Stover",
+      "to": "Stew",
+      "originalDraft": "5.10",
+      "nextDraft": "5.02",
+      "nextYear": 2025
+    },
+    {
+      "tradeSeason": 2024,
+      "player": "Tee Higgins",
+      "id": "6801",
+      "from": "Stilly",
+      "to": "Thommy",
+      "originalDraft": "7.01",
+      "nextDraft": "6.02",
+      "nextYear": 2025
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Ja'Marr Chase",
+      "id": "7564",
+      "to": "JMid",
+      "nextDraft": "1.04",
+      "nextYear": 2026
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Amon-Ra St. Brown",
+      "id": "7547",
+      "to": "Stilly",
+      "nextDraft": "1.08",
+      "nextYear": 2026
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Nico Collins",
+      "id": "7569",
+      "to": "Kuhl",
+      "nextDraft": "3.03",
+      "nextYear": 2026
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Jahmyr Gibbs",
+      "id": "9221",
+      "to": "Stew",
+      "nextDraft": "1.10",
+      "nextYear": 2026
+    }
+  ],
+  "limitations": [
+    "Missing keeper marker not evidence of no keeper",
+    "2020–2024 keeper declarations require separate historical evidence",
+    "2027 future keeper choices not established",
+    "Do not infer universal round escalation from individual examples",
+    "No production changes"
+  ]
+}
