@@ -1,0 +1,236 @@
+{
+  "season": 2022,
+  "status": "PAIRED_PROVIDER_RECOUNT",
+  "source": "Fresh original matchup weeks 1–17; inherited ownership windows",
+  "result": [
+    {
+      "trade": "Taylor",
+      "sides": [
+        {
+          "r": 1,
+          "total": 107.9,
+          "starts": 10,
+          "regular": 106.1,
+          "paired": 107.9,
+          "pairedStarts": 10,
+          "unpaired": []
+        },
+        {
+          "r": 6,
+          "total": 321.4,
+          "starts": 26,
+          "regular": 256.5,
+          "paired": 321.4,
+          "pairedStarts": 26,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Jefferson",
+      "sides": [
+        {
+          "r": 2,
+          "total": 266.2,
+          "starts": 21,
+          "regular": 184.4,
+          "paired": 240.8,
+          "pairedStarts": 19,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "4137",
+              "v": 12.5,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "4068",
+              "v": 12.9,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 4,
+          "total": 268.06,
+          "starts": 14,
+          "regular": 216.46,
+          "paired": 243.76,
+          "pairedStarts": 13,
+          "unpaired": [
+            {
+              "w": 15,
+              "id": "6794",
+              "v": 24.3,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Fournette",
+      "sides": [
+        {
+          "r": 3,
+          "total": 100.6,
+          "starts": 7,
+          "regular": 100.6,
+          "paired": 100.6,
+          "pairedStarts": 7,
+          "unpaired": []
+        },
+        {
+          "r": 7,
+          "total": 21.4,
+          "starts": 1,
+          "regular": 21.4,
+          "paired": 21.4,
+          "pairedStarts": 1,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Kamara",
+      "sides": [
+        {
+          "r": 2,
+          "total": 209.1,
+          "starts": 19,
+          "regular": 171.2,
+          "paired": 200.6,
+          "pairedStarts": 18,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "4035",
+              "v": 8.5,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 7,
+          "total": 185.5,
+          "starts": 12,
+          "regular": 128.9,
+          "paired": 166.8,
+          "pairedStarts": 11,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "5859",
+              "v": 18.7,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Six-player",
+      "sides": [
+        {
+          "r": 1,
+          "total": 347.06,
+          "starts": 28,
+          "regular": 239.06,
+          "paired": 316.66,
+          "pairedStarts": 25,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "1479",
+              "v": 9.3,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "7528",
+              "v": 19.3,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "6801",
+              "v": 1.8,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 3,
+          "total": 410,
+          "starts": 31,
+          "regular": 268.5,
+          "paired": 377.7,
+          "pairedStarts": 28,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "6786",
+              "v": 15.5,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "7525",
+              "v": 16,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "5846",
+              "v": 0.8,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Chase",
+      "sides": [
+        {
+          "r": 4,
+          "total": 63.1,
+          "starts": 5,
+          "regular": 37.7,
+          "paired": 47.6,
+          "pairedStarts": 4,
+          "unpaired": [
+            {
+              "w": 15,
+              "id": "7564",
+              "v": 15.5,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 10,
+          "total": 76.5,
+          "starts": 11,
+          "regular": 56.9,
+          "paired": 67.4,
+          "pairedStarts": 10,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "5284",
+              "v": 9.1,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Kickoff evidence pending",
+    "No production changes",
+    "Official canceled-game scores retained"
+  ]
+}
