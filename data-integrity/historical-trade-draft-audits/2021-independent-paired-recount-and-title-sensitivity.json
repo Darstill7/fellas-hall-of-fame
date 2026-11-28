@@ -1,0 +1,254 @@
+{
+  "season": 2021,
+  "status": "INDEPENDENT_PROVIDER_RECOUNT",
+  "source": "Fresh original Sleeper matchup records weeks 1–17 via Flaim; all successful",
+  "scope": "Through W16; paired totals exclude unpaired bye and eliminated roster lineups; W17 excluded",
+  "sides": [
+    {
+      "trade": "Taylor-Hill",
+      "manager": "Thommy",
+      "total": 365.7,
+      "starts": 25,
+      "pairedTotal": 353.8,
+      "pairedStarts": 23
+    },
+    {
+      "trade": "Taylor-Hill",
+      "manager": "Tony",
+      "total": 442,
+      "starts": 27,
+      "pairedTotal": 442,
+      "pairedStarts": 27
+    },
+    {
+      "trade": "Jackson-Prescott",
+      "manager": "Thommy",
+      "total": 409.52,
+      "starts": 29,
+      "pairedTotal": 379.22,
+      "pairedStarts": 28
+    },
+    {
+      "trade": "Jackson-Prescott",
+      "manager": "Birch",
+      "total": 614.58,
+      "starts": 39,
+      "pairedTotal": 582.9,
+      "pairedStarts": 36
+    },
+    {
+      "trade": "Barkley",
+      "manager": "Stew",
+      "total": 100.4,
+      "starts": 9,
+      "pairedTotal": 97.1,
+      "pairedStarts": 8
+    },
+    {
+      "trade": "Barkley",
+      "manager": "Kuhl",
+      "total": 84.4,
+      "starts": 8,
+      "pairedTotal": 74.8,
+      "pairedStarts": 7
+    },
+    {
+      "trade": "Rodgers",
+      "manager": "Evans",
+      "total": 391.5,
+      "starts": 22,
+      "pairedTotal": 391.5,
+      "pairedStarts": 22
+    },
+    {
+      "trade": "Rodgers",
+      "manager": "Kuhl",
+      "total": 231.4,
+      "starts": 13,
+      "pairedTotal": 210.08,
+      "pairedStarts": 12
+    },
+    {
+      "trade": "Dillon",
+      "manager": "Stilly",
+      "total": 54.4,
+      "starts": 5,
+      "pairedTotal": 47.3,
+      "pairedStarts": 4
+    },
+    {
+      "trade": "Dillon",
+      "manager": "Mitch",
+      "total": 0,
+      "starts": 0,
+      "pairedTotal": 0,
+      "pairedStarts": 0
+    },
+    {
+      "trade": "Mixon",
+      "manager": "Koble",
+      "total": 137.6,
+      "starts": 15,
+      "pairedTotal": 136.6,
+      "pairedStarts": 14
+    },
+    {
+      "trade": "Mixon",
+      "manager": "Tony",
+      "total": 193.1,
+      "starts": 10,
+      "pairedTotal": 185.3,
+      "pairedStarts": 9
+    },
+    {
+      "trade": "Fournette",
+      "manager": "Stover",
+      "total": 183.8,
+      "starts": 10,
+      "pairedTotal": 183.8,
+      "pairedStarts": 10
+    },
+    {
+      "trade": "Fournette",
+      "manager": "Kuhl",
+      "total": 80.3,
+      "starts": 9,
+      "pairedTotal": 62.8,
+      "pairedStarts": 8
+    },
+    {
+      "trade": "Hunt",
+      "manager": "Stilly",
+      "total": 12.1,
+      "starts": 2,
+      "pairedTotal": 12.1,
+      "pairedStarts": 2
+    },
+    {
+      "trade": "Hunt",
+      "manager": "Tony",
+      "total": 120.8,
+      "starts": 9,
+      "pairedTotal": 109.7,
+      "pairedStarts": 8
+    },
+    {
+      "trade": "Cooper",
+      "manager": "Thommy",
+      "total": 80.5,
+      "starts": 8,
+      "pairedTotal": 62.5,
+      "pairedStarts": 7
+    },
+    {
+      "trade": "Cooper",
+      "manager": "Stew",
+      "total": 81.7,
+      "starts": 8,
+      "pairedTotal": 81.7,
+      "pairedStarts": 8
+    },
+    {
+      "trade": "Pitts",
+      "manager": "Tony",
+      "total": 65.3,
+      "starts": 9,
+      "pairedTotal": 56.7,
+      "pairedStarts": 8
+    },
+    {
+      "trade": "Pitts",
+      "manager": "Kuhl",
+      "total": 118.4,
+      "starts": 8,
+      "pairedTotal": 115.3,
+      "pairedStarts": 7
+    }
+  ],
+  "sensitiveCounts": {
+    "Taylor": 8,
+    "Jackson": 13,
+    "Barkley": 3,
+    "Rodgers": 7,
+    "Dillon": 0,
+    "Mixon": 3,
+    "Fournette": 3,
+    "Hunt": 3,
+    "Cooper": 3,
+    "Pitts": 2
+  },
+  "title": {
+    "Tony": 138.28,
+    "Evans": 133.98,
+    "acquired": [
+      [
+        "Taylor",
+        11.8
+      ],
+      [
+        "Mixon",
+        29.5
+      ],
+      [
+        "Lamb",
+        8.4
+      ],
+      [
+        "Pitts",
+        13.2
+      ]
+    ],
+    "controlled": [
+      {
+        "week": 16,
+        "swap": "Robinson for Mixon",
+        "Tony": 109.78
+      },
+      {
+        "week": 16,
+        "swap": "Kittle for Pitts",
+        "Tony": 128.18
+      },
+      {
+        "week": 16,
+        "swap": "Jacobs for Taylor",
+        "Tony": 137.38
+      },
+      {
+        "week": 16,
+        "swap": "Javonte Williams for Taylor",
+        "Tony": 135.48
+      },
+      {
+        "week": 15,
+        "swap": "Jacobs for Taylor",
+        "Tony": 81.86,
+        "Stover": 73.44
+      },
+      {
+        "week": 15,
+        "swap": "Javonte Williams for Taylor",
+        "Tony": 81.06,
+        "Stover": 73.44
+      },
+      {
+        "week": 15,
+        "swap": "Robinson for Mixon",
+        "Tony": 104.76,
+        "Stover": 73.44
+      },
+      {
+        "week": 15,
+        "swap": "Kittle for Pitts",
+        "Tony": 96.56,
+        "Stover": 73.44
+      }
+    ],
+    "limitations": "Individual swaps with other scores and actual bracket fixed; Jacobs subsequently went to Birch; not complete reversal; Hunt and Moss no observed W16 starts, do not impute zero; Hill W16 2.9 observed but not direct RB substitute."
+  },
+  "limitations": [
+    "No complete bench data or definitive no-trade simulation",
+    "Kickoff and injury verification pending",
+    "No production changes or final grades"
+  ]
+}
