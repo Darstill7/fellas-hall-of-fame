@@ -1,0 +1,161 @@
+{
+  "season": 2023,
+  "status": "EDITORIAL_CANDIDATES_NOT_FINAL",
+  "sources": {
+    "matched": "703dd272d67ba22cc756b0149e02a2136cfc9071",
+    "paired": "648b055c1a9f89621cf52b946501943cd8d4e5a7",
+    "inventory": "075f9d05cb508d1e26582a6248398d0f9a26359f",
+    "ownership": "b2d5d3156caf66f1f455c190ffac1c581fdff7d7",
+    "counterfactual": "4d563061965cb43a9246b3f89e7ecc0bb4816036",
+    "tree": "70d8691b85d42359ac9fe907217ad2b37b07204c",
+    "commissioner": "95384b437a4cc0edbd4ebc7ae37bf4660804736f",
+    "voided": "0c751d3dab7e00622e0e3ef77de73f63514c0bb1"
+  },
+  "historicalIdentity": {
+    "roster2": "Evans",
+    "roster5": "Koble",
+    "successors2024": [
+      "JMid",
+      "Scott"
+    ]
+  },
+  "articles": [
+    {
+      "id": "1012571602774532096",
+      "dateET": "2023-09-26",
+      "title": "Kuhl's rookie heist",
+      "grades": {
+        "Kuhl": "A+",
+        "Stew": "D-"
+      },
+      "index": 5,
+      "context": [
+        "https://www.fantasypros.com/2023/09/fantasy-football-trade-value-chart-week-4-2023/"
+      ],
+      "text": "Kuhl received James Conner, De'Von Achane and Puka Nacua (415.90 points, 29 starts); Stew received CeeDee Lamb and Travis Etienne (136.60, eight starts). Matched-week advantage Kuhl 213.60. Contemporary Week 4 chart showed Achane's value surging and Nacua already valued as a meaningful WR. Stew traded both acquired players onward. The man treats his roster like a rental car.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    },
+    {
+      "id": "1018289561511682048",
+      "dateET": "2023-10-12",
+      "title": "Birch buys CeeDee Lamb",
+      "grades": {
+        "Birch": "A+",
+        "Stew": "D+"
+      },
+      "index": 4,
+      "context": [
+        "https://www.nfl.com/news/fantasy-football-2023-players-to-buy-low-sell-high-in-week-6",
+        "https://www.fantasypros.com/2023/10/fantasy-football-trade-value-chart-week-6-2023/"
+      ],
+      "text": "Birch received Lamb and Kenny Gainwell (251.30, 11 starts); Stew received Tony Pollard and Jaxon Smith-Njigba (92.50, 11 starts). Matched-week advantage Birch 131.80. Pollard was a contemporaneous buy-low candidate; subsequently traded onward in the nine-player deal. Gainwell was released. Birch benefited from keeping Lamb.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    },
+    {
+      "id": "1023059879336013824",
+      "dateET": "2023-10-25",
+      "title": "Stilly acquires his championship foundation",
+      "grades": {
+        "Stilly": "A+",
+        "Tony": "D+"
+      },
+      "index": 5,
+      "context": [
+        "https://www.fantasypros.com/2023/10/fantasy-football-trade-value-chart-week-8-2023/",
+        "https://www.profootballnetwork.com/fantasy-football-trade-value-chart-week-8-2023/"
+      ],
+      "text": "Stilly received Derrick Henry and Mike Evans (287.08, 20 starts); Tony received Cooper Kupp (89.90, nine starts). Matched-week advantage Stilly 202.58. Henry and Evans delivered 74.38 championship-bracket points, including 44.98 in Stilly's 141.66–108.58 semifinal win over Tony. Kupp scored 7.90. Contemporary rankings still valued Kupp highly. A controlled Evans/Kupp-only swap leaves Stilly winning 125.46–124.78; do not claim this one swap alone reverses the semifinal.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    },
+    {
+      "id": "1028057686711058432",
+      "dateET": "2023-11-08",
+      "title": "The nine-player earthquake",
+      "grades": {
+        "Stilly": "A",
+        "Thommy": "A-",
+        "Stew": "D+"
+      },
+      "index": 5,
+      "context": [
+        "https://www.fantasypros.com/2023/11/fantasy-football-trade-value-chart-week-10-2023/"
+      ],
+      "text": "Stilly acquired Courtland Sutton, David Montgomery, Jaylen Waddle; surrendered DeAndre Hopkins, Gus Edwards, Josh Jacobs. Thommy acquired Davante Adams, Edwards, Pollard, $49 FAAB and nominal Stew 2024 round 5; surrendered Amari Cooper, Montgomery, Waddle and nominal Thommy 2024 round 3. Stew acquired Hopkins, Cooper, Jacobs and nominal Thommy round 3; surrendered Adams, Sutton, Pollard, $49 and nominal Stew round 5. Both picks voided. Direct scoring Stilly 181.50/14 starts, Thommy 240.30/21, Stew 106.10/10; matched-week 169,193,95.4. Montgomery and Waddle supplied 67.50 championship-bracket points. Sutton had no observed starts. Cooper and Jacobs moved onward. Thommy's $49 received is actual FAAB, but incremental realized value not established. Largest recorded Sleeper trade by player count.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    },
+    {
+      "id": "1028065885325508608",
+      "dateET": "2023-11-08",
+      "title": "Evans buys Mixon",
+      "grades": {
+        "Evans": "A-",
+        "Stew": "D"
+      },
+      "index": 3,
+      "context": [
+        "https://www.fantasypros.com/2023/11/fantasy-football-trade-value-chart-week-10-2023/",
+        "https://www.profootballnetwork.com/fantasy-football-trade-value-chart-week-10-2023/"
+      ],
+      "text": "Evans received Joe Mixon (123.00, eight starts); Stew received Jordan Addison (56.50, seven starts) and nominal Evans 2024 round 2, later voided. Matched-week advantage Evans 54.10. Mixon provided 13.60 in Evans' quarterfinal defeat. Original pick represented negotiated future capital, not realized compensation. No keeper value in 2023.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    },
+    {
+      "id": "1031121022772555776",
+      "dateET": "2023-11-17",
+      "title": "Mitch buys two stars",
+      "grades": {
+        "Mitch": "A",
+        "Stew": "F"
+      },
+      "index": 5,
+      "context": [
+        "https://www.fantasypros.com/2023/11/fantasy-football-trade-value-chart-week-11-2023/"
+      ],
+      "text": "Mitch received Justin Jefferson and Josh Jacobs (80.20, seven starts); Stew acquired Gabe Davis (25.10, five starts) and nominal Mitch 2024 round 1, later voided. Matched-week advantage Mitch 49.80. Jefferson scored 11.90, 23.10 and 8.40 in Mitch's three championship-bracket games. The first-round pick was meaningful when negotiated but never delivered. Mitch reached the final; Stew's realized return was poor.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    },
+    {
+      "id": "1031251467312775168",
+      "dateET": "2023-11-17",
+      "title": "The Breece Hall butterfly effect",
+      "grades": {
+        "Stew": "B+",
+        "Tony": "C-"
+      },
+      "index": 5,
+      "context": [
+        "https://www.fantasypros.com/2023/11/fantasy-football-trade-value-chart-week-11-2023/"
+      ],
+      "text": "Stew received Breece Hall (116.80, seven starts) and nominal Tony 2024 round 5, voided. Tony received Etienne and Amari Cooper (100.30, ten starts). Matched-week advantage Stew 24.80. Hall scored 37.10 in Week 16 versus Etienne 4.60. Replacing Etienne with Hall alone gives Tony 141.08 against Stilly 141.66, still a loss by 0.58. Combined with the Evans/Kupp swap Tony wins 157.28–125.46 under fixed other scores. This is conditional, not an alternate champion finding.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    },
+    {
+      "id": "1038099277249245184",
+      "dateET": "2023-12-06",
+      "title": "Evans' final roll of the dice",
+      "grades": {
+        "Evans": "C-",
+        "Kuhl": "C+"
+      },
+      "index": 4,
+      "context": [
+        "https://www.rotostreetjournal.com/2023/12/05/2023-fantasy-football-week-14-trade-value-chart/"
+      ],
+      "text": "Evans acquired Ja'Marr Chase (18.40, four starts); Kuhl received Tyler Lockett (27.60, three starts) and nominal Evans 2024 round 1 and 2025 round 2, both voided. Matched-week advantage Kuhl 14.80. Chase scored 8.40 in Evans' quarterfinal loss. Commissioner confirms Evans pursued a championship using future picks and departed after the season; Koble also departed. JMid and Scott joined in 2024, draft board reset. Do not treat Kuhl as receiving draft value or infer additional motives.",
+      "confidence": "medium",
+      "indexStatus": "editorial_candidate_with_retrieved_weekly_market_context"
+    }
+  ],
+  "limitations": [
+    "Candidate grades and ratings not final; contemporaneous weekly charts retrieved but not every player-specific valuation checked. No assumption that all rankings published before exact transaction time without date review.",
+    "All historical traded picks voided; no keeper era in 2023. Old source artifacts use incorrect Evan spelling; canonical name Evans.",
+    "No full bench data; counterfactuals conditional; no duplicate downstream points. Exact kickoff certification still incomplete. No production edits."
+  ]
+}
