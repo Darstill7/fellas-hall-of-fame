@@ -1,0 +1,234 @@
+{
+  "season": 2024,
+  "status": "FRESH_INDEPENDENT_PROVIDER_RECOUNT",
+  "source": "Original Sleeper transactions and finalized matchups weeks1–17 freshly retrieved via Flaim",
+  "sides": [
+    {
+      "id": "1139340571111256064",
+      "roster": 3,
+      "total": 10.5,
+      "starts": 2,
+      "regular": 10.5,
+      "paired": 10.5,
+      "pairedStarts": 2
+    },
+    {
+      "id": "1139340571111256064",
+      "roster": 9,
+      "total": 93.8,
+      "starts": 8,
+      "regular": 93.8,
+      "paired": 93.8,
+      "pairedStarts": 8
+    },
+    {
+      "id": "1140082401968836608",
+      "roster": 4,
+      "total": 195.1,
+      "starts": 13,
+      "regular": 132,
+      "paired": 161.5,
+      "pairedStarts": 12
+    },
+    {
+      "id": "1140082401968836608",
+      "roster": 8,
+      "total": 160.5,
+      "starts": 11,
+      "regular": 95.7,
+      "paired": 119.2,
+      "pairedStarts": 10
+    },
+    {
+      "id": "1141777905656143872",
+      "roster": 2,
+      "total": 227,
+      "starts": 14,
+      "regular": 180.7,
+      "paired": 227,
+      "pairedStarts": 14
+    },
+    {
+      "id": "1141777905656143872",
+      "roster": 4,
+      "total": 204.1,
+      "starts": 14,
+      "regular": 139.9,
+      "paired": 192.8,
+      "pairedStarts": 13
+    },
+    {
+      "id": "1144362000575840256",
+      "roster": 1,
+      "total": 453.4,
+      "starts": 35,
+      "regular": 371.2,
+      "paired": 453.4,
+      "pairedStarts": 35
+    },
+    {
+      "id": "1144362000575840256",
+      "roster": 3,
+      "total": 255.4,
+      "starts": 18,
+      "regular": 187.7,
+      "paired": 238.1,
+      "pairedStarts": 17
+    },
+    {
+      "id": "1146946436173623296",
+      "roster": 3,
+      "total": 21.6,
+      "starts": 2,
+      "regular": 21.6,
+      "paired": 21.6,
+      "pairedStarts": 2
+    },
+    {
+      "id": "1146946436173623296",
+      "roster": 4,
+      "total": 53.4,
+      "starts": 9,
+      "regular": 38.8,
+      "paired": 40.3,
+      "pairedStarts": 8
+    },
+    {
+      "id": "1146947320588861440",
+      "roster": 1,
+      "total": 154.4,
+      "starts": 10,
+      "regular": 106.1,
+      "paired": 154.4,
+      "pairedStarts": 10
+    },
+    {
+      "id": "1146947320588861440",
+      "roster": 3,
+      "total": 174.62,
+      "starts": 11,
+      "regular": 131.58,
+      "paired": 157.06,
+      "pairedStarts": 10
+    },
+    {
+      "id": "1152708228883660800",
+      "roster": 3,
+      "total": 111,
+      "starts": 11,
+      "regular": 82.4,
+      "paired": 106.3,
+      "pairedStarts": 10
+    },
+    {
+      "id": "1152708228883660800",
+      "roster": 7,
+      "total": 238.2,
+      "starts": 20,
+      "regular": 200.1,
+      "paired": 225.5,
+      "pairedStarts": 18
+    },
+    {
+      "id": "1159892809005076480",
+      "roster": 6,
+      "total": 4.4,
+      "starts": 1,
+      "regular": 4.4,
+      "paired": 4.4,
+      "pairedStarts": 1
+    },
+    {
+      "id": "1159892809005076480",
+      "roster": 9,
+      "total": 39.8,
+      "starts": 4,
+      "regular": 39.8,
+      "paired": 39.8,
+      "pairedStarts": 4
+    }
+  ],
+  "ownership": [
+    [
+      "Ridley",
+      "JMid",
+      "drop Oct17"
+    ],
+    [
+      "Aiyuk",
+      "Thommy",
+      "drop Oct25"
+    ],
+    [
+      "Diontae Johnson",
+      "Thommy",
+      "drop Nov23"
+    ],
+    [
+      "McCaffrey",
+      "Thommy",
+      "drop Dec4"
+    ],
+    [
+      "Mostert",
+      "Mitch",
+      "drop Nov28"
+    ],
+    [
+      "Hunt",
+      "Tony",
+      "drop Dec11"
+    ],
+    [
+      "Dell",
+      "Stilly",
+      "drop Dec25"
+    ],
+    [
+      "Chubb",
+      "Kuhl",
+      "drop Dec18"
+    ]
+  ],
+  "bracket": {
+    "quarterfinals": [
+      [
+        "Stilly",
+        125.94,
+        "Birch",
+        122.68
+      ],
+      [
+        "JMid",
+        110.24,
+        "Tony",
+        108.54
+      ]
+    ],
+    "semifinals": [
+      [
+        "Stilly",
+        174.82,
+        "Stover",
+        130.94
+      ],
+      [
+        "Thommy",
+        123.38,
+        "JMid",
+        121.08
+      ]
+    ],
+    "championship": [
+      "Thommy",
+      205.3,
+      "Stilly",
+      114.88
+    ]
+  },
+  "limitations": [
+    "Transaction-week NFL kickoff source verification remains pending; observed roster starts not final eligibility certification.",
+    "No production changes or final grades."
+  ],
+  "unpaired": 151.56
+}
