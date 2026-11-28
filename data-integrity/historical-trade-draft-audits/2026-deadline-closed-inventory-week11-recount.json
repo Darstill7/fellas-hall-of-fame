@@ -1,0 +1,435 @@
+{
+  "season": 2026,
+  "status": "CLOSED_INVENTORY_PROVISIONAL_RETURNS",
+  "asOf": "2026-11-28",
+  "inventory": {
+    "count": 13,
+    "transactionWeeks": 12,
+    "deadlineWeek": 11,
+    "closedByCommissioner": true,
+    "draftPicks": 0
+  },
+  "source": "Original Sleeper transactions weeks1–12, finalized matchups weeks1–11, original draft via Flaim",
+  "sides": [
+    {
+      "id": "1399889389147979776",
+      "manager": "Stilly",
+      "assets": "Lloyd",
+      "points": 11.3,
+      "starts": 2
+    },
+    {
+      "id": "1399889389147979776",
+      "manager": "Thommy",
+      "assets": "Brooks",
+      "points": 0,
+      "starts": 0
+    },
+    {
+      "id": "1400522174271340544",
+      "manager": "Stew",
+      "assets": "McConkey",
+      "points": 30.3,
+      "starts": 3
+    },
+    {
+      "id": "1400522174271340544",
+      "manager": "Scott",
+      "assets": "Egbuka",
+      "points": 59.9,
+      "starts": 7
+    },
+    {
+      "id": "1405999320708268032",
+      "manager": "Thommy",
+      "assets": "Judkins",
+      "points": 82.4,
+      "starts": 7
+    },
+    {
+      "id": "1405999320708268032",
+      "manager": "Stover",
+      "assets": "Lawrence",
+      "points": 129.26,
+      "starts": 8
+    },
+    {
+      "id": "1411009536306733056",
+      "manager": "Stew",
+      "assets": "Maye/Watson",
+      "points": 106.62,
+      "starts": 4
+    },
+    {
+      "id": "1411009536306733056",
+      "manager": "Kuhl",
+      "assets": "Hurts/McConkey",
+      "points": 52.32,
+      "starts": 6
+    },
+    {
+      "id": "1411012593170010112",
+      "manager": "JMid",
+      "assets": "Dobbins/Watson",
+      "points": 110.3,
+      "starts": 9
+    },
+    {
+      "id": "1411012593170010112",
+      "manager": "Stew",
+      "assets": "Love",
+      "points": 10.5,
+      "starts": 3
+    },
+    {
+      "id": "1413584172332654592",
+      "manager": "Stilly",
+      "assets": "Chase/Vele",
+      "points": 126.4,
+      "starts": 7
+    },
+    {
+      "id": "1413584172332654592",
+      "manager": "JMid",
+      "assets": "Adams/Kittle/Hall",
+      "points": 131.7,
+      "starts": 11
+    },
+    {
+      "id": "1414340723225976832",
+      "manager": "Thommy",
+      "assets": "Deebo",
+      "points": 31.6,
+      "starts": 2
+    },
+    {
+      "id": "1414340723225976832",
+      "manager": "Birch",
+      "assets": "MIN",
+      "points": 32,
+      "starts": 3
+    },
+    {
+      "id": "1424524291990450196",
+      "manager": "Stew",
+      "assets": "Mitchell + $2 FAAB",
+      "points": 4,
+      "starts": 2
+    },
+    {
+      "id": "1424524291990450196",
+      "manager": "Mitch",
+      "assets": "MIN",
+      "points": 0,
+      "starts": 0
+    },
+    {
+      "id": "1427488044335788032",
+      "manager": "Stew",
+      "assets": "Collins",
+      "points": 34.2,
+      "starts": 2
+    },
+    {
+      "id": "1427488044335788032",
+      "manager": "Kuhl",
+      "assets": "Maye",
+      "points": 3.02,
+      "starts": 1
+    },
+    {
+      "id": "1428829144581406720",
+      "manager": "JMid",
+      "assets": "Wilson/Johnson",
+      "points": 27.7,
+      "starts": 2
+    },
+    {
+      "id": "1428829144581406720",
+      "manager": "Stew",
+      "assets": "Walker",
+      "points": 0,
+      "starts": 0
+    },
+    {
+      "id": "1428878310045151232",
+      "manager": "Mitch",
+      "assets": "Jefferson",
+      "points": 10.2,
+      "starts": 1
+    },
+    {
+      "id": "1428878310045151232",
+      "manager": "Tony",
+      "assets": "Taylor",
+      "points": 4.7,
+      "starts": 1
+    },
+    {
+      "id": "1428887570439245824",
+      "manager": "Stilly",
+      "assets": "Cook",
+      "points": 16.2,
+      "starts": 1
+    },
+    {
+      "id": "1428887570439245824",
+      "manager": "Birch",
+      "assets": "Amon-Ra",
+      "points": 12.2,
+      "starts": 1
+    },
+    {
+      "id": "1428927046507069440",
+      "manager": "Stew",
+      "assets": "Golden",
+      "points": 0,
+      "starts": 0
+    },
+    {
+      "id": "1428927046507069440",
+      "manager": "Stover",
+      "assets": "Brown",
+      "points": 6.1,
+      "starts": 1
+    }
+  ],
+  "corrections": {
+    "Lawrence": {
+      "week2": 6.16,
+      "observedTotal": 129.26,
+      "kickoffCheck": "Not independently verified in this pass"
+    },
+    "Lloyd": {
+      "legacy": 12.3,
+      "originalSpell": 11.3,
+      "week6Separate": 1,
+      "drop": "1412201682380546048",
+      "readd": "1413607491866005504"
+    }
+  },
+  "keeper2026": [
+    [
+      "Chase",
+      "JMid",
+      "1.04"
+    ],
+    [
+      "Amon-Ra",
+      "Stilly",
+      "1.08"
+    ],
+    [
+      "Collins",
+      "Kuhl",
+      "3.03"
+    ],
+    [
+      "Egbuka",
+      "Stew",
+      "6.01"
+    ],
+    [
+      "McConkey",
+      "Scott",
+      "8.02"
+    ],
+    [
+      "Maye",
+      "Kuhl",
+      "14.08"
+    ]
+  ],
+  "ownership": {
+    "MIN": [
+      [
+        "2026-09-23",
+        "Thommy",
+        "$6 waiver",
+        "1408217407742365696"
+      ],
+      [
+        "2026-10-09",
+        "Birch",
+        "trade",
+        "1414340723225976832"
+      ],
+      [
+        "2026-11-04",
+        "Birch",
+        "drop",
+        "1423772735787606016"
+      ],
+      [
+        "2026-11-06",
+        "Stew",
+        "$12 waiver",
+        "1423777024991866880"
+      ],
+      [
+        "2026-11-06",
+        "Mitch",
+        "trade",
+        "1424524291990450196"
+      ]
+    ],
+    "Johnson": [
+      [
+        "2026-09-16",
+        "Thommy",
+        "$6 waiver",
+        "1405700692244430848"
+      ],
+      [
+        "2026-09-20",
+        "Thommy",
+        "drop",
+        "1407445688958115840"
+      ],
+      [
+        "2026-09-23",
+        "Stilly",
+        "$0 waiver",
+        "1407950153893130240"
+      ],
+      [
+        "2026-09-30",
+        "Stilly",
+        "drop",
+        "1410483083379040256"
+      ],
+      [
+        "2026-11-04",
+        "Stew",
+        "$5 waiver",
+        "1423535567848648704"
+      ],
+      [
+        "2026-11-18",
+        "JMid",
+        "trade",
+        "1428829144581406720"
+      ]
+    ],
+    "Mitchell": [
+      [
+        "2026-09-23",
+        "JMid",
+        "$2 waiver",
+        "1408451643279675392"
+      ],
+      [
+        "2026-10-07",
+        "JMid",
+        "drop",
+        "1413184588699721728"
+      ],
+      [
+        "2026-11-04",
+        "Mitch",
+        "$10 waiver",
+        "1423198264865325056"
+      ],
+      [
+        "2026-11-06",
+        "Stew",
+        "trade",
+        "1424524291990450196"
+      ]
+    ],
+    "other": [
+      [
+        "Brooks",
+        "Thommy",
+        "drop Sep23; re-add Oct28"
+      ],
+      [
+        "Hurts",
+        "Kuhl",
+        "drop Oct20"
+      ],
+      [
+        "Vele",
+        "Stilly",
+        "drop Nov10; originally JMid $9 waiver Sep16"
+      ],
+      [
+        "Dobbins",
+        "JMid",
+        "drop Nov18"
+      ]
+    ]
+  },
+  "sensitive": [
+    [
+      "Scott",
+      "Egbuka",
+      6,
+      114.56,
+      101.82,
+      14.3
+    ],
+    [
+      "Stover",
+      "Lawrence",
+      5,
+      113.94,
+      105.3,
+      19.74
+    ],
+    [
+      "Stover",
+      "Lawrence",
+      9,
+      102.58,
+      97.76,
+      13.58
+    ],
+    [
+      "Stew",
+      "Maye",
+      7,
+      110.14,
+      105.22,
+      27.44
+    ],
+    [
+      "Stew",
+      "Maye",
+      9,
+      87.36,
+      86.6,
+      18.26
+    ],
+    [
+      "Stilly",
+      "Chase",
+      5,
+      126.36,
+      115.44,
+      17.7
+    ],
+    [
+      "Stilly",
+      "Chase",
+      8,
+      113.58,
+      96.9,
+      25.6
+    ],
+    [
+      "JMid",
+      "Hall/Kittle",
+      10,
+      119.46,
+      107.32,
+      23.2
+    ]
+  ],
+  "limitations": [
+    "2026 season ongoing, no final verdicts",
+    "Observed receiving roster scores; independent NFL kickoff verification pending",
+    "2027 keeper costs not certified",
+    "No production changes"
+  ]
+}
