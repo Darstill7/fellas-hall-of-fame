@@ -1,0 +1,137 @@
+{
+  "season": 2026,
+  "status": "PARTIAL_EXTERNAL_CHRONOLOGY",
+  "asOf": "2026-11-28",
+  "inventoryClosed": true,
+  "observedTransactionWeekPoints": 214.3,
+  "source": "Fresh Sleeper transaction receipts and matchup starters; external sources retrieved in this turn",
+  "cases": [
+    {
+      "id": "1400522174271340544",
+      "utc": "2026-09-01T14:40:15.700Z",
+      "week": 1,
+      "points": 25.5
+    },
+    {
+      "id": "1399889389147979776",
+      "utc": "2026-08-31T00:00:46.345Z",
+      "week": 1,
+      "points": 3.7
+    },
+    {
+      "id": "1405999320708268032",
+      "utc": "2026-09-16T18:50:48.836Z",
+      "week": 2,
+      "points": 6.16,
+      "gameDate": "2026-09-20",
+      "source": "https://www.jaguars.com/news/where-to-watch-jaguars-vs-broncos-week-2-of-2026-nfl-season"
+    },
+    {
+      "id": "1411012593170010112",
+      "utc": "2026-09-30T13:24:01.323Z",
+      "week": 4,
+      "points": 12.2
+    },
+    {
+      "id": "1411009536306733056",
+      "utc": "2026-09-30T13:13:55.083Z",
+      "week": 4,
+      "points": 12.52
+    },
+    {
+      "id": "1414340723225976832",
+      "utc": "2026-10-09T17:43:25.762Z",
+      "week": 5,
+      "points": 12,
+      "gameDate": "2026-10-11",
+      "source": "https://www.nfl.com/schedules/2026/by-team/minnesota-vikings"
+    },
+    {
+      "id": "1413584172332654592",
+      "utc": "2026-10-07T16:34:57.874Z",
+      "week": 5,
+      "points": 42.2
+    },
+    {
+      "id": "1424524291990450196",
+      "utc": "2026-11-06T20:07:08.259Z",
+      "week": 9,
+      "points": 0,
+      "recordedZeroStart": true
+    },
+    {
+      "id": "1427488044335788032",
+      "utc": "2026-11-15T01:34:22.308Z",
+      "week": 10,
+      "points": 22.92,
+      "gameDate": "2026-11-15",
+      "sources": [
+        "https://www.houstontexans.com/gameday/2026/week-10-texans-at-browns/",
+        "https://www.patriots.com/team/players-roster/drake-maye/logs/",
+        "https://www.pro-football-reference.com/teams/nwe/2026.htm"
+      ]
+    },
+    {
+      "id": "1428927046507069440",
+      "utc": "2026-11-18T23:44:41.136Z",
+      "week": 11,
+      "points": 6.1
+    },
+    {
+      "id": "1428887570439245824",
+      "utc": "2026-11-18T23:24:25.316Z",
+      "week": 11,
+      "points": 28.4
+    },
+    {
+      "id": "1428878310045151232",
+      "utc": "2026-11-18T21:02:56.825Z",
+      "week": 11,
+      "points": 14.9
+    },
+    {
+      "id": "1428829144581406720",
+      "utc": "2026-11-18T17:17:23.705Z",
+      "week": 11,
+      "points": 27.7
+    }
+  ],
+  "weekRangeSource": "https://nflschedules.com/weeks/2026/",
+  "weekRanges": {
+    "1": [
+      "2026-09-09",
+      "2026-09-14"
+    ],
+    "2": [
+      "2026-09-17",
+      "2026-09-21"
+    ],
+    "4": [
+      "2026-10-01",
+      "2026-10-05"
+    ],
+    "5": [
+      "2026-10-08",
+      "2026-10-12"
+    ],
+    "9": [
+      "2026-11-05",
+      "2026-11-09"
+    ],
+    "10": [
+      "2026-11-12",
+      "2026-11-16"
+    ],
+    "11": [
+      "2026-11-19",
+      "2026-11-23"
+    ]
+  },
+  "limitations": [
+    "All positive starts fall in weeks beginning after the trade except Minnesota defense and Collins/Maye, for which specific game dates were retrieved.",
+    "Mitchell zero-point recorded start not individually verified.",
+    "Full player-level scoring certification not performed.",
+    "No prior season external evidence certified by this checkpoint.",
+    "No production edits; season ongoing."
+  ]
+}
