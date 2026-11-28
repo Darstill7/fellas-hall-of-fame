@@ -1,0 +1,311 @@
+{
+  "season": 2024,
+  "source": "Original completed Sleeper transactions weeks 1–17",
+  "status": "TRANSACTION_OWNERSHIP_RECOUNT",
+  "spells": [
+    {
+      "trade": "1139340571111256064",
+      "roster": "3",
+      "player": "Tank Dell",
+      "playerId": "9502",
+      "from": "2024-09-10",
+      "fromUTC": "2024-09-10T21:22:13.548Z",
+      "end": {
+        "id": "1144362000575840256",
+        "date": "2024-09-24",
+        "utc": "2024-09-24T23:39:59.690Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1139340571111256064",
+      "roster": "9",
+      "player": "J.K. Dobbins",
+      "playerId": "6806",
+      "from": "2024-09-10",
+      "fromUTC": "2024-09-10T21:22:13.548Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1140082401968836608",
+      "roster": "4",
+      "player": "Malik Nabers",
+      "playerId": "11632",
+      "from": "2024-09-12",
+      "fromUTC": "2024-09-12T22:16:24.394Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1140082401968836608",
+      "roster": "8",
+      "player": "Davante Adams",
+      "playerId": "2133",
+      "from": "2024-09-12",
+      "fromUTC": "2024-09-12T22:16:24.394Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1141777905656143872",
+      "roster": "2",
+      "player": "Calvin Ridley",
+      "playerId": "4981",
+      "from": "2024-09-17",
+      "fromUTC": "2024-09-17T14:50:48.761Z",
+      "end": {
+        "id": "1152784110184820736",
+        "date": "2024-10-17",
+        "utc": "2024-10-17T23:27:38.862Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1141777905656143872",
+      "roster": "2",
+      "player": "Kyren Williams",
+      "playerId": "8150",
+      "from": "2024-09-17",
+      "fromUTC": "2024-09-17T14:50:48.761Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1141777905656143872",
+      "roster": "4",
+      "player": "James Cook III",
+      "playerId": "8138",
+      "from": "2024-09-17",
+      "fromUTC": "2024-09-17T14:50:48.761Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1144362000575840256",
+      "roster": "1",
+      "player": "Terry McLaurin",
+      "playerId": "5927",
+      "from": "2024-09-24",
+      "fromUTC": "2024-09-24T23:39:59.690Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1144362000575840256",
+      "roster": "1",
+      "player": "De'Von Achane",
+      "playerId": "9226",
+      "from": "2024-09-24",
+      "fromUTC": "2024-09-24T23:39:59.690Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1144362000575840256",
+      "roster": "1",
+      "player": "Tank Dell",
+      "playerId": "9502",
+      "from": "2024-09-24",
+      "fromUTC": "2024-09-24T23:39:59.690Z",
+      "end": {
+        "id": "1177061039250345984",
+        "date": "2024-12-25",
+        "utc": "2024-12-25T18:09:34.611Z",
+        "type": "waiver"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1144362000575840256",
+      "roster": "3",
+      "player": "Christian McCaffrey",
+      "playerId": "4034",
+      "from": "2024-09-24",
+      "fromUTC": "2024-09-24T23:39:59.690Z",
+      "end": {
+        "id": "1169751903270801408",
+        "date": "2024-12-04",
+        "utc": "2024-12-04T18:09:31.640Z",
+        "type": "waiver"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1144362000575840256",
+      "roster": "3",
+      "player": "Diontae Johnson",
+      "playerId": "5937",
+      "from": "2024-09-24",
+      "fromUTC": "2024-09-24T23:39:59.690Z",
+      "end": {
+        "id": "1165880328272072704",
+        "date": "2024-11-23",
+        "utc": "2024-11-23T02:47:20.570Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1144362000575840256",
+      "roster": "3",
+      "player": "Tee Higgins",
+      "playerId": "6801",
+      "from": "2024-09-24",
+      "fromUTC": "2024-09-24T23:39:59.690Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1146946436173623296",
+      "roster": "3",
+      "player": "Mark Andrews",
+      "playerId": "5012",
+      "from": "2024-10-01",
+      "fromUTC": "2024-10-01T21:49:56.936Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1146946436173623296",
+      "roster": "3",
+      "player": "Rico Dowdle",
+      "playerId": "7021",
+      "from": "2024-10-01",
+      "fromUTC": "2024-10-01T21:49:56.936Z",
+      "end": {
+        "id": "1152708228883660800",
+        "date": "2024-10-17",
+        "utc": "2024-10-17T20:37:13.617Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1146946436173623296",
+      "roster": "4",
+      "player": "Amari Cooper",
+      "playerId": "2309",
+      "from": "2024-10-01",
+      "fromUTC": "2024-10-01T21:49:56.936Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1146947320588861440",
+      "roster": "1",
+      "player": "Chase Brown",
+      "playerId": "9224",
+      "from": "2024-10-02",
+      "fromUTC": "2024-10-02T12:11:50.855Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1146947320588861440",
+      "roster": "3",
+      "player": "Jordan Love",
+      "playerId": "6804",
+      "from": "2024-10-02",
+      "fromUTC": "2024-10-02T12:11:50.855Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1152708228883660800",
+      "roster": "3",
+      "player": "Travis Kelce",
+      "playerId": "1466",
+      "from": "2024-10-17",
+      "fromUTC": "2024-10-17T20:37:13.617Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1152708228883660800",
+      "roster": "3",
+      "player": "Brandon Aiyuk",
+      "playerId": "6803",
+      "from": "2024-10-17",
+      "fromUTC": "2024-10-17T20:37:13.617Z",
+      "end": {
+        "id": "1155336062463795200",
+        "date": "2024-10-25",
+        "utc": "2024-10-25T16:09:26.498Z",
+        "type": "waiver"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1152708228883660800",
+      "roster": "7",
+      "player": "Cooper Kupp",
+      "playerId": "4039",
+      "from": "2024-10-17",
+      "fromUTC": "2024-10-17T20:37:13.617Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1152708228883660800",
+      "roster": "7",
+      "player": "Kareem Hunt",
+      "playerId": "4098",
+      "from": "2024-10-17",
+      "fromUTC": "2024-10-17T20:37:13.617Z",
+      "end": {
+        "id": "1172652436616495104",
+        "date": "2024-12-11",
+        "utc": "2024-12-11T19:17:17.019Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1152708228883660800",
+      "roster": "7",
+      "player": "Rico Dowdle",
+      "playerId": "7021",
+      "from": "2024-10-17",
+      "fromUTC": "2024-10-17T20:37:13.617Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1159892809005076480",
+      "roster": "6",
+      "player": "Raheem Mostert",
+      "playerId": "2749",
+      "from": "2024-11-09",
+      "fromUTC": "2024-11-09T07:17:45.265Z",
+      "end": {
+        "id": "1167882687365894144",
+        "date": "2024-11-28",
+        "utc": "2024-11-28T15:24:00.180Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1159892809005076480",
+      "roster": "9",
+      "player": "Nick Chubb",
+      "playerId": "4988",
+      "from": "2024-11-09",
+      "fromUTC": "2024-11-09T07:17:45.265Z",
+      "end": {
+        "id": "1175173296208297984",
+        "date": "2024-12-18",
+        "utc": "2024-12-18T18:14:16.781Z",
+        "type": "add"
+      },
+      "reacq": []
+    }
+  ],
+  "limitations": [
+    "End null means no subsequent departure found within retrieved weeks; not proof of offseason retention.",
+    "Kickoff eligibility separately required."
+  ]
+}
