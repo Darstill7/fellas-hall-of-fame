@@ -1,0 +1,411 @@
+{
+  "season": 2021,
+  "source": "Original completed Sleeper transactions weeks 1–17",
+  "status": "TRANSACTION_OWNERSHIP_RECOUNT",
+  "spells": [
+    {
+      "trade": "737360507476066304",
+      "roster": "3",
+      "player": "Tyreek Hill",
+      "playerId": "3321",
+      "from": "2021-08-30",
+      "fromUTC": "2021-08-30T15:12:06.433Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "737360507476066304",
+      "roster": "3",
+      "player": "Josh Jacobs",
+      "playerId": "5850",
+      "from": "2021-08-30",
+      "fromUTC": "2021-08-30T15:12:06.433Z",
+      "end": {
+        "id": "738428315181928448",
+        "date": "2021-08-31",
+        "utc": "2021-08-31T20:02:38.693Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "737360507476066304",
+      "roster": "3",
+      "player": "Javonte Williams",
+      "playerId": "7588",
+      "from": "2021-08-30",
+      "fromUTC": "2021-08-30T15:12:06.433Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "737360507476066304",
+      "roster": "7",
+      "player": "Corey Davis",
+      "playerId": "4036",
+      "from": "2021-08-30",
+      "fromUTC": "2021-08-30T15:12:06.433Z",
+      "end": {
+        "id": "761568718777126912",
+        "date": "2021-11-03",
+        "utc": "2021-11-03T10:17:21.120Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "737360507476066304",
+      "roster": "7",
+      "player": "A.J. Brown",
+      "playerId": "5859",
+      "from": "2021-08-30",
+      "fromUTC": "2021-08-30T15:12:06.433Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "737360507476066304",
+      "roster": "7",
+      "player": "Jonathan Taylor",
+      "playerId": "6813",
+      "from": "2021-08-30",
+      "fromUTC": "2021-08-30T15:12:06.433Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "738428315181928448",
+      "roster": "3",
+      "player": "Dak Prescott",
+      "playerId": "3294",
+      "from": "2021-08-31",
+      "fromUTC": "2021-08-31T20:02:38.693Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "738428315181928448",
+      "roster": "3",
+      "player": "Noah Fant",
+      "playerId": "5857",
+      "from": "2021-08-31",
+      "fromUTC": "2021-08-31T20:02:38.693Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "738428315181928448",
+      "roster": "3",
+      "player": "Antonio Gibson",
+      "playerId": "6945",
+      "from": "2021-08-31",
+      "fromUTC": "2021-08-31T20:02:38.693Z",
+      "end": {
+        "id": "754024908207583232",
+        "date": "2021-10-13",
+        "utc": "2021-10-13T14:43:47.162Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "738428315181928448",
+      "roster": "10",
+      "player": "Lamar Jackson",
+      "playerId": "4881",
+      "from": "2021-08-31",
+      "fromUTC": "2021-08-31T20:02:38.693Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "738428315181928448",
+      "roster": "10",
+      "player": "Mark Andrews",
+      "playerId": "5012",
+      "from": "2021-08-31",
+      "fromUTC": "2021-08-31T20:02:38.693Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "738428315181928448",
+      "roster": "10",
+      "player": "Josh Jacobs",
+      "playerId": "5850",
+      "from": "2021-08-31",
+      "fromUTC": "2021-08-31T20:02:38.693Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "746234454665732096",
+      "roster": "4",
+      "player": "Kenyan Drake",
+      "playerId": "3242",
+      "from": "2021-09-22",
+      "fromUTC": "2021-09-22T02:45:41.445Z",
+      "end": {
+        "id": "751585745763987456",
+        "date": "2021-10-06",
+        "utc": "2021-10-06T21:08:34.879Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "746234454665732096",
+      "roster": "4",
+      "player": "Saquon Barkley",
+      "playerId": "4866",
+      "from": "2021-09-22",
+      "fromUTC": "2021-09-22T02:45:41.445Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "746234454665732096",
+      "roster": "9",
+      "player": "Nyheim Miller-Hines",
+      "playerId": "5347",
+      "from": "2021-09-22",
+      "fromUTC": "2021-09-22T02:45:41.445Z",
+      "end": {
+        "id": "768166286810329088",
+        "date": "2021-11-21",
+        "utc": "2021-11-21T15:13:43.916Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "746234454665732096",
+      "roster": "9",
+      "player": "Clyde Edwards-Helaire",
+      "playerId": "6820",
+      "from": "2021-09-22",
+      "fromUTC": "2021-09-22T02:45:41.445Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "746234454665732096",
+      "roster": "9",
+      "player": "Ty'Son Williams",
+      "playerId": "7098",
+      "from": "2021-09-22",
+      "fromUTC": "2021-09-22T02:45:41.445Z",
+      "end": {
+        "id": "751450400925839360",
+        "date": "2021-10-06",
+        "utc": "2021-10-06T12:10:46.155Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "748312121284149248",
+      "roster": "2",
+      "player": "Aaron Rodgers",
+      "playerId": "96",
+      "from": "2021-09-27",
+      "fromUTC": "2021-09-27T20:25:37.157Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "748312121284149248",
+      "roster": "2",
+      "player": "Keenan Allen",
+      "playerId": "1479",
+      "from": "2021-09-27",
+      "fromUTC": "2021-09-27T20:25:37.157Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "748312121284149248",
+      "roster": "9",
+      "player": "Leonard Fournette",
+      "playerId": "3969",
+      "from": "2021-09-27",
+      "fromUTC": "2021-09-27T20:25:37.157Z",
+      "end": {
+        "id": "751504917667168256",
+        "date": "2021-10-07",
+        "utc": "2021-10-07T01:44:18.087Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "748312121284149248",
+      "roster": "9",
+      "player": "Patrick Mahomes",
+      "playerId": "4046",
+      "from": "2021-09-27",
+      "fromUTC": "2021-09-27T20:25:37.157Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "748312121284149248",
+      "roster": "9",
+      "player": "Brandon Aiyuk",
+      "playerId": "6803",
+      "from": "2021-09-27",
+      "fromUTC": "2021-09-27T20:25:37.157Z",
+      "end": {
+        "id": "753975854740164608",
+        "date": "2021-10-13",
+        "utc": "2021-10-13T11:26:01.265Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "748585137259884544",
+      "roster": "1",
+      "player": "AJ Dillon",
+      "playerId": "6828",
+      "from": "2021-09-28",
+      "fromUTC": "2021-09-28T17:21:30.195Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "751165345997402112",
+      "roster": "5",
+      "player": "Zack Moss",
+      "playerId": "6845",
+      "from": "2021-10-05",
+      "fromUTC": "2021-10-05T17:22:15.228Z",
+      "end": {
+        "id": "767963743245209600",
+        "date": "2021-11-21",
+        "utc": "2021-11-21T01:48:53.767Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "751165345997402112",
+      "roster": "5",
+      "player": "James Robinson",
+      "playerId": "6955",
+      "from": "2021-10-05",
+      "fromUTC": "2021-10-05T17:22:15.228Z",
+      "end": {
+        "id": "781666148512055296",
+        "date": "2021-12-28",
+        "utc": "2021-12-28T21:17:21.761Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "751165345997402112",
+      "roster": "7",
+      "player": "Joe Mixon",
+      "playerId": "4018",
+      "from": "2021-10-05",
+      "fromUTC": "2021-10-05T17:22:15.228Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "751504917667168256",
+      "roster": "8",
+      "player": "Leonard Fournette",
+      "playerId": "3969",
+      "from": "2021-10-07",
+      "fromUTC": "2021-10-07T01:44:18.087Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "751504917667168256",
+      "roster": "9",
+      "player": "DeVonta Smith",
+      "playerId": "7525",
+      "from": "2021-10-07",
+      "fromUTC": "2021-10-07T01:44:18.087Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "754017147822415872",
+      "roster": "1",
+      "player": "Kareem Hunt",
+      "playerId": "4098",
+      "from": "2021-10-13",
+      "fromUTC": "2021-10-13T14:19:17.894Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "754017147822415872",
+      "roster": "7",
+      "player": "CeeDee Lamb",
+      "playerId": "6786",
+      "from": "2021-10-13",
+      "fromUTC": "2021-10-13T14:19:17.894Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "754024908207583232",
+      "roster": "3",
+      "player": "Amari Cooper",
+      "playerId": "2309",
+      "from": "2021-10-13",
+      "fromUTC": "2021-10-13T14:43:47.162Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "754024908207583232",
+      "roster": "4",
+      "player": "Antonio Gibson",
+      "playerId": "6945",
+      "from": "2021-10-13",
+      "fromUTC": "2021-10-13T14:43:47.162Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "759191673220775936",
+      "roster": "7",
+      "player": "Kyle Pitts Sr.",
+      "playerId": "7553",
+      "from": "2021-10-27",
+      "fromUTC": "2021-10-27T21:39:40.439Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "759191673220775936",
+      "roster": "9",
+      "player": "Jarvis Landry",
+      "playerId": "1825",
+      "from": "2021-10-27",
+      "fromUTC": "2021-10-27T21:39:40.439Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "759191673220775936",
+      "roster": "9",
+      "player": "George Kittle",
+      "playerId": "4217",
+      "from": "2021-10-27",
+      "fromUTC": "2021-10-27T21:39:40.439Z",
+      "end": null,
+      "reacq": []
+    }
+  ],
+  "limitations": [
+    "End null means no subsequent departure found within retrieved weeks; not proof of offseason retention.",
+    "Kickoff eligibility separately required."
+  ]
+}
