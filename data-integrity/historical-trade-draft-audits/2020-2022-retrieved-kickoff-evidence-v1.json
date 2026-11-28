@@ -1,0 +1,115 @@
+{
+  "status": "PARTIAL_EXTERNAL_SCHEDULE_CORROBORATION",
+  "scope": "Observed receiving-roster production already recounted; no additional scoring applied",
+  "cases": [
+    {
+      "season": 2020,
+      "trade": "Jackson–Murray",
+      "date": "2020-10-15",
+      "points": 57.16,
+      "games": [
+        "BAL-PHI 2020-10-18",
+        "ARI-DAL 2020-10-19"
+      ],
+      "sources": [
+        "https://www.nfl.com/schedules/2020/by-week/week-6"
+      ]
+    },
+    {
+      "season": 2020,
+      "trade": "Thomas–Moore/CEH",
+      "date": "2020-11-04",
+      "points": 21.3,
+      "games": [
+        "CAR-KC 2020-11-08",
+        "NO-TB 2020-11-08"
+      ],
+      "sources": [
+        "https://www.nfl.com/schedules/2020/by-week/week-9",
+        "https://www.cbssports.com/nfl/news/nfl-schedule-2020-date-and-time-for-all-256-games-of-2020-nfl-season-including-texans-chiefs-tnf-opener/"
+      ]
+    },
+    {
+      "season": 2021,
+      "trade": "Fournette–Smith",
+      "date": "2021-10-07",
+      "points": 30.2,
+      "games": [
+        "MIA-TB 2021-10-10",
+        "PHI-CAR 2021-10-10"
+      ],
+      "sources": [
+        "https://www.nfl.com/schedules/2021/by-week/week-5"
+      ]
+    },
+    {
+      "season": 2021,
+      "trade": "Hunt–Lamb",
+      "date": "2021-10-13",
+      "points": 40.9,
+      "games": [
+        "ARI-CLE 2021-10-17",
+        "DAL-NE 2021-10-17"
+      ],
+      "sources": [
+        "https://www.nfl.com/schedules/2021/by-week/week-6"
+      ]
+    },
+    {
+      "season": 2021,
+      "trade": "Cooper–Gibson",
+      "date": "2021-10-13",
+      "points": 11.4,
+      "games": [
+        "DAL-NE 2021-10-17",
+        "KC-WAS 2021-10-17"
+      ],
+      "sources": [
+        "https://www.eatdrinkandsleepfootball.com/schedule/2021/week6.html"
+      ]
+    },
+    {
+      "season": 2021,
+      "trade": "Pitts–Kittle",
+      "date": "2021-10-27",
+      "points": 2.3,
+      "games": [
+        "CAR-ATL 2021-10-31"
+      ],
+      "sources": [
+        "https://www.nfl.com/schedules/2021/by-week/week-8"
+      ]
+    },
+    {
+      "season": 2022,
+      "trade": "Taylor–Barkley",
+      "date": "2022-09-15",
+      "points": 24.3,
+      "games": [
+        "IND-JAX 2022-09-18",
+        "CAR-NYG 2022-09-18",
+        "MIN-PHI 2022-09-19"
+      ],
+      "sources": [
+        "https://www.eatdrinkandsleepfootball.com/schedule/2022/week2.html"
+      ]
+    },
+    {
+      "season": 2022,
+      "trade": "Fournette–Kamara",
+      "date": "2022-09-30",
+      "points": 14.9,
+      "games": [
+        "KC-TB 2022-10-02"
+      ],
+      "sources": [
+        "https://www.nfl.com/schedules/2022/by-week/week-4"
+      ]
+    }
+  ],
+  "limitations": [
+    "Only date-separated cases included; player historical NFL team associations still require player-level source attachment for final certification.",
+    "2022 W6 and W10, 2021 preseason, later seasons pending; no production changes.",
+    "Supersedes unsupported schedule claims only for explicitly listed cases."
+  ]
+}
