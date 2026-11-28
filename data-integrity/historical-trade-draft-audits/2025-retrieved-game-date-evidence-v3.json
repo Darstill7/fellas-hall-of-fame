@@ -1,0 +1,100 @@
+{
+  "season": 2025,
+  "status": "EXTERNAL_GAME_DATE_CORROBORATED",
+  "source": "Actual public web retrieval and prior original Sleeper receiving starters",
+  "cases": [
+    {
+      "id": "1294402688213057536",
+      "utc": "2025-11-12T21:03:48.712Z",
+      "players": [
+        [
+          "Goff",
+          12.1,
+          "2025-11-16",
+          "https://www.detroitlions.com/game-day/2025/reg-week11/lions-at-eagles/box-score"
+        ],
+        [
+          "St. Brown",
+          5.2,
+          "2025-11-16",
+          "https://www.detroitlions.com/game-day/2025/reg-week11/lions-at-eagles/box-score"
+        ],
+        [
+          "Addison",
+          9,
+          "2025-11-16",
+          "https://www.pro-football-reference.com/boxscores/202511160min.htm"
+        ],
+        [
+          "Chase",
+          4.5,
+          "2025-11-16",
+          "https://www.pro-football-reference.com/boxscores/202511160pit.htm"
+        ],
+        [
+          "Brown",
+          8.4,
+          "2025-11-16",
+          "https://www.statmuse.com/nfl/game/11-16-2025-det-at-phi-18840"
+        ]
+      ],
+      "points": 39.2
+    },
+    {
+      "id": "1294424036499025920",
+      "utc": "2025-11-12T21:00:04.285Z",
+      "players": [
+        [
+          "Diggs",
+          15,
+          "2025-11-13",
+          "https://www.pro-football-reference.com/boxscores/202511130nwe.htm"
+        ]
+      ],
+      "points": 15
+    },
+    {
+      "id": "1294724519813988352",
+      "utc": "2025-11-13T15:59:29.406Z",
+      "players": [
+        [
+          "Ferguson",
+          9.6,
+          "2025-11-17",
+          "https://www.nfl.com/players/jake-ferguson/stats/logs/2025/"
+        ],
+        [
+          "Warren",
+          7.7,
+          "2025-11-16",
+          "https://www.pro-football-reference.com/boxscores/202511160pit.htm"
+        ],
+        [
+          "Henry",
+          20.2,
+          "2025-11-16",
+          "https://www.clevelandbrowns.com/game-day/2025/reg-week11/browns-vs-ravens/box-score"
+        ],
+        [
+          "Ertz",
+          6.2,
+          "2025-11-16",
+          "https://www.commanders.com/game-day/2025/washington-commanders-at-miami-dolphins/box-score"
+        ]
+      ],
+      "points": 43.7
+    }
+  ],
+  "noReceivingWeekStarts": [
+    "1273856224776962053",
+    "1274473433362604032",
+    "1276026193660899328",
+    "1276326233327570944",
+    "1276373761972527104"
+  ],
+  "total": 97.9,
+  "limitations": [
+    "Game dates and appearances corroborated; full independent play-level scoring recalculation not performed. Points are observed Sleeper totals, already included.",
+    "No production changes."
+  ]
+}
