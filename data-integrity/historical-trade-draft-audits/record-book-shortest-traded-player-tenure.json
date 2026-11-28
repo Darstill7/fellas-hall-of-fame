@@ -1,0 +1,114 @@
+{
+  "status": "VERIFIED_SLEEPER_ERA_RECORD",
+  "commissionerRequested": true,
+  "scope": "2020–2026 through 2026-11-28; all 188 direct acquired asset spells, 48 observed departures, 19 onward trades. Pre-2020 ESPN history not verified.",
+  "record": {
+    "key": "shortest-traded-player-tenure",
+    "manager": "Stew",
+    "player": "Christian Watson",
+    "playerId": "8167",
+    "season": 2026,
+    "acquiredFrom": "Kuhl",
+    "tradedTo": "JMid",
+    "acquisitionId": "1411009536306733056",
+    "departureId": "1411012593170010112",
+    "acquiredUTC": "2026-09-30T13:13:55.083Z",
+    "departedUTC": "2026-09-30T13:24:01.323Z",
+    "durationMs": 606240,
+    "starterPoints": 0
+  },
+  "fastestOnward": [
+    [
+      "Stew",
+      "Christian Watson",
+      2026,
+      606240
+    ],
+    [
+      "Thommy",
+      "Josh Jacobs",
+      2021,
+      103832260
+    ],
+    [
+      "Stew",
+      "Josh Jacobs",
+      2023,
+      757979764
+    ],
+    [
+      "Stew",
+      "Amari Cooper",
+      2023,
+      792706322
+    ],
+    [
+      "Kuhl",
+      "Leonard Fournette",
+      2021,
+      796720930
+    ]
+  ],
+  "coverage": [
+    {
+      "year": 2020,
+      "spells": 16,
+      "departures": 4,
+      "onward": 0,
+      "blob": "3081e4317b7ab8dd9abc9f7d92083287574aa842"
+    },
+    {
+      "year": 2021,
+      "spells": 35,
+      "departures": 10,
+      "onward": 3,
+      "blob": "001d2af68b1711b09700104cde8438db31cfdd97"
+    },
+    {
+      "year": 2022,
+      "spells": 24,
+      "departures": 4,
+      "onward": 3,
+      "blob": "037ebce7cf8e3ab351d270b2373b2f36d0f62d14"
+    },
+    {
+      "year": 2023,
+      "spells": 31,
+      "departures": 6,
+      "onward": 5,
+      "blob": "b2d5d3156caf66f1f455c190ffac1c581fdff7d7"
+    },
+    {
+      "year": 2024,
+      "spells": 25,
+      "departures": 10,
+      "onward": 2,
+      "blob": "fb6f01dc1f0230f0cbd4a949deb2d4cd510845c9"
+    },
+    {
+      "year": 2025,
+      "spells": 24,
+      "departures": 5,
+      "onward": 3,
+      "blob": "395f1b4714d32972eaa3e11c6110340aaff932ae"
+    },
+    {
+      "year": 2026,
+      "spells": 33,
+      "departures": 9,
+      "onward": 3,
+      "blob": "e18e4dfb08e031a377f0c0f2146ae7b6e8bcb4bd"
+    }
+  ],
+  "recordBook": {
+    "integrationPending": true,
+    "managerProfile": "Stew",
+    "suggestedAchievement": "The Ten-Minute Man",
+    "editorial": "Christian Watson barely had enough time to learn the playbook. Ten minutes and six seconds after Stew acquired him, he was JMid's problem."
+  },
+  "limitations": [
+    "No pre-2020 transaction timestamp coverage established.",
+    "No production edits.",
+    "Duration based on provider completion timestamps, not negotiation or acceptance time."
+  ]
+}
