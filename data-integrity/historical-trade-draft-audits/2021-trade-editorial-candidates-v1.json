@@ -1,0 +1,180 @@
+{
+  "season": 2021,
+  "status": "EDITORIAL_CANDIDATES_NOT_FINAL",
+  "sources": {
+    "ownership": "001d2af68b1711b09700104cde8438db31cfdd97",
+    "matched": "ad45b8dc12b6a0b1a321f111c4b0a549b4dd7dbe",
+    "paired": "28370e1fb8f17e0ab05ff8940e7bc5db29b46a71",
+    "preseason": "0c259b16f28f9879f82369a00bc22c7da582fc28",
+    "remaining": "6893e06470b524cc39ecbf572ab11d37ce8813bd",
+    "connected": "f48c17cf7adc786754ff547653698df4c789e1c6"
+  },
+  "articles": [
+    {
+      "id": "737360507476066304",
+      "date": "2021-08-30",
+      "title": "Tony's championship foundation",
+      "grades": {
+        "Tony": "A+",
+        "Thommy": "B+"
+      },
+      "index": 5,
+      "indexStatus": "candidate",
+      "confidence": "medium",
+      "context": [
+        "https://fantasyfootballcalculator.com/adp/half-ppr/12-team/all/2021"
+      ],
+      "text": "Tony acquired Taylor, Brown and Davis (442.00 direct starter points); Thommy acquired Hill, Jacobs and Williams (365.70). Matched-week gap 106.80. Taylor scored 24 in the semifinal and 11.8 in the final. Jacobs moved onward next day without a start for Thommy. Both packages offered serious preseason capital; Tony got the trophy."
+    },
+    {
+      "id": "738428315181928448",
+      "date": "2021-08-31",
+      "title": "Thommy strikes again",
+      "grades": {
+        "Birch": "A+",
+        "Thommy": "C+"
+      },
+      "index": 4,
+      "indexStatus": "candidate",
+      "confidence": "medium",
+      "context": [
+        "https://fantasyfootballcalculator.com/adp/half-ppr/12-team/all/2021"
+      ],
+      "text": "Birch acquired Jackson, Andrews and Jacobs (614.58 points); Thommy received Prescott, Fant and Gibson (409.52). Matched-week gap 179.22. Jacobs spent 28h 50m 32.260s with Thommy. Gibson later became Cooper. Birch earned the top seed; Thommy renovated his roster before Week 1, and Birch got the better furniture."
+    },
+    {
+      "id": "746234454665732096",
+      "date": "2021-09-22",
+      "title": "The five-running-back shuffle",
+      "grades": {
+        "Stew": "B",
+        "Kuhl": "C+"
+      },
+      "index": 4,
+      "indexStatus": "candidate",
+      "confidence": "medium",
+      "context": [
+        "https://www.cbssports.com/fantasy/football/news/fantasy-football-2021-week-3-trade-values-chart-and-rest-of-season-rankings-at-every-position/"
+      ],
+      "text": "Stew acquired Barkley and Drake (100.40); Kuhl received Edwards-Helaire, Hines and Ty'Son Williams (84.40). Matched-week gap 22.30. Drake and Ty'Son were released October 6 and Hines November 21. Barkley was still a premium RB in the September 21 market chart; the eventual return was modest. Five running backs, considerably less magic."
+    },
+    {
+      "id": "748312121284149248",
+      "date": "2021-09-27",
+      "title": "Evans wins the quarterback exchange",
+      "grades": {
+        "Evans": "A",
+        "Kuhl": "C-"
+      },
+      "index": 4,
+      "indexStatus": "candidate",
+      "confidence": "medium",
+      "context": [
+        "https://www.cbssports.com/fantasy/football/news/fantasy-football-2021-week-3-trade-values-chart-and-rest-of-season-rankings-at-every-position/"
+      ],
+      "text": "Evans received Rodgers and Allen (391.50); Kuhl acquired Mahomes, Fournette and Aiyuk (231.40). Matched-week gap 155.94. Rodgers and Allen supplied 40.62 in Evans' semifinal and 25.48 in the final. Fournette never started for Kuhl and was flipped to Stover. Mahomes was highly valued before the trade. Evans got the stronger direct return; the downstream deal must not be counted twice."
+    },
+    {
+      "id": "748585137259884544",
+      "date": "2021-09-28",
+      "title": "Five-dollar insurance policy",
+      "grades": {
+        "Stilly": "A-",
+        "Mitch": "C"
+      },
+      "index": 2,
+      "indexStatus": "candidate",
+      "confidence": "medium",
+      "context": [
+        "https://www.packers.com/news/packers-vikings-week-11-injury-report-nov-19-2021"
+      ],
+      "text": "Stilly paid $5 FAAB for AJ Dillon as Aaron Jones insurance (manager-confirmed rationale). Dillon returned 54.40 in five starts, 47.30 paired. Jones was ruled out Week 11 and Dillon started. Mitch's realized incremental FAAB value is unknown; no specific claim is attributed to the $5. An inexpensive policy that paid out."
+    },
+    {
+      "id": "751165345997402112",
+      "date": "2021-10-05",
+      "title": "Mixon's championship payday",
+      "grades": {
+        "Tony": "A",
+        "Koble": "D+"
+      },
+      "index": 4,
+      "indexStatus": "tentative_market_context_not_fully_verified",
+      "confidence": "medium",
+      "context": [
+        "https://www.jaguars.com/news/o-zone-late-night-jets-26-jaguars-21"
+      ],
+      "text": "Tony acquired Mixon (193.10); Koble received Moss and Robinson (137.60). Matched-week gap 19.60. Mixon scored 29.5 in the final; Robinson scored 1 before an Achilles injury. Substituting Robinson for Mixon gives Tony 109.78 versus Evans 133.98 with all other scores fixed. A conditional title-changing swap, not proof of an alternate season. Koble received meaningful production, but the championship-week contrast was brutal."
+    },
+    {
+      "id": "751504917667168256",
+      "date": "2021-10-07",
+      "title": "Stover cashes in on Fournette",
+      "grades": {
+        "Stover": "A",
+        "Kuhl": "C-"
+      },
+      "index": 3,
+      "indexStatus": "candidate",
+      "confidence": "medium",
+      "context": [
+        "https://www.cbssports.com/fantasy/football/news/fantasy-football-2021-week-5-trade-values-chart-and-rest-of-season-rankings-at-every-position/"
+      ],
+      "text": "Stover received Fournette (183.80 in 10 starts); Kuhl acquired Smith (80.30 in 9). Matched-week gap 121.00. Fournette delivered 40.60 against Kuhl in Week 12 and 22.20 in the quarterfinal. Kuhl had acquired Fournette from Evans nine days earlier without starting him. Contemporary chart valued the two similarly. Stover got the better realized starter return."
+    },
+    {
+      "id": "754017147822415872",
+      "date": "2021-10-13",
+      "title": "Hunt for a running back",
+      "grades": {
+        "Tony": "A",
+        "Stilly": "D-"
+      },
+      "index": 4,
+      "indexStatus": "candidate",
+      "confidence": "medium",
+      "context": [
+        "https://www.rotostreetjournal.com/2021/10/12/nfl-week-6-fantasy-football-trade-value-chart-2021-risers-fallers-injury-notes/",
+        "https://www.clevelandbrowns.com/news/browns-activate-rb-kareem-hunt-and-t-jack-conklin-make-other-roster-moves"
+      ],
+      "text": "Stilly received Hunt (12.10 in 2 starts); Tony received Lamb (120.80 in 9). Matched-week gap 92.00. Hunt suffered a calf injury October 17 and went on IR October 19, after the trade. Lamb contributed 8.40 in the final. Both were valuable assets beforehand; the outcome was ugly, not proof that the decision was irrational."
+    },
+    {
+      "id": "754024908207583232",
+      "date": "2021-10-13",
+      "title": "Cooper for Gibson: almost a wash",
+      "grades": {
+        "Stew": "B",
+        "Thommy": "B-"
+      },
+      "index": 3,
+      "indexStatus": "tentative_market_context_not_fully_verified",
+      "confidence": "medium",
+      "context": [
+        "https://www.rotostreetjournal.com/2021/10/12/nfl-week-6-fantasy-football-trade-value-chart-2021-risers-fallers-injury-notes/"
+      ],
+      "text": "Thommy acquired Cooper (80.50); Stew acquired Gibson (81.70), eight starts each. Matched-week gap 19.20. Gibson arrived via Thommy's August 31 blockbuster. The raw totals differ by 1.20; a modest advantage for Stew, not a robbery."
+    },
+    {
+      "id": "759191673220775936",
+      "date": "2021-10-27",
+      "title": "The Pitts–Kittle paradox",
+      "grades": {
+        "Tony": "B+",
+        "Kuhl": "B"
+      },
+      "index": 4,
+      "indexStatus": "tentative_market_context_not_fully_verified",
+      "confidence": "medium",
+      "context": [
+        "https://www.pff.com/news/fantasy-football-week-8-trade-value-chart-2021",
+        "https://www.cbssports.com/fantasy/football/news/fantasy-football-2021-week-8-trade-values-chart-and-rest-of-season-rankings-at-every-position/"
+      ],
+      "text": "Tony acquired Pitts (65.30); Kuhl received Kittle and Landry (118.40). Matched-week gap 31.60 for Kuhl. Pitts scored 13.20 in Tony's 4.30-point championship win. Substituting Kittle's 3.10 gives 128.18 versus Evans 133.98. Kuhl won cumulative production, Tony got critical championship-week points. Both deserve credit."
+    }
+  ],
+  "limitations": [
+    "All grades and stars are candidates. Market evidence for Mixon transaction date and selected player-specific chart entries still requires closer review; subsequent injury news is not contemporaneous market evidence.",
+    "No keeper value in 2021. Matched-week boundary eligibility not fully certified. FAAB fungible, no full bench data, controlled swaps conditional. No production edits."
+  ]
+}
