@@ -1,0 +1,163 @@
+{
+  "season": 2020,
+  "status": "INDEPENDENT_PROVIDER_RECOUNT",
+  "source": "Fresh original Sleeper matchups weeks 1–17 via Flaim; all 17 retrieved",
+  "scope": "Through week16, separately report actual paired matchups and unpaired starts; week17 excluded from both totals",
+  "rows": [
+    {
+      "manager": "Evans",
+      "player": "Ronald Jones",
+      "total": 82.4,
+      "starts": 6,
+      "pairedTotal": 82.4,
+      "pairedStarts": 6
+    },
+    {
+      "manager": "Evans",
+      "player": "Nyheim Hines",
+      "total": 9.5,
+      "starts": 2,
+      "pairedTotal": 9.5,
+      "pairedStarts": 2
+    },
+    {
+      "manager": "Stew",
+      "player": "AJ Green",
+      "total": 0,
+      "starts": 0,
+      "pairedTotal": 0,
+      "pairedStarts": 0
+    },
+    {
+      "manager": "Stilly",
+      "player": "DeSean Jackson",
+      "total": 0,
+      "starts": 0,
+      "pairedTotal": 0,
+      "pairedStarts": 0
+    },
+    {
+      "manager": "Stilly",
+      "player": "Travis Kelce",
+      "total": 217.06,
+      "starts": 12,
+      "pairedTotal": 197.76,
+      "pairedStarts": 11
+    },
+    {
+      "manager": "Stilly",
+      "player": "Marquise Brown",
+      "total": 73.1,
+      "starts": 8,
+      "pairedTotal": 62.6,
+      "pairedStarts": 7
+    },
+    {
+      "manager": "Thommy",
+      "player": "Allen Robinson",
+      "total": 170.3,
+      "starts": 12,
+      "pairedTotal": 155,
+      "pairedStarts": 11
+    },
+    {
+      "manager": "Thommy",
+      "player": "Tyler Higbee",
+      "total": 5.7,
+      "starts": 2,
+      "pairedTotal": 5.7,
+      "pairedStarts": 2
+    },
+    {
+      "manager": "Thommy",
+      "player": "D'Andre Swift",
+      "total": 90.4,
+      "starts": 7,
+      "pairedTotal": 83.4,
+      "pairedStarts": 6
+    },
+    {
+      "manager": "Stilly",
+      "player": "Lamar Jackson",
+      "total": 207.8,
+      "starts": 9,
+      "pairedTotal": 186.48,
+      "pairedStarts": 8
+    },
+    {
+      "manager": "Stilly",
+      "player": "JK Dobbins",
+      "total": 84.7,
+      "starts": 7,
+      "pairedTotal": 71,
+      "pairedStarts": 6
+    },
+    {
+      "manager": "Tony",
+      "player": "Kyler Murray",
+      "total": 225.02,
+      "starts": 9,
+      "pairedTotal": 225.02,
+      "pairedStarts": 9
+    },
+    {
+      "manager": "Stilly",
+      "player": "George Kittle",
+      "total": 11.2,
+      "starts": 1,
+      "pairedTotal": 0,
+      "pairedStarts": 0
+    },
+    {
+      "manager": "Stew",
+      "player": "Michael Thomas",
+      "total": 60.7,
+      "starts": 6,
+      "pairedTotal": 60.7,
+      "pairedStarts": 6
+    },
+    {
+      "manager": "Stover",
+      "player": "DJ Moore",
+      "total": 71.2,
+      "starts": 6,
+      "pairedTotal": 71.2,
+      "pairedStarts": 6
+    },
+    {
+      "manager": "Stover",
+      "player": "Clyde Edwards-Helaire",
+      "total": 55.9,
+      "starts": 7,
+      "pairedTotal": 55.9,
+      "pairedStarts": 7
+    }
+  ],
+  "thomas_discrepancy": {
+    "legacy": 45,
+    "observed": 127.1,
+    "week9": 13.7,
+    "remaining": 68.4,
+    "explanation": "Not explained by unpaired lineups; all receiving starts paired. Original calculation provenance unresolved."
+  },
+  "counterfactuals": [
+    {
+      "week": 11,
+      "trade": "Jackson",
+      "actual": {
+        "Stilly": 94.7,
+        "Tony": 83.06
+      },
+      "qbOnly": {
+        "Stilly": 98.42,
+        "Tony": 79.34
+      },
+      "status": "Winner unchanged; Dobbins remains Stilly."
+    }
+  ],
+  "limitations": [
+    "Pairing status distinguishes scoring from matchup impact but does not establish eligibility for weekly prizes.",
+    "No final grades, no production changes.",
+    "Independent kickoff and injury verification pending."
+  ]
+}
