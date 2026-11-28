@@ -1,0 +1,1024 @@
+{
+  "status": "PROVISIONAL_PAIRED_STARTER_RETURN_NOT_FINAL_GRADE",
+  "sources": [
+    {
+      "year": 2021,
+      "file": "2021-independent-paired-recount-and-title-sensitivity.json",
+      "sha": "28370e1fb8f17e0ab05ff8940e7bc5db29b46a71"
+    },
+    {
+      "year": 2022,
+      "file": "2022-paired-scoring-recount.json",
+      "sha": "07ed01b15b05d139e18106db7ea0e548177acdb4"
+    },
+    {
+      "year": 2023,
+      "file": "2023-paired-scoring-recount.json",
+      "sha": "648b055c1a9f89621cf52b946501943cd8d4e5a7"
+    },
+    {
+      "year": 2024,
+      "file": "2024-fresh-full-season-paired-recount.json",
+      "sha": "e7ea36d84281c6efcf2a16fecce839de82f22e24"
+    },
+    {
+      "year": 2025,
+      "file": "2025-paired-scoring-recount.json",
+      "sha": "a16afea2ad2faac89c72c332528fda94ecf1d1c5"
+    },
+    {
+      "year": 2020,
+      "sha": "fe8cafa98f6031b813625ed7dafb1edc54857d1d"
+    }
+  ],
+  "rows": [
+    {
+      "year": 2021,
+      "trade": "Taylor-Hill",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 353.8
+        },
+        {
+          "manager": "Tony",
+          "points": 442
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Jackson-Prescott",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 379.22
+        },
+        {
+          "manager": "Birch",
+          "points": 582.9
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Barkley",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 97.1
+        },
+        {
+          "manager": "Kuhl",
+          "points": 74.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Rodgers",
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 391.5
+        },
+        {
+          "manager": "Kuhl",
+          "points": 210.08
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Dillon",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 47.3
+        },
+        {
+          "manager": "Mitch",
+          "points": 0
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Mixon",
+      "sides": [
+        {
+          "manager": "Koble",
+          "points": 136.6
+        },
+        {
+          "manager": "Tony",
+          "points": 185.3
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Fournette",
+      "sides": [
+        {
+          "manager": "Stover",
+          "points": 183.8
+        },
+        {
+          "manager": "Kuhl",
+          "points": 62.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Hunt",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 12.1
+        },
+        {
+          "manager": "Tony",
+          "points": 109.7
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Cooper",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 62.5
+        },
+        {
+          "manager": "Stew",
+          "points": 81.7
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2021,
+      "trade": "Pitts",
+      "sides": [
+        {
+          "manager": "Tony",
+          "points": 56.7
+        },
+        {
+          "manager": "Kuhl",
+          "points": 115.3
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2022,
+      "trade": "Taylor",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 107.9
+        },
+        {
+          "manager": "Mitch",
+          "points": 321.4
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2022,
+      "trade": "Jefferson",
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 240.8
+        },
+        {
+          "manager": "Stew",
+          "points": 243.76
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2022,
+      "trade": "Fournette",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 100.6
+        },
+        {
+          "manager": "Tony",
+          "points": 21.4
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2022,
+      "trade": "Kamara",
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 200.6
+        },
+        {
+          "manager": "Tony",
+          "points": 166.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2022,
+      "trade": "Six-player",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 316.66
+        },
+        {
+          "manager": "Thommy",
+          "points": 377.7
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2022,
+      "trade": "Chase",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 47.6
+        },
+        {
+          "manager": "Birch",
+          "points": 67.4
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Lamb–Etienne",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 136.6
+        },
+        {
+          "manager": "Kuhl",
+          "points": 350.2
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Lamb–Pollard",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 84.8
+        },
+        {
+          "manager": "Birch",
+          "points": 216.6
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Henry/Evans–Kupp",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 287.08
+        },
+        {
+          "manager": "Tony",
+          "points": 67.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Nine-player",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 181.5
+        },
+        {
+          "manager": "Thommy",
+          "points": 193
+        },
+        {
+          "manager": "Stew",
+          "points": 95.4
+        }
+      ],
+      "kind": "multilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Mixon–Addison",
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 106.3
+        },
+        {
+          "manager": "Stew",
+          "points": 52.2
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Jefferson/Jacobs–Davis",
+      "sides": [
+        {
+          "manager": "Mitch",
+          "points": 80.2
+        },
+        {
+          "manager": "Stew",
+          "points": 22
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Hall–Etienne/Cooper",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 93.7
+        },
+        {
+          "manager": "Tony",
+          "points": 92.4
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2023,
+      "trade": "Chase–Lockett",
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 12.8
+        },
+        {
+          "manager": "Kuhl",
+          "points": 27.6
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1139340571111256064",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 10.5
+        },
+        {
+          "manager": "Kuhl",
+          "points": 93.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1140082401968836608",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 161.5
+        },
+        {
+          "manager": "Stover",
+          "points": 119.2
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1141777905656143872",
+      "sides": [
+        {
+          "manager": "JMid",
+          "points": 227
+        },
+        {
+          "manager": "Stew",
+          "points": 192.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1144362000575840256",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 453.4
+        },
+        {
+          "manager": "Thommy",
+          "points": 238.1
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1146946436173623296",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 21.6
+        },
+        {
+          "manager": "Stew",
+          "points": 40.3
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1146947320588861440",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 154.4
+        },
+        {
+          "manager": "Thommy",
+          "points": 157.06
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1152708228883660800",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 106.3
+        },
+        {
+          "manager": "Tony",
+          "points": 225.5
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2024,
+      "trade": "1159892809005076480",
+      "sides": [
+        {
+          "manager": "Mitch",
+          "points": 4.4
+        },
+        {
+          "manager": "Kuhl",
+          "points": 39.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Henry–Collins",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 81.4
+        },
+        {
+          "manager": "Kuhl",
+          "points": 171.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Henderson–Jones/Charbonnet",
+      "sides": [
+        {
+          "manager": "JMid",
+          "points": 53
+        },
+        {
+          "manager": "Stew",
+          "points": 130.8
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Chase–Gibbs",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 271.2
+        },
+        {
+          "manager": "Stew",
+          "points": 357.3
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Addison–Evans",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 39.8
+        },
+        {
+          "manager": "Stover",
+          "points": 0
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Johnston–Tuten",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 64.5
+        },
+        {
+          "manager": "Birch",
+          "points": 0
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Three-team",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 213.14
+        },
+        {
+          "manager": "JMid",
+          "points": 61.3
+        },
+        {
+          "manager": "Thommy",
+          "points": 107
+        }
+      ],
+      "kind": "multilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Thomas–Diggs",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 0
+        },
+        {
+          "manager": "Stover",
+          "points": 22.1
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2025,
+      "trade": "Henry return",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 119.6
+        },
+        {
+          "manager": "Kuhl",
+          "points": 109.6
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2020,
+      "trade": "Jones–Green",
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 91.9
+        },
+        {
+          "manager": "Stew",
+          "points": 0
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2020,
+      "trade": "Kelce package",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 260.36
+        },
+        {
+          "manager": "Thommy",
+          "points": 244.1
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2020,
+      "trade": "Jackson–Murray",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 257.48
+        },
+        {
+          "manager": "Tony",
+          "points": 225.02
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2020,
+      "trade": "Kittle–FAAB",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 0
+        },
+        {
+          "manager": "Stew",
+          "points": 0
+        }
+      ],
+      "kind": "bilateral"
+    },
+    {
+      "year": 2020,
+      "trade": "Thomas–Moore/CEH",
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 60.7
+        },
+        {
+          "manager": "Stover",
+          "points": 127.1
+        }
+      ],
+      "kind": "bilateral"
+    }
+  ],
+  "ranking": [
+    {
+      "manager": "Evans",
+      "n": 6,
+      "w": 4,
+      "l": 2,
+      "t": 0,
+      "received": 1043.9,
+      "opponent": 700.44,
+      "plusMinus": 343.46
+    },
+    {
+      "manager": "Birch",
+      "n": 4,
+      "w": 3,
+      "l": 1,
+      "t": 0,
+      "received": 866.9,
+      "opponent": 576.12,
+      "plusMinus": 290.78
+    },
+    {
+      "manager": "Mitch",
+      "n": 4,
+      "w": 2,
+      "l": 2,
+      "t": 0,
+      "received": 406,
+      "opponent": 217,
+      "plusMinus": 189
+    },
+    {
+      "manager": "Kuhl",
+      "n": 10,
+      "w": 6,
+      "l": 4,
+      "t": 0,
+      "received": 1255.78,
+      "opponent": 1094.4,
+      "plusMinus": 161.38
+    },
+    {
+      "manager": "Stover",
+      "n": 5,
+      "w": 3,
+      "l": 2,
+      "t": 0,
+      "received": 452.2,
+      "opponent": 324.8,
+      "plusMinus": 127.4
+    },
+    {
+      "manager": "Stilly",
+      "n": 12,
+      "w": 5,
+      "l": 6,
+      "t": 1,
+      "received": 2167.88,
+      "opponent": 2120.28,
+      "plusMinus": 47.6
+    },
+    {
+      "manager": "JMid",
+      "n": 2,
+      "w": 1,
+      "l": 1,
+      "t": 0,
+      "received": 280,
+      "opponent": 323.6,
+      "plusMinus": -43.6
+    },
+    {
+      "manager": "Koble",
+      "n": 1,
+      "w": 0,
+      "l": 1,
+      "t": 0,
+      "received": 136.6,
+      "opponent": 185.3,
+      "plusMinus": -48.7
+    },
+    {
+      "manager": "Tony",
+      "n": 10,
+      "w": 4,
+      "l": 6,
+      "t": 0,
+      "received": 1592.62,
+      "opponent": 1663.56,
+      "plusMinus": -70.94
+    },
+    {
+      "manager": "Stew",
+      "n": 20,
+      "w": 10,
+      "l": 9,
+      "t": 1,
+      "received": 2068.36,
+      "opponent": 2483.6,
+      "plusMinus": -415.24
+    },
+    {
+      "manager": "Thommy",
+      "n": 12,
+      "w": 4,
+      "l": 8,
+      "t": 0,
+      "received": 2091.28,
+      "opponent": 2672.42,
+      "plusMinus": -581.14
+    }
+  ],
+  "pairRanking": [
+    {
+      "a": "Thommy",
+      "b": "Tony",
+      "n": 3,
+      "aPoints": 560.7,
+      "bPoints": 688.9,
+      "aPlusMinus": -128.2
+    },
+    {
+      "a": "Birch",
+      "b": "Thommy",
+      "n": 1,
+      "aPoints": 582.9,
+      "bPoints": 379.22,
+      "aPlusMinus": 203.68
+    },
+    {
+      "a": "Kuhl",
+      "b": "Stew",
+      "n": 4,
+      "aPoints": 706.4,
+      "bPoints": 434.7,
+      "aPlusMinus": 271.7
+    },
+    {
+      "a": "Evans",
+      "b": "Kuhl",
+      "n": 2,
+      "aPoints": 404.3,
+      "bPoints": 237.68,
+      "aPlusMinus": 166.62
+    },
+    {
+      "a": "Mitch",
+      "b": "Stilly",
+      "n": 2,
+      "aPoints": 321.4,
+      "bPoints": 155.2,
+      "aPlusMinus": 166.2
+    },
+    {
+      "a": "Koble",
+      "b": "Tony",
+      "n": 1,
+      "aPoints": 136.6,
+      "bPoints": 185.3,
+      "aPlusMinus": -48.7
+    },
+    {
+      "a": "Kuhl",
+      "b": "Stover",
+      "n": 1,
+      "aPoints": 62.8,
+      "bPoints": 183.8,
+      "aPlusMinus": -121
+    },
+    {
+      "a": "Stilly",
+      "b": "Tony",
+      "n": 3,
+      "aPoints": 556.66,
+      "bPoints": 402.52,
+      "aPlusMinus": 154.14
+    },
+    {
+      "a": "Stew",
+      "b": "Thommy",
+      "n": 2,
+      "aPoints": 122,
+      "bPoints": 84.1,
+      "aPlusMinus": 37.9
+    },
+    {
+      "a": "Kuhl",
+      "b": "Tony",
+      "n": 1,
+      "aPoints": 115.3,
+      "bPoints": 56.7,
+      "aPlusMinus": 58.6
+    },
+    {
+      "a": "Evans",
+      "b": "Stew",
+      "n": 3,
+      "aPoints": 439,
+      "bPoints": 295.96,
+      "aPlusMinus": 143.04
+    },
+    {
+      "a": "Evans",
+      "b": "Tony",
+      "n": 1,
+      "aPoints": 200.6,
+      "bPoints": 166.8,
+      "aPlusMinus": 33.8
+    },
+    {
+      "a": "Stilly",
+      "b": "Thommy",
+      "n": 4,
+      "aPoints": 1184.82,
+      "bPoints": 1016.96,
+      "aPlusMinus": 167.86
+    },
+    {
+      "a": "Birch",
+      "b": "Stew",
+      "n": 3,
+      "aPoints": 284,
+      "bPoints": 196.9,
+      "aPlusMinus": 87.1
+    },
+    {
+      "a": "Mitch",
+      "b": "Stew",
+      "n": 1,
+      "aPoints": 80.2,
+      "bPoints": 22,
+      "aPlusMinus": 58.2
+    },
+    {
+      "a": "Stew",
+      "b": "Tony",
+      "n": 1,
+      "aPoints": 93.7,
+      "bPoints": 92.4,
+      "aPlusMinus": 1.3
+    },
+    {
+      "a": "Kuhl",
+      "b": "Thommy",
+      "n": 1,
+      "aPoints": 93.8,
+      "bPoints": 10.5,
+      "aPlusMinus": 83.3
+    },
+    {
+      "a": "Stew",
+      "b": "Stover",
+      "n": 2,
+      "aPoints": 222.2,
+      "bPoints": 246.3,
+      "aPlusMinus": -24.1
+    },
+    {
+      "a": "JMid",
+      "b": "Stew",
+      "n": 2,
+      "aPoints": 280,
+      "bPoints": 323.6,
+      "aPlusMinus": -43.6
+    },
+    {
+      "a": "Kuhl",
+      "b": "Mitch",
+      "n": 1,
+      "aPoints": 39.8,
+      "bPoints": 4.4,
+      "aPlusMinus": 35.4
+    },
+    {
+      "a": "Stew",
+      "b": "Stilly",
+      "n": 2,
+      "aPoints": 357.3,
+      "bPoints": 271.2,
+      "aPlusMinus": 86.1
+    },
+    {
+      "a": "Stover",
+      "b": "Thommy",
+      "n": 1,
+      "aPoints": 0,
+      "bPoints": 39.8,
+      "aPlusMinus": -39.8
+    },
+    {
+      "a": "Stilly",
+      "b": "Stover",
+      "n": 1,
+      "aPoints": 0,
+      "bPoints": 22.1,
+      "aPlusMinus": -22.1
+    }
+  ],
+  "limitations": [
+    "Paired means each roster had a recorded fantasy opponent, not necessarily identical weeks for both receiving managers. Not matched-week or replacement-value analysis.",
+    "Inherited historical recount values; independent kickoff evidence and ownership attribution must be certified before publication.",
+    "Three-manager transactions excluded from bilateral +/-; FAAB-only transactions excluded, mixed player/FAAB transactions include only observed points.",
+    "2026 excluded from completed-season ledger.",
+    "No keeper, position or championship premium; no production changes."
+  ]
+}
