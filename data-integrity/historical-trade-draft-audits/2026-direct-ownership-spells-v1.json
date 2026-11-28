@@ -1,0 +1,400 @@
+{
+  "season": 2026,
+  "asOf": "2026-11-28",
+  "source": "Original completed Sleeper transactions weeks 1–12",
+  "status": "TRANSACTION_OWNERSHIP_RECOUNT_PROVISIONAL",
+  "spells": [
+    {
+      "trade": "1399889389147979776",
+      "roster": "1",
+      "player": "MarShawn Lloyd",
+      "playerId": "11581",
+      "from": "2026-08-31",
+      "fromUTC": "2026-08-31T00:00:46.345Z",
+      "end": {
+        "id": "1412201682380546048",
+        "date": "2026-10-03",
+        "utc": "2026-10-03T20:00:27.820Z",
+        "type": "add"
+      },
+      "reacq": [
+        {
+          "id": "1413607491866005504",
+          "date": "2026-10-07",
+          "type": "add"
+        }
+      ]
+    },
+    {
+      "trade": "1399889389147979776",
+      "roster": "3",
+      "player": "Jonathon Brooks",
+      "playerId": "11583",
+      "from": "2026-08-31",
+      "fromUTC": "2026-08-31T00:00:46.345Z",
+      "end": {
+        "id": "1408538021938073600",
+        "date": "2026-09-23",
+        "utc": "2026-09-23T17:22:23.102Z",
+        "type": "add"
+      },
+      "reacq": [
+        {
+          "id": "1421256669370777600",
+          "date": "2026-10-28",
+          "type": "add"
+        }
+      ]
+    },
+    {
+      "trade": "1400522174271340544",
+      "roster": "4",
+      "player": "Ladd McConkey",
+      "playerId": "11635",
+      "from": "2026-09-01",
+      "fromUTC": "2026-09-01T14:40:15.700Z",
+      "end": {
+        "id": "1411009536306733056",
+        "date": "2026-09-30",
+        "utc": "2026-09-30T13:13:55.083Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1400522174271340544",
+      "roster": "5",
+      "player": "Emeka Egbuka",
+      "playerId": "12514",
+      "from": "2026-09-01",
+      "fromUTC": "2026-09-01T14:40:15.700Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1405999320708268032",
+      "roster": "3",
+      "player": "Quinshon Judkins",
+      "playerId": "12512",
+      "from": "2026-09-16",
+      "fromUTC": "2026-09-16T18:50:48.836Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1405999320708268032",
+      "roster": "8",
+      "player": "Trevor Lawrence",
+      "playerId": "7523",
+      "from": "2026-09-16",
+      "fromUTC": "2026-09-16T18:50:48.836Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1411009536306733056",
+      "roster": "4",
+      "player": "Christian Watson",
+      "playerId": "8167",
+      "from": "2026-09-30",
+      "fromUTC": "2026-09-30T13:13:55.083Z",
+      "end": {
+        "id": "1411012593170010112",
+        "date": "2026-09-30",
+        "utc": "2026-09-30T13:24:01.323Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1411009536306733056",
+      "roster": "4",
+      "player": "Drake Maye",
+      "playerId": "11564",
+      "from": "2026-09-30",
+      "fromUTC": "2026-09-30T13:13:55.083Z",
+      "end": {
+        "id": "1427488044335788032",
+        "date": "2026-11-15",
+        "utc": "2026-11-15T01:34:22.308Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1411009536306733056",
+      "roster": "9",
+      "player": "Jalen Hurts",
+      "playerId": "6904",
+      "from": "2026-09-30",
+      "fromUTC": "2026-09-30T13:13:55.083Z",
+      "end": {
+        "id": "1418218903905091584",
+        "date": "2026-10-20",
+        "utc": "2026-10-20T10:30:45.226Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1411009536306733056",
+      "roster": "9",
+      "player": "Ladd McConkey",
+      "playerId": "11635",
+      "from": "2026-09-30",
+      "fromUTC": "2026-09-30T13:13:55.083Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1411012593170010112",
+      "roster": "2",
+      "player": "J.K. Dobbins",
+      "playerId": "6806",
+      "from": "2026-09-30",
+      "fromUTC": "2026-09-30T13:24:01.323Z",
+      "end": {
+        "id": "1428842096835436544",
+        "date": "2026-11-18",
+        "utc": "2026-11-18T18:05:42.541Z",
+        "type": "waiver"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1411012593170010112",
+      "roster": "2",
+      "player": "Christian Watson",
+      "playerId": "8167",
+      "from": "2026-09-30",
+      "fromUTC": "2026-09-30T13:24:01.323Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1411012593170010112",
+      "roster": "4",
+      "player": "Jeremiyah Love",
+      "playerId": "13287",
+      "from": "2026-09-30",
+      "fromUTC": "2026-09-30T13:24:01.323Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1413584172332654592",
+      "roster": "1",
+      "player": "Ja'Marr Chase",
+      "playerId": "7564",
+      "from": "2026-10-07",
+      "fromUTC": "2026-10-07T16:34:57.874Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1413584172332654592",
+      "roster": "1",
+      "player": "Devaughn Vele",
+      "playerId": "11834",
+      "from": "2026-10-07",
+      "fromUTC": "2026-10-07T16:34:57.874Z",
+      "end": {
+        "id": "1425876888785522688",
+        "date": "2026-11-10",
+        "utc": "2026-11-10T13:40:51.099Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1413584172332654592",
+      "roster": "2",
+      "player": "Davante Adams",
+      "playerId": "2133",
+      "from": "2026-10-07",
+      "fromUTC": "2026-10-07T16:34:57.874Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1413584172332654592",
+      "roster": "2",
+      "player": "George Kittle",
+      "playerId": "4217",
+      "from": "2026-10-07",
+      "fromUTC": "2026-10-07T16:34:57.874Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1413584172332654592",
+      "roster": "2",
+      "player": "Breece Hall",
+      "playerId": "8155",
+      "from": "2026-10-07",
+      "fromUTC": "2026-10-07T16:34:57.874Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1414340723225976832",
+      "roster": "3",
+      "player": "Deebo Samuel Sr.",
+      "playerId": "5872",
+      "from": "2026-10-09",
+      "fromUTC": "2026-10-09T17:43:25.762Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1414340723225976832",
+      "roster": "10",
+      "player": "Minnesota Vikings",
+      "playerId": "MIN",
+      "from": "2026-10-09",
+      "fromUTC": "2026-10-09T17:43:25.762Z",
+      "end": {
+        "id": "1423772735787606016",
+        "date": "2026-11-04",
+        "utc": "2026-11-04T18:19:41.932Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1424524291990450196",
+      "roster": "4",
+      "player": "Adonai Mitchell",
+      "playerId": "11625",
+      "from": "2026-11-06",
+      "fromUTC": "2026-11-06T20:07:08.259Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1424524291990450196",
+      "roster": "6",
+      "player": "Minnesota Vikings",
+      "playerId": "MIN",
+      "from": "2026-11-06",
+      "fromUTC": "2026-11-06T20:07:08.259Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1427488044335788032",
+      "roster": "4",
+      "player": "Nico Collins",
+      "playerId": "7569",
+      "from": "2026-11-15",
+      "fromUTC": "2026-11-15T01:34:22.308Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1427488044335788032",
+      "roster": "9",
+      "player": "Drake Maye",
+      "playerId": "11564",
+      "from": "2026-11-15",
+      "fromUTC": "2026-11-15T01:34:22.308Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428829144581406720",
+      "roster": "2",
+      "player": "Garrett Wilson",
+      "playerId": "8146",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T17:17:23.705Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428829144581406720",
+      "roster": "2",
+      "player": "Emmett Johnson",
+      "playerId": "13337",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T17:17:23.705Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428829144581406720",
+      "roster": "4",
+      "player": "Kenneth Walker III",
+      "playerId": "8151",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T17:17:23.705Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428878310045151232",
+      "roster": "6",
+      "player": "Justin Jefferson",
+      "playerId": "6794",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T21:02:56.825Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428878310045151232",
+      "roster": "7",
+      "player": "Jonathan Taylor",
+      "playerId": "6813",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T21:02:56.825Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428887570439245824",
+      "roster": "1",
+      "player": "James Cook III",
+      "playerId": "8138",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T23:24:25.316Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428887570439245824",
+      "roster": "10",
+      "player": "Amon-Ra St. Brown",
+      "playerId": "7547",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T23:24:25.316Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428927046507069440",
+      "roster": "4",
+      "player": "Matthew Golden",
+      "playerId": "12501",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T23:44:41.136Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1428927046507069440",
+      "roster": "8",
+      "player": "Chase Brown",
+      "playerId": "9224",
+      "from": "2026-11-18",
+      "fromUTC": "2026-11-18T23:44:41.136Z",
+      "end": null,
+      "reacq": []
+    }
+  ],
+  "limitations": [
+    "Inventory closed per commissioner; ownership can still change through waivers.",
+    "End null means no subsequent departure found within retrieved weeks; not proof of offseason retention.",
+    "Kickoff eligibility separately required."
+  ]
+}
