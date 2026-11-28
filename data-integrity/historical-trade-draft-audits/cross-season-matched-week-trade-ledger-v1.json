@@ -1,0 +1,927 @@
+{
+  "status": "PROVISIONAL_MATCHED_WEEK_COMPARISON",
+  "sources": [
+    {
+      "year": 2020,
+      "sha": "5a51099b92e3e6e24ba073e25ac6f5b4a6b57c41",
+      "transactions": 5
+    },
+    {
+      "year": 2021,
+      "sha": "ad45b8dc12b6a0b1a321f111c4b0a549b4dd7dbe",
+      "transactions": 10
+    },
+    {
+      "year": 2022,
+      "sha": "f54e58de1f3b54c6546cc4784237b73e3d63ca5b",
+      "transactions": 6
+    },
+    {
+      "year": 2023,
+      "sha": "703dd272d67ba22cc756b0149e02a2136cfc9071",
+      "transactions": 8
+    },
+    {
+      "year": 2024,
+      "sha": "cfb1dd2414ba969793119dadf478d213b9a645b5",
+      "transactions": 8
+    },
+    {
+      "year": 2025,
+      "sha": "6011e44fe0eb1882795b10e0423fcd6763de90a1",
+      "transactions": 8
+    },
+    {
+      "year": 2026,
+      "sha": "0e0cb8ca0cc850e99ff478ed853ececfe72e6b9a",
+      "transactions": 13
+    }
+  ],
+  "historical": {
+    "ranking": [
+      {
+        "manager": "Evans",
+        "w": 4,
+        "l": 2,
+        "t": 0,
+        "received": 993.12,
+        "opponent": 698.44,
+        "plusMinus": 294.68
+      },
+      {
+        "manager": "Birch",
+        "w": 3,
+        "l": 1,
+        "t": 0,
+        "received": 833.5,
+        "opponent": 567.18,
+        "plusMinus": 266.32
+      },
+      {
+        "manager": "Mitch",
+        "w": 2,
+        "l": 2,
+        "t": 0,
+        "received": 389.2,
+        "opponent": 217,
+        "plusMinus": 172.2
+      },
+      {
+        "manager": "Kuhl",
+        "w": 6,
+        "l": 4,
+        "t": 0,
+        "received": 1215.58,
+        "opponent": 1055.72,
+        "plusMinus": 159.86
+      },
+      {
+        "manager": "Stover",
+        "w": 3,
+        "l": 2,
+        "t": 0,
+        "received": 438.8,
+        "opponent": 305.6,
+        "plusMinus": 133.2
+      },
+      {
+        "manager": "Stilly",
+        "w": 5,
+        "l": 6,
+        "t": 1,
+        "received": 2090.68,
+        "opponent": 2103.48,
+        "plusMinus": -12.8
+      },
+      {
+        "manager": "Koble",
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "received": 136.2,
+        "opponent": 155.8,
+        "plusMinus": -19.6
+      },
+      {
+        "manager": "JMid",
+        "w": 1,
+        "l": 1,
+        "t": 0,
+        "received": 265.3,
+        "opponent": 323.6,
+        "plusMinus": -58.3
+      },
+      {
+        "manager": "Tony",
+        "w": 4,
+        "l": 6,
+        "t": 0,
+        "received": 1489.02,
+        "opponent": 1552.36,
+        "plusMinus": -63.34
+      },
+      {
+        "manager": "Stew",
+        "w": 10,
+        "l": 9,
+        "t": 1,
+        "received": 2044.86,
+        "opponent": 2396,
+        "plusMinus": -351.14
+      },
+      {
+        "manager": "Thommy",
+        "w": 4,
+        "l": 8,
+        "t": 0,
+        "received": 2033.54,
+        "opponent": 2554.62,
+        "plusMinus": -521.08
+      }
+    ],
+    "pairs": [
+      {
+        "a": "Stilly",
+        "b": "Thommy",
+        "aPoints": 1127.12,
+        "bPoints": 1016.96,
+        "n": 4,
+        "aPlusMinus": 110.16
+      },
+      {
+        "a": "Evans",
+        "b": "Stew",
+        "aPoints": 413.7,
+        "bPoints": 293.96,
+        "n": 3,
+        "aPlusMinus": 119.74
+      },
+      {
+        "a": "Stilly",
+        "b": "Tony",
+        "aPoints": 537.16,
+        "bPoints": 394.12,
+        "n": 3,
+        "aPlusMinus": 143.04
+      },
+      {
+        "a": "Stew",
+        "b": "Stilly",
+        "aPoints": 357.3,
+        "bPoints": 271.2,
+        "n": 2,
+        "aPlusMinus": 86.1
+      },
+      {
+        "a": "Stew",
+        "b": "Stover",
+        "aPoints": 203,
+        "bPoints": 232.9,
+        "n": 2,
+        "aPlusMinus": -29.9
+      },
+      {
+        "a": "Birch",
+        "b": "Thommy",
+        "aPoints": 549.5,
+        "bPoints": 370.28,
+        "n": 1,
+        "aPlusMinus": 179.22
+      },
+      {
+        "a": "Thommy",
+        "b": "Tony",
+        "aPoints": 511.9,
+        "bPoints": 662.2,
+        "n": 3,
+        "aPlusMinus": -150.3
+      },
+      {
+        "a": "Mitch",
+        "b": "Stilly",
+        "aPoints": 313,
+        "bPoints": 155.2,
+        "n": 2,
+        "aPlusMinus": 157.8
+      },
+      {
+        "a": "Evans",
+        "b": "Kuhl",
+        "aPoints": 378.82,
+        "bPoints": 237.68,
+        "n": 2,
+        "aPlusMinus": 141.14
+      },
+      {
+        "a": "Koble",
+        "b": "Tony",
+        "aPoints": 136.2,
+        "bPoints": 155.8,
+        "n": 1,
+        "aPlusMinus": -19.6
+      },
+      {
+        "a": "Kuhl",
+        "b": "Stover",
+        "aPoints": 62.8,
+        "bPoints": 183.8,
+        "n": 1,
+        "aPlusMinus": -121
+      },
+      {
+        "a": "Stew",
+        "b": "Thommy",
+        "aPoints": 122,
+        "bPoints": 84.1,
+        "n": 2,
+        "aPlusMinus": 37.9
+      },
+      {
+        "a": "Kuhl",
+        "b": "Tony",
+        "aPoints": 75.1,
+        "bPoints": 43.5,
+        "n": 1,
+        "aPlusMinus": 31.6
+      },
+      {
+        "a": "Kuhl",
+        "b": "Stew",
+        "aPoints": 706.4,
+        "bPoints": 434.7,
+        "n": 4,
+        "aPlusMinus": 271.7
+      },
+      {
+        "a": "Evans",
+        "b": "Tony",
+        "aPoints": 200.6,
+        "bPoints": 166.8,
+        "n": 1,
+        "aPlusMinus": 33.8
+      },
+      {
+        "a": "Birch",
+        "b": "Stew",
+        "aPoints": 284,
+        "bPoints": 196.9,
+        "n": 3,
+        "aPlusMinus": 87.1
+      },
+      {
+        "a": "Stew",
+        "b": "Tony",
+        "aPoints": 91.4,
+        "bPoints": 66.6,
+        "n": 1,
+        "aPlusMinus": 24.8
+      },
+      {
+        "a": "Mitch",
+        "b": "Stew",
+        "aPoints": 71.8,
+        "bPoints": 22,
+        "n": 1,
+        "aPlusMinus": 49.8
+      },
+      {
+        "a": "Kuhl",
+        "b": "Thommy",
+        "aPoints": 93.8,
+        "bPoints": 10.5,
+        "n": 1,
+        "aPlusMinus": 83.3
+      },
+      {
+        "a": "JMid",
+        "b": "Stew",
+        "aPoints": 265.3,
+        "bPoints": 323.6,
+        "n": 2,
+        "aPlusMinus": -58.3
+      },
+      {
+        "a": "Kuhl",
+        "b": "Mitch",
+        "aPoints": 39.8,
+        "bPoints": 4.4,
+        "n": 1,
+        "aPlusMinus": 35.4
+      },
+      {
+        "a": "Stover",
+        "b": "Thommy",
+        "aPoints": 0,
+        "bPoints": 39.8,
+        "n": 1,
+        "aPlusMinus": -39.8
+      },
+      {
+        "a": "Stilly",
+        "b": "Stover",
+        "aPoints": 0,
+        "bPoints": 22.1,
+        "n": 1,
+        "aPlusMinus": -22.1
+      }
+    ],
+    "multi": [
+      {
+        "year": 2023,
+        "id": "1028057686711058432",
+        "totals": [
+          {
+            "manager": "Stilly",
+            "points": 169
+          },
+          {
+            "manager": "Thommy",
+            "points": 193
+          },
+          {
+            "manager": "Stew",
+            "points": 95.4
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "id": "1294402688213057536",
+        "totals": [
+          {
+            "manager": "Stilly",
+            "points": 213.14
+          },
+          {
+            "manager": "JMid",
+            "points": 61.3
+          },
+          {
+            "manager": "Thommy",
+            "points": 97.7
+          }
+        ]
+      }
+    ]
+  },
+  "current": {
+    "ranking": [
+      {
+        "manager": "JMid",
+        "w": 3,
+        "l": 0,
+        "t": 0,
+        "received": 269.7,
+        "opponent": 136.9,
+        "plusMinus": 132.8
+      },
+      {
+        "manager": "Stover",
+        "w": 2,
+        "l": 0,
+        "t": 0,
+        "received": 135.36,
+        "opponent": 82.4,
+        "plusMinus": 52.96
+      },
+      {
+        "manager": "Scott",
+        "w": 1,
+        "l": 0,
+        "t": 0,
+        "received": 59.9,
+        "opponent": 30.3,
+        "plusMinus": 29.6
+      },
+      {
+        "manager": "Stilly",
+        "w": 2,
+        "l": 1,
+        "t": 0,
+        "received": 153.9,
+        "opponent": 143.9,
+        "plusMinus": 10
+      },
+      {
+        "manager": "Mitch",
+        "w": 1,
+        "l": 1,
+        "t": 0,
+        "received": 10.2,
+        "opponent": 8.7,
+        "plusMinus": 1.5
+      },
+      {
+        "manager": "Birch",
+        "w": 1,
+        "l": 1,
+        "t": 0,
+        "received": 44.2,
+        "opponent": 47.8,
+        "plusMinus": -3.6
+      },
+      {
+        "manager": "Tony",
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "received": 4.7,
+        "opponent": 10.2,
+        "plusMinus": -5.5
+      },
+      {
+        "manager": "Thommy",
+        "w": 0,
+        "l": 3,
+        "t": 0,
+        "received": 114,
+        "opponent": 172.56,
+        "plusMinus": -58.56
+      },
+      {
+        "manager": "Stew",
+        "w": 3,
+        "l": 4,
+        "t": 0,
+        "received": 185.62,
+        "opponent": 259.34,
+        "plusMinus": -73.72
+      },
+      {
+        "manager": "Kuhl",
+        "w": 0,
+        "l": 2,
+        "t": 0,
+        "received": 55.34,
+        "opponent": 140.82,
+        "plusMinus": -85.48
+      }
+    ],
+    "pairs": [
+      {
+        "a": "Scott",
+        "b": "Stew",
+        "aPoints": 59.9,
+        "bPoints": 30.3,
+        "n": 1,
+        "aPlusMinus": 29.6
+      },
+      {
+        "a": "Stilly",
+        "b": "Thommy",
+        "aPoints": 11.3,
+        "bPoints": 0,
+        "n": 1,
+        "aPlusMinus": 11.3
+      },
+      {
+        "a": "Stover",
+        "b": "Thommy",
+        "aPoints": 129.26,
+        "bPoints": 82.4,
+        "n": 1,
+        "aPlusMinus": 46.86
+      },
+      {
+        "a": "JMid",
+        "b": "Stew",
+        "aPoints": 138,
+        "bPoints": 10.5,
+        "n": 2,
+        "aPlusMinus": 127.5
+      },
+      {
+        "a": "Kuhl",
+        "b": "Stew",
+        "aPoints": 55.34,
+        "bPoints": 140.82,
+        "n": 2,
+        "aPlusMinus": -85.48
+      },
+      {
+        "a": "Birch",
+        "b": "Thommy",
+        "aPoints": 32,
+        "bPoints": 31.6,
+        "n": 1,
+        "aPlusMinus": 0.4
+      },
+      {
+        "a": "JMid",
+        "b": "Stilly",
+        "aPoints": 131.7,
+        "bPoints": 126.4,
+        "n": 1,
+        "aPlusMinus": 5.3
+      },
+      {
+        "a": "Mitch",
+        "b": "Stew",
+        "aPoints": 0,
+        "bPoints": 4,
+        "n": 1,
+        "aPlusMinus": -4
+      },
+      {
+        "a": "Stew",
+        "b": "Stover",
+        "aPoints": 0,
+        "bPoints": 6.1,
+        "n": 1,
+        "aPlusMinus": -6.1
+      },
+      {
+        "a": "Birch",
+        "b": "Stilly",
+        "aPoints": 12.2,
+        "bPoints": 16.2,
+        "n": 1,
+        "aPlusMinus": -4
+      },
+      {
+        "a": "Mitch",
+        "b": "Tony",
+        "aPoints": 10.2,
+        "bPoints": 4.7,
+        "n": 1,
+        "aPlusMinus": 5.5
+      }
+    ],
+    "multi": []
+  },
+  "combined": {
+    "ranking": [
+      {
+        "manager": "Evans",
+        "w": 4,
+        "l": 2,
+        "t": 0,
+        "received": 993.12,
+        "opponent": 698.44,
+        "plusMinus": 294.68
+      },
+      {
+        "manager": "Birch",
+        "w": 4,
+        "l": 2,
+        "t": 0,
+        "received": 877.7,
+        "opponent": 614.98,
+        "plusMinus": 262.72
+      },
+      {
+        "manager": "Stover",
+        "w": 5,
+        "l": 2,
+        "t": 0,
+        "received": 574.16,
+        "opponent": 388,
+        "plusMinus": 186.16
+      },
+      {
+        "manager": "Mitch",
+        "w": 3,
+        "l": 3,
+        "t": 0,
+        "received": 399.4,
+        "opponent": 225.7,
+        "plusMinus": 173.7
+      },
+      {
+        "manager": "JMid",
+        "w": 4,
+        "l": 1,
+        "t": 0,
+        "received": 535,
+        "opponent": 460.5,
+        "plusMinus": 74.5
+      },
+      {
+        "manager": "Kuhl",
+        "w": 6,
+        "l": 6,
+        "t": 0,
+        "received": 1270.92,
+        "opponent": 1196.54,
+        "plusMinus": 74.38
+      },
+      {
+        "manager": "Scott",
+        "w": 1,
+        "l": 0,
+        "t": 0,
+        "received": 59.9,
+        "opponent": 30.3,
+        "plusMinus": 29.6
+      },
+      {
+        "manager": "Stilly",
+        "w": 7,
+        "l": 7,
+        "t": 1,
+        "received": 2244.58,
+        "opponent": 2247.38,
+        "plusMinus": -2.8
+      },
+      {
+        "manager": "Koble",
+        "w": 0,
+        "l": 1,
+        "t": 0,
+        "received": 136.2,
+        "opponent": 155.8,
+        "plusMinus": -19.6
+      },
+      {
+        "manager": "Tony",
+        "w": 4,
+        "l": 7,
+        "t": 0,
+        "received": 1493.72,
+        "opponent": 1562.56,
+        "plusMinus": -68.84
+      },
+      {
+        "manager": "Stew",
+        "w": 13,
+        "l": 13,
+        "t": 1,
+        "received": 2230.48,
+        "opponent": 2655.34,
+        "plusMinus": -424.86
+      },
+      {
+        "manager": "Thommy",
+        "w": 4,
+        "l": 11,
+        "t": 0,
+        "received": 2147.54,
+        "opponent": 2727.18,
+        "plusMinus": -579.64
+      }
+    ],
+    "pairs": [
+      {
+        "a": "Stilly",
+        "b": "Thommy",
+        "aPoints": 1138.42,
+        "bPoints": 1016.96,
+        "n": 5,
+        "aPlusMinus": 121.46
+      },
+      {
+        "a": "Evans",
+        "b": "Stew",
+        "aPoints": 413.7,
+        "bPoints": 293.96,
+        "n": 3,
+        "aPlusMinus": 119.74
+      },
+      {
+        "a": "Stilly",
+        "b": "Tony",
+        "aPoints": 537.16,
+        "bPoints": 394.12,
+        "n": 3,
+        "aPlusMinus": 143.04
+      },
+      {
+        "a": "Stew",
+        "b": "Stilly",
+        "aPoints": 357.3,
+        "bPoints": 271.2,
+        "n": 2,
+        "aPlusMinus": 86.1
+      },
+      {
+        "a": "Stew",
+        "b": "Stover",
+        "aPoints": 203,
+        "bPoints": 239,
+        "n": 3,
+        "aPlusMinus": -36
+      },
+      {
+        "a": "Birch",
+        "b": "Thommy",
+        "aPoints": 581.5,
+        "bPoints": 401.88,
+        "n": 2,
+        "aPlusMinus": 179.62
+      },
+      {
+        "a": "Thommy",
+        "b": "Tony",
+        "aPoints": 511.9,
+        "bPoints": 662.2,
+        "n": 3,
+        "aPlusMinus": -150.3
+      },
+      {
+        "a": "Mitch",
+        "b": "Stilly",
+        "aPoints": 313,
+        "bPoints": 155.2,
+        "n": 2,
+        "aPlusMinus": 157.8
+      },
+      {
+        "a": "Evans",
+        "b": "Kuhl",
+        "aPoints": 378.82,
+        "bPoints": 237.68,
+        "n": 2,
+        "aPlusMinus": 141.14
+      },
+      {
+        "a": "Koble",
+        "b": "Tony",
+        "aPoints": 136.2,
+        "bPoints": 155.8,
+        "n": 1,
+        "aPlusMinus": -19.6
+      },
+      {
+        "a": "Kuhl",
+        "b": "Stover",
+        "aPoints": 62.8,
+        "bPoints": 183.8,
+        "n": 1,
+        "aPlusMinus": -121
+      },
+      {
+        "a": "Stew",
+        "b": "Thommy",
+        "aPoints": 122,
+        "bPoints": 84.1,
+        "n": 2,
+        "aPlusMinus": 37.9
+      },
+      {
+        "a": "Kuhl",
+        "b": "Tony",
+        "aPoints": 75.1,
+        "bPoints": 43.5,
+        "n": 1,
+        "aPlusMinus": 31.6
+      },
+      {
+        "a": "Kuhl",
+        "b": "Stew",
+        "aPoints": 761.74,
+        "bPoints": 575.52,
+        "n": 6,
+        "aPlusMinus": 186.22
+      },
+      {
+        "a": "Evans",
+        "b": "Tony",
+        "aPoints": 200.6,
+        "bPoints": 166.8,
+        "n": 1,
+        "aPlusMinus": 33.8
+      },
+      {
+        "a": "Birch",
+        "b": "Stew",
+        "aPoints": 284,
+        "bPoints": 196.9,
+        "n": 3,
+        "aPlusMinus": 87.1
+      },
+      {
+        "a": "Stew",
+        "b": "Tony",
+        "aPoints": 91.4,
+        "bPoints": 66.6,
+        "n": 1,
+        "aPlusMinus": 24.8
+      },
+      {
+        "a": "Mitch",
+        "b": "Stew",
+        "aPoints": 71.8,
+        "bPoints": 26,
+        "n": 2,
+        "aPlusMinus": 45.8
+      },
+      {
+        "a": "Kuhl",
+        "b": "Thommy",
+        "aPoints": 93.8,
+        "bPoints": 10.5,
+        "n": 1,
+        "aPlusMinus": 83.3
+      },
+      {
+        "a": "JMid",
+        "b": "Stew",
+        "aPoints": 403.3,
+        "bPoints": 334.1,
+        "n": 4,
+        "aPlusMinus": 69.2
+      },
+      {
+        "a": "Kuhl",
+        "b": "Mitch",
+        "aPoints": 39.8,
+        "bPoints": 4.4,
+        "n": 1,
+        "aPlusMinus": 35.4
+      },
+      {
+        "a": "Stover",
+        "b": "Thommy",
+        "aPoints": 129.26,
+        "bPoints": 122.2,
+        "n": 2,
+        "aPlusMinus": 7.06
+      },
+      {
+        "a": "Stilly",
+        "b": "Stover",
+        "aPoints": 0,
+        "bPoints": 22.1,
+        "n": 1,
+        "aPlusMinus": -22.1
+      },
+      {
+        "a": "Scott",
+        "b": "Stew",
+        "aPoints": 59.9,
+        "bPoints": 30.3,
+        "n": 1,
+        "aPlusMinus": 29.6
+      },
+      {
+        "a": "JMid",
+        "b": "Stilly",
+        "aPoints": 131.7,
+        "bPoints": 126.4,
+        "n": 1,
+        "aPlusMinus": 5.3
+      },
+      {
+        "a": "Birch",
+        "b": "Stilly",
+        "aPoints": 12.2,
+        "bPoints": 16.2,
+        "n": 1,
+        "aPlusMinus": -4
+      },
+      {
+        "a": "Mitch",
+        "b": "Tony",
+        "aPoints": 10.2,
+        "bPoints": 4.7,
+        "n": 1,
+        "aPlusMinus": 5.5
+      }
+    ],
+    "multi": [
+      {
+        "year": 2023,
+        "id": "1028057686711058432",
+        "totals": [
+          {
+            "manager": "Stilly",
+            "points": 169
+          },
+          {
+            "manager": "Thommy",
+            "points": 193
+          },
+          {
+            "manager": "Stew",
+            "points": 95.4
+          }
+        ]
+      },
+      {
+        "year": 2025,
+        "id": "1294402688213057536",
+        "totals": [
+          {
+            "manager": "Stilly",
+            "points": 213.14
+          },
+          {
+            "manager": "JMid",
+            "points": 61.3
+          },
+          {
+            "manager": "Thommy",
+            "points": 97.7
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Approximate week boundaries, pending exact kickoff eligibility.",
+    "Acquired starter points only, not replacement value.",
+    "No FAAB valuation, no keeper premium, multi-manager trades separated.",
+    "2026 through week 11 only.",
+    "No production changes."
+  ]
+}
