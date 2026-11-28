@@ -1,0 +1,79 @@
+{
+  "version": "1.0-research",
+  "status": "PROPOSED_CERTIFICATION_STANDARD",
+  "scope": "2020–2026 Sleeper completed trades",
+  "inventory": {
+    "2020": 8,
+    "2021": 10,
+    "2022": 6,
+    "2023": 8,
+    "2024": 8,
+    "2025": 8,
+    "2026": 13,
+    "total": 61,
+    "faabOnly": 3,
+    "playerTransactions": 58
+  },
+  "rules": {
+    "identity": "Roster-season owner mapping; Evans for 2020–23 roster2, Koble roster5; JMid and Scott only after replacement. Raw IDs preserved.",
+    "transaction": "Original completed transaction ID unique; retain all sides, player IDs, FAAB and nominal picks. FAAB-only transactions retained separately from player trade rankings pending commissioner approval.",
+    "ownership": "Direct receiving ownership spell ends at drop or onward trade. Reacquisition is new spell. Trade trees separately trace downstream assets without double counting.",
+    "timing": "Include transaction-week starts only when ownership and independent kickoff evidence establish eligibility. Record actual timestamps in UTC and local display dates separately. No unsupported citations.",
+    "scoring": "Preserve recorded starter points, paired points, regular, championship bracket, consolation, bye and other unpaired production separately. Zero-point recorded starts count as starts. Missing bench data is unknown, not zero.",
+    "seasonWindows": "2020–21 regular W1–13, championship W14–16, W17 separate. 2022–25 regular W1–14, playoffs W15–17 subject to verified bracket. 2026 inventory closed per commissioner; scoring as of latest finalized week.",
+    "picks": "All historically traded draft picks voided, zero realized value; preserve nominal terms; no hypothetical keeper costs treated as facts.",
+    "keepers": "Explicit provider keeper designation or independently corroborated commissioner rule and selection needed. Missing marker unknown. Future eligibility separate from actual selection.",
+    "impact": "Sensitive victory when acquired points >= margin; report overlaps; replacement to tie equals acquired points minus margin. Controlled substitutions require position eligibility and explicit held-fixed assumptions; no causal championship claim from sensitivity alone.",
+    "grading": "No final grades for ongoing 2026; A+–F retrospective grades per manager, separate contemporaneous blockbuster scale 1–5. Final certification before production.",
+    "editorial": "Factual claims source-backed; no invented quotes/motives; cheeky league-specific tone, medical events treated respectfully."
+  },
+  "sourceCheckpoints": [
+    [
+      "2020",
+      "382847ff6753208bea40f995a3487b159de378fb"
+    ],
+    [
+      "2021",
+      "28370e1fb8f17e0ab05ff8940e7bc5db29b46a71"
+    ],
+    [
+      "2022",
+      "8f4796a52db94223ad9919ec0111d10a1d781ba2"
+    ],
+    [
+      "2023",
+      "8400cc5ff32a4dbc9e2788d9dcb6b86801572993"
+    ],
+    [
+      "2024",
+      "fe816d48d0b6efd11353d2cd6935e385567438ff"
+    ],
+    [
+      "2025",
+      "d4811e6d3c60cf3ba4418c6d346c5f25b53177be"
+    ],
+    [
+      "2026",
+      "4f15425645b54ff50b01a8529ff91a3a80ff30a8"
+    ]
+  ],
+  "gates": [
+    "Original transaction coverage",
+    "All sides reconciled",
+    "Ownership spell verified",
+    "Kickoff eligibility verified",
+    "Recorded and paired starter recount independently verified",
+    "Bracket classification verified",
+    "Keeper evidence or explicitly unknown",
+    "Counterfactual limitations documented",
+    "Editorial fact check",
+    "No unresolved discrepancies promoted"
+  ],
+  "blockers": [
+    "2024 regular independent recount incomplete",
+    "2022–25 paired splits pending",
+    "Kickoff and injury sources need actual independent retrieval; previous unsupported source assertions not accepted",
+    "2020 Thomas legacy discrepancy provenance unresolved",
+    "2026 final scoring pending"
+  ]
+}
