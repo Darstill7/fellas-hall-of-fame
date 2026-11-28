@@ -1,0 +1,312 @@
+{
+  "season": 2023,
+  "status": "PAIRED_PROVIDER_RECOUNT",
+  "source": "Fresh original matchups weeks1–17; inherited ownership windows; Nacua ID verified against original receipt",
+  "result": [
+    {
+      "trade": "Lamb–Etienne",
+      "sides": [
+        {
+          "r": 4,
+          "total": 136.6,
+          "starts": 8,
+          "regular": 136.6,
+          "paired": 136.6,
+          "pairedStarts": 8,
+          "unpaired": []
+        },
+        {
+          "r": 9,
+          "total": 415.9,
+          "starts": 29,
+          "regular": 268.1,
+          "paired": 350.2,
+          "pairedStarts": 26,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "9493",
+              "v": 17.2,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "9226",
+              "v": 22.7,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "4137",
+              "v": 25.8,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Lamb–Pollard",
+      "sides": [
+        {
+          "r": 4,
+          "total": 92.5,
+          "starts": 11,
+          "regular": 62.9,
+          "paired": 84.8,
+          "pairedStarts": 10,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "9488",
+              "v": 7.7,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 10,
+          "total": 251.3,
+          "starts": 11,
+          "regular": 178.3,
+          "paired": 216.6,
+          "pairedStarts": 10,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "6786",
+              "v": 34.7,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Henry/Evans–Kupp",
+      "sides": [
+        {
+          "r": 1,
+          "total": 287.08,
+          "starts": 20,
+          "regular": 212.7,
+          "paired": 287.08,
+          "pairedStarts": 20,
+          "unpaired": []
+        },
+        {
+          "r": 7,
+          "total": 89.9,
+          "starts": 9,
+          "regular": 49.2,
+          "paired": 67.8,
+          "pairedStarts": 8,
+          "unpaired": [
+            {
+              "w": 15,
+              "id": "4039",
+              "v": 22.1,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Nine-player",
+      "sides": [
+        {
+          "r": 1,
+          "total": 181.5,
+          "starts": 14,
+          "regular": 114,
+          "paired": 181.5,
+          "pairedStarts": 14,
+          "unpaired": []
+        },
+        {
+          "r": 3,
+          "total": 240.3,
+          "starts": 21,
+          "regular": 133.6,
+          "paired": 193,
+          "pairedStarts": 18,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "2133",
+              "v": 31.1,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "5967",
+              "v": 5.4,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "5248",
+              "v": 10.8,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 4,
+          "total": 106.1,
+          "starts": 10,
+          "regular": 89.3,
+          "paired": 95.4,
+          "pairedStarts": 9,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "1426",
+              "v": 10.7,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Mixon–Addison",
+      "sides": [
+        {
+          "r": 2,
+          "total": 123,
+          "starts": 8,
+          "regular": 84.7,
+          "paired": 106.3,
+          "pairedStarts": 7,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "4018",
+              "v": 16.7,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 4,
+          "total": 56.5,
+          "starts": 7,
+          "regular": 25.4,
+          "paired": 52.2,
+          "pairedStarts": 6,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "9756",
+              "v": 4.3,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Jefferson/Jacobs–Davis",
+      "sides": [
+        {
+          "r": 6,
+          "total": 80.2,
+          "starts": 7,
+          "regular": 36.8,
+          "paired": 80.2,
+          "pairedStarts": 7,
+          "unpaired": []
+        },
+        {
+          "r": 4,
+          "total": 25.1,
+          "starts": 5,
+          "regular": 0,
+          "paired": 22,
+          "pairedStarts": 4,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "6943",
+              "v": 3.1,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Hall–Etienne/Cooper",
+      "sides": [
+        {
+          "r": 4,
+          "total": 116.8,
+          "starts": 7,
+          "regular": 54.3,
+          "paired": 93.7,
+          "pairedStarts": 6,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "8155",
+              "v": 23.1,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 7,
+          "total": 100.3,
+          "starts": 10,
+          "regular": 62,
+          "paired": 92.4,
+          "pairedStarts": 9,
+          "unpaired": [
+            {
+              "w": 15,
+              "id": "7543",
+              "v": 7.9,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Chase–Lockett",
+      "sides": [
+        {
+          "r": 2,
+          "total": 18.4,
+          "starts": 4,
+          "regular": 4.4,
+          "paired": 12.8,
+          "pairedStarts": 3,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "7564",
+              "v": 5.6,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 9,
+          "total": 27.6,
+          "starts": 3,
+          "regular": 11.9,
+          "paired": 27.6,
+          "pairedStarts": 3,
+          "unpaired": []
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Kickoff verification pending",
+    "No production changes"
+  ]
+}
