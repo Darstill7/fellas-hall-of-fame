@@ -1,0 +1,312 @@
+{
+  "season": 2025,
+  "status": "PAIRED_PROVIDER_RECOUNT",
+  "source": "Fresh original matchups weeks1–17; inherited ownership windows",
+  "result": [
+    {
+      "trade": "Henry–Collins",
+      "sides": [
+        {
+          "r": 4,
+          "total": 81.4,
+          "starts": 7,
+          "regular": 81.4,
+          "paired": 81.4,
+          "pairedStarts": 7,
+          "prior": 81.4,
+          "unpaired": []
+        },
+        {
+          "r": 9,
+          "total": 179,
+          "starts": 13,
+          "regular": 140.9,
+          "paired": 171.8,
+          "pairedStarts": 12,
+          "prior": 179,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "7569",
+              "v": 7.2,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Henderson–Jones/Charbonnet",
+      "sides": [
+        {
+          "r": 2,
+          "total": 66.8,
+          "starts": 7,
+          "regular": 34.7,
+          "paired": 53,
+          "pairedStarts": 6,
+          "prior": 66.8,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "4199",
+              "v": 13.8,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 4,
+          "total": 139,
+          "starts": 11,
+          "regular": 98,
+          "paired": 130.8,
+          "pairedStarts": 10,
+          "prior": 139,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "12529",
+              "v": 8.2,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "sides": [
+        {
+          "r": 1,
+          "total": 111.2,
+          "starts": 6,
+          "regular": 111.2,
+          "paired": 111.2,
+          "pairedStarts": 6,
+          "prior": 111.2,
+          "unpaired": []
+        },
+        {
+          "r": 1,
+          "total": 187.6,
+          "starts": 11,
+          "regular": 116.6,
+          "paired": 160,
+          "pairedStarts": 10,
+          "prior": 187.6,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "9224",
+              "v": 27.6,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 4,
+          "total": 378.8,
+          "starts": 20,
+          "regular": 302.1,
+          "paired": 357.3,
+          "pairedStarts": 18,
+          "prior": 378.8,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "9221",
+              "v": 5.4,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "12489",
+              "v": 16.1,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Addison–Evans",
+      "sides": [
+        {
+          "r": 3,
+          "total": 39.8,
+          "starts": 4,
+          "regular": 39.8,
+          "paired": 39.8,
+          "pairedStarts": 4,
+          "prior": 39.8,
+          "unpaired": []
+        },
+        {
+          "r": 8,
+          "total": 0,
+          "starts": 1,
+          "regular": 0,
+          "paired": 0,
+          "pairedStarts": 1,
+          "prior": 0,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Johnston–Tuten",
+      "sides": [
+        {
+          "r": 4,
+          "total": 64.5,
+          "starts": 7,
+          "regular": 64.5,
+          "paired": 64.5,
+          "pairedStarts": 7,
+          "prior": 64.5,
+          "unpaired": []
+        },
+        {
+          "r": 10,
+          "total": 0,
+          "starts": 0,
+          "regular": 0,
+          "paired": 0,
+          "pairedStarts": 0,
+          "prior": 0,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Three-team",
+      "sides": [
+        {
+          "r": 1,
+          "total": 226.02,
+          "starts": 16,
+          "regular": 117.86,
+          "paired": 213.14,
+          "pairedStarts": 14,
+          "prior": 226.02,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "3163",
+              "v": 2.08,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "7547",
+              "v": 10.8,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 2,
+          "total": 82.8,
+          "starts": 6,
+          "regular": 27.7,
+          "paired": 61.3,
+          "pairedStarts": 5,
+          "prior": 82.8,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "7564",
+              "v": 21.5,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 3,
+          "total": 107,
+          "starts": 7,
+          "regular": 72.6,
+          "paired": 107,
+          "pairedStarts": 7,
+          "prior": 107,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Thomas–Diggs",
+      "sides": [
+        {
+          "r": 1,
+          "total": 0,
+          "starts": 0,
+          "regular": 0,
+          "paired": 0,
+          "pairedStarts": 0,
+          "prior": 0,
+          "unpaired": []
+        },
+        {
+          "r": 8,
+          "total": 22.1,
+          "starts": 3,
+          "regular": 22.1,
+          "paired": 22.1,
+          "pairedStarts": 3,
+          "prior": 22.1,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Henry return",
+      "sides": [
+        {
+          "r": 4,
+          "total": 132.1,
+          "starts": 14,
+          "regular": 77.2,
+          "paired": 119.6,
+          "pairedStarts": 12,
+          "prior": 132.1,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "8110",
+              "v": 7.1,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "8228",
+              "v": 5.4,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 9,
+          "total": 155.2,
+          "starts": 8,
+          "regular": 76.8,
+          "paired": 109.6,
+          "pairedStarts": 7,
+          "prior": 155.2,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "3198",
+              "v": 45.6,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Kickoff verification pending",
+    "No production changes"
+  ]
+}
