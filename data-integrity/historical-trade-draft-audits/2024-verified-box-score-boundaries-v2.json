@@ -1,0 +1,87 @@
+{
+  "season": 2024,
+  "status": "EXTERNAL_BOX_SCORE_BOUNDARY_VERIFIED",
+  "source": "Fresh original Sleeper transaction receipts and receiving-roster starters; public box score retrieval in this turn",
+  "cases": [
+    {
+      "id": "1140082401968836608",
+      "utc": "2024-09-12T22:16:24.394Z",
+      "week": 2,
+      "players": [
+        {
+          "id": "11632",
+          "name": "Malik Nabers",
+          "roster": 4,
+          "team": "NYG",
+          "gameDate": "2024-09-15",
+          "points": 23.7,
+          "source": "https://www.nfl.com/players/malik-nabers/stats/logs/2024/"
+        },
+        {
+          "id": "2133",
+          "name": "Davante Adams",
+          "roster": 8,
+          "team": "LV",
+          "gameDate": "2024-09-15",
+          "points": 21.5,
+          "source": "https://www.raiders.com/game-day/2024/reg-week2/raiders-at-ravens/box-score"
+        }
+      ]
+    },
+    {
+      "id": "1152708228883660800",
+      "utc": "2024-10-17T20:37:13.617Z",
+      "week": 7,
+      "players": [
+        {
+          "id": "1466",
+          "name": "Travis Kelce",
+          "roster": 3,
+          "team": "KC",
+          "gameDate": "2024-10-20",
+          "points": 3.7,
+          "source": "https://www.pro-football-reference.com/boxscores/202410200sfo.htm"
+        },
+        {
+          "id": "4098",
+          "name": "Kareem Hunt",
+          "roster": 7,
+          "team": "KC",
+          "gameDate": "2024-10-20",
+          "points": 21.3,
+          "source": "https://www.pro-football-reference.com/boxscores/202410200sfo.htm"
+        }
+      ]
+    },
+    {
+      "id": "1159892809005076480",
+      "utc": "2024-11-09T07:17:45.265Z",
+      "week": 10,
+      "players": [
+        {
+          "id": "2749",
+          "name": "Raheem Mostert",
+          "roster": 6,
+          "team": "MIA",
+          "gameDate": "2024-11-11",
+          "points": 4.4,
+          "source": "https://www.footballdb.com/games/boxscore/miami-dolphins-vs-los-angeles-rams-2024111101"
+        }
+      ]
+    }
+  ],
+  "noReceivingWeekStarts": [
+    "1139340571111256064",
+    "1141777905656143872",
+    "1144362000575840256",
+    "1146947320588861440",
+    "1146946436173623296"
+  ],
+  "total": 74.6,
+  "limitations": [
+    "All contributing game dates strictly after transactions; no exact kickoff time needed for these five starts.",
+    "Points already included in fresh recount; no double addition.",
+    "No production changes, no final grades.",
+    "Earlier unsupported source claims superseded for these cases."
+  ]
+}
