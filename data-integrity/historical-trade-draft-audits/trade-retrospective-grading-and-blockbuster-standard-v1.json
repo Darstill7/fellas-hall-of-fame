@@ -1,0 +1,182 @@
+{
+  "status": "PROPOSED_EDITORIAL_STANDARD_NOT_PRODUCTION",
+  "version": 1,
+  "retrospective": {
+    "weights": {
+      "realizedPlayerValue": 40,
+      "competitiveImpact": 25,
+      "opportunityCost": 20,
+      "assetManagement": 15
+    },
+    "method": "Evidence-guided editorial judgment, not mechanical score or forced zero sum. Each side assessed independently. Weights indicate relative importance; do not impute missing data or publish false precision.",
+    "anchors": {
+      "A+": "Exceptional return with multiple corroborated value dimensions or extraordinary decisive benefit",
+      "A": "Excellent realized value or major competitive benefit",
+      "B": "Clearly beneficial",
+      "C": "Mixed, modest or balanced",
+      "D": "Significant lost value or poor realized return",
+      "F": "Catastrophic realized outcome with little meaningful compensation"
+    },
+    "modifiers": "Use + and - where evidence supports distinction; no final grade for ongoing 2026.",
+    "rules": [
+      "Separate observed starter totals, matched-week comparisons and replacement-value claims; scoring gaps are not causal wins.",
+      "Championship sensitivity is not necessarily championship causation; controlled reversal explicitly conditional.",
+      "No keeper dimension before 2024 trade season; no assumption adoption known at 2024 transaction date.",
+      "Only confirmed keeper selection counts as realized carryover; draft slot does not independently prove surplus.",
+      "Voided historical picks retain nominal terms but zero realized value.",
+      "FAAB-only evaluate separately; avoid zero-point tie being presented as equal value.",
+      "Onward trade tree contextual credit only, do not double count points.",
+      "Missing data does not imply zero; explicitly identify evidence gaps."
+    ],
+    "confidence": {
+      "high": "Receipts, ownership, scored starts, material contextual facts and grading claims supported; no consequential unresolved evidence",
+      "medium": "Core evidence supported but material context or eligibility unresolved",
+      "low": "Incomplete core evidence; defer grade"
+    }
+  },
+  "blockbuster": {
+    "scale": [
+      {
+        "stars": 1,
+        "definition": "Administrative or marginal depth exchange"
+      },
+      {
+        "stars": 2,
+        "definition": "Ordinary roster adjustment or meaningful depth trade"
+      },
+      {
+        "stars": 3,
+        "definition": "Substantial starter exchange or meaningful multi-asset commitment"
+      },
+      {
+        "stars": 4,
+        "definition": "Major contemporaneous league-relevant starter or premium asset exchange"
+      },
+      {
+        "stars": 5,
+        "definition": "Exceptional contemporaneous significance, elite assets or unusually consequential multi-team construction"
+      }
+    ],
+    "criteria": [
+      "Contemporaneous player value and role",
+      "Magnitude of roster change",
+      "Contemporaneous standings and timing",
+      "Complexity and asset commitment"
+    ],
+    "rules": [
+      "No hindsight production, championship result or future keeper outcome in rating.",
+      "No automatic high rating for player count alone.",
+      "4–5 stars qualify for blockbuster leaderboard; tie-break number of five-star trades then share of eligible player trades.",
+      "FAAB-only excluded from player-trade denominator and blockbuster leaderboard.",
+      "Missing contemporaneous context means tentative or deferred index.",
+      "2026 may have contemporaneous index despite provisional returns."
+    ]
+  },
+  "calibration": [
+    {
+      "id": "751165345997402112",
+      "year": 2021,
+      "matched": [
+        [
+          "Tony",
+          155.8
+        ],
+        [
+          "Koble",
+          136.2
+        ]
+      ],
+      "candidate": [
+        [
+          "Tony",
+          "A"
+        ],
+        [
+          "Koble",
+          "D+"
+        ]
+      ],
+      "reason": "Mixon title-week controlled swap reverses outcome; other package return and injury context need verification."
+    },
+    {
+      "id": "759191673220775936",
+      "year": 2021,
+      "matched": [
+        [
+          "Tony",
+          43.5
+        ],
+        [
+          "Kuhl",
+          75.1
+        ]
+      ],
+      "candidate": [
+        [
+          "Tony",
+          "B+"
+        ],
+        [
+          "Kuhl",
+          "B"
+        ]
+      ],
+      "reason": "Pitts over Kittle controlled title-week swap changes winner; Kuhl has superior observed matched-week scoring. Both may benefit."
+    },
+    {
+      "id": "1012571602774532096",
+      "year": 2023,
+      "matched": [
+        [
+          "Stew",
+          136.6
+        ],
+        [
+          "Kuhl",
+          350.2
+        ]
+      ],
+      "candidate": [
+        [
+          "Stew",
+          "D-"
+        ],
+        [
+          "Kuhl",
+          "A+"
+        ]
+      ],
+      "reason": "Large direct scoring gap; onward trade tree and contemporaneous health/role evidence still need review."
+    },
+    {
+      "id": "1144362000575840256",
+      "year": 2024,
+      "matched": [
+        [
+          "Stilly",
+          420.5
+        ],
+        [
+          "Thommy",
+          238.1
+        ]
+      ],
+      "candidate": [
+        [
+          "Stilly",
+          "A"
+        ],
+        [
+          "Thommy",
+          "B+"
+        ]
+      ],
+      "reason": "Stilly strong scoring and playoff contribution; Thommy Higgins semifinal and realized keeper value. No causal title guarantee."
+    }
+  ],
+  "limitations": [
+    "Calibration candidates are not final grades; prior evidence kickoff source verification incomplete.",
+    "No contemporaneous blockbuster rating assigned without market/role evidence.",
+    "No production edits."
+  ]
+}
