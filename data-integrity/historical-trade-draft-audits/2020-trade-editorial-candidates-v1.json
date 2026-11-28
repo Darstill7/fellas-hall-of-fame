@@ -1,0 +1,120 @@
+{
+  "season": 2020,
+  "status": "EDITORIAL_CANDIDATES_NOT_FINAL",
+  "sources": {
+    "inventory": "382847ff6753208bea40f995a3487b159de378fb",
+    "paired": "fe8cafa98f6031b813625ed7dafb1edc54857d1d",
+    "matched": "5a51099b92e3e6e24ba073e25ac6f5b4a6b57c41",
+    "ownership": "3081e4317b7ab8dd9abc9f7d92083287574aa842",
+    "rubric": "143419329d08f15455b6c8b00b0dc5599e6c6b2a"
+  },
+  "articles": [
+    {
+      "id": "614536176472264704",
+      "title": "A dollar changes hands",
+      "date": "2020-09-23",
+      "text": "Tony sent Stilly $1 FAAB. The receipt establishes the transfer, not its purpose. The Sleeper trading era began with a remarkably low financial barrier to entry.",
+      "grades": null,
+      "index": null
+    },
+    {
+      "id": "614849640176623616",
+      "title": "Stew's A.J. Green experiment",
+      "date": "2020-09-24",
+      "text": "Evans received 91.90 points in eight starts from Ronald Jones and Nyheim Hines. Green never started during Stew's original ownership, which ended October 14. His later 2.90 points belong to a separate reacquisition. Stew acquired an elaborate way to free up a roster spot.",
+      "grades": {
+        "Evans": "A-",
+        "Stew": "F"
+      },
+      "index": 3,
+      "confidence": "medium",
+      "context": [
+        "https://www.fantasypros.com/2020/09/fantasy-football-buy-sell-hold-picks-week-3-2020/",
+        "https://www.fantasypros.com/2020/09/week-3-fantasy-football-trade-chart-2020/"
+      ]
+    },
+    {
+      "id": "616864423201554432",
+      "title": "The original six-player blockbuster",
+      "date": "2020-09-30",
+      "text": "Stilly received Kelce, Brown and Jackson; Thommy received Robinson, Swift and Higbee. Their direct starts totaled 290.16 and 266.40 respectively, with a matched-week difference of just 16.26. Sometimes two competent adults make a reasonable trade.",
+      "grades": {
+        "Stilly": "A-",
+        "Thommy": "B+"
+      },
+      "index": 4,
+      "confidence": "medium",
+      "context": [
+        "https://www.fantasypros.com/2020/09/week-4-fantasy-football-trade-chart-2020/"
+      ]
+    },
+    {
+      "id": "622492390107738112",
+      "title": "Two quarterbacks and a bonus running back",
+      "date": "2020-10-15",
+      "text": "Stilly received Lamar Jackson and J.K. Dobbins, while Tony received Kyler Murray. Matched-week returns were 257.48 versus 225.02. Tony got productive quarterback play; Dobbins gave Stilly an extra source of scoring. Both quarterbacks were highly valued in contemporary one-QB rankings.",
+      "grades": {
+        "Stilly": "B+",
+        "Tony": "B"
+      },
+      "index": 4,
+      "confidence": "medium",
+      "context": [
+        "https://www.fantasypros.com/2020/10/week-6-fantasy-football-trade-chart-2020/"
+      ]
+    },
+    {
+      "id": "625902992721264640",
+      "title": "The 41-second dollar",
+      "date": "2020-10-25 UTC (Oct 24 ET)",
+      "text": "Stew sent Stilly $1 FAAB, then received it back 40.969 seconds later. No net transfer across the two receipts. Purpose unknown.",
+      "grades": null,
+      "index": null
+    },
+    {
+      "id": "625903284296683520",
+      "title": "The dollar returns",
+      "date": "2020-10-25 UTC (Oct 24 ET)",
+      "text": "The reverse $1 FAAB receipt closes the 40.969-second round trip. Retain both receipts; no invented motive.",
+      "grades": null,
+      "index": null
+    },
+    {
+      "id": "629416763662086144",
+      "title": "Five bucks for a broken foot",
+      "date": "2020-11-03",
+      "text": "Stilly paid Stew $5 FAAB for George Kittle after news of his foot fracture had become public. Kittle returned for one 11.20-point recorded start through Week 16, in an unpaired lineup. Neither side recorded paired starter points from the exchange; FAAB value is not established.",
+      "grades": {
+        "Stilly": "C",
+        "Stew": "C"
+      },
+      "index": 2,
+      "confidence": "medium",
+      "context": [
+        "https://abcnews.com/Sports/sources-san-francisco-49ers-qb-jimmy-garoppolo-te/story?id=73979242",
+        "https://www.49ers.com/news/jimmy-garoppolo-george-kittle-49ers-injuries-mostert-sherman-bosa"
+      ]
+    },
+    {
+      "id": "629818920752209920",
+      "title": "Stover buys two starters for one",
+      "date": "2020-11-04",
+      "text": "Stover received DJ Moore and Clyde Edwards-Helaire for Michael Thomas. The paired return was 127.10 versus 60.70; matched-week margin 60.20. Edwards-Helaire scored 11.60 in a 2.12-point quarterfinal victory. The contemporary market still valued Thomas highly, so this was not a foregone conclusion.",
+      "grades": {
+        "Stover": "A-",
+        "Stew": "D+"
+      },
+      "index": 4,
+      "confidence": "medium",
+      "context": [
+        "https://www.fantasypros.com/2020/11/week-9-fantasy-football-trade-chart-2020/",
+        "https://www.cbssports.com/fantasy/football/news/fantasy-football-week-9-trade-values-chart-lets-make-a-deal/"
+      ]
+    }
+  ],
+  "limitations": [
+    "All grades and star ratings are editorial candidates, not final. FAAB-only records ungraded. Mixed FAAB value unquantified.",
+    "Exact kickoff certification incomplete. Legacy Thomas trade discrepancy unresolved.",
+    "Contemporary market context not a complete roster-fit review. No keeper value in 2020. No production edits."
+  ]
+}
