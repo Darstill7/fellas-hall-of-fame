@@ -1,0 +1,3509 @@
+{
+  "status": "VERIFIED_ACQUISITION_RECORDS",
+  "scope": "2020–2026 as of 2026-11-28; acquisition-based records only, no ESPN coverage",
+  "coverage": [
+    [
+      2020,
+      "3081e4317b7ab8dd9abc9f7d92083287574aa842",
+      16
+    ],
+    [
+      2021,
+      "001d2af68b1711b09700104cde8438db31cfdd97",
+      35
+    ],
+    [
+      2022,
+      "037ebce7cf8e3ab351d270b2373b2f36d0f62d14",
+      24
+    ],
+    [
+      2023,
+      "b2d5d3156caf66f1f455c190ffac1c581fdff7d7",
+      31
+    ],
+    [
+      2024,
+      "fb6f01dc1f0230f0cbd4a949deb2d4cd510845c9",
+      25
+    ],
+    [
+      2025,
+      "395f1b4714d32972eaa3e11c6110340aaff932ae",
+      24
+    ],
+    [
+      2026,
+      "e18e4dfb08e031a377f0c0f2146ae7b6e8bcb4bd",
+      33
+    ]
+  ],
+  "totalAcquisitions": 188,
+  "uniqueAssetIds": 121,
+  "playerTrades": 58,
+  "managers": [
+    {
+      "manager": "Stew",
+      "acquisitions": 36,
+      "tradeAcquisitionCount": 27,
+      "departures": 12,
+      "onward": 10,
+      "released": 2,
+      "reacquired": 1
+    },
+    {
+      "manager": "Stilly",
+      "acquisitions": 31,
+      "tradeAcquisitionCount": 17,
+      "departures": 5,
+      "onward": 1,
+      "released": 4,
+      "reacquired": 1
+    },
+    {
+      "manager": "Thommy",
+      "acquisitions": 31,
+      "tradeAcquisitionCount": 17,
+      "departures": 10,
+      "onward": 5,
+      "released": 5,
+      "reacquired": 1
+    },
+    {
+      "manager": "Kuhl",
+      "acquisitions": 21,
+      "tradeAcquisitionCount": 12,
+      "departures": 7,
+      "onward": 1,
+      "released": 6,
+      "reacquired": 0
+    },
+    {
+      "manager": "Tony",
+      "acquisitions": 17,
+      "tradeAcquisitionCount": 11,
+      "departures": 4,
+      "onward": 1,
+      "released": 3,
+      "reacquired": 0
+    },
+    {
+      "manager": "JMid",
+      "acquisitions": 12,
+      "tradeAcquisitionCount": 6,
+      "departures": 2,
+      "onward": 0,
+      "released": 2,
+      "reacquired": 0
+    },
+    {
+      "manager": "Evans",
+      "acquisitions": 11,
+      "tradeAcquisitionCount": 6,
+      "departures": 2,
+      "onward": 1,
+      "released": 1,
+      "reacquired": 0
+    },
+    {
+      "manager": "Birch",
+      "acquisitions": 11,
+      "tradeAcquisitionCount": 6,
+      "departures": 3,
+      "onward": 0,
+      "released": 3,
+      "reacquired": 0
+    },
+    {
+      "manager": "Stover",
+      "acquisitions": 8,
+      "tradeAcquisitionCount": 7,
+      "departures": 0,
+      "onward": 0,
+      "released": 0,
+      "reacquired": 0
+    },
+    {
+      "manager": "Mitch",
+      "acquisitions": 7,
+      "tradeAcquisitionCount": 5,
+      "departures": 1,
+      "onward": 0,
+      "released": 1,
+      "reacquired": 0
+    },
+    {
+      "manager": "Koble",
+      "acquisitions": 2,
+      "tradeAcquisitionCount": 1,
+      "departures": 2,
+      "onward": 0,
+      "released": 2,
+      "reacquired": 0
+    },
+    {
+      "manager": "Scott",
+      "acquisitions": 1,
+      "tradeAcquisitionCount": 1,
+      "departures": 0,
+      "onward": 0,
+      "released": 0,
+      "reacquired": 0
+    }
+  ],
+  "players": [
+    {
+      "id": "7564",
+      "name": "Ja'Marr Chase",
+      "acquisitions": 5,
+      "years": [
+        2022,
+        2023,
+        2025,
+        2026
+      ],
+      "managers": [
+        "Stew",
+        "Evans",
+        "Stilly",
+        "JMid"
+      ],
+      "history": [
+        [
+          2022,
+          "Stew",
+          "896468742987522048"
+        ],
+        [
+          2023,
+          "Evans",
+          "1038099277249245184"
+        ],
+        [
+          2025,
+          "Stilly",
+          "1276026193660899328"
+        ],
+        [
+          2025,
+          "JMid",
+          "1294402688213057536"
+        ],
+        [
+          2026,
+          "Stilly",
+          "1413584172332654592"
+        ]
+      ]
+    },
+    {
+      "id": "2309",
+      "name": "Amari Cooper",
+      "acquisitions": 4,
+      "years": [
+        2021,
+        2023,
+        2024
+      ],
+      "managers": [
+        "Thommy",
+        "Stew",
+        "Tony"
+      ],
+      "history": [
+        [
+          2021,
+          "Thommy",
+          "754024908207583232"
+        ],
+        [
+          2023,
+          "Stew",
+          "1028057686711058432"
+        ],
+        [
+          2023,
+          "Tony",
+          "1031251467312775168"
+        ],
+        [
+          2024,
+          "Stew",
+          "1146946436173623296"
+        ]
+      ]
+    },
+    {
+      "id": "6786",
+      "name": "CeeDee Lamb",
+      "acquisitions": 4,
+      "years": [
+        2021,
+        2022,
+        2023
+      ],
+      "managers": [
+        "Tony",
+        "Thommy",
+        "Stew",
+        "Birch"
+      ],
+      "history": [
+        [
+          2021,
+          "Tony",
+          "754017147822415872"
+        ],
+        [
+          2022,
+          "Thommy",
+          "886267215865982976"
+        ],
+        [
+          2023,
+          "Stew",
+          "1012571602774532096"
+        ],
+        [
+          2023,
+          "Birch",
+          "1018289561511682048"
+        ]
+      ]
+    },
+    {
+      "id": "5850",
+      "name": "Josh Jacobs",
+      "acquisitions": 4,
+      "years": [
+        2021,
+        2023
+      ],
+      "managers": [
+        "Thommy",
+        "Birch",
+        "Stew",
+        "Mitch"
+      ],
+      "history": [
+        [
+          2021,
+          "Thommy",
+          "737360507476066304"
+        ],
+        [
+          2021,
+          "Birch",
+          "738428315181928448"
+        ],
+        [
+          2023,
+          "Stew",
+          "1028057686711058432"
+        ],
+        [
+          2023,
+          "Mitch",
+          "1031121022772555776"
+        ]
+      ]
+    },
+    {
+      "id": "5859",
+      "name": "A.J. Brown",
+      "acquisitions": 3,
+      "years": [
+        2021,
+        2022,
+        2025
+      ],
+      "managers": [
+        "Tony",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Tony",
+          "737360507476066304"
+        ],
+        [
+          2022,
+          "Tony",
+          "885980047650119680"
+        ],
+        [
+          2025,
+          "Thommy",
+          "1294402688213057536"
+        ]
+      ]
+    },
+    {
+      "id": "9224",
+      "name": "Chase Brown",
+      "acquisitions": 3,
+      "years": [
+        2024,
+        2025,
+        2026
+      ],
+      "managers": [
+        "Stilly",
+        "Stover"
+      ],
+      "history": [
+        [
+          2024,
+          "Stilly",
+          "1146947320588861440"
+        ],
+        [
+          2025,
+          "Stilly",
+          "1276026193660899328"
+        ],
+        [
+          2026,
+          "Stover",
+          "1428927046507069440"
+        ]
+      ]
+    },
+    {
+      "id": "2133",
+      "name": "Davante Adams",
+      "acquisitions": 3,
+      "years": [
+        2023,
+        2024,
+        2026
+      ],
+      "managers": [
+        "Thommy",
+        "Stover",
+        "JMid"
+      ],
+      "history": [
+        [
+          2023,
+          "Thommy",
+          "1028057686711058432"
+        ],
+        [
+          2024,
+          "Stover",
+          "1140082401968836608"
+        ],
+        [
+          2026,
+          "JMid",
+          "1413584172332654592"
+        ]
+      ]
+    },
+    {
+      "id": "3198",
+      "name": "Derrick Henry",
+      "acquisitions": 3,
+      "years": [
+        2023,
+        2025
+      ],
+      "managers": [
+        "Stilly",
+        "Stew",
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2023,
+          "Stilly",
+          "1023059879336013824"
+        ],
+        [
+          2025,
+          "Stew",
+          "1273856224776962053"
+        ],
+        [
+          2025,
+          "Kuhl",
+          "1294724519813988352"
+        ]
+      ]
+    },
+    {
+      "id": "4217",
+      "name": "George Kittle",
+      "acquisitions": 3,
+      "years": [
+        2020,
+        2021,
+        2026
+      ],
+      "managers": [
+        "Stilly",
+        "Kuhl",
+        "JMid"
+      ],
+      "history": [
+        [
+          2020,
+          "Stilly",
+          "629416763662086144"
+        ],
+        [
+          2021,
+          "Kuhl",
+          "759191673220775936"
+        ],
+        [
+          2026,
+          "JMid",
+          "1413584172332654592"
+        ]
+      ]
+    },
+    {
+      "id": "6806",
+      "name": "J.K. Dobbins",
+      "acquisitions": 3,
+      "years": [
+        2020,
+        2024,
+        2026
+      ],
+      "managers": [
+        "Stilly",
+        "Kuhl",
+        "JMid"
+      ],
+      "history": [
+        [
+          2020,
+          "Stilly",
+          "622492390107738112"
+        ],
+        [
+          2024,
+          "Kuhl",
+          "1139340571111256064"
+        ],
+        [
+          2026,
+          "JMid",
+          "1411012593170010112"
+        ]
+      ]
+    },
+    {
+      "id": "6955",
+      "name": "James Robinson",
+      "acquisitions": 3,
+      "years": [
+        2021,
+        2022
+      ],
+      "managers": [
+        "Koble",
+        "Evans",
+        "Tony"
+      ],
+      "history": [
+        [
+          2021,
+          "Koble",
+          "751165345997402112"
+        ],
+        [
+          2022,
+          "Evans",
+          "880505837758652416"
+        ],
+        [
+          2022,
+          "Tony",
+          "885980047650119680"
+        ]
+      ]
+    },
+    {
+      "id": "6813",
+      "name": "Jonathan Taylor",
+      "acquisitions": 3,
+      "years": [
+        2021,
+        2022,
+        2026
+      ],
+      "managers": [
+        "Tony",
+        "Stilly"
+      ],
+      "history": [
+        [
+          2021,
+          "Tony",
+          "737360507476066304"
+        ],
+        [
+          2022,
+          "Stilly",
+          "875965138744864768"
+        ],
+        [
+          2026,
+          "Tony",
+          "1428878310045151232"
+        ]
+      ]
+    },
+    {
+      "id": "9756",
+      "name": "Jordan Addison",
+      "acquisitions": 3,
+      "years": [
+        2023,
+        2025
+      ],
+      "managers": [
+        "Stew",
+        "Thommy",
+        "Stilly"
+      ],
+      "history": [
+        [
+          2023,
+          "Stew",
+          "1028065885325508608"
+        ],
+        [
+          2025,
+          "Thommy",
+          "1276326233327570944"
+        ],
+        [
+          2025,
+          "Stilly",
+          "1294402688213057536"
+        ]
+      ]
+    },
+    {
+      "id": "6794",
+      "name": "Justin Jefferson",
+      "acquisitions": 3,
+      "years": [
+        2022,
+        2023,
+        2026
+      ],
+      "managers": [
+        "Stew",
+        "Mitch"
+      ],
+      "history": [
+        [
+          2022,
+          "Stew",
+          "880505837758652416"
+        ],
+        [
+          2023,
+          "Mitch",
+          "1031121022772555776"
+        ],
+        [
+          2026,
+          "Mitch",
+          "1428878310045151232"
+        ]
+      ]
+    },
+    {
+      "id": "3969",
+      "name": "Leonard Fournette",
+      "acquisitions": 3,
+      "years": [
+        2021,
+        2022
+      ],
+      "managers": [
+        "Kuhl",
+        "Stover",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Kuhl",
+          "748312121284149248"
+        ],
+        [
+          2021,
+          "Stover",
+          "751504917667168256"
+        ],
+        [
+          2022,
+          "Thommy",
+          "881580705233195008"
+        ]
+      ]
+    },
+    {
+      "id": "4035",
+      "name": "Alvin Kamara",
+      "acquisitions": 2,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Tony",
+        "Evans"
+      ],
+      "history": [
+        [
+          2022,
+          "Tony",
+          "881580705233195008"
+        ],
+        [
+          2022,
+          "Evans",
+          "885980047650119680"
+        ]
+      ]
+    },
+    {
+      "id": "7547",
+      "name": "Amon-Ra St. Brown",
+      "acquisitions": 2,
+      "years": [
+        2025,
+        2026
+      ],
+      "managers": [
+        "Stilly",
+        "Birch"
+      ],
+      "history": [
+        [
+          2025,
+          "Stilly",
+          "1294402688213057536"
+        ],
+        [
+          2026,
+          "Birch",
+          "1428887570439245824"
+        ]
+      ]
+    },
+    {
+      "id": "6945",
+      "name": "Antonio Gibson",
+      "acquisitions": 2,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Thommy",
+        "Stew"
+      ],
+      "history": [
+        [
+          2021,
+          "Thommy",
+          "738428315181928448"
+        ],
+        [
+          2021,
+          "Stew",
+          "754024908207583232"
+        ]
+      ]
+    },
+    {
+      "id": "6803",
+      "name": "Brandon Aiyuk",
+      "acquisitions": 2,
+      "years": [
+        2021,
+        2024
+      ],
+      "managers": [
+        "Kuhl",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Kuhl",
+          "748312121284149248"
+        ],
+        [
+          2024,
+          "Thommy",
+          "1152708228883660800"
+        ]
+      ]
+    },
+    {
+      "id": "8155",
+      "name": "Breece Hall",
+      "acquisitions": 2,
+      "years": [
+        2023,
+        2026
+      ],
+      "managers": [
+        "Stew",
+        "JMid"
+      ],
+      "history": [
+        [
+          2023,
+          "Stew",
+          "1031251467312775168"
+        ],
+        [
+          2026,
+          "JMid",
+          "1413584172332654592"
+        ]
+      ]
+    },
+    {
+      "id": "8167",
+      "name": "Christian Watson",
+      "acquisitions": 2,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stew",
+        "JMid"
+      ],
+      "history": [
+        [
+          2026,
+          "Stew",
+          "1411009536306733056"
+        ],
+        [
+          2026,
+          "JMid",
+          "1411012593170010112"
+        ]
+      ]
+    },
+    {
+      "id": "6820",
+      "name": "Clyde Edwards-Helaire",
+      "acquisitions": 2,
+      "years": [
+        2020,
+        2021
+      ],
+      "managers": [
+        "Stover",
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2020,
+          "Stover",
+          "629818920752209920"
+        ],
+        [
+          2021,
+          "Kuhl",
+          "746234454665732096"
+        ]
+      ]
+    },
+    {
+      "id": "4039",
+      "name": "Cooper Kupp",
+      "acquisitions": 2,
+      "years": [
+        2023,
+        2024
+      ],
+      "managers": [
+        "Tony"
+      ],
+      "history": [
+        [
+          2023,
+          "Tony",
+          "1023059879336013824"
+        ],
+        [
+          2024,
+          "Tony",
+          "1152708228883660800"
+        ]
+      ]
+    },
+    {
+      "id": "1535",
+      "name": "Cordarrelle Patterson",
+      "acquisitions": 2,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Stew",
+        "Birch"
+      ],
+      "history": [
+        [
+          2022,
+          "Stew",
+          "880505837758652416"
+        ],
+        [
+          2022,
+          "Birch",
+          "896468742987522048"
+        ]
+      ]
+    },
+    {
+      "id": "9226",
+      "name": "De'Von Achane",
+      "acquisitions": 2,
+      "years": [
+        2023,
+        2024
+      ],
+      "managers": [
+        "Kuhl",
+        "Stilly"
+      ],
+      "history": [
+        [
+          2023,
+          "Kuhl",
+          "1012571602774532096"
+        ],
+        [
+          2024,
+          "Stilly",
+          "1144362000575840256"
+        ]
+      ]
+    },
+    {
+      "id": "7525",
+      "name": "DeVonta Smith",
+      "acquisitions": 2,
+      "years": [
+        2021,
+        2022
+      ],
+      "managers": [
+        "Kuhl",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Kuhl",
+          "751504917667168256"
+        ],
+        [
+          2022,
+          "Thommy",
+          "886267215865982976"
+        ]
+      ]
+    },
+    {
+      "id": "11564",
+      "name": "Drake Maye",
+      "acquisitions": 2,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2026,
+          "Stew",
+          "1411009536306733056"
+        ],
+        [
+          2026,
+          "Kuhl",
+          "1427488044335788032"
+        ]
+      ]
+    },
+    {
+      "id": "6943",
+      "name": "Gabe Davis",
+      "acquisitions": 2,
+      "years": [
+        2022,
+        2023
+      ],
+      "managers": [
+        "Evans",
+        "Stew"
+      ],
+      "history": [
+        [
+          2022,
+          "Evans",
+          "885980047650119680"
+        ],
+        [
+          2023,
+          "Stew",
+          "1031121022772555776"
+        ]
+      ]
+    },
+    {
+      "id": "4137",
+      "name": "James Conner",
+      "acquisitions": 2,
+      "years": [
+        2022,
+        2023
+      ],
+      "managers": [
+        "Evans",
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2022,
+          "Evans",
+          "880505837758652416"
+        ],
+        [
+          2023,
+          "Kuhl",
+          "1012571602774532096"
+        ]
+      ]
+    },
+    {
+      "id": "8138",
+      "name": "James Cook III",
+      "acquisitions": 2,
+      "years": [
+        2024,
+        2026
+      ],
+      "managers": [
+        "Stew",
+        "Stilly"
+      ],
+      "history": [
+        [
+          2024,
+          "Stew",
+          "1141777905656143872"
+        ],
+        [
+          2026,
+          "Stilly",
+          "1428887570439245824"
+        ]
+      ]
+    },
+    {
+      "id": "4018",
+      "name": "Joe Mixon",
+      "acquisitions": 2,
+      "years": [
+        2021,
+        2023
+      ],
+      "managers": [
+        "Tony",
+        "Evans"
+      ],
+      "history": [
+        [
+          2021,
+          "Tony",
+          "751165345997402112"
+        ],
+        [
+          2023,
+          "Evans",
+          "1028065885325508608"
+        ]
+      ]
+    },
+    {
+      "id": "4098",
+      "name": "Kareem Hunt",
+      "acquisitions": 2,
+      "years": [
+        2021,
+        2024
+      ],
+      "managers": [
+        "Stilly",
+        "Tony"
+      ],
+      "history": [
+        [
+          2021,
+          "Stilly",
+          "754017147822415872"
+        ],
+        [
+          2024,
+          "Tony",
+          "1152708228883660800"
+        ]
+      ]
+    },
+    {
+      "id": "1479",
+      "name": "Keenan Allen",
+      "acquisitions": 2,
+      "years": [
+        2021,
+        2022
+      ],
+      "managers": [
+        "Evans",
+        "Stilly"
+      ],
+      "history": [
+        [
+          2021,
+          "Evans",
+          "748312121284149248"
+        ],
+        [
+          2022,
+          "Stilly",
+          "886267215865982976"
+        ]
+      ]
+    },
+    {
+      "id": "11635",
+      "name": "Ladd McConkey",
+      "acquisitions": 2,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2026,
+          "Stew",
+          "1400522174271340544"
+        ],
+        [
+          2026,
+          "Kuhl",
+          "1411009536306733056"
+        ]
+      ]
+    },
+    {
+      "id": "4881",
+      "name": "Lamar Jackson",
+      "acquisitions": 2,
+      "years": [
+        2020,
+        2021
+      ],
+      "managers": [
+        "Stilly",
+        "Birch"
+      ],
+      "history": [
+        [
+          2020,
+          "Stilly",
+          "622492390107738112"
+        ],
+        [
+          2021,
+          "Birch",
+          "738428315181928448"
+        ]
+      ]
+    },
+    {
+      "id": "5012",
+      "name": "Mark Andrews",
+      "acquisitions": 2,
+      "years": [
+        2021,
+        2024
+      ],
+      "managers": [
+        "Birch",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Birch",
+          "738428315181928448"
+        ],
+        [
+          2024,
+          "Thommy",
+          "1146946436173623296"
+        ]
+      ]
+    },
+    {
+      "id": "2216",
+      "name": "Mike Evans",
+      "acquisitions": 2,
+      "years": [
+        2023,
+        2025
+      ],
+      "managers": [
+        "Stilly",
+        "Stover"
+      ],
+      "history": [
+        [
+          2023,
+          "Stilly",
+          "1023059879336013824"
+        ],
+        [
+          2025,
+          "Stover",
+          "1276326233327570944"
+        ]
+      ]
+    },
+    {
+      "id": "MIN",
+      "name": "Minnesota Vikings",
+      "acquisitions": 2,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Birch",
+        "Mitch"
+      ],
+      "history": [
+        [
+          2026,
+          "Birch",
+          "1414340723225976832"
+        ],
+        [
+          2026,
+          "Mitch",
+          "1424524291990450196"
+        ]
+      ]
+    },
+    {
+      "id": "7569",
+      "name": "Nico Collins",
+      "acquisitions": 2,
+      "years": [
+        2025,
+        2026
+      ],
+      "managers": [
+        "Kuhl",
+        "Stew"
+      ],
+      "history": [
+        [
+          2025,
+          "Kuhl",
+          "1273856224776962053"
+        ],
+        [
+          2026,
+          "Stew",
+          "1427488044335788032"
+        ]
+      ]
+    },
+    {
+      "id": "5347",
+      "name": "Nyheim Miller-Hines",
+      "acquisitions": 2,
+      "years": [
+        2020,
+        2021
+      ],
+      "managers": [
+        "Evans",
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2020,
+          "Evans",
+          "614849640176623616"
+        ],
+        [
+          2021,
+          "Kuhl",
+          "746234454665732096"
+        ]
+      ]
+    },
+    {
+      "id": "7021",
+      "name": "Rico Dowdle",
+      "acquisitions": 2,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Thommy",
+        "Tony"
+      ],
+      "history": [
+        [
+          2024,
+          "Thommy",
+          "1146946436173623296"
+        ],
+        [
+          2024,
+          "Tony",
+          "1152708228883660800"
+        ]
+      ]
+    },
+    {
+      "id": "4866",
+      "name": "Saquon Barkley",
+      "acquisitions": 2,
+      "years": [
+        2021,
+        2022
+      ],
+      "managers": [
+        "Stew",
+        "Mitch"
+      ],
+      "history": [
+        [
+          2021,
+          "Stew",
+          "746234454665732096"
+        ],
+        [
+          2022,
+          "Mitch",
+          "875965138744864768"
+        ]
+      ]
+    },
+    {
+      "id": "9502",
+      "name": "Tank Dell",
+      "acquisitions": 2,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Thommy",
+        "Stilly"
+      ],
+      "history": [
+        [
+          2024,
+          "Thommy",
+          "1139340571111256064"
+        ],
+        [
+          2024,
+          "Stilly",
+          "1144362000575840256"
+        ]
+      ]
+    },
+    {
+      "id": "6801",
+      "name": "Tee Higgins",
+      "acquisitions": 2,
+      "years": [
+        2022,
+        2024
+      ],
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2022,
+          "Stilly",
+          "886267215865982976"
+        ],
+        [
+          2024,
+          "Thommy",
+          "1144362000575840256"
+        ]
+      ]
+    },
+    {
+      "id": "5967",
+      "name": "Tony Pollard",
+      "acquisitions": 2,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Stew",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2023,
+          "Stew",
+          "1018289561511682048"
+        ],
+        [
+          2023,
+          "Thommy",
+          "1028057686711058432"
+        ]
+      ]
+    },
+    {
+      "id": "7543",
+      "name": "Travis Etienne Jr.",
+      "acquisitions": 2,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Stew",
+        "Tony"
+      ],
+      "history": [
+        [
+          2023,
+          "Stew",
+          "1012571602774532096"
+        ],
+        [
+          2023,
+          "Tony",
+          "1031251467312775168"
+        ]
+      ]
+    },
+    {
+      "id": "1466",
+      "name": "Travis Kelce",
+      "acquisitions": 2,
+      "years": [
+        2020,
+        2024
+      ],
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ],
+      "history": [
+        [
+          2020,
+          "Stilly",
+          "616864423201554432"
+        ],
+        [
+          2024,
+          "Thommy",
+          "1152708228883660800"
+        ]
+      ]
+    },
+    {
+      "id": "830",
+      "name": "A.J. Green",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2020,
+          "Stew",
+          "614849640176623616"
+        ]
+      ]
+    },
+    {
+      "id": "4199",
+      "name": "Aaron Jones Sr.",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "JMid"
+      ],
+      "history": [
+        [
+          2025,
+          "JMid",
+          "1274473433362604032"
+        ]
+      ]
+    },
+    {
+      "id": "96",
+      "name": "Aaron Rodgers",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Evans"
+      ],
+      "history": [
+        [
+          2021,
+          "Evans",
+          "748312121284149248"
+        ]
+      ]
+    },
+    {
+      "id": "1689",
+      "name": "Adam Thielen",
+      "acquisitions": 1,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Mitch"
+      ],
+      "history": [
+        [
+          2022,
+          "Mitch",
+          "875965138744864768"
+        ]
+      ]
+    },
+    {
+      "id": "11625",
+      "name": "Adonai Mitchell",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2026,
+          "Stew",
+          "1424524291990450196"
+        ]
+      ]
+    },
+    {
+      "id": "6828",
+      "name": "AJ Dillon",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2021,
+          "Stilly",
+          "748585137259884544"
+        ]
+      ]
+    },
+    {
+      "id": "1992",
+      "name": "Allen Robinson",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2020,
+          "Thommy",
+          "616864423201554432"
+        ]
+      ]
+    },
+    {
+      "id": "12490",
+      "name": "Bhayshul Tuten",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Birch"
+      ],
+      "history": [
+        [
+          2025,
+          "Birch",
+          "1276373761972527104"
+        ]
+      ]
+    },
+    {
+      "id": "11631",
+      "name": "Brian Thomas Jr.",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2025,
+          "Stilly",
+          "1294424036499025920"
+        ]
+      ]
+    },
+    {
+      "id": "4981",
+      "name": "Calvin Ridley",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "JMid"
+      ],
+      "history": [
+        [
+          2024,
+          "JMid",
+          "1141777905656143872"
+        ]
+      ]
+    },
+    {
+      "id": "6886",
+      "name": "Chase Claypool",
+      "acquisitions": 1,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Birch"
+      ],
+      "history": [
+        [
+          2022,
+          "Birch",
+          "896468742987522048"
+        ]
+      ]
+    },
+    {
+      "id": "4034",
+      "name": "Christian McCaffrey",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2024,
+          "Thommy",
+          "1144362000575840256"
+        ]
+      ]
+    },
+    {
+      "id": "4036",
+      "name": "Corey Davis",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Tony"
+      ],
+      "history": [
+        [
+          2021,
+          "Tony",
+          "737360507476066304"
+        ]
+      ]
+    },
+    {
+      "id": "5045",
+      "name": "Courtland Sutton",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2023,
+          "Stilly",
+          "1028057686711058432"
+        ]
+      ]
+    },
+    {
+      "id": "6790",
+      "name": "D'Andre Swift",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2020,
+          "Thommy",
+          "616864423201554432"
+        ]
+      ]
+    },
+    {
+      "id": "3294",
+      "name": "Dak Prescott",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Thommy",
+          "738428315181928448"
+        ]
+      ]
+    },
+    {
+      "id": "5892",
+      "name": "David Montgomery",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2023,
+          "Stilly",
+          "1028057686711058432"
+        ]
+      ]
+    },
+    {
+      "id": "1426",
+      "name": "DeAndre Hopkins",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2023,
+          "Stew",
+          "1028057686711058432"
+        ]
+      ]
+    },
+    {
+      "id": "5872",
+      "name": "Deebo Samuel Sr.",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2026,
+          "Thommy",
+          "1414340723225976832"
+        ]
+      ]
+    },
+    {
+      "id": "147",
+      "name": "DeSean Jackson",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2020,
+          "Stilly",
+          "616864423201554432"
+        ]
+      ]
+    },
+    {
+      "id": "11834",
+      "name": "Devaughn Vele",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2026,
+          "Stilly",
+          "1413584172332654592"
+        ]
+      ]
+    },
+    {
+      "id": "5937",
+      "name": "Diontae Johnson",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2024,
+          "Thommy",
+          "1144362000575840256"
+        ]
+      ]
+    },
+    {
+      "id": "4983",
+      "name": "DJ Moore",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Stover"
+      ],
+      "history": [
+        [
+          2020,
+          "Stover",
+          "629818920752209920"
+        ]
+      ]
+    },
+    {
+      "id": "5846",
+      "name": "DK Metcalf",
+      "acquisitions": 1,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2022,
+          "Thommy",
+          "886267215865982976"
+        ]
+      ]
+    },
+    {
+      "id": "12514",
+      "name": "Emeka Egbuka",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Scott"
+      ],
+      "history": [
+        [
+          2026,
+          "Scott",
+          "1400522174271340544"
+        ]
+      ]
+    },
+    {
+      "id": "13337",
+      "name": "Emmett Johnson",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "JMid"
+      ],
+      "history": [
+        [
+          2026,
+          "JMid",
+          "1428829144581406720"
+        ]
+      ]
+    },
+    {
+      "id": "8146",
+      "name": "Garrett Wilson",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "JMid"
+      ],
+      "history": [
+        [
+          2026,
+          "JMid",
+          "1428829144581406720"
+        ]
+      ]
+    },
+    {
+      "id": "5248",
+      "name": "Gus Edwards",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2023,
+          "Thommy",
+          "1028057686711058432"
+        ]
+      ]
+    },
+    {
+      "id": "9221",
+      "name": "Jahmyr Gibbs",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2025,
+          "Stew",
+          "1276026193660899328"
+        ]
+      ]
+    },
+    {
+      "id": "8110",
+      "name": "Jake Ferguson",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2025,
+          "Stew",
+          "1294724519813988352"
+        ]
+      ]
+    },
+    {
+      "id": "6904",
+      "name": "Jalen Hurts",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2026,
+          "Kuhl",
+          "1411009536306733056"
+        ]
+      ]
+    },
+    {
+      "id": "3163",
+      "name": "Jared Goff",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2025,
+          "Stilly",
+          "1294402688213057536"
+        ]
+      ]
+    },
+    {
+      "id": "1825",
+      "name": "Jarvis Landry",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2021,
+          "Kuhl",
+          "759191673220775936"
+        ]
+      ]
+    },
+    {
+      "id": "7588",
+      "name": "Javonte Williams",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Thommy",
+          "737360507476066304"
+        ]
+      ]
+    },
+    {
+      "id": "9488",
+      "name": "Jaxon Smith-Njigba",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2023,
+          "Stew",
+          "1018289561511682048"
+        ]
+      ]
+    },
+    {
+      "id": "7526",
+      "name": "Jaylen Waddle",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2023,
+          "Stilly",
+          "1028057686711058432"
+        ]
+      ]
+    },
+    {
+      "id": "8228",
+      "name": "Jaylen Warren",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2025,
+          "Stew",
+          "1294724519813988352"
+        ]
+      ]
+    },
+    {
+      "id": "5284",
+      "name": "Jeff Wilson",
+      "acquisitions": 1,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Birch"
+      ],
+      "history": [
+        [
+          2022,
+          "Birch",
+          "896468742987522048"
+        ]
+      ]
+    },
+    {
+      "id": "13287",
+      "name": "Jeremiyah Love",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2026,
+          "Stew",
+          "1411012593170010112"
+        ]
+      ]
+    },
+    {
+      "id": "11583",
+      "name": "Jonathon Brooks",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2026,
+          "Thommy",
+          "1399889389147979776"
+        ]
+      ]
+    },
+    {
+      "id": "6804",
+      "name": "Jordan Love",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2024,
+          "Thommy",
+          "1146947320588861440"
+        ]
+      ]
+    },
+    {
+      "id": "8151",
+      "name": "Kenneth Walker III",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2026,
+          "Stew",
+          "1428829144581406720"
+        ]
+      ]
+    },
+    {
+      "id": "7567",
+      "name": "Kenny Gainwell",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Birch"
+      ],
+      "history": [
+        [
+          2023,
+          "Birch",
+          "1018289561511682048"
+        ]
+      ]
+    },
+    {
+      "id": "3242",
+      "name": "Kenyan Drake",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2021,
+          "Stew",
+          "746234454665732096"
+        ]
+      ]
+    },
+    {
+      "id": "7553",
+      "name": "Kyle Pitts Sr.",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Tony"
+      ],
+      "history": [
+        [
+          2021,
+          "Tony",
+          "759191673220775936"
+        ]
+      ]
+    },
+    {
+      "id": "5849",
+      "name": "Kyler Murray",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Tony"
+      ],
+      "history": [
+        [
+          2020,
+          "Tony",
+          "622492390107738112"
+        ]
+      ]
+    },
+    {
+      "id": "8150",
+      "name": "Kyren Williams",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "JMid"
+      ],
+      "history": [
+        [
+          2024,
+          "JMid",
+          "1141777905656143872"
+        ]
+      ]
+    },
+    {
+      "id": "11632",
+      "name": "Malik Nabers",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2024,
+          "Stew",
+          "1140082401968836608"
+        ]
+      ]
+    },
+    {
+      "id": "5848",
+      "name": "Marquise Brown",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2020,
+          "Stilly",
+          "616864423201554432"
+        ]
+      ]
+    },
+    {
+      "id": "11581",
+      "name": "MarShawn Lloyd",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2026,
+          "Stilly",
+          "1399889389147979776"
+        ]
+      ]
+    },
+    {
+      "id": "12501",
+      "name": "Matthew Golden",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2026,
+          "Stew",
+          "1428927046507069440"
+        ]
+      ]
+    },
+    {
+      "id": "3199",
+      "name": "Michael Thomas",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2020,
+          "Stew",
+          "629818920752209920"
+        ]
+      ]
+    },
+    {
+      "id": "4068",
+      "name": "Mike Williams",
+      "acquisitions": 1,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Evans"
+      ],
+      "history": [
+        [
+          2022,
+          "Evans",
+          "880505837758652416"
+        ]
+      ]
+    },
+    {
+      "id": "7528",
+      "name": "Najee Harris",
+      "acquisitions": 1,
+      "years": [
+        2022
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2022,
+          "Stilly",
+          "886267215865982976"
+        ]
+      ]
+    },
+    {
+      "id": "4988",
+      "name": "Nick Chubb",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2024,
+          "Kuhl",
+          "1159892809005076480"
+        ]
+      ]
+    },
+    {
+      "id": "5857",
+      "name": "Noah Fant",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Thommy",
+          "738428315181928448"
+        ]
+      ]
+    },
+    {
+      "id": "4046",
+      "name": "Patrick Mahomes",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2021,
+          "Kuhl",
+          "748312121284149248"
+        ]
+      ]
+    },
+    {
+      "id": "9493",
+      "name": "Puka Nacua",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2023,
+          "Kuhl",
+          "1012571602774532096"
+        ]
+      ]
+    },
+    {
+      "id": "9754",
+      "name": "Quentin Johnston",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2025,
+          "Stew",
+          "1276373761972527104"
+        ]
+      ]
+    },
+    {
+      "id": "12512",
+      "name": "Quinshon Judkins",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2026,
+          "Thommy",
+          "1405999320708268032"
+        ]
+      ]
+    },
+    {
+      "id": "2749",
+      "name": "Raheem Mostert",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Mitch"
+      ],
+      "history": [
+        [
+          2024,
+          "Mitch",
+          "1159892809005076480"
+        ]
+      ]
+    },
+    {
+      "id": "12489",
+      "name": "RJ Harvey",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2025,
+          "Stew",
+          "1276026193660899328"
+        ]
+      ]
+    },
+    {
+      "id": "5052",
+      "name": "Ronald Jones",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Evans"
+      ],
+      "history": [
+        [
+          2020,
+          "Evans",
+          "614849640176623616"
+        ]
+      ]
+    },
+    {
+      "id": "2449",
+      "name": "Stefon Diggs",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stover"
+      ],
+      "history": [
+        [
+          2025,
+          "Stover",
+          "1294424036499025920"
+        ]
+      ]
+    },
+    {
+      "id": "5927",
+      "name": "Terry McLaurin",
+      "acquisitions": 1,
+      "years": [
+        2024
+      ],
+      "managers": [
+        "Stilly"
+      ],
+      "history": [
+        [
+          2024,
+          "Stilly",
+          "1144362000575840256"
+        ]
+      ]
+    },
+    {
+      "id": "12529",
+      "name": "TreVeyon Henderson",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Stew"
+      ],
+      "history": [
+        [
+          2025,
+          "Stew",
+          "1274473433362604032"
+        ]
+      ]
+    },
+    {
+      "id": "7523",
+      "name": "Trevor Lawrence",
+      "acquisitions": 1,
+      "years": [
+        2026
+      ],
+      "managers": [
+        "Stover"
+      ],
+      "history": [
+        [
+          2026,
+          "Stover",
+          "1405999320708268032"
+        ]
+      ]
+    },
+    {
+      "id": "7098",
+      "name": "Ty'Son Williams",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2021,
+          "Kuhl",
+          "746234454665732096"
+        ]
+      ]
+    },
+    {
+      "id": "3271",
+      "name": "Tyler Higbee",
+      "acquisitions": 1,
+      "years": [
+        2020
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2020,
+          "Thommy",
+          "616864423201554432"
+        ]
+      ]
+    },
+    {
+      "id": "2374",
+      "name": "Tyler Lockett",
+      "acquisitions": 1,
+      "years": [
+        2023
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2023,
+          "Kuhl",
+          "1038099277249245184"
+        ]
+      ]
+    },
+    {
+      "id": "3321",
+      "name": "Tyreek Hill",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Thommy"
+      ],
+      "history": [
+        [
+          2021,
+          "Thommy",
+          "737360507476066304"
+        ]
+      ]
+    },
+    {
+      "id": "9753",
+      "name": "Zach Charbonnet",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "JMid"
+      ],
+      "history": [
+        [
+          2025,
+          "JMid",
+          "1274473433362604032"
+        ]
+      ]
+    },
+    {
+      "id": "1339",
+      "name": "Zach Ertz",
+      "acquisitions": 1,
+      "years": [
+        2025
+      ],
+      "managers": [
+        "Kuhl"
+      ],
+      "history": [
+        [
+          2025,
+          "Kuhl",
+          "1294724519813988352"
+        ]
+      ]
+    },
+    {
+      "id": "6845",
+      "name": "Zack Moss",
+      "acquisitions": 1,
+      "years": [
+        2021
+      ],
+      "managers": [
+        "Koble"
+      ],
+      "history": [
+        [
+          2021,
+          "Koble",
+          "751165345997402112"
+        ]
+      ]
+    }
+  ],
+  "seasonalRepeatedAcquisitions": [
+    {
+      "year": 2021,
+      "player": "Josh Jacobs",
+      "id": "5850",
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2021,
+      "player": "Antonio Gibson",
+      "id": "6945",
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2021,
+      "player": "Leonard Fournette",
+      "id": "3969",
+      "n": 2,
+      "managers": [
+        "Kuhl",
+        "Stover"
+      ]
+    },
+    {
+      "year": 2022,
+      "player": "James Robinson",
+      "id": "6955",
+      "n": 2,
+      "managers": [
+        "Evans",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2022,
+      "player": "Cordarrelle Patterson",
+      "id": "1535",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2022,
+      "player": "Alvin Kamara",
+      "id": "4035",
+      "n": 2,
+      "managers": [
+        "Tony",
+        "Evans"
+      ]
+    },
+    {
+      "year": 2023,
+      "player": "CeeDee Lamb",
+      "id": "6786",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2023,
+      "player": "Travis Etienne Jr.",
+      "id": "7543",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2023,
+      "player": "Tony Pollard",
+      "id": "5967",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Thommy"
+      ]
+    },
+    {
+      "year": 2023,
+      "player": "Amari Cooper",
+      "id": "2309",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2023,
+      "player": "Josh Jacobs",
+      "id": "5850",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Mitch"
+      ]
+    },
+    {
+      "year": 2024,
+      "player": "Tank Dell",
+      "id": "9502",
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Stilly"
+      ]
+    },
+    {
+      "year": 2024,
+      "player": "Rico Dowdle",
+      "id": "7021",
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2025,
+      "player": "Derrick Henry",
+      "id": "3198",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2025,
+      "player": "Ja'Marr Chase",
+      "id": "7564",
+      "n": 2,
+      "managers": [
+        "Stilly",
+        "JMid"
+      ]
+    },
+    {
+      "year": 2025,
+      "player": "Jordan Addison",
+      "id": "9756",
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Stilly"
+      ]
+    },
+    {
+      "year": 2026,
+      "player": "Ladd McConkey",
+      "id": "11635",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2026,
+      "player": "Christian Watson",
+      "id": "8167",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "JMid"
+      ]
+    },
+    {
+      "year": 2026,
+      "player": "Drake Maye",
+      "id": "11564",
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2026,
+      "player": "Minnesota Vikings",
+      "id": "MIN",
+      "n": 2,
+      "managers": [
+        "Birch",
+        "Mitch"
+      ]
+    }
+  ],
+  "tradePackageSizes": [
+    {
+      "id": "1028057686711058432",
+      "year": 2023,
+      "n": 9,
+      "managers": [
+        "Stilly",
+        "Thommy",
+        "Stew"
+      ]
+    },
+    {
+      "id": "616864423201554432",
+      "year": 2020,
+      "n": 6,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "id": "737360507476066304",
+      "year": 2021,
+      "n": 6,
+      "managers": [
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "id": "738428315181928448",
+      "year": 2021,
+      "n": 6,
+      "managers": [
+        "Thommy",
+        "Birch"
+      ]
+    },
+    {
+      "id": "886267215865982976",
+      "year": 2022,
+      "n": 6,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "id": "1144362000575840256",
+      "year": 2024,
+      "n": 6,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "id": "746234454665732096",
+      "year": 2021,
+      "n": 5,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "748312121284149248",
+      "year": 2021,
+      "n": 5,
+      "managers": [
+        "Evans",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "880505837758652416",
+      "year": 2022,
+      "n": 5,
+      "managers": [
+        "Evans",
+        "Stew"
+      ]
+    },
+    {
+      "id": "1012571602774532096",
+      "year": 2023,
+      "n": 5,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "1152708228883660800",
+      "year": 2024,
+      "n": 5,
+      "managers": [
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "id": "1294402688213057536",
+      "year": 2025,
+      "n": 5,
+      "managers": [
+        "Stilly",
+        "JMid",
+        "Thommy"
+      ]
+    },
+    {
+      "id": "1413584172332654592",
+      "year": 2026,
+      "n": 5,
+      "managers": [
+        "Stilly",
+        "JMid"
+      ]
+    },
+    {
+      "id": "885980047650119680",
+      "year": 2022,
+      "n": 4,
+      "managers": [
+        "Evans",
+        "Tony"
+      ]
+    },
+    {
+      "id": "896468742987522048",
+      "year": 2022,
+      "n": 4,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "id": "1018289561511682048",
+      "year": 2023,
+      "n": 4,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "id": "1276026193660899328",
+      "year": 2025,
+      "n": 4,
+      "managers": [
+        "Stilly",
+        "Stew"
+      ]
+    },
+    {
+      "id": "1294724519813988352",
+      "year": 2025,
+      "n": 4,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "1411009536306733056",
+      "year": 2026,
+      "n": 4,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "614849640176623616",
+      "year": 2020,
+      "n": 3,
+      "managers": [
+        "Evans",
+        "Stew"
+      ]
+    },
+    {
+      "id": "622492390107738112",
+      "year": 2020,
+      "n": 3,
+      "managers": [
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "id": "629818920752209920",
+      "year": 2020,
+      "n": 3,
+      "managers": [
+        "Stew",
+        "Stover"
+      ]
+    },
+    {
+      "id": "751165345997402112",
+      "year": 2021,
+      "n": 3,
+      "managers": [
+        "Koble",
+        "Tony"
+      ]
+    },
+    {
+      "id": "759191673220775936",
+      "year": 2021,
+      "n": 3,
+      "managers": [
+        "Tony",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "875965138744864768",
+      "year": 2022,
+      "n": 3,
+      "managers": [
+        "Stilly",
+        "Mitch"
+      ]
+    },
+    {
+      "id": "1023059879336013824",
+      "year": 2023,
+      "n": 3,
+      "managers": [
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "id": "1031121022772555776",
+      "year": 2023,
+      "n": 3,
+      "managers": [
+        "Stew",
+        "Mitch"
+      ]
+    },
+    {
+      "id": "1031251467312775168",
+      "year": 2023,
+      "n": 3,
+      "managers": [
+        "Stew",
+        "Tony"
+      ]
+    },
+    {
+      "id": "1141777905656143872",
+      "year": 2024,
+      "n": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "id": "1146946436173623296",
+      "year": 2024,
+      "n": 3,
+      "managers": [
+        "Thommy",
+        "Stew"
+      ]
+    },
+    {
+      "id": "1274473433362604032",
+      "year": 2025,
+      "n": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "id": "1411012593170010112",
+      "year": 2026,
+      "n": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "id": "1428829144581406720",
+      "year": 2026,
+      "n": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "id": "751504917667168256",
+      "year": 2021,
+      "n": 2,
+      "managers": [
+        "Stover",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "754017147822415872",
+      "year": 2021,
+      "n": 2,
+      "managers": [
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "id": "754024908207583232",
+      "year": 2021,
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Stew"
+      ]
+    },
+    {
+      "id": "881580705233195008",
+      "year": 2022,
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "id": "1028065885325508608",
+      "year": 2023,
+      "n": 2,
+      "managers": [
+        "Evans",
+        "Stew"
+      ]
+    },
+    {
+      "id": "1038099277249245184",
+      "year": 2023,
+      "n": 2,
+      "managers": [
+        "Evans",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "1139340571111256064",
+      "year": 2024,
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "1140082401968836608",
+      "year": 2024,
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Stover"
+      ]
+    },
+    {
+      "id": "1146947320588861440",
+      "year": 2024,
+      "n": 2,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "id": "1159892809005076480",
+      "year": 2024,
+      "n": 2,
+      "managers": [
+        "Mitch",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "1273856224776962053",
+      "year": 2025,
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "1276373761972527104",
+      "year": 2025,
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "id": "1276326233327570944",
+      "year": 2025,
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Stover"
+      ]
+    },
+    {
+      "id": "1294424036499025920",
+      "year": 2025,
+      "n": 2,
+      "managers": [
+        "Stilly",
+        "Stover"
+      ]
+    },
+    {
+      "id": "1399889389147979776",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "id": "1400522174271340544",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Scott"
+      ]
+    },
+    {
+      "id": "1405999320708268032",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Stover"
+      ]
+    },
+    {
+      "id": "1414340723225976832",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Thommy",
+        "Birch"
+      ]
+    },
+    {
+      "id": "1424524291990450196",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Mitch"
+      ]
+    },
+    {
+      "id": "1427488044335788032",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "1428878310045151232",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Mitch",
+        "Tony"
+      ]
+    },
+    {
+      "id": "1428887570439245824",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Stilly",
+        "Birch"
+      ]
+    },
+    {
+      "id": "1428927046507069440",
+      "year": 2026,
+      "n": 2,
+      "managers": [
+        "Stew",
+        "Stover"
+      ]
+    },
+    {
+      "id": "629416763662086144",
+      "year": 2020,
+      "n": 1,
+      "managers": [
+        "Stilly"
+      ]
+    },
+    {
+      "id": "748585137259884544",
+      "year": 2021,
+      "n": 1,
+      "managers": [
+        "Stilly"
+      ]
+    }
+  ],
+  "limitations": [
+    "Acquiring-manager participation counts exclude FAAB-only sides and surrender-only sides; not total trade participation.",
+    "Manager pair counts require full original receipts, including non-player sides.",
+    "Defenses included as distinct assets.",
+    "2026 departures provisional.",
+    "No production changes."
+  ]
+}
