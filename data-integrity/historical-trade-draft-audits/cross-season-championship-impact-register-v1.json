@@ -1,0 +1,375 @@
+{
+  "status": "OBSERVED_CHAMPIONSHIP_IMPACT_REGISTER",
+  "sources": [
+    {
+      "file": "2020-2022-championship-bracket-starter-evidence-v1.json",
+      "sha": "9accc3228ced4015e3e876b3244805f888eba62a"
+    },
+    {
+      "file": "2023-2025-championship-bracket-starter-evidence-v1.json",
+      "sha": "7ce2528d034eddff16249b92a05a926bbb384294"
+    }
+  ],
+  "rows": [
+    {
+      "year": 2020,
+      "champion": "Koble",
+      "finalScore": 117.48,
+      "finalOpponent": "Mitch",
+      "finalOpponentScore": 99.42,
+      "finalAcquiredPoints": 0,
+      "playoffAcquiredPoints": 0,
+      "playoffTotal": 397.88,
+      "championMarginSensitiveWins": 0
+    },
+    {
+      "year": 2021,
+      "champion": "Tony",
+      "finalScore": 138.28,
+      "finalOpponent": "Evans",
+      "finalOpponentScore": 133.98,
+      "finalAcquiredPoints": 62.9,
+      "playoffAcquiredPoints": 112.1,
+      "playoffTotal": 233.24,
+      "championMarginSensitiveWins": 2
+    },
+    {
+      "year": 2022,
+      "champion": "Stover",
+      "finalScore": 99.22,
+      "finalOpponent": "Stew",
+      "finalOpponentScore": 48.16,
+      "finalAcquiredPoints": 0,
+      "playoffAcquiredPoints": 0,
+      "playoffTotal": 211.78,
+      "championMarginSensitiveWins": 0
+    },
+    {
+      "year": 2023,
+      "champion": "Stilly",
+      "finalScore": 104.96,
+      "finalOpponent": "Mitch",
+      "finalOpponentScore": 90.18,
+      "finalAcquiredPoints": 25.2,
+      "playoffAcquiredPoints": 141.88,
+      "playoffTotal": 392.98,
+      "championMarginSensitiveWins": 3
+    },
+    {
+      "year": 2024,
+      "champion": "Thommy",
+      "finalScore": 205.3,
+      "finalOpponent": "Stilly",
+      "finalOpponentScore": 114.88,
+      "finalAcquiredPoints": 67,
+      "playoffAcquiredPoints": 99.78,
+      "playoffTotal": 328.68,
+      "championMarginSensitiveWins": 1
+    },
+    {
+      "year": 2025,
+      "champion": "Scott",
+      "finalScore": 156.32,
+      "finalOpponent": "Thommy",
+      "finalOpponentScore": 86,
+      "finalAcquiredPoints": 0,
+      "playoffAcquiredPoints": 0,
+      "playoffTotal": 298.2,
+      "championMarginSensitiveWins": 0
+    }
+  ],
+  "gameCount": 30,
+  "individualTradeMarginSensitive": [
+    {
+      "year": 2020,
+      "week": 14,
+      "stage": "quarterfinal",
+      "manager": "Stover",
+      "tradeId": "629818920752209920",
+      "points": 11.6,
+      "margin": 2.12,
+      "replacementToTie": 9.48
+    },
+    {
+      "year": 2021,
+      "week": 14,
+      "stage": "quarterfinal",
+      "manager": "Evans",
+      "tradeId": "748312121284149248",
+      "points": 28.64,
+      "margin": 27.22,
+      "replacementToTie": 1.42
+    },
+    {
+      "year": 2021,
+      "week": 15,
+      "stage": "semifinal",
+      "manager": "Evans",
+      "tradeId": "748312121284149248",
+      "points": 40.62,
+      "margin": 12.74,
+      "replacementToTie": 27.88
+    },
+    {
+      "year": 2021,
+      "week": 15,
+      "stage": "semifinal",
+      "manager": "Tony",
+      "tradeId": "737360507476066304",
+      "points": 24,
+      "margin": 21.52,
+      "replacementToTie": 2.48
+    },
+    {
+      "year": 2021,
+      "week": 16,
+      "stage": "final",
+      "manager": "Tony",
+      "tradeId": "737360507476066304",
+      "points": 11.8,
+      "margin": 4.3,
+      "replacementToTie": 7.5
+    },
+    {
+      "year": 2021,
+      "week": 16,
+      "stage": "final",
+      "manager": "Tony",
+      "tradeId": "751165345997402112",
+      "points": 29.5,
+      "margin": 4.3,
+      "replacementToTie": 25.2
+    },
+    {
+      "year": 2021,
+      "week": 16,
+      "stage": "final",
+      "manager": "Tony",
+      "tradeId": "754017147822415872",
+      "points": 8.4,
+      "margin": 4.3,
+      "replacementToTie": 4.1
+    },
+    {
+      "year": 2021,
+      "week": 16,
+      "stage": "final",
+      "manager": "Tony",
+      "tradeId": "759191673220775936",
+      "points": 13.2,
+      "margin": 4.3,
+      "replacementToTie": 8.9
+    },
+    {
+      "year": 2022,
+      "week": 16,
+      "stage": "semifinal",
+      "manager": "Stew",
+      "tradeId": "880505837758652416",
+      "points": 25.3,
+      "margin": 14.02,
+      "replacementToTie": 11.28
+    },
+    {
+      "year": 2023,
+      "week": 16,
+      "stage": "semifinal",
+      "manager": "Stilly",
+      "tradeId": "1023059879336013824",
+      "points": 44.98,
+      "margin": 33.08,
+      "replacementToTie": 11.9
+    },
+    {
+      "year": 2024,
+      "week": 15,
+      "stage": "quarterfinal",
+      "manager": "Stilly",
+      "tradeId": "1144362000575840256",
+      "points": 32.9,
+      "margin": 3.26,
+      "replacementToTie": 29.64
+    },
+    {
+      "year": 2024,
+      "week": 15,
+      "stage": "quarterfinal",
+      "manager": "Stilly",
+      "tradeId": "1146947320588861440",
+      "points": 24.8,
+      "margin": 3.26,
+      "replacementToTie": 21.54
+    },
+    {
+      "year": 2024,
+      "week": 15,
+      "stage": "quarterfinal",
+      "manager": "JMid",
+      "tradeId": "1141777905656143872",
+      "points": 12.2,
+      "margin": 1.7,
+      "replacementToTie": 10.5
+    },
+    {
+      "year": 2024,
+      "week": 16,
+      "stage": "semifinal",
+      "manager": "Thommy",
+      "tradeId": "1144362000575840256",
+      "points": 15.8,
+      "margin": 2.3,
+      "replacementToTie": 13.5
+    },
+    {
+      "year": 2024,
+      "week": 16,
+      "stage": "semifinal",
+      "manager": "Thommy",
+      "tradeId": "1146947320588861440",
+      "points": 11.48,
+      "margin": 2.3,
+      "replacementToTie": 9.18
+    },
+    {
+      "year": 2024,
+      "week": 16,
+      "stage": "semifinal",
+      "manager": "Thommy",
+      "tradeId": "1152708228883660800",
+      "points": 5.5,
+      "margin": 2.3,
+      "replacementToTie": 3.2
+    },
+    {
+      "year": 2025,
+      "week": 16,
+      "stage": "semifinal",
+      "manager": "Thommy",
+      "tradeId": "1294402688213057536",
+      "points": 14,
+      "margin": 7.98,
+      "replacementToTie": 6.02
+    }
+  ],
+  "aggregateMarginSensitive": [
+    {
+      "year": 2020,
+      "week": 14,
+      "stage": "quarterfinal",
+      "winner": "Stover",
+      "margin": 2.12,
+      "points": 11.6
+    },
+    {
+      "year": 2021,
+      "week": 14,
+      "stage": "quarterfinal",
+      "winner": "Evans",
+      "margin": 27.22,
+      "points": 28.64
+    },
+    {
+      "year": 2021,
+      "week": 15,
+      "stage": "semifinal",
+      "winner": "Evans",
+      "margin": 12.74,
+      "points": 40.62
+    },
+    {
+      "year": 2021,
+      "week": 15,
+      "stage": "semifinal",
+      "winner": "Tony",
+      "margin": 21.52,
+      "points": 49.2
+    },
+    {
+      "year": 2021,
+      "week": 16,
+      "stage": "final",
+      "winner": "Tony",
+      "margin": 4.3,
+      "points": 62.9
+    },
+    {
+      "year": 2022,
+      "week": 16,
+      "stage": "semifinal",
+      "winner": "Stew",
+      "margin": 14.02,
+      "points": 35.2
+    },
+    {
+      "year": 2023,
+      "week": 15,
+      "stage": "quarterfinal",
+      "winner": "Stilly",
+      "margin": 41.3,
+      "points": 51.1
+    },
+    {
+      "year": 2023,
+      "week": 16,
+      "stage": "semifinal",
+      "winner": "Stilly",
+      "margin": 33.08,
+      "points": 65.58
+    },
+    {
+      "year": 2023,
+      "week": 17,
+      "stage": "final",
+      "winner": "Stilly",
+      "margin": 14.78,
+      "points": 25.2
+    },
+    {
+      "year": 2024,
+      "week": 15,
+      "stage": "quarterfinal",
+      "winner": "Stilly",
+      "margin": 3.26,
+      "points": 57.7
+    },
+    {
+      "year": 2024,
+      "week": 15,
+      "stage": "quarterfinal",
+      "winner": "JMid",
+      "margin": 1.7,
+      "points": 12.2
+    },
+    {
+      "year": 2024,
+      "week": 16,
+      "stage": "semifinal",
+      "winner": "Stilly",
+      "margin": 43.88,
+      "points": 55.9
+    },
+    {
+      "year": 2024,
+      "week": 16,
+      "stage": "semifinal",
+      "winner": "Thommy",
+      "margin": 2.3,
+      "points": 32.78
+    },
+    {
+      "year": 2025,
+      "week": 16,
+      "stage": "semifinal",
+      "winner": "Thommy",
+      "margin": 7.98,
+      "points": 14
+    }
+  ],
+  "limitations": [
+    "Actual starters, not causal no-trade counterfactuals.",
+    "2020–22 starter rows retain ownership timestamps; all observed championship bracket assets have null departure timestamp in source data.",
+    "2023–25 ownership filtered with approximate week windows; no boundary conflicts observed.",
+    "No ESPN-era claim; no 2026 final grade.",
+    "No production edits."
+  ]
+}
