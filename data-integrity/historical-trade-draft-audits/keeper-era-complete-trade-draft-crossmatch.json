@@ -1,0 +1,86 @@
+{
+  "status": "KEEPER_TRADE_CROSSMATCH_COMPLETE",
+  "source": "Fresh original Sleeper trade receipts for all known 2024 and 2025 trade weeks and following draft boards; commissioner-confirmed first keeper draft 2025",
+  "coverage": {
+    "2024": {
+      "trades": 8,
+      "nextDraftKeepers": 20,
+      "matches": 2
+    },
+    "2025": {
+      "trades": 8,
+      "nextDraftKeepers": 20,
+      "matches": 4
+    }
+  },
+  "matches": [
+    {
+      "season": 2024,
+      "tradeId": "1140082401968836608",
+      "playerId": "11632",
+      "player": "Malik Nabers",
+      "roster": 4,
+      "manager": "Stew",
+      "pick": "5.02"
+    },
+    {
+      "season": 2024,
+      "tradeId": "1144362000575840256",
+      "playerId": "6801",
+      "player": "Tee Higgins",
+      "roster": 3,
+      "manager": "Thommy",
+      "pick": "6.02"
+    },
+    {
+      "season": 2025,
+      "tradeId": "1294402688213057536",
+      "playerId": "7564",
+      "player": "Ja'Marr Chase",
+      "roster": 2,
+      "manager": "JMid",
+      "pick": "1.04"
+    },
+    {
+      "season": 2025,
+      "tradeId": "1294402688213057536",
+      "playerId": "7547",
+      "player": "Amon-Ra St. Brown",
+      "roster": 1,
+      "manager": "Stilly",
+      "pick": "1.08"
+    },
+    {
+      "season": 2025,
+      "tradeId": "1276026193660899328",
+      "playerId": "9221",
+      "player": "Jahmyr Gibbs",
+      "roster": 4,
+      "manager": "Stew",
+      "pick": "1.10"
+    },
+    {
+      "season": 2025,
+      "tradeId": "1273856224776962053",
+      "playerId": "7569",
+      "player": "Nico Collins",
+      "roster": 9,
+      "manager": "Kuhl",
+      "pick": "3.03"
+    }
+  ],
+  "onwardTrade": {
+    "player": "Ja'Marr Chase",
+    "firstTrade": "1276026193660899328",
+    "intermediateRoster": 1,
+    "finalTrade": "1294402688213057536",
+    "finalRoster": 2,
+    "keeperCredit": "JMid only"
+  },
+  "limitations": [
+    "Receipt-to-draft owner matches verified; continuous ownership through offseason not newly audited in this pass.",
+    "No inferred keeper dollar or positional surplus.",
+    "2027 keeper choices pending.",
+    "No production changes."
+  ]
+}
