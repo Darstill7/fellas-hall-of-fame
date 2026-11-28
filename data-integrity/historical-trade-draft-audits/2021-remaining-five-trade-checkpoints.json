@@ -1,0 +1,507 @@
+{
+  "season": 2021,
+  "status": "INITIAL_RESEARCH_WITH_PROVIDER_RECOUNT",
+  "source": "Original Sleeper transactions and matchups weeks 1–17 via Flaim; draft 2021; competitive cutoff Week16",
+  "trades": [
+    {
+      "id": "748585137259884544",
+      "date": "2021-09-28",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "received": "AJ Dillon",
+          "faab_paid": 5,
+          "draft": "Mitch 10.05",
+          "weeks": [
+            [
+              11,
+              12.7
+            ],
+            [
+              12,
+              17.5
+            ],
+            [
+              14,
+              7.1
+            ],
+            [
+              15,
+              10
+            ],
+            [
+              16,
+              7.1
+            ]
+          ],
+          "total": 54.4,
+          "starts": 5
+        },
+        {
+          "manager": "Mitch",
+          "received_faab": 5,
+          "total": 0,
+          "starts": 0
+        }
+      ],
+      "user_context": "Stilly acquired Dillon as Aaron Jones insurance",
+      "faab": {
+        "subsequent_paid_claims": [
+          [
+            "2021-09-29",
+            "Tennessee Titans",
+            9,
+            "748649779696955392"
+          ],
+          [
+            "2021-10-27",
+            "Devin Singletary",
+            35,
+            "758702386201124864"
+          ],
+          [
+            "2021-11-10",
+            "Brandon Bolden",
+            2,
+            "763829640958713856"
+          ],
+          [
+            "2021-11-24",
+            "T.Y. Hilton",
+            5,
+            "768758248613531648"
+          ],
+          [
+            "2021-11-24",
+            "David Johnson",
+            10,
+            "768757475083149312"
+          ],
+          [
+            "2021-11-24",
+            "Nyheim Hines",
+            8,
+            "768757237991772160"
+          ]
+        ],
+        "limitation": "FAAB fungible; no claim specific $5 funded an individual waiver."
+      }
+    },
+    {
+      "id": "751165345997402112",
+      "date": "2021-10-05",
+      "sides": [
+        {
+          "manager": "Koble",
+          "players": [
+            {
+              "name": "Zack Moss",
+              "draft": "Tony 9.10",
+              "weeks": [
+                [
+                  5,
+                  10.7
+                ],
+                [
+                  6,
+                  3.9
+                ],
+                [
+                  8,
+                  8.8
+                ],
+                [
+                  9,
+                  3.4
+                ],
+                [
+                  10,
+                  8.7
+                ]
+              ],
+              "total": 35.5
+            },
+            {
+              "name": "James Robinson",
+              "draft": "Tony 7.10",
+              "weeks": [
+                [
+                  5,
+                  22.2
+                ],
+                [
+                  6,
+                  17.6
+                ],
+                [
+                  8,
+                  4.4
+                ],
+                [
+                  10,
+                  16.4
+                ],
+                [
+                  11,
+                  10.8
+                ],
+                [
+                  12,
+                  11
+                ],
+                [
+                  13,
+                  2
+                ],
+                [
+                  14,
+                  0.4
+                ],
+                [
+                  15,
+                  16.3
+                ],
+                [
+                  16,
+                  1
+                ]
+              ],
+              "total": 102.1
+            }
+          ],
+          "total": 137.6,
+          "starts": 15
+        },
+        {
+          "manager": "Tony",
+          "player": "Joe Mixon",
+          "draft": "Koble 2.07",
+          "weeks": [
+            [
+              6,
+              23.8
+            ],
+            [
+              7,
+              11.9
+            ],
+            [
+              8,
+              24.1
+            ],
+            [
+              9,
+              25.5
+            ],
+            [
+              11,
+              24.3
+            ],
+            [
+              12,
+              30.3
+            ],
+            [
+              13,
+              9.4
+            ],
+            [
+              14,
+              7.8
+            ],
+            [
+              15,
+              6.5
+            ],
+            [
+              16,
+              29.5
+            ]
+          ],
+          "total": 193.1,
+          "starts": 10
+        }
+      ],
+      "asset_history": "Tony dropped Moss Sep15; reacquired Sep22 for $6 FAAB; Koble dropped Moss Nov21, Robinson Dec28",
+      "title_swap": {
+        "Tony": 109.78,
+        "Evans": 133.98,
+        "substitution": "Robinson 1 for Mixon 29.5"
+      }
+    },
+    {
+      "id": "754017147822415872",
+      "date": "2021-10-13",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "player": "Kareem Hunt",
+          "draft": "Tony 5.10",
+          "weeks": [
+            [
+              6,
+              9.3
+            ],
+            [
+              14,
+              2.8
+            ]
+          ],
+          "total": 12.1,
+          "starts": 2
+        },
+        {
+          "manager": "Tony",
+          "player": "CeeDee Lamb",
+          "draft": "Stilly 4.03",
+          "weeks": [
+            [
+              6,
+              31.6
+            ],
+            [
+              8,
+              14.2
+            ],
+            [
+              9,
+              3.3
+            ],
+            [
+              10,
+              25.6
+            ],
+            [
+              11,
+              2.9
+            ],
+            [
+              13,
+              15.7
+            ],
+            [
+              14,
+              11.1
+            ],
+            [
+              15,
+              8
+            ],
+            [
+              16,
+              8.4
+            ]
+          ],
+          "total": 120.8,
+          "starts": 9
+        }
+      ],
+      "boundary_observed": 40.9
+    },
+    {
+      "id": "754024908207583232",
+      "date": "2021-10-13",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "player": "Amari Cooper",
+          "draft": "Stew 4.10",
+          "weeks": [
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              21.2
+            ],
+            [
+              9,
+              4.7
+            ],
+            [
+              10,
+              7.1
+            ],
+            [
+              13,
+              6.1
+            ],
+            [
+              14,
+              13.6
+            ],
+            [
+              15,
+              1.8
+            ],
+            [
+              16,
+              18
+            ]
+          ],
+          "total": 80.5,
+          "starts": 8
+        },
+        {
+          "manager": "Stew",
+          "player": "Antonio Gibson",
+          "draft": "Birch 2.06 via Thommy Aug31",
+          "weeks": [
+            [
+              6,
+              3.4
+            ],
+            [
+              7,
+              5.6
+            ],
+            [
+              8,
+              6.9
+            ],
+            [
+              11,
+              7.5
+            ],
+            [
+              12,
+              20.1
+            ],
+            [
+              13,
+              19.6
+            ],
+            [
+              14,
+              3.1
+            ],
+            [
+              15,
+              15.5
+            ]
+          ],
+          "total": 81.7,
+          "starts": 8
+        }
+      ],
+      "boundary_observed": 11.4
+    },
+    {
+      "id": "759191673220775936",
+      "date": "2021-10-27",
+      "sides": [
+        {
+          "manager": "Tony",
+          "player": "Kyle Pitts",
+          "draft": "Kuhl 5.07",
+          "weeks": [
+            [
+              8,
+              2.3
+            ],
+            [
+              9,
+              7.7
+            ],
+            [
+              10,
+              8
+            ],
+            [
+              11,
+              4.4
+            ],
+            [
+              12,
+              3.6
+            ],
+            [
+              13,
+              6.8
+            ],
+            [
+              14,
+              8.6
+            ],
+            [
+              15,
+              10.7
+            ],
+            [
+              16,
+              13.2
+            ]
+          ],
+          "total": 65.3,
+          "starts": 9
+        },
+        {
+          "manager": "Kuhl",
+          "players": [
+            {
+              "name": "Jarvis Landry",
+              "draft": "Tony 10.01",
+              "weeks": [
+                [
+                  14,
+                  12.6
+                ]
+              ],
+              "total": 12.6
+            },
+            {
+              "name": "George Kittle",
+              "draft": "Tony 4.01",
+              "weeks": [
+                [
+                  10,
+                  13.5
+                ],
+                [
+                  11,
+                  11.4
+                ],
+                [
+                  12,
+                  1.8
+                ],
+                [
+                  13,
+                  36.1
+                ],
+                [
+                  14,
+                  27.6
+                ],
+                [
+                  15,
+                  12.3
+                ],
+                [
+                  16,
+                  3.1
+                ]
+              ],
+              "total": 105.8
+            }
+          ],
+          "total": 118.4,
+          "starts": 8
+        }
+      ],
+      "boundary_observed": 2.3,
+      "title_swap": {
+        "Tony": 128.18,
+        "Evans": 133.98,
+        "substitution": "Kittle 3.1 for Pitts 13.2"
+      }
+    }
+  ],
+  "limitations": [
+    "Kickoff verification pending; all corrected values are observed receiving-roster points",
+    "No complete bench data or full counterfactual season replay",
+    "Week17 excluded from competitive totals",
+    "No final grades or production changes"
+  ]
+}
