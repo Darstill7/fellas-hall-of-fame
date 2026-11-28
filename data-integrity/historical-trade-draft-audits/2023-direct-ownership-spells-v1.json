@@ -1,0 +1,351 @@
+{
+  "season": 2023,
+  "source": "Original completed Sleeper transactions weeks 1–17",
+  "status": "TRANSACTION_OWNERSHIP_RECOUNT",
+  "spells": [
+    {
+      "trade": "1012571602774532096",
+      "roster": "4",
+      "player": "CeeDee Lamb",
+      "playerId": "6786",
+      "from": "2023-09-27",
+      "fromUTC": "2023-09-27T01:35:28.592Z",
+      "end": {
+        "id": "1018289561511682048",
+        "date": "2023-10-12",
+        "utc": "2023-10-12T20:43:30.205Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1012571602774532096",
+      "roster": "4",
+      "player": "Travis Etienne Jr.",
+      "playerId": "7543",
+      "from": "2023-09-27",
+      "fromUTC": "2023-09-27T01:35:28.592Z",
+      "end": {
+        "id": "1031251467312775168",
+        "date": "2023-11-17",
+        "utc": "2023-11-17T23:24:53.067Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1012571602774532096",
+      "roster": "9",
+      "player": "James Conner",
+      "playerId": "4137",
+      "from": "2023-09-27",
+      "fromUTC": "2023-09-27T01:35:28.592Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1012571602774532096",
+      "roster": "9",
+      "player": "De'Von Achane",
+      "playerId": "9226",
+      "from": "2023-09-27",
+      "fromUTC": "2023-09-27T01:35:28.592Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1012571602774532096",
+      "roster": "9",
+      "player": "Puka Nacua",
+      "playerId": "9493",
+      "from": "2023-09-27",
+      "fromUTC": "2023-09-27T01:35:28.592Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1018289561511682048",
+      "roster": "4",
+      "player": "Tony Pollard",
+      "playerId": "5967",
+      "from": "2023-10-12",
+      "fromUTC": "2023-10-12T20:43:30.205Z",
+      "end": {
+        "id": "1028057686711058432",
+        "date": "2023-11-08",
+        "utc": "2023-11-08T19:13:06.745Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1018289561511682048",
+      "roster": "4",
+      "player": "Jaxon Smith-Njigba",
+      "playerId": "9488",
+      "from": "2023-10-12",
+      "fromUTC": "2023-10-12T20:43:30.205Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1018289561511682048",
+      "roster": "10",
+      "player": "CeeDee Lamb",
+      "playerId": "6786",
+      "from": "2023-10-12",
+      "fromUTC": "2023-10-12T20:43:30.205Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1018289561511682048",
+      "roster": "10",
+      "player": "Kenny Gainwell",
+      "playerId": "7567",
+      "from": "2023-10-12",
+      "fromUTC": "2023-10-12T20:43:30.205Z",
+      "end": {
+        "id": "1026923055127437312",
+        "date": "2023-11-05",
+        "utc": "2023-11-05T16:00:44.951Z",
+        "type": "add"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1023059879336013824",
+      "roster": "1",
+      "player": "Mike Evans",
+      "playerId": "2216",
+      "from": "2023-10-26",
+      "fromUTC": "2023-10-26T00:16:49.969Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1023059879336013824",
+      "roster": "1",
+      "player": "Derrick Henry",
+      "playerId": "3198",
+      "from": "2023-10-26",
+      "fromUTC": "2023-10-26T00:16:49.969Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1023059879336013824",
+      "roster": "7",
+      "player": "Cooper Kupp",
+      "playerId": "4039",
+      "from": "2023-10-26",
+      "fromUTC": "2023-10-26T00:16:49.969Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "1",
+      "player": "Courtland Sutton",
+      "playerId": "5045",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "1",
+      "player": "David Montgomery",
+      "playerId": "5892",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "1",
+      "player": "Jaylen Waddle",
+      "playerId": "7526",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "3",
+      "player": "Davante Adams",
+      "playerId": "2133",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "3",
+      "player": "Gus Edwards",
+      "playerId": "5248",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "3",
+      "player": "Tony Pollard",
+      "playerId": "5967",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "4",
+      "player": "DeAndre Hopkins",
+      "playerId": "1426",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "4",
+      "player": "Amari Cooper",
+      "playerId": "2309",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": {
+        "id": "1031251467312775168",
+        "date": "2023-11-17",
+        "utc": "2023-11-17T23:24:53.067Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1028057686711058432",
+      "roster": "4",
+      "player": "Josh Jacobs",
+      "playerId": "5850",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T19:13:06.745Z",
+      "end": {
+        "id": "1031121022772555776",
+        "date": "2023-11-17",
+        "utc": "2023-11-17T13:46:06.509Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1028065885325508608",
+      "roster": "2",
+      "player": "Joe Mixon",
+      "playerId": "4018",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T20:28:31.775Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1028065885325508608",
+      "roster": "4",
+      "player": "Jordan Addison",
+      "playerId": "9756",
+      "from": "2023-11-08",
+      "fromUTC": "2023-11-08T20:28:31.775Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1031121022772555776",
+      "roster": "4",
+      "player": "Gabe Davis",
+      "playerId": "6943",
+      "from": "2023-11-17",
+      "fromUTC": "2023-11-17T13:46:06.509Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1031121022772555776",
+      "roster": "6",
+      "player": "Josh Jacobs",
+      "playerId": "5850",
+      "from": "2023-11-17",
+      "fromUTC": "2023-11-17T13:46:06.509Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1031121022772555776",
+      "roster": "6",
+      "player": "Justin Jefferson",
+      "playerId": "6794",
+      "from": "2023-11-17",
+      "fromUTC": "2023-11-17T13:46:06.509Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1031251467312775168",
+      "roster": "4",
+      "player": "Breece Hall",
+      "playerId": "8155",
+      "from": "2023-11-17",
+      "fromUTC": "2023-11-17T23:24:53.067Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1031251467312775168",
+      "roster": "7",
+      "player": "Amari Cooper",
+      "playerId": "2309",
+      "from": "2023-11-17",
+      "fromUTC": "2023-11-17T23:24:53.067Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1031251467312775168",
+      "roster": "7",
+      "player": "Travis Etienne Jr.",
+      "playerId": "7543",
+      "from": "2023-11-17",
+      "fromUTC": "2023-11-17T23:24:53.067Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1038099277249245184",
+      "roster": "2",
+      "player": "Ja'Marr Chase",
+      "playerId": "7564",
+      "from": "2023-12-06",
+      "fromUTC": "2023-12-06T14:08:40.442Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1038099277249245184",
+      "roster": "9",
+      "player": "Tyler Lockett",
+      "playerId": "2374",
+      "from": "2023-12-06",
+      "fromUTC": "2023-12-06T14:08:40.442Z",
+      "end": null,
+      "reacq": []
+    }
+  ],
+  "limitations": [
+    "End null means no subsequent departure found within retrieved weeks; not proof of offseason retention.",
+    "Kickoff eligibility separately required."
+  ]
+}
