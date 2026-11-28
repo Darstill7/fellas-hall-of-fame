@@ -1,0 +1,802 @@
+{
+  "status": "BRACKET_STARTER_OBSERVATIONS_WITH_OWNERSHIP_WINDOW_FILTER",
+  "bracketBlob": "90c96eb8c43c1f970ed929554ca23c711dabca2d",
+  "seasons": [
+    {
+      "year": 2023,
+      "champion": "Stilly",
+      "ownershipSha": "b2d5d3156caf66f1f455c190ffac1c581fdff7d7",
+      "success": true,
+      "games": [
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "sides": [
+            {
+              "manager": "Stilly",
+              "score": 146.36,
+              "assets": [
+                {
+                  "trade": "1023059879336013824",
+                  "id": "2216",
+                  "player": "Mike Evans",
+                  "points": 13.7,
+                  "acquiredUTC": "2023-10-26T00:16:49.969Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1023059879336013824",
+                  "id": "3198",
+                  "player": "Derrick Henry",
+                  "points": 3,
+                  "acquiredUTC": "2023-10-26T00:16:49.969Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1028057686711058432",
+                  "id": "5892",
+                  "player": "David Montgomery",
+                  "points": 9.2,
+                  "acquiredUTC": "2023-11-08T19:13:06.745Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1028057686711058432",
+                  "id": "7526",
+                  "player": "Jaylen Waddle",
+                  "points": 25.2,
+                  "acquiredUTC": "2023-11-08T19:13:06.745Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 51.1
+            },
+            {
+              "manager": "Birch",
+              "score": 105.06,
+              "assets": [
+                {
+                  "trade": "1018289561511682048",
+                  "id": "6786",
+                  "player": "CeeDee Lamb",
+                  "points": 15.1,
+                  "acquiredUTC": "2023-10-12T20:43:30.205Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 15.1
+            }
+          ],
+          "winner": "Stilly",
+          "margin": 41.3,
+          "acquiredPointsMinusMargin": 9.8,
+          "tradeLevel": {
+            "1023059879336013824": 16.7,
+            "1028057686711058432": 34.4
+          }
+        },
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "sides": [
+            {
+              "manager": "Evans",
+              "score": 94.22,
+              "assets": [
+                {
+                  "trade": "1028065885325508608",
+                  "id": "4018",
+                  "player": "Joe Mixon",
+                  "points": 13.6,
+                  "acquiredUTC": "2023-11-08T20:28:31.775Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1038099277249245184",
+                  "id": "7564",
+                  "player": "Ja'Marr Chase",
+                  "points": 8.4,
+                  "acquiredUTC": "2023-12-06T14:08:40.442Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 22
+            },
+            {
+              "manager": "Mitch",
+              "score": 110.32,
+              "assets": [
+                {
+                  "trade": "1031121022772555776",
+                  "id": "6794",
+                  "player": "Justin Jefferson",
+                  "points": 11.9,
+                  "acquiredUTC": "2023-11-17T13:46:06.509Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 11.9
+            }
+          ],
+          "winner": "Mitch",
+          "margin": 16.1,
+          "acquiredPointsMinusMargin": -4.2,
+          "tradeLevel": {
+            "1031121022772555776": 11.9
+          }
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "sides": [
+            {
+              "manager": "Stilly",
+              "score": 141.66,
+              "assets": [
+                {
+                  "trade": "1023059879336013824",
+                  "id": "2216",
+                  "player": "Mike Evans",
+                  "points": 24.1,
+                  "acquiredUTC": "2023-10-26T00:16:49.969Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1023059879336013824",
+                  "id": "3198",
+                  "player": "Derrick Henry",
+                  "points": 20.88,
+                  "acquiredUTC": "2023-10-26T00:16:49.969Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1028057686711058432",
+                  "id": "5892",
+                  "player": "David Montgomery",
+                  "points": 13.9,
+                  "acquiredUTC": "2023-11-08T19:13:06.745Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1028057686711058432",
+                  "id": "7526",
+                  "player": "Jaylen Waddle",
+                  "points": 6.7,
+                  "acquiredUTC": "2023-11-08T19:13:06.745Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 65.58
+            },
+            {
+              "manager": "Tony",
+              "score": 108.58,
+              "assets": [
+                {
+                  "trade": "1023059879336013824",
+                  "id": "4039",
+                  "player": "Cooper Kupp",
+                  "points": 7.9,
+                  "acquiredUTC": "2023-10-26T00:16:49.969Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1031251467312775168",
+                  "id": "7543",
+                  "player": "Travis Etienne Jr.",
+                  "points": 4.6,
+                  "acquiredUTC": "2023-11-17T23:24:53.067Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 12.5
+            }
+          ],
+          "winner": "Stilly",
+          "margin": 33.08,
+          "acquiredPointsMinusMargin": 32.5,
+          "tradeLevel": {
+            "1023059879336013824": 44.98,
+            "1028057686711058432": 20.6
+          }
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "sides": [
+            {
+              "manager": "Koble",
+              "score": 104.2,
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Mitch",
+              "score": 131.12,
+              "assets": [
+                {
+                  "trade": "1031121022772555776",
+                  "id": "6794",
+                  "player": "Justin Jefferson",
+                  "points": 23.1,
+                  "acquiredUTC": "2023-11-17T13:46:06.509Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 23.1
+            }
+          ],
+          "winner": "Mitch",
+          "margin": 26.92,
+          "acquiredPointsMinusMargin": -3.82,
+          "tradeLevel": {
+            "1031121022772555776": 23.1
+          }
+        },
+        {
+          "week": 17,
+          "stage": "final",
+          "sides": [
+            {
+              "manager": "Stilly",
+              "score": 104.96,
+              "assets": [
+                {
+                  "trade": "1023059879336013824",
+                  "id": "2216",
+                  "player": "Mike Evans",
+                  "points": 8.5,
+                  "acquiredUTC": "2023-10-26T00:16:49.969Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1023059879336013824",
+                  "id": "3198",
+                  "player": "Derrick Henry",
+                  "points": 4.2,
+                  "acquiredUTC": "2023-10-26T00:16:49.969Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1028057686711058432",
+                  "id": "5892",
+                  "player": "David Montgomery",
+                  "points": 12.5,
+                  "acquiredUTC": "2023-11-08T19:13:06.745Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 25.2
+            },
+            {
+              "manager": "Mitch",
+              "score": 90.18,
+              "assets": [
+                {
+                  "trade": "1031121022772555776",
+                  "id": "6794",
+                  "player": "Justin Jefferson",
+                  "points": 8.4,
+                  "acquiredUTC": "2023-11-17T13:46:06.509Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 8.4
+            }
+          ],
+          "winner": "Stilly",
+          "margin": 14.78,
+          "acquiredPointsMinusMargin": 10.42,
+          "tradeLevel": {
+            "1023059879336013824": 12.7,
+            "1028057686711058432": 12.5
+          }
+        }
+      ],
+      "excluded": [],
+      "boundaries": []
+    },
+    {
+      "year": 2024,
+      "champion": "Thommy",
+      "ownershipSha": "fb6f01dc1f0230f0cbd4a949deb2d4cd510845c9",
+      "success": true,
+      "games": [
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "sides": [
+            {
+              "manager": "Stilly",
+              "score": 125.94,
+              "assets": [
+                {
+                  "trade": "1144362000575840256",
+                  "id": "5927",
+                  "player": "Terry McLaurin",
+                  "points": 22.8,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1144362000575840256",
+                  "id": "9226",
+                  "player": "De'Von Achane",
+                  "points": 10.1,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1146947320588861440",
+                  "id": "9224",
+                  "player": "Chase Brown",
+                  "points": 24.8,
+                  "acquiredUTC": "2024-10-02T12:11:50.855Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 57.7
+            },
+            {
+              "manager": "Birch",
+              "score": 122.68,
+              "assets": [],
+              "points": 0
+            }
+          ],
+          "winner": "Stilly",
+          "margin": 3.26,
+          "acquiredPointsMinusMargin": 54.44,
+          "tradeLevel": {
+            "1144362000575840256": 32.9,
+            "1146947320588861440": 24.8
+          }
+        },
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "sides": [
+            {
+              "manager": "JMid",
+              "score": 110.24,
+              "assets": [
+                {
+                  "trade": "1141777905656143872",
+                  "id": "8150",
+                  "player": "Kyren Williams",
+                  "points": 12.2,
+                  "acquiredUTC": "2024-09-17T14:50:48.761Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 12.2
+            },
+            {
+              "manager": "Tony",
+              "score": 108.54,
+              "assets": [
+                {
+                  "trade": "1152708228883660800",
+                  "id": "4039",
+                  "player": "Cooper Kupp",
+                  "points": 0,
+                  "acquiredUTC": "2024-10-17T20:37:13.617Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1152708228883660800",
+                  "id": "7021",
+                  "player": "Rico Dowdle",
+                  "points": 14.9,
+                  "acquiredUTC": "2024-10-17T20:37:13.617Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 14.9
+            }
+          ],
+          "winner": "JMid",
+          "margin": 1.7,
+          "acquiredPointsMinusMargin": 10.5,
+          "tradeLevel": {
+            "1141777905656143872": 12.2
+          }
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "sides": [
+            {
+              "manager": "Stilly",
+              "score": 174.82,
+              "assets": [
+                {
+                  "trade": "1144362000575840256",
+                  "id": "5927",
+                  "player": "Terry McLaurin",
+                  "points": 14.5,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1144362000575840256",
+                  "id": "9226",
+                  "player": "De'Von Achane",
+                  "points": 29,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1146947320588861440",
+                  "id": "9224",
+                  "player": "Chase Brown",
+                  "points": 12.4,
+                  "acquiredUTC": "2024-10-02T12:11:50.855Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 55.9
+            },
+            {
+              "manager": "Stover",
+              "score": 130.94,
+              "assets": [
+                {
+                  "trade": "1140082401968836608",
+                  "id": "2133",
+                  "player": "Davante Adams",
+                  "points": 16.3,
+                  "acquiredUTC": "2024-09-12T22:16:24.394Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 16.3
+            }
+          ],
+          "winner": "Stilly",
+          "margin": 43.88,
+          "acquiredPointsMinusMargin": 12.02,
+          "tradeLevel": {
+            "1144362000575840256": 43.5,
+            "1146947320588861440": 12.4
+          }
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "sides": [
+            {
+              "manager": "JMid",
+              "score": 121.08,
+              "assets": [
+                {
+                  "trade": "1141777905656143872",
+                  "id": "8150",
+                  "player": "Kyren Williams",
+                  "points": 19.4,
+                  "acquiredUTC": "2024-09-17T14:50:48.761Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 19.4
+            },
+            {
+              "manager": "Thommy",
+              "score": 123.38,
+              "assets": [
+                {
+                  "trade": "1144362000575840256",
+                  "id": "6801",
+                  "player": "Tee Higgins",
+                  "points": 15.8,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1146947320588861440",
+                  "id": "6804",
+                  "player": "Jordan Love",
+                  "points": 11.48,
+                  "acquiredUTC": "2024-10-02T12:11:50.855Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1152708228883660800",
+                  "id": "1466",
+                  "player": "Travis Kelce",
+                  "points": 5.5,
+                  "acquiredUTC": "2024-10-17T20:37:13.617Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 32.78
+            }
+          ],
+          "winner": "Thommy",
+          "margin": 2.3,
+          "acquiredPointsMinusMargin": 30.48,
+          "tradeLevel": {
+            "1144362000575840256": 15.8,
+            "1146947320588861440": 11.48,
+            "1152708228883660800": 5.5
+          }
+        },
+        {
+          "week": 17,
+          "stage": "final",
+          "sides": [
+            {
+              "manager": "Stilly",
+              "score": 114.88,
+              "assets": [
+                {
+                  "trade": "1144362000575840256",
+                  "id": "5927",
+                  "player": "Terry McLaurin",
+                  "points": 1,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1144362000575840256",
+                  "id": "9226",
+                  "player": "De'Von Achane",
+                  "points": 4.8,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1146947320588861440",
+                  "id": "9224",
+                  "player": "Chase Brown",
+                  "points": 11.1,
+                  "acquiredUTC": "2024-10-02T12:11:50.855Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 16.9
+            },
+            {
+              "manager": "Thommy",
+              "score": 205.3,
+              "assets": [
+                {
+                  "trade": "1144362000575840256",
+                  "id": "6801",
+                  "player": "Tee Higgins",
+                  "points": 34.6,
+                  "acquiredUTC": "2024-09-24T23:39:59.690Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1146947320588861440",
+                  "id": "6804",
+                  "player": "Jordan Love",
+                  "points": 14,
+                  "acquiredUTC": "2024-10-02T12:11:50.855Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1152708228883660800",
+                  "id": "1466",
+                  "player": "Travis Kelce",
+                  "points": 18.4,
+                  "acquiredUTC": "2024-10-17T20:37:13.617Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 67
+            }
+          ],
+          "winner": "Thommy",
+          "margin": 90.42,
+          "acquiredPointsMinusMargin": -23.42,
+          "tradeLevel": {
+            "1144362000575840256": 34.6,
+            "1146947320588861440": 14,
+            "1152708228883660800": 18.4
+          }
+        }
+      ],
+      "excluded": [],
+      "boundaries": []
+    },
+    {
+      "year": 2025,
+      "champion": "Scott",
+      "ownershipSha": "395f1b4714d32972eaa3e11c6110340aaff932ae",
+      "success": true,
+      "games": [
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "sides": [
+            {
+              "manager": "Thommy",
+              "score": 148.76,
+              "assets": [
+                {
+                  "trade": "1294402688213057536",
+                  "id": "5859",
+                  "player": "A.J. Brown",
+                  "points": 11.1,
+                  "acquiredUTC": "2025-11-12T21:03:48.712Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 11.1
+            },
+            {
+              "manager": "Stew",
+              "score": 121.5,
+              "assets": [
+                {
+                  "trade": "1274473433362604032",
+                  "id": "12529",
+                  "player": "TreVeyon Henderson",
+                  "points": 31.1,
+                  "acquiredUTC": "2025-09-21T15:42:54.999Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1276026193660899328",
+                  "id": "9221",
+                  "player": "Jahmyr Gibbs",
+                  "points": 7.8,
+                  "acquiredUTC": "2025-09-23T12:13:37.199Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1276026193660899328",
+                  "id": "12489",
+                  "player": "RJ Harvey",
+                  "points": 10.5,
+                  "acquiredUTC": "2025-09-23T12:13:37.199Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1294724519813988352",
+                  "id": "8110",
+                  "player": "Jake Ferguson",
+                  "points": 2.6,
+                  "acquiredUTC": "2025-11-13T15:59:29.406Z",
+                  "departedUTC": null
+                },
+                {
+                  "trade": "1294724519813988352",
+                  "id": "8228",
+                  "player": "Jaylen Warren",
+                  "points": 6.3,
+                  "acquiredUTC": "2025-11-13T15:59:29.406Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 58.3
+            }
+          ],
+          "winner": "Thommy",
+          "margin": 27.26,
+          "acquiredPointsMinusMargin": -16.16,
+          "tradeLevel": {
+            "1294402688213057536": 11.1
+          }
+        },
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "sides": [
+            {
+              "manager": "Tony",
+              "score": 119.8,
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "score": 120.52,
+              "assets": [],
+              "points": 0
+            }
+          ],
+          "winner": "Birch",
+          "margin": 0.72,
+          "acquiredPointsMinusMargin": -0.72,
+          "tradeLevel": {}
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "sides": [
+            {
+              "manager": "Thommy",
+              "score": 134.28,
+              "assets": [
+                {
+                  "trade": "1294402688213057536",
+                  "id": "5859",
+                  "player": "A.J. Brown",
+                  "points": 14,
+                  "acquiredUTC": "2025-11-12T21:03:48.712Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 14
+            },
+            {
+              "manager": "Mitch",
+              "score": 126.3,
+              "assets": [],
+              "points": 0
+            }
+          ],
+          "winner": "Thommy",
+          "margin": 7.98,
+          "acquiredPointsMinusMargin": 6.02,
+          "tradeLevel": {
+            "1294402688213057536": 14
+          }
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "sides": [
+            {
+              "manager": "Scott",
+              "score": 141.88,
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "score": 70.4,
+              "assets": [],
+              "points": 0
+            }
+          ],
+          "winner": "Scott",
+          "margin": 71.48,
+          "acquiredPointsMinusMargin": -71.48,
+          "tradeLevel": {}
+        },
+        {
+          "week": 17,
+          "stage": "final",
+          "sides": [
+            {
+              "manager": "Thommy",
+              "score": 86,
+              "assets": [
+                {
+                  "trade": "1294402688213057536",
+                  "id": "5859",
+                  "player": "A.J. Brown",
+                  "points": 9.3,
+                  "acquiredUTC": "2025-11-12T21:03:48.712Z",
+                  "departedUTC": null
+                }
+              ],
+              "points": 9.3
+            },
+            {
+              "manager": "Scott",
+              "score": 156.32,
+              "assets": [],
+              "points": 0
+            }
+          ],
+          "winner": "Scott",
+          "margin": 70.32,
+          "acquiredPointsMinusMargin": -70.32,
+          "tradeLevel": {}
+        }
+      ],
+      "excluded": [],
+      "boundaries": []
+    }
+  ],
+  "limitations": [
+    "Approximate Thursday-to-Thursday UTC week window; any within-week departures require precise kickoff verification. All observed boundary cases retained explicitly.",
+    "Actual starters only; margin sensitivity is not a no-trade simulation.",
+    "No production changes."
+  ]
+}
