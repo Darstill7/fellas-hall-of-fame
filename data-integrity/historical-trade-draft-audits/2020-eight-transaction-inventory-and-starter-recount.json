@@ -1,0 +1,499 @@
+{
+  "season": 2020,
+  "status": "INITIAL_PROVIDER_RECOUNT",
+  "source": "Original Sleeper transactions and finalized matchups weeks 1–17, original draft, verified repository playoff bracket",
+  "scope": "Weeks 1–13 regular; 14 quarterfinal,15 semifinal,16 championship; 17 all unpaired. Starts through 16 include unpaired placement-week lineups, not necessarily competitive matchups.",
+  "championship": {
+    "Koble": 117.48,
+    "Mitch": 99.42,
+    "week": 16
+  },
+  "trades": [
+    {
+      "id": "614536176472264704",
+      "date": "2020-09-23",
+      "faab": {
+        "Tony": -1,
+        "Stilly": 1
+      }
+    },
+    {
+      "id": "614849640176623616",
+      "date": "2020-09-24",
+      "sides": [
+        {
+          "manager": "Evans",
+          "players": [
+            {
+              "name": "Ronald Jones",
+              "draft": "Stew 8.04",
+              "weeks": [
+                [
+                  6,
+                  25.1
+                ],
+                [
+                  7,
+                  10.1
+                ],
+                [
+                  8,
+                  4.6
+                ],
+                [
+                  10,
+                  25.3
+                ],
+                [
+                  11,
+                  2.4
+                ],
+                [
+                  14,
+                  14.9
+                ]
+              ],
+              "total": 82.4
+            },
+            {
+              "name": "Nyheim Hines",
+              "weeks": [
+                [
+                  4,
+                  4.7
+                ],
+                [
+                  9,
+                  4.8
+                ]
+              ],
+              "total": 9.5
+            }
+          ],
+          "total": 91.9,
+          "starts": 8
+        },
+        {
+          "manager": "Stew",
+          "player": "A.J. Green",
+          "draft": "Evans 7.04",
+          "total": 0,
+          "starts": 0
+        }
+      ],
+      "ownership": "Hines acquired by Stew $22 Sep16; Evans dropped Nov11. Green dropped Oct14 for Claypool ($21), reacquired Oct21 $0; Week8 2.9 belongs to new ownership spell, not direct trade; dropped Nov4."
+    },
+    {
+      "id": "616864423201554432",
+      "date": "2020-09-30",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "players": [
+            [
+              "DeSean Jackson",
+              0,
+              0
+            ],
+            [
+              "Travis Kelce",
+              217.06,
+              12
+            ],
+            [
+              "Marquise Brown",
+              73.1,
+              8
+            ]
+          ],
+          "total": 290.16,
+          "starts": 20
+        },
+        {
+          "manager": "Thommy",
+          "players": [
+            [
+              "Allen Robinson",
+              170.3,
+              12
+            ],
+            [
+              "Tyler Higbee",
+              5.7,
+              2
+            ],
+            [
+              "D'Andre Swift",
+              90.4,
+              7
+            ]
+          ],
+          "total": 266.4,
+          "starts": 21
+        }
+      ],
+      "ownership": "Jackson free add Thommy Sep7, dropped Stilly Oct15; Higbee dropped Thommy Nov18."
+    },
+    {
+      "id": "622492390107738112",
+      "date": "2020-10-15",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "players": [
+            [
+              "Lamar Jackson",
+              207.8,
+              9
+            ],
+            [
+              "J.K. Dobbins",
+              84.7,
+              7
+            ]
+          ],
+          "total": 292.5,
+          "starts": 16
+        },
+        {
+          "manager": "Tony",
+          "players": [
+            [
+              "Kyler Murray",
+              225.02,
+              9
+            ]
+          ],
+          "total": 225.02,
+          "starts": 9
+        }
+      ],
+      "boundary_observed": 57.16
+    },
+    {
+      "id": "625902992721264640",
+      "date": "2020-10-25",
+      "timestamp": 1603589460550,
+      "faab": {
+        "Stew": -1,
+        "Stilly": 1
+      }
+    },
+    {
+      "id": "625903284296683520",
+      "date": "2020-10-25",
+      "timestamp": 1603589501519,
+      "faab": {
+        "Stew": 1,
+        "Stilly": -1
+      }
+    },
+    {
+      "id": "629416763662086144",
+      "date": "2020-11-03",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "player": "George Kittle",
+          "weeks": [
+            [
+              16,
+              11.2
+            ]
+          ],
+          "total": 11.2,
+          "starts": 1,
+          "faab_paid": 5
+        },
+        {
+          "manager": "Stew",
+          "faab_received": 5,
+          "total": 0,
+          "starts": 0
+        }
+      ]
+    },
+    {
+      "id": "629818920752209920",
+      "date": "2020-11-04",
+      "sides": [
+        {
+          "manager": "Stew",
+          "player": "Michael Thomas",
+          "weeks": [
+            [
+              9,
+              7.6
+            ],
+            [
+              10,
+              3.7
+            ],
+            [
+              11,
+              14.9
+            ],
+            [
+              12,
+              7.1
+            ],
+            [
+              13,
+              15
+            ],
+            [
+              14,
+              12.4
+            ]
+          ],
+          "total": 60.7,
+          "starts": 6
+        },
+        {
+          "manager": "Stover",
+          "players": [
+            {
+              "name": "DJ Moore",
+              "weeks": [
+                [
+                  9,
+                  2.8
+                ],
+                [
+                  10,
+                  17.6
+                ],
+                [
+                  11,
+                  19.3
+                ],
+                [
+                  12,
+                  8.1
+                ],
+                [
+                  15,
+                  17.2
+                ],
+                [
+                  16,
+                  6.2
+                ]
+              ],
+              "total": 71.2
+            },
+            {
+              "name": "Clyde Edwards-Helaire",
+              "weeks": [
+                [
+                  9,
+                  10.9
+                ],
+                [
+                  11,
+                  20.2
+                ],
+                [
+                  12,
+                  4.4
+                ],
+                [
+                  13,
+                  0
+                ],
+                [
+                  14,
+                  11.6
+                ],
+                [
+                  15,
+                  8.8
+                ],
+                [
+                  16,
+                  0
+                ]
+              ],
+              "total": 55.9
+            }
+          ],
+          "total": 127.1,
+          "starts": 13
+        }
+      ],
+      "boundary_observed": 21.3,
+      "legacy_difference": 89.7,
+      "legacy_difference_explanation": "Week9 explains 21.3 only; remaining 68.4 unexplained, requires ledger provenance audit"
+    }
+  ],
+  "draft": [
+    [
+      "Edwards-Helaire",
+      "Stew",
+      "1.07"
+    ],
+    [
+      "Thomas",
+      "Stover",
+      "1.08"
+    ],
+    [
+      "Jackson",
+      "Tony",
+      "3.01"
+    ],
+    [
+      "Kelce",
+      "Thommy",
+      "3.02"
+    ],
+    [
+      "Kittle",
+      "Stew",
+      "3.07"
+    ],
+    [
+      "Robinson",
+      "Stilly",
+      "3.10"
+    ],
+    [
+      "Moore",
+      "Stew",
+      "4.04"
+    ],
+    [
+      "Murray",
+      "Stilly",
+      "6.01"
+    ],
+    [
+      "Brown",
+      "Thommy",
+      "6.09"
+    ],
+    [
+      "Green",
+      "Evans",
+      "7.04"
+    ],
+    [
+      "Swift",
+      "Stilly",
+      "8.01"
+    ],
+    [
+      "Jones",
+      "Stew",
+      "8.04"
+    ],
+    [
+      "Dobbins",
+      "Tony",
+      "8.10"
+    ],
+    [
+      "Higbee",
+      "Stilly",
+      "9.10"
+    ]
+  ],
+  "sensitive": [
+    [
+      "Kelce",
+      "Stilly",
+      11,
+      "Tony",
+      94.7,
+      83.06,
+      22.86
+    ],
+    [
+      "Kelce",
+      "Stilly",
+      14,
+      "Stew",
+      115.72,
+      97.64,
+      36.6
+    ],
+    [
+      "Robinson",
+      "Thommy",
+      14,
+      "Tony",
+      151.32,
+      125.56,
+      35.8
+    ],
+    [
+      "Jackson",
+      "Stilly",
+      11,
+      "Tony",
+      94.7,
+      83.06,
+      34.04
+    ],
+    [
+      "Jackson",
+      "Stilly",
+      14,
+      "Stew",
+      115.72,
+      97.64,
+      48.22
+    ],
+    [
+      "Jackson",
+      "Stilly",
+      15,
+      "Thommy",
+      148.72,
+      124.46,
+      40.82
+    ],
+    [
+      "Thomas",
+      "Stew",
+      13,
+      "Evans",
+      113.04,
+      107.72,
+      15
+    ],
+    [
+      "Moore",
+      "Stover",
+      9,
+      "Koble",
+      100.2,
+      91.12,
+      13.7
+    ],
+    [
+      "Moore",
+      "Stover",
+      11,
+      "Stew",
+      117.38,
+      96.58,
+      39.5
+    ],
+    [
+      "Moore",
+      "Stover",
+      14,
+      "Evans",
+      110.84,
+      108.72,
+      11.6
+    ]
+  ],
+  "limitations": [
+    "All traded picks voided; none present in these receipts",
+    "No independent kickoff/injury verification",
+    "No final grades or production changes",
+    "FAAB-only transfers are separate from player trade leaderboard denominator pending policy"
+  ]
+}
