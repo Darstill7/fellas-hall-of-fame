@@ -1,0 +1,97 @@
+{
+  "season": 2022,
+  "status": "EDITORIAL_CANDIDATES_NOT_FINAL",
+  "sources": {
+    "matched": "f54e58de1f3b54c6546cc4784237b73e3d63ca5b",
+    "paired": "07ed01b15b05d139e18106db7ea0e548177acdb4",
+    "ownership": "037ebce7cf8e3ab351d270b2373b2f36d0f62d14",
+    "impact": "8f4796a52db94223ad9919ec0111d10a1d781ba2",
+    "canceledGame": "b25edad9ff3a2e8c7111df031cbf8ef30363615a"
+  },
+  "articles": [
+    {
+      "id": "875965138744864768",
+      "date": "2022-09-15 UTC / September 14 ET",
+      "title": "The Taylor–Barkley disaster",
+      "grades": {
+        "Stilly": "D-",
+        "Mitch": "A+"
+      },
+      "index": 5,
+      "text": "Stilly acquired Jonathan Taylor (107.90 points, 10 starts); Mitch received Saquon Barkley and Adam Thielen (321.40, 26 starts). Matched-week advantage Mitch 205.10. Mitch won their quarterfinal 127.90–94.92. A controlled exchange of Taylor's 1.80 and Barkley's 20.50, leaving Thielen and all other starters unchanged, yields Stilly 113.62–109.20. Mitch didn't just win the trade on production; he eliminated the guy who gave him Barkley. No definitive alternate championship.",
+      "confidence": "medium",
+      "indexStatus": "tentative_pending_contemporaneous_market_verification"
+    },
+    {
+      "id": "880505837758652416",
+      "date": "2022-09-27",
+      "title": "Stew acquires Justin Jefferson",
+      "grades": {
+        "Stew": "A-",
+        "Evans": "B"
+      },
+      "index": 5,
+      "text": "Stew received Justin Jefferson and Cordarrelle Patterson (268.06, 14 starts); Evans received Mike Williams, James Conner and James Robinson (266.20, 21 starts). Matched-week advantage Stew 26.26. Jefferson scored 25.30 in a 14.02-point semifinal victory. Patterson subsequently moved to Birch in the Chase deal; Robinson moved to Tony. Preserve intermediate asset value without double counting.",
+      "confidence": "medium",
+      "indexStatus": "tentative_pending_contemporaneous_market_verification"
+    },
+    {
+      "id": "881580705233195008",
+      "date": "2022-09-30",
+      "title": "Fournette finds another home",
+      "grades": {
+        "Thommy": "B+",
+        "Tony": "C+"
+      },
+      "index": 4,
+      "text": "Thommy acquired Leonard Fournette (100.60 points, seven starts); Tony received Alvin Kamara (21.40, one start). Matched-week advantage Thommy 79.20. Kamara moved onward on October 12 in the Brown package. The direct scoring comparison favors Thommy, but Tony's return cannot be assessed as though Kamara simply disappeared. Fournette was a useful contributor, not a championship guarantee.",
+      "confidence": "medium",
+      "indexStatus": "tentative_pending_contemporaneous_market_verification"
+    },
+    {
+      "id": "885980047650119680",
+      "date": "2022-10-12",
+      "title": "Tony turns Kamara into Brown",
+      "grades": {
+        "Evans": "B+",
+        "Tony": "B"
+      },
+      "index": 4,
+      "text": "Evans received Alvin Kamara and Gabe Davis (209.10, 19 starts); Tony acquired A.J. Brown and James Robinson (185.50, 12 starts). Matched-week advantage Evans 33.80. Robinson was released December 7. Brown provided substantial production, while Evans received the stronger direct scoring package. Neither reached the championship bracket. Tony's connected Fournette/Kamara/Brown chain is contextual, not additive bonus points.",
+      "confidence": "medium",
+      "indexStatus": "tentative_pending_contemporaneous_market_verification"
+    },
+    {
+      "id": "886267215865982976",
+      "date": "2022-10-13",
+      "title": "The six-player roster demolition",
+      "grades": {
+        "Stilly": "B-",
+        "Thommy": "B+"
+      },
+      "index": 5,
+      "text": "Stilly acquired Keenan Allen, Tee Higgins and Najee Harris (347.06 points, 28 starts); Thommy received DK Metcalf, CeeDee Lamb and DeVonta Smith (410.00, 31 starts). Matched-week advantage Thommy 61.04. Both reached the playoffs and lost their quarterfinals. Thommy's package scored 67.90 in a consolation victory against Stilly. Six useful players changed hands; neither package came with a trophy.",
+      "confidence": "medium",
+      "indexStatus": "tentative_pending_contemporaneous_market_verification"
+    },
+    {
+      "id": "896468742987522048",
+      "date": "2022-11-10",
+      "title": "Jefferson, meet Chase",
+      "grades": {
+        "Stew": "B",
+        "Birch": "B"
+      },
+      "index": 4,
+      "text": "Stew acquired Ja'Marr Chase (63.10 points, five starts); Birch received Cordarrelle Patterson, Jeff Wilson and Chase Claypool (76.50, 11 starts). Matched-week advantage Birch 19.80. Chase contributed 9.90 in Stew's semifinal. His official championship score was zero because of the canceled Bills–Bengals game; no hypothetical full-game points assigned. Stew reached the final, Birch received better observed direct scoring, and the official Stover championship stands.",
+      "confidence": "medium",
+      "indexStatus": "tentative_pending_contemporaneous_market_verification"
+    }
+  ],
+  "limitations": [
+    "All grades and star ratings are candidates; no external contemporaneous market source retrieved in this pass. Do not publish ratings as certified.",
+    "No keeper value in 2022. Exact kickoff eligibility incomplete; controlled swaps conditional.",
+    "Official championship unchanged. Medical emergency not roast material.",
+    "No production changes."
+  ]
+}
