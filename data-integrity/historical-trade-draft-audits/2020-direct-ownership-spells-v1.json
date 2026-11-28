@@ -1,0 +1,197 @@
+{
+  "season": 2020,
+  "source": "Original completed Sleeper transactions weeks 1–17",
+  "status": "TRANSACTION_OWNERSHIP_RECOUNT",
+  "spells": [
+    {
+      "trade": "614849640176623616",
+      "roster": "2",
+      "player": "Ronald Jones",
+      "playerId": "5052",
+      "from": "2020-09-24",
+      "fromUTC": "2020-09-24T17:07:54.153Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "614849640176623616",
+      "roster": "2",
+      "player": "Nyheim Miller-Hines",
+      "playerId": "5347",
+      "from": "2020-09-24",
+      "fromUTC": "2020-09-24T17:07:54.153Z",
+      "end": {
+        "id": "632243143634399232",
+        "date": "2020-11-11",
+        "utc": "2020-11-11T13:23:41.253Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "614849640176623616",
+      "roster": "4",
+      "player": "A.J. Green",
+      "playerId": "830",
+      "from": "2020-09-24",
+      "fromUTC": "2020-09-24T17:07:54.153Z",
+      "end": {
+        "id": "621850196678103040",
+        "date": "2020-10-14",
+        "utc": "2020-10-14T07:05:44.499Z",
+        "type": "waiver"
+      },
+      "reacq": [
+        {
+          "id": "624366327338975232",
+          "date": "2020-10-21",
+          "type": "waiver"
+        }
+      ]
+    },
+    {
+      "trade": "616864423201554432",
+      "roster": "1",
+      "player": "DeSean Jackson",
+      "playerId": "147",
+      "from": "2020-09-30",
+      "fromUTC": "2020-09-30T15:04:09.138Z",
+      "end": {
+        "id": "622504115251048448",
+        "date": "2020-10-15",
+        "utc": "2020-10-15T16:24:15.944Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "616864423201554432",
+      "roster": "1",
+      "player": "Travis Kelce",
+      "playerId": "1466",
+      "from": "2020-09-30",
+      "fromUTC": "2020-09-30T15:04:09.138Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "616864423201554432",
+      "roster": "1",
+      "player": "Marquise Brown",
+      "playerId": "5848",
+      "from": "2020-09-30",
+      "fromUTC": "2020-09-30T15:04:09.138Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "616864423201554432",
+      "roster": "3",
+      "player": "Allen Robinson",
+      "playerId": "1992",
+      "from": "2020-09-30",
+      "fromUTC": "2020-09-30T15:04:09.138Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "616864423201554432",
+      "roster": "3",
+      "player": "Tyler Higbee",
+      "playerId": "3271",
+      "from": "2020-09-30",
+      "fromUTC": "2020-09-30T15:04:09.138Z",
+      "end": {
+        "id": "634628022720331776",
+        "date": "2020-11-18",
+        "utc": "2020-11-18T08:05:18.092Z",
+        "type": "waiver"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "616864423201554432",
+      "roster": "3",
+      "player": "D'Andre Swift",
+      "playerId": "6790",
+      "from": "2020-09-30",
+      "fromUTC": "2020-09-30T15:04:09.138Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "622492390107738112",
+      "roster": "1",
+      "player": "Lamar Jackson",
+      "playerId": "4881",
+      "from": "2020-10-15",
+      "fromUTC": "2020-10-15T16:23:44.193Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "622492390107738112",
+      "roster": "1",
+      "player": "J.K. Dobbins",
+      "playerId": "6806",
+      "from": "2020-10-15",
+      "fromUTC": "2020-10-15T16:23:44.193Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "622492390107738112",
+      "roster": "7",
+      "player": "Kyler Murray",
+      "playerId": "5849",
+      "from": "2020-10-15",
+      "fromUTC": "2020-10-15T16:23:44.193Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "629416763662086144",
+      "roster": "1",
+      "player": "George Kittle",
+      "playerId": "4217",
+      "from": "2020-11-03",
+      "fromUTC": "2020-11-03T18:47:27.272Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "629818920752209920",
+      "roster": "4",
+      "player": "Michael Thomas",
+      "playerId": "3199",
+      "from": "2020-11-04",
+      "fromUTC": "2020-11-04T22:36:28.114Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "629818920752209920",
+      "roster": "8",
+      "player": "DJ Moore",
+      "playerId": "4983",
+      "from": "2020-11-04",
+      "fromUTC": "2020-11-04T22:36:28.114Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "629818920752209920",
+      "roster": "8",
+      "player": "Clyde Edwards-Helaire",
+      "playerId": "6820",
+      "from": "2020-11-04",
+      "fromUTC": "2020-11-04T22:36:28.114Z",
+      "end": null,
+      "reacq": []
+    }
+  ],
+  "limitations": [
+    "End null means no subsequent departure found within retrieved weeks; not proof of offseason retention.",
+    "Kickoff eligibility separately required."
+  ]
+}
