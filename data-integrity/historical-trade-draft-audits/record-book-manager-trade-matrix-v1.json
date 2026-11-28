@@ -1,0 +1,985 @@
+{
+  "status": "RECEIPT_LEVEL_PARTICIPATION_VERIFIED",
+  "scope": "2020–2026 through week 12; known trade weeks re-retrieved with type filter, no truncation reported; counts reconcile to prior full-season inventory",
+  "transactions": 61,
+  "playerAssets": 188,
+  "managers": [
+    {
+      "manager": "Stew",
+      "total": 30,
+      "player": 28,
+      "nonPlayer": 2,
+      "years": {
+        "2020": 5,
+        "2021": 2,
+        "2022": 2,
+        "2023": 6,
+        "2024": 3,
+        "2025": 5,
+        "2026": 7
+      }
+    },
+    {
+      "manager": "Stilly",
+      "total": 20,
+      "player": 17,
+      "nonPlayer": 3,
+      "years": {
+        "2020": 6,
+        "2021": 2,
+        "2022": 2,
+        "2023": 2,
+        "2024": 2,
+        "2025": 3,
+        "2026": 3
+      }
+    },
+    {
+      "manager": "Thommy",
+      "total": 17,
+      "player": 17,
+      "nonPlayer": 0,
+      "years": {
+        "2020": 1,
+        "2021": 3,
+        "2022": 2,
+        "2023": 1,
+        "2024": 5,
+        "2025": 2,
+        "2026": 3
+      }
+    },
+    {
+      "manager": "Tony",
+      "total": 12,
+      "player": 11,
+      "nonPlayer": 1,
+      "years": {
+        "2020": 2,
+        "2021": 4,
+        "2022": 2,
+        "2023": 2,
+        "2024": 1,
+        "2026": 1
+      }
+    },
+    {
+      "manager": "Kuhl",
+      "total": 12,
+      "player": 12,
+      "nonPlayer": 0,
+      "years": {
+        "2021": 4,
+        "2023": 2,
+        "2024": 2,
+        "2025": 2,
+        "2026": 2
+      }
+    },
+    {
+      "manager": "Stover",
+      "total": 7,
+      "player": 7,
+      "nonPlayer": 0,
+      "years": {
+        "2020": 1,
+        "2021": 1,
+        "2024": 1,
+        "2025": 2,
+        "2026": 2
+      }
+    },
+    {
+      "manager": "Evans",
+      "total": 6,
+      "player": 6,
+      "nonPlayer": 0,
+      "years": {
+        "2020": 1,
+        "2021": 1,
+        "2022": 2,
+        "2023": 2
+      }
+    },
+    {
+      "manager": "Birch",
+      "total": 6,
+      "player": 6,
+      "nonPlayer": 0,
+      "years": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2025": 1,
+        "2026": 2
+      }
+    },
+    {
+      "manager": "Mitch",
+      "total": 6,
+      "player": 6,
+      "nonPlayer": 0,
+      "years": {
+        "2021": 1,
+        "2022": 1,
+        "2023": 1,
+        "2024": 1,
+        "2026": 2
+      }
+    },
+    {
+      "manager": "JMid",
+      "total": 6,
+      "player": 6,
+      "nonPlayer": 0,
+      "years": {
+        "2024": 1,
+        "2025": 2,
+        "2026": 3
+      }
+    },
+    {
+      "manager": "Koble",
+      "total": 1,
+      "player": 1,
+      "nonPlayer": 0,
+      "years": {
+        "2021": 1
+      }
+    },
+    {
+      "manager": "Scott",
+      "total": 1,
+      "player": 1,
+      "nonPlayer": 0,
+      "years": {
+        "2026": 1
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "Stilly / Thommy",
+      "total": 7,
+      "player": 7,
+      "ids": [
+        "616864423201554432",
+        "886267215865982976",
+        "1028057686711058432",
+        "1144362000575840256",
+        "1146947320588861440",
+        "1294402688213057536",
+        "1399889389147979776"
+      ]
+    },
+    {
+      "pair": "Kuhl / Stew",
+      "total": 6,
+      "player": 6,
+      "ids": [
+        "746234454665732096",
+        "1012571602774532096",
+        "1273856224776962053",
+        "1294724519813988352",
+        "1411009536306733056",
+        "1427488044335788032"
+      ]
+    },
+    {
+      "pair": "Stew / Stilly",
+      "total": 5,
+      "player": 3,
+      "ids": [
+        "625903284296683520",
+        "625902992721264640",
+        "629416763662086144",
+        "1028057686711058432",
+        "1276026193660899328"
+      ]
+    },
+    {
+      "pair": "JMid / Stew",
+      "total": 4,
+      "player": 4,
+      "ids": [
+        "1141777905656143872",
+        "1274473433362604032",
+        "1411012593170010112",
+        "1428829144581406720"
+      ]
+    },
+    {
+      "pair": "Stilly / Tony",
+      "total": 4,
+      "player": 3,
+      "ids": [
+        "614536176472264704",
+        "622492390107738112",
+        "754017147822415872",
+        "1023059879336013824"
+      ]
+    },
+    {
+      "pair": "Birch / Stew",
+      "total": 3,
+      "player": 3,
+      "ids": [
+        "896468742987522048",
+        "1018289561511682048",
+        "1276373761972527104"
+      ]
+    },
+    {
+      "pair": "Evans / Stew",
+      "total": 3,
+      "player": 3,
+      "ids": [
+        "614849640176623616",
+        "880505837758652416",
+        "1028065885325508608"
+      ]
+    },
+    {
+      "pair": "Stew / Stover",
+      "total": 3,
+      "player": 3,
+      "ids": [
+        "629818920752209920",
+        "1140082401968836608",
+        "1428927046507069440"
+      ]
+    },
+    {
+      "pair": "Stew / Thommy",
+      "total": 3,
+      "player": 3,
+      "ids": [
+        "754024908207583232",
+        "1028057686711058432",
+        "1146946436173623296"
+      ]
+    },
+    {
+      "pair": "Thommy / Tony",
+      "total": 3,
+      "player": 3,
+      "ids": [
+        "737360507476066304",
+        "881580705233195008",
+        "1152708228883660800"
+      ]
+    },
+    {
+      "pair": "Birch / Thommy",
+      "total": 2,
+      "player": 2,
+      "ids": [
+        "738428315181928448",
+        "1414340723225976832"
+      ]
+    },
+    {
+      "pair": "Evans / Kuhl",
+      "total": 2,
+      "player": 2,
+      "ids": [
+        "748312121284149248",
+        "1038099277249245184"
+      ]
+    },
+    {
+      "pair": "JMid / Stilly",
+      "total": 2,
+      "player": 2,
+      "ids": [
+        "1294402688213057536",
+        "1413584172332654592"
+      ]
+    },
+    {
+      "pair": "Mitch / Stew",
+      "total": 2,
+      "player": 2,
+      "ids": [
+        "1031121022772555776",
+        "1424524291990450196"
+      ]
+    },
+    {
+      "pair": "Mitch / Stilly",
+      "total": 2,
+      "player": 2,
+      "ids": [
+        "748585137259884544",
+        "875965138744864768"
+      ]
+    },
+    {
+      "pair": "Stover / Thommy",
+      "total": 2,
+      "player": 2,
+      "ids": [
+        "1276326233327570944",
+        "1405999320708268032"
+      ]
+    },
+    {
+      "pair": "Birch / Stilly",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1428887570439245824"
+      ]
+    },
+    {
+      "pair": "Evans / Tony",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "885980047650119680"
+      ]
+    },
+    {
+      "pair": "JMid / Thommy",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1294402688213057536"
+      ]
+    },
+    {
+      "pair": "Koble / Tony",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "751165345997402112"
+      ]
+    },
+    {
+      "pair": "Kuhl / Mitch",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1159892809005076480"
+      ]
+    },
+    {
+      "pair": "Kuhl / Stover",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "751504917667168256"
+      ]
+    },
+    {
+      "pair": "Kuhl / Thommy",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1139340571111256064"
+      ]
+    },
+    {
+      "pair": "Kuhl / Tony",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "759191673220775936"
+      ]
+    },
+    {
+      "pair": "Mitch / Tony",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1428878310045151232"
+      ]
+    },
+    {
+      "pair": "Scott / Stew",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1400522174271340544"
+      ]
+    },
+    {
+      "pair": "Stew / Tony",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1031251467312775168"
+      ]
+    },
+    {
+      "pair": "Stilly / Stover",
+      "total": 1,
+      "player": 1,
+      "ids": [
+        "1294424036499025920"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "year": 2020,
+      "id": "616864423201554432",
+      "players": 6,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "614849640176623616",
+      "players": 3,
+      "managers": [
+        "Evans",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "614536176472264704",
+      "players": 0,
+      "managers": [
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "622492390107738112",
+      "players": 3,
+      "managers": [
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "625903284296683520",
+      "players": 0,
+      "managers": [
+        "Stilly",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "625902992721264640",
+      "players": 0,
+      "managers": [
+        "Stilly",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "629416763662086144",
+      "players": 1,
+      "managers": [
+        "Stilly",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "629818920752209920",
+      "players": 3,
+      "managers": [
+        "Stew",
+        "Stover"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "738428315181928448",
+      "players": 6,
+      "managers": [
+        "Thommy",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "737360507476066304",
+      "players": 6,
+      "managers": [
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "748585137259884544",
+      "players": 1,
+      "managers": [
+        "Stilly",
+        "Mitch"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "748312121284149248",
+      "players": 5,
+      "managers": [
+        "Evans",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "751165345997402112",
+      "players": 3,
+      "managers": [
+        "Koble",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "751504917667168256",
+      "players": 2,
+      "managers": [
+        "Stover",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "754024908207583232",
+      "players": 2,
+      "managers": [
+        "Thommy",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "754017147822415872",
+      "players": 2,
+      "managers": [
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "759191673220775936",
+      "players": 3,
+      "managers": [
+        "Tony",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "746234454665732096",
+      "players": 5,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "875965138744864768",
+      "players": 3,
+      "managers": [
+        "Stilly",
+        "Mitch"
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "880505837758652416",
+      "players": 5,
+      "managers": [
+        "Evans",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "881580705233195008",
+      "players": 2,
+      "managers": [
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "886267215865982976",
+      "players": 6,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "885980047650119680",
+      "players": 4,
+      "managers": [
+        "Evans",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "896468742987522048",
+      "players": 4,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1012571602774532096",
+      "players": 5,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1018289561511682048",
+      "players": 4,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1023059879336013824",
+      "players": 3,
+      "managers": [
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1028065885325508608",
+      "players": 2,
+      "managers": [
+        "Evans",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1028057686711058432",
+      "players": 9,
+      "managers": [
+        "Stilly",
+        "Thommy",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1031251467312775168",
+      "players": 3,
+      "managers": [
+        "Stew",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1031121022772555776",
+      "players": 3,
+      "managers": [
+        "Stew",
+        "Mitch"
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1038099277249245184",
+      "players": 2,
+      "managers": [
+        "Evans",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1139340571111256064",
+      "players": 2,
+      "managers": [
+        "Thommy",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1141777905656143872",
+      "players": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1140082401968836608",
+      "players": 2,
+      "managers": [
+        "Stew",
+        "Stover"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1144362000575840256",
+      "players": 6,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1146947320588861440",
+      "players": 2,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1146946436173623296",
+      "players": 3,
+      "managers": [
+        "Thommy",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1152708228883660800",
+      "players": 5,
+      "managers": [
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1159892809005076480",
+      "players": 2,
+      "managers": [
+        "Mitch",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1273856224776962053",
+      "players": 2,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276326233327570944",
+      "players": 2,
+      "managers": [
+        "Thommy",
+        "Stover"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276373761972527104",
+      "players": 2,
+      "managers": [
+        "Stew",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276026193660899328",
+      "players": 4,
+      "managers": [
+        "Stilly",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1274473433362604032",
+      "players": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294724519813988352",
+      "players": 4,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294402688213057536",
+      "players": 5,
+      "managers": [
+        "Stilly",
+        "JMid",
+        "Thommy"
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294424036499025920",
+      "players": 2,
+      "managers": [
+        "Stilly",
+        "Stover"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1400522174271340544",
+      "players": 2,
+      "managers": [
+        "Stew",
+        "Scott"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1399889389147979776",
+      "players": 2,
+      "managers": [
+        "Stilly",
+        "Thommy"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1405999320708268032",
+      "players": 2,
+      "managers": [
+        "Thommy",
+        "Stover"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1411012593170010112",
+      "players": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1411009536306733056",
+      "players": 4,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1414340723225976832",
+      "players": 2,
+      "managers": [
+        "Thommy",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1413584172332654592",
+      "players": 5,
+      "managers": [
+        "Stilly",
+        "JMid"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1424524291990450196",
+      "players": 2,
+      "managers": [
+        "Stew",
+        "Mitch"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1427488044335788032",
+      "players": 2,
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428927046507069440",
+      "players": 2,
+      "managers": [
+        "Stew",
+        "Stover"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428887570439245824",
+      "players": 2,
+      "managers": [
+        "Stilly",
+        "Birch"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428878310045151232",
+      "players": 2,
+      "managers": [
+        "Mitch",
+        "Tony"
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428829144581406720",
+      "players": 3,
+      "managers": [
+        "JMid",
+        "Stew"
+      ]
+    }
+  ],
+  "definitions": {
+    "pair": "Co-participation, not necessarily direct bilateral asset transfer; three-way trades contribute one count per unordered pair",
+    "player": "Transaction includes player or defense movement, not necessarily on every side"
+  },
+  "limitations": [
+    "ESPN era excluded",
+    "Scoring +/- not calculated",
+    "No production edits"
+  ]
+}
