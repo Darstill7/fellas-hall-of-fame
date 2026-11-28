@@ -1,0 +1,76 @@
+{
+  "status": "COMMISSIONER_CONFIRMED",
+  "confirmedDate": "2026-11-28",
+  "commissionerStatement": "Yes, that is all correct. We introduce keepers after the 2024 season",
+  "rules": {
+    "redraftTradeSeasons": [
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "firstKeeperEligibleTradeSeason": 2024,
+    "firstKeeperDraft": 2025,
+    "keeperDraftsWithExplicitFlags": [
+      2025,
+      2026
+    ],
+    "futureKeeperDraft": 2027,
+    "futureSelectionsConfirmed": false
+  },
+  "supersedes": "cross-season-keeper-provenance-v1.json limitation suggesting historical 2020–2024 draft keeper declarations require reconstruction; pre-2025 draft flags are not applicable, not missing historical declarations",
+  "confirmedCarryovers": [
+    {
+      "tradeSeason": 2024,
+      "player": "Malik Nabers",
+      "manager": "Stew",
+      "keeperDraft": 2025,
+      "pick": "5.02"
+    },
+    {
+      "tradeSeason": 2024,
+      "player": "Tee Higgins",
+      "manager": "Thommy",
+      "keeperDraft": 2025,
+      "pick": "6.02"
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Ja'Marr Chase",
+      "manager": "JMid",
+      "keeperDraft": 2026,
+      "pick": "1.04"
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Amon-Ra St. Brown",
+      "manager": "Stilly",
+      "keeperDraft": 2026,
+      "pick": "1.08"
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Nico Collins",
+      "manager": "Kuhl",
+      "keeperDraft": 2026,
+      "pick": "3.03"
+    },
+    {
+      "tradeSeason": 2025,
+      "player": "Jahmyr Gibbs",
+      "manager": "Stew",
+      "keeperDraft": 2026,
+      "pick": "1.10"
+    }
+  ],
+  "gradingImplications": [
+    "No keeper premium or keeper opportunity cost for 2020–2023 trades.",
+    "2024 trades may have realized keeper carryover, but do not assume that future keeper rules were known on the transaction date.",
+    "Separate actual keeper selections from future eligibility.",
+    "2026 grades remain provisional until season ends."
+  ],
+  "limitations": [
+    "Exact announcement date of keeper adoption not supplied; do not infer contemporaneous manager intent.",
+    "No production changes."
+  ]
+}
