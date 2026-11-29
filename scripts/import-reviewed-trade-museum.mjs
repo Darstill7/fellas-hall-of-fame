@@ -103,7 +103,7 @@ for(const c of cert.trades){
 }
 const output=[...certified,...museum].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
 const before=fs.readFileSync(htmlPath,'utf8');
-if(!before.includes("fetch('../data/trade_museum_stage66.json')")||before.includes('id="archive-data"'))throw Error('Museum must read canonical ledger directly');
+if(!before.includes("loadLeagueData('trades')")||before.includes('id="archive-data"'))throw Error('Museum must read canonical ledger directly');
 if(!before.includes('id="tm-audit-cutoff"'))throw Error('Trade Museum needs dynamic source cutoff before publication');
 if(dryRun){
  console.log('DRY RUN: '+certified.length+' verified new receipts would enter Museum as ungraded; no files changed');
