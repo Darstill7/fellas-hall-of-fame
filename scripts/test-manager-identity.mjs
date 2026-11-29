@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {buildManagerIdentity} from '../assets/manager-identity.mjs';
+const registry=JSON.parse(readFileSync(new URL('../data/manager_identity_map_v1.json',import.meta.url)));
+const identity=buildManagerIdentity(registry);
+assert.equal(identity.sleeperOwner('JMidd',2023),'Evans');
+assert.equal(identity.sleeperOwner('JMidd',2024),'JMid');
+assert.equal(identity.label('Tom'),'Thommy');
+assert.equal(identity.label('Schermerhorn'),'Schermerhorn');
+assert.equal(identity.label('Gurt'),'Stover');
+assert.equal(identity.label('Koble'),'Koble');
+assert.equal(identity.label('unrecognized'),null);
+assert.equal(identity.label('JMidd'),null);
+assert.equal(identity.label('EvansBrandon'),'Evans');
+assert.throws(()=>identity.sleeperOwner('JMidd'));
+for(const n of ['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'])assert.equal(identity.label(n),n);
+console.log('Shared identity resolver checks passed');
