@@ -93,7 +93,22 @@ try{
        if(audit.loading)
         findings.push(engine+' '+width+' '+key+' first-screen content remains in a loading state');
        if(productionApp&&route===''){
-        await page.locator('.standing:not(.head)').first().waitFor({timeout:15000});
+        // Audit each intentional HQ view, then restore the default for screenshots.
+        const nav=page.locator('.fellas-app-nav');
+        await nav.locator('[data-app-tab="league"]').click();
+        await page.locator('.standing:not(.head)').first().waitFor({state:'visible',timeout:15000});
+        const leagueTitle=await page.locator('main h1').innerText();
+        await page.locator('.matchup').first().waitFor({state:'visible',timeout:15000});
+        await nav.locator('[data-app-tab="team"]').click();
+        await page.locator('#my-manager').waitFor({state:'visible'});
+        const franchiseTitle=await page.locator('main h1').innerText();
+        await nav.locator('[data-app-tab="more"]').click();
+        await page.locator('#more .archive summary').waitFor({state:'visible'});
+        const moreTitle=await page.locator('main h1').innerText();
+        await nav.locator('[data-app-tab="home"]').click();
+        await page.locator('#my-manager').waitFor({state:'visible'});
+        if(leagueTitle!=='League Center'||franchiseTitle!=='Franchise HQ'||moreTitle!=='Explore The Fellas')
+         findings.push(engine+' '+width+' '+key+' HQ tab headings incorrect '+JSON.stringify({leagueTitle,franchiseTitle,moreTitle}));
         const app=await page.evaluate(()=>({
           title:document.querySelector('main h1')?.textContent.trim(),
           managers:document.querySelectorAll('#my-manager option').length,
@@ -106,7 +121,7 @@ try{
           watch:!!document.querySelector('#more a[href="home-classic.html#home-record-watch"]'),
           news:document.querySelectorAll('#news [data-news]').length
         }));
-        if(app.title!=='League dashboard'||app.managers!==11||app.standings!==10||app.games!==5||
+        if(app.title!=='League HQ'||app.managers!==11||app.standings!==10||app.games!==5||
            JSON.stringify(app.nav)!==JSON.stringify(['home','team','league','records','more'])||
            app.pickerTop>=app.height*.9||!app.archive||!app.watch||app.news!==2)
           findings.push(engine+' '+width+' '+key+' production dashboard first-screen failure '+JSON.stringify(app));
