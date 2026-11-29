@@ -4,6 +4,8 @@ const M=['Stilly','JMid','Tom','Stew','Scott','Mitch','Tony','Stover','Kuhl','Bi
 const canonical=n=>n==='Tom'?'Thommy':n;
 const display=n=>n==='Thommy'?'Tom':n;
 const path=location.pathname;
+const dataModule=import(new URL('./league-data.mjs',document.currentScript.src).href);
+const loadLeagueData=key=>dataModule.then(m=>m.loadLeagueData(key));
 const depth=path.includes('/rivalries/')?(path.endsWith('/')||path.endsWith('/index.html')?'../../':'../'):'../';
 // All rivalry entries share the same accessible visual foundation as the
 // homepage and ten manager profiles, without modifying their archived results.
@@ -91,7 +93,7 @@ if(document.body.dataset.rivalryPair){
  for(const link of document.querySelectorAll('a[href="../managers/stilly.html"]'))link.href='../managers/';
 }
 
-fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw Error('Historical matchups unavailable');return r.json()}).then(d=>{
+loadLeagueData('matchups').then(d=>{
  const all=d.games.filter(g=>g.stage==='regular');
  const get=(a,b)=>all.filter(g=>(g.home===canonical(a)&&g.away===canonical(b))||(g.away===canonical(a)&&g.home===canonical(b))).sort((x,y)=>y.year-x.year||y.week-x.week);
  const win=(g,n)=>g.homeScore===g.awayScore?false:(g.homeScore>g.awayScore?g.home:g.away)===canonical(n);
@@ -173,8 +175,7 @@ fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw E
   post.setAttribute('aria-labelledby','rivalry-playoff-heading');
   post.innerHTML='<h2 id="rivalry-playoff-heading">Verified playoff encounters</h2><p class="muted" role="status">Loading separately verified winners-bracket history…</p>';
   (document.querySelector('.rivalry-main')||document.querySelector('.wrap'))?.append(post);
-  fetch(depth+'data/playoff_explorer_verified_2016_2025_v1.json')
-   .then(r=>{if(!r.ok)throw Error('Postseason source unavailable');return r.json()})
+  loadLeagueData('playoffBrackets')
    .then(d=>{
     if(!Array.isArray(d.seasons)||!String(d.scope||'').includes('Verified winners-bracket'))throw Error('Unrecognized postseason source');
     const matches=[];
@@ -221,7 +222,7 @@ fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw E
   tradeSection.setAttribute('aria-labelledby','rivalry-trade-heading');
   tradeSection.innerHTML='<h2 id="rivalry-trade-heading">Trade rivalry</h2><p class="muted" role="status">Checking published trade receipts…</p>';
   (document.querySelector('.rivalry-main')||document.querySelector('.wrap'))?.append(tradeSection);
-  fetch(depth+'data/trade_museum_stage66.json').then(r=>{if(!r.ok)throw Error('Trade ledger unavailable');return r.json()}).then(parsed=>{
+  loadLeagueData('trades').then(parsed=>{
    if(!Array.isArray(parsed)||!parsed.length)throw Error('Unrecognized Museum receipt collection');
    const shared=parsed.filter(trade=>Array.isArray(trade.sides)
     &&trade.sides.some(side=>norm(side.manager)===norm(firstName))
