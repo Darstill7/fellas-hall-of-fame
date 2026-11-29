@@ -1,0 +1,476 @@
+{
+  "schema": "fellas-faab-trade-calibration-v1",
+  "status": "EXPERIMENTAL_SENSITIVITY_NOT_COMPARABLE_TO_CERTIFIED_GRADES",
+  "sources": {
+    "data-integrity/trade-grading-v2/2020-2022-calibration-snapshot.json": "a315b4a3fe633d522f2c01b01cbc9f547264e533",
+    "data-integrity/faab-provider-receipts-2020.json": "de4b835e7cf10135c48e112f1041b6d712ccaec9",
+    "data-integrity/faab-provider-receipts-2021.json": "8823719f91d92553be94c9dfe856392773710598",
+    "data/player_starts_2020.json": "785d8693643cec1f8dae02c48bca80448c434f44",
+    "data/player_starts_2021.json": "c0e4adbfd3573759cf67f515639d241cdd837830"
+  },
+  "method": [
+    "Same 60/30/5 component weights and 2025 production anchors as bilateral scenario. Cash-only side gets conditional cash-equivalent utility, not zero player production; its usage and ownership proxies are neutral 75 because not applicable.",
+    "Sensitivity of 0, 1, 2 and 4 positional utility points per FAAB dollar is illustrative only, not a fitted market rate. The 2-point illustration is an arbitrary midpoint reference, not an estimate.",
+    "FAAB enters package comparison once; other asset component held neutral to avoid double counting. Both lineup components neutral 75 pending legal replacement and cash-funded lineup evidence; scores are scenario-specific and not directly comparable to bilateral snapshots.",
+    "Regular-season cutoff 13 both seasons; postseason points shown separately, no playoff win or causal claim. No historical budget assumed, no FAAB spending attributed to a specific transferred dollar.",
+    "Prior commissioner-confirmed compensation; original screenshots not independently attached. No official grade or ranking eligibility."
+  ],
+  "cases": [
+    {
+      "id": "748585137259884544",
+      "year": 2021,
+      "player": "AJ Dillon",
+      "buyer": "Stilly",
+      "seller": "Mitch",
+      "faab": 5,
+      "window": 11,
+      "regularSeasonCutoff": 13,
+      "regularPoints": 30.2,
+      "regularStarts": 2,
+      "regularUtility": 16.7,
+      "recordedThroughW16": 54.4,
+      "recordedStartsThroughW16": 5,
+      "postseasonBracketImpact": null,
+      "laterVerifiedSellerBids": [
+        {
+          "id": "748649779696955392",
+          "week": 3,
+          "bid": 9,
+          "playerIds": [
+            "TEN"
+          ]
+        },
+        {
+          "id": "758702386201124864",
+          "week": 7,
+          "bid": 35,
+          "playerIds": [
+            "6130"
+          ]
+        },
+        {
+          "id": "763829640958713856",
+          "week": 9,
+          "bid": 2,
+          "playerIds": [
+            "1034"
+          ]
+        },
+        {
+          "id": "768758248613531648",
+          "week": 11,
+          "bid": 5,
+          "playerIds": [
+            "1110"
+          ]
+        },
+        {
+          "id": "768757475083149312",
+          "week": 11,
+          "bid": 10,
+          "playerIds": [
+            "2391"
+          ]
+        },
+        {
+          "id": "768757237991772160",
+          "week": 11,
+          "bid": 8,
+          "playerIds": [
+            "5347"
+          ]
+        }
+      ],
+      "laterVerifiedBidTotal": 69,
+      "illustration": [
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": 16.7,
+          "packageUtilityScenario": 16.7,
+          "differential": 6.7,
+          "production": 72.14,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 73.19,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Mitch",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 10,
+          "differential": -6.7,
+          "production": 72.27,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 73.27,
+          "grade": "C",
+          "officialGrade": null
+        }
+      ],
+      "sensitivity": [
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 0,
+          "cashEquivalent": 0,
+          "observedPlayerUtility": 16.7,
+          "packageUtilityScenario": 16.7,
+          "differential": 16.7,
+          "production": 73.5,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 74.05,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Mitch",
+          "assumedUtilityPerFaab": 0,
+          "cashEquivalent": 0,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 0,
+          "differential": -16.7,
+          "production": 70.22,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 71.98,
+          "grade": "C-",
+          "officialGrade": null
+        },
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 1,
+          "cashEquivalent": 5,
+          "observedPlayerUtility": 16.7,
+          "packageUtilityScenario": 16.7,
+          "differential": 11.7,
+          "production": 72.82,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 73.62,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Mitch",
+          "assumedUtilityPerFaab": 1,
+          "cashEquivalent": 5,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 5,
+          "differential": -11.7,
+          "production": 71.25,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 72.63,
+          "grade": "C-",
+          "officialGrade": null
+        },
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": 16.7,
+          "packageUtilityScenario": 16.7,
+          "differential": 6.7,
+          "production": 72.14,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 73.19,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Mitch",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 10,
+          "differential": -6.7,
+          "production": 72.27,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 73.27,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 4,
+          "cashEquivalent": 20,
+          "observedPlayerUtility": 16.7,
+          "packageUtilityScenario": 16.7,
+          "differential": -3.3,
+          "production": 70.77,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 72.33,
+          "grade": "C-",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Mitch",
+          "assumedUtilityPerFaab": 4,
+          "cashEquivalent": 20,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 20,
+          "differential": 3.3,
+          "production": 74.31,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 74.57,
+          "grade": "C",
+          "officialGrade": null
+        }
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "629416763662086144",
+      "year": 2020,
+      "player": "George Kittle",
+      "buyer": "Stilly",
+      "seller": "Stew",
+      "faab": 5,
+      "window": 6,
+      "regularSeasonCutoff": 13,
+      "regularPoints": 0,
+      "regularStarts": 0,
+      "regularUtility": 0,
+      "recordedThroughW16": 11.2,
+      "recordedStartsThroughW16": 1,
+      "postseasonBracketImpact": null,
+      "laterVerifiedSellerBids": [
+        {
+          "id": "629510544650477568",
+          "week": 8,
+          "bid": 9,
+          "playerIds": [
+            "HOU"
+          ]
+        },
+        {
+          "id": "629434433396613120",
+          "week": 8,
+          "bid": 7,
+          "playerIds": [
+            "367"
+          ]
+        },
+        {
+          "id": "634603256856772608",
+          "week": 10,
+          "bid": 11,
+          "playerIds": [
+            "4994"
+          ]
+        },
+        {
+          "id": "637065146866417664",
+          "week": 11,
+          "bid": 4,
+          "playerIds": [
+            "1500"
+          ]
+        },
+        {
+          "id": "639617238705471488",
+          "week": 12,
+          "bid": 7,
+          "playerIds": [
+            "ARI"
+          ]
+        }
+      ],
+      "laterVerifiedBidTotal": 38,
+      "illustration": [
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": 0,
+          "packageUtilityScenario": 0,
+          "differential": -10,
+          "production": 65.25,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 68.84,
+          "grade": "D+",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Stew",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 10,
+          "differential": 10,
+          "production": 76.25,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 75.79,
+          "grade": "C",
+          "officialGrade": null
+        }
+      ],
+      "sensitivity": [
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 0,
+          "cashEquivalent": 0,
+          "observedPlayerUtility": 0,
+          "packageUtilityScenario": 0,
+          "differential": 0,
+          "production": 67.75,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 70.42,
+          "grade": "C-",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Stew",
+          "assumedUtilityPerFaab": 0,
+          "cashEquivalent": 0,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 0,
+          "differential": 0,
+          "production": 72.5,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 73.42,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 1,
+          "cashEquivalent": 5,
+          "observedPlayerUtility": 0,
+          "packageUtilityScenario": 0,
+          "differential": -5,
+          "production": 66.5,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 69.63,
+          "grade": "D+",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Stew",
+          "assumedUtilityPerFaab": 1,
+          "cashEquivalent": 5,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 5,
+          "differential": 5,
+          "production": 74.38,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 74.61,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": 0,
+          "packageUtilityScenario": 0,
+          "differential": -10,
+          "production": 65.25,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 68.84,
+          "grade": "D+",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Stew",
+          "assumedUtilityPerFaab": 2,
+          "cashEquivalent": 10,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 10,
+          "differential": 10,
+          "production": 76.25,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 75.79,
+          "grade": "C",
+          "officialGrade": null
+        },
+        {
+          "role": "buyer",
+          "manager": "Stilly",
+          "assumedUtilityPerFaab": 4,
+          "cashEquivalent": 20,
+          "observedPlayerUtility": 0,
+          "packageUtilityScenario": 0,
+          "differential": -20,
+          "production": 62.75,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 67.26,
+          "grade": "D+",
+          "officialGrade": null
+        },
+        {
+          "role": "seller",
+          "manager": "Stew",
+          "assumedUtilityPerFaab": 4,
+          "cashEquivalent": 20,
+          "observedPlayerUtility": null,
+          "packageUtilityScenario": 20,
+          "differential": 20,
+          "production": 80,
+          "lineupScenario": 75,
+          "otherAssetScenario": 75,
+          "keeperBonus": 0,
+          "score": 78.16,
+          "grade": "C+",
+          "officialGrade": null
+        }
+      ],
+      "officialGrade": null
+    }
+  ]
+}
