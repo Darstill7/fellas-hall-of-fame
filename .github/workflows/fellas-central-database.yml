@@ -29,6 +29,7 @@ jobs:
       - run: node scripts/test-central-p0-integration.mjs
       - run: node scripts/test-central-weekly-rebuild.mjs
       - run: node scripts/test-central-records-archive.mjs
+      - run: node scripts/test-primary-record-book.mjs
       - run: node scripts/verify-central-consumer-boundaries.mjs
       - run: node --check assets/central-brutal.mjs
       - run: node --check assets/central-fortune.mjs
