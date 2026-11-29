@@ -25,6 +25,7 @@ jobs:
       - run: node platform/export-fellas-all-play.mjs --check
       - run: node platform/export-fellas-heartbreak.mjs --check
       - run: node platform/export-fellas-brutal.mjs --check
+      - run: node scripts/test-central-p0-integration.mjs
       - run: node --check assets/central-brutal.mjs
       - run: node --check assets/central-fortune.mjs
       - run: node --check assets/central-heartbreak.mjs
