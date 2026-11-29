@@ -29,8 +29,8 @@ for(const id of ['highest-scoring-matchups','lowest-scoring-matchups','hall-of-h
  'brutal-wins-losses','expanded-records','postseason-records','original-records']){
  assert(html.includes('id="'+id+'"'),'Deep-link anchor removed: '+id);
 }
-for(const source of ['highest_scoring_matchups_2016_2026w9_v1.json','lowest_scoring_matchups_2016_2026w9_v1.json',
- 'unified_record_book_2016_2026.json']){
+for(const source of ['fellas-central-highest-matchups-v1.json','fellas-central-lowest-matchups-v1.json',
+ 'fellas-central-matchups-v1.json']){
  assert(html.includes(source),'Historical source reference missing: '+source);
 }
 assert(html.includes('record-stories.html?record=highest')&&html.includes('championship-comebacks.html'),
