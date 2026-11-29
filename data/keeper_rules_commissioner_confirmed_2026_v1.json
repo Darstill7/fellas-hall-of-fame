@@ -10,7 +10,8 @@
     "keeperTenureResetWhenPlayerTradedToNewManager": true,
     "keeperDraftRoundCostContinuesAcrossTrade": true,
     "minimumKeeperRound": 1,
-    "roundOneKeeperCostRemainsRoundOne": true
+    "roundOneKeeperCostRemainsRoundOne": true,
+    "currentRosterMembershipRequiredForKeeperEligibility": true
   },
   "unresolved": {
     "firstKeeperCostOfTradeAcquisitionWithoutInheritedKeeperCost": null,
@@ -18,5 +19,10 @@
     "keeperDeadline2026": null,
     "exactEligibleRosterAtLock": null
   },
-  "interpretation": "Annual keeper cost rises one round earlier until it reaches Round 1, then stays Round 1 for any remaining eligible keeper years. A manager can keep a player for at most three consecutive keeper seasons, with a new three-year tenure on trade but inherited round cost. Keeper cost does not establish eligibility; no performance-based decision grades."
+  "interpretation": "Annual keeper cost rises one round earlier until it reaches Round 1, then stays Round 1 for any remaining eligible keeper years. A manager can keep a player for at most three consecutive keeper seasons, with a new three-year tenure on trade but inherited round cost. Keeper cost does not establish eligibility; no performance-based decision grades.",
+  "currentRosterRuleConfirmation": {
+    "confirmedOn": "2026-11-29",
+    "provenance": "Commissioner: Only players on rosters currently can be kept",
+    "interpretation": "A manager may consider only players currently on that manager's roster. Unrostered players and former players are excluded from that manager's candidate pool. Roster membership is necessary, not sufficient: tenure, cost, other league rules and roster membership at the eventual selection deadline still need verification."
+  }
 }
