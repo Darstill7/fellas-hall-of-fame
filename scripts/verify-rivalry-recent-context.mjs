@@ -46,16 +46,16 @@ for(const m of playoffRows){
 }
 
 
-// Trade Rivalries is gated on the *published* Trade Museum HTML and its embedded archive.
+// Trade Rivalries consumes the published canonical transaction ledger.
 // The rivalry page must not manufacture transactions or infer graded trade winners.
 assert.ok(js.includes("fetch(depth+'data/trade_museum_stage66.json')"),'Rivalries must consume canonical trade receipts');
 assert.ok(!js.includes("fetch(depth+'analytics/trade-museum.html')"),'Do not scrape presentation HTML');
 assert.ok(js.includes("if(!r.ok)throw Error('Trade ledger unavailable')"),'Missing ledger must fail closed');
 const tradeLedger=JSON.parse(readFileSync(new URL('../data/trade_museum_stage66.json',import.meta.url),'utf8'));
 const museumHtml=readFileSync(new URL('../analytics/trade-museum.html',import.meta.url),'utf8');
-const embedded=museumHtml.match(/<script\b[^>]*id=["']archive-data["'][^>]*>([\s\S]*?)<\/script>/);
-assert.ok(embedded,'Museum projection missing');
-assert.deepEqual(JSON.parse(embedded[1]),tradeLedger,'Museum projection must equal canonical ledger');
+assert.ok(Array.isArray(tradeLedger)&&tradeLedger.length,'Canonical ledger must contain receipts');
+assert.ok(museumHtml.includes("fetch('../data/trade_museum_stage66.json')"),'Museum and rivalries must use same ledger');
+assert.ok(!museumHtml.includes('id="archive-data"'),'No duplicate embedded ledger');
 assert.ok(js.includes("norm(firstName)!==norm(secondName)"),'A manager cannot be paired with themselves in trade rivalry filtering');
 assert.ok(js.includes("new Set(trade.sides.map(side=>norm(side.manager))).size===trade.sides.length"),'Source-qualified receipts require unique participants');
 assert.ok(js.includes("side.source_status==='VERIFIED_SOURCE'"),'Verified trade counts must require source-qualified asset sides');
