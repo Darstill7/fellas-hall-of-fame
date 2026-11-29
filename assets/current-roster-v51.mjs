@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {fellasLeague} from './league-config.mjs';
 const leagueId='1340027406009761792';
 export function validateRosterSnapshot(data){
@@ -13,7 +14,7 @@ export function validateRosterSnapshot(data){
  return data;
 }
 let request;
-const load=()=>request??=(fetch(new URL('../data/current-rosters-v1.json',import.meta.url),{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Roster unavailable');return r.json()}).then(validateRosterSnapshot).catch(e=>{request=undefined;throw e}));
+const load=()=>request??=(loadLeagueData('currentRosters').then(validateRosterSnapshot).catch(e=>{request=undefined;throw e}));
 const el=(tag,value,cls)=>{const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n};
 export function mountRoster(host,name){
  const panel=el('details',null,'personal-roster');panel.dataset.manager=name;const summary=el('summary','My roster · optional snapshot');panel.append(summary);const body=el('div',null,'roster-body');panel.append(body);host.append(panel);
