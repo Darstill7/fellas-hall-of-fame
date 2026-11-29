@@ -1,0 +1,662 @@
+{
+  "status": "OBSERVED_CHAMPIONSHIP_BRACKET_ONLY_NOT_CAUSAL",
+  "source": {
+    "data-integrity/trade-grading-v2/2024-research-input.json": "70a2799ed34495a81f963266951757946f30ef3f"
+  },
+  "summary": {
+    "trades": 8,
+    "sides": 16,
+    "uniquePostseasonStarts": 39,
+    "bracketPoints": 293.08,
+    "outsideBracketPoints": 267.86,
+    "sensitiveTradeSideWeeks": 6
+  },
+  "rows": [
+    {
+      "trade": "1139340571111256064",
+      "manager": "Thommy",
+      "weeks": [],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 0,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1139340571111256064",
+      "manager": "Kuhl",
+      "weeks": [],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 0,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1140082401968836608",
+      "manager": "Stew",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "11632",
+              "name": "Malik Nabers",
+              "points": 19.2
+            }
+          ],
+          "points": 19.2
+        },
+        {
+          "week": 16,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "11632",
+              "name": "Malik Nabers",
+              "points": 10.3
+            }
+          ],
+          "points": 10.3
+        },
+        {
+          "week": 17,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "11632",
+              "name": "Malik Nabers",
+              "points": 33.6
+            }
+          ],
+          "points": 33.6
+        }
+      ],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 63.1,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1140082401968836608",
+      "manager": "Stover",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "2133",
+              "name": "Davante Adams",
+              "points": 41.3
+            }
+          ],
+          "points": 41.3
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "margin": -43.88,
+          "starts": [
+            {
+              "id": "2133",
+              "name": "Davante Adams",
+              "points": 16.3
+            }
+          ],
+          "points": 16.3
+        },
+        {
+          "week": 17,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "2133",
+              "name": "Davante Adams",
+              "points": 7.2
+            }
+          ],
+          "points": 7.2
+        }
+      ],
+      "bracketPoints": 16.3,
+      "outsideBracketPoints": 48.5,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1141777905656143872",
+      "manager": "JMid",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "margin": 1.7,
+          "starts": [
+            {
+              "id": "8150",
+              "name": "Kyren Williams",
+              "points": 12.2
+            }
+          ],
+          "points": 12.2
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "margin": -2.3,
+          "starts": [
+            {
+              "id": "8150",
+              "name": "Kyren Williams",
+              "points": 19.4
+            }
+          ],
+          "points": 19.4
+        },
+        {
+          "week": 17,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "8150",
+              "name": "Kyren Williams",
+              "points": 14.7
+            }
+          ],
+          "points": 14.7
+        }
+      ],
+      "bracketPoints": 31.6,
+      "outsideBracketPoints": 14.7,
+      "sensitiveWins": [
+        15
+      ],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1141777905656143872",
+      "manager": "Stew",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "8138",
+              "name": "James Cook III",
+              "points": 26.8
+            }
+          ],
+          "points": 26.8
+        },
+        {
+          "week": 16,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "8138",
+              "name": "James Cook III",
+              "points": 26.1
+            }
+          ],
+          "points": 26.1
+        },
+        {
+          "week": 17,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "8138",
+              "name": "James Cook III",
+              "points": 11.3
+            }
+          ],
+          "points": 11.3
+        }
+      ],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 64.2,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1144362000575840256",
+      "manager": "Stilly",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "margin": 3.26,
+          "starts": [
+            {
+              "id": "9226",
+              "name": "De'Von Achane",
+              "points": 10.1
+            },
+            {
+              "id": "5927",
+              "name": "Terry McLaurin",
+              "points": 22.8
+            }
+          ],
+          "points": 32.9
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "margin": 43.88,
+          "starts": [
+            {
+              "id": "9226",
+              "name": "De'Von Achane",
+              "points": 29
+            },
+            {
+              "id": "5927",
+              "name": "Terry McLaurin",
+              "points": 14.5
+            }
+          ],
+          "points": 43.5
+        },
+        {
+          "week": 17,
+          "stage": "championship",
+          "margin": -90.42,
+          "starts": [
+            {
+              "id": "9226",
+              "name": "De'Von Achane",
+              "points": 4.8
+            },
+            {
+              "id": "5927",
+              "name": "Terry McLaurin",
+              "points": 1
+            }
+          ],
+          "points": 5.8
+        }
+      ],
+      "bracketPoints": 82.2,
+      "outsideBracketPoints": 0,
+      "sensitiveWins": [
+        15
+      ],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1144362000575840256",
+      "manager": "Thommy",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "6801",
+              "name": "Tee Higgins",
+              "points": 17.3
+            }
+          ],
+          "points": 17.3
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "margin": 2.3,
+          "starts": [
+            {
+              "id": "6801",
+              "name": "Tee Higgins",
+              "points": 15.8
+            }
+          ],
+          "points": 15.8
+        },
+        {
+          "week": 17,
+          "stage": "championship",
+          "margin": 90.42,
+          "starts": [
+            {
+              "id": "6801",
+              "name": "Tee Higgins",
+              "points": 34.6
+            }
+          ],
+          "points": 34.6
+        }
+      ],
+      "bracketPoints": 50.4,
+      "outsideBracketPoints": 17.3,
+      "sensitiveWins": [
+        16
+      ],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1146946436173623296",
+      "manager": "Thommy",
+      "weeks": [],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 0,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1146946436173623296",
+      "manager": "Stew",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "points": 0
+            }
+          ],
+          "points": 0
+        },
+        {
+          "week": 16,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "points": 1.5
+            }
+          ],
+          "points": 1.5
+        },
+        {
+          "week": 17,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "points": 13.1
+            }
+          ],
+          "points": 13.1
+        }
+      ],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 14.6,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1146947320588861440",
+      "manager": "Stilly",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "margin": 3.26,
+          "starts": [
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "points": 24.8
+            }
+          ],
+          "points": 24.8
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "margin": 43.88,
+          "starts": [
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "points": 12.4
+            }
+          ],
+          "points": 12.4
+        },
+        {
+          "week": 17,
+          "stage": "championship",
+          "margin": -90.42,
+          "starts": [
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "points": 11.1
+            }
+          ],
+          "points": 11.1
+        }
+      ],
+      "bracketPoints": 48.3,
+      "outsideBracketPoints": 0,
+      "sensitiveWins": [
+        15
+      ],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1146947320588861440",
+      "manager": "Thommy",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "6804",
+              "name": "Jordan Love",
+              "points": 17.56
+            }
+          ],
+          "points": 17.56
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "margin": 2.3,
+          "starts": [
+            {
+              "id": "6804",
+              "name": "Jordan Love",
+              "points": 11.48
+            }
+          ],
+          "points": 11.48
+        },
+        {
+          "week": 17,
+          "stage": "championship",
+          "margin": 90.42,
+          "starts": [
+            {
+              "id": "6804",
+              "name": "Jordan Love",
+              "points": 14
+            }
+          ],
+          "points": 14
+        }
+      ],
+      "bracketPoints": 25.48,
+      "outsideBracketPoints": 17.56,
+      "sensitiveWins": [
+        16
+      ],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1152708228883660800",
+      "manager": "Thommy",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce",
+              "points": 4.7
+            }
+          ],
+          "points": 4.7
+        },
+        {
+          "week": 16,
+          "stage": "semifinal",
+          "margin": 2.3,
+          "starts": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce",
+              "points": 5.5
+            }
+          ],
+          "points": 5.5
+        },
+        {
+          "week": 17,
+          "stage": "championship",
+          "margin": 90.42,
+          "starts": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce",
+              "points": 18.4
+            }
+          ],
+          "points": 18.4
+        }
+      ],
+      "bracketPoints": 23.9,
+      "outsideBracketPoints": 4.7,
+      "sensitiveWins": [
+        16
+      ],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1152708228883660800",
+      "manager": "Tony",
+      "weeks": [
+        {
+          "week": 15,
+          "stage": "quarterfinal",
+          "margin": -1.7,
+          "starts": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp",
+              "points": 0
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "points": 14.9
+            }
+          ],
+          "points": 14.9
+        },
+        {
+          "week": 16,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp",
+              "points": 3.9
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "points": 6.6
+            }
+          ],
+          "points": 10.5
+        },
+        {
+          "week": 17,
+          "stage": "outside_championship_bracket",
+          "margin": null,
+          "starts": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp",
+              "points": 3.4
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "points": 9.3
+            }
+          ],
+          "points": 12.7
+        }
+      ],
+      "bracketPoints": 14.9,
+      "outsideBracketPoints": 23.2,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1159892809005076480",
+      "manager": "Mitch",
+      "weeks": [],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 0,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    },
+    {
+      "trade": "1159892809005076480",
+      "manager": "Kuhl",
+      "weeks": [],
+      "bracketPoints": 0,
+      "outsideBracketPoints": 0,
+      "sensitiveWins": [],
+      "causalWins": null,
+      "officialGrade": null
+    }
+  ],
+  "limitations": [
+    "Bracket stages joined by verified fresh bracket, not generic postseason labels. A bye or consolation start outside actual title bracket is excluded.",
+    "Margin sensitivity is descriptive only; multiple packages can touch the same win, no causal win allocation."
+  ]
+}
