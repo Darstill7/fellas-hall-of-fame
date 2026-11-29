@@ -1,3 +1,4 @@
+import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
 // Audit what the public site can actually show after a weekly Sleeper review.
 // This is a READ-ONLY report: it never changes, certifies or publishes league results.
 import fs from 'node:fs';
@@ -9,14 +10,9 @@ const games = read('data/unified_record_book_2016_2026.json').games.filter(
 );
 const canonicalWeek = Math.max(0,...games.map(x=>x.week));
 const race = read('data/playoff_race_v1.json');
-const museum = read('data/trade_museum_stage66.json');
+const museum = verifyMuseumProjection(read('data/trade_museum_stage66.json'));
 const museumHTML = fs.readFileSync('analytics/trade-museum.html','utf8');
 const raceHTML = fs.readFileSync('analytics/playoff-race.html','utf8');
-const embedded = museumHTML.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/);
-assert.ok(embedded,'Trade Museum must contain the embedded audit snapshot');
-const browserMuseum = JSON.parse(embedded[1]);
-assert.ok(Array.isArray(museum) && Array.isArray(browserMuseum));
-assert.deepEqual(browserMuseum,museum,'Trade Museum embedded source differs from audited source JSON; rebuild the museum before publishing');
 assert.ok(raceHTML.includes("../data/playoff_race_v1.json"),'Playoff Race must fetch the canonical projection file');
 assert.ok(museumHTML.includes('id="tm-audit-cutoff"') && museumHTML.includes('latest2026Trade'),'Trade Museum must display its actual audited cutoff');
 for(let week=1;week<=canonicalWeek;week++) {
