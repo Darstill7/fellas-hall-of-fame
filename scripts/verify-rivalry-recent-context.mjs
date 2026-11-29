@@ -48,9 +48,14 @@ for(const m of playoffRows){
 
 // Trade Rivalries is gated on the *published* Trade Museum HTML and its embedded archive.
 // The rivalry page must not manufacture transactions or infer graded trade winners.
-assert.ok(js.includes("fetch(depth+'analytics/trade-museum.html')"),'Rivalry trade evidence must load the deployed Museum, never an unsynced local copy');
-assert.ok(js.includes("script#archive-data[type=\"application/json\"]"),'Trade feed must be extracted from the Museum original source');
-assert.ok(js.includes("if(!r.ok)throw Error('Museum not published')"),'Trade links must fail closed when Museum is not deployed');
+assert.ok(js.includes("fetch(depth+'data/trade_museum_stage66.json')"),'Rivalries must consume canonical trade receipts');
+assert.ok(!js.includes("fetch(depth+'analytics/trade-museum.html')"),'Do not scrape presentation HTML');
+assert.ok(js.includes("if(!r.ok)throw Error('Trade ledger unavailable')"),'Missing ledger must fail closed');
+const tradeLedger=JSON.parse(readFileSync(new URL('../data/trade_museum_stage66.json',import.meta.url),'utf8'));
+const museumHtml=readFileSync(new URL('../analytics/trade-museum.html',import.meta.url),'utf8');
+const embedded=museumHtml.match(/<script\b[^>]*id=["']archive-data["'][^>]*>([\s\S]*?)<\/script>/);
+assert.ok(embedded,'Museum projection missing');
+assert.deepEqual(JSON.parse(embedded[1]),tradeLedger,'Museum projection must equal canonical ledger');
 assert.ok(js.includes("norm(firstName)!==norm(secondName)"),'A manager cannot be paired with themselves in trade rivalry filtering');
 assert.ok(js.includes("new Set(trade.sides.map(side=>norm(side.manager))).size===trade.sides.length"),'Source-qualified receipts require unique participants');
 assert.ok(js.includes("side.source_status==='VERIFIED_SOURCE'"),'Verified trade counts must require source-qualified asset sides');
@@ -58,7 +63,7 @@ assert.ok(js.includes("trade.sides.length>=3"),'Multi-manager exchanges must be 
 assert.ok(js.includes('this is not proof that no trade occurred'),'Missing paired receipts must never imply a historical zero');
 assert.ok(js.includes('Trade production, keeper outcomes, FAAB and positional value are not inferred here'),'Trade count is not evidence of trade value');
 assert.ok(js.includes("portfolioBase+'?manager='+encodeURIComponent(firstName)+'&partner='+encodeURIComponent(secondName)"),'Trade portfolio linkage must preserve pair selection');
-assert.ok(js.includes("const portfolioAvailable=!!page.querySelector("),'Portfolio visibility must follow published Museum navigation');
+assert.ok(js.includes('const portfolioAvailable=false'),'Portfolio link withheld until release manifest exists');
 assert.ok(!js.includes('await fetch(portfolioBase)'),'Portfolio existence must not be tested by creating a 404 network request');
 assert.ok(js.includes("portfolioAvailable?"),'Unavailable portfolio must never render a dead link');
 assert.ok(js.includes("Latest dated receipt in this deployed archive:"),'Trade coverage must expose the deployed archive cutoff');
