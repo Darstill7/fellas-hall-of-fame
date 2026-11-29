@@ -92,6 +92,18 @@ export function letter(score){
  for(const [cut,grade] of [[97,'A+'],[93,'A'],[90,'A-'],[87,'B+'],[83,'B'],[80,'B-'],[77,'C+'],[73,'C'],[70,'C-'],[67,'D+'],[63,'D'],[60,'D-']])if(score>=cut)return grade;
  return 'F';
 }
+// Other assets: neutral 75 for explicitly verified player-only deals.
+// Net FAAB is scored relative to the season budget; no assumption of zero on missing data.
+// Pick values must be supplied in calibrated FAAB-equivalent units or remain unknown.
+export function assetScore({verified=false,netFaab=null,budget=null,netPickValue=null}={}){
+ if(!verified||!Number.isFinite(netFaab)||!Number.isFinite(netPickValue)||!Number.isFinite(budget)||budget<=0)return null;
+ return clamp(75+100*(netFaab+netPickValue)/budget);
+}
+assert.equal(assetScore(),null);
+assert.equal(assetScore({verified:true,netFaab:0,netPickValue:0,budget:100}),75);
+assert.equal(assetScore({verified:true,netFaab:-5,netPickValue:0,budget:100}),70);
+assert.equal(assetScore({verified:true,netFaab:20,netPickValue:0,budget:100}),95);
+assert.equal(assetScore({verified:true,netFaab:null,netPickValue:0,budget:100}),null);
 const txWeek={'1273856224776962053':2,'1276326233327570944':3,'1276373761972527104':3,'1276026193660899328':3,'1274473433362604032':3,'1294724519813988352':11,'1294402688213057536':11,'1294424036499025920':11};
 for(const [idx,t] of report.entries()){
  const window=15-txWeek[t.id];
@@ -138,12 +150,17 @@ for(const [idx,t] of report.entries()){
   assert.equal(keeperPicks.length,ids.length);
   const bonus=keeperExtra(keeperPicks);
   const lineupProxy=competitive.lineupKnown+.40*starterProxy+.25*fitProxy+.05*depthProxy;
-  const illustrativeBase=round((60*productionMid+30*lineupProxy+5*75)/95);
+  const other=assetScore(); // normalized transaction response omitted FAAB transfers
+  const scenario=(asset,keeper=bonus)=>round(Math.min(100,(60*productionMid+30*lineupProxy+5*asset)/95+keeper));
+  const illustrativeBase=round((60*productionMid+30*lineupProxy+5*(other??75))/95);
+  s.assetCalibration={score:other,status:'FAAB_TRANSFER_EVIDENCE_MISSING',scenarioOnly:75};
+  s.sensitivity={assetLow:scenario(0),assetNeutral:scenario(75),assetHigh:scenario(100),withoutKeeper:scenario(75,0),withMaximumKeeper:scenario(75,5)};
+  s.sensitivity.letters=[letter(s.sensitivity.assetLow),letter(s.sensitivity.assetHigh)];
   const illustrative=round(Math.min(100,illustrativeBase+bonus));
   s.keeperCalibration={bonus,confirmedPicks:keeperPicks.map(p=>({id:p.playerId,name:p.playerName,round:p.round})),status:'CANDIDATE_RETENTION_BONUS_NOT_NET_DRAFT_SURPLUS',unverifiedEligibilityDoesNotPenalize:true};
   s.weighted=weightedGrade({},s.weighted.blockers,bonus);
   s.lineupCalibration={...competitive,lineupProxy:round(lineupProxy),unknownComponents:{starterImprovement:40,positionalFit:25,depth:5},status:'EXPERIMENTAL_SENSITIVITY_NOT_LEGAL_LINEUP_GAIN'};
-  s.calibration={window,differential:round(differential),surplusPerWeek:round(rate),netScore:round(netScore),rateScore:round(rateScore),productionRange,regularSensitiveGames:regular,championshipBracketSensitiveGames:bracket,illustrativeBaseScore:illustrativeBase,illustrativeScore:illustrative,illustrativeLetter:letter(illustrative),productionProxy:round(productionComplete),otherAssetScore:null,otherAssetIllustration:75,fullScoreRange:[round(Math.min(100,(60*productionKnown+30*competitive.lineupRange[0])/95+bonus)),round(Math.min(100,(60*(productionKnown+25)+30*competitive.lineupRange[1]+500)/95+bonus))],assumptions:['75 neutral net anchor; 65 zero-return rate anchor; 3 points per surplus point/week','Usage and ownership are observed starter proxies, not health or eligibility','Lineup uses starter proxies rather than legal alternatives; other assets assumed 75 only in illustration; keeper retention is optional extra credit','Three-team peer average is exploratory, not bilateral opportunity cost']};
+  s.calibration={window,differential:round(differential),surplusPerWeek:round(rate),netScore:round(netScore),rateScore:round(rateScore),productionRange,regularSensitiveGames:regular,championshipBracketSensitiveGames:bracket,illustrativeBaseScore:illustrativeBase,illustrativeScore:illustrative,illustrativeLetter:letter(illustrative),productionProxy:round(productionComplete),otherAssetScore:other,otherAssetIllustration:75,fullScoreRange:[round(Math.min(100,(60*productionKnown+30*competitive.lineupRange[0])/95+bonus)),round(Math.min(100,(60*(productionKnown+25)+30*competitive.lineupRange[1]+500)/95+bonus))],assumptions:['75 neutral net anchor; 65 zero-return rate anchor; 3 points per surplus point/week','Usage and ownership are observed starter proxies, not health or eligibility','Lineup uses starter proxies rather than legal alternatives; other assets assumed 75 only in illustration; keeper retention is optional extra credit','Three-team peer average is exploratory, not bilateral opportunity cost']};
  }
 }
 assert.equal(report.length,8);
@@ -170,4 +187,6 @@ assert.equal(weightedGrade({production:80}).score,null);
 assert.equal(weightedGrade({production:80,lineup:90,other:100},['unverified']).score,null);
 assert.equal(weightedGrade({production:101}).missing.length,3);
 assert.equal(report.flatMap(t=>t.sides).filter(s=>Number.isFinite(s.calibration.illustrativeScore)).length,17);
+assert.equal(report.flatMap(t=>t.sides).filter(s=>s.assetCalibration.score===null).length,17);
+assert.ok(report.flatMap(t=>t.sides).every(s=>s.sensitivity.assetLow<=s.sensitivity.assetNeutral&&s.sensitivity.assetNeutral<=s.sensitivity.assetHigh));
 console.log(JSON.stringify({status:'RESEARCH_ONLY',weights,maxKeeperBonus,report,officialGrades:0},null,2));
