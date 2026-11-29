@@ -28,7 +28,13 @@ const editorial={
  '1294402688213057536':{Stilly:'A-',JMid:'B+',Thommy:'A-'},
  '1294724519813988352':{Stew:'B',Kuhl:'B+'}
 };
-const report=input.matched.map(t=>({id:t.id,sides:t.managers.map(manager=>{
+// Explicit experimental calibration, not fitted to editorial grades.
+// Rate per remaining regular-season week avoids rewarding early trades solely for duration.
+// Package differential compares actual receiving-side returns, NOT legal no-trade alternatives.
+const round=x=>Math.round(x*100)/100;
+const clamp=x=>Math.max(0,Math.min(100,x));
+const labels=['Henry–Collins','Addison–Evans','Johnston–Tuten','Chase–Gibbs','Henderson–Jones/Charbonnet','Henry return','Three-team','Thomas–Diggs'];
+const report=input.matched.map((t,idx)=>({id:t.id,sides:t.managers.map(manager=>{
  const rows=t.weeks.filter(w=>w.week<=14).flatMap(w=>w.sides.filter(s=>s.manager===manager).flatMap(s=>s.assets.map(a=>({week:w.week,id:String(a.id),position:pos.get(String(a.id)),points:a.points}))));
  const keys=rows.map(r=>r.week+':'+r.id);assert.equal(new Set(keys).size,keys.length);
  const u=utility(rows,b);
@@ -36,6 +42,29 @@ const report=input.matched.map(t=>({id:t.id,sides:t.managers.map(manager=>{
  if(t.id==='1294402688213057536'&&manager==='Thommy')blockers.push('9.30 postseason paired-point discrepancy');
  return {manager,regularPoints:Math.round(rows.reduce((s,r)=>s+r.points,0)*100)/100,starts:rows.length,starterQuartileSurplus:u.starterQuartileUtility,missingBaseline:u.missing,pairedPoints:t.totals.find(s=>s.manager===manager)?.points,editorialCandidate:editorial[t.id][manager],weighted:weightedGrade({},blockers)};
 })}));
+const txWeek={'1273856224776962053':2,'1276326233327570944':3,'1276373761972527104':3,'1276026193660899328':3,'1274473433362604032':3,'1294724519813988352':11,'1294402688213057536':11,'1294424036499025920':11};
+for(const [idx,t] of report.entries()){
+ const window=15-txWeek[t.id];
+ for(const s of t.sides){
+  const peers=t.sides.filter(x=>x!==s);
+  const differential=s.starterQuartileSurplus-peers.reduce((v,x)=>v+x.starterQuartileSurplus,0)/peers.length;
+  const rate=s.starterQuartileSurplus/window;
+  const netScore=clamp(75+3*differential/window);
+  const rateScore=clamp(65+3*rate);
+  // 15% availability and 10% ownership-normalized return remain unknown:
+  // starts alone do not establish healthy availability or exposure by player.
+  const productionKnown=0.5*netScore+0.25*rateScore;
+  const productionRange=[round(productionKnown),round(productionKnown+25)];
+  const cases=input.impact.filter(c=>c.trade===labels[idx]&&c.manager===s.manager);
+  const regular=cases.filter(c=>c.stage==='regular').length;
+  const bracket=cases.filter(c=>['quarterfinal','semifinal','final','championship'].includes(c.stage)).length;
+  // Sensitivity counts are descriptive only, not wins caused or lineup improvement.
+  // Midpoint assumes neutral missing components for illustration, never certification.
+  const productionMid=productionKnown+12.5;
+  const illustrative=round(.6*productionMid+.4*75);
+  s.calibration={window,differential:round(differential),surplusPerWeek:round(rate),netScore:round(netScore),rateScore:round(rateScore),productionRange,regularSensitiveGames:regular,championshipBracketSensitiveGames:bracket,illustrativeScore:illustrative,fullScoreRange:[round(.6*productionKnown),round(.6*(productionKnown+25)+40)],assumptions:['75 neutral net anchor; 65 zero-return rate anchor; 3 points per surplus point/week','Missing production subcomponents assumed 50 only in illustration','Missing lineup, keeper and other components assumed 75 only in illustration','Three-team peer average is exploratory, not bilateral opportunity cost']};
+ }
+}
 assert.equal(report.length,8);
 assert.equal(report.flatMap(t=>t.sides).length,17);
 assert.equal(report.flatMap(t=>t.sides).filter(s=>s.missingBaseline.length).length,0);
@@ -45,4 +74,5 @@ assert.deepEqual(weightedGrade({production:80}).possibleRange,[48,88]);
 assert.equal(weightedGrade({production:80}).score,null);
 assert.equal(weightedGrade({production:80,lineup:90,keeper:100,other:100},['unverified']).score,null);
 assert.equal(weightedGrade({production:101}).missing.length,4);
+assert.equal(report.flatMap(t=>t.sides).filter(s=>Number.isFinite(s.calibration.illustrativeScore)).length,17);
 console.log(JSON.stringify({status:'RESEARCH_ONLY',weights,report,officialGrades:0},null,2));
