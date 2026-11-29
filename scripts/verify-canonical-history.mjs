@@ -8,6 +8,11 @@ const ids={stilly:'Stilly',stew:'Stew',tom:'Thommy',stover:'Stover',birch:'Birch
 const problems=[];
 const check=(ok,message)=>{if(!ok)problems.push(message)};
 const name=id=>id==='Thommy'?'Tom':id;
+for(const file of ['assets/home-app-v3.mjs','assets/league-hq-v40.mjs','assets/league-hq-history-v40.mjs','assets/record-book-v30.mjs','assets/record-holders-page.mjs','assets/current-roster-v51.mjs']){
+ const js=read(file);
+ check(js.includes("from './league-data.mjs'"),file+' missing shared league access import');
+ check(!/\\bfetch\\s*\\(/.test(js),file+' bypasses central league access');
+}
 const access=read('assets/league-data.mjs');
 check(access.includes("careerCore:'career_core_generated.json'"),'Shared data hub must map generated career projection');
 check(access.includes("matchups:'unified_record_book_2016_2026.json'"),'Shared data hub must map canonical matchup ledger');
