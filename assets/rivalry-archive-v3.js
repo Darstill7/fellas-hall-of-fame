@@ -91,7 +91,7 @@ if(document.body.dataset.rivalryPair){
  for(const link of document.querySelectorAll('a[href="../managers/stilly.html"]'))link.href='../managers/';
 }
 
-import(depth+'assets/fellas-matchup-source.mjs').then(m=>m.loadCentralMatchups()).then(d=>{
+import('./fellas-matchup-source.mjs').then(m=>m.loadCentralMatchups()).then(d=>{
  const all=d.games.filter(g=>g.stage==='regular');
  const get=(a,b)=>all.filter(g=>(g.home===canonical(a)&&g.away===canonical(b))||(g.away===canonical(a)&&g.home===canonical(b))).sort((x,y)=>y.year-x.year||y.week-x.week);
  const win=(g,n)=>g.homeScore===g.awayScore?false:(g.homeScore>g.awayScore?g.home:g.away)===canonical(n);
@@ -173,7 +173,7 @@ import(depth+'assets/fellas-matchup-source.mjs').then(m=>m.loadCentralMatchups()
   post.setAttribute('aria-labelledby','rivalry-playoff-heading');
   post.innerHTML='<h2 id="rivalry-playoff-heading">Verified playoff encounters</h2><p class="muted" role="status">Loading separately verified winners-bracket history…</p>';
   (document.querySelector('.rivalry-main')||document.querySelector('.wrap'))?.append(post);
-  fetch(depth+'data/playoff_explorer_verified_2016_2025_v1.json')
+  fetch(depth+'data/fellas-central-playoffs-v1.json')
    .then(r=>{if(!r.ok)throw Error('Postseason source unavailable');return r.json()})
    .then(d=>{
     if(!Array.isArray(d.seasons)||!String(d.scope||'').includes('Verified winners-bracket'))throw Error('Unrecognized postseason source');
