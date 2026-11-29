@@ -221,11 +221,7 @@ fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw E
   tradeSection.setAttribute('aria-labelledby','rivalry-trade-heading');
   tradeSection.innerHTML='<h2 id="rivalry-trade-heading">Trade rivalry</h2><p class="muted" role="status">Checking published trade receipts…</p>';
   (document.querySelector('.rivalry-main')||document.querySelector('.wrap'))?.append(tradeSection);
-  fetch(depth+'analytics/trade-museum.html').then(r=>{if(!r.ok)throw Error('Museum not published');return r.text()}).then(async html=>{
-   const page=new DOMParser().parseFromString(html,'text/html');
-   const archive=page.querySelector('script#archive-data[type="application/json"]');
-   if(!archive)throw Error('Published Museum archive unavailable');
-   const parsed=JSON.parse(archive.textContent);
+  fetch(depth+'data/trade_museum_stage66.json').then(r=>{if(!r.ok)throw Error('Trade ledger unavailable');return r.json()}).then(parsed=>{
    if(!Array.isArray(parsed)||!parsed.length)throw Error('Unrecognized Museum receipt collection');
    const shared=parsed.filter(trade=>Array.isArray(trade.sides)
     &&trade.sides.some(side=>norm(side.manager)===norm(firstName))
@@ -241,7 +237,7 @@ fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw E
    const portfolio=portfolioBase+'?manager='+encodeURIComponent(firstName)+'&partner='+encodeURIComponent(secondName);
    // Older deployed Museum versions have receipts but no portfolio route.
    // Only expose a portfolio link if the destination exists on this deployment.
-   const portfolioAvailable=!!page.querySelector('a#manager-entry[href="trade-portfolios.html"]');
+   const portfolioAvailable=false; // Portfolio routing requires a certified release manifest.
    const dates=parsed.filter(trade=>/^\d{4}-\d{2}-\d{2}$/.test(String(trade.date||''))).map(trade=>trade.date).sort();
    const cutoff=dates.length?dates[dates.length-1]:'date not verified';
    const header='<h2 id="rivalry-trade-heading">Trade rivalry</h2>';
