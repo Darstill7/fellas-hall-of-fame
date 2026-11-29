@@ -1,0 +1,76 @@
+{
+  "status": "RETENTION_MATCHES_ONLY",
+  "sources": {
+    "data/keeper_2025_website_research_v1.json": "0b1702f907f5214b715d6c851a5461ab3f7e2c6b",
+    "data/keeper_tracker_2026_v1.json": "d555eda7c0c4541d199d8b004f7271cf5c0c0f7b",
+    "data-integrity/trade-grading-v2/2024-research-input.json": "70a2799ed34495a81f963266951757946f30ef3f",
+    "data-integrity/trade-grading-v2/2025-keeper-bonus-attribution-audit.json": "54dc695fe25f6ad86ab9f8f416f3fb9a68cc62ed",
+    "data-integrity/trade-grading-v2/2024-calibration-snapshot.json": "e5c02c11ea5da79f45c8335f009ba674ca249c1c"
+  },
+  "rows2024": [
+    {
+      "trade": "1140082401968836608",
+      "manager": "Stew",
+      "player": "Malik Nabers",
+      "playerId": "11632",
+      "round2025": 5,
+      "exit": null,
+      "existingScore": 86.24,
+      "existingBonus": 0,
+      "scenarioBonus": 2,
+      "scenarioScore": 88.24,
+      "officialGrade": null
+    },
+    {
+      "trade": "1144362000575840256",
+      "manager": "Thommy",
+      "player": "Tee Higgins",
+      "playerId": "6801",
+      "round2025": 6,
+      "exit": null,
+      "existingScore": 76.04,
+      "existingBonus": 0,
+      "scenarioBonus": 2,
+      "scenarioScore": 78.04,
+      "officialGrade": null
+    }
+  ],
+  "rows2025": [
+    {
+      "trade": "1273856224776962053",
+      "manager": "Kuhl",
+      "player": "Nico Collins",
+      "round2026": 3,
+      "match": true,
+      "existingBonus": 2
+    },
+    {
+      "trade": "1276026193660899328",
+      "manager": "Stew",
+      "player": "Jahmyr Gibbs",
+      "round2026": 1,
+      "match": true,
+      "existingBonus": 2
+    },
+    {
+      "trade": "1294402688213057536",
+      "manager": "Stilly",
+      "player": "Amon-Ra St. Brown",
+      "round2026": 1,
+      "match": true,
+      "existingBonus": 2
+    },
+    {
+      "trade": "1294402688213057536",
+      "manager": "JMid",
+      "player": "Ja'Marr Chase",
+      "round2026": 1,
+      "match": true,
+      "existingBonus": 2
+    }
+  ],
+  "limitations": [
+    "Historical keeper selection matching, not current ownership or certified continuous ownership.",
+    "Two points per retained player is existing experimental bonus policy, not measured draft surplus. Scenario only; original grades unchanged."
+  ]
+}
