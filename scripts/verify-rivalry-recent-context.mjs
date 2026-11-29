@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const js=readFileSync(new URL('../assets/rivalry-archive-v3.js',import.meta.url),'utf8');
-const book=JSON.parse(readFileSync(new URL('../data/unified_record_book_2016_2026.json',import.meta.url),'utf8'));
+const book=JSON.parse(readFileSync(new URL('../data/fellas-central-matchups-v1.json',import.meta.url),'utf8'));
 assert.ok(js.includes("const all=d.games.filter(g=>g.stage==='regular')"),'Rivalries must exclude playoff games');
 assert.ok(js.includes("const recent=games[0]"),'Recent meeting must use the sorted verified game list');
 assert.ok(js.includes("if(leaderOf(game)!==recentWinner)break;streak++"),'Series streak must end when winner changes or meeting ties');
@@ -29,8 +29,8 @@ function streak(ordered){
 assert.deepEqual(streak([]),{last:null,count:null});
 assert.deepEqual(streak([{home:'A',away:'B',homeScore:5,awayScore:5}]),{last:null,count:0});
 assert.deepEqual(streak([{home:'A',away:'B',homeScore:10,awayScore:7},{home:'B',away:'A',homeScore:6,awayScore:9},{home:'A',away:'B',homeScore:3,awayScore:8}]),{last:'A',count:2});
-const playoffBook=JSON.parse(readFileSync(new URL('../data/playoff_explorer_verified_2016_2025_v1.json',import.meta.url),'utf8'));
-assert.ok(js.includes("fetch(depth+'data/playoff_explorer_verified_2016_2025_v1.json')"),'Postseason comparisons must use independently verified bracket evidence');
+const playoffBook=JSON.parse(readFileSync(new URL('../data/fellas-central-playoffs-v1.json',import.meta.url),'utf8'));
+assert.ok(js.includes("fetch(depth+'data/fellas-central-playoffs-v1.json')"),'Postseason comparisons must use independently verified bracket evidence');
 assert.ok(js.includes("season.year>2025"),'Only completed verified seasons may enter postseason matchup history');
 assert.ok(js.includes("m.home===aCanonical&&m.away===bCanonical"),'Postseason outcomes must match both manager identities');
 assert.ok(js.includes('This section is not counted in regular-season head-to-head W/L'),'Playoff records must be explicitly separated from regular-season series');
@@ -48,9 +48,9 @@ for(const m of playoffRows){
 
 // Trade Rivalries is gated on the *published* Trade Museum HTML and its embedded archive.
 // The rivalry page must not manufacture transactions or infer graded trade winners.
-assert.ok(js.includes("fetch(depth+'analytics/trade-museum.html')"),'Rivalry trade evidence must load the deployed Museum, never an unsynced local copy');
-assert.ok(js.includes("script#archive-data[type=\"application/json\"]"),'Trade feed must be extracted from the Museum original source');
-assert.ok(js.includes("if(!r.ok)throw Error('Museum not published')"),'Trade links must fail closed when Museum is not deployed');
+assert.ok(js.includes("fetch(depth+'assets/fellas-trade-museum-data.js')"),'Rivalry and Museum must share generated trade receipts');
+assert.ok(!js.includes('DOMParser'),'Rivalries must not scrape Museum HTML');
+assert.ok(js.includes("if(!r.ok)throw Error('Central trade projection unavailable')"),'Missing projection must fail closed');
 assert.ok(js.includes("norm(firstName)!==norm(secondName)"),'A manager cannot be paired with themselves in trade rivalry filtering');
 assert.ok(js.includes("new Set(trade.sides.map(side=>norm(side.manager))).size===trade.sides.length"),'Source-qualified receipts require unique participants');
 assert.ok(js.includes("side.source_status==='VERIFIED_SOURCE'"),'Verified trade counts must require source-qualified asset sides');
@@ -58,11 +58,31 @@ assert.ok(js.includes("trade.sides.length>=3"),'Multi-manager exchanges must be 
 assert.ok(js.includes('this is not proof that no trade occurred'),'Missing paired receipts must never imply a historical zero');
 assert.ok(js.includes('Trade production, keeper outcomes, FAAB and positional value are not inferred here'),'Trade count is not evidence of trade value');
 assert.ok(js.includes("portfolioBase+'?manager='+encodeURIComponent(firstName)+'&partner='+encodeURIComponent(secondName)"),'Trade portfolio linkage must preserve pair selection');
-assert.ok(js.includes("const portfolioAvailable=!!page.querySelector("),'Portfolio visibility must follow published Museum navigation');
+assert.ok(js.includes('const portfolioAvailable=false'),'Unverified portfolio destination must remain withheld');
 assert.ok(!js.includes('await fetch(portfolioBase)'),'Portfolio existence must not be tested by creating a 404 network request');
 assert.ok(js.includes("portfolioAvailable?"),'Unavailable portfolio must never render a dead link');
-assert.ok(js.includes("Latest dated receipt in this deployed archive:"),'Trade coverage must expose the deployed archive cutoff');
+assert.ok(js.includes("Latest dated receipt in the central archive:"),'Trade coverage must expose the deployed archive cutoff');
 assert.ok(js.includes("Expanded manager trade portfolios are not published"),'Missing portfolio must display a safe fallback');
 
 
 console.log('Rivalry recent-meeting and streak source safeguards passed; approved game ledger unchanged.');
+
+const career=JSON.parse(readFileSync(new URL('../data/fellas-central-career-v1.json',import.meta.url),'utf8'));
+const raw=readFileSync(new URL('../assets/fellas-trade-museum-data.js',import.meta.url),'utf8');
+const trades=JSON.parse(raw.split('window.FELLAS_TRADE_MUSEUM=')[1].slice(0,-2));
+let pairCount=0;
+for(let i=0;i<managers.length;i++)for(let j=i+1;j<managers.length;j++){
+ const a=managers[i],b=managers[j];pairCount++;
+ const rows=games.filter(g=>[g.home,g.away].includes(a)&&[g.home,g.away].includes(b));
+ const w=rows.filter(g=>(g.home===a?g.homeScore:g.awayScore)>(g.home===a?g.awayScore:g.homeScore)).length;
+ const l=rows.filter(g=>(g.home===b?g.homeScore:g.awayScore)>(g.home===b?g.awayScore:g.homeScore)).length;
+ const t=rows.length-w-l;
+ assert.deepEqual(career.core.managers[a].h2h[b]??{games:0,w:0,l:0,t:0},{games:rows.length,w,l,t});
+ assert.deepEqual(career.core.managers[b].h2h[a]??{games:0,w:0,l:0,t:0},{games:rows.length,w:l,l:w,t});
+ const shared=trades.filter(tr=>tr.sides.some(s=>s.manager===a)&&tr.sides.some(s=>s.manager===b));
+ assert.equal(new Set(shared.map(tr=>tr.id)).size,shared.length);
+}
+assert.equal(pairCount,45);
+for(const m of playoffRows){const g=book.games.find(g=>g.id===m.matchupId);assert(g&&g.stage!=='regular');assert.equal(g.homeScore,g.home===m.home?m.homeScore:m.awayScore);assert.equal(g.awayScore,g.away===m.away?m.awayScore:m.homeScore);}
+assert.equal(playoffRows.length,46);
+console.log('PASS: all 45 reciprocal rivalry records and 46 linked playoff games');
