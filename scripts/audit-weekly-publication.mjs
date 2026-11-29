@@ -13,7 +13,7 @@ const race = read('data/playoff_race_v1.json');
 const museum = verifyMuseumProjection(read('data/trade_museum_stage66.json'));
 const museumHTML = fs.readFileSync('analytics/trade-museum.html','utf8');
 const raceHTML = fs.readFileSync('analytics/playoff-race.html','utf8');
-assert.ok(raceHTML.includes("../data/playoff_race_v1.json"),'Playoff Race must fetch the canonical projection file');
+assert.ok(raceHTML.includes("loadLeagueData('playoffRace')") && fs.readFileSync("assets/league-data.mjs","utf8").includes("playoffRace:'playoff_race_v1.json'"),'Playoff Race must fetch the canonical projection file');
 assert.ok(museumHTML.includes('id="tm-audit-cutoff"') && museumHTML.includes('latest2026Trade'),'Trade Museum must display its actual audited cutoff');
 for(let week=1;week<=canonicalWeek;week++) {
   assert.equal(games.filter(g=>g.week===week).length,5,'Canonical week '+week+' is incomplete');
