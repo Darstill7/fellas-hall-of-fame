@@ -52,8 +52,9 @@ assert.ok(lab.definitions.scope===undefined||lab.definitions.scope.includes('202
 const page=fs.readFileSync('analytics/draft-value-lab.html','utf8');
 const client=fs.readFileSync('assets/draft-value-lab-page.mjs','utf8');
 assert.ok(page.includes('assets/draft-value-lab-page.mjs')&&page.includes('Keeper Decision Quality is different'));
-assert.ok(client.includes('fellas-draft-value-lab.mjs')&&client.includes('data/fellas_2026_sleeper_draft_board_verified_v1.json'));
-assert.ok(client.includes('data/v9_draft_engine.json'));
+const hub=fs.readFileSync('assets/league-data.mjs','utf8');
+assert.ok(client.includes('fellas-draft-value-lab.mjs')&&client.includes("loadLeagueData('draftBoard2026')")&&hub.includes("draftBoard2026:'fellas_2026_sleeper_draft_board_verified_v1.json'"));
+assert.ok(client.includes("loadLeagueData('draftProduction')")&&hub.includes("draftProduction:'v9_draft_engine.json'"));
 for(const p of ['analytics/drafts.html','analytics/drafts/index.html']){
  assert.ok(fs.readFileSync(p,'utf8').includes('draft-value-lab.html'),'Missing Draft Value Lab navigation '+p);
 }
