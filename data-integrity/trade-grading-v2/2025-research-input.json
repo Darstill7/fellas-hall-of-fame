@@ -1,0 +1,2959 @@
+{
+  "schema": "2025-grading-input-v1",
+  "status": "research_only",
+  "sourceRef": "research/2025-trade-draft-source-audit-20261123",
+  "sourceBlobs": {
+    "2025-matched-week-starter-comparison-v1.json": "6011e44fe0eb1882795b10e0423fcd6763de90a1",
+    "2025-paired-scoring-recount.json": "a16afea2ad2faac89c72c332528fda94ecf1d1c5",
+    "2025-independent-competitive-impact-audit.json": "6a05fbba496635a534fb4262e7a91cf1b9281f93",
+    "2025-boundary-and-keeper-audit.json": "023647b1c3ec5a9d98ddee9fdbd49d0c6be11d32"
+  },
+  "matched": [
+    {
+      "id": "1273856224776962053",
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ],
+      "weeks": [
+        {
+          "week": 2,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 10.2,
+                  "boundary": false
+                }
+              ],
+              "points": 10.2
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 19.4,
+                  "boundary": false
+                }
+              ],
+              "points": 19.4
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 6.8,
+                  "boundary": false
+                }
+              ],
+              "points": 6.8
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 9.9,
+                  "boundary": false
+                }
+              ],
+              "points": 9.9
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 9.3,
+                  "boundary": false
+                }
+              ],
+              "points": 9.3
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 14,
+                  "boundary": false
+                }
+              ],
+              "points": 14
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 13.5,
+                  "boundary": false
+                }
+              ],
+              "points": 13.5
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 4.7,
+                  "boundary": false
+                }
+              ],
+              "points": 4.7
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 19.1,
+                  "boundary": false
+                }
+              ],
+              "points": 19.1
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 12.6,
+                  "boundary": false
+                }
+              ],
+              "points": 12.6
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 11,
+                  "boundary": false
+                }
+              ],
+              "points": 11
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 9.9,
+                  "boundary": false
+                }
+              ],
+              "points": 9.9
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 20.1,
+                  "boundary": false
+                }
+              ],
+              "points": 20.1
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 19.7,
+                  "boundary": false
+                }
+              ],
+              "points": 19.7
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 7,
+                  "boundary": false
+                }
+              ],
+              "points": 7
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 19,
+                  "boundary": false
+                }
+              ],
+              "points": 19
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 16.1,
+                  "boundary": false
+                }
+              ],
+              "points": 16.1
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 23,
+                  "boundary": false
+                }
+              ],
+              "points": 23
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "7569",
+                  "points": 7.9,
+                  "boundary": false
+                }
+              ],
+              "points": 7.9
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "Stew",
+          "points": 81.4
+        },
+        {
+          "manager": "Kuhl",
+          "points": 171.8
+        }
+      ]
+    },
+    {
+      "id": "1276326233327570944",
+      "managers": [
+        "Thommy",
+        "Stover"
+      ],
+      "weeks": [
+        {
+          "week": 3,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "9756",
+                  "points": 17.3,
+                  "boundary": false
+                }
+              ],
+              "points": 17.3
+            },
+            {
+              "manager": "Stover",
+              "assets": [
+                {
+                  "id": "2216",
+                  "points": 0,
+                  "boundary": false
+                }
+              ],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "9756",
+                  "points": 10.1,
+                  "boundary": false
+                }
+              ],
+              "points": 10.1
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "9756",
+                  "points": 7.4,
+                  "boundary": false
+                }
+              ],
+              "points": 7.4
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "9756",
+                  "points": 5,
+                  "boundary": true
+                }
+              ],
+              "points": 5
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "Thommy",
+          "points": 39.8
+        },
+        {
+          "manager": "Stover",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "1276373761972527104",
+      "managers": [
+        "Stew",
+        "Birch"
+      ],
+      "weeks": [
+        {
+          "week": 3,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9754",
+                  "points": 19.8,
+                  "boundary": false
+                }
+              ],
+              "points": 19.8
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9754",
+                  "points": 4.9,
+                  "boundary": false
+                }
+              ],
+              "points": 4.9
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9754",
+                  "points": 10,
+                  "boundary": false
+                }
+              ],
+              "points": 10
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9754",
+                  "points": 0,
+                  "boundary": false
+                }
+              ],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9754",
+                  "points": 13.3,
+                  "boundary": false
+                }
+              ],
+              "points": 13.3
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9754",
+                  "points": 6.7,
+                  "boundary": false
+                }
+              ],
+              "points": 6.7
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9754",
+                  "points": 9.8,
+                  "boundary": false
+                }
+              ],
+              "points": 9.8
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Birch",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "Stew",
+          "points": 64.5
+        },
+        {
+          "manager": "Birch",
+          "points": 0
+        }
+      ]
+    },
+    {
+      "id": "1276026193660899328",
+      "managers": [
+        "Stilly",
+        "Stew"
+      ],
+      "weeks": [
+        {
+          "week": 3,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 4.8,
+                  "boundary": false
+                },
+                {
+                  "id": "9224",
+                  "points": 8.6,
+                  "boundary": false
+                }
+              ],
+              "points": 13.4
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 16.7,
+                  "boundary": false
+                }
+              ],
+              "points": 16.7
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 27,
+                  "boundary": false
+                },
+                {
+                  "id": "9224",
+                  "points": 7.3,
+                  "boundary": false
+                }
+              ],
+              "points": 34.3
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 15.7,
+                  "boundary": false
+                }
+              ],
+              "points": 15.7
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 20.1,
+                  "boundary": false
+                }
+              ],
+              "points": 20.1
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 7,
+                  "boundary": false
+                }
+              ],
+              "points": 7
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 30.1,
+                  "boundary": false
+                }
+              ],
+              "points": 30.1
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 36.3,
+                  "boundary": false
+                }
+              ],
+              "points": 36.3
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 15.1,
+                  "boundary": false
+                },
+                {
+                  "id": "9224",
+                  "points": 24,
+                  "boundary": false
+                }
+              ],
+              "points": 39.1
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12489",
+                  "points": 24.6,
+                  "boundary": false
+                }
+              ],
+              "points": 24.6
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 14.1,
+                  "boundary": false
+                },
+                {
+                  "id": "9224",
+                  "points": 15.2,
+                  "boundary": false
+                }
+              ],
+              "points": 29.3
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 4.3,
+                  "boundary": false
+                }
+              ],
+              "points": 4.3
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 37.7,
+                  "boundary": false
+                }
+              ],
+              "points": 37.7
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "9224",
+                  "points": 15.7,
+                  "boundary": false
+                }
+              ],
+              "points": 15.7
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 18.1,
+                  "boundary": false
+                },
+                {
+                  "id": "12489",
+                  "points": 6.5,
+                  "boundary": false
+                }
+              ],
+              "points": 24.6
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "9224",
+                  "points": 14,
+                  "boundary": false
+                }
+              ],
+              "points": 14
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 52.9,
+                  "boundary": false
+                }
+              ],
+              "points": 52.9
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "9224",
+                  "points": 14.8,
+                  "boundary": false
+                }
+              ],
+              "points": 14.8
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 10.1,
+                  "boundary": false
+                },
+                {
+                  "id": "12489",
+                  "points": 19.7,
+                  "boundary": false
+                }
+              ],
+              "points": 29.8
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "9224",
+                  "points": 17,
+                  "boundary": false
+                }
+              ],
+              "points": 17
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 33.5,
+                  "boundary": false
+                },
+                {
+                  "id": "12489",
+                  "points": 19,
+                  "boundary": false
+                }
+              ],
+              "points": 52.5
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "9224",
+                  "points": 12.5,
+                  "boundary": false
+                }
+              ],
+              "points": 12.5
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 7.8,
+                  "boundary": false
+                },
+                {
+                  "id": "12489",
+                  "points": 10.5,
+                  "boundary": false
+                }
+              ],
+              "points": 18.3
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "9224",
+                  "points": 30.9,
+                  "boundary": false
+                }
+              ],
+              "points": 30.9
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "9221",
+                  "points": 16.8,
+                  "boundary": false
+                },
+                {
+                  "id": "12489",
+                  "points": 20.1,
+                  "boundary": false
+                }
+              ],
+              "points": 36.9
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "Stilly",
+          "points": 271.2
+        },
+        {
+          "manager": "Stew",
+          "points": 357.3
+        }
+      ]
+    },
+    {
+      "id": "1274473433362604032",
+      "managers": [
+        "JMid",
+        "Stew"
+      ],
+      "weeks": [
+        {
+          "week": 3,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "9753",
+                  "points": 11.3,
+                  "boundary": false
+                }
+              ],
+              "points": 11.3
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 3.7,
+                  "boundary": false
+                }
+              ],
+              "points": 3.7
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 4.1,
+                  "boundary": false
+                }
+              ],
+              "points": 4.1
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 0.5,
+                  "boundary": false
+                }
+              ],
+              "points": 0.5
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 9,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 10.7,
+                  "boundary": false
+                }
+              ],
+              "points": 10.7
+            }
+          ]
+        },
+        {
+          "week": 10,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 29.5,
+                  "boundary": false
+                }
+              ],
+              "points": 29.5
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "4199",
+                  "points": 8.6,
+                  "boundary": false
+                }
+              ],
+              "points": 8.6
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 29.8,
+                  "boundary": false
+                }
+              ],
+              "points": 29.8
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "4199",
+                  "points": 7.2,
+                  "boundary": false
+                }
+              ],
+              "points": 7.2
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 9.6,
+                  "boundary": false
+                }
+              ],
+              "points": 9.6
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 10.1,
+                  "boundary": false
+                }
+              ],
+              "points": 10.1
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "4199",
+                  "points": 7.6,
+                  "boundary": false
+                }
+              ],
+              "points": 7.6
+            },
+            {
+              "manager": "Stew",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "4199",
+                  "points": 8,
+                  "boundary": false
+                }
+              ],
+              "points": 8
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 31.1,
+                  "boundary": false
+                }
+              ],
+              "points": 31.1
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "4199",
+                  "points": 10.3,
+                  "boundary": false
+                }
+              ],
+              "points": 10.3
+            },
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "12529",
+                  "points": 1.7,
+                  "boundary": false
+                }
+              ],
+              "points": 1.7
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "JMid",
+          "points": 53
+        },
+        {
+          "manager": "Stew",
+          "points": 130.8
+        }
+      ]
+    },
+    {
+      "id": "1294724519813988352",
+      "managers": [
+        "Stew",
+        "Kuhl"
+      ],
+      "weeks": [
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "8110",
+                  "points": 9.6,
+                  "boundary": true
+                },
+                {
+                  "id": "8228",
+                  "points": 7.7,
+                  "boundary": true
+                }
+              ],
+              "points": 17.3
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "1339",
+                  "points": 6.2,
+                  "boundary": true
+                },
+                {
+                  "id": "3198",
+                  "points": 20.2,
+                  "boundary": true
+                }
+              ],
+              "points": 26.4
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "8110",
+                  "points": 7.6,
+                  "boundary": false
+                },
+                {
+                  "id": "8228",
+                  "points": 12.8,
+                  "boundary": false
+                }
+              ],
+              "points": 20.4
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 21.8,
+                  "boundary": false
+                }
+              ],
+              "points": 21.8
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "8110",
+                  "points": 6.1,
+                  "boundary": false
+                },
+                {
+                  "id": "8228",
+                  "points": 11.4,
+                  "boundary": false
+                }
+              ],
+              "points": 17.5
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 17.9,
+                  "boundary": false
+                }
+              ],
+              "points": 17.9
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "8110",
+                  "points": 8.3,
+                  "boundary": false
+                },
+                {
+                  "id": "8228",
+                  "points": 13.7,
+                  "boundary": false
+                }
+              ],
+              "points": 22
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 10.7,
+                  "boundary": false
+                }
+              ],
+              "points": 10.7
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "8110",
+                  "points": 2.6,
+                  "boundary": false
+                },
+                {
+                  "id": "8228",
+                  "points": 6.3,
+                  "boundary": false
+                }
+              ],
+              "points": 8.9
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 10,
+                  "boundary": false
+                }
+              ],
+              "points": 10
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "Stew",
+              "assets": [
+                {
+                  "id": "8110",
+                  "points": 3.4,
+                  "boundary": false
+                },
+                {
+                  "id": "8228",
+                  "points": 30.1,
+                  "boundary": false
+                }
+              ],
+              "points": 33.5
+            },
+            {
+              "manager": "Kuhl",
+              "assets": [
+                {
+                  "id": "3198",
+                  "points": 22.8,
+                  "boundary": false
+                }
+              ],
+              "points": 22.8
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "Stew",
+          "points": 119.6
+        },
+        {
+          "manager": "Kuhl",
+          "points": 109.6
+        }
+      ]
+    },
+    {
+      "id": "1294402688213057536",
+      "managers": [
+        "Stilly",
+        "JMid",
+        "Thommy"
+      ],
+      "weeks": [
+        {
+          "week": 10,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Thommy",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "3163",
+                  "points": 12.1,
+                  "boundary": false
+                },
+                {
+                  "id": "7547",
+                  "points": 5.2,
+                  "boundary": false
+                },
+                {
+                  "id": "9756",
+                  "points": 9,
+                  "boundary": false
+                }
+              ],
+              "points": 26.3
+            },
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 4.5,
+                  "boundary": false
+                }
+              ],
+              "points": 4.5
+            },
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "5859",
+                  "points": 8.4,
+                  "boundary": false
+                }
+              ],
+              "points": 8.4
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "3163",
+                  "points": 17.16,
+                  "boundary": false
+                },
+                {
+                  "id": "7547",
+                  "points": 25.4,
+                  "boundary": false
+                },
+                {
+                  "id": "9756",
+                  "points": 0,
+                  "boundary": false
+                }
+              ],
+              "points": 42.56
+            },
+            {
+              "manager": "JMid",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "5859",
+                  "points": 21,
+                  "boundary": false
+                }
+              ],
+              "points": 21
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "3163",
+                  "points": 20.64,
+                  "boundary": false
+                },
+                {
+                  "id": "7547",
+                  "points": 0,
+                  "boundary": false
+                }
+              ],
+              "points": 20.64
+            },
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 15.5,
+                  "boundary": false
+                }
+              ],
+              "points": 15.5
+            },
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "5859",
+                  "points": 30.2,
+                  "boundary": false
+                }
+              ],
+              "points": 30.2
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "3163",
+                  "points": 16.16,
+                  "boundary": false
+                },
+                {
+                  "id": "7547",
+                  "points": 12.2,
+                  "boundary": false
+                }
+              ],
+              "points": 28.36
+            },
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 7.7,
+                  "boundary": false
+                }
+              ],
+              "points": 7.7
+            },
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "5859",
+                  "points": 13,
+                  "boundary": false
+                }
+              ],
+              "points": 13
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "3163",
+                  "points": 25.52,
+                  "boundary": false
+                },
+                {
+                  "id": "7547",
+                  "points": 35.9,
+                  "boundary": false
+                }
+              ],
+              "points": 61.42
+            },
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 18.2,
+                  "boundary": false
+                }
+              ],
+              "points": 18.2
+            },
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "5859",
+                  "points": 11.1,
+                  "boundary": false
+                }
+              ],
+              "points": 11.1
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [
+                {
+                  "id": "3163",
+                  "points": 26.46,
+                  "boundary": false
+                },
+                {
+                  "id": "7547",
+                  "points": 7.4,
+                  "boundary": false
+                }
+              ],
+              "points": 33.86
+            },
+            {
+              "manager": "JMid",
+              "assets": [
+                {
+                  "id": "7564",
+                  "points": 15.4,
+                  "boundary": false
+                }
+              ],
+              "points": 15.4
+            },
+            {
+              "manager": "Thommy",
+              "assets": [
+                {
+                  "id": "5859",
+                  "points": 14,
+                  "boundary": false
+                }
+              ],
+              "points": 14
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "Stilly",
+          "points": 213.14
+        },
+        {
+          "manager": "JMid",
+          "points": 61.3
+        },
+        {
+          "manager": "Thommy",
+          "points": 97.7
+        }
+      ]
+    },
+    {
+      "id": "1294424036499025920",
+      "managers": [
+        "Stilly",
+        "Stover"
+      ],
+      "weeks": [
+        {
+          "week": 10,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 11,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [
+                {
+                  "id": "2449",
+                  "points": 15,
+                  "boundary": false
+                }
+              ],
+              "points": 15
+            }
+          ]
+        },
+        {
+          "week": 12,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [
+                {
+                  "id": "2449",
+                  "points": 3,
+                  "boundary": false
+                }
+              ],
+              "points": 3
+            }
+          ]
+        },
+        {
+          "week": 13,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [
+                {
+                  "id": "2449",
+                  "points": 4.1,
+                  "boundary": false
+                }
+              ],
+              "points": 4.1
+            }
+          ]
+        },
+        {
+          "week": 14,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 15,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        },
+        {
+          "week": 16,
+          "sides": [
+            {
+              "manager": "Stilly",
+              "assets": [],
+              "points": 0
+            },
+            {
+              "manager": "Stover",
+              "assets": [],
+              "points": 0
+            }
+          ]
+        }
+      ],
+      "totals": [
+        {
+          "manager": "Stilly",
+          "points": 0
+        },
+        {
+          "manager": "Stover",
+          "points": 22.1
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "trade": "Henry–Collins",
+      "sides": [
+        {
+          "r": 4,
+          "total": 81.4,
+          "starts": 7,
+          "regular": 81.4,
+          "paired": 81.4,
+          "pairedStarts": 7,
+          "prior": 81.4,
+          "unpaired": []
+        },
+        {
+          "r": 9,
+          "total": 179,
+          "starts": 13,
+          "regular": 140.9,
+          "paired": 171.8,
+          "pairedStarts": 12,
+          "prior": 179,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "7569",
+              "v": 7.2,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Henderson–Jones/Charbonnet",
+      "sides": [
+        {
+          "r": 2,
+          "total": 66.8,
+          "starts": 7,
+          "regular": 34.7,
+          "paired": 53,
+          "pairedStarts": 6,
+          "prior": 66.8,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "4199",
+              "v": 13.8,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 4,
+          "total": 139,
+          "starts": 11,
+          "regular": 98,
+          "paired": 130.8,
+          "pairedStarts": 10,
+          "prior": 139,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "12529",
+              "v": 8.2,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "sides": [
+        {
+          "r": 1,
+          "total": 111.2,
+          "starts": 6,
+          "regular": 111.2,
+          "paired": 111.2,
+          "pairedStarts": 6,
+          "prior": 111.2,
+          "unpaired": []
+        },
+        {
+          "r": 1,
+          "total": 187.6,
+          "starts": 11,
+          "regular": 116.6,
+          "paired": 160,
+          "pairedStarts": 10,
+          "prior": 187.6,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "9224",
+              "v": 27.6,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 4,
+          "total": 378.8,
+          "starts": 20,
+          "regular": 302.1,
+          "paired": 357.3,
+          "pairedStarts": 18,
+          "prior": 378.8,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "9221",
+              "v": 5.4,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "12489",
+              "v": 16.1,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trade": "Addison–Evans",
+      "sides": [
+        {
+          "r": 3,
+          "total": 39.8,
+          "starts": 4,
+          "regular": 39.8,
+          "paired": 39.8,
+          "pairedStarts": 4,
+          "prior": 39.8,
+          "unpaired": []
+        },
+        {
+          "r": 8,
+          "total": 0,
+          "starts": 1,
+          "regular": 0,
+          "paired": 0,
+          "pairedStarts": 1,
+          "prior": 0,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Johnston–Tuten",
+      "sides": [
+        {
+          "r": 4,
+          "total": 64.5,
+          "starts": 7,
+          "regular": 64.5,
+          "paired": 64.5,
+          "pairedStarts": 7,
+          "prior": 64.5,
+          "unpaired": []
+        },
+        {
+          "r": 10,
+          "total": 0,
+          "starts": 0,
+          "regular": 0,
+          "paired": 0,
+          "pairedStarts": 0,
+          "prior": 0,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Three-team",
+      "sides": [
+        {
+          "r": 1,
+          "total": 226.02,
+          "starts": 16,
+          "regular": 117.86,
+          "paired": 213.14,
+          "pairedStarts": 14,
+          "prior": 226.02,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "3163",
+              "v": 2.08,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "7547",
+              "v": 10.8,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 2,
+          "total": 82.8,
+          "starts": 6,
+          "regular": 27.7,
+          "paired": 61.3,
+          "pairedStarts": 5,
+          "prior": 82.8,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "7564",
+              "v": 21.5,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 3,
+          "total": 107,
+          "starts": 7,
+          "regular": 72.6,
+          "paired": 107,
+          "pairedStarts": 7,
+          "prior": 107,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Thomas–Diggs",
+      "sides": [
+        {
+          "r": 1,
+          "total": 0,
+          "starts": 0,
+          "regular": 0,
+          "paired": 0,
+          "pairedStarts": 0,
+          "prior": 0,
+          "unpaired": []
+        },
+        {
+          "r": 8,
+          "total": 22.1,
+          "starts": 3,
+          "regular": 22.1,
+          "paired": 22.1,
+          "pairedStarts": 3,
+          "prior": 22.1,
+          "unpaired": []
+        }
+      ]
+    },
+    {
+      "trade": "Henry return",
+      "sides": [
+        {
+          "r": 4,
+          "total": 132.1,
+          "starts": 14,
+          "regular": 77.2,
+          "paired": 119.6,
+          "pairedStarts": 12,
+          "prior": 132.1,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "8110",
+              "v": 7.1,
+              "paired": false
+            },
+            {
+              "w": 17,
+              "id": "8228",
+              "v": 5.4,
+              "paired": false
+            }
+          ]
+        },
+        {
+          "r": 9,
+          "total": 155.2,
+          "starts": 8,
+          "regular": 76.8,
+          "paired": 109.6,
+          "pairedStarts": 7,
+          "prior": 155.2,
+          "unpaired": [
+            {
+              "w": 17,
+              "id": "3198",
+              "v": 45.6,
+              "paired": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "impact": [
+    {
+      "trade": "Henry–Collins",
+      "manager": "Stew",
+      "week": 8,
+      "opponent": "Birch",
+      "own": 137.18,
+      "opp": 129.38,
+      "points": 19.1,
+      "stage": "regular",
+      "margin": 7.8,
+      "replacement_to_tie": 11.3
+    },
+    {
+      "trade": "Henry–Collins",
+      "manager": "Kuhl",
+      "week": 14,
+      "opponent": "Birch",
+      "own": 108.14,
+      "opp": 98.34,
+      "points": 16.1,
+      "stage": "regular",
+      "margin": 9.8,
+      "replacement_to_tie": 6.3
+    },
+    {
+      "trade": "Henderson–Jones/Charbonnet",
+      "manager": "Stew",
+      "week": 11,
+      "opponent": "Stilly",
+      "own": 105.94,
+      "opp": 87.2,
+      "points": 29.8,
+      "stage": "regular",
+      "margin": 18.74,
+      "replacement_to_tie": 11.06
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stilly",
+      "week": 4,
+      "opponent": "Birch",
+      "own": 108.98,
+      "opp": 103.86,
+      "points": 13.4,
+      "stage": "regular",
+      "margin": 5.12,
+      "replacement_to_tie": 8.28
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stilly",
+      "week": 12,
+      "opponent": "Tony",
+      "own": 103.36,
+      "opp": 93.92,
+      "points": 14,
+      "stage": "regular",
+      "margin": 9.44,
+      "replacement_to_tie": 4.56
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stilly",
+      "week": 14,
+      "opponent": "Scott",
+      "own": 108.16,
+      "opp": 96.98,
+      "points": 17,
+      "stage": "regular",
+      "margin": 11.18,
+      "replacement_to_tie": 5.82
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stilly",
+      "week": 15,
+      "opponent": "Kuhl",
+      "own": 122.12,
+      "opp": 122,
+      "points": 12.5,
+      "stage": "consolation",
+      "margin": 0.12,
+      "replacement_to_tie": 12.38
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stilly",
+      "week": 16,
+      "opponent": "JMid",
+      "own": 126.76,
+      "opp": 100.46,
+      "points": 30.9,
+      "stage": "consolation",
+      "margin": 26.3,
+      "replacement_to_tie": 4.6
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stew",
+      "week": 8,
+      "opponent": "Birch",
+      "own": 137.18,
+      "opp": 129.38,
+      "points": 24.6,
+      "stage": "regular",
+      "margin": 7.8,
+      "replacement_to_tie": 16.8
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stew",
+      "week": 11,
+      "opponent": "Stilly",
+      "own": 105.94,
+      "opp": 87.2,
+      "points": 24.6,
+      "stage": "regular",
+      "margin": 18.74,
+      "replacement_to_tie": 5.86
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stew",
+      "week": 12,
+      "opponent": "Thommy",
+      "own": 127.96,
+      "opp": 105.08,
+      "points": 52.9,
+      "stage": "regular",
+      "margin": 22.88,
+      "replacement_to_tie": 30.02
+    },
+    {
+      "trade": "Chase–Gibbs",
+      "manager": "Stew",
+      "week": 14,
+      "opponent": "Stover",
+      "own": 124.66,
+      "opp": 85.6,
+      "points": 52.5,
+      "stage": "regular",
+      "margin": 39.06,
+      "replacement_to_tie": 13.44
+    },
+    {
+      "trade": "Addison–Evans",
+      "manager": "Thommy",
+      "week": 8,
+      "opponent": "JMid",
+      "own": 107.36,
+      "opp": 102.9,
+      "points": 10.1,
+      "stage": "regular",
+      "margin": 4.46,
+      "replacement_to_tie": 5.64
+    },
+    {
+      "trade": "Three-team",
+      "manager": "Stilly",
+      "week": 12,
+      "opponent": "Tony",
+      "own": 103.36,
+      "opp": 93.92,
+      "points": 42.56,
+      "stage": "regular",
+      "margin": 9.44,
+      "replacement_to_tie": 33.12
+    },
+    {
+      "trade": "Three-team",
+      "manager": "Stilly",
+      "week": 13,
+      "opponent": "Birch",
+      "own": 118.14,
+      "opp": 99.62,
+      "points": 20.64,
+      "stage": "regular",
+      "margin": 18.52,
+      "replacement_to_tie": 2.12
+    },
+    {
+      "trade": "Three-team",
+      "manager": "Stilly",
+      "week": 14,
+      "opponent": "Scott",
+      "own": 108.16,
+      "opp": 96.98,
+      "points": 28.36,
+      "stage": "regular",
+      "margin": 11.18,
+      "replacement_to_tie": 17.18
+    },
+    {
+      "trade": "Three-team",
+      "manager": "Stilly",
+      "week": 15,
+      "opponent": "Kuhl",
+      "own": 122.12,
+      "opp": 122,
+      "points": 61.42,
+      "stage": "consolation",
+      "margin": 0.12,
+      "replacement_to_tie": 61.3
+    },
+    {
+      "trade": "Three-team",
+      "manager": "Stilly",
+      "week": 16,
+      "opponent": "JMid",
+      "own": 126.76,
+      "opp": 100.46,
+      "points": 33.86,
+      "stage": "consolation",
+      "margin": 26.3,
+      "replacement_to_tie": 7.56
+    },
+    {
+      "trade": "Three-team",
+      "manager": "JMid",
+      "week": 13,
+      "opponent": "Stew",
+      "own": 100.84,
+      "opp": 90.24,
+      "points": 15.5,
+      "stage": "regular",
+      "margin": 10.6,
+      "replacement_to_tie": 4.9
+    },
+    {
+      "trade": "Three-team",
+      "manager": "Thommy",
+      "week": 16,
+      "opponent": "Mitch",
+      "own": 134.28,
+      "opp": 126.3,
+      "points": 14,
+      "stage": "semifinal",
+      "margin": 7.98,
+      "replacement_to_tie": 6.02
+    },
+    {
+      "trade": "Henry return",
+      "manager": "Kuhl",
+      "week": 11,
+      "opponent": "Stover",
+      "own": 112.44,
+      "opp": 86.1,
+      "points": 26.4,
+      "stage": "regular",
+      "margin": 26.34,
+      "replacement_to_tie": 0.06
+    },
+    {
+      "trade": "Henry return",
+      "manager": "Kuhl",
+      "week": 14,
+      "opponent": "Birch",
+      "own": 108.14,
+      "opp": 98.34,
+      "points": 10.7,
+      "stage": "regular",
+      "margin": 9.8,
+      "replacement_to_tie": 0.9
+    }
+  ],
+  "keeperPicks": [
+    {
+      "playerId": "7564",
+      "playerName": "Ja'Marr Chase",
+      "playerPosition": "WR",
+      "playerProTeam": "CIN",
+      "round": 1,
+      "overallPick": 4,
+      "selectionInRound": 4,
+      "draftColumn": 4,
+      "selectionTeamId": 2,
+      "originalTeamId": 2,
+      "placement": {
+        "status": "confirmed",
+        "source": "provider_pick"
+      },
+      "isKeeper": true
+    },
+    {
+      "playerId": "7547",
+      "playerName": "Amon-Ra St. Brown",
+      "playerPosition": "WR",
+      "playerProTeam": "DET",
+      "round": 1,
+      "overallPick": 8,
+      "selectionInRound": 8,
+      "draftColumn": 8,
+      "selectionTeamId": 1,
+      "originalTeamId": 1,
+      "placement": {
+        "status": "confirmed",
+        "source": "provider_pick"
+      },
+      "isKeeper": true
+    },
+    {
+      "playerId": "9221",
+      "playerName": "Jahmyr Gibbs",
+      "playerPosition": "RB",
+      "playerProTeam": "DET",
+      "round": 1,
+      "overallPick": 10,
+      "selectionInRound": 10,
+      "draftColumn": 10,
+      "selectionTeamId": 4,
+      "originalTeamId": 4,
+      "placement": {
+        "status": "confirmed",
+        "source": "provider_pick"
+      },
+      "isKeeper": true
+    },
+    {
+      "playerId": "7569",
+      "playerName": "Nico Collins",
+      "playerPosition": "WR",
+      "playerProTeam": "HOU",
+      "round": 3,
+      "overallPick": 23,
+      "selectionInRound": 3,
+      "draftColumn": 3,
+      "selectionTeamId": 9,
+      "originalTeamId": 9,
+      "placement": {
+        "status": "confirmed",
+        "source": "provider_pick"
+      },
+      "isKeeper": true
+    }
+  ],
+  "limitations": [
+    "Matched-week observations are not legal alternate lineups.",
+    "Paired recount differs for Thommy's three-team trade; regular scoring reconciles, playoff comparison requires review.",
+    "Actual keepers are not equivalent to monetized keeper value.",
+    "No assumed values for missing asset terms."
+  ]
+}
