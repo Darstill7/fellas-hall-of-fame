@@ -14,7 +14,8 @@
     "2025 calibration coefficients; calendar window inclusive of transaction week, exposure strict later only, known candidate exits exclude exit week; candidate IDs and ownership not certified.",
     "All 35 boundary starts excluded, including nine preseason date-supported candidates, pending receipt validation.",
     "Regular margin sensitivity observed only, not causal; bracket neutral 75 pending exhaustive championship-bracket evidence; documented Tony postseason points displayed separately.",
-    "Other assets neutral scenario 75, range 0–100, not verified; keeper bonus zero before keeper era. Single-sided trades cannot compute differential."
+    "Other assets neutral scenario 75, range 0–100, not verified; keeper bonus zero before keeper era. Single-sided trades cannot compute differential.",
+    "Two previously single-sided player-for-FAAB receipts resolved by recovered commissioner research; no bilateral player differential or zero-value seller assumption. Original screenshots and historical budget remain to be linked before certification."
   ],
   "summary": {
     "trades": 21,
@@ -23,7 +24,10 @@
     "gradedTrades": 19,
     "ungradedSides": 2,
     "uniqueStarts": 375,
-    "officialGrades": 0
+    "officialGrades": 0,
+    "recoveredFaabExchanges": 2,
+    "missingCounterpartyPackagesAfterPriorResearch": 0,
+    "pendingAssetAwareCalibration": 2
   },
   "rows": [
     {
@@ -744,7 +748,23 @@
       "officialGrade": null,
       "score": null,
       "grade": null,
-      "reason": "counterparty package missing"
+      "reason": "Player-for-FAAB exchange; prior commissioner research resolves compensation, original screenshot not independently retrieved in this pass. Asset-aware scenario requires season budget and FAAB opportunity-cost model.",
+      "receiptContext": {
+        "id": "748585137259884544",
+        "year": 2021,
+        "date": "2021-09-28",
+        "player": "AJ Dillon",
+        "buyer": "Stilly",
+        "seller": "Mitch",
+        "faab": 5,
+        "recordedPointsThroughWeek16": 54.4,
+        "recordedStartsThroughWeek16": 5,
+        "source": "Prior commissioner-confirmed conversation and screenshot audit 2026-11-16 and 2026-11-28; original image not re-inspected",
+        "status": "PRIOR_RESEARCH_RECOVERED_PENDING_SOURCE_ATTACHMENT",
+        "buyerNetFaab": -5,
+        "sellerNetFaab": 5,
+        "officialGrade": null
+      }
     },
     {
       "id": "748312121284149248",
@@ -1153,7 +1173,23 @@
       "officialGrade": null,
       "score": null,
       "grade": null,
-      "reason": "counterparty package missing"
+      "reason": "Player-for-FAAB exchange; prior commissioner research resolves compensation, original screenshot not independently retrieved in this pass. Asset-aware scenario requires season budget and FAAB opportunity-cost model.",
+      "receiptContext": {
+        "id": "629416763662086144",
+        "year": 2020,
+        "date": "2020-11-03",
+        "player": "George Kittle",
+        "buyer": "Stilly",
+        "seller": "Stew",
+        "faab": 5,
+        "recordedPointsThroughWeek16": 11.2,
+        "recordedStartsThroughWeek16": 1,
+        "source": "Prior commissioner-confirmed conversation and screenshot audit 2026-11-16 and 2026-11-28; original image not re-inspected",
+        "status": "PRIOR_RESEARCH_RECOVERED_PENDING_SOURCE_ATTACHMENT",
+        "buyerNetFaab": -5,
+        "sellerNetFaab": 5,
+        "officialGrade": null
+      }
     },
     {
       "id": "622492390107738112",
