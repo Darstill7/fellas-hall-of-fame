@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildRecordsArchive} from '../assets/records-archive-data.mjs';
+const read=p=>JSON.parse(fs.readFileSync('data/'+p,'utf8'));
+const ledger=read('fellas-central-matchups-v1.json'),career=read('fellas-central-career-v1.json'),guide=read('fellas-central-season-guide-v1.json');
+const r=buildRecordsArchive(ledger,career,guide);
+const scores=ledger.games.filter(g=>g.year===2026&&g.stage==='regular').flatMap(g=>[g.homeScore,g.awayScore]);
+assert.equal(r.high_scores[0].points,Math.max(...scores));
+assert.equal(r.low_scores[0].points,Math.min(...scores));
+assert.equal(r.championships.length,10);
+assert.equal(r.championships.find(x=>x.year===2024).manager,'Mitch');
+assert.equal(r.championships.find(x=>x.year===2023).manager,'Stover');
+assert.equal(r.career_records.reduce((n,m)=>n+m.titles,0),10);
+assert.equal(r.career_records.reduce((n,m)=>n+m.w+m.l+m.t,0),career.regularSeasonGames*2);
+const html=fs.readFileSync('analytics/records-archive.html','utf8');
+assert(!html.includes('id="records-data"'));
+assert(html.includes("['matchups','careerRecords','seasonGuide'].map(loadLeagueData)"));
+console.log('PASS: central records archive and championship chronology');
