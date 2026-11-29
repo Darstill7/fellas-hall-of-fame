@@ -103,16 +103,14 @@ for(const c of cert.trades){
 }
 const output=[...certified,...museum].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
 const before=fs.readFileSync(htmlPath,'utf8');
-const archive=/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/;
-const match=before.match(archive);
-if(!match)throw Error('Trade Museum embedded source missing');
-assert.deepEqual(JSON.parse(match[1]),museum,'Museum HTML differs from audited source before import');
-const html=before.replace(archive,'<script id="archive-data" type="application/json">'+JSON.stringify(output).replace(/</g,'\\u003c')+'</script>');
-if(!html.includes('id="tm-audit-cutoff"'))throw Error('Trade Museum needs dynamic source cutoff before publication');
+if(!before.includes("loadLeagueData('trades')")||before.includes('id="archive-data"'))throw Error('Museum must use generated central projection');
+const locked=read('data/trade_receipts_locked_2020_2026_v1.json');
+const lockedIds=new Set(locked.rows.map(t=>String(t.id)));
+if(certified.some(t=>!lockedIds.has(String(t.id))))throw Error('New transaction requires explicit source-backed locked-ledger version migration before museum import');
+if(!before.includes('id="tm-audit-cutoff"'))throw Error('Missing dynamic scoring cutoff');
 if(dryRun){
  console.log('DRY RUN: '+certified.length+' verified new receipts would enter Museum as ungraded; no files changed');
 }else{
- fs.writeFileSync(sourcePath,JSON.stringify(output,null,2)+'\n');
- fs.writeFileSync(htmlPath,html);
+ throw Error('Legacy receipt writer retired: use explicit locked-ledger migration and regenerate central museum; no writes performed');
  console.log('IMPORTED '+certified.length+' verified trades; audit-snapshot values remain unchanged and newly certified trades are explicitly ungraded.');
 }
