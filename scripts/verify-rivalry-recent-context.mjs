@@ -30,7 +30,7 @@ assert.deepEqual(streak([]),{last:null,count:null});
 assert.deepEqual(streak([{home:'A',away:'B',homeScore:5,awayScore:5}]),{last:null,count:0});
 assert.deepEqual(streak([{home:'A',away:'B',homeScore:10,awayScore:7},{home:'B',away:'A',homeScore:6,awayScore:9},{home:'A',away:'B',homeScore:3,awayScore:8}]),{last:'A',count:2});
 const playoffBook=JSON.parse(readFileSync(new URL('../data/playoff_explorer_verified_2016_2025_v1.json',import.meta.url),'utf8'));
-assert.ok(js.includes("fetch(depth+'data/playoff_explorer_verified_2016_2025_v1.json')"),'Postseason comparisons must use independently verified bracket evidence');
+assert.ok(js.includes("loadLeagueData('playoffBrackets')"),'Postseason comparisons must use independently verified bracket evidence');
 assert.ok(js.includes("season.year>2025"),'Only completed verified seasons may enter postseason matchup history');
 assert.ok(js.includes("m.home===aCanonical&&m.away===bCanonical"),'Postseason outcomes must match both manager identities');
 assert.ok(js.includes('This section is not counted in regular-season head-to-head W/L'),'Playoff records must be explicitly separated from regular-season series');
@@ -48,13 +48,13 @@ for(const m of playoffRows){
 
 // Trade Rivalries consumes the published canonical transaction ledger.
 // The rivalry page must not manufacture transactions or infer graded trade winners.
-assert.ok(js.includes("fetch(depth+'data/trade_museum_stage66.json')"),'Rivalries must consume canonical trade receipts');
+assert.ok(js.includes("loadLeagueData('trades')"),'Rivalries must consume canonical trade receipts');
 assert.ok(!js.includes("fetch(depth+'analytics/trade-museum.html')"),'Do not scrape presentation HTML');
-assert.ok(js.includes("if(!r.ok)throw Error('Trade ledger unavailable')"),'Missing ledger must fail closed');
+assert.ok(readFileSync(new URL('../assets/league-data.mjs',import.meta.url),'utf8').includes('if(!r.ok)throw Error'),'Missing ledger must fail closed');
 const tradeLedger=JSON.parse(readFileSync(new URL('../data/trade_museum_stage66.json',import.meta.url),'utf8'));
 const museumHtml=readFileSync(new URL('../analytics/trade-museum.html',import.meta.url),'utf8');
 assert.ok(Array.isArray(tradeLedger)&&tradeLedger.length,'Canonical ledger must contain receipts');
-assert.ok(museumHtml.includes("fetch('../data/trade_museum_stage66.json')"),'Museum and rivalries must use same ledger');
+assert.ok(museumHtml.includes("loadLeagueData('trades')"),'Museum and rivalries must use same ledger');
 assert.ok(!museumHtml.includes('id="archive-data"'),'No duplicate embedded ledger');
 assert.ok(js.includes("norm(firstName)!==norm(secondName)"),'A manager cannot be paired with themselves in trade rivalry filtering');
 assert.ok(js.includes("new Set(trade.sides.map(side=>norm(side.manager))).size===trade.sides.length"),'Source-qualified receipts require unique participants');
