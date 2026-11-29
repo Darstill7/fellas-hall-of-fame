@@ -1,0 +1,4212 @@
+{
+  "schema": "fellas-2027-keeper-candidate-research-v1",
+  "status": "dated_candidate_inventory_not_certified_eligibility",
+  "observedOn": "2026-11-29",
+  "sources": {
+    "data-integrity/keeper-2027-candidate-source-v1.json": "e0882542209841d490244d837a142f18453eaf58",
+    "data-integrity/keeper-2026-transaction-source-v1.json": "e32531f11d487f23b3576ee8ecc1db2f855e2a5a",
+    "data/keeper_rules_commissioner_confirmed_2026_v1.json": "67e6f16c483cccd8f285450ccfb10ad93e693950",
+    "data/keeper_ownership_snapshot_2026_v1.json": "7c2cb95b7ed110bfe38387ca307f61812ed7c958"
+  },
+  "summary": {
+    "players": 158,
+    "draftPicks": 150,
+    "transactions": 238,
+    "ownershipMatches": 158,
+    "conditionalRoundReferences": 39,
+    "conflicts": 1,
+    "costBasis": {
+      "confirmed_original_keeper_inherited_round_reference": 19,
+      "first_free_agent_or_waiver_cost_reference": 20,
+      "unresolved_first_trade_keeper_cost": 15,
+      "first_drafted_keeper_cost_requires_confirmation": 64,
+      "drop_reacquisition_cost_requires_rule_confirmation": 39,
+      "ownership_replay_or_transaction_conflict": 1
+    }
+  },
+  "conflicts": [
+    {
+      "id": "1384948134974615552",
+      "playerId": "CLE",
+      "reason": "drop owner mismatch"
+    }
+  ],
+  "limitations": [
+    "Transaction replay uses returned completed weeks 1–12, not guaranteed full provider history. Any ownership mismatch remains unresolved.",
+    "First drafted-player keeper cost not explicitly confirmed in the rules file; do not infer. First trade cost without inherited keeper cost unresolved.",
+    "Drop/reacquisition history can change cost; withhold pending rule confirmation. Conditional reference not a declaration or verified tenure."
+  ],
+  "rows": [
+    {
+      "playerId": "11566",
+      "name": "Jayden Daniels",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 12,
+      "draftManager": "Stilly",
+      "original2026Keeper": {
+        "manager": "Stilly",
+        "round": 12
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 11,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12495",
+      "name": "Ollie Gordon II",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1410483083379040256",
+          "date": "2026-09-30",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8138",
+      "name": "James Cook III",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 1,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428887570439245824",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Birch"
+        },
+        {
+          "id": "1428887570439245824",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "6786",
+      "name": "CeeDee Lamb",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 2,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7564",
+      "name": "Ja'Marr Chase",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 1,
+      "draftManager": "JMid",
+      "original2026Keeper": {
+        "manager": "JMid",
+        "round": 1
+      },
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_out",
+          "manager": "JMid"
+        },
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_in",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": 1,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "10859",
+      "name": "Sam LaPorta",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 8,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9480",
+      "name": "Brenton Strange",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1415899367654608896",
+          "date": "2026-10-14",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13281",
+      "name": "Jordyn Tyson",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 10,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "HOU",
+      "name": "Houston Texans",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 14,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1421217650066890752",
+          "date": "2026-10-28",
+          "type": "drop",
+          "manager": "Tony"
+        },
+        {
+          "id": "1423308703741784064",
+          "date": "2026-11-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12474",
+      "name": "Woody Marks",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 13,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12492",
+      "name": "Pat Bryant",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1406037812955955200",
+          "date": "2026-09-16",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1408217295087575040",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1423775013361758218",
+          "date": "2026-11-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13301",
+      "name": "Antonio Williams",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1405979705936539648",
+          "date": "2026-09-16",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        },
+        {
+          "id": "1408454293681451008",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Scott"
+        },
+        {
+          "id": "1425176989702135808",
+          "date": "2026-11-08",
+          "type": "free_agent_or_waiver",
+          "manager": "Stover"
+        },
+        {
+          "id": "1429613039585329152",
+          "date": "2026-11-20",
+          "type": "drop",
+          "manager": "Stover"
+        },
+        {
+          "id": "1431153006992187392",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5850",
+      "name": "Josh Jacobs",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 3,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8132",
+      "name": "Tyler Allgeier",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 13,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1411011318445608960",
+          "date": "2026-09-30",
+          "type": "drop",
+          "manager": "JMid"
+        },
+        {
+          "id": "1413317292871208960",
+          "date": "2026-10-07",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1420694344217702400",
+          "date": "2026-10-27",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1423743193513500672",
+          "date": "2026-11-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9501",
+      "name": "DeMario Douglas",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1418365767103033344",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1423777024991866880",
+          "date": "2026-11-06",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1427011808434089984",
+          "date": "2026-11-13",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12529",
+      "name": "TreVeyon Henderson",
+      "manager": "Stilly",
+      "rosterId": 1,
+      "draftRound": 5,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "6770",
+      "name": "Joe Burrow",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 5,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5967",
+      "name": "Tony Pollard",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 7,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8155",
+      "name": "Breece Hall",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 4,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_out",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_in",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8146",
+      "name": "Garrett Wilson",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 3,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428829144581406720",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1428829144581406720",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8167",
+      "name": "Christian Watson",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 5,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1411009536306733056",
+          "date": "2026-09-30",
+          "type": "trade_out",
+          "manager": "Kuhl"
+        },
+        {
+          "id": "1411009536306733056",
+          "date": "2026-09-30",
+          "type": "trade_in",
+          "manager": "Stew"
+        },
+        {
+          "id": "1411012593170010112",
+          "date": "2026-09-30",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1411012593170010112",
+          "date": "2026-09-30",
+          "type": "trade_in",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4217",
+      "name": "George Kittle",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 11,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_out",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_in",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13337",
+      "name": "Emmett Johnson",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1405700692244430848",
+          "date": "2026-09-16",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1407445688958115840",
+          "date": "2026-09-20",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1407950153893130240",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1410483083379040256",
+          "date": "2026-09-30",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1423535567848648704",
+          "date": "2026-11-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1428829144581406720",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1428829144581406720",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9753",
+      "name": "Zach Charbonnet",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 14,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1423815045371981824",
+          "date": "2026-11-04",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1424054905873727488",
+          "date": "2026-11-06",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "TB",
+      "name": "Tampa Bay Buccaneers",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1404953949810774016",
+          "date": "2026-09-16",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1407950153893130240",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1421308408962797568",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        },
+        {
+          "id": "1424054719571124224",
+          "date": "2026-11-05",
+          "type": "drop",
+          "manager": "JMid"
+        },
+        {
+          "id": "1428843422092894208",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "10218",
+      "name": "Xavier Hutchinson",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428842096835436544",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11783",
+      "name": "Ryan Flournoy",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1421186118845526016",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12506",
+      "name": "Harold Fannin Jr.",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 9,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13276",
+      "name": "Omar Cooper Jr.",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1418301042675683328",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8183",
+      "name": "Brock Purdy",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 12,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9502",
+      "name": "Tank Dell",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1418608163728461824",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "2133",
+      "name": "Davante Adams",
+      "manager": "JMid",
+      "rosterId": 2,
+      "draftRound": 6,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_out",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1413584172332654592",
+          "date": "2026-10-07",
+          "type": "trade_in",
+          "manager": "JMid"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "3163",
+      "name": "Jared Goff",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408217295087575040",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12512",
+      "name": "Quinshon Judkins",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 4,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1405999320708268032",
+          "date": "2026-09-16",
+          "type": "trade_out",
+          "manager": "Stover"
+        },
+        {
+          "id": "1405999320708268032",
+          "date": "2026-09-16",
+          "type": "trade_in",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7611",
+      "name": "Rhamondre Stevenson",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 6,
+      "draftManager": "Thommy",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11632",
+      "name": "Malik Nabers",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 3,
+      "draftManager": "Thommy",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "6801",
+      "name": "Tee Higgins",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 5,
+      "draftManager": "Thommy",
+      "original2026Keeper": {
+        "manager": "Thommy",
+        "round": 5
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 4,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7526",
+      "name": "Jaylen Waddle",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 4,
+      "draftManager": "Thommy",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13298",
+      "name": "KC Concepcion Jr.",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 11,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1417565851195826176",
+          "date": "2026-10-18",
+          "type": "drop",
+          "manager": "JMid"
+        },
+        {
+          "id": "1421003873425887232",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11576",
+      "name": "Braelon Allen",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408538021938073600",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11583",
+      "name": "Jonathon Brooks",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 9,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1399889389147979776",
+          "date": "2026-08-31",
+          "type": "trade_out",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1399889389147979776",
+          "date": "2026-08-31",
+          "type": "trade_in",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1408538021938073600",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1421256669370777600",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13414",
+      "name": "Kaelon Black",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 15,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1418571160865566720",
+          "date": "2026-10-21",
+          "type": "drop",
+          "manager": "Stover"
+        },
+        {
+          "id": "1428537210138791936",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5022",
+      "name": "Dallas Goedert",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 13,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408523342700417024",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Tony"
+        },
+        {
+          "id": "1414412681879838720",
+          "date": "2026-10-09",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        },
+        {
+          "id": "1426208935072784384",
+          "date": "2026-11-11",
+          "type": "drop",
+          "manager": "Kuhl"
+        },
+        {
+          "id": "1430984210302115840",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5872",
+      "name": "Deebo Samuel Sr.",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 13,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1414340723225976832",
+          "date": "2026-10-09",
+          "type": "trade_out",
+          "manager": "Birch"
+        },
+        {
+          "id": "1414340723225976832",
+          "date": "2026-10-09",
+          "type": "trade_in",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8408",
+      "name": "Jordan Mason",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 7,
+      "draftManager": "Thommy",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9493",
+      "name": "Puka Nacua",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 1,
+      "draftManager": "Thommy",
+      "original2026Keeper": {
+        "manager": "Thommy",
+        "round": 1
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 1,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "NYG",
+      "name": "New York Giants",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1407903458836705280",
+          "date": "2026-09-21",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1413222530990276608",
+          "date": "2026-10-07",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1423770099755585536",
+          "date": "2026-11-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        },
+        {
+          "id": "1426306124641996800",
+          "date": "2026-11-11",
+          "type": "drop",
+          "manager": "Scott"
+        },
+        {
+          "id": "1430984265771778049",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13417",
+      "name": "De'Zhaun Stribling",
+      "manager": "Thommy",
+      "rosterId": 3,
+      "draftRound": 9,
+      "draftManager": "Thommy",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1406037812955955200",
+          "date": "2026-09-16",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1421256401405136896",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9758",
+      "name": "C.J. Stroud",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408535768661544960",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1410483353324400640",
+          "date": "2026-09-30",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1418244727555239936",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1423743193513500672",
+          "date": "2026-11-04",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1428592534338158621",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13345",
+      "name": "Jonah Coleman",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1403141718697590784",
+          "date": "2026-09-09",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9221",
+      "name": "Jahmyr Gibbs",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 1,
+      "draftManager": "Stew",
+      "original2026Keeper": {
+        "manager": "Stew",
+        "round": 1
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 1,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9997",
+      "name": "Zay Flowers",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 4,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12501",
+      "name": "Matthew Golden",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 11,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428927046507069440",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Stover"
+        },
+        {
+          "id": "1428927046507069440",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8210",
+      "name": "Chig Okonkwo",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1429303589188165632",
+          "date": "2026-11-20",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7569",
+      "name": "Nico Collins",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 3,
+      "draftManager": "Kuhl",
+      "original2026Keeper": {
+        "manager": "Kuhl",
+        "round": 3
+      },
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1427488044335788032",
+          "date": "2026-11-15",
+          "type": "trade_out",
+          "manager": "Kuhl"
+        },
+        {
+          "id": "1427488044335788032",
+          "date": "2026-11-15",
+          "type": "trade_in",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": 2,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "10219",
+      "name": "Chris Rodriguez Jr.",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 14,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408459631281405952",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1412517302347345920",
+          "date": "2026-10-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1416130239641214976",
+          "date": "2026-10-14",
+          "type": "drop",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1423815045371981824",
+          "date": "2026-11-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "NYJ",
+      "name": "New York Jets",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1413663582763200512",
+          "date": "2026-10-07",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1415722161657626624",
+          "date": "2026-10-14",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1418471949318754304",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        },
+        {
+          "id": "1421215355077988352",
+          "date": "2026-10-28",
+          "type": "drop",
+          "manager": "Scott"
+        },
+        {
+          "id": "1431345392364056598",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11625",
+      "name": "Adonai Mitchell",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408451643279675392",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        },
+        {
+          "id": "1413184588699721728",
+          "date": "2026-10-07",
+          "type": "drop",
+          "manager": "JMid"
+        },
+        {
+          "id": "1423198264865325056",
+          "date": "2026-11-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1424524291990450196",
+          "date": "2026-11-06",
+          "type": "trade_out",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1424524291990450196",
+          "date": "2026-11-06",
+          "type": "trade_in",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12490",
+      "name": "Bhayshul Tuten",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 5,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4147",
+      "name": "Samaje Perine",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1418715854580817920",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "Tony"
+        },
+        {
+          "id": "1423375556098932736",
+          "date": "2026-11-03",
+          "type": "drop",
+          "manager": "Tony"
+        },
+        {
+          "id": "1428843173534261248",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "6804",
+      "name": "Jordan Love",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1405997205235462144",
+          "date": "2026-09-16",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8151",
+      "name": "Kenneth Walker III",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 2,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428829144581406720",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "JMid"
+        },
+        {
+          "id": "1428829144581406720",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9484",
+      "name": "Tucker Kraft",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 9,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13287",
+      "name": "Jeremiyah Love",
+      "manager": "Stew",
+      "rosterId": 4,
+      "draftRound": 3,
+      "draftManager": "JMid",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1411012593170010112",
+          "date": "2026-09-30",
+          "type": "trade_out",
+          "manager": "JMid"
+        },
+        {
+          "id": "1411012593170010112",
+          "date": "2026-09-30",
+          "type": "trade_in",
+          "manager": "Stew"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12545",
+      "name": "Tyler Shough",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1405992582894366720",
+          "date": "2026-09-16",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11586",
+      "name": "Blake Corum",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 9,
+      "draftManager": "Scott",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12527",
+      "name": "Ashton Jeanty",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 2,
+      "draftManager": "Scott",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4983",
+      "name": "DJ Moore",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 5,
+      "draftManager": "Scott",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12514",
+      "name": "Emeka Egbuka",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 6,
+      "draftManager": "Stew",
+      "original2026Keeper": {
+        "manager": "Stew",
+        "round": 6
+      },
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1400522174271340544",
+          "date": "2026-09-01",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1400522174271340544",
+          "date": "2026-09-01",
+          "type": "trade_in",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": 5,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12517",
+      "name": "Colston Loveland",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 4,
+      "draftManager": "Scott",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9509",
+      "name": "Bijan Robinson",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 1,
+      "draftManager": "Scott",
+      "original2026Keeper": {
+        "manager": "Scott",
+        "round": 1
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 1,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12519",
+      "name": "Luther Burden III",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 6,
+      "draftManager": "Scott",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "WAS",
+      "name": "Washington Commanders",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1421218675297431552",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1423308703741784064",
+          "date": "2026-11-04",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1431379320072327168",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12533",
+      "name": "Jacory Croskey-Merritt",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 8,
+      "draftManager": "Thommy",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1418472532872372224",
+          "date": "2026-10-21",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1428620750406811648",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13296",
+      "name": "Caleb Douglas",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1406044911987367936",
+          "date": "2026-09-16",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1408533955598159872",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1421215945854087168",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13346",
+      "name": "Denzel Boston",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408454293681451008",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5892",
+      "name": "David Montgomery",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": 3,
+      "draftManager": "Scott",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9228",
+      "name": "Bryce Young",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408456903129845760",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9482",
+      "name": "Michael Mayer",
+      "manager": "Scott",
+      "rosterId": 5,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428622254828158976",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4984",
+      "name": "Josh Allen",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 3,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "6790",
+      "name": "D'Andre Swift",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 5,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11584",
+      "name": "Bucky Irving",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 4,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9488",
+      "name": "Jaxon Smith-Njigba",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 7,
+      "draftManager": "Mitch",
+      "original2026Keeper": {
+        "manager": "Mitch",
+        "round": 7
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 6,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "6794",
+      "name": "Justin Jefferson",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 1,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428878310045151232",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Tony"
+        },
+        {
+          "id": "1428878310045151232",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "Mitch"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8131",
+      "name": "Isaiah Likely",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 12,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8112",
+      "name": "Drake London",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 2,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12469",
+      "name": "Dylan Sampson",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1421004250237935616",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1421256401405136896",
+          "date": "2026-10-28",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1430978924854136832",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "JAX",
+      "name": "Jacksonville Jaguars",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 15,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1406506815801315328",
+          "date": "2026-09-18",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1413170597155934208",
+          "date": "2026-10-07",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1418262110680424448",
+          "date": "2026-10-21",
+          "type": "drop",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1420243473671401472",
+          "date": "2026-10-26",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11646",
+      "name": "Jalen Coker",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 13,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12518",
+      "name": "Tyler Warren",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 8,
+      "draftManager": "Mitch",
+      "original2026Keeper": {
+        "manager": "Mitch",
+        "round": 8
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 7,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5995",
+      "name": "Justice Hill",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1430979041564844032",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7567",
+      "name": "Kenny Gainwell",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 11,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9487",
+      "name": "Parker Washington",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 6,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "MIN",
+      "name": "Minnesota Vikings",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408217407742365696",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1414340723225976832",
+          "date": "2026-10-09",
+          "type": "trade_out",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1414340723225976832",
+          "date": "2026-10-09",
+          "type": "trade_in",
+          "manager": "Birch"
+        },
+        {
+          "id": "1423772735787606016",
+          "date": "2026-11-04",
+          "type": "drop",
+          "manager": "Birch"
+        },
+        {
+          "id": "1423777024991866880",
+          "date": "2026-11-06",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1424524291990450196",
+          "date": "2026-11-06",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1424524291990450196",
+          "date": "2026-11-06",
+          "type": "trade_in",
+          "manager": "Mitch"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "10222",
+      "name": "Jayden Reed",
+      "manager": "Mitch",
+      "rosterId": 6,
+      "draftRound": 10,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "3294",
+      "name": "Dak Prescott",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 12,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7588",
+      "name": "Javonte Williams",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 10,
+      "draftManager": "Tony",
+      "original2026Keeper": {
+        "manager": "Tony",
+        "round": 10
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 9,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "6813",
+      "name": "Jonathan Taylor",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 1,
+      "draftManager": "Mitch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428878310045151232",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1428878310045151232",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "Tony"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12526",
+      "name": "Tetairoa McMillan",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 4,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8144",
+      "name": "Chris Olave",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 3,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11604",
+      "name": "Brock Bowers",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 7,
+      "draftManager": "Tony",
+      "original2026Keeper": {
+        "manager": "Tony",
+        "round": 7
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 6,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8148",
+      "name": "Jameson Williams",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 6,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "2449",
+      "name": "Stefon Diggs",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 11,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "CIN",
+      "name": "Cincinnati Bengals",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408148200560312320",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1416406625127759872",
+          "date": "2026-10-15",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1421004389388226560",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1426308096191385600",
+          "date": "2026-11-11",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1431379371066683392",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Tony"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11560",
+      "name": "Caleb Williams",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 9,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12507",
+      "name": "Omarion Hampton",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 2,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13286",
+      "name": "Jadarian Price",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 5,
+      "draftManager": "Tony",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4993",
+      "name": "Mike Gesicki",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1413614381119365120",
+          "date": "2026-10-07",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        },
+        {
+          "id": "1418471949318754304",
+          "date": "2026-10-21",
+          "type": "drop",
+          "manager": "Scott"
+        },
+        {
+          "id": "1424080909241454592",
+          "date": "2026-11-05",
+          "type": "free_agent_or_waiver",
+          "manager": "Tony"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8136",
+      "name": "Rachaad White",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": 13,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1406025277322141696",
+          "date": "2026-09-16",
+          "type": "drop",
+          "manager": "Stover"
+        },
+        {
+          "id": "1411011318445608960",
+          "date": "2026-09-30",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        },
+        {
+          "id": "1413184799484518400",
+          "date": "2026-10-07",
+          "type": "drop",
+          "manager": "JMid"
+        },
+        {
+          "id": "1417566927630454784",
+          "date": "2026-10-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Tony"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "KC",
+      "name": "Kansas City Chiefs",
+      "manager": "Tony",
+      "rosterId": 7,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1403079743808495616",
+          "date": "2026-09-08",
+          "type": "free_agent_or_waiver",
+          "manager": "Birch"
+        },
+        {
+          "id": "1410702904490205184",
+          "date": "2026-09-30",
+          "type": "drop",
+          "manager": "Birch"
+        },
+        {
+          "id": "1412499417960873984",
+          "date": "2026-10-04",
+          "type": "free_agent_or_waiver",
+          "manager": "Stover"
+        },
+        {
+          "id": "1413272078576029696",
+          "date": "2026-10-07",
+          "type": "drop",
+          "manager": "Stover"
+        },
+        {
+          "id": "1415722161657626624",
+          "date": "2026-10-14",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1416506410061123584",
+          "date": "2026-10-15",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1421217650066890752",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Tony"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7523",
+      "name": "Trevor Lawrence",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 12,
+      "draftManager": "Thommy",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1405999320708268032",
+          "date": "2026-09-16",
+          "type": "trade_out",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1405999320708268032",
+          "date": "2026-09-16",
+          "type": "trade_in",
+          "manager": "Stover"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4034",
+      "name": "Christian McCaffrey",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 1,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9224",
+      "name": "Chase Brown",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 2,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428927046507069440",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1428927046507069440",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "Stover"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": null,
+      "costBasis": "unresolved_first_trade_keeper_cost",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8137",
+      "name": "George Pickens",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 3,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7525",
+      "name": "DeVonta Smith",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 5,
+      "draftManager": "Stover",
+      "original2026Keeper": {
+        "manager": "Stover",
+        "round": 5
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 4,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5844",
+      "name": "T.J. Hockenson",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1420797468458680320",
+          "date": "2026-10-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1423198264865325056",
+          "date": "2026-11-04",
+          "type": "drop",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1426208935072784384",
+          "date": "2026-11-11",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        },
+        {
+          "id": "1427428323906031616",
+          "date": "2026-11-14",
+          "type": "drop",
+          "manager": "Kuhl"
+        },
+        {
+          "id": "1429613039585329152",
+          "date": "2026-11-20",
+          "type": "free_agent_or_waiver",
+          "manager": "Stover"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8150",
+      "name": "Kyren Williams",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 2,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13279",
+      "name": "Carnell Tate",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 6,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "DAL",
+      "name": "Dallas Cowboys",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1413222530990276608",
+          "date": "2026-10-07",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1413663582763200512",
+          "date": "2026-10-07",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1418701793310838784",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "JMid"
+        },
+        {
+          "id": "1421308408962797568",
+          "date": "2026-10-28",
+          "type": "drop",
+          "manager": "JMid"
+        },
+        {
+          "id": "1428928764036800513",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Stover"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "10236",
+      "name": "Dalton Kincaid",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 10,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11620",
+      "name": "Rome Odunze",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 6,
+      "draftManager": "JMid",
+      "original2026Keeper": {
+        "manager": "JMid",
+        "round": 6
+      },
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1411041160884932608",
+          "date": "2026-09-30",
+          "type": "drop",
+          "manager": "JMid"
+        },
+        {
+          "id": "1413272078576029696",
+          "date": "2026-10-07",
+          "type": "free_agent_or_waiver",
+          "manager": "Stover"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "421",
+      "name": "Matthew Stafford",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 9,
+      "draftManager": "Stover",
+      "original2026Keeper": {
+        "manager": "Stover",
+        "round": 9
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 8,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5947",
+      "name": "Jakobi Meyers",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 11,
+      "draftManager": "Stew",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408534241704247296",
+          "date": "2026-09-23",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1425864555912790016",
+          "date": "2026-11-11",
+          "type": "free_agent_or_waiver",
+          "manager": "Stover"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8134",
+      "name": "Khalil Shakir",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 12,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "LAR",
+      "name": "Los Angeles Rams",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 14,
+      "draftManager": "Stilly",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1407903458836705280",
+          "date": "2026-09-21",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1411070511873523712",
+          "date": "2026-09-30",
+          "type": "free_agent_or_waiver",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1424524349456621568",
+          "date": "2026-11-06",
+          "type": "drop",
+          "manager": "Mitch"
+        },
+        {
+          "id": "1425864479043751936",
+          "date": "2026-11-11",
+          "type": "free_agent_or_waiver",
+          "manager": "Stover"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12489",
+      "name": "RJ Harvey",
+      "manager": "Stover",
+      "rosterId": 8,
+      "draftRound": 8,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "1166",
+      "name": "Kirk Cousins",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1416185865910173696",
+          "date": "2026-10-14",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7543",
+      "name": "Travis Etienne Jr.",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 4,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4866",
+      "name": "Saquon Barkley",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 1,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11635",
+      "name": "Ladd McConkey",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 8,
+      "draftManager": "Scott",
+      "original2026Keeper": {
+        "manager": "Scott",
+        "round": 8
+      },
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1400522174271340544",
+          "date": "2026-09-01",
+          "type": "trade_out",
+          "manager": "Scott"
+        },
+        {
+          "id": "1400522174271340544",
+          "date": "2026-09-01",
+          "type": "trade_in",
+          "manager": "Stew"
+        },
+        {
+          "id": "1411009536306733056",
+          "date": "2026-09-30",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1411009536306733056",
+          "date": "2026-09-30",
+          "type": "trade_in",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": 7,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "10213",
+      "name": "Tre Tucker",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1408533826942042112",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Tony"
+        },
+        {
+          "id": "1411084146385715200",
+          "date": "2026-09-30",
+          "type": "drop",
+          "manager": "Tony"
+        },
+        {
+          "id": "1415965998300790784",
+          "date": "2026-10-14",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "2505",
+      "name": "Darren Waller",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1414116499920109568",
+          "date": "2026-10-09",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1415899367654608896",
+          "date": "2026-10-14",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1427428323906031616",
+          "date": "2026-11-14",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8228",
+      "name": "Jaylen Warren",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 6,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "9500",
+      "name": "Josh Downs",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 11,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "DEN",
+      "name": "Denver Broncos",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 14,
+      "draftManager": "Stover",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1425864479043751936",
+          "date": "2026-11-11",
+          "type": "drop",
+          "manager": "Stover"
+        },
+        {
+          "id": "1428842325336932352",
+          "date": "2026-11-18",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11564",
+      "name": "Drake Maye",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 14,
+      "draftManager": "Kuhl",
+      "original2026Keeper": {
+        "manager": "Kuhl",
+        "round": 14
+      },
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1411009536306733056",
+          "date": "2026-09-30",
+          "type": "trade_out",
+          "manager": "Kuhl"
+        },
+        {
+          "id": "1411009536306733056",
+          "date": "2026-09-30",
+          "type": "trade_in",
+          "manager": "Stew"
+        },
+        {
+          "id": "1427488044335788032",
+          "date": "2026-11-15",
+          "type": "trade_out",
+          "manager": "Stew"
+        },
+        {
+          "id": "1427488044335788032",
+          "date": "2026-11-15",
+          "type": "trade_in",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": 13,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12534",
+      "name": "Kyle Monangai",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 9,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12718",
+      "name": "Konata Mumpfield",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1431379805642706944",
+          "date": "2026-11-25",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "13394",
+      "name": "Josh Cameron",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1432514002872713216",
+          "date": "2026-11-28",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "PIT",
+      "name": "Pittsburgh Steelers",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1399600298837729280",
+          "date": "2026-08-30",
+          "type": "free_agent_or_waiver",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1404953949810774016",
+          "date": "2026-09-16",
+          "type": "drop",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1408943999649075200",
+          "date": "2026-09-24",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1423769276950622208",
+          "date": "2026-11-04",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1426210601817878528",
+          "date": "2026-11-11",
+          "type": "free_agent_or_waiver",
+          "manager": "Kuhl"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "SEA",
+      "name": "Seattle Seahawks",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 13,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5859",
+      "name": "A.J. Brown",
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "draftRound": 2,
+      "draftManager": "Kuhl",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4046",
+      "name": "Patrick Mahomes",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 14,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "3198",
+      "name": "Derrick Henry",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 2,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12481",
+      "name": "Cam Skattebo",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 10,
+      "draftManager": "Birch",
+      "original2026Keeper": {
+        "manager": "Birch",
+        "round": 10
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 9,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "10229",
+      "name": "Rashee Rice",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 5,
+      "draftManager": "Birch",
+      "original2026Keeper": {
+        "manager": "Birch",
+        "round": 5
+      },
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": 4,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7547",
+      "name": "Amon-Ra St. Brown",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 1,
+      "draftManager": "Stilly",
+      "original2026Keeper": {
+        "manager": "Stilly",
+        "round": 1
+      },
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428887570439245824",
+          "date": "2026-11-18",
+          "type": "trade_out",
+          "manager": "Stilly"
+        },
+        {
+          "id": "1428887570439245824",
+          "date": "2026-11-18",
+          "type": "trade_in",
+          "manager": "Birch"
+        }
+      ],
+      "lastAcquisition": "trade",
+      "conditionalRound2027": 1,
+      "costBasis": "confirmed_original_keeper_inherited_round_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "8130",
+      "name": "Trey McBride",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 3,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "2216",
+      "name": "Mike Evans",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 6,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "7594",
+      "name": "Chuba Hubbard",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 8,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "CLE",
+      "name": "Cleveland Browns",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1411040452999692288",
+          "date": "2026-09-30",
+          "type": "free_agent_or_waiver",
+          "manager": "Scott"
+        },
+        {
+          "id": "1416144039949922304",
+          "date": "2026-10-14",
+          "type": "drop",
+          "manager": "Scott"
+        },
+        {
+          "id": "1418285236143292416",
+          "date": "2026-10-21",
+          "type": "free_agent_or_waiver",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1421223417377529856",
+          "date": "2026-10-28",
+          "type": "drop",
+          "manager": "Thommy"
+        },
+        {
+          "id": "1431679297910763520",
+          "date": "2026-11-26",
+          "type": "free_agent_or_waiver",
+          "manager": "Birch"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "ownership_replay_or_transaction_conflict",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "11610",
+      "name": "Malik Washington",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1399600844936105984",
+          "date": "2026-08-30",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1403141609670914048",
+          "date": "2026-09-09",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1408579966056013824",
+          "date": "2026-09-23",
+          "type": "free_agent_or_waiver",
+          "manager": "Stew"
+        },
+        {
+          "id": "1411106181035872256",
+          "date": "2026-09-30",
+          "type": "drop",
+          "manager": "Stew"
+        },
+        {
+          "id": "1414035294239424512",
+          "date": "2026-10-08",
+          "type": "free_agent_or_waiver",
+          "manager": "Tony"
+        },
+        {
+          "id": "1417566927630454784",
+          "date": "2026-10-18",
+          "type": "drop",
+          "manager": "Tony"
+        },
+        {
+          "id": "1419117319308779520",
+          "date": "2026-10-22",
+          "type": "free_agent_or_waiver",
+          "manager": "Birch"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": null,
+      "costBasis": "drop_reacquisition_cost_requires_rule_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "12540",
+      "name": "Chimere Dike",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": null,
+      "draftManager": null,
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [
+        {
+          "id": "1428955977289302016",
+          "date": "2026-11-19",
+          "type": "free_agent_or_waiver",
+          "manager": "Birch"
+        }
+      ],
+      "lastAcquisition": "free_agent_or_waiver",
+      "conditionalRound2027": 9,
+      "costBasis": "first_free_agent_or_waiver_cost_reference",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "1466",
+      "name": "Travis Kelce",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 12,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4037",
+      "name": "Chris Godwin Jr.",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 9,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4199",
+      "name": "Aaron Jones Sr.",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 11,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "5846",
+      "name": "DK Metcalf",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 7,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    },
+    {
+      "playerId": "4881",
+      "name": "Lamar Jackson",
+      "manager": "Birch",
+      "rosterId": 10,
+      "draftRound": 4,
+      "draftManager": "Birch",
+      "original2026Keeper": null,
+      "ownershipReplayMatches": true,
+      "events": [],
+      "lastAcquisition": "draft",
+      "conditionalRound2027": null,
+      "costBasis": "first_drafted_keeper_cost_requires_confirmation",
+      "tenureAtLock": null,
+      "eligibleAtLock": null,
+      "declared2027": null
+    }
+  ]
+}
