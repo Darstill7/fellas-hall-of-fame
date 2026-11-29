@@ -3,6 +3,7 @@
 const sources=Object.freeze({
  matchups:'fellas-central-matchups-v1.json',
  trades:'../assets/fellas-trade-museum-data.js',
+ playoffMetadata:'playoff_explorer_verified_2016_2025_v1.json',
  playoffBrackets:'fellas-central-playoffs-v1.json',
  identities:'manager_identity_map_v1.json',
  careerCore:'fellas-central-career-v1.json',
@@ -67,3 +68,20 @@ export function loadLeagueData(key){
 // Resolve already-attributed labels separately from season-specific provider ownership.
 let identityPromise;
 export function loadManagerIdentity(){return identityPromise??=Promise.all([loadLeagueData('identities'),import('./manager-identity.mjs')]).then(([registry,m])=>m.buildManagerIdentity(registry)).catch(e=>{identityPromise=undefined;throw e});}
+
+ // The database projection supplies scores; independently verified bracket
+ // metadata supplies seeds, participants, champions and historical caveats.
+ export async function loadPlayoffExplorer(){
+ const [projection,metadata]=await Promise.all([loadLeagueData('playoffBrackets'),loadLeagueData('playoffMetadata')]);
+ if(projection.seasons?.length!==10||metadata.seasons?.length!==10)throw Error('Incomplete playoff archive');
+ const fields=['round','week','weeksCovered','home','away','homeSeed','awaySeed','homeScore','awayScore','winner','loser','margin','aggregate','seedUpset'];
+ const matchKey=m=>JSON.stringify(fields.map(k=>m[k]));
+ const seasons=metadata.seasons.map(s=>{
+  const p=projection.seasons.find(x=>x.year===s.year);
+  if(!p||p.matches.length!==s.matches.length||new Set(p.matches.map(matchKey)).size!==p.matches.length)throw Error('Playoff projection coverage mismatch '+s.year);
+  const lookup=new Map(p.matches.map(m=>[matchKey(m),m]));
+  const matches=s.matches.map(m=>{const row=lookup.get(matchKey(m));if(!row)throw Error('Playoff projection score or seed mismatch '+s.year);return row});
+  return {...s,matches};
+ });
+ return {...metadata,seasons};
+}
