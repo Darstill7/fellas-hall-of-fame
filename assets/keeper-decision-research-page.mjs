@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
 const slugs={Stilly:'stilly',Stew:'stew',Thommy:'tom',Stover:'stover',Birch:'birch',Tony:'tony',Mitch:'mitch',Kuhl:'kuhl',JMid:'jmid',Scott:'scott'};
 const pts=n=>Number(n).toFixed(1),signed=n=>(n>0?'+':'')+Number(n).toFixed(1);
@@ -18,11 +19,7 @@ const profileLinks=(manager,season)=>'<div class="keeper-profile-links">'+
 const query=new URLSearchParams(location.search);
 const requestedYear=query.get('year')==='2026'?'2026':'2025';
 try{
- const [completed,inProgress]=await Promise.all(['keeper_2025_website_research_v1.json','keeper_2026_website_research_v1.json'].map(async path=>{
-  const r=await fetch('../data/'+path);
-  if(!r.ok)throw Error('Keeper evidence unavailable: '+path+' ('+r.status+')');
-  return r.json();
- }));
+ const [completed,inProgress]=await Promise.all([loadLeagueData('keeperResearch2025'),loadLeagueData('keeperResearch2026')]);
  if(completed.schema!=='fellas-2025-keeper-website-research-v1'||completed.status!=='research_only_no_public_ovr_changes'||!Array.isArray(completed.rows)||completed.rows.length!==10)
   throw Error('2025 research evidence is incomplete');
  if(inProgress.schema!=='fellas-2026-keeper-website-research-v1'||inProgress.status!=='in_progress_2026_week1_to_week'+inProgress.throughWeek+'_no_completed_season_score'||!Array.isArray(inProgress.rows)||inProgress.rows.length!==10||(!Number.isInteger(inProgress.throughWeek)||inProgress.throughWeek<8||inProgress.throughWeek>14))
