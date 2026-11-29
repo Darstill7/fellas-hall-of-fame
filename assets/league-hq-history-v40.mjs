@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 // Historical discovery: exact archived game receipts; no inferred record status.
 import {fellasLeague,normalizeManager,managerSlug} from './league-config.mjs';
 const cents=n=>Math.round(n*100);
@@ -36,7 +37,7 @@ export function mountHistoricalDiscovery(host,d,selected=''){
  if(!Number.isInteger(d?.week)||d.week<1||d.week>14)return;
  // Compare the most recently completed fantasy week, not a calendar-derived NFL week.
  const week=d.week;
- archivePromise??=fetch(new URL('../data/unified_record_book_2016_2026.json',import.meta.url)).then(r=>r.ok?r.json():null).catch(()=>null);
+ archivePromise??=loadLeagueData('matchups').catch(()=>null);
  void archivePromise.then(archive=>{
   if(host.dataset.loadToken!==token||!host.isConnected)return;
   const stories=buildHistoricalDiscovery(archive,week,selected);if(!stories.length)return;
