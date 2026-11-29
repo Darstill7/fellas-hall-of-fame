@@ -1,10 +1,10 @@
 (()=>{'use strict';
 const scriptURL=document.currentScript.src;const loadLeagueData=key=>import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadLeagueData(key));const targets=[...document.querySelectorAll('[data-canonical-manager-record]')];
 if(!targets.length)return;
-loadLeagueData('careerCore')
-.then(data=>{
+Promise.all([loadLeagueData('careerCore'),import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadManagerIdentity())])
+.then(([data,identity])=>{
  for(const node of targets){
-  const id=node.dataset.canonicalManagerRecord==='Tom'?'Thommy':node.dataset.canonicalManagerRecord;
+  const id=identity.label(node.dataset.canonicalManagerRecord);
   const m=data.managers[id];
   if(!m){node.dataset.canonicalUpdated='missing';continue}
   node.textContent=m.w+'–'+m.l+(m.t?'–'+m.t:'');
