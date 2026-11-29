@@ -29,10 +29,11 @@ for(const id of ['highest-scoring-matchups','lowest-scoring-matchups','hall-of-h
  'brutal-wins-losses','expanded-records','postseason-records','original-records']){
  assert(html.includes('id="'+id+'"'),'Deep-link anchor removed: '+id);
 }
-for(const source of ['fellas-central-highest-matchups-v1.json','fellas-central-lowest-matchups-v1.json',
- 'fellas-central-matchups-v1.json']){
+for(const source of ['fellas-central-highest-matchups-v1.json','fellas-central-lowest-matchups-v1.json']){
  assert(html.includes(source),'Historical source reference missing: '+source);
 }
+const hub=readFileSync(new URL('../assets/league-data.mjs',import.meta.url),'utf8');
+assert(html.includes("'matchups'")&&html.includes('buildPrimaryRecordBook(')&&hub.includes("matchups:'fellas-central-matchups-v1.json'"),'Central matchup source binding missing');
 assert(html.includes('record-stories.html?record=highest')&&html.includes('championship-comebacks.html'),
  'Featured stories must remain accessible');
 console.log('PASS: record-book entrance, six paths, twelve specialty links and historical anchors retained');
