@@ -84,7 +84,7 @@ route('seasons/espn-origins.html');
 // same canonical regular-season game set. No independently typed W/L numbers.
 const rivalry=read('assets/manager-h2h-explorer.js');
 for(const fragment of [
- 'unified_record_book_2016_2026.json',
+ 'fellas-central-matchups-v1.json',
  "g.stage==='regular'",
  'h2h-spotlight',
  'data-rivalry-spotlight',
