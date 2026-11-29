@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {buildPrimaryRecordBook} from '../assets/primary-record-book-data.mjs';
+import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
 import {buildRecordsArchive} from '../assets/records-archive-data.mjs';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const canonical=json('data/manager_record_books_2016_2026.json').managers;
@@ -31,18 +33,16 @@ for(const [slug,id] of Object.entries(ids)){
  for(const a of m.annual){const s=annual.find(x=>x.year===a.year);check(!!s&&s.w===a.w&&s.l===a.l&&s.t===a.t,id+' '+a.year+' annual record drift')}
 }
 const extract=p=>{const match=read(p).match(/<script id="(?:records-data|book-data)" type="application\/json">([\s\S]*?)<\/script>/);return match?JSON.parse(match[1]):null};
-for(const p of ['analytics/records.html']){
- const d=extract(p);check(!!d,p+' missing embedded fallback');
- for(const id of Object.values(ids)){
-  const m=canonical.find(x=>x.manager===id);
-  const x=(d?.career||d?.career_records||[]).find(x=>x.manager===name(id));
-  check(!!x&&x.w===m.regular.w&&x.l===m.regular.l,p+' has stale career record for '+id);
- }
-}
+check(!extract('analytics/records.html'),'Primary Record Book must not embed independent statistics');
 const centralLedger=json('data/fellas-central-matchups-v1.json');
 const centralCareer=json('data/fellas-central-career-v1.json');
 const centralGuide=json('data/fellas-central-season-guide-v1.json');
 const archive=buildRecordsArchive(centralLedger,centralCareer,centralGuide);
+const primary=buildPrimaryRecordBook(centralLedger,centralCareer,centralGuide,json('data/v9_draft_engine.json'),verifyMuseumProjection(json('data/trade_museum_stage66.json')),json('data/fellas-central-playoffs-v1.json'));
+for(const id of Object.values(ids)){
+ const old=canonical.find(m=>m.manager===id),row=primary.career.find(m=>m.manager===id);
+ check(!!old&&!!row&&['w','l','t','games'].every(k=>row[k]===old.regular[k]),id+' primary record book career drift');
+}
 check(!extract('analytics/records-archive.html'),'Records Archive must not embed independent statistics');
 for(const id of Object.values(ids)){
  const m=centralCareer.core.managers[id],x=archive.career_records.find(r=>r.manager===id);
