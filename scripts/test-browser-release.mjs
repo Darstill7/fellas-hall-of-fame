@@ -1625,8 +1625,10 @@ try{
     // Closest margins must be selected from every verified regular-season
     // matchup, not from the top 100 blowouts. Regression: 2018 W7 was 0.16.
     await page.locator('#categories button[data-category="close"]').click();
-    await page.waitForFunction(()=>document.querySelector('#scope')?.textContent.includes('Week 9')&&
-     document.querySelector('#rows tr:first-child td:last-child')?.textContent==='0.16',null,{timeout:10000});
+    const centralGames=(await (await page.request.get(baseUrl+'data/fellas-central-matchups-v1.json')).json()).games.filter(g=>g.stage==='regular');
+    const currentWeek=Math.max(...centralGames.filter(g=>g.year===2026).map(g=>g.week));
+    await page.waitForFunction(week=>document.querySelector('#scope')?.textContent.includes('Week '+week)&&
+     document.querySelector('#rows tr:first-child td:last-child')?.textContent==='0.16',currentWeek,{timeout:10000});
     const categoryIsClose=await dataTable.getAttribute('data-category');
     if(categoryIsClose!=='close') errors.push(width+' closest-game category applied to wrong table');
     const closestAudit=await page.locator('#rows tr').evaluateAll(trs=>trs.map(tr=>{
@@ -1639,7 +1641,7 @@ try{
        !closestAudit[0].year.includes('2018 · W7')||
        closestAudit[0].win!=='Thommy'||closestAudit[0].loss!=='Stew'||
        closestAudit[0].margin!=='0.16'||
-       closestAudit[99].margin!==((await (await page.request.get(baseUrl+'data/unified_record_book_2016_2026.json')).json()).games.filter(g=>g.stage==='regular').map(g=>Math.abs(Math.round(g.homeScore*100)-Math.round(g.awayScore*100))).filter(cents=>cents>0).sort((a,b)=>a-b)[99]/100).toFixed(2)||
+       closestAudit[99].margin!==(centralGames.map(g=>Math.abs(Math.round(g.homeScore*100)-Math.round(g.awayScore*100))).filter(cents=>cents>0).sort((a,b)=>a-b)[99]/100).toFixed(2)||
        closestAudit.some((r,i)=>!/^[0-9]+\.[0-9]{2}$/.test(r.margin)||
         (i>0&&Number(r.margin)<Number(closestAudit[i-1].margin)))||
        (width===390&&closestAudit.some(r=>r.at< -2||r.display!=='grid')))
@@ -1916,7 +1918,7 @@ try{
       errors.push(width+' rivalries picker navigation did not open chosen pair');
     }
     const unavailable=await context.newPage();
-    await unavailable.route('**/data/unified_record_book_2016_2026.json',
+    await unavailable.route('**/data/fellas-central-matchups-v1.json',
      intercepted=>intercepted.fulfill({status:503,body:'Unavailable matchup archive'}));
     await unavailable.goto(baseUrl+'analytics/rivalries.html',{waitUntil:'networkidle',timeout:30000});
     const blocked=await unavailable.locator('#rivalry-go').isDisabled();
@@ -1946,7 +1948,7 @@ try{
    }
    if(route==='rivalries/stilly-vs-jmid.html'){
     const missing=await context.newPage();
-    await missing.route('**/data/unified_record_book_2016_2026.json',
+    await missing.route('**/data/fellas-central-matchups-v1.json',
      intercepted=>intercepted.fulfill({status:404,body:'Unavailable canonical ledger'}));
     await missing.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
     const fallback=await missing.locator('.rival-hero').innerText();
@@ -1955,8 +1957,8 @@ try{
      errors.push(width+' rivalry source failure leaves stale or invented head-to-head results visible');
     await missing.close();
     const empty=await context.newPage();
-    await empty.route('**/data/unified_record_book_2016_2026.json',
-     intercepted=>intercepted.fulfill({status:200,contentType:'application/json',body:JSON.stringify({games:[]})}));
+    await empty.route('**/data/fellas-central-matchups-v1.json',
+     intercepted=>intercepted.fulfill({status:200,contentType:'application/json',body:JSON.stringify({schema:'fellas-central-matchups-v1',games:[]})}));
     await empty.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
     const emptyText=await empty.locator('.rival-hero').innerText();
     const emptyFacts=await empty.locator('.rivalry-key-facts').innerText();
@@ -2130,8 +2132,8 @@ try{
     const verifiedHeroRecord=page.locator('main .hero [data-canonical-manager-record]');
     await page.waitForFunction(()=>document.querySelector('main .hero [data-canonical-manager-record]')?.dataset.canonicalUpdated==='yes',null,{timeout:8000}).catch(()=>{});
     const canonicalId=slug==='tom'?'Thommy':slug==='jmid'?'JMid':slug[0].toUpperCase()+slug.slice(1);
-    const careerResponse=await page.request.get(baseUrl+'data/career_core_generated.json');
-    const career=(await careerResponse.json()).managers[canonicalId];
+    const careerResponse=await page.request.get(baseUrl+'data/fellas-central-career-v1.json');
+    const career=(await careerResponse.json()).core.managers[canonicalId];
     const expected=career.w+'–'+career.l+(career.t?'–'+career.t:'');
     if(await verifiedHeroRecord.count()!==1||
        await verifiedHeroRecord.getAttribute('data-canonical-updated')!=='yes'||
@@ -2782,7 +2784,7 @@ try{
      if(tiles.length<6||tiles.some(x=>x.width<290||x.right>width+2))
       errors.push(width+' manager signature cards cramped or overflowing on mobile');
     }
-    const career=(await (await page.request.get(baseUrl+'data/career_core_generated.json')).json()).managers.Stilly;
+    const career=(await (await page.request.get(baseUrl+'data/fellas-central-career-v1.json')).json()).core.managers.Stilly;
     const expected=career.w+'–'+career.l+(career.t?'–'+career.t:'');
     if(!(await page.locator('#profile').innerText()).includes(expected))errors.push(width+' historical archive did not render canonical Stilly WLT '+expected);
     const typography=await page.locator('#profile .card').first().evaluate(card=>{
@@ -2813,7 +2815,7 @@ try{
     else{
      await page.locator('#manager').selectOption('Thommy');
      const thommyProfile=await page.locator('#profile').innerText();
-     const thommyCareer=(await (await page.request.get(baseUrl+'data/career_core_generated.json')).json()).managers.Thommy;
+     const thommyCareer=(await (await page.request.get(baseUrl+'data/fellas-central-career-v1.json')).json()).core.managers.Thommy;
      const thommyCareerRecord=thommyCareer.w+'–'+thommyCareer.l+(thommyCareer.t?'–'+thommyCareer.t:'');
      if(!thommyProfile.includes('Recorded postseason matchups')||!thommyProfile.includes(thommyCareerRecord)||
         !thommyProfile.includes('241.00')||!thommyProfile.includes('NFL Weeks 15–16 combined')||
