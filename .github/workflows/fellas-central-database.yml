@@ -27,6 +27,7 @@ jobs:
       - run: node platform/export-fellas-brutal.mjs --check
       - run: node scripts/test-manager-identity.mjs
       - run: node scripts/test-central-p0-integration.mjs
+      - run: node scripts/test-central-weekly-rebuild.mjs
       - run: node --check assets/central-brutal.mjs
       - run: node --check assets/central-fortune.mjs
       - run: node --check assets/central-heartbreak.mjs
