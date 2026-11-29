@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-const project=games=>({schema:"fellas-central-matchups-v1",games:games.map(({id,year,week,home,away,homeScore,awayScore,stage,winner,margin,era,source,round})=>({id,year,week,home,away,homeScore,awayScore,stage,winner,margin,era,source,...(round!==undefined?{round}:{})})).sort((a,b)=>a.year-b.year||a.week-b.week||a.id.localeCompare(b.id))});
+const project=games=>({schema:"fellas-central-matchups-v1",games:games.map(g=>({...g})).sort((a,b)=>a.year-b.year||a.week-b.week||a.id.localeCompare(b.id))});
 const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
 const games=db.prepare('SELECT payload FROM matchup').all().map(r=>JSON.parse(r.payload));
 db.close();
