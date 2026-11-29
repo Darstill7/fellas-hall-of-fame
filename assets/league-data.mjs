@@ -63,3 +63,7 @@ export function loadLeagueData(key){
  pending.set(key,request);
  return request;
 }
+
+// Resolve already-attributed labels separately from season-specific provider ownership.
+let identityPromise;
+export function loadManagerIdentity(){return identityPromise??=Promise.all([loadLeagueData('identities'),import('./manager-identity.mjs')]).then(([registry,m])=>m.buildManagerIdentity(registry)).catch(e=>{identityPromise=undefined;throw e});}
