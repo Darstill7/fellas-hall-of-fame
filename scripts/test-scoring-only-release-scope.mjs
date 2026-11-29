@@ -1,3 +1,4 @@
+import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
 // Scope-lock a scoring-only Trade Museum release against current main.
 // Any transaction ID, participant, received asset, source status, or
 // historical receipt change must be reviewed in a DIFFERENT release.
@@ -38,7 +39,7 @@ if(updated.some(t=>t.year===2026&&t.scoring_through_week>10)){
  assert.equal(updated.filter(t=>t.year!==2026).length,44);
  assert(updated.filter(t=>t.year===2026).every(t=>t.scoring_through_week===11&&t.comparison_status==='raw_only'));
  const html=fs.readFileSync('analytics/trade-museum.html','utf8');
- assert.deepEqual(JSON.parse(html.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/)[1]),updated);
+ verifyMuseumProjection(updated);
  console.log('Certified receipt scope PASS: existing metadata preserved, approved additions only, historical receipts unchanged');
  process.exit(0);
 }
