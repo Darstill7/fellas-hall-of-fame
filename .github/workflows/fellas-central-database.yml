@@ -22,6 +22,7 @@ jobs:
       - run: node platform/export-fellas-season-guide.mjs --check
       - run: node platform/export-fellas-playoffs.mjs --check
       - run: node platform/export-fellas-matchup-extremes.mjs --check
+      - run: node platform/export-fellas-all-play.mjs --check
       - run: node --check assets/central-matchup-extremes.mjs
       - run: node scripts/verify-rivalry-recent-context.mjs
       - run: node --check assets/fellas-matchup-source.mjs
