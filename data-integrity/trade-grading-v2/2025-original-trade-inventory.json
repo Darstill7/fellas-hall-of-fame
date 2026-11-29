@@ -1,0 +1,996 @@
+{
+  "year": 2025,
+  "leagueId": "1181421235163095040",
+  "observedOn": "2026-11-29",
+  "source": "Sleeper archived completed trade receipts via Flaim; provider week selector",
+  "coverage": [
+    {
+      "week": 1,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 2,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 3,
+      "success": true,
+      "count": 4
+    },
+    {
+      "week": 4,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 5,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 6,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 7,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 8,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 9,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 10,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 11,
+      "success": true,
+      "count": 3
+    },
+    {
+      "week": 12,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 13,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 14,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 15,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 16,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 17,
+      "success": true,
+      "count": 0
+    }
+  ],
+  "managerMap": {
+    "1": "Stilly",
+    "2": "JMid",
+    "3": "Thommy",
+    "4": "Stew",
+    "5": "Scott",
+    "6": "Mitch",
+    "7": "Tony",
+    "8": "Stover",
+    "9": "Kuhl",
+    "10": "Birch"
+  },
+  "rows": [
+    {
+      "transaction_id": "1273856224776962053",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1758073619734,
+      "date": "2025-09-17",
+      "week": 2,
+      "team_ids": [
+        "4",
+        "9"
+      ],
+      "players_added": [
+        {
+          "id": "3198",
+          "name": "Derrick Henry",
+          "position": "RB",
+          "team": "BAL"
+        },
+        {
+          "id": "7569",
+          "name": "Nico Collins",
+          "position": "WR",
+          "team": "HOU"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "3198",
+          "name": "Derrick Henry",
+          "position": "RB",
+          "team": "BAL"
+        },
+        {
+          "id": "7569",
+          "name": "Nico Collins",
+          "position": "WR",
+          "team": "HOU"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "team": "BAL"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "7569",
+              "name": "Nico Collins",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ]
+        },
+        {
+          "team_id": "9",
+          "acquired": [
+            {
+              "id": "7569",
+              "name": "Nico Collins",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "team": "BAL"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "First Down Syndrome",
+        "Diggs Out for Harambe"
+      ]
+    },
+    {
+      "transaction_id": "1276326233327570944",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1758675766247,
+      "date": "2025-09-24",
+      "week": 3,
+      "team_ids": [
+        "3",
+        "8"
+      ],
+      "players_added": [
+        {
+          "id": "2216",
+          "name": "Mike Evans",
+          "position": "WR",
+          "team": "SF"
+        },
+        {
+          "id": "9756",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "team": "MIN"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2216",
+          "name": "Mike Evans",
+          "position": "WR",
+          "team": "SF"
+        },
+        {
+          "id": "9756",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "team": "MIN"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2216",
+              "name": "Mike Evans",
+              "position": "WR",
+              "team": "SF"
+            }
+          ]
+        },
+        {
+          "team_id": "8",
+          "acquired": [
+            {
+              "id": "2216",
+              "name": "Mike Evans",
+              "position": "WR",
+              "team": "SF"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Green Bowl Packers",
+        "Gurt"
+      ]
+    },
+    {
+      "transaction_id": "1276373761972527104",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1758674022133,
+      "date": "2025-09-24",
+      "week": 3,
+      "team_ids": [
+        "4",
+        "10"
+      ],
+      "players_added": [
+        {
+          "id": "9754",
+          "name": "Quentin Johnston",
+          "position": "WR",
+          "team": "LAC"
+        },
+        {
+          "id": "12490",
+          "name": "Bhayshul Tuten",
+          "position": "RB",
+          "team": "JAX"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "9754",
+          "name": "Quentin Johnston",
+          "position": "WR",
+          "team": "LAC"
+        },
+        {
+          "id": "12490",
+          "name": "Bhayshul Tuten",
+          "position": "RB",
+          "team": "JAX"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "9754",
+              "name": "Quentin Johnston",
+              "position": "WR",
+              "team": "LAC"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "12490",
+              "name": "Bhayshul Tuten",
+              "position": "RB",
+              "team": "JAX"
+            }
+          ]
+        },
+        {
+          "team_id": "10",
+          "acquired": [
+            {
+              "id": "12490",
+              "name": "Bhayshul Tuten",
+              "position": "RB",
+              "team": "JAX"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "9754",
+              "name": "Quentin Johnston",
+              "position": "WR",
+              "team": "LAC"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "First Down Syndrome",
+        "Nacua Matata"
+      ]
+    },
+    {
+      "transaction_id": "1276026193660899328",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1758629617199,
+      "date": "2025-09-23",
+      "week": 3,
+      "team_ids": [
+        "1",
+        "4"
+      ],
+      "players_added": [
+        {
+          "id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "team": "CIN"
+        },
+        {
+          "id": "9221",
+          "name": "Jahmyr Gibbs",
+          "position": "RB",
+          "team": "DET"
+        },
+        {
+          "id": "9224",
+          "name": "Chase Brown",
+          "position": "RB",
+          "team": "CIN"
+        },
+        {
+          "id": "12489",
+          "name": "RJ Harvey",
+          "position": "RB",
+          "team": "DEN"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "team": "CIN"
+        },
+        {
+          "id": "9221",
+          "name": "Jahmyr Gibbs",
+          "position": "RB",
+          "team": "DET"
+        },
+        {
+          "id": "9224",
+          "name": "Chase Brown",
+          "position": "RB",
+          "team": "CIN"
+        },
+        {
+          "id": "12489",
+          "name": "RJ Harvey",
+          "position": "RB",
+          "team": "DEN"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "1",
+          "acquired": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase",
+              "position": "WR",
+              "team": "CIN"
+            },
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "position": "RB",
+              "team": "CIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "9221",
+              "name": "Jahmyr Gibbs",
+              "position": "RB",
+              "team": "DET"
+            },
+            {
+              "id": "12489",
+              "name": "RJ Harvey",
+              "position": "RB",
+              "team": "DEN"
+            }
+          ]
+        },
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "9221",
+              "name": "Jahmyr Gibbs",
+              "position": "RB",
+              "team": "DET"
+            },
+            {
+              "id": "12489",
+              "name": "RJ Harvey",
+              "position": "RB",
+              "team": "DEN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase",
+              "position": "WR",
+              "team": "CIN"
+            },
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "position": "RB",
+              "team": "CIN"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Bucky’s Beaver Nuggets",
+        "First Down Syndrome"
+      ]
+    },
+    {
+      "transaction_id": "1274473433362604032",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1758469374999,
+      "date": "2025-09-21",
+      "week": 3,
+      "team_ids": [
+        "2",
+        "4"
+      ],
+      "players_added": [
+        {
+          "id": "4199",
+          "name": "Aaron Jones Sr.",
+          "position": "RB",
+          "team": "MIN"
+        },
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "team": "SEA"
+        },
+        {
+          "id": "12529",
+          "name": "TreVeyon Henderson",
+          "position": "RB",
+          "team": "NE"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "4199",
+          "name": "Aaron Jones Sr.",
+          "position": "RB",
+          "team": "MIN"
+        },
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "team": "SEA"
+        },
+        {
+          "id": "12529",
+          "name": "TreVeyon Henderson",
+          "position": "RB",
+          "team": "NE"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "2",
+          "acquired": [
+            {
+              "id": "4199",
+              "name": "Aaron Jones Sr.",
+              "position": "RB",
+              "team": "MIN"
+            },
+            {
+              "id": "9753",
+              "name": "Zach Charbonnet",
+              "position": "RB",
+              "team": "SEA"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "12529",
+              "name": "TreVeyon Henderson",
+              "position": "RB",
+              "team": "NE"
+            }
+          ]
+        },
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "12529",
+              "name": "TreVeyon Henderson",
+              "position": "RB",
+              "team": "NE"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4199",
+              "name": "Aaron Jones Sr.",
+              "position": "RB",
+              "team": "MIN"
+            },
+            {
+              "id": "9753",
+              "name": "Zach Charbonnet",
+              "position": "RB",
+              "team": "SEA"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Sun God Squad",
+        "First Down Syndrome"
+      ]
+    },
+    {
+      "transaction_id": "1294724519813988352",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1763049569406,
+      "date": "2025-11-13",
+      "week": 11,
+      "team_ids": [
+        "4",
+        "9"
+      ],
+      "players_added": [
+        {
+          "id": "1339",
+          "name": "Zach Ertz",
+          "position": "TE",
+          "team": "PHI"
+        },
+        {
+          "id": "3198",
+          "name": "Derrick Henry",
+          "position": "RB",
+          "team": "BAL"
+        },
+        {
+          "id": "8110",
+          "name": "Jake Ferguson",
+          "position": "TE",
+          "team": "DAL"
+        },
+        {
+          "id": "8228",
+          "name": "Jaylen Warren",
+          "position": "RB",
+          "team": "PIT"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "1339",
+          "name": "Zach Ertz",
+          "position": "TE",
+          "team": "PHI"
+        },
+        {
+          "id": "3198",
+          "name": "Derrick Henry",
+          "position": "RB",
+          "team": "BAL"
+        },
+        {
+          "id": "8110",
+          "name": "Jake Ferguson",
+          "position": "TE",
+          "team": "DAL"
+        },
+        {
+          "id": "8228",
+          "name": "Jaylen Warren",
+          "position": "RB",
+          "team": "PIT"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "8110",
+              "name": "Jake Ferguson",
+              "position": "TE",
+              "team": "DAL"
+            },
+            {
+              "id": "8228",
+              "name": "Jaylen Warren",
+              "position": "RB",
+              "team": "PIT"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "1339",
+              "name": "Zach Ertz",
+              "position": "TE",
+              "team": "PHI"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "team": "BAL"
+            }
+          ]
+        },
+        {
+          "team_id": "9",
+          "acquired": [
+            {
+              "id": "1339",
+              "name": "Zach Ertz",
+              "position": "TE",
+              "team": "PHI"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "team": "BAL"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "8110",
+              "name": "Jake Ferguson",
+              "position": "TE",
+              "team": "DAL"
+            },
+            {
+              "id": "8228",
+              "name": "Jaylen Warren",
+              "position": "RB",
+              "team": "PIT"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "First Down Syndrome",
+        "Diggs Out for Harambe"
+      ]
+    },
+    {
+      "transaction_id": "1294402688213057536",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1762981428712,
+      "date": "2025-11-12",
+      "week": 11,
+      "team_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "players_added": [
+        {
+          "id": "3163",
+          "name": "Jared Goff",
+          "position": "QB",
+          "team": "DET"
+        },
+        {
+          "id": "5859",
+          "name": "A.J. Brown",
+          "position": "WR",
+          "team": "NE"
+        },
+        {
+          "id": "7547",
+          "name": "Amon-Ra St. Brown",
+          "position": "WR",
+          "team": "DET"
+        },
+        {
+          "id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "team": "CIN"
+        },
+        {
+          "id": "9756",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "team": "MIN"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "3163",
+          "name": "Jared Goff",
+          "position": "QB",
+          "team": "DET"
+        },
+        {
+          "id": "5859",
+          "name": "A.J. Brown",
+          "position": "WR",
+          "team": "NE"
+        },
+        {
+          "id": "7547",
+          "name": "Amon-Ra St. Brown",
+          "position": "WR",
+          "team": "DET"
+        },
+        {
+          "id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "team": "CIN"
+        },
+        {
+          "id": "9756",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "team": "MIN"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "1",
+          "acquired": [
+            {
+              "id": "3163",
+              "name": "Jared Goff",
+              "position": "QB",
+              "team": "DET"
+            },
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown",
+              "position": "WR",
+              "team": "DET"
+            },
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown",
+              "position": "WR",
+              "team": "NE"
+            },
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase",
+              "position": "WR",
+              "team": "CIN"
+            }
+          ]
+        },
+        {
+          "team_id": "2",
+          "acquired": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase",
+              "position": "WR",
+              "team": "CIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown",
+              "position": "WR",
+              "team": "DET"
+            }
+          ]
+        },
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown",
+              "position": "WR",
+              "team": "NE"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "3163",
+              "name": "Jared Goff",
+              "position": "QB",
+              "team": "DET"
+            },
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Bucky’s Beaver Nuggets",
+        "Sun God Squad",
+        "Green Bowl Packers"
+      ]
+    },
+    {
+      "transaction_id": "1294424036499025920",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1762981204285,
+      "date": "2025-11-12",
+      "week": 11,
+      "team_ids": [
+        "1",
+        "8"
+      ],
+      "players_added": [
+        {
+          "id": "2449",
+          "name": "Stefon Diggs",
+          "position": "WR",
+          "team": "WAS"
+        },
+        {
+          "id": "11631",
+          "name": "Brian Thomas Jr.",
+          "position": "WR",
+          "team": "JAX"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2449",
+          "name": "Stefon Diggs",
+          "position": "WR",
+          "team": "WAS"
+        },
+        {
+          "id": "11631",
+          "name": "Brian Thomas Jr.",
+          "position": "WR",
+          "team": "JAX"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "1",
+          "acquired": [
+            {
+              "id": "11631",
+              "name": "Brian Thomas Jr.",
+              "position": "WR",
+              "team": "JAX"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2449",
+              "name": "Stefon Diggs",
+              "position": "WR",
+              "team": "WAS"
+            }
+          ]
+        },
+        {
+          "team_id": "8",
+          "acquired": [
+            {
+              "id": "2449",
+              "name": "Stefon Diggs",
+              "position": "WR",
+              "team": "WAS"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "11631",
+              "name": "Brian Thomas Jr.",
+              "position": "WR",
+              "team": "JAX"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Bucky’s Beaver Nuggets",
+        "Gurt"
+      ]
+    }
+  ]
+}
