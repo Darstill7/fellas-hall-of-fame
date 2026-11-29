@@ -21,7 +21,8 @@ for(const g of race.latest_results){
  if(!found||g.a_score!==found.homeScore||g.b_score!==found.awayScore)throw Error('Latest results do not match canonical ledger');
 }
 const page=fs.readFileSync('analytics/playoff-race.html','utf8');
-for(const phrase of ['../data/playoff_race_v1.json','Standings & playoff picture','Remaining schedule','Latest completed results','not','provider odds']){
+if(!fs.readFileSync('assets/league-data.mjs','utf8').includes("playoffRace:'playoff_race_v1.json'"))throw Error('Incorrect central playoff race mapping');
+for(const phrase of ["loadLeagueData('playoffRace')",'Standings & playoff picture','Remaining schedule','Latest completed results','not','provider odds']){
  if(!page.includes(phrase))throw Error('Missing current race content '+phrase);
 }
 for(const obsolete of ['Week 7 Archive','ARCHIVED OCTOBER 27, 2026','Week 7 forecast — not current']){
