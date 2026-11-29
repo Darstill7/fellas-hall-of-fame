@@ -64,7 +64,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
   history.replaceState(null,'','?year='+year);
  };
  const init=async()=>{
-  try{const {loadLeagueData}=await import('../assets/league-data.mjs');const data=await loadLeagueData('playoffBrackets');archive=data.seasons;
+  try{const {loadPlayoffExplorer}=await import('../assets/league-data.mjs');const data=await loadPlayoffExplorer();archive=data.seasons;
     if(archive.length!==10)throw Error('Incomplete archival set');
     $('playoff-year').innerHTML=archive.slice().reverse().map(s=>'<option value="'+s.year+'">'+s.year+' · '+esc(s.champion)+'</option>').join('');
     const q=Number(new URLSearchParams(location.search).get('year'));render(archive.some(s=>s.year===q)?q:2025);
