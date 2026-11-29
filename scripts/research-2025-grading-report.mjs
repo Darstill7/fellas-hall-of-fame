@@ -33,7 +33,25 @@ const editorial={
 // Package differential compares actual receiving-side returns, NOT legal no-trade alternatives.
 const round=x=>Math.round(x*100)/100;
 const clamp=x=>Math.max(0,Math.min(100,x));
-const labels=['Henry–Collins','Addison–Evans','Johnston–Tuten','Chase–Gibbs','Henderson–Jones/Charbonnet','Henry return','Three-team','Thomas–Diggs'];
+const labels={'1273856224776962053':'Henry–Collins','1276326233327570944':'Addison–Evans','1276373761972527104':'Johnston–Tuten','1276026193660899328':'Chase–Gibbs','1274473433362604032':'Henderson–Jones/Charbonnet','1294724519813988352':'Henry return','1294402688213057536':'Three-team','1294424036499025920':'Thomas–Diggs'};
+export function competitiveProxy(cases,window) {
+ // Observed sensitivity, never causal wins. Zero observed cases is not evidence of zero improvement.
+ const regular=cases.filter(c=>c.stage==='regular'&&c.margin>0&&c.points>=c.margin);
+ const bracket=cases.filter(c=>['quarterfinal','semifinal','final','championship'].includes(c.stage)&&c.margin>0&&c.points>=c.margin);
+ const distinct=xs=>new Set(xs.map(c=>c.week)).size;
+ const regularCount=distinct(regular),bracketCount=distinct(bracket);
+ // Candidate anchors: neutral 75, plus up to 25 for observed margin sensitivity.
+ // Regular score reaches 100 at 1 sensitive game per 3 eligible weeks;
+ // bracket score reaches 100 at two observed sensitive wins.
+ const regularScore=75+25*Math.min(1,3*regularCount/window);
+ const bracketScore=75+25*Math.min(1,bracketCount/2);
+ const contribution=.15*regularScore+.15*bracketScore;
+ return {regularCount,bracketCount,regularScore:round(regularScore),bracketScore:round(bracketScore),lineupKnown:round(contribution),lineupRange:[round(contribution),round(contribution+70)],lineupIllustration:round(contribution+70*.75),causalWins:null,excludedConsolation:cases.filter(c=>c.stage==='consolation').length};
+}
+assert.equal(competitiveProxy([{week:16,stage:'semifinal',margin:7.98,points:14}],4).bracketCount,1);
+assert.equal(competitiveProxy([{week:15,stage:'consolation',margin:.12,points:12.5}],4).bracketCount,0);
+assert.equal(competitiveProxy([{week:8,stage:'regular',margin:8,points:7}],4).regularCount,0);
+assert.equal(competitiveProxy([{week:8,stage:'regular',margin:8,points:9},{week:8,stage:'regular',margin:8,points:10}],4).regularCount,1);
 const report=input.matched.map((t,idx)=>({id:t.id,sides:t.managers.map(manager=>{
  const rows=t.weeks.filter(w=>w.week<=14).flatMap(w=>w.sides.filter(s=>s.manager===manager).flatMap(s=>s.assets.map(a=>({week:w.week,id:String(a.id),position:pos.get(String(a.id)),points:a.points}))));
  const keys=rows.map(r=>r.week+':'+r.id);assert.equal(new Set(keys).size,keys.length);
@@ -55,17 +73,22 @@ for(const [idx,t] of report.entries()){
   // starts alone do not establish healthy availability or exposure by player.
   const productionKnown=0.5*netScore+0.25*rateScore;
   const productionRange=[round(productionKnown),round(productionKnown+25)];
-  const cases=input.impact.filter(c=>c.trade===labels[idx]&&c.manager===s.manager);
+  const cases=input.impact.filter(c=>c.trade===labels[t.id]&&c.manager===s.manager);
   const regular=cases.filter(c=>c.stage==='regular').length;
   const bracket=cases.filter(c=>['quarterfinal','semifinal','final','championship'].includes(c.stage)).length;
   // Sensitivity counts are descriptive only, not wins caused or lineup improvement.
   // Midpoint assumes neutral missing components for illustration, never certification.
   const productionMid=productionKnown+12.5;
-  const illustrative=round(.6*productionMid+.4*75);
-  s.calibration={window,differential:round(differential),surplusPerWeek:round(rate),netScore:round(netScore),rateScore:round(rateScore),productionRange,regularSensitiveGames:regular,championshipBracketSensitiveGames:bracket,illustrativeScore:illustrative,fullScoreRange:[round(.6*productionKnown),round(.6*(productionKnown+25)+40)],assumptions:['75 neutral net anchor; 65 zero-return rate anchor; 3 points per surplus point/week','Missing production subcomponents assumed 50 only in illustration','Missing lineup, keeper and other components assumed 75 only in illustration','Three-team peer average is exploratory, not bilateral opportunity cost']};
+  const competitive=competitiveProxy(cases,window);
+  const illustrative=round(.6*productionMid+.3*competitive.lineupIllustration+.1*75);
+  s.lineupCalibration={...competitive,unknownComponents:{starterImprovement:40,positionalFit:25,depth:5},status:'EXPERIMENTAL_SENSITIVITY_NOT_LEGAL_LINEUP_GAIN'};
+  s.calibration={window,differential:round(differential),surplusPerWeek:round(rate),netScore:round(netScore),rateScore:round(rateScore),productionRange,regularSensitiveGames:regular,championshipBracketSensitiveGames:bracket,illustrativeScore:illustrative,fullScoreRange:[round(.6*productionKnown+.3*competitive.lineupRange[0]),round(.6*(productionKnown+25)+.3*competitive.lineupRange[1]+10)],assumptions:['75 neutral net anchor; 65 zero-return rate anchor; 3 points per surplus point/week','Missing production subcomponents assumed 50 only in illustration','Missing lineup subcomponents, keeper and other components assumed 75 only in illustration; observed sensitivity scores use experimental neutral anchors','Three-team peer average is exploratory, not bilateral opportunity cost']};
  }
 }
 assert.equal(report.length,8);
+assert.equal(report.flatMap(t=>t.sides).reduce((n,s)=>n+s.lineupCalibration.regularCount,0),17);
+assert.equal(report.flatMap(t=>t.sides).reduce((n,s)=>n+s.lineupCalibration.bracketCount,0),1);
+assert.equal(report.flatMap(t=>t.sides).reduce((n,s)=>n+s.lineupCalibration.excludedConsolation,0),4);
 assert.equal(report.flatMap(t=>t.sides).length,17);
 assert.equal(report.flatMap(t=>t.sides).filter(s=>s.missingBaseline.length).length,0);
 assert.equal(report.flatMap(t=>t.sides).filter(s=>s.weighted.officialGrade!==null).length,0);
