@@ -5,6 +5,7 @@ const sources=Object.freeze({
  trades:'trade_museum_stage66.json',
  playoffBrackets:'playoff_explorer_verified_2016_2025_v1.json',
  identities:'manager_identity_map_v1.json',
+ careerCore:'career_core_generated.json',
  careerRecords:'manager_record_books_2016_2026.json',
  weeklyMatchups:'season_weekly_matchups_2016_2026_v1.json',
  frontOffice:'front-office/managers.json'
