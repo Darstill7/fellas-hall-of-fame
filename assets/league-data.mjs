@@ -8,6 +8,20 @@ const sources=Object.freeze({
  careerCore:'career_core_generated.json',
  careerRecords:'manager_record_books_2016_2026.json',
  weeklyMatchups:'season_weekly_matchups_2016_2026_v1.json',
+ seasonGuide:'season_guide.json',
+ homeProjection:'home-current-season-v1.json',
+ playoffRace:'playoff_race_v1.json',
+ recordWatch:'certified-record-watch-feed-v1.json',
+ finalPlacements:'fellas_final_placements_2016_2025_verified.json',
+ expandedRecords:'expanded_records_verified_v1.json',
+ espnBrackets:'verified_espn_playoff_brackets_2016_2019.json',
+ sleeperBrackets:'verified_sleeper_playoff_brackets_2020_2025.json',
+ sleeperPlacements:'fellas_final_placements_2020_2025.json',
+ placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json',
+ scheduleLuck:'hall_of_fortune_2016_2026w9_v1.json',
+ championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
+ tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
+ currentRosters:'current-rosters-v1.json',
  frontOffice:'front-office/managers.json'
 });
 const pending=new Map();
@@ -15,7 +29,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   return r.json();
  }).then(data=>{
