@@ -1,5 +1,5 @@
 // Interactive all-play comparison; single verified dataset, no hard-coded manager ratings.
-const source='../data/luck_performance_profiles_2016_2026_v1.json';
+const source='../data/fellas-central-luck-performance-v1.json';
 const svgNS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('luck-plot'),scope=document.getElementById('scope');
 const includeShort=document.getElementById('include-short'),managerChoice=document.getElementById('manager-choice'),status=document.getElementById('chart-status');
