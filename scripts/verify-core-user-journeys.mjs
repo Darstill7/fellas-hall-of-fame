@@ -41,11 +41,11 @@ try{
   assert.equal(await nav.locator('a').count(),5,'Production primary navigation incomplete');
   await page.locator('#my-manager').waitFor({state:'visible'});
   assert(await page.locator('#my-manager').evaluate(e=>e.getBoundingClientRect().top<innerHeight*.9),'Franchise selection buried below first screen');
-  await nav.locator('a[href="#league"]').click();
+  await nav.locator('a[href$="#league"]').click();
   await page.waitForURL(url=>url.hash==='#league');
   await page.locator('#standings .standing:not(.head)').first().waitFor({state:'visible'});
   assert.equal(await page.locator('#standings .standing:not(.head):visible').count(),10,'Production standings missing visible managers');
-  await nav.locator('a[href="#more"]').click();
+  await nav.locator('a[href$="#more"]').click();
   await page.waitForURL(url=>url.hash==='#more');
   await page.locator('#more .archive summary').click();
   await page.locator('#more a[href="home-classic.html"]').click();
