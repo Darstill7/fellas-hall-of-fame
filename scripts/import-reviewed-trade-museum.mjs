@@ -103,16 +103,11 @@ for(const c of cert.trades){
 }
 const output=[...certified,...museum].sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id)));
 const before=fs.readFileSync(htmlPath,'utf8');
-const archive=/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/;
-const match=before.match(archive);
-if(!match)throw Error('Trade Museum embedded source missing');
-assert.deepEqual(JSON.parse(match[1]),museum,'Museum HTML differs from audited source before import');
-const html=before.replace(archive,'<script id="archive-data" type="application/json">'+JSON.stringify(output).replace(/</g,'\\u003c')+'</script>');
-if(!html.includes('id="tm-audit-cutoff"'))throw Error('Trade Museum needs dynamic source cutoff before publication');
+if(!before.includes("fetch('../data/trade_museum_stage66.json')")||before.includes('id="archive-data"'))throw Error('Museum must read canonical ledger directly');
+if(!before.includes('id="tm-audit-cutoff"'))throw Error('Trade Museum needs dynamic source cutoff before publication');
 if(dryRun){
  console.log('DRY RUN: '+certified.length+' verified new receipts would enter Museum as ungraded; no files changed');
 }else{
  fs.writeFileSync(sourcePath,JSON.stringify(output,null,2)+'\n');
- fs.writeFileSync(htmlPath,html);
  console.log('IMPORTED '+certified.length+' verified trades; audit-snapshot values remain unchanged and newly certified trades are explicitly ungraded.');
 }
