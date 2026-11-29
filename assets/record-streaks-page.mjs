@@ -1,3 +1,4 @@
+import {loadCentralMatchups} from './fellas-matchup-source.mjs';
 // Derived from canonical regular-season matchups, never a hand-maintained leaderboard.
 const host=document.getElementById('verified-streak-records');
 const format=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
@@ -7,9 +8,7 @@ const card=(heading,value,detail,context)=>{
 };
 async function render(){
  try{
-  const response=await fetch('../data/unified_record_book_2016_2026.json');
-  if(!response.ok)throw Error('Canonical matchup history unavailable');
-  const book=await response.json();
+  const book=await loadCentralMatchups();
   const games=book.games.filter(g=>g.stage==='regular');
   if(!games.length)throw Error('No verified regular-season games');
   const weekScores=new Map(),teamSeasons=new Map();
