@@ -1,0 +1,3318 @@
+{
+  "status": "ARCHIVE_CANDIDATE_ONLY_NOT_OWNERSHIP_CERTIFIED",
+  "sources": {
+    "data/trade_museum_stage66.json": "742755056566510cd4dd988a1eefcd7288d4f4cd",
+    "data/player_starts_2020.json": "785d8693643cec1f8dae02c48bca80448c434f44",
+    "data/player_starts_2021.json": "c0e4adbfd3573759cf67f515639d241cdd837830",
+    "data/player_starts_2022.json": "68a4e60244034c896af7b8dbc13956a0cf90f1e9"
+  },
+  "priorSource": "0330b7e5e6c7cfa555fd86b90d3da2cf814f9ed0",
+  "limitations": [
+    "Strict later weeks only; preseason week 1 and transaction-week eligibility not restored here.",
+    "Name matched IDs are candidates, not original receipts; onward transfers and reacquisition not resolved.",
+    "Single-sided ledger entries omit non-player counterparty; no numerical grades or zero asset assumptions.",
+    "Historical roster mapping is candidate mapping; no ESPN claims."
+  ],
+  "rows": [
+    {
+      "id": "896468742987522048",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 10,
+      "sides": [
+        {
+          "manager": "Stew",
+          "assets": [
+            {
+              "name": "Ja'Marr Chase",
+              "ids": [
+                "7564"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 13,
+              "id": "7564",
+              "position": "WR",
+              "points": 14.2
+            },
+            {
+              "week": 14,
+              "id": "7564",
+              "position": "WR",
+              "points": 23.5
+            }
+          ],
+          "points": 37.7,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Birch",
+          "assets": [
+            {
+              "name": "Cordarrelle Patterson",
+              "ids": [
+                "1535"
+              ]
+            },
+            {
+              "name": "Jeff Wilson",
+              "ids": [
+                "5284"
+              ]
+            },
+            {
+              "name": "Chase Claypool",
+              "ids": [
+                "6886"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 11,
+              "id": "1535",
+              "position": "RB",
+              "points": 4.9
+            },
+            {
+              "week": 12,
+              "id": "5284",
+              "position": "RB",
+              "points": 11.7
+            },
+            {
+              "week": 12,
+              "id": "1535",
+              "position": "RB",
+              "points": 8.6
+            },
+            {
+              "week": 13,
+              "id": "5284",
+              "position": "RB",
+              "points": 0.3
+            },
+            {
+              "week": 13,
+              "id": "1535",
+              "position": "RB",
+              "points": 6
+            },
+            {
+              "week": 14,
+              "id": "5284",
+              "position": "RB",
+              "points": 1.6
+            }
+          ],
+          "points": 33.1,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "886267215865982976",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "assets": [
+            {
+              "name": "Keenan Allen",
+              "ids": [
+                "1479"
+              ]
+            },
+            {
+              "name": "Tee Higgins",
+              "ids": [
+                "6801"
+              ]
+            },
+            {
+              "name": "Najee Harris",
+              "ids": [
+                "7528"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 7,
+              "id": "7528",
+              "position": "RB",
+              "points": 9.5
+            },
+            {
+              "week": 7,
+              "id": "1479",
+              "position": "WR",
+              "points": 2.1
+            },
+            {
+              "week": 7,
+              "id": "6801",
+              "position": "WR",
+              "points": 11.8
+            },
+            {
+              "week": 8,
+              "id": "6801",
+              "position": "WR",
+              "points": 13.4
+            },
+            {
+              "week": 8,
+              "id": "7528",
+              "position": "RB",
+              "points": 8.96
+            },
+            {
+              "week": 9,
+              "id": "6801",
+              "position": "WR",
+              "points": 9.5
+            },
+            {
+              "week": 10,
+              "id": "7528",
+              "position": "RB",
+              "points": 8.9
+            },
+            {
+              "week": 11,
+              "id": "6801",
+              "position": "WR",
+              "points": 19.3
+            },
+            {
+              "week": 11,
+              "id": "7528",
+              "position": "RB",
+              "points": 25.6
+            },
+            {
+              "week": 12,
+              "id": "6801",
+              "position": "WR",
+              "points": 20.9
+            },
+            {
+              "week": 12,
+              "id": "1479",
+              "position": "WR",
+              "points": 13.4
+            },
+            {
+              "week": 12,
+              "id": "7528",
+              "position": "RB",
+              "points": 10.4
+            },
+            {
+              "week": 13,
+              "id": "6801",
+              "position": "WR",
+              "points": 11
+            },
+            {
+              "week": 13,
+              "id": "1479",
+              "position": "WR",
+              "points": 17.8
+            },
+            {
+              "week": 13,
+              "id": "7528",
+              "position": "RB",
+              "points": 9.7
+            },
+            {
+              "week": 14,
+              "id": "6801",
+              "position": "WR",
+              "points": 0
+            },
+            {
+              "week": 14,
+              "id": "1479",
+              "position": "WR",
+              "points": 15.2
+            },
+            {
+              "week": 14,
+              "id": "7528",
+              "position": "RB",
+              "points": 12
+            }
+          ],
+          "points": 219.46,
+          "priorStrictLaterPoints": 219.46,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Thommy",
+          "assets": [
+            {
+              "name": "DK Metcalf",
+              "ids": [
+                "5846"
+              ]
+            },
+            {
+              "name": "CeeDee Lamb",
+              "ids": [
+                "6786"
+              ]
+            },
+            {
+              "name": "DeVonta Smith",
+              "ids": [
+                "7525"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 7,
+              "id": "5846",
+              "position": "WR",
+              "points": 1.7
+            },
+            {
+              "week": 7,
+              "id": "6786",
+              "position": "WR",
+              "points": 8.6
+            },
+            {
+              "week": 8,
+              "id": "7525",
+              "position": "WR",
+              "points": 4.8
+            },
+            {
+              "week": 8,
+              "id": "6786",
+              "position": "WR",
+              "points": 16.3
+            },
+            {
+              "week": 9,
+              "id": "7525",
+              "position": "WR",
+              "points": 3.2
+            },
+            {
+              "week": 9,
+              "id": "5846",
+              "position": "WR",
+              "points": 12.2
+            },
+            {
+              "week": 10,
+              "id": "6786",
+              "position": "WR",
+              "points": 32.5
+            },
+            {
+              "week": 10,
+              "id": "5846",
+              "position": "WR",
+              "points": 10.1
+            },
+            {
+              "week": 11,
+              "id": "6786",
+              "position": "WR",
+              "points": 7
+            },
+            {
+              "week": 11,
+              "id": "7525",
+              "position": "WR",
+              "points": 10.8
+            },
+            {
+              "week": 12,
+              "id": "6786",
+              "position": "WR",
+              "points": 14.7
+            },
+            {
+              "week": 12,
+              "id": "7525",
+              "position": "WR",
+              "points": 7
+            },
+            {
+              "week": 12,
+              "id": "5846",
+              "position": "WR",
+              "points": 14.5
+            },
+            {
+              "week": 13,
+              "id": "6786",
+              "position": "WR",
+              "points": 17.9
+            },
+            {
+              "week": 13,
+              "id": "7525",
+              "position": "WR",
+              "points": 18.7
+            },
+            {
+              "week": 13,
+              "id": "5846",
+              "position": "WR",
+              "points": 23.7
+            },
+            {
+              "week": 14,
+              "id": "6786",
+              "position": "WR",
+              "points": 5.8
+            },
+            {
+              "week": 14,
+              "id": "7525",
+              "position": "WR",
+              "points": 15.9
+            },
+            {
+              "week": 14,
+              "id": "5846",
+              "position": "WR",
+              "points": 15.6
+            }
+          ],
+          "points": 241,
+          "priorStrictLaterPoints": 241,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "885980047650119680",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Evans",
+          "assets": [
+            {
+              "name": "Alvin Kamara",
+              "ids": [
+                "4035"
+              ]
+            },
+            {
+              "name": "Gabe Davis",
+              "ids": [
+                "6943"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 7,
+              "id": "4035",
+              "position": "RB",
+              "points": 14
+            },
+            {
+              "week": 8,
+              "id": "4035",
+              "position": "RB",
+              "points": 38.3
+            },
+            {
+              "week": 8,
+              "id": "6943",
+              "position": "WR",
+              "points": 4.5
+            },
+            {
+              "week": 9,
+              "id": "4035",
+              "position": "RB",
+              "points": 7.7
+            },
+            {
+              "week": 9,
+              "id": "6943",
+              "position": "WR",
+              "points": 4.3
+            },
+            {
+              "week": 10,
+              "id": "4035",
+              "position": "RB",
+              "points": 6
+            },
+            {
+              "week": 10,
+              "id": "6943",
+              "position": "WR",
+              "points": 18.3
+            },
+            {
+              "week": 11,
+              "id": "4035",
+              "position": "RB",
+              "points": 10.9
+            },
+            {
+              "week": 11,
+              "id": "6943",
+              "position": "WR",
+              "points": 9.3
+            },
+            {
+              "week": 12,
+              "id": "4035",
+              "position": "RB",
+              "points": 4
+            },
+            {
+              "week": 12,
+              "id": "6943",
+              "position": "WR",
+              "points": 5.8
+            },
+            {
+              "week": 13,
+              "id": "4035",
+              "position": "RB",
+              "points": 4.7
+            },
+            {
+              "week": 13,
+              "id": "6943",
+              "position": "WR",
+              "points": 8.5
+            },
+            {
+              "week": 14,
+              "id": "6943",
+              "position": "WR",
+              "points": 4.6
+            }
+          ],
+          "points": 140.9,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "assets": [
+            {
+              "name": "A.J. Brown",
+              "ids": [
+                "5859"
+              ]
+            },
+            {
+              "name": "James Robinson",
+              "ids": [
+                "6955"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 7,
+              "id": "6955",
+              "position": "RB",
+              "points": 0
+            },
+            {
+              "week": 8,
+              "id": "5859",
+              "position": "WR",
+              "points": 37.6
+            },
+            {
+              "week": 9,
+              "id": "5859",
+              "position": "WR",
+              "points": 13.9
+            },
+            {
+              "week": 10,
+              "id": "5859",
+              "position": "WR",
+              "points": 1.2
+            },
+            {
+              "week": 11,
+              "id": "5859",
+              "position": "WR",
+              "points": 6.5
+            },
+            {
+              "week": 12,
+              "id": "5859",
+              "position": "WR",
+              "points": 10.6
+            },
+            {
+              "week": 13,
+              "id": "5859",
+              "position": "WR",
+              "points": 28.9
+            },
+            {
+              "week": 14,
+              "id": "5859",
+              "position": "WR",
+              "points": 15
+            }
+          ],
+          "points": 113.7,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "881580705233195008",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 4,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "assets": [
+            {
+              "name": "Leonard Fournette",
+              "ids": [
+                "3969"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 5,
+              "id": "3969",
+              "position": "RB",
+              "points": 30.9
+            },
+            {
+              "week": 6,
+              "id": "3969",
+              "position": "RB",
+              "points": 19.1
+            },
+            {
+              "week": 7,
+              "id": "3969",
+              "position": "RB",
+              "points": 3.6
+            },
+            {
+              "week": 8,
+              "id": "3969",
+              "position": "RB",
+              "points": 13.3
+            },
+            {
+              "week": 9,
+              "id": "3969",
+              "position": "RB",
+              "points": 8.5
+            },
+            {
+              "week": 10,
+              "id": "3969",
+              "position": "RB",
+              "points": 10.3
+            }
+          ],
+          "points": 85.7,
+          "priorStrictLaterPoints": 85.7,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "assets": [
+            {
+              "name": "Alvin Kamara",
+              "ids": [
+                "4035"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 5,
+              "id": "4035",
+              "position": "RB",
+              "points": 21.4
+            }
+          ],
+          "points": 21.4,
+          "priorStrictLaterPoints": 21.4,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "880505837758652416",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Evans",
+          "assets": [
+            {
+              "name": "Mike Williams",
+              "ids": [
+                "4068"
+              ]
+            },
+            {
+              "name": "James Conner",
+              "ids": [
+                "4137"
+              ]
+            },
+            {
+              "name": "James Robinson",
+              "ids": [
+                "6955"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 4,
+              "id": "6955",
+              "position": "RB",
+              "points": 1.9
+            },
+            {
+              "week": 4,
+              "id": "4068",
+              "position": "WR",
+              "points": 16.5
+            },
+            {
+              "week": 4,
+              "id": "4137",
+              "position": "RB",
+              "points": 9.2
+            },
+            {
+              "week": 5,
+              "id": "6955",
+              "position": "RB",
+              "points": 4.9
+            },
+            {
+              "week": 5,
+              "id": "4068",
+              "position": "WR",
+              "points": 18.4
+            },
+            {
+              "week": 5,
+              "id": "4137",
+              "position": "RB",
+              "points": 6.8
+            },
+            {
+              "week": 6,
+              "id": "4068",
+              "position": "WR",
+              "points": 2.7
+            },
+            {
+              "week": 7,
+              "id": "4068",
+              "position": "WR",
+              "points": 18.1
+            },
+            {
+              "week": 9,
+              "id": "4137",
+              "position": "RB",
+              "points": 8.9
+            },
+            {
+              "week": 10,
+              "id": "4137",
+              "position": "RB",
+              "points": 22.1
+            },
+            {
+              "week": 11,
+              "id": "4068",
+              "position": "WR",
+              "points": 2
+            },
+            {
+              "week": 11,
+              "id": "4137",
+              "position": "RB",
+              "points": 11.4
+            },
+            {
+              "week": 12,
+              "id": "4137",
+              "position": "RB",
+              "points": 19.5
+            },
+            {
+              "week": 14,
+              "id": "4137",
+              "position": "RB",
+              "points": 20.4
+            },
+            {
+              "week": 14,
+              "id": "4068",
+              "position": "WR",
+              "points": 21.6
+            }
+          ],
+          "points": 184.4,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stew",
+          "assets": [
+            {
+              "name": "Cordarrelle Patterson",
+              "ids": [
+                "1535"
+              ]
+            },
+            {
+              "name": "Justin Jefferson",
+              "ids": [
+                "6794"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 4,
+              "id": "1535",
+              "position": "RB",
+              "points": 9.8
+            },
+            {
+              "week": 4,
+              "id": "6794",
+              "position": "WR",
+              "points": 27
+            },
+            {
+              "week": 5,
+              "id": "6794",
+              "position": "WR",
+              "points": 24.32
+            },
+            {
+              "week": 6,
+              "id": "6794",
+              "position": "WR",
+              "points": 14.7
+            },
+            {
+              "week": 8,
+              "id": "6794",
+              "position": "WR",
+              "points": 12.8
+            },
+            {
+              "week": 9,
+              "id": "6794",
+              "position": "WR",
+              "points": 23
+            },
+            {
+              "week": 10,
+              "id": "6794",
+              "position": "WR",
+              "points": 31.3
+            },
+            {
+              "week": 11,
+              "id": "6794",
+              "position": "WR",
+              "points": 4.8
+            },
+            {
+              "week": 12,
+              "id": "6794",
+              "position": "WR",
+              "points": 24.84
+            },
+            {
+              "week": 13,
+              "id": "6794",
+              "position": "WR",
+              "points": 15.1
+            },
+            {
+              "week": 14,
+              "id": "6794",
+              "position": "WR",
+              "points": 28.8
+            }
+          ],
+          "points": 216.46,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "875965138744864768",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 2,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "assets": [
+            {
+              "name": "Jonathan Taylor",
+              "ids": [
+                "6813"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 3,
+              "id": "6813",
+              "position": "RB",
+              "points": 10.6
+            },
+            {
+              "week": 4,
+              "id": "6813",
+              "position": "RB",
+              "points": 2.8
+            },
+            {
+              "week": 7,
+              "id": "6813",
+              "position": "RB",
+              "points": 12
+            },
+            {
+              "week": 8,
+              "id": "6813",
+              "position": "RB",
+              "points": 5.6
+            },
+            {
+              "week": 10,
+              "id": "6813",
+              "position": "RB",
+              "points": 24.3
+            },
+            {
+              "week": 11,
+              "id": "6813",
+              "position": "RB",
+              "points": 14.9
+            },
+            {
+              "week": 12,
+              "id": "6813",
+              "position": "RB",
+              "points": 17.3
+            },
+            {
+              "week": 13,
+              "id": "6813",
+              "position": "RB",
+              "points": 11.8
+            }
+          ],
+          "points": 99.3,
+          "priorStrictLaterPoints": 99.3,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Mitch",
+          "assets": [
+            {
+              "name": "Adam Thielen",
+              "ids": [
+                "1689"
+              ]
+            },
+            {
+              "name": "Saquon Barkley",
+              "ids": [
+                "4866"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 3,
+              "id": "4866",
+              "position": "RB",
+              "points": 20.6
+            },
+            {
+              "week": 3,
+              "id": "1689",
+              "position": "WR",
+              "points": 15.1
+            },
+            {
+              "week": 4,
+              "id": "4866",
+              "position": "RB",
+              "points": 17.2
+            },
+            {
+              "week": 4,
+              "id": "1689",
+              "position": "WR",
+              "points": 11.2
+            },
+            {
+              "week": 5,
+              "id": "4866",
+              "position": "RB",
+              "points": 20.1
+            },
+            {
+              "week": 5,
+              "id": "1689",
+              "position": "WR",
+              "points": 4.7
+            },
+            {
+              "week": 6,
+              "id": "4866",
+              "position": "RB",
+              "points": 17
+            },
+            {
+              "week": 6,
+              "id": "1689",
+              "position": "WR",
+              "points": 13.6
+            },
+            {
+              "week": 7,
+              "id": "4866",
+              "position": "RB",
+              "points": 15.5
+            },
+            {
+              "week": 8,
+              "id": "4866",
+              "position": "RB",
+              "points": 13.7
+            },
+            {
+              "week": 9,
+              "id": "1689",
+              "position": "WR",
+              "points": 8.2
+            },
+            {
+              "week": 10,
+              "id": "4866",
+              "position": "RB",
+              "points": 22.5
+            },
+            {
+              "week": 11,
+              "id": "4866",
+              "position": "RB",
+              "points": 4.5
+            },
+            {
+              "week": 11,
+              "id": "1689",
+              "position": "WR",
+              "points": 3.5
+            },
+            {
+              "week": 12,
+              "id": "4866",
+              "position": "RB",
+              "points": 13.2
+            },
+            {
+              "week": 13,
+              "id": "4866",
+              "position": "RB",
+              "points": 16.6
+            },
+            {
+              "week": 14,
+              "id": "4866",
+              "position": "RB",
+              "points": 5.8
+            },
+            {
+              "week": 14,
+              "id": "1689",
+              "position": "WR",
+              "points": 16
+            }
+          ],
+          "points": 239,
+          "priorStrictLaterPoints": 239,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "759191673220775936",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 8,
+      "sides": [
+        {
+          "manager": "Tony",
+          "assets": [
+            {
+              "name": "Kyle Pitts Sr.",
+              "ids": [
+                "7553"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 9,
+              "id": "7553",
+              "position": "TE",
+              "points": 7.7
+            },
+            {
+              "week": 10,
+              "id": "7553",
+              "position": "TE",
+              "points": 8
+            },
+            {
+              "week": 11,
+              "id": "7553",
+              "position": "TE",
+              "points": 4.4
+            },
+            {
+              "week": 12,
+              "id": "7553",
+              "position": "TE",
+              "points": 3.6
+            },
+            {
+              "week": 13,
+              "id": "7553",
+              "position": "TE",
+              "points": 6.8
+            }
+          ],
+          "points": 30.5,
+          "priorStrictLaterPoints": 30.5,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "assets": [
+            {
+              "name": "Jarvis Landry",
+              "ids": [
+                "1825"
+              ]
+            },
+            {
+              "name": "George Kittle",
+              "ids": [
+                "4217"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 10,
+              "id": "4217",
+              "position": "TE",
+              "points": 13.5
+            },
+            {
+              "week": 11,
+              "id": "4217",
+              "position": "TE",
+              "points": 11.4
+            },
+            {
+              "week": 12,
+              "id": "4217",
+              "position": "TE",
+              "points": 1.8
+            },
+            {
+              "week": 13,
+              "id": "4217",
+              "position": "TE",
+              "points": 36.1
+            }
+          ],
+          "points": 62.8,
+          "priorStrictLaterPoints": 62.8,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "754024908207583232",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "assets": [
+            {
+              "name": "Amari Cooper",
+              "ids": [
+                "2309"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 8,
+              "id": "2309",
+              "position": "WR",
+              "points": 21.2
+            },
+            {
+              "week": 9,
+              "id": "2309",
+              "position": "WR",
+              "points": 4.7
+            },
+            {
+              "week": 10,
+              "id": "2309",
+              "position": "WR",
+              "points": 7.1
+            },
+            {
+              "week": 13,
+              "id": "2309",
+              "position": "WR",
+              "points": 6.1
+            }
+          ],
+          "points": 39.1,
+          "priorStrictLaterPoints": 39.1,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stew",
+          "assets": [
+            {
+              "name": "Antonio Gibson",
+              "ids": [
+                "6945"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 7,
+              "id": "6945",
+              "position": "RB",
+              "points": 5.6
+            },
+            {
+              "week": 8,
+              "id": "6945",
+              "position": "RB",
+              "points": 6.9
+            },
+            {
+              "week": 11,
+              "id": "6945",
+              "position": "RB",
+              "points": 7.5
+            },
+            {
+              "week": 12,
+              "id": "6945",
+              "position": "RB",
+              "points": 20.1
+            },
+            {
+              "week": 13,
+              "id": "6945",
+              "position": "RB",
+              "points": 19.6
+            }
+          ],
+          "points": 59.7,
+          "priorStrictLaterPoints": 59.7,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "754017147822415872",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "assets": [
+            {
+              "name": "Kareem Hunt",
+              "ids": [
+                "4098"
+              ]
+            }
+          ],
+          "observed": [],
+          "points": 0,
+          "priorStrictLaterPoints": 0,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "assets": [
+            {
+              "name": "CeeDee Lamb",
+              "ids": [
+                "6786"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 8,
+              "id": "6786",
+              "position": "WR",
+              "points": 14.2
+            },
+            {
+              "week": 9,
+              "id": "6786",
+              "position": "WR",
+              "points": 3.3
+            },
+            {
+              "week": 10,
+              "id": "6786",
+              "position": "WR",
+              "points": 25.6
+            },
+            {
+              "week": 11,
+              "id": "6786",
+              "position": "WR",
+              "points": 2.9
+            },
+            {
+              "week": 13,
+              "id": "6786",
+              "position": "WR",
+              "points": 15.7
+            }
+          ],
+          "points": 61.7,
+          "priorStrictLaterPoints": 61.7,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "751504917667168256",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 5,
+      "sides": [
+        {
+          "manager": "Stover",
+          "assets": [
+            {
+              "name": "Leonard Fournette",
+              "ids": [
+                "3969"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 6,
+              "id": "3969",
+              "position": "RB",
+              "points": 27.7
+            },
+            {
+              "week": 7,
+              "id": "3969",
+              "position": "RB",
+              "points": 16
+            },
+            {
+              "week": 8,
+              "id": "3969",
+              "position": "RB",
+              "points": 5.8
+            },
+            {
+              "week": 10,
+              "id": "3969",
+              "position": "RB",
+              "points": 13.2
+            },
+            {
+              "week": 11,
+              "id": "3969",
+              "position": "RB",
+              "points": 10.4
+            },
+            {
+              "week": 12,
+              "id": "3969",
+              "position": "RB",
+              "points": 40.6
+            },
+            {
+              "week": 13,
+              "id": "3969",
+              "position": "RB",
+              "points": 18.7
+            }
+          ],
+          "points": 132.4,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "assets": [
+            {
+              "name": "DeVonta Smith",
+              "ids": [
+                "7525"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 6,
+              "id": "7525",
+              "position": "WR",
+              "points": 4.1
+            },
+            {
+              "week": 7,
+              "id": "7525",
+              "position": "WR",
+              "points": 8.6
+            },
+            {
+              "week": 8,
+              "id": "7525",
+              "position": "WR",
+              "points": 2
+            },
+            {
+              "week": 9,
+              "id": "7525",
+              "position": "WR",
+              "points": 20.1
+            },
+            {
+              "week": 11,
+              "id": "7525",
+              "position": "WR",
+              "points": 8.1
+            },
+            {
+              "week": 12,
+              "id": "7525",
+              "position": "WR",
+              "points": 3.2
+            }
+          ],
+          "points": 46.1,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "751165345997402112",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 4,
+      "sides": [
+        {
+          "manager": "Koble",
+          "assets": [
+            {
+              "name": "Zack Moss",
+              "ids": [
+                "6845"
+              ]
+            },
+            {
+              "name": "James Robinson",
+              "ids": [
+                "6955"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 5,
+              "id": "6955",
+              "position": "RB",
+              "points": 22.2
+            },
+            {
+              "week": 5,
+              "id": "6845",
+              "position": "RB",
+              "points": 10.7
+            },
+            {
+              "week": 6,
+              "id": "6845",
+              "position": "RB",
+              "points": 3.9
+            },
+            {
+              "week": 6,
+              "id": "6955",
+              "position": "RB",
+              "points": 17.6
+            },
+            {
+              "week": 8,
+              "id": "6955",
+              "position": "RB",
+              "points": 4.4
+            },
+            {
+              "week": 8,
+              "id": "6845",
+              "position": "RB",
+              "points": 8.8
+            },
+            {
+              "week": 9,
+              "id": "6845",
+              "position": "RB",
+              "points": 3.4
+            },
+            {
+              "week": 10,
+              "id": "6955",
+              "position": "RB",
+              "points": 16.4
+            },
+            {
+              "week": 10,
+              "id": "6845",
+              "position": "RB",
+              "points": 8.7
+            },
+            {
+              "week": 11,
+              "id": "6955",
+              "position": "RB",
+              "points": 10.8
+            },
+            {
+              "week": 12,
+              "id": "6955",
+              "position": "RB",
+              "points": 11
+            },
+            {
+              "week": 13,
+              "id": "6955",
+              "position": "RB",
+              "points": 2
+            }
+          ],
+          "points": 119.9,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "assets": [
+            {
+              "name": "Joe Mixon",
+              "ids": [
+                "4018"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 6,
+              "id": "4018",
+              "position": "RB",
+              "points": 23.8
+            },
+            {
+              "week": 7,
+              "id": "4018",
+              "position": "RB",
+              "points": 11.9
+            },
+            {
+              "week": 8,
+              "id": "4018",
+              "position": "RB",
+              "points": 24.1
+            },
+            {
+              "week": 9,
+              "id": "4018",
+              "position": "RB",
+              "points": 25.5
+            },
+            {
+              "week": 11,
+              "id": "4018",
+              "position": "RB",
+              "points": 24.3
+            },
+            {
+              "week": 12,
+              "id": "4018",
+              "position": "RB",
+              "points": 30.3
+            },
+            {
+              "week": 13,
+              "id": "4018",
+              "position": "RB",
+              "points": 9.4
+            }
+          ],
+          "points": 149.3,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "748585137259884544",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "assets": [
+            {
+              "name": "AJ Dillon",
+              "ids": [
+                "6828"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 11,
+              "id": "6828",
+              "position": "RB",
+              "points": 12.7
+            },
+            {
+              "week": 12,
+              "id": "6828",
+              "position": "RB",
+              "points": 17.5
+            }
+          ],
+          "points": 30.2,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "748312121284149248",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Evans",
+          "assets": [
+            {
+              "name": "Aaron Rodgers",
+              "ids": [
+                "96"
+              ]
+            },
+            {
+              "name": "Keenan Allen",
+              "ids": [
+                "1479"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 4,
+              "id": "96",
+              "position": "QB",
+              "points": 24.12
+            },
+            {
+              "week": 4,
+              "id": "1479",
+              "position": "WR",
+              "points": 7.1
+            },
+            {
+              "week": 5,
+              "id": "96",
+              "position": "QB",
+              "points": 19.76
+            },
+            {
+              "week": 5,
+              "id": "1479",
+              "position": "WR",
+              "points": 10.5
+            },
+            {
+              "week": 6,
+              "id": "96",
+              "position": "QB",
+              "points": 23.7
+            },
+            {
+              "week": 6,
+              "id": "1479",
+              "position": "WR",
+              "points": 7.5
+            },
+            {
+              "week": 7,
+              "id": "96",
+              "position": "QB",
+              "points": 24.66
+            },
+            {
+              "week": 8,
+              "id": "96",
+              "position": "QB",
+              "points": 15.66
+            },
+            {
+              "week": 8,
+              "id": "1479",
+              "position": "WR",
+              "points": 17.7
+            },
+            {
+              "week": 9,
+              "id": "1479",
+              "position": "WR",
+              "points": 16.4
+            },
+            {
+              "week": 10,
+              "id": "96",
+              "position": "QB",
+              "points": 9.48
+            },
+            {
+              "week": 10,
+              "id": "1479",
+              "position": "WR",
+              "points": 13.8
+            },
+            {
+              "week": 11,
+              "id": "96",
+              "position": "QB",
+              "points": 32.5
+            },
+            {
+              "week": 11,
+              "id": "1479",
+              "position": "WR",
+              "points": 15.7
+            },
+            {
+              "week": 12,
+              "id": "96",
+              "position": "QB",
+              "points": 26.28
+            },
+            {
+              "week": 12,
+              "id": "1479",
+              "position": "WR",
+              "points": 12
+            },
+            {
+              "week": 13,
+              "id": "1479",
+              "position": "WR",
+              "points": 19.9
+            }
+          ],
+          "points": 296.76,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "assets": [
+            {
+              "name": "Leonard Fournette",
+              "ids": [
+                "3969"
+              ]
+            },
+            {
+              "name": "Patrick Mahomes",
+              "ids": [
+                "4046"
+              ]
+            },
+            {
+              "name": "Brandon Aiyuk",
+              "ids": [
+                "6803"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 4,
+              "id": "4046",
+              "position": "QB",
+              "points": 31.72
+            },
+            {
+              "week": 4,
+              "id": "6803",
+              "position": "WR",
+              "points": 2
+            },
+            {
+              "week": 5,
+              "id": "4046",
+              "position": "QB",
+              "points": 18.98
+            },
+            {
+              "week": 6,
+              "id": "4046",
+              "position": "QB",
+              "points": 21.98
+            },
+            {
+              "week": 7,
+              "id": "4046",
+              "position": "QB",
+              "points": 6.74
+            },
+            {
+              "week": 8,
+              "id": "4046",
+              "position": "QB",
+              "points": 13
+            },
+            {
+              "week": 9,
+              "id": "4046",
+              "position": "QB",
+              "points": 10.44
+            },
+            {
+              "week": 10,
+              "id": "4046",
+              "position": "QB",
+              "points": 36.24
+            },
+            {
+              "week": 11,
+              "id": "4046",
+              "position": "QB",
+              "points": 7.5
+            },
+            {
+              "week": 13,
+              "id": "4046",
+              "position": "QB",
+              "points": 12.56
+            }
+          ],
+          "points": 161.16,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "746234454665732096",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 2,
+      "sides": [
+        {
+          "manager": "Stew",
+          "assets": [
+            {
+              "name": "Kenyan Drake",
+              "ids": [
+                "3242"
+              ]
+            },
+            {
+              "name": "Saquon Barkley",
+              "ids": [
+                "4866"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 3,
+              "id": "4866",
+              "position": "RB",
+              "points": 18.4
+            },
+            {
+              "week": 4,
+              "id": "4866",
+              "position": "RB",
+              "points": 27.1
+            },
+            {
+              "week": 5,
+              "id": "4866",
+              "position": "RB",
+              "points": 0.9
+            },
+            {
+              "week": 11,
+              "id": "4866",
+              "position": "RB",
+              "points": 8.6
+            },
+            {
+              "week": 12,
+              "id": "4866",
+              "position": "RB",
+              "points": 7.3
+            },
+            {
+              "week": 13,
+              "id": "4866",
+              "position": "RB",
+              "points": 10.4
+            }
+          ],
+          "points": 72.7,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "assets": [
+            {
+              "name": "Nyheim Miller-Hines",
+              "ids": [
+                "5347"
+              ]
+            },
+            {
+              "name": "Clyde Edwards-Helaire",
+              "ids": [
+                "6820"
+              ]
+            },
+            {
+              "name": "Ty'Son Williams",
+              "ids": [
+                "7098"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 3,
+              "id": "7098",
+              "position": "RB",
+              "points": 2.2
+            },
+            {
+              "week": 3,
+              "id": "6820",
+              "position": "RB",
+              "points": 15.9
+            },
+            {
+              "week": 4,
+              "id": "6820",
+              "position": "RB",
+              "points": 18.4
+            },
+            {
+              "week": 5,
+              "id": "6820",
+              "position": "RB",
+              "points": 2.9
+            },
+            {
+              "week": 13,
+              "id": "6820",
+              "position": "RB",
+              "points": 9.7
+            }
+          ],
+          "points": 49.1,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "738428315181928448",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 1,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "assets": [
+            {
+              "name": "Dak Prescott",
+              "ids": [
+                "3294"
+              ]
+            },
+            {
+              "name": "Noah Fant",
+              "ids": [
+                "5857"
+              ]
+            },
+            {
+              "name": "Antonio Gibson",
+              "ids": [
+                "6945"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 2,
+              "id": "3294",
+              "position": "QB",
+              "points": 6.48
+            },
+            {
+              "week": 2,
+              "id": "6945",
+              "position": "RB",
+              "points": 8.3
+            },
+            {
+              "week": 2,
+              "id": "5857",
+              "position": "TE",
+              "points": 11.3
+            },
+            {
+              "week": 3,
+              "id": "3294",
+              "position": "QB",
+              "points": 19.12
+            },
+            {
+              "week": 3,
+              "id": "6945",
+              "position": "RB",
+              "points": 17.9
+            },
+            {
+              "week": 3,
+              "id": "5857",
+              "position": "TE",
+              "points": 2.5
+            },
+            {
+              "week": 4,
+              "id": "3294",
+              "position": "QB",
+              "points": 27.02
+            },
+            {
+              "week": 4,
+              "id": "6945",
+              "position": "RB",
+              "points": 14.5
+            },
+            {
+              "week": 4,
+              "id": "5857",
+              "position": "TE",
+              "points": 13.6
+            },
+            {
+              "week": 5,
+              "id": "3294",
+              "position": "QB",
+              "points": 20.68
+            },
+            {
+              "week": 5,
+              "id": "6945",
+              "position": "RB",
+              "points": 20.2
+            },
+            {
+              "week": 5,
+              "id": "5857",
+              "position": "TE",
+              "points": 3.5
+            },
+            {
+              "week": 6,
+              "id": "3294",
+              "position": "QB",
+              "points": 26.8
+            },
+            {
+              "week": 6,
+              "id": "5857",
+              "position": "TE",
+              "points": 20.2
+            },
+            {
+              "week": 7,
+              "id": "5857",
+              "position": "TE",
+              "points": 6.4
+            },
+            {
+              "week": 8,
+              "id": "5857",
+              "position": "TE",
+              "points": 1.8
+            },
+            {
+              "week": 9,
+              "id": "3294",
+              "position": "QB",
+              "points": 18.88
+            },
+            {
+              "week": 10,
+              "id": "3294",
+              "position": "QB",
+              "points": 26.34
+            },
+            {
+              "week": 10,
+              "id": "5857",
+              "position": "TE",
+              "points": 8.4
+            },
+            {
+              "week": 11,
+              "id": "3294",
+              "position": "QB",
+              "points": 1.64
+            },
+            {
+              "week": 12,
+              "id": "3294",
+              "position": "QB",
+              "points": 25.3
+            },
+            {
+              "week": 12,
+              "id": "5857",
+              "position": "TE",
+              "points": 2.7
+            },
+            {
+              "week": 13,
+              "id": "3294",
+              "position": "QB",
+              "points": 11.22
+            }
+          ],
+          "points": 314.78,
+          "priorStrictLaterPoints": 314.78,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Birch",
+          "assets": [
+            {
+              "name": "Lamar Jackson",
+              "ids": [
+                "4881"
+              ]
+            },
+            {
+              "name": "Mark Andrews",
+              "ids": [
+                "5012"
+              ]
+            },
+            {
+              "name": "Josh Jacobs",
+              "ids": [
+                "5850"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 2,
+              "id": "4881",
+              "position": "QB",
+              "points": 32.26
+            },
+            {
+              "week": 2,
+              "id": "5012",
+              "position": "TE",
+              "points": 8.2
+            },
+            {
+              "week": 3,
+              "id": "4881",
+              "position": "QB",
+              "points": 18.28
+            },
+            {
+              "week": 3,
+              "id": "5012",
+              "position": "TE",
+              "points": 14.4
+            },
+            {
+              "week": 4,
+              "id": "4881",
+              "position": "QB",
+              "points": 19.44
+            },
+            {
+              "week": 4,
+              "id": "5012",
+              "position": "TE",
+              "points": 9.2
+            },
+            {
+              "week": 5,
+              "id": "4881",
+              "position": "QB",
+              "points": 41.88
+            },
+            {
+              "week": 5,
+              "id": "5850",
+              "position": "RB",
+              "points": 14.7
+            },
+            {
+              "week": 5,
+              "id": "5012",
+              "position": "TE",
+              "points": 36.2
+            },
+            {
+              "week": 6,
+              "id": "4881",
+              "position": "QB",
+              "points": 11.78
+            },
+            {
+              "week": 6,
+              "id": "5850",
+              "position": "RB",
+              "points": 14.7
+            },
+            {
+              "week": 6,
+              "id": "5012",
+              "position": "TE",
+              "points": 15.3
+            },
+            {
+              "week": 7,
+              "id": "4881",
+              "position": "QB",
+              "points": 23.08
+            },
+            {
+              "week": 7,
+              "id": "5850",
+              "position": "RB",
+              "points": 14.3
+            },
+            {
+              "week": 7,
+              "id": "5012",
+              "position": "TE",
+              "points": 5.3
+            },
+            {
+              "week": 9,
+              "id": "4881",
+              "position": "QB",
+              "points": 30.64
+            },
+            {
+              "week": 9,
+              "id": "5850",
+              "position": "RB",
+              "points": 11.5
+            },
+            {
+              "week": 9,
+              "id": "5012",
+              "position": "TE",
+              "points": 6.9
+            },
+            {
+              "week": 10,
+              "id": "4881",
+              "position": "QB",
+              "points": 15.42
+            },
+            {
+              "week": 10,
+              "id": "5012",
+              "position": "TE",
+              "points": 15.3
+            },
+            {
+              "week": 10,
+              "id": "5850",
+              "position": "RB",
+              "points": 6.1
+            },
+            {
+              "week": 11,
+              "id": "5012",
+              "position": "TE",
+              "points": 11.3
+            },
+            {
+              "week": 11,
+              "id": "5850",
+              "position": "RB",
+              "points": 8.6
+            },
+            {
+              "week": 12,
+              "id": "4881",
+              "position": "QB",
+              "points": 9.4
+            },
+            {
+              "week": 12,
+              "id": "5012",
+              "position": "TE",
+              "points": 14.5
+            },
+            {
+              "week": 12,
+              "id": "5850",
+              "position": "RB",
+              "points": 18.2
+            },
+            {
+              "week": 13,
+              "id": "4881",
+              "position": "QB",
+              "points": 16.62
+            },
+            {
+              "week": 13,
+              "id": "5012",
+              "position": "TE",
+              "points": 7
+            },
+            {
+              "week": 13,
+              "id": "5850",
+              "position": "RB",
+              "points": 19.5
+            }
+          ],
+          "points": 470,
+          "priorStrictLaterPoints": 470,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "737360507476066304",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 1,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "assets": [
+            {
+              "name": "Tyreek Hill",
+              "ids": [
+                "3321"
+              ]
+            },
+            {
+              "name": "Josh Jacobs",
+              "ids": [
+                "5850"
+              ]
+            },
+            {
+              "name": "Javonte Williams",
+              "ids": [
+                "7588"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 2,
+              "id": "3321",
+              "position": "WR",
+              "points": 4.4
+            },
+            {
+              "week": 3,
+              "id": "3321",
+              "position": "WR",
+              "points": 7.2
+            },
+            {
+              "week": 4,
+              "id": "3321",
+              "position": "WR",
+              "points": 43.1
+            },
+            {
+              "week": 5,
+              "id": "3321",
+              "position": "WR",
+              "points": 11.3
+            },
+            {
+              "week": 6,
+              "id": "7588",
+              "position": "RB",
+              "points": 8.3
+            },
+            {
+              "week": 6,
+              "id": "3321",
+              "position": "WR",
+              "points": 18.1
+            },
+            {
+              "week": 7,
+              "id": "7588",
+              "position": "RB",
+              "points": 14.2
+            },
+            {
+              "week": 7,
+              "id": "3321",
+              "position": "WR",
+              "points": 9.7
+            },
+            {
+              "week": 8,
+              "id": "7588",
+              "position": "RB",
+              "points": 5.8
+            },
+            {
+              "week": 8,
+              "id": "3321",
+              "position": "WR",
+              "points": 21.4
+            },
+            {
+              "week": 9,
+              "id": "7588",
+              "position": "RB",
+              "points": 11.1
+            },
+            {
+              "week": 9,
+              "id": "3321",
+              "position": "WR",
+              "points": 5.3
+            },
+            {
+              "week": 10,
+              "id": "7588",
+              "position": "RB",
+              "points": 5.9
+            },
+            {
+              "week": 10,
+              "id": "3321",
+              "position": "WR",
+              "points": 23
+            },
+            {
+              "week": 11,
+              "id": "3321",
+              "position": "WR",
+              "points": 15.5
+            },
+            {
+              "week": 12,
+              "id": "7588",
+              "position": "RB",
+              "points": 19.6
+            },
+            {
+              "week": 13,
+              "id": "3321",
+              "position": "WR",
+              "points": 3.2
+            },
+            {
+              "week": 13,
+              "id": "7588",
+              "position": "RB",
+              "points": 25.8
+            }
+          ],
+          "points": 252.9,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "assets": [
+            {
+              "name": "Corey Davis",
+              "ids": [
+                "4036"
+              ]
+            },
+            {
+              "name": "A.J. Brown",
+              "ids": [
+                "5859"
+              ]
+            },
+            {
+              "name": "Jonathan Taylor",
+              "ids": [
+                "6813"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 2,
+              "id": "6813",
+              "position": "RB",
+              "points": 5.8
+            },
+            {
+              "week": 2,
+              "id": "5859",
+              "position": "WR",
+              "points": 5.8
+            },
+            {
+              "week": 2,
+              "id": "4036",
+              "position": "WR",
+              "points": 1.8
+            },
+            {
+              "week": 3,
+              "id": "6813",
+              "position": "RB",
+              "points": 7.7
+            },
+            {
+              "week": 3,
+              "id": "5859",
+              "position": "WR",
+              "points": 0.3
+            },
+            {
+              "week": 4,
+              "id": "6813",
+              "position": "RB",
+              "points": 18.9
+            },
+            {
+              "week": 5,
+              "id": "6813",
+              "position": "RB",
+              "points": 31.4
+            },
+            {
+              "week": 5,
+              "id": "5859",
+              "position": "WR",
+              "points": 5.3
+            },
+            {
+              "week": 5,
+              "id": "4036",
+              "position": "WR",
+              "points": 6.5
+            },
+            {
+              "week": 6,
+              "id": "6813",
+              "position": "RB",
+              "points": 29.3
+            },
+            {
+              "week": 6,
+              "id": "5859",
+              "position": "WR",
+              "points": 12.6
+            },
+            {
+              "week": 7,
+              "id": "6813",
+              "position": "RB",
+              "points": 15.5
+            },
+            {
+              "week": 7,
+              "id": "5859",
+              "position": "WR",
+              "points": 24.3
+            },
+            {
+              "week": 8,
+              "id": "6813",
+              "position": "RB",
+              "points": 19.7
+            },
+            {
+              "week": 8,
+              "id": "5859",
+              "position": "WR",
+              "points": 27.5
+            },
+            {
+              "week": 9,
+              "id": "6813",
+              "position": "RB",
+              "points": 33
+            },
+            {
+              "week": 9,
+              "id": "5859",
+              "position": "WR",
+              "points": 6.7
+            },
+            {
+              "week": 10,
+              "id": "6813",
+              "position": "RB",
+              "points": 21.6
+            },
+            {
+              "week": 10,
+              "id": "5859",
+              "position": "WR",
+              "points": 2.8
+            },
+            {
+              "week": 11,
+              "id": "6813",
+              "position": "RB",
+              "points": 52.9
+            },
+            {
+              "week": 11,
+              "id": "5859",
+              "position": "WR",
+              "points": 7.3
+            },
+            {
+              "week": 12,
+              "id": "6813",
+              "position": "RB",
+              "points": 17.7
+            },
+            {
+              "week": 13,
+              "id": "6813",
+              "position": "RB",
+              "points": 24.3
+            }
+          ],
+          "points": 378.7,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "629818920752209920",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 9,
+      "sides": [
+        {
+          "manager": "Stew",
+          "assets": [
+            {
+              "name": "Michael Thomas",
+              "ids": [
+                "3199"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 10,
+              "id": "3199",
+              "position": "WR",
+              "points": 3.7
+            },
+            {
+              "week": 11,
+              "id": "3199",
+              "position": "WR",
+              "points": 14.9
+            },
+            {
+              "week": 12,
+              "id": "3199",
+              "position": "WR",
+              "points": 7.1
+            },
+            {
+              "week": 13,
+              "id": "3199",
+              "position": "WR",
+              "points": 15
+            }
+          ],
+          "points": 40.7,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stover",
+          "assets": [
+            {
+              "name": "D.J. Moore",
+              "ids": [
+                "4983"
+              ]
+            },
+            {
+              "name": "Clyde Edwards-Helaire",
+              "ids": [
+                "6820"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 10,
+              "id": "4983",
+              "position": "WR",
+              "points": 17.6
+            },
+            {
+              "week": 11,
+              "id": "6820",
+              "position": "RB",
+              "points": 20.2
+            },
+            {
+              "week": 11,
+              "id": "4983",
+              "position": "WR",
+              "points": 19.3
+            },
+            {
+              "week": 12,
+              "id": "6820",
+              "position": "RB",
+              "points": 4.4
+            },
+            {
+              "week": 12,
+              "id": "4983",
+              "position": "WR",
+              "points": 8.1
+            },
+            {
+              "week": 13,
+              "id": "6820",
+              "position": "RB",
+              "points": 0
+            }
+          ],
+          "points": 69.6,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "629416763662086144",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 8,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "assets": [
+            {
+              "name": "George Kittle",
+              "ids": [
+                "4217"
+              ]
+            }
+          ],
+          "observed": [],
+          "points": 0,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "622492390107738112",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "assets": [
+            {
+              "name": "Lamar Jackson",
+              "ids": [
+                "4881"
+              ]
+            },
+            {
+              "name": "J.K. Dobbins",
+              "ids": [
+                "6806"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 8,
+              "id": "4881",
+              "position": "QB",
+              "points": 13.82
+            },
+            {
+              "week": 8,
+              "id": "6806",
+              "position": "RB",
+              "points": 12.6
+            },
+            {
+              "week": 9,
+              "id": "4881",
+              "position": "QB",
+              "points": 18.6
+            },
+            {
+              "week": 10,
+              "id": "4881",
+              "position": "QB",
+              "points": 21.46
+            },
+            {
+              "week": 10,
+              "id": "6806",
+              "position": "RB",
+              "points": 1.9
+            },
+            {
+              "week": 11,
+              "id": "4881",
+              "position": "QB",
+              "points": 16.54
+            },
+            {
+              "week": 11,
+              "id": "6806",
+              "position": "RB",
+              "points": 17.5
+            },
+            {
+              "week": 13,
+              "id": "4881",
+              "position": "QB",
+              "points": 24.68
+            },
+            {
+              "week": 13,
+              "id": "6806",
+              "position": "RB",
+              "points": 13.1
+            }
+          ],
+          "points": 140.2,
+          "priorStrictLaterPoints": 140.2,
+          "delta": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "assets": [
+            {
+              "name": "Kyler Murray",
+              "ids": [
+                "5849"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 7,
+              "id": "5849",
+              "position": "QB",
+              "points": 35.1
+            },
+            {
+              "week": 9,
+              "id": "5849",
+              "position": "QB",
+              "points": 37.92
+            },
+            {
+              "week": 10,
+              "id": "5849",
+              "position": "QB",
+              "points": 29.9
+            },
+            {
+              "week": 11,
+              "id": "5849",
+              "position": "QB",
+              "points": 20.26
+            },
+            {
+              "week": 12,
+              "id": "5849",
+              "position": "QB",
+              "points": 7.9
+            },
+            {
+              "week": 13,
+              "id": "5849",
+              "position": "QB",
+              "points": 15.42
+            }
+          ],
+          "points": 146.5,
+          "priorStrictLaterPoints": 146.5,
+          "delta": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "616864423201554432",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "assets": [
+            {
+              "name": "DeSean Jackson",
+              "ids": [
+                "147"
+              ]
+            },
+            {
+              "name": "Travis Kelce",
+              "ids": [
+                "1466"
+              ]
+            },
+            {
+              "name": "Marquise Brown",
+              "ids": [
+                "5848"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 4,
+              "id": "1466",
+              "position": "TE",
+              "points": 9.5
+            },
+            {
+              "week": 4,
+              "id": "5848",
+              "position": "WR",
+              "points": 10.6
+            },
+            {
+              "week": 5,
+              "id": "5848",
+              "position": "WR",
+              "points": 16.8
+            },
+            {
+              "week": 5,
+              "id": "1466",
+              "position": "TE",
+              "points": 20.8
+            },
+            {
+              "week": 6,
+              "id": "5848",
+              "position": "WR",
+              "points": 7.7
+            },
+            {
+              "week": 6,
+              "id": "1466",
+              "position": "TE",
+              "points": 19
+            },
+            {
+              "week": 7,
+              "id": "1466",
+              "position": "TE",
+              "points": 4.6
+            },
+            {
+              "week": 8,
+              "id": "1466",
+              "position": "TE",
+              "points": 20.9
+            },
+            {
+              "week": 8,
+              "id": "5848",
+              "position": "WR",
+              "points": 6.8
+            },
+            {
+              "week": 9,
+              "id": "1466",
+              "position": "TE",
+              "points": 21.9
+            },
+            {
+              "week": 9,
+              "id": "5848",
+              "position": "WR",
+              "points": 5.3
+            },
+            {
+              "week": 10,
+              "id": "5848",
+              "position": "WR",
+              "points": 2.4
+            },
+            {
+              "week": 11,
+              "id": "1466",
+              "position": "TE",
+              "points": 22.86
+            },
+            {
+              "week": 12,
+              "id": "1466",
+              "position": "TE",
+              "points": 12.2
+            },
+            {
+              "week": 13,
+              "id": "1466",
+              "position": "TE",
+              "points": 23.6
+            }
+          ],
+          "points": 204.96,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Thommy",
+          "assets": [
+            {
+              "name": "Allen Robinson II",
+              "ids": [
+                "1992"
+              ]
+            },
+            {
+              "name": "Tyler Higbee",
+              "ids": [
+                "3271"
+              ]
+            },
+            {
+              "name": "D'Andre Swift",
+              "ids": [
+                "6790"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 4,
+              "id": "3271",
+              "position": "TE",
+              "points": 3.5
+            },
+            {
+              "week": 4,
+              "id": "1992",
+              "position": "WR",
+              "points": 19.6
+            },
+            {
+              "week": 5,
+              "id": "1992",
+              "position": "WR",
+              "points": 14
+            },
+            {
+              "week": 5,
+              "id": "3271",
+              "position": "TE",
+              "points": 2.2
+            },
+            {
+              "week": 6,
+              "id": "1992",
+              "position": "WR",
+              "points": 7.8
+            },
+            {
+              "week": 7,
+              "id": "1992",
+              "position": "WR",
+              "points": 10
+            },
+            {
+              "week": 7,
+              "id": "6790",
+              "position": "RB",
+              "points": 12.8
+            },
+            {
+              "week": 8,
+              "id": "1992",
+              "position": "WR",
+              "points": 17.7
+            },
+            {
+              "week": 8,
+              "id": "6790",
+              "position": "RB",
+              "points": 3.8
+            },
+            {
+              "week": 9,
+              "id": "6790",
+              "position": "RB",
+              "points": 10.2
+            },
+            {
+              "week": 9,
+              "id": "1992",
+              "position": "WR",
+              "points": 11.6
+            },
+            {
+              "week": 10,
+              "id": "6790",
+              "position": "RB",
+              "points": 23.4
+            },
+            {
+              "week": 10,
+              "id": "1992",
+              "position": "WR",
+              "points": 7.3
+            },
+            {
+              "week": 12,
+              "id": "1992",
+              "position": "WR",
+              "points": 23.4
+            },
+            {
+              "week": 13,
+              "id": "1992",
+              "position": "WR",
+              "points": 10.5
+            }
+          ],
+          "points": 177.8,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "614849640176623616",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Evans",
+          "assets": [
+            {
+              "name": "Ronald Jones",
+              "ids": [
+                "5052"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 6,
+              "id": "5052",
+              "position": "RB",
+              "points": 25.1
+            },
+            {
+              "week": 7,
+              "id": "5052",
+              "position": "RB",
+              "points": 10.1
+            },
+            {
+              "week": 8,
+              "id": "5052",
+              "position": "RB",
+              "points": 4.6
+            },
+            {
+              "week": 10,
+              "id": "5052",
+              "position": "RB",
+              "points": 25.3
+            },
+            {
+              "week": 11,
+              "id": "5052",
+              "position": "RB",
+              "points": 2.4
+            }
+          ],
+          "points": 67.5,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stew",
+          "assets": [
+            {
+              "name": "A.J. Green",
+              "ids": [
+                "830"
+              ]
+            }
+          ],
+          "observed": [
+            {
+              "week": 8,
+              "id": "830",
+              "position": "WR",
+              "points": 2.9
+            }
+          ],
+          "points": 2.9,
+          "priorStrictLaterPoints": null,
+          "delta": null,
+          "officialGrade": null
+        }
+      ]
+    }
+  ]
+}
