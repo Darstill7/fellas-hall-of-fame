@@ -27,6 +27,8 @@ for(const [manager,row] of Object.entries(race.teams)){
  if(!annual||annual.games!==week||annual.w!==found.w||Math.abs(annual.pf-found.pf)>.01)
   throw Error('Manager profile annual stats not updated through Week '+week+' for '+name);
 }
+const hub=fs.readFileSync('assets/league-data.mjs','utf8');
+const bound=(html,key,file)=>html.includes('league-data.mjs')&&html.includes("'"+key+"'")&&hub.includes(key+":'"+file+"'");
 const sourceRoutes={
  'analytics/playoff-race.html':'../data/playoff_race_v1.json',
  'analytics/sportscenter.html':'../data/season_weekly_matchups_2016_2026_v1.json',
@@ -34,7 +36,7 @@ const sourceRoutes={
 };
 for(const [path,source] of Object.entries(sourceRoutes)){
  const html=fs.readFileSync(path,'utf8');
- if(!html.includes(source))throw Error('Current page relies on stale embedded snapshot: '+path);
+ if(!(path==='analytics/playoff-race.html'?bound(html,'playoffRace','playoff_race_v1.json'):html.includes(source)))throw Error('Current page relies on stale embedded snapshot: '+path);
  if(html.includes('ARCHIVED OCTOBER 27, 2026'))throw Error('Current page displays obsolete Week 7 as current: '+path);
 }
 const homepage=fs.readFileSync('index.html','utf8');
@@ -46,8 +48,8 @@ if(appHome){
   throw Error('Production compact homepage data is stale');
  for(const marker of ['id="standings"','id="cutoff"','assets/home-app-v3.mjs'])
   if(!homepage.includes(marker))throw Error('Production homepage missing '+marker);
- for(const source of ['season_guide.json','home-current-season-v1.json','unified_record_book_2016_2026.json'])
-  if(!loader.includes(source))throw Error('Production homepage missing verified source '+source);
+ for(const [key,source] of [['seasonGuide','fellas-central-season-guide-v1.json'],['homeProjection','home-current-season-v1.json'],['matchups','fellas-central-matchups-v1.json']])
+  if(!bound(loader,key,source))throw Error('Production homepage missing verified source '+source);
 }
 if(homepage.includes('Both linked features are archived at Week 7')||
  !homepage.includes('href="analytics/sportscenter.html"')||
