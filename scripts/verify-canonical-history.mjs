@@ -39,9 +39,27 @@ const centralCareer=json('data/fellas-central-career-v1.json');
 const centralGuide=json('data/fellas-central-season-guide-v1.json');
 const archive=buildRecordsArchive(centralLedger,centralCareer,centralGuide);
 const primary=buildPrimaryRecordBook(centralLedger,centralCareer,centralGuide,json('data/v9_draft_engine.json'),verifyMuseumProjection(json('data/trade_museum_stage66.json')),json('data/fellas-central-playoffs-v1.json'));
-for(const id of Object.values(ids)){
- const old=canonical.find(m=>m.manager===id),row=primary.career.find(m=>m.manager===id);
- check(!!old&&!!row&&['w','l','t','games'].every(k=>row[k]===old.regular[k]),id+' primary record book career drift');
+// Reconcile the existing verified Week 14 stage-correction preview, not a
+// manually adjusted career record. The original archive remains frozen evidence.
+const stageAudit=json('data/week14_2020_2021_career_record_impact_v1.json');
+const legacyLedger=json('data/unified_record_book_2016_2026.json');
+const corrected=legacyLedger.games.filter(g=>g.stage==='regular'&&[2020,2021].includes(g.year)&&g.week===14);
+check(corrected.length===stageAudit.summary.gamesToReclassify,'Week 14 correction scope drift');
+const centralById=new Map(centralLedger.games.map(g=>[g.id,g]));
+for(const g of corrected){
+ const key=[g.year,g.week,...[g.home,g.away].sort()].join(':');
+ const row=centralById.get(key);
+ check(!!row&&row.stage!=='regular'&&row.home===g.home&&row.away===g.away&&row.homeScore===g.homeScore&&row.awayScore===g.awayScore,'Week 14 matchup correction lost source evidence '+key);
+}
+check(centralCareer.regularSeasonGames===legacyLedger.games.filter(g=>g.stage==='regular').length-corrected.length,'Regular-season count correction mismatch');
+for(const old of canonical){
+ const id=old.manager,row=primary.career.find(m=>m.manager===id);
+ const own=corrected.filter(g=>g.home===id||g.away===id);
+ const delta={games:own.length,w:0,l:0,t:0};
+ for(const g of own){const p=g.home===id?g.homeScore:g.awayScore,a=g.home===id?g.awayScore:g.homeScore;delta[p>a?'w':p<a?'l':'t']++;}
+ const preview=stageAudit.managerCareers.find(m=>m.manager===id);
+ check(!!preview&&['w','l','t','games'].every(k=>delta[k]===preview.removedStats[k]),id+' verified stage preview drift');
+ check(!!row&&['w','l','t','games'].every(k=>row[k]===old.regular[k]-delta[k]),id+' corrected primary career drift');
 }
 check(!extract('analytics/records-archive.html'),'Records Archive must not embed independent statistics');
 for(const id of Object.values(ids)){
