@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'analytics/records.html':['matchups','careerRecords','seasonGuide','draftProduction','trades','recordWatch'],
  'analytics/records-archive.html':['matchups','careerRecords','seasonGuide'],
  'assets/legacy-resume.js':['legacyEditorial','careerCore','seasonGuide'],
  'assets/manager-personal-records-v45.mjs':['careerCore','matchups','careerRecords','seasonGuide'],
@@ -22,6 +23,7 @@ for(const [file,keys] of Object.entries(required)){
  for(const key of keys){assert(s.includes("'"+key+"'")||s.includes('"'+key+'"'),file+' missing '+key);assert(hub.includes(key+':'),key+' not registered');}
  assert(!retired.test(s),file+' reintroduced direct statistical dependency');
 }
+assert(!read('analytics/records.html').includes('id="book-data"'));
 assert(!read('analytics/records-archive.html').includes('id="records-data"'));
 assert(!read('analytics/trade-museum.html').includes('id="archive-data"'));
 assert(hub.includes("careerCore:'fellas-central-career-v1.json'")&&hub.includes("careerRecords:'fellas-central-career-v1.json'"));
