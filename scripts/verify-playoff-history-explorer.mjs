@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {loadPlayoffExplorer} from '../assets/league-data.mjs';
 import assert from 'node:assert/strict';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const weekly=read('data/season_weekly_matchups_2016_2026_v1.json').bySeason;
@@ -71,7 +73,17 @@ for(const year of Array.from({length:10},(_,i)=>2016+i)){
 const html=fs.readFileSync('analytics/playoff-history.html','utf8');
 const recordPage=fs.readFileSync('analytics/postseason-records.html','utf8');
 const storiesPage=fs.readFileSync('hall/championship-stories.html','utf8');
-assert.ok(html.includes('playoff_explorer_verified_2016_2025_v1.json'));
+assert.ok(html.includes('loadPlayoffExplorer()'));
+globalThis.fetch=async url=>{const p=fileURLToPath(url);return {ok:fs.existsSync(p),status:fs.existsSync(p)?200:404,json:async()=>read(p)}};
+const projected=await loadPlayoffExplorer();
+assert.equal(projected.seasons.length,10);
+for(const [i,s] of projected.seasons.entries()){
+ const {matches,...meta}=s;
+ const {matches:original,...originalMeta}=archive.seasons[i];
+ assert.deepEqual(meta,originalMeta);
+ assert.deepEqual(matches.map(({year,matchupId,...m})=>m),original);
+}
+
 assert.ok(html.includes('new URLSearchParams(location.search).get('));
 assert.ok(html.includes('championship-stories.html?year='));
 assert.ok(html.includes('Some Sleeper')===false || html.includes('verified'));
