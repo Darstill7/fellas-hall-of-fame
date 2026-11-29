@@ -1,0 +1,381 @@
+{
+  "status": "RESEARCH_ONLY",
+  "sources": {
+    "data-integrity/trade-grading-v2/2024-research-input.json": "70a2799ed34495a81f963266951757946f30ef3f",
+    "data/player_starts_2024.json": "de535bdf07a8ea32a275b1e0bb7a40749284e767"
+  },
+  "assumptions": [
+    "2025 coefficients, regular cutoff 14",
+    "postseason bracket sensitivity unverified, neutral scenario 75",
+    "FAAB unknown neutral scenario 75",
+    "keeper bonus zero pending retention attribution; never penalty",
+    "observed starts override boundary exposure only",
+    "not legal alternate lineup"
+  ],
+  "exitWeeks": {
+    "2024-09-24": 3,
+    "2024-10-17": 7,
+    "2024-12-25": 17,
+    "2024-12-04": 14,
+    "2024-11-23": 12,
+    "2024-10-25": 8,
+    "2024-12-11": 15,
+    "2024-11-28": 13,
+    "2024-12-18": 16
+  },
+  "rows": [
+    {
+      "id": "1139340571111256064",
+      "manager": "Thommy",
+      "points": 10.5,
+      "starts": 2,
+      "playerWeeks": 2,
+      "utility": -0.6,
+      "production": 71.75,
+      "lineup": 75.77,
+      "regularSensitive": 0,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 73.19,
+      "grade": "C",
+      "assetRange": [
+        69.24,
+        74.5
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1139340571111256064",
+      "manager": "Kuhl",
+      "points": 93.8,
+      "starts": 8,
+      "playerWeeks": 13,
+      "utility": 30.4,
+      "production": 78.48,
+      "lineup": 87.82,
+      "regularSensitive": 1,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 81.25,
+      "grade": "B-",
+      "assetRange": [
+        77.3,
+        82.56
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1141777905656143872",
+      "manager": "JMid",
+      "points": 180.7,
+      "starts": 11,
+      "playerWeeks": 16,
+      "utility": 90.8,
+      "production": 85.41,
+      "lineup": 91.84,
+      "regularSensitive": 2,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 86.9,
+      "grade": "B",
+      "assetRange": [
+        82.95,
+        88.21
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1141777905656143872",
+      "manager": "Stew",
+      "points": 139.9,
+      "starts": 11,
+      "playerWeeks": 12,
+      "utility": 52.4,
+      "production": 75.4,
+      "lineup": 88.18,
+      "regularSensitive": 3,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 79.41,
+      "grade": "C+",
+      "assetRange": [
+        75.47,
+        80.73
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1140082401968836608",
+      "manager": "Stew",
+      "points": 132,
+      "starts": 10,
+      "playerWeeks": 13,
+      "utility": 71.4,
+      "production": 82.75,
+      "lineup": 95.1,
+      "regularSensitive": 3,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 86.24,
+      "grade": "B",
+      "assetRange": [
+        82.29,
+        87.56
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1140082401968836608",
+      "manager": "Stover",
+      "points": 95.7,
+      "starts": 8,
+      "playerWeeks": 13,
+      "utility": 50.9,
+      "production": 74.89,
+      "lineup": 91.81,
+      "regularSensitive": 1,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 80.24,
+      "grade": "B-",
+      "assetRange": [
+        76.29,
+        81.56
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1144362000575840256",
+      "manager": "Stilly",
+      "points": 371.2,
+      "starts": 29,
+      "playerWeeks": 33,
+      "utility": 174.8,
+      "production": 96.04,
+      "lineup": 92.45,
+      "regularSensitive": 6,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 93.8,
+      "grade": "A",
+      "assetRange": [
+        89.85,
+        95.11
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1144362000575840256",
+      "manager": "Thommy",
+      "points": 187.7,
+      "starts": 15,
+      "playerWeeks": 29,
+      "utility": 92.4,
+      "production": 68.7,
+      "lineup": 90.9,
+      "regularSensitive": 2,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 76.04,
+      "grade": "C",
+      "assetRange": [
+        72.09,
+        77.36
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1146947320588861440",
+      "manager": "Stilly",
+      "points": 106.1,
+      "starts": 7,
+      "playerWeeks": 10,
+      "utility": 45.4,
+      "production": 82.74,
+      "lineup": 92.76,
+      "regularSensitive": 2,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 85.5,
+      "grade": "B",
+      "assetRange": [
+        81.55,
+        86.81
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1146947320588861440",
+      "manager": "Thommy",
+      "points": 131.58,
+      "starts": 8,
+      "playerWeeks": 10,
+      "utility": 13.32,
+      "production": 70.95,
+      "lineup": 81.5,
+      "regularSensitive": 1,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 74.49,
+      "grade": "C",
+      "assetRange": [
+        70.55,
+        75.81
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1146946436173623296",
+      "manager": "Thommy",
+      "points": 21.6,
+      "starts": 2,
+      "playerWeeks": 12,
+      "utility": 9.7,
+      "production": 70.71,
+      "lineup": 89.01,
+      "regularSensitive": 0,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 76.71,
+      "grade": "C",
+      "assetRange": [
+        72.77,
+        78.03
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1146946436173623296",
+      "manager": "Stew",
+      "points": 38.8,
+      "starts": 6,
+      "playerWeeks": 10,
+      "utility": 5,
+      "production": 72.2,
+      "lineup": 78.6,
+      "regularSensitive": 1,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 74.37,
+      "grade": "C",
+      "assetRange": [
+        70.42,
+        75.69
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1152708228883660800",
+      "manager": "Thommy",
+      "points": 82.4,
+      "starts": 8,
+      "playerWeeks": 8,
+      "utility": 42.9,
+      "production": 72.47,
+      "lineup": 88.12,
+      "regularSensitive": 1,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 77.54,
+      "grade": "C+",
+      "assetRange": [
+        73.59,
+        78.86
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1152708228883660800",
+      "manager": "Tony",
+      "points": 200.1,
+      "starts": 14,
+      "playerWeeks": 22,
+      "utility": 93.5,
+      "production": 92.89,
+      "lineup": 94.46,
+      "regularSensitive": 3,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 92.44,
+      "grade": "A-",
+      "assetRange": [
+        88.5,
+        93.76
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1159892809005076480",
+      "manager": "Mitch",
+      "points": 4.4,
+      "starts": 1,
+      "playerWeeks": 3,
+      "utility": -3.9,
+      "production": 65.86,
+      "lineup": 63.76,
+      "regularSensitive": 0,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 65.68,
+      "grade": "D",
+      "assetRange": [
+        61.73,
+        67
+      ],
+      "officialGrade": null
+    },
+    {
+      "id": "1159892809005076480",
+      "manager": "Kuhl",
+      "points": 39.8,
+      "starts": 4,
+      "playerWeeks": 4,
+      "utility": 6.6,
+      "production": 80.22,
+      "lineup": 78.89,
+      "regularSensitive": 0,
+      "bracketSensitive": null,
+      "keeperBonus": 0,
+      "keeperStatus": "unverified optional",
+      "assetScore": null,
+      "score": 79.52,
+      "grade": "C+",
+      "assetRange": [
+        75.57,
+        80.84
+      ],
+      "officialGrade": null
+    }
+  ],
+  "officialGrades": 0
+}
