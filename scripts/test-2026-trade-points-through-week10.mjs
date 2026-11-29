@@ -1,3 +1,4 @@
+import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
 // Verify recovered 2026 source-backed scoring and preserve all historical values.
 // This reads only files; no network or writes.
 import assert from 'node:assert/strict';
@@ -25,7 +26,7 @@ if(data.filter(t=>t.year===2026).some(t=>t.scoring_through_week>10)){
   }
  }
  assert.equal(data.filter(t=>t.year!==2026).length,44);
- assert.deepEqual(JSON.parse(html.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/)[1]),data);
+ verifyMuseumProjection(data);
  console.log('W11 trade timing and publication parity PASS');
  process.exit(0);
 }
