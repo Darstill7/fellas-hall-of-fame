@@ -16,6 +16,7 @@ jobs:
       - run: node scripts/verify-locked-trade-receipts.mjs
       - run: node platform/build-fellas-facts.mjs --check
       - run: node platform/build-fellas-central-db.mjs
+      - run: node platform/export-fellas-trade-museum.mjs --check
       - name: Check deterministic logical database contents
         run: |
           node --input-type=module <<'JS' > /tmp/before.txt
