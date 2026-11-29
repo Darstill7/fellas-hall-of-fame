@@ -8,6 +8,15 @@ const ids={stilly:'Stilly',stew:'Stew',tom:'Thommy',stover:'Stover',birch:'Birch
 const problems=[];
 const check=(ok,message)=>{if(!ok)problems.push(message)};
 const name=id=>id==='Thommy'?'Tom':id;
+const access=read('assets/league-data.mjs');
+check(access.includes("careerCore:'career_core_generated.json'"),'Shared data hub must map generated career projection');
+check(access.includes("matchups:'unified_record_book_2016_2026.json'"),'Shared data hub must map canonical matchup ledger');
+for(const [file,keys] of [['assets/canonical-manager-record.js',['careerCore']],['assets/manager-weekly-game-log.js',['matchups','careerCore']]]){
+ const js=read(file);
+ check(js.includes('league-data.mjs'),file+' bypasses shared data hub');
+ for(const key of keys)check(js.includes("loadLeagueData('"+key+"')"),file+' missing central dataset '+key);
+ check(!js.includes('data/career_core_generated.json')&&!js.includes('data/unified_record_book_2016_2026.json'),file+' directly references physical dataset');
+}
 for(const [slug,id] of Object.entries(ids)){
  const m=canonical.find(x=>x.manager===id);
  check(!!m,'Missing canonical manager '+id);
