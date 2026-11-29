@@ -33,6 +33,7 @@ h1{font:700 clamp(40px,7vw,67px)/1.06 Georgia,serif;letter-spacing:-.035em;margi
 <p class="note"><strong>Historical 2026 keeper selections.</strong> The manager headings show original draft selections, not current owners. The next-round column is a conditional player cost reference, not a right held by the original manager. It does not mean the player has been selected for 2027. A Round 1 keeper remains a Round 1 keeper if eligible to be kept again. This page does not recommend who anyone should keep. Trade links show documented receiving-side appearances, not complete ownership or eligibility histories.</p>
 </main><footer>The Fellas · Keeper rounds only</footer>
 <script>
+const loadLeagueData=key=>import('../assets/league-data.mjs').then(m=>m.loadLeagueData(key));
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const managers=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
@@ -50,9 +51,9 @@ function render(){
  r.keepers.map(k=>'<div class="keeper"><div class="name">'+esc(k.name)+ownershipLabel(k,r.manager)+'<a class="keeper-trade-link" href="trade-museum.html?q='+encodeURIComponent(k.name)+'">Trade appearances →</a></div><div class="round"><strong>R'+k.round+'</strong><small>2026 round</small></div><div class="round"><strong>'+('R'+Math.max(1,k.round-1))+'</strong><small>2027 cost reference</small></div></div>').join('')+'</section>').join('');
 }
 Promise.all([
- fetch('../data/keeper_tracker_2026_v1.json',{cache:'no-store'}),
- fetch('../data/keeper_rules_commissioner_confirmed_2026_v1.json',{cache:'no-store'})
-]).then(async rs=>{for(const r of rs)if(!r.ok)throw Error('Keeper source unavailable');return Promise.all(rs.map(r=>r.json()))})
+ loadLeagueData('keeperTracker'),
+ loadLeagueData('keeperRules')
+])
  .then(([d,r])=>{
   if(r.confirmed?.keepersPerTeam!==2||r.confirmed?.maxConsecutiveKeeperYears!==3||r.confirmed?.annualKeeperRoundEscalation!==-1||r.confirmed?.firstKeeperRoundForFreeAgentOrWaiverAcquisition!==9||r.confirmed?.keeperTenureResetWhenPlayerTradedToNewManager!==true||r.confirmed?.keeperDraftRoundCostContinuesAcrossTrade!==true)throw Error('Keeper rules mismatch');
   records=(d.managers||[]).map(row=>({manager:row.manager,keepers:row.keepers.map(k=>({name:k.player,round:k.round2026}))})).sort((a,b)=>managers.indexOf(a.manager)-managers.indexOf(b.manager));
@@ -60,6 +61,6 @@ Promise.all([
   const choice=new URLSearchParams(location.search).get('manager');if(managers.includes(choice))$('manager').value=choice;
   $('status').textContent='';render();
  }).catch(err=>{console.error(err);$('status').textContent='Keeper rounds are currently unavailable.'});
-fetch('../data/keeper_ownership_snapshot_2026_v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('snapshot unavailable');return r.json()}).then(d=>{if(d.schema!=='fellas-keeper-ownership-snapshot-v1'||d.rows?.length!==20||d.providerSnapshot?.rostersChecked!==10)throw Error('invalid snapshot');ownership=d;$('ownershipNotice').textContent='Historical selections below · roster ownership observed '+d.observedOn+' · not live ownership or confirmed 2027 eligibility.';render()}).catch(()=>{$('ownershipNotice').textContent='Historical selections only. Current ownership snapshot unavailable.'});
+loadLeagueData('keeperOwnership').then(d=>{if(d.schema!=='fellas-keeper-ownership-snapshot-v1'||d.rows?.length!==20||d.providerSnapshot?.rostersChecked!==10)throw Error('invalid snapshot');ownership=d;$('ownershipNotice').textContent='Historical selections below · roster ownership observed '+d.observedOn+' · not live ownership or confirmed 2027 eligibility.';render()}).catch(()=>{$('ownershipNotice').textContent='Historical selections only. Current ownership snapshot unavailable.'});
 $('manager').addEventListener('change',()=>{render();const q=$('manager').value==='all'?'':'?manager='+encodeURIComponent($('manager').value);history.replaceState(null,'',location.pathname+q)});
 </script></body></html>
