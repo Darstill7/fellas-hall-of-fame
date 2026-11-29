@@ -1,12 +1,11 @@
 (()=>{'use strict';
-const scriptURL=document.currentScript.src;const loadJson=url=>import(new URL('manager-mobile-v47.mjs',scriptURL).href).then(m=>m.sharedProfileJson(url));const targets=[...document.querySelectorAll('[data-canonical-manager-record]')];
+const scriptURL=document.currentScript.src;const loadLeagueData=key=>import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadLeagueData(key));const targets=[...document.querySelectorAll('[data-canonical-manager-record]')];
 if(!targets.length)return;
-const prefix=targets[0].dataset.canonicalRoot||'../';
-loadJson(prefix+'data/fellas-central-career-v1.json')
+loadLeagueData('careerCore')
 .then(data=>{
  for(const node of targets){
   const id=node.dataset.canonicalManagerRecord==='Tom'?'Thommy':node.dataset.canonicalManagerRecord;
-  const m=data.core.managers[id];
+  const m=data.managers[id];
   if(!m){node.dataset.canonicalUpdated='missing';continue}
   node.textContent=m.w+'–'+m.l+(m.t?'–'+m.t:'');
   node.dataset.canonicalUpdated='yes';
