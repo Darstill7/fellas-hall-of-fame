@@ -19,6 +19,7 @@ jobs:
       - run: node platform/export-fellas-trade-museum.mjs --check
       - run: node platform/export-fellas-matchups.mjs --check
       - run: node platform/export-fellas-career.mjs --check
+      - run: node platform/export-fellas-season-guide.mjs --check
       - run: node --check assets/fellas-matchup-source.mjs
       - run: node --check assets/record-streaks-page.mjs
       - run: node --check assets/opponent-average-record.mjs
