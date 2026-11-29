@@ -138,7 +138,7 @@ export async function mountRecordOwnership(){
  try{
   const responses=await Promise.all([
    fetch('../data/fellas-central-career-v1.json'),
-   fetch('../data/season_guide.json'),
+   fetch('../data/fellas-central-season-guide-v1.json'),
    fetch('../data/verified_espn_playoff_brackets_2016_2019.json'),
    fetch('../data/verified_sleeper_playoff_brackets_2020_2025.json'),
    fetch('../data/fellas_final_placements_2020_2025.json'),
