@@ -14,6 +14,7 @@ export function weightedGrade(components, blockers=[], keeperBonus=0) {
  return {score:missing.length||blockers.length?null:round(Math.min(100,earned+keeperBonus)),baseScore:missing.length||blockers.length?null:round(earned),keeperBonus,possibleRange:[round(Math.min(100,earned+keeperBonus)),round(Math.min(100,earned+unknownWeight+keeperBonus))],missing,blockers,officialGrade:null};
 }
 const input=JSON.parse(fs.readFileSync('data-integrity/trade-grading-v2/2025-research-input.json','utf8'));
+const ownership=JSON.parse(fs.readFileSync('data-integrity/trade-grading-v2/2025-ownership-input.json','utf8'));
 const archive=JSON.parse(fs.readFileSync('data/player_starts_2025.json','utf8'));
 const b=baseline(archive.weeks,2025);
 const pos=new Map();
@@ -72,6 +73,25 @@ const rosterByManager={Stilly:1,JMid:2,Thommy:3,Stew:4,Kuhl:9,Stover:8,Birch:10}
 export function keeperExtra(picks) {
  return Math.min(maxKeeperBonus, picks.filter(p=>p.isKeeper===true).length*2);
 }
+// Observed starter-use proxy, not medical availability. Exit week excluded unless
+// a source-observed start establishes exposure. Incoming transaction week included
+// only when observed; strict subsequent weeks form the denominator otherwise.
+const exitWeek={'2025-11-13':11,'2025-11-12':11,'2025-10-16':7,'2025-12-10':15};
+export function exposure(spells,rows,startWeek) {
+ let playerWeeks=0;
+ for(const p of spells){
+   const end=p.end?exitWeek[p.end.date]:15;
+   if(end===undefined)throw Error('unmapped exit date '+p.end.date);
+   const observed=new Set(rows.filter(r=>r.id===String(p.playerId)).map(r=>r.week));
+   for(let w=startWeek;w<=14;w++)if((w>startWeek&&w<end)||observed.has(w))playerWeeks++;
+ }
+ return {playerWeeks,starts:rows.length,usage:playerWeeks?rows.length/playerWeeks:null};
+}
+export function letter(score){
+ if(score===null)return null;
+ for(const [cut,grade] of [[97,'A+'],[93,'A'],[90,'A-'],[87,'B+'],[83,'B'],[80,'B-'],[77,'C+'],[73,'C'],[70,'C-'],[67,'D+'],[63,'D'],[60,'D-']])if(score>=cut)return grade;
+ return 'F';
+}
 const txWeek={'1273856224776962053':2,'1276326233327570944':3,'1276373761972527104':3,'1276026193660899328':3,'1274473433362604032':3,'1294724519813988352':11,'1294402688213057536':11,'1294424036499025920':11};
 for(const [idx,t] of report.entries()){
  const window=15-txWeek[t.id];
@@ -90,21 +110,47 @@ for(const [idx,t] of report.entries()){
   const bracket=cases.filter(c=>['quarterfinal','semifinal','final','championship'].includes(c.stage)).length;
   // Sensitivity counts are descriptive only, not wins caused or lineup improvement.
   // Midpoint assumes neutral missing components for illustration, never certification.
-  const productionMid=productionKnown+12.5;
+  const evidence=input.matched.find(x=>x.id===t.id);
+  const observed=evidence.weeks.filter(w=>w.week<=14).flatMap(w=>w.sides.filter(x=>x.manager===s.manager).flatMap(x=>x.assets.map(a=>({...a,week:w.week,id:String(a.id)}))));
+  const spells=ownership.spells.filter(x=>x.trade===t.id&&String(x.roster)===String(rosterByManager[s.manager]));
+  assert.ok(spells.length);
+  assert.ok(observed.every(a=>spells.some(p=>String(p.playerId)===a.id)));
+  const e=exposure(spells,observed,txWeek[t.id]);
+  assert.ok(e.usage===null||e.usage<=1);
+  const usageScore=e.usage===null?null:clamp(50+50*e.usage);
+  const ownershipScore=e.playerWeeks?clamp(65+5*s.starterQuartileSurplus/e.playerWeeks):null;
+  const productionComplete=productionKnown+.15*(usageScore??50)+.10*(ownershipScore??50);
+  // Observable positional starter improvement proxy: acquired player versus
+  // contemporaneous lower-quartile starter. Not a legal alternate lineup.
+  const starterProxy=clamp(75+4*(s.starts?s.starterQuartileSurplus/s.starts:0));
+  // Positional fit proxy: observed fraction of acquired starts exceeding baseline.
+  const positive=observed.filter(a=>{const v=b[a.week]?.[pos.get(a.id)]?.points;return Number.isFinite(v)&&a.points>v;}).length;
+  const fitProxy=s.starts?clamp(50+50*positive/s.starts):50;
+  // Depth proxy measures distinct acquired players actually used, not bench depth.
+  const used=new Set(observed.map(a=>a.id)).size;
+  const depthProxy=clamp(50+50*used/spells.length);
+  const productionMid=productionComplete;
+  s.exposureCalibration={...e,usageScore,ownershipScore,status:'OBSERVED_USAGE_NOT_HEALTH_OR_KICKOFF_ELIGIBILITY'};
+  s.rosterProxy={starterProxy,fitProxy,depthProxy,positiveStarts:positive,distinctUsed:used,acquiredPlayers:spells.length,status:'OBSERVED_STARTER_PROXY_NOT_COUNTERFACTUAL'};
   const competitive=competitiveProxy(cases,window);
   const ids=keeperAttribution[t.id]?.[s.manager]??[];
   const keeperPicks=input.keeperPicks.filter(p=>ids.includes(String(p.playerId))&&String(p.selectionTeamId)===String(rosterByManager[s.manager]));
   assert.equal(keeperPicks.length,ids.length);
   const bonus=keeperExtra(keeperPicks);
-  const illustrativeBase=round((60*productionMid+30*competitive.lineupIllustration+5*75)/95);
+  const lineupProxy=competitive.lineupKnown+.40*starterProxy+.25*fitProxy+.05*depthProxy;
+  const illustrativeBase=round((60*productionMid+30*lineupProxy+5*75)/95);
   const illustrative=round(Math.min(100,illustrativeBase+bonus));
   s.keeperCalibration={bonus,confirmedPicks:keeperPicks.map(p=>({id:p.playerId,name:p.playerName,round:p.round})),status:'CANDIDATE_RETENTION_BONUS_NOT_NET_DRAFT_SURPLUS',unverifiedEligibilityDoesNotPenalize:true};
   s.weighted=weightedGrade({},s.weighted.blockers,bonus);
-  s.lineupCalibration={...competitive,unknownComponents:{starterImprovement:40,positionalFit:25,depth:5},status:'EXPERIMENTAL_SENSITIVITY_NOT_LEGAL_LINEUP_GAIN'};
-  s.calibration={window,differential:round(differential),surplusPerWeek:round(rate),netScore:round(netScore),rateScore:round(rateScore),productionRange,regularSensitiveGames:regular,championshipBracketSensitiveGames:bracket,illustrativeBaseScore:illustrativeBase,illustrativeScore:illustrative,fullScoreRange:[round(Math.min(100,(60*productionKnown+30*competitive.lineupRange[0])/95+bonus)),round(Math.min(100,(60*(productionKnown+25)+30*competitive.lineupRange[1]+500)/95+bonus))],assumptions:['75 neutral net anchor; 65 zero-return rate anchor; 3 points per surplus point/week','Missing production subcomponents assumed 50 only in illustration','Missing lineup subcomponents and other assets assumed 75 only in illustration; keeper retention is optional extra credit; observed sensitivity scores use experimental neutral anchors','Three-team peer average is exploratory, not bilateral opportunity cost']};
+  s.lineupCalibration={...competitive,lineupProxy:round(lineupProxy),unknownComponents:{starterImprovement:40,positionalFit:25,depth:5},status:'EXPERIMENTAL_SENSITIVITY_NOT_LEGAL_LINEUP_GAIN'};
+  s.calibration={window,differential:round(differential),surplusPerWeek:round(rate),netScore:round(netScore),rateScore:round(rateScore),productionRange,regularSensitiveGames:regular,championshipBracketSensitiveGames:bracket,illustrativeBaseScore:illustrativeBase,illustrativeScore:illustrative,illustrativeLetter:letter(illustrative),productionProxy:round(productionComplete),otherAssetScore:null,otherAssetIllustration:75,fullScoreRange:[round(Math.min(100,(60*productionKnown+30*competitive.lineupRange[0])/95+bonus)),round(Math.min(100,(60*(productionKnown+25)+30*competitive.lineupRange[1]+500)/95+bonus))],assumptions:['75 neutral net anchor; 65 zero-return rate anchor; 3 points per surplus point/week','Usage and ownership are observed starter proxies, not health or eligibility','Lineup uses starter proxies rather than legal alternatives; other assets assumed 75 only in illustration; keeper retention is optional extra credit','Three-team peer average is exploratory, not bilateral opportunity cost']};
  }
 }
 assert.equal(report.length,8);
+assert.equal(letter(97),'A+');assert.equal(letter(59),'F');assert.equal(letter(null),null);
+assert.equal(exposure([{playerId:'a',end:null}],[{week:11,id:'a'}],11).playerWeeks,4);
+assert.equal(exposure([{playerId:'a',end:{date:'2025-11-12'}}],[{week:10,id:'a'}],3).playerWeeks,7);
+assert.equal(report.flatMap(t=>t.sides).filter(s=>Number.isFinite(s.calibration.productionProxy)&&Number.isFinite(s.lineupCalibration.lineupProxy)).length,17);
 assert.equal(report.flatMap(t=>t.sides).reduce((n,s)=>n+s.lineupCalibration.regularCount,0),17);
 assert.equal(report.flatMap(t=>t.sides).reduce((n,s)=>n+s.lineupCalibration.bracketCount,0),1);
 assert.equal(report.flatMap(t=>t.sides).reduce((n,s)=>n+s.lineupCalibration.excludedConsolation,0),4);
