@@ -7,7 +7,12 @@ const games=db.prepare('SELECT payload FROM matchup').all().map(r=>JSON.parse(r.
 db.close();
 const doc=project(games);
 assert.equal(new Set(doc.games.map(g=>g.id)).size,doc.games.length);
-assert.equal(doc.games.length,819);
+const approved=JSON.parse(fs.readFileSync('data/unified_record_book_2016_2026.json','utf8'));
+assert.equal(doc.games.length,approved.games.length,'Central export must retain every approved matchup');
+const current=doc.games.filter(g=>g.year===2026&&g.stage==='regular');
+const week=Math.max(...current.map(g=>g.week));
+assert(week>=1&&week<=14);
+for(let w=1;w<=week;w++)assert.equal(current.filter(g=>g.week===w).length,5,'Incomplete current week '+w);
 for(const year of [2020,2021])assert.equal(doc.games.filter(g=>g.year===year&&g.stage==='regular').length,65);
 const out=JSON.stringify(doc)+'\n';
 const target='data/fellas-central-matchups-v1.json';
