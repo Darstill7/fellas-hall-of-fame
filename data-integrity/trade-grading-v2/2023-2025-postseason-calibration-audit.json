@@ -4,7 +4,8 @@
     "data-integrity/trade-grading-v2/2023-research-input.json": "07a316f341b4bd2d3ac94977872f04ae3432e5df",
     "data-integrity/trade-grading-v2/2025-research-input.json": "8d2e9f4cac0cc7e2a79f7122553fd5c1dad1f935",
     "data/postseason_winners_bracket_record_receipts_2016_2025_v1.json": "c4d67671e87cdbad6b277ec42bf38d466a2b28c6",
-    "data-integrity/trade-grading-v2/2025-ownership-input.json": "395f1b4714d32972eaa3e11c6110340aaff932ae"
+    "data-integrity/trade-grading-v2/2025-ownership-input.json": "395f1b4714d32972eaa3e11c6110340aaff932ae",
+    "data/championship_player_boxscores_2020_2025_v1.json": "a153a7f8e6125bd303dbac6949a5e0be8b8a06e5"
   },
   "limitations": [
     "Paired plus explicit unpaired postseason starts only; discrepancies retained rather than imputed. Missing starts cannot be counted as zero.",
@@ -16,10 +17,10 @@
       "summary": {
         "trades": 8,
         "sides": 17,
-        "uniqueStarts": 57,
-        "reconciledSides": 12,
-        "observedBracketPoints": 197.28,
-        "observedOutsidePoints": 561.9,
+        "uniqueStarts": 59,
+        "reconciledSides": 14,
+        "observedBracketPoints": 209.78,
+        "observedOutsidePoints": 587.7,
         "sensitiveSideWeeks": 1
       },
       "issues": [
@@ -31,25 +32,11 @@
           "delta": 16.7
         },
         {
-          "trade": "1028057686711058432",
-          "manager": "Stilly",
-          "observed": 55,
-          "expected": 67.5,
-          "delta": 12.5
-        },
-        {
           "trade": "1031251467312775168",
           "manager": "Stew",
           "observed": 60.2,
           "expected": 62.5,
           "delta": 2.3
-        },
-        {
-          "trade": "1031251467312775168",
-          "manager": "Tony",
-          "observed": 12.5,
-          "expected": 38.3,
-          "delta": 25.8
         },
         {
           "trade": "1031121022772555776",
@@ -530,12 +517,26 @@
                   "source": "matched"
                 }
               ]
+            },
+            {
+              "week": 17,
+              "round": "final",
+              "margin": 14.78,
+              "points": 12.5,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "5892",
+                  "points": 12.5,
+                  "source": "championship starter boxscore"
+                }
+              ]
             }
           ],
-          "observedTotal": 55,
+          "observedTotal": 67.5,
           "expectedTotal": 67.5,
-          "reconciled": false,
-          "bracketPoints": 55,
+          "reconciled": true,
+          "bracketPoints": 67.5,
           "outsideBracketPoints": 0,
           "sensitiveWins": [],
           "officialGrade": null
@@ -732,6 +733,20 @@
           "manager": "Tony",
           "weeks": [
             {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 7.9,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "7543",
+                  "points": 7.9,
+                  "source": "unpaired"
+                }
+              ]
+            },
+            {
               "week": 16,
               "round": "semifinal",
               "margin": -33.08,
@@ -746,25 +761,25 @@
               ]
             },
             {
-              "week": 15,
+              "week": 17,
               "round": "outside_verified_title_bracket",
               "margin": null,
-              "points": 7.9,
+              "points": 25.8,
               "starts": [
                 {
-                  "week": 15,
+                  "week": 17,
                   "id": "7543",
-                  "points": 7.9,
-                  "source": "unpaired"
+                  "points": 25.8,
+                  "source": "archived conditional championship research actual lineup"
                 }
               ]
             }
           ],
-          "observedTotal": 12.5,
+          "observedTotal": 38.3,
           "expectedTotal": 38.3,
-          "reconciled": false,
+          "reconciled": true,
           "bracketPoints": 4.6,
-          "outsideBracketPoints": 7.9,
+          "outsideBracketPoints": 33.7,
           "sensitiveWins": [],
           "officialGrade": null
         },
@@ -1661,5 +1676,67 @@
         }
       ]
     }
-  ]
+  ],
+  "recovery": {
+    "sourceCommit": "20fc29a5b85bf49ff02aae3af748a339cda76abd",
+    "updates": [
+      {
+        "trade": "1028057686711058432",
+        "manager": "Stilly",
+        "week": 17,
+        "id": "5892",
+        "points": 12.5,
+        "round": "final",
+        "margin": 14.78,
+        "source": "championship starter boxscore",
+        "title": true
+      },
+      {
+        "trade": "1031251467312775168",
+        "manager": "Tony",
+        "week": 17,
+        "id": "7543",
+        "points": 25.8,
+        "round": "outside_verified_title_bracket",
+        "margin": null,
+        "source": "archived conditional championship research actual lineup",
+        "title": false
+      }
+    ],
+    "remaining": [
+      {
+        "trade": "1023059879336013824",
+        "manager": "Stilly",
+        "observed": 57.68,
+        "expected": 74.38,
+        "delta": 16.7,
+        "year": 2023
+      },
+      {
+        "trade": "1031251467312775168",
+        "manager": "Stew",
+        "observed": 60.2,
+        "expected": 62.5,
+        "delta": 2.3,
+        "year": 2023
+      },
+      {
+        "trade": "1031121022772555776",
+        "manager": "Mitch",
+        "observed": 35,
+        "expected": 43.4,
+        "delta": 8.4,
+        "year": 2023
+      },
+      {
+        "trade": "1294402688213057536",
+        "manager": "Thommy",
+        "observed": 25.1,
+        "expected": 34.4,
+        "delta": 9.3,
+        "year": 2025
+      }
+    ],
+    "remainingPoints": 36.7
+  }
 }
