@@ -228,7 +228,7 @@ assert(analyticsRenderer.includes('data/unified_record_book_2016_2026.json'),'Ma
 assert(!analyticsRenderer.includes('manager_rivalry_analytics_v1.json'),'Manager rivalry analytics still load legacy snapshot');
 assert(!analyticsRenderer.includes('Week 6'),'Manager rivalry analytics retains stale coverage');
 const rivalryRenderer=read('assets/rivalry-archive-v3.js');
-assert(rivalryRenderer.includes("data/unified_record_book_2016_2026.json"),'Rivalry cards and pair pages must load game ledger');
+assert(rivalryRenderer.includes("fellas-matchup-source.mjs"),'Rivalry cards and pair pages must load game ledger');
 assert(!rivalryRenderer.includes("data/all_rivalry_matchups_v3.json"),'Rivalry renderer still uses legacy archive');
 assert(!rivalryRenderer.includes('2026 Weeks 1–6'),'Rivalry renderer uses outdated Week 6 coverage');
 for(const path of ['rivalries/stilly-vs-tony.html','rivalries/stilly-vs-tony/index.html','analytics/rivalries.html']){
