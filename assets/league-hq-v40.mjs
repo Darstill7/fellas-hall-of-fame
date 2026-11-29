@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 // League HQ briefing: interpret verified completed games, never replace Sleeper.
 import {fellasLeague,normalizeManager,managerSlug} from './league-config.mjs';
 import {managerArchivePortfolio} from './record-book-v30.mjs';
@@ -66,7 +67,7 @@ export function buildRecentForm(d,name,limit=5){
 }
 let legacyPromise;
 function loadLegacy(){
- if(!legacyPromise){const get=async file=>{try{const r=await fetch(new URL('../data/'+file,import.meta.url));return r.ok?await r.json():null}catch{return null}};legacyPromise=Promise.all([get('fellas_final_placements_2016_2025_verified.json'),get('expanded_records_verified_v1.json')])}
+ if(!legacyPromise){const get=key=>loadLeagueData(key).catch(()=>null);legacyPromise=Promise.all([get('finalPlacements'),get('expandedRecords')])}
  return legacyPromise;
 }
 export function renderFranchiseIntelligence(card,p,d){
