@@ -24,25 +24,30 @@ h1{font:700 clamp(40px,7vw,67px)/1.06 Georgia,serif;letter-spacing:-.035em;margi
 </style></head>
 <body><a class="skip" href="#main">Skip to keeper tracker</a>
 <header><nav aria-label="Site navigation"><a class="brand" href="../index.html">THE FELLAS</a><div class="navlinks"><a href="../hall/">Hall of Fame</a><a href="draft-legends.html">Draft Legends</a><a href="trade-museum.html">Trade Museum</a><a href="../managers/">Managers</a></div></nav></header>
-<main id="main"><div class="eyebrow">The Fellas · Keeper reference</div><h1>Keeper Tracker.</h1>
+<main id="main"><div class="eyebrow">The Fellas · Keeper reference</div><h1>Keeper Tracker.</h1><p id="ownershipNotice" class="rules">Historical 2026 selections, not current rosters. Loading dated ownership evidence…</p>
 <p class="lede">Who was kept, what round it cost, and the round it would cost to keep that player again. Explore each player’s documented trade appearances without assuming current ownership.</p>
 <p class="rules"><strong>League rules:</strong> Two keepers per team. Each additional keeper year costs one round earlier, stopping at Round 1. Up to three consecutive years per manager. Waiver/free-agent pickups start at Round 9. A trade resets the new manager's three-year allowance, <strong>not</strong> the player's draft-round cost.</p>
 <div class="filters"><label for="manager">Manager</label><select id="manager"><option value="all">All managers</option></select></div>
 <p class="summary" id="summary"></p><div class="status" id="status" role="status" aria-live="polite">Loading keeper rounds…</div>
 <div class="cards" id="cards"></div>
-<p class="note"><strong>2026 keeper selections.</strong> The next-round column is the cost if retained again in 2027, subject to eligibility and the three-year limit. It does not mean the player has been selected for 2027. A Round 1 keeper remains a Round 1 keeper if eligible to be kept again. This page does not recommend who anyone should keep. Trade links show documented receiving-side appearances, not complete ownership or eligibility histories.</p>
+<p class="note"><strong>Historical 2026 keeper selections.</strong> The manager headings show original draft selections, not current owners. The next-round column is a conditional player cost reference, not a right held by the original manager. It does not mean the player has been selected for 2027. A Round 1 keeper remains a Round 1 keeper if eligible to be kept again. This page does not recommend who anyone should keep. Trade links show documented receiving-side appearances, not complete ownership or eligibility histories.</p>
 </main><footer>The Fellas · Keeper rounds only</footer>
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const managers=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
 $('manager').insertAdjacentHTML('beforeend',managers.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join(''));
-let records=[];
+let records=[],ownership=null;
+function ownershipLabel(k,manager){
+ const row=ownership?.rows.find(x=>x.player===k.name&&x.originalKeeperManager===manager);
+ if(!row)return '<small style="display:block;font-weight:400;color:var(--muted)">Current ownership not verified</small>';
+ return '<small style="display:block;font-weight:400;color:var(--muted)">'+esc(row.rosterManagerAtSnapshot===manager?'Roster snapshot: still with '+manager:'Roster snapshot: now with '+row.rosterManagerAtSnapshot)+' · '+esc(ownership.observedOn)+'</small>';
+}
 function render(){
  const selected=$('manager').value,rows=records.filter(r=>selected==='all'||r.manager===selected);
  $('summary').textContent=rows.length+' manager'+(rows.length===1?'':'s')+' · '+rows.reduce((n,r)=>n+r.keepers.length,0)+' keeper selections';
  $('cards').innerHTML=rows.map(r=>'<section class="card"><h2>'+esc(r.manager)+'</h2>'+
- r.keepers.map(k=>'<div class="keeper"><div class="name">'+esc(k.name)+'<a class="keeper-trade-link" href="trade-museum.html?q='+encodeURIComponent(k.name)+'">Trade appearances →</a></div><div class="round"><strong>R'+k.round+'</strong><small>2026 round</small></div><div class="round"><strong>'+('R'+Math.max(1,k.round-1))+'</strong><small>2027 if kept</small></div></div>').join('')+'</section>').join('');
+ r.keepers.map(k=>'<div class="keeper"><div class="name">'+esc(k.name)+ownershipLabel(k,r.manager)+'<a class="keeper-trade-link" href="trade-museum.html?q='+encodeURIComponent(k.name)+'">Trade appearances →</a></div><div class="round"><strong>R'+k.round+'</strong><small>2026 round</small></div><div class="round"><strong>'+('R'+Math.max(1,k.round-1))+'</strong><small>2027 cost reference</small></div></div>').join('')+'</section>').join('');
 }
 Promise.all([
  fetch('../data/keeper_tracker_2026_v1.json',{cache:'no-store'}),
@@ -55,5 +60,6 @@ Promise.all([
   const choice=new URLSearchParams(location.search).get('manager');if(managers.includes(choice))$('manager').value=choice;
   $('status').textContent='';render();
  }).catch(err=>{console.error(err);$('status').textContent='Keeper rounds are currently unavailable.'});
+fetch('../data/keeper_ownership_snapshot_2026_v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('snapshot unavailable');return r.json()}).then(d=>{if(d.schema!=='fellas-keeper-ownership-snapshot-v1'||d.rows?.length!==20||d.providerSnapshot?.rostersChecked!==10)throw Error('invalid snapshot');ownership=d;$('ownershipNotice').textContent='Historical selections below · roster ownership observed '+d.observedOn+' · not live ownership or confirmed 2027 eligibility.';render()}).catch(()=>{$('ownershipNotice').textContent='Historical selections only. Current ownership snapshot unavailable.'});
 $('manager').addEventListener('change',()=>{render();const q=$('manager').value==='all'?'':'?manager='+encodeURIComponent($('manager').value);history.replaceState(null,'',location.pathname+q)});
 </script></body></html>
