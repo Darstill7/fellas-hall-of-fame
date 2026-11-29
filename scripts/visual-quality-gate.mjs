@@ -998,8 +998,12 @@ try{
         if(await page.locator('#cards .card').count()!==1||await page.locator('#cards .keeper').count()!==2)
          throw Error('Manager filter should display two keepers');
         const text=await page.locator('#cards').innerText();
-        if(!text.includes('2026 round')||!text.includes('2027 if kept'))
-         throw Error('Keeper Tracker must present only keeper cost columns');
+        if(!text.includes('2026 round')||!text.includes('2027 cost reference'))
+         throw Error('Keeper Tracker must distinguish historical cost and conditional future cost');
+        await page.waitForFunction(()=>document.querySelector('#ownershipNotice')?.textContent.includes('roster ownership observed'),null,{timeout:12000});
+        const keeperSnapshot=await page.locator('#cards .keeper').filter({hasText:'Amon-Ra St. Brown'}).innerText();
+        if(!keeperSnapshot.includes('now with Birch')||!keeperSnapshot.includes('2026-11-29'))
+         throw Error('Historical Stilly keeper must show verified Birch ownership at dated snapshot');
         if(/starter points|observed value|peer surplus|decision grade/i.test(text))
          throw Error('Keeper Tracker must not expose keeper performance analysis');
         if(!text.includes('Amon-Ra St. Brown')||!text.includes('R1'))
