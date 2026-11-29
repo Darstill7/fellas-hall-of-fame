@@ -1,0 +1,733 @@
+{
+  "status": "PACKAGE_DIRECTION_RESEARCH_NOT_CERTIFIED",
+  "sourceCommit": "a81f9cc6a0f3bc22ef3e4da588ef8fca0e1b4da4",
+  "sources": {
+    "data-integrity/trade-grading-v2/2023-research-input.json": "07a316f341b4bd2d3ac94977872f04ae3432e5df",
+    "data-integrity/trade-grading-v2/2024-research-input.json": "70a2799ed34495a81f963266951757946f30ef3f",
+    "data-integrity/trade-grading-v2/2025-research-input.json": "8d2e9f4cac0cc7e2a79f7122553fd5c1dad1f935",
+    "data-integrity/trade-grading-v2/2026-research-input.json": "44714ef70de51c05ef37261bdd6de4ddb34704b0",
+    "data/trade_museum_stage66.json": "742755056566510cd4dd988a1eefcd7288d4f4cd"
+  },
+  "summary": {
+    "trades": 37,
+    "sides": 76,
+    "bilateralTrades": 35,
+    "explicitThreeParty": 1,
+    "unresolvedThreeParty": 1
+  },
+  "limitations": [
+    "Bilateral outgoing inferred from counterparty incoming archive; missing non-player assets cannot be ruled out. Three-party outgoing requires explicit source rather than averaging peers. Archive labels are not independently confirmed provider receipts.",
+    "2023 $49 FAAB received by Thommy from Stew; budget unresolved. 2026 $2 received by Stew from Mitch; budget not independently sourced in calibration. No asset valuation changed.",
+    "2023 transferred draft picks were voided per commissioner evidence, no realized value attributed. No changes to grades."
+  ],
+  "rows": [
+    {
+      "year": 2023,
+      "id": "1012571602774532096",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "CeeDee Lamb + Travis Etienne Jr.",
+          "outgoing": "James Conner + De'Von Achane + Puka Nacua",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "James Conner + De'Von Achane + Puka Nacua",
+          "outgoing": "CeeDee Lamb + Travis Etienne Jr.",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1018289561511682048",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Tony Pollard + Jaxon Smith-Njigba",
+          "outgoing": "CeeDee Lamb + Kenny Gainwell",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Birch",
+          "incoming": "CeeDee Lamb + Kenny Gainwell",
+          "outgoing": "Tony Pollard + Jaxon Smith-Njigba",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1023059879336013824",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "Mike Evans + Derrick Henry",
+          "outgoing": "Cooper Kupp",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Tony",
+          "incoming": "Cooper Kupp",
+          "outgoing": "Mike Evans + Derrick Henry",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1028065885325508608",
+      "sides": [
+        {
+          "manager": "Evans",
+          "incoming": "Joe Mixon",
+          "outgoing": "Jordan Addison",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stew",
+          "incoming": "Jordan Addison",
+          "outgoing": "Joe Mixon",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1028057686711058432",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": [
+            "Courtland Sutton",
+            "David Montgomery",
+            "Jaylen Waddle"
+          ],
+          "outgoing": [
+            "DeAndre Hopkins",
+            "Gus Edwards",
+            "Josh Jacobs"
+          ],
+          "source": "explicit three-party inventory"
+        },
+        {
+          "manager": "Thommy",
+          "incoming": [
+            "Davante Adams",
+            "Gus Edwards",
+            "Tony Pollard",
+            "2024 round 5 original roster 4",
+            "49 FAAB"
+          ],
+          "outgoing": [
+            "Amari Cooper",
+            "David Montgomery",
+            "Jaylen Waddle",
+            "2024 round 3 original roster 3"
+          ],
+          "source": "explicit three-party inventory"
+        },
+        {
+          "manager": "Stew",
+          "incoming": [
+            "DeAndre Hopkins",
+            "Amari Cooper",
+            "Josh Jacobs",
+            "2024 round 3 original roster 3"
+          ],
+          "outgoing": [
+            "Davante Adams",
+            "Courtland Sutton",
+            "Tony Pollard",
+            "2024 round 5 original roster 4",
+            "49 FAAB"
+          ],
+          "source": "explicit three-party inventory"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1031251467312775168",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Breece Hall",
+          "outgoing": "Amari Cooper + Travis Etienne Jr.",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Tony",
+          "incoming": "Amari Cooper + Travis Etienne Jr.",
+          "outgoing": "Breece Hall",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1031121022772555776",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Gabe Davis",
+          "outgoing": "Justin Jefferson + Josh Jacobs",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Mitch",
+          "incoming": "Justin Jefferson + Josh Jacobs",
+          "outgoing": "Gabe Davis",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1038099277249245184",
+      "sides": [
+        {
+          "manager": "Evans",
+          "incoming": "Ja'Marr Chase",
+          "outgoing": "Tyler Lockett",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "Tyler Lockett",
+          "outgoing": "Ja'Marr Chase",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1139340571111256064",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "incoming": "Tank Dell",
+          "outgoing": "J.K. Dobbins",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "J.K. Dobbins",
+          "outgoing": "Tank Dell",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1141777905656143872",
+      "sides": [
+        {
+          "manager": "JMid",
+          "incoming": "Calvin Ridley + Kyren Williams",
+          "outgoing": "James Cook III",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stew",
+          "incoming": "James Cook III",
+          "outgoing": "Calvin Ridley + Kyren Williams",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1140082401968836608",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Malik Nabers",
+          "outgoing": "Davante Adams",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stover",
+          "incoming": "Davante Adams",
+          "outgoing": "Malik Nabers",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1144362000575840256",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "Terry McLaurin + De'Von Achane + Tank Dell",
+          "outgoing": "Christian McCaffrey + Diontae Johnson + Tee Higgins",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Thommy",
+          "incoming": "Christian McCaffrey + Diontae Johnson + Tee Higgins",
+          "outgoing": "Terry McLaurin + De'Von Achane + Tank Dell",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1146947320588861440",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "Chase Brown",
+          "outgoing": "Jordan Love",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Thommy",
+          "incoming": "Jordan Love",
+          "outgoing": "Chase Brown",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1146946436173623296",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "incoming": "Mark Andrews + Rico Dowdle",
+          "outgoing": "Amari Cooper",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stew",
+          "incoming": "Amari Cooper",
+          "outgoing": "Mark Andrews + Rico Dowdle",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1152708228883660800",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "incoming": "Travis Kelce + Brandon Aiyuk",
+          "outgoing": "Cooper Kupp + Kareem Hunt + Rico Dowdle",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Tony",
+          "incoming": "Cooper Kupp + Kareem Hunt + Rico Dowdle",
+          "outgoing": "Travis Kelce + Brandon Aiyuk",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1159892809005076480",
+      "sides": [
+        {
+          "manager": "Mitch",
+          "incoming": "Raheem Mostert",
+          "outgoing": "Nick Chubb",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "Nick Chubb",
+          "outgoing": "Raheem Mostert",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1273856224776962053",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Derrick Henry",
+          "outgoing": "Nico Collins",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "Nico Collins",
+          "outgoing": "Derrick Henry",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276326233327570944",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "incoming": "Jordan Addison",
+          "outgoing": "Mike Evans",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stover",
+          "incoming": "Mike Evans",
+          "outgoing": "Jordan Addison",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276373761972527104",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Quentin Johnston",
+          "outgoing": "Bhayshul Tuten",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Birch",
+          "incoming": "Bhayshul Tuten",
+          "outgoing": "Quentin Johnston",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276026193660899328",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "Ja'Marr Chase + Chase Brown",
+          "outgoing": "Jahmyr Gibbs + RJ Harvey",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stew",
+          "incoming": "Jahmyr Gibbs + RJ Harvey",
+          "outgoing": "Ja'Marr Chase + Chase Brown",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1274473433362604032",
+      "sides": [
+        {
+          "manager": "JMid",
+          "incoming": "Aaron Jones Sr. + Zach Charbonnet",
+          "outgoing": "TreVeyon Henderson",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stew",
+          "incoming": "TreVeyon Henderson",
+          "outgoing": "Aaron Jones Sr. + Zach Charbonnet",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294724519813988352",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Jake Ferguson + Jaylen Warren",
+          "outgoing": "Zach Ertz + Derrick Henry",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "Zach Ertz + Derrick Henry",
+          "outgoing": "Jake Ferguson + Jaylen Warren",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294402688213057536",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "Amon-Ra St. Brown + Jordan Addison + Jared Goff",
+          "outgoing": null,
+          "source": "multi-party archive incoming only"
+        },
+        {
+          "manager": "JMid",
+          "incoming": "Ja'Marr Chase",
+          "outgoing": null,
+          "source": "multi-party archive incoming only"
+        },
+        {
+          "manager": "Thommy",
+          "incoming": "A.J. Brown",
+          "outgoing": null,
+          "source": "multi-party archive incoming only"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294424036499025920",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "Brian Thomas Jr.",
+          "outgoing": "Stefon Diggs",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stover",
+          "incoming": "Stefon Diggs",
+          "outgoing": "Brian Thomas Jr.",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1400522174271340544",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Ladd McConkey",
+          "outgoing": "Emeka Egbuka",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Scott",
+          "incoming": "Emeka Egbuka",
+          "outgoing": "Ladd McConkey",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1399889389147979776",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "MarShawn Lloyd",
+          "outgoing": "Jonathon Brooks",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Thommy",
+          "incoming": "Jonathon Brooks",
+          "outgoing": "MarShawn Lloyd",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1405999320708268032",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "incoming": "Quinshon Judkins",
+          "outgoing": "Trevor Lawrence",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stover",
+          "incoming": "Trevor Lawrence",
+          "outgoing": "Quinshon Judkins",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1411012593170010112",
+      "sides": [
+        {
+          "manager": "JMid",
+          "incoming": "J.K. Dobbins + Christian Watson",
+          "outgoing": "Jeremiyah Love",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stew",
+          "incoming": "Jeremiyah Love",
+          "outgoing": "J.K. Dobbins + Christian Watson",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1411009536306733056",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Christian Watson + Drake Maye",
+          "outgoing": "Jalen Hurts + Ladd McConkey",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "Jalen Hurts + Ladd McConkey",
+          "outgoing": "Christian Watson + Drake Maye",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1414340723225976832",
+      "sides": [
+        {
+          "manager": "Thommy",
+          "incoming": "Deebo Samuel Sr.",
+          "outgoing": "Minnesota Vikings",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Birch",
+          "incoming": "Minnesota Vikings",
+          "outgoing": "Deebo Samuel Sr.",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1413584172332654592",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "Ja'Marr Chase + Devaughn Vele",
+          "outgoing": "Davante Adams + George Kittle + Breece Hall",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "JMid",
+          "incoming": "Davante Adams + George Kittle + Breece Hall",
+          "outgoing": "Ja'Marr Chase + Devaughn Vele",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1424524291990450196",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Adonai Mitchell + 2 FAAB",
+          "outgoing": "Minnesota Vikings",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Mitch",
+          "incoming": "Minnesota Vikings",
+          "outgoing": "Adonai Mitchell + 2 FAAB",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1427488044335788032",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Nico Collins",
+          "outgoing": "Drake Maye",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Kuhl",
+          "incoming": "Drake Maye",
+          "outgoing": "Nico Collins",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428927046507069440",
+      "sides": [
+        {
+          "manager": "Stew",
+          "incoming": "Matthew Golden",
+          "outgoing": "Chase Brown",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stover",
+          "incoming": "Chase Brown",
+          "outgoing": "Matthew Golden",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428887570439245824",
+      "sides": [
+        {
+          "manager": "Stilly",
+          "incoming": "James Cook III",
+          "outgoing": "Amon-Ra St. Brown",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Birch",
+          "incoming": "Amon-Ra St. Brown",
+          "outgoing": "James Cook III",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428878310045151232",
+      "sides": [
+        {
+          "manager": "Mitch",
+          "incoming": "Justin Jefferson",
+          "outgoing": "Jonathan Taylor",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Tony",
+          "incoming": "Jonathan Taylor",
+          "outgoing": "Justin Jefferson",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428829144581406720",
+      "sides": [
+        {
+          "manager": "JMid",
+          "incoming": "Garrett Wilson + Emmett Johnson",
+          "outgoing": "Kenneth Walker III",
+          "source": "bilateral archive reciprocal package"
+        },
+        {
+          "manager": "Stew",
+          "incoming": "Kenneth Walker III",
+          "outgoing": "Garrett Wilson + Emmett Johnson",
+          "source": "bilateral archive reciprocal package"
+        }
+      ]
+    }
+  ]
+}
