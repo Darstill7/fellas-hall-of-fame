@@ -25,7 +25,7 @@ if(data.filter(t=>t.year===2026).some(t=>t.scoring_through_week>10)){
   }
  }
  assert.equal(data.filter(t=>t.year!==2026).length,44);
- assert(html.includes("fetch('../data/trade_museum_stage66.json')"),'Museum must read canonical ledger directly');
+ assert(html.includes("loadLeagueData('trades')"),'Museum must read canonical ledger directly');
 assert(!html.includes('id="archive-data"'),'No duplicate embedded trade ledger');
  console.log('W11 trade timing and publication parity PASS');
  process.exit(0);
@@ -63,7 +63,7 @@ assert.equal(matched.size,7);
 assert(differing>=5,'Audit should visibly repair at least five outdated 2026 manager-side amounts');
 assert.equal(data.filter(t=>t.year!==2026&&t.scoring_through_week!==undefined).length,0,'Historical finished seasons must not be rewritten');
 assert.equal(data.filter(t=>t.year!==2026).length,44);
-assert(html.includes("fetch('../data/trade_museum_stage66.json')"),'Museum must read canonical ledger directly');
+assert(html.includes("loadLeagueData('trades')"),'Museum must read canonical ledger directly');
 assert(!html.includes('id="archive-data"'),'No duplicate embedded trade ledger');
 assert(html.includes('scoringLabel(t)'),'Trade cards and details must show scored-through-week');
 assert(html.includes('starter pts verified through W'));
