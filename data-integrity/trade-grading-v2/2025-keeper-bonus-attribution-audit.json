@@ -1,0 +1,231 @@
+{
+  "status": "RETENTION_RECEIPT_MATCH_ONLY_NOT_CERTIFIED",
+  "sourceCommit": "e45d11f185dd6e179a27e781bb9e5ef25a14169e",
+  "sources": {
+    "data-integrity/trade-grading-v2/2025-research-input.json": "8d2e9f4cac0cc7e2a79f7122553fd5c1dad1f935",
+    "data-integrity/trade-grading-v2/2025-calibration-snapshot.json": "d83a5693b6c41531454de829a6937957882aa055",
+    "data-integrity/trade-grading-v2/cross-season-package-direction-audit.json": "a348268a1346e4f04c8385f5e66b542bda5056b0"
+  },
+  "rosterMap": {
+    "1": "Stilly",
+    "2": "JMid",
+    "4": "Stew",
+    "9": "Kuhl"
+  },
+  "limitations": [
+    "Roster mapping based on archived research and receiving manager names; no new independent provider roster lookup.",
+    "Confirmed next-draft keeper selection matches acquired player and recipient, not proof of continuous ownership or economic surplus.",
+    "Existing +2 scenario retained unchanged; missing retention never penalized. No bonus on speculative 2027 keepers. No official grade."
+  ],
+  "summary": {
+    "sides": 17,
+    "matchedPositiveBonus": 4,
+    "zeroBonus": 13,
+    "negativeBonus": 0,
+    "duplicateKeeperCredit": 0
+  },
+  "rows": [
+    {
+      "id": "1273856224776962053",
+      "manager": "Stew",
+      "incoming": "Derrick Henry",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1273856224776962053",
+      "manager": "Kuhl",
+      "incoming": "Nico Collins",
+      "experimentalBonus": 2,
+      "retainedPicks": [
+        {
+          "playerId": "7569",
+          "name": "Nico Collins",
+          "round": 3,
+          "overallPick": 23,
+          "selectionTeamId": 9
+        }
+      ],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1276326233327570944",
+      "manager": "Thommy",
+      "incoming": "Jordan Addison",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1276326233327570944",
+      "manager": "Stover",
+      "incoming": "Mike Evans",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1276373761972527104",
+      "manager": "Stew",
+      "incoming": "Quentin Johnston",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1276373761972527104",
+      "manager": "Birch",
+      "incoming": "Bhayshul Tuten",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1276026193660899328",
+      "manager": "Stilly",
+      "incoming": "Ja'Marr Chase + Chase Brown",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1276026193660899328",
+      "manager": "Stew",
+      "incoming": "Jahmyr Gibbs + RJ Harvey",
+      "experimentalBonus": 2,
+      "retainedPicks": [
+        {
+          "playerId": "9221",
+          "name": "Jahmyr Gibbs",
+          "round": 1,
+          "overallPick": 10,
+          "selectionTeamId": 4
+        }
+      ],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1274473433362604032",
+      "manager": "JMid",
+      "incoming": "Aaron Jones Sr. + Zach Charbonnet",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1274473433362604032",
+      "manager": "Stew",
+      "incoming": "TreVeyon Henderson",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1294724519813988352",
+      "manager": "Stew",
+      "incoming": "Jake Ferguson + Jaylen Warren",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1294724519813988352",
+      "manager": "Kuhl",
+      "incoming": "Zach Ertz + Derrick Henry",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1294402688213057536",
+      "manager": "Stilly",
+      "incoming": "Amon-Ra St. Brown + Jordan Addison + Jared Goff",
+      "experimentalBonus": 2,
+      "retainedPicks": [
+        {
+          "playerId": "7547",
+          "name": "Amon-Ra St. Brown",
+          "round": 1,
+          "overallPick": 8,
+          "selectionTeamId": 1
+        }
+      ],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1294402688213057536",
+      "manager": "JMid",
+      "incoming": "Ja'Marr Chase",
+      "experimentalBonus": 2,
+      "retainedPicks": [
+        {
+          "playerId": "7564",
+          "name": "Ja'Marr Chase",
+          "round": 1,
+          "overallPick": 4,
+          "selectionTeamId": 2
+        }
+      ],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1294402688213057536",
+      "manager": "Thommy",
+      "incoming": "A.J. Brown",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1294424036499025920",
+      "manager": "Stilly",
+      "incoming": "Brian Thomas Jr.",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    },
+    {
+      "id": "1294424036499025920",
+      "manager": "Stover",
+      "incoming": "Stefon Diggs",
+      "experimentalBonus": 0,
+      "retainedPicks": [],
+      "surplusValue": null,
+      "continuousOwnershipVerified": false,
+      "officialGrade": null
+    }
+  ]
+}
