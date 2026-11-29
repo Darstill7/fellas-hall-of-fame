@@ -1,0 +1,518 @@
+{
+  "status": "ARCHIVE_NAME_CANDIDATES_NOT_ORIGINAL_TRANSACTION_CERTIFIED",
+  "sources": {
+    "ledger": "742755056566510cd4dd988a1eefcd7288d4f4cd",
+    "starters": "c0e4adbfd3573759cf67f515639d241cdd837830"
+  },
+  "trades": [
+    {
+      "id": "759191673220775936",
+      "date": "2021-10-27",
+      "transactionWeek": 8,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "Tony",
+          "roster": 7,
+          "assets": [
+            {
+              "name": "Kyle Pitts Sr.",
+              "candidates": [
+                {
+                  "id": "7553",
+                  "name": "Kyle Pitts Sr."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Kuhl",
+          "roster": 9,
+          "assets": [
+            {
+              "name": "Jarvis Landry",
+              "candidates": [
+                {
+                  "id": "1825",
+                  "name": "Jarvis Landry"
+                }
+              ]
+            },
+            {
+              "name": "George Kittle",
+              "candidates": [
+                {
+                  "id": "4217",
+                  "name": "George Kittle"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "754024908207583232",
+      "date": "2021-10-13",
+      "transactionWeek": 6,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "Tom",
+          "roster": 3,
+          "assets": [
+            {
+              "name": "Amari Cooper",
+              "candidates": [
+                {
+                  "id": "2309",
+                  "name": "Amari Cooper"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Stew",
+          "roster": 4,
+          "assets": [
+            {
+              "name": "Antonio Gibson",
+              "candidates": [
+                {
+                  "id": "6945",
+                  "name": "Antonio Gibson"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "754017147822415872",
+      "date": "2021-10-13",
+      "transactionWeek": 6,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "roster": 1,
+          "assets": [
+            {
+              "name": "Kareem Hunt",
+              "candidates": [
+                {
+                  "id": "4098",
+                  "name": "Kareem Hunt"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Tony",
+          "roster": 7,
+          "assets": [
+            {
+              "name": "CeeDee Lamb",
+              "candidates": [
+                {
+                  "id": "6786",
+                  "name": "CeeDee Lamb"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "751504917667168256",
+      "date": "2021-10-07",
+      "transactionWeek": 5,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "Stover",
+          "roster": 8,
+          "assets": [
+            {
+              "name": "Leonard Fournette",
+              "candidates": [
+                {
+                  "id": "3969",
+                  "name": "Leonard Fournette"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Kuhl",
+          "roster": 9,
+          "assets": [
+            {
+              "name": "DeVonta Smith",
+              "candidates": [
+                {
+                  "id": "7525",
+                  "name": "DeVonta Smith"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "751165345997402112",
+      "date": "2021-10-05",
+      "transactionWeek": 4,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "Koble",
+          "roster": 5,
+          "assets": [
+            {
+              "name": "Zack Moss",
+              "candidates": [
+                {
+                  "id": "6845",
+                  "name": "Zack Moss"
+                }
+              ]
+            },
+            {
+              "name": "James Robinson",
+              "candidates": [
+                {
+                  "id": "6955",
+                  "name": "James Robinson"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Tony",
+          "roster": 7,
+          "assets": [
+            {
+              "name": "Joe Mixon",
+              "candidates": [
+                {
+                  "id": "4018",
+                  "name": "Joe Mixon"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "748585137259884544",
+      "date": "2021-09-28",
+      "transactionWeek": 3,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "roster": 1,
+          "assets": [
+            {
+              "name": "AJ Dillon",
+              "candidates": [
+                {
+                  "id": "6828",
+                  "name": "AJ Dillon"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "748312121284149248",
+      "date": "2021-09-27",
+      "transactionWeek": 3,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "EvansBrandon",
+          "roster": 2,
+          "assets": [
+            {
+              "name": "Aaron Rodgers",
+              "candidates": [
+                {
+                  "id": "96",
+                  "name": "Aaron Rodgers"
+                }
+              ]
+            },
+            {
+              "name": "Keenan Allen",
+              "candidates": [
+                {
+                  "id": "1479",
+                  "name": "Keenan Allen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Kuhl",
+          "roster": 9,
+          "assets": [
+            {
+              "name": "Leonard Fournette",
+              "candidates": [
+                {
+                  "id": "3969",
+                  "name": "Leonard Fournette"
+                }
+              ]
+            },
+            {
+              "name": "Patrick Mahomes",
+              "candidates": [
+                {
+                  "id": "4046",
+                  "name": "Patrick Mahomes"
+                }
+              ]
+            },
+            {
+              "name": "Brandon Aiyuk",
+              "candidates": [
+                {
+                  "id": "6803",
+                  "name": "Brandon Aiyuk"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "746234454665732096",
+      "date": "2021-09-22",
+      "transactionWeek": 2,
+      "preseason": false,
+      "sides": [
+        {
+          "manager": "Stew",
+          "roster": 4,
+          "assets": [
+            {
+              "name": "Kenyan Drake",
+              "candidates": [
+                {
+                  "id": "3242",
+                  "name": "Kenyan Drake"
+                }
+              ]
+            },
+            {
+              "name": "Saquon Barkley",
+              "candidates": [
+                {
+                  "id": "4866",
+                  "name": "Saquon Barkley"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Kuhl",
+          "roster": 9,
+          "assets": [
+            {
+              "name": "Nyheim Miller-Hines",
+              "candidates": [
+                {
+                  "id": "5347",
+                  "name": "Nyheim Miller-Hines"
+                }
+              ]
+            },
+            {
+              "name": "Clyde Edwards-Helaire",
+              "candidates": [
+                {
+                  "id": "6820",
+                  "name": "Clyde Edwards-Helaire"
+                }
+              ]
+            },
+            {
+              "name": "Ty'Son Williams",
+              "candidates": [
+                {
+                  "id": "7098",
+                  "name": "Ty'Son Williams"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "738428315181928448",
+      "date": "2021-08-31",
+      "transactionWeek": 1,
+      "preseason": true,
+      "sides": [
+        {
+          "manager": "Tom",
+          "roster": 3,
+          "assets": [
+            {
+              "name": "Dak Prescott",
+              "candidates": [
+                {
+                  "id": "3294",
+                  "name": "Dak Prescott"
+                }
+              ]
+            },
+            {
+              "name": "Noah Fant",
+              "candidates": [
+                {
+                  "id": "5857",
+                  "name": "Noah Fant"
+                }
+              ]
+            },
+            {
+              "name": "Antonio Gibson",
+              "candidates": [
+                {
+                  "id": "6945",
+                  "name": "Antonio Gibson"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Birch",
+          "roster": 10,
+          "assets": [
+            {
+              "name": "Lamar Jackson",
+              "candidates": [
+                {
+                  "id": "4881",
+                  "name": "Lamar Jackson"
+                }
+              ]
+            },
+            {
+              "name": "Mark Andrews",
+              "candidates": [
+                {
+                  "id": "5012",
+                  "name": "Mark Andrews"
+                }
+              ]
+            },
+            {
+              "name": "Josh Jacobs",
+              "candidates": [
+                {
+                  "id": "5850",
+                  "name": "Josh Jacobs"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "737360507476066304",
+      "date": "2021-08-30",
+      "transactionWeek": 1,
+      "preseason": true,
+      "sides": [
+        {
+          "manager": "Tom",
+          "roster": 3,
+          "assets": [
+            {
+              "name": "Tyreek Hill",
+              "candidates": [
+                {
+                  "id": "3321",
+                  "name": "Tyreek Hill"
+                }
+              ]
+            },
+            {
+              "name": "Josh Jacobs",
+              "candidates": [
+                {
+                  "id": "5850",
+                  "name": "Josh Jacobs"
+                }
+              ]
+            },
+            {
+              "name": "Javonte Williams",
+              "candidates": [
+                {
+                  "id": "7588",
+                  "name": "Javonte Williams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "manager": "Tony",
+          "roster": 7,
+          "assets": [
+            {
+              "name": "Corey Davis",
+              "candidates": [
+                {
+                  "id": "4036",
+                  "name": "Corey Davis"
+                }
+              ]
+            },
+            {
+              "name": "A.J. Brown",
+              "candidates": [
+                {
+                  "id": "5859",
+                  "name": "A.J. Brown"
+                }
+              ]
+            },
+            {
+              "name": "Jonathan Taylor",
+              "candidates": [
+                {
+                  "id": "6813",
+                  "name": "Jonathan Taylor"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
