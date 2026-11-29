@@ -2,7 +2,7 @@
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
  matchups:'fellas-central-matchups-v1.json',
- trades:'trade_museum_stage66.json',
+ trades:'../assets/fellas-trade-museum-data.js',
  playoffBrackets:'fellas-central-playoffs-v1.json',
  identities:'manager_identity_map_v1.json',
  careerCore:'fellas-central-career-v1.json',
@@ -18,7 +18,7 @@ const sources=Object.freeze({
  sleeperBrackets:'verified_sleeper_playoff_brackets_2020_2025.json',
  sleeperPlacements:'fellas_final_placements_2020_2025.json',
  placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json',
- scheduleLuck:'hall_of_fortune_2016_2026w9_v1.json',
+ scheduleLuck:'fellas-central-fortune-v1.json',
  championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
  tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
  currentRosters:'current-rosters-v1.json',
@@ -30,6 +30,7 @@ const sources=Object.freeze({
  legacyTradeResearch:'v9_trade_engine.json',
  espnDraftBoards:'espn_draft_boards_named_2016_2019.json',
  keeperTracker:'keeper_tracker_2026_v1.json',
+ keeperOwnership:'keeper_ownership_snapshot_2026_v1.json',
  keeperRules:'keeper_rules_commissioner_confirmed_2026_v1.json',
  draftIntelligence:'draft_intelligence_research_2025_2026w8_v1.json',
  draftKeeperValue:'draft_keeper_value_pilot_2025_2026w8_v1.json',
@@ -45,6 +46,13 @@ export function loadLeagueData(key){
  const url=new URL('../data/'+sources[key],import.meta.url);
  const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
+  if(key==='trades')return r.text().then(raw=>{
+   const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
+   if(!raw.startsWith(prefix)||!raw.endsWith(';\n'))throw Error('Invalid central trade projection');
+   const rows=JSON.parse(raw.slice(prefix.length,-2));
+   if(!Array.isArray(rows)||!rows.length||new Set(rows.map(t=>t.id)).size!==rows.length)throw Error('Invalid central trade receipts');
+   return rows;
+  });
   return r.json();
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
