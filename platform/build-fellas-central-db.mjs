@@ -18,6 +18,22 @@ for(const doc of [f,p,t])for(const [source,sha] of Object.entries(doc.sources)){
  if(sources[source])assert.equal(sources[source],sha,'Conflicting source '+source);
  sources[source]=sha;
 }
+const playoffPath='data/playoff_explorer_verified_2016_2025_v1.json';
+const playoffBytes=fs.readFileSync(playoffPath);
+sources[playoffPath]=crypto.createHash('sha1').update('blob '+playoffBytes.length+'\0').update(playoffBytes).digest('hex');
+const playoff=JSON.parse(playoffBytes.toString('utf8'));
+assert.equal(playoff.seasons.length,10);
+const titleEvidence=new Map();
+for(const season of playoff.seasons)for(const m of season.matches){
+ const id=[season.year,m.week,...[m.home,m.away].sort()].join(':');
+ assert(!titleEvidence.has(id),'Duplicate title evidence '+id);
+ const g=f.matchups.find(g=>g.id===id);
+ assert(g&&g.stage!=='regular','Title game missing or incorrectly regular '+id);
+ assert.equal(g.homeScore,g.home===m.home?m.homeScore:m.awayScore,id);
+ assert.equal(g.awayScore,g.away===m.away?m.awayScore:m.homeScore,id);
+ titleEvidence.set(id,{...m,year:season.year,matchupId:id});
+}
+assert.equal(titleEvidence.size,46);
 fs.rmSync(tmp,{force:true});
 const db=new DatabaseSync(tmp);
 try{
@@ -40,11 +56,14 @@ try{
  CREATE INDEX starter_player ON starter(player_id,year,week);
  CREATE INDEX trade_ownership_player ON trade_ownership(player_id,year);
  CREATE VIEW regular_matchup AS SELECT * FROM matchup WHERE stage='regular';
+ CREATE TABLE championship_matchup(matchup_id TEXT PRIMARY KEY,round TEXT NOT NULL,payload TEXT NOT NULL,FOREIGN KEY(matchup_id) REFERENCES matchup(id));
+ CREATE VIEW classified_matchup AS SELECT m.*,CASE WHEN c.matchup_id IS NOT NULL THEN 'championship_bracket' ELSE m.stage END AS verified_stage FROM matchup m LEFT JOIN championship_matchup c ON c.matchup_id=m.id;
  `);
  const j=JSON.stringify;
  const insert=(sql,rows)=>{const stmt=db.prepare(sql);for(const r of rows)stmt.run(...r);};
  insert('INSERT INTO source_registry VALUES (?,?)',Object.entries(sources).sort(([a],[b])=>a.localeCompare(b)));
  insert('INSERT INTO matchup VALUES (?,?,?,?,?,?,?,?,?)',f.matchups.map(g=>[g.id,g.year,g.week,g.home,g.away,g.homeScore,g.awayScore,g.stage,j(g)]));
+ insert('INSERT INTO championship_matchup VALUES (?,?,?)',[...titleEvidence].map(([id,m])=>[id,m.round,j(m)]));
  insert('INSERT INTO identity VALUES (?,?,?,?)',p.identity.map(r=>[r.year,r.roster,r.manager,j(r)]));
  insert('INSERT INTO starter VALUES (?,?,?,?,?,?)',p.starts.map(r=>[r.year,r.week,r.roster,r.playerId,r.points,j(r)]));
  insert('INSERT INTO draft_pick VALUES (?,?,?,?,?)',p.picks.map(r=>[r.year,r.overall,r.roster,r.playerId,j(r)]));
@@ -56,8 +75,10 @@ try{
  insert('INSERT INTO roster_snapshot VALUES (?,?,?,?,?)',t.rosterSnapshot.map(r=>[r.year,r.observedOn,r.roster,r.playerId,j(r)]));
  for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],corrections:f.corrections,starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
  const counts={};
- for(const name of ['matchup','identity','starter','draft_pick','transaction_fact','trade','trade_side','trade_acquisition','trade_ownership','roster_snapshot'])counts[name]=Number(db.prepare('SELECT count(*) AS n FROM '+name).get().n);
+ for(const name of ['matchup','championship_matchup','identity','starter','draft_pick','transaction_fact','trade','trade_side','trade_acquisition','trade_ownership','roster_snapshot'])counts[name]=Number(db.prepare('SELECT count(*) AS n FROM '+name).get().n);
  assert.equal(counts.matchup,f.matchups.length);
+ assert.equal(counts.championship_matchup,46);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM classified_matchup WHERE verified_stage='championship_bracket'").get().n,46);
  assert.equal(counts.trade,58);assert.equal(counts.trade_side,118);assert.equal(counts.trade_acquisition,188);assert.equal(counts.trade_ownership,counts.trade_acquisition);
  assert.equal(counts.starter,p.starts.length);assert.equal(counts.draft_pick,p.picks.length);
  assert.equal(db.prepare("SELECT count(*) AS n FROM regular_matchup WHERE year=2020").get().n,65);
