@@ -8,8 +8,15 @@ const scores=ledger.games.filter(g=>g.year===2026&&g.stage==='regular').flatMap(
 assert.equal(r.high_scores[0].points,Math.max(...scores));
 assert.equal(r.low_scores[0].points,Math.min(...scores));
 assert.equal(r.championships.length,10);
-assert.equal(r.championships.find(x=>x.year===2024).manager,'Mitch');
-assert.equal(r.championships.find(x=>x.year===2023).manager,'Stover');
+// Validate against independently verified championship fixtures, not remembered winners.
+const brackets=read('playoff_explorer_verified_2016_2025_v1.json');
+const expected=brackets.seasons.map(s=>{
+ const finals=s.matches.filter(m=>m.round==='final');
+ assert.equal(finals.length,1,'Unique championship fixture '+s.year);
+ assert.equal(finals[0].winner,s.champion,'Bracket winner '+s.year);
+ return {year:s.year,manager:finals[0].winner};
+}).sort((a,b)=>a.year-b.year);
+assert.deepEqual(r.championships,expected);
 assert.equal(r.career_records.reduce((n,m)=>n+m.titles,0),10);
 assert.equal(r.career_records.reduce((n,m)=>n+m.w+m.l+m.t,0),career.regularSeasonGames*2);
 const html=fs.readFileSync('analytics/records-archive.html','utf8');
