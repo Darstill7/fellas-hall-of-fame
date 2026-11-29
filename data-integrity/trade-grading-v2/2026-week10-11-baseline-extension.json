@@ -1,0 +1,1199 @@
+{
+  "status": "FINALIZED_STARTER_BASELINE_RESEARCH_ONLY",
+  "source": "Original Sleeper finalized matchups via Flaim",
+  "archiveSha": "1bab7b721c3299d19287420910ac8007a580d28f",
+  "researchSha": "44714ef70de51c05ef37261bdd6de4ddb34704b0",
+  "checkedTradeStarts": 25,
+  "weeks": [
+    {
+      "week": 10,
+      "teams": [
+        {
+          "roster": 1,
+          "players": [
+            [
+              "11566",
+              "Jayden Daniels",
+              "QB",
+              20.76
+            ],
+            [
+              "12474",
+              "Woody Marks",
+              "RB",
+              7
+            ],
+            [
+              "12495",
+              "Ollie Gordon II",
+              "RB",
+              13.5
+            ],
+            [
+              "7564",
+              "Ja'Marr Chase",
+              "WR",
+              29.6
+            ],
+            [
+              "6786",
+              "CeeDee Lamb",
+              "WR",
+              16.7
+            ],
+            [
+              "10859",
+              "Sam LaPorta",
+              "TE",
+              2.1
+            ],
+            [
+              "7547",
+              "Amon-Ra St. Brown",
+              "WR",
+              24.8
+            ],
+            [
+              "8132",
+              "Tyler Allgeier",
+              "RB",
+              1.4
+            ],
+            [
+              "HOU",
+              "Houston Texans",
+              "DEF",
+              7
+            ]
+          ]
+        },
+        {
+          "roster": 5,
+          "players": [
+            [
+              "9228",
+              "Bryce Young",
+              "QB",
+              8.1
+            ],
+            [
+              "9509",
+              "Bijan Robinson",
+              "RB",
+              15.7
+            ],
+            [
+              "12527",
+              "Ashton Jeanty",
+              "RB",
+              8.4
+            ],
+            [
+              "4983",
+              "DJ Moore",
+              "WR",
+              18.4
+            ],
+            [
+              "13346",
+              "Denzel Boston",
+              "WR",
+              2.1
+            ],
+            [
+              "7600",
+              "Pat Freiermuth",
+              "TE",
+              10.5
+            ],
+            [
+              "12491",
+              "Corey Kiner",
+              "RB",
+              2.5
+            ],
+            [
+              "11586",
+              "Blake Corum",
+              "RB",
+              19.4
+            ],
+            [
+              "GB",
+              "Green Bay Packers",
+              "DEF",
+              3
+            ]
+          ]
+        },
+        {
+          "roster": 2,
+          "players": [
+            [
+              "6770",
+              "Joe Burrow",
+              "QB",
+              33.16
+            ],
+            [
+              "9753",
+              "Zach Charbonnet",
+              "RB",
+              9.4
+            ],
+            [
+              "8155",
+              "Breece Hall",
+              "RB",
+              12.8
+            ],
+            [
+              "8167",
+              "Christian Watson",
+              "WR",
+              5.2
+            ],
+            [
+              "13276",
+              "Omar Cooper Jr.",
+              "WR",
+              0
+            ],
+            [
+              "4217",
+              "George Kittle",
+              "TE",
+              10.4
+            ],
+            [
+              "5967",
+              "Tony Pollard",
+              "RB",
+              19.9
+            ],
+            [
+              "12506",
+              "Harold Fannin Jr.",
+              "TE",
+              12.6
+            ],
+            [
+              "MIA",
+              "Miami Dolphins",
+              "DEF",
+              16
+            ]
+          ]
+        },
+        {
+          "roster": 3,
+          "players": [
+            [
+              "3163",
+              "Jared Goff",
+              "QB",
+              20.42
+            ],
+            [
+              "12512",
+              "Quinshon Judkins",
+              "RB",
+              14.6
+            ],
+            [
+              "8408",
+              "Jordan Mason",
+              "RB",
+              5.9
+            ],
+            [
+              "11632",
+              "Malik Nabers",
+              "WR",
+              4.9
+            ],
+            [
+              "6801",
+              "Tee Higgins",
+              "WR",
+              9.1
+            ],
+            [
+              "7002",
+              "Juwan Johnson",
+              "TE",
+              3.8
+            ],
+            [
+              "13298",
+              "KC Concepcion Jr.",
+              "WR",
+              10.2
+            ],
+            [
+              "5872",
+              "Deebo Samuel Sr.",
+              "WR",
+              25.4
+            ],
+            [
+              "BUF",
+              "Buffalo Bills",
+              "DEF",
+              13
+            ]
+          ]
+        },
+        {
+          "roster": 4,
+          "players": [
+            [
+              "6804",
+              "Jordan Love",
+              "QB",
+              10.8
+            ],
+            [
+              "13337",
+              "Emmett Johnson",
+              "RB",
+              31.1
+            ],
+            [
+              "9221",
+              "Jahmyr Gibbs",
+              "RB",
+              41.7
+            ],
+            [
+              "9997",
+              "Zay Flowers",
+              "WR",
+              8.4
+            ],
+            [
+              "7569",
+              "Nico Collins",
+              "WR",
+              19.9
+            ],
+            [
+              "9484",
+              "Tucker Kraft",
+              "TE",
+              2.4
+            ],
+            [
+              "12490",
+              "Bhayshul Tuten",
+              "RB",
+              18.8
+            ],
+            [
+              "9224",
+              "Chase Brown",
+              "RB",
+              24.3
+            ],
+            [
+              "BAL",
+              "Baltimore Ravens",
+              "DEF",
+              4
+            ]
+          ]
+        },
+        {
+          "roster": 6,
+          "players": [
+            [
+              "4984",
+              "Josh Allen",
+              "QB",
+              22.34
+            ],
+            [
+              "6813",
+              "Jonathan Taylor",
+              "RB",
+              10.3
+            ],
+            [
+              "4663",
+              "Austin Ekeler",
+              "RB",
+              7.2
+            ],
+            [
+              "9488",
+              "Jaxon Smith-Njigba",
+              "WR",
+              28.1
+            ],
+            [
+              "9487",
+              "Parker Washington",
+              "WR",
+              25.7
+            ],
+            [
+              "8131",
+              "Isaiah Likely",
+              "TE",
+              23.2
+            ],
+            [
+              "11646",
+              "Jalen Coker",
+              "WR",
+              0.3
+            ],
+            [
+              "8112",
+              "Drake London",
+              "WR",
+              13.9
+            ],
+            [
+              "JAX",
+              "Jacksonville Jaguars",
+              "DEF",
+              3
+            ]
+          ]
+        },
+        {
+          "roster": 7,
+          "players": [
+            [
+              "3294",
+              "Dak Prescott",
+              "QB",
+              34.42
+            ],
+            [
+              "7588",
+              "Javonte Williams",
+              "RB",
+              6.2
+            ],
+            [
+              "8136",
+              "Rachaad White",
+              "RB",
+              5.7
+            ],
+            [
+              "6794",
+              "Justin Jefferson",
+              "WR",
+              11.9
+            ],
+            [
+              "8144",
+              "Chris Olave",
+              "WR",
+              4.5
+            ],
+            [
+              "11604",
+              "Brock Bowers",
+              "TE",
+              2.8
+            ],
+            [
+              "12526",
+              "Tetairoa McMillan",
+              "WR",
+              5
+            ],
+            [
+              "8148",
+              "Jameson Williams",
+              "WR",
+              7
+            ],
+            [
+              "KC",
+              "Kansas City Chiefs",
+              "DEF",
+              12
+            ]
+          ]
+        },
+        {
+          "roster": 9,
+          "players": [
+            [
+              "11564",
+              "Drake Maye",
+              "QB",
+              3.02
+            ],
+            [
+              "8228",
+              "Jaylen Warren",
+              "RB",
+              5.6
+            ],
+            [
+              "7543",
+              "Travis Etienne Jr.",
+              "RB",
+              4.9
+            ],
+            [
+              "10213",
+              "Tre Tucker",
+              "WR",
+              1.4
+            ],
+            [
+              "5859",
+              "A.J. Brown",
+              "WR",
+              3.7
+            ],
+            [
+              "2505",
+              "Darren Waller",
+              "TE",
+              3.4
+            ],
+            [
+              "11579",
+              "Audric Estime",
+              "RB",
+              1.6
+            ],
+            [
+              "9500",
+              "Josh Downs",
+              "WR",
+              12.3
+            ],
+            [
+              "SEA",
+              "Seattle Seahawks",
+              "DEF",
+              13
+            ]
+          ]
+        },
+        {
+          "roster": 8,
+          "players": [
+            [
+              "7523",
+              "Trevor Lawrence",
+              "QB",
+              26.78
+            ],
+            [
+              "8150",
+              "Kyren Williams",
+              "RB",
+              4.2
+            ],
+            [
+              "4034",
+              "Christian McCaffrey",
+              "RB",
+              46.3
+            ],
+            [
+              "8137",
+              "George Pickens",
+              "WR",
+              38
+            ],
+            [
+              "12501",
+              "Matthew Golden",
+              "WR",
+              9.5
+            ],
+            [
+              "10236",
+              "Dalton Kincaid",
+              "TE",
+              7.8
+            ],
+            [
+              "8134",
+              "Khalil Shakir",
+              "WR",
+              6.5
+            ],
+            [
+              "5947",
+              "Jakobi Meyers",
+              "WR",
+              4.9
+            ],
+            [
+              "LAR",
+              "Los Angeles Rams",
+              "DEF",
+              20
+            ]
+          ]
+        },
+        {
+          "roster": 10,
+          "players": [
+            [
+              "4046",
+              "Patrick Mahomes",
+              "QB",
+              35.42
+            ],
+            [
+              "7594",
+              "Chuba Hubbard",
+              "RB",
+              31.7
+            ],
+            [
+              "3198",
+              "Derrick Henry",
+              "RB",
+              16.5
+            ],
+            [
+              "10229",
+              "Rashee Rice",
+              "WR",
+              11.7
+            ],
+            [
+              "5846",
+              "DK Metcalf",
+              "WR",
+              14.4
+            ],
+            [
+              "8130",
+              "Trey McBride",
+              "TE",
+              6.2
+            ],
+            [
+              "8138",
+              "James Cook III",
+              "RB",
+              22.7
+            ],
+            [
+              "12481",
+              "Cam Skattebo",
+              "RB",
+              25.7
+            ],
+            [
+              "IND",
+              "Indianapolis Colts",
+              "DEF",
+              14
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "teams": [
+        {
+          "roster": 1,
+          "players": [
+            [
+              "11566",
+              "Jayden Daniels",
+              "QB",
+              18.06
+            ],
+            [
+              "12495",
+              "Ollie Gordon II",
+              "RB",
+              7.7
+            ],
+            [
+              "8138",
+              "James Cook III",
+              "RB",
+              16.2
+            ],
+            [
+              "6786",
+              "CeeDee Lamb",
+              "WR",
+              24.7
+            ],
+            [
+              "7564",
+              "Ja'Marr Chase",
+              "WR",
+              5.6
+            ],
+            [
+              "10859",
+              "Sam LaPorta",
+              "TE",
+              8.7
+            ],
+            [
+              "12492",
+              "Pat Bryant",
+              "WR",
+              4.7
+            ],
+            [
+              "13281",
+              "Jordyn Tyson",
+              "WR",
+              1.5
+            ],
+            [
+              "HOU",
+              "Houston Texans",
+              "DEF",
+              17
+            ]
+          ]
+        },
+        {
+          "roster": 3,
+          "players": [
+            [
+              "3163",
+              "Jared Goff",
+              "QB",
+              20.36
+            ],
+            [
+              "11576",
+              "Braelon Allen",
+              "RB",
+              8.9
+            ],
+            [
+              "8408",
+              "Jordan Mason",
+              "RB",
+              4.2
+            ],
+            [
+              "11632",
+              "Malik Nabers",
+              "WR",
+              15
+            ],
+            [
+              "6801",
+              "Tee Higgins",
+              "WR",
+              11.3
+            ],
+            [
+              "7002",
+              "Juwan Johnson",
+              "TE",
+              0
+            ],
+            [
+              "7526",
+              "Jaylen Waddle",
+              "WR",
+              7.6
+            ],
+            [
+              "5872",
+              "Deebo Samuel Sr.",
+              "WR",
+              6.2
+            ],
+            [
+              "BUF",
+              "Buffalo Bills",
+              "DEF",
+              11
+            ]
+          ]
+        },
+        {
+          "roster": 2,
+          "players": [
+            [
+              "6770",
+              "Joe Burrow",
+              "QB",
+              19.9
+            ],
+            [
+              "5967",
+              "Tony Pollard",
+              "RB",
+              11
+            ],
+            [
+              "8155",
+              "Breece Hall",
+              "RB",
+              17.5
+            ],
+            [
+              "11783",
+              "Ryan Flournoy",
+              "WR",
+              1.6
+            ],
+            [
+              "9502",
+              "Tank Dell",
+              "WR",
+              4.2
+            ],
+            [
+              "4217",
+              "George Kittle",
+              "TE",
+              16.9
+            ],
+            [
+              "13337",
+              "Emmett Johnson",
+              "RB",
+              22.3
+            ],
+            [
+              "8146",
+              "Garrett Wilson",
+              "WR",
+              5.4
+            ],
+            [
+              "TB",
+              "Tampa Bay Buccaneers",
+              "DEF",
+              -1
+            ]
+          ]
+        },
+        {
+          "roster": 4,
+          "players": [
+            [
+              "9758",
+              "C.J. Stroud",
+              "QB",
+              20.46
+            ],
+            [
+              "13345",
+              "Jonah Coleman",
+              "RB",
+              32.9
+            ],
+            [
+              "9221",
+              "Jahmyr Gibbs",
+              "RB",
+              25.8
+            ],
+            [
+              "9997",
+              "Zay Flowers",
+              "WR",
+              12.4
+            ],
+            [
+              "7569",
+              "Nico Collins",
+              "WR",
+              14.3
+            ],
+            [
+              "8210",
+              "Chig Okonkwo",
+              "TE",
+              8.6
+            ],
+            [
+              "12490",
+              "Bhayshul Tuten",
+              "RB",
+              6.8
+            ],
+            [
+              "11625",
+              "Adonai Mitchell",
+              "WR",
+              4
+            ],
+            [
+              "CHI",
+              "Chicago Bears",
+              "DEF",
+              17
+            ]
+          ]
+        },
+        {
+          "roster": 5,
+          "players": [
+            [
+              "9228",
+              "Bryce Young",
+              "QB",
+              15.96
+            ],
+            [
+              "5892",
+              "David Montgomery",
+              "RB",
+              13.9
+            ],
+            [
+              "12527",
+              "Ashton Jeanty",
+              "RB",
+              27.4
+            ],
+            [
+              "4983",
+              "DJ Moore",
+              "WR",
+              19.1
+            ],
+            [
+              "12514",
+              "Emeka Egbuka",
+              "WR",
+              2.8
+            ],
+            [
+              "9482",
+              "Michael Mayer",
+              "TE",
+              0.9
+            ],
+            [
+              "12517",
+              "Colston Loveland",
+              "TE",
+              10.4
+            ],
+            [
+              "12519",
+              "Luther Burden III",
+              "WR",
+              2.3
+            ],
+            [
+              "DET",
+              "Detroit Lions",
+              "DEF",
+              6
+            ]
+          ]
+        },
+        {
+          "roster": 7,
+          "players": [
+            [
+              "3294",
+              "Dak Prescott",
+              "QB",
+              35.9
+            ],
+            [
+              "7588",
+              "Javonte Williams",
+              "RB",
+              22.6
+            ],
+            [
+              "6813",
+              "Jonathan Taylor",
+              "RB",
+              4.7
+            ],
+            [
+              "12526",
+              "Tetairoa McMillan",
+              "WR",
+              16.1
+            ],
+            [
+              "8144",
+              "Chris Olave",
+              "WR",
+              14.7
+            ],
+            [
+              "4993",
+              "Mike Gesicki",
+              "TE",
+              10.2
+            ],
+            [
+              "8148",
+              "Jameson Williams",
+              "WR",
+              18.3
+            ],
+            [
+              "12507",
+              "Omarion Hampton",
+              "RB",
+              9.8
+            ],
+            [
+              "KC",
+              "Kansas City Chiefs",
+              "DEF",
+              10
+            ]
+          ]
+        },
+        {
+          "roster": 6,
+          "players": [
+            [
+              "4984",
+              "Josh Allen",
+              "QB",
+              12.16
+            ],
+            [
+              "6790",
+              "D'Andre Swift",
+              "RB",
+              10.9
+            ],
+            [
+              "11584",
+              "Bucky Irving",
+              "RB",
+              17.5
+            ],
+            [
+              "9487",
+              "Parker Washington",
+              "WR",
+              14.3
+            ],
+            [
+              "6794",
+              "Justin Jefferson",
+              "WR",
+              10.2
+            ],
+            [
+              "8131",
+              "Isaiah Likely",
+              "TE",
+              4
+            ],
+            [
+              "11646",
+              "Jalen Coker",
+              "WR",
+              6.7
+            ],
+            [
+              "12499",
+              "Elic Ayomanor",
+              "WR",
+              4.2
+            ],
+            [
+              "JAX",
+              "Jacksonville Jaguars",
+              "DEF",
+              4
+            ]
+          ]
+        },
+        {
+          "roster": 10,
+          "players": [
+            [
+              "4046",
+              "Patrick Mahomes",
+              "QB",
+              24.96
+            ],
+            [
+              "7594",
+              "Chuba Hubbard",
+              "RB",
+              26
+            ],
+            [
+              "3198",
+              "Derrick Henry",
+              "RB",
+              17.1
+            ],
+            [
+              "10229",
+              "Rashee Rice",
+              "WR",
+              8.3
+            ],
+            [
+              "7547",
+              "Amon-Ra St. Brown",
+              "WR",
+              12.2
+            ],
+            [
+              "8130",
+              "Trey McBride",
+              "TE",
+              10.3
+            ],
+            [
+              "2216",
+              "Mike Evans",
+              "WR",
+              19.9
+            ],
+            [
+              "12481",
+              "Cam Skattebo",
+              "RB",
+              4.3
+            ],
+            [
+              "CAR",
+              "Carolina Panthers",
+              "DEF",
+              4
+            ]
+          ]
+        },
+        {
+          "roster": 8,
+          "players": [
+            [
+              "7523",
+              "Trevor Lawrence",
+              "QB",
+              10.74
+            ],
+            [
+              "4034",
+              "Christian McCaffrey",
+              "RB",
+              13.2
+            ],
+            [
+              "9224",
+              "Chase Brown",
+              "RB",
+              6.1
+            ],
+            [
+              "8137",
+              "George Pickens",
+              "WR",
+              20.3
+            ],
+            [
+              "7525",
+              "DeVonta Smith",
+              "WR",
+              6.6
+            ],
+            [
+              "5844",
+              "T.J. Hockenson",
+              "TE",
+              8.5
+            ],
+            [
+              "13279",
+              "Carnell Tate",
+              "WR",
+              13.8
+            ],
+            [
+              "11620",
+              "Rome Odunze",
+              "WR",
+              6.5
+            ],
+            [
+              "DAL",
+              "Dallas Cowboys",
+              "DEF",
+              6
+            ]
+          ]
+        },
+        {
+          "roster": 9,
+          "players": [
+            [
+              "1166",
+              "Kirk Cousins",
+              "QB",
+              6.4
+            ],
+            [
+              "8228",
+              "Jaylen Warren",
+              "RB",
+              3.9
+            ],
+            [
+              "4866",
+              "Saquon Barkley",
+              "RB",
+              13.5
+            ],
+            [
+              "11635",
+              "Ladd McConkey",
+              "WR",
+              17.2
+            ],
+            [
+              "10213",
+              "Tre Tucker",
+              "WR",
+              6
+            ],
+            [
+              "2505",
+              "Darren Waller",
+              "TE",
+              5.7
+            ],
+            [
+              "12534",
+              "Kyle Monangai",
+              "RB",
+              1.8
+            ],
+            [
+              "9500",
+              "Josh Downs",
+              "WR",
+              7.9
+            ],
+            [
+              "DEN",
+              "Denver Broncos",
+              "DEF",
+              14
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
