@@ -91,7 +91,7 @@ if(document.body.dataset.rivalryPair){
  for(const link of document.querySelectorAll('a[href="../managers/stilly.html"]'))link.href='../managers/';
 }
 
-fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw Error('Historical matchups unavailable');return r.json()}).then(d=>{
+import(depth+'assets/fellas-matchup-source.mjs').then(m=>m.loadCentralMatchups()).then(d=>{
  const all=d.games.filter(g=>g.stage==='regular');
  const get=(a,b)=>all.filter(g=>(g.home===canonical(a)&&g.away===canonical(b))||(g.away===canonical(a)&&g.home===canonical(b))).sort((x,y)=>y.year-x.year||y.week-x.week);
  const win=(g,n)=>g.homeScore===g.awayScore?false:(g.homeScore>g.awayScore?g.home:g.away)===canonical(n);
@@ -219,14 +219,13 @@ fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw E
   tradeSection.className='section rivalry-trade-history';
   tradeSection.dataset.rivalryTrades='true';
   tradeSection.setAttribute('aria-labelledby','rivalry-trade-heading');
-  tradeSection.innerHTML='<h2 id="rivalry-trade-heading">Trade rivalry</h2><p class="muted" role="status">Checking published trade receipts…</p>';
+  tradeSection.innerHTML='<h2 id="rivalry-trade-heading">Trade rivalry</h2><p class="muted" role="status">Checking central trade receipts…</p>';
   (document.querySelector('.rivalry-main')||document.querySelector('.wrap'))?.append(tradeSection);
-  fetch(depth+'analytics/trade-museum.html').then(r=>{if(!r.ok)throw Error('Museum not published');return r.text()}).then(async html=>{
-   const page=new DOMParser().parseFromString(html,'text/html');
-   const archive=page.querySelector('script#archive-data[type="application/json"]');
-   if(!archive)throw Error('Published Museum archive unavailable');
-   const parsed=JSON.parse(archive.textContent);
-   if(!Array.isArray(parsed)||!parsed.length)throw Error('Unrecognized Museum receipt collection');
+  fetch(depth+'assets/fellas-trade-museum-data.js').then(r=>{if(!r.ok)throw Error('Central trade projection unavailable');return r.text()}).then(raw=>{
+   const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
+   if(!raw.startsWith(prefix)||!raw.endsWith(';\n'))throw Error('Invalid trade projection');
+   const parsed=JSON.parse(raw.slice(prefix.length,-2));
+   if(!Array.isArray(parsed)||!parsed.length||new Set(parsed.map(t=>t.id)).size!==parsed.length)throw Error('Invalid central receipt collection');
    const shared=parsed.filter(trade=>Array.isArray(trade.sides)
     &&trade.sides.some(side=>norm(side.manager)===norm(firstName))
     &&trade.sides.some(side=>norm(side.manager)===norm(secondName))
@@ -241,13 +240,13 @@ fetch(depth+'data/unified_record_book_2016_2026.json').then(r=>{if(!r.ok)throw E
    const portfolio=portfolioBase+'?manager='+encodeURIComponent(firstName)+'&partner='+encodeURIComponent(secondName);
    // Older deployed Museum versions have receipts but no portfolio route.
    // Only expose a portfolio link if the destination exists on this deployment.
-   const portfolioAvailable=!!page.querySelector('a#manager-entry[href="trade-portfolios.html"]');
+   const portfolioAvailable=false; // No verified deployed portfolio destination.
    const dates=parsed.filter(trade=>/^\d{4}-\d{2}-\d{2}$/.test(String(trade.date||''))).map(trade=>trade.date).sort();
    const cutoff=dates.length?dates[dates.length-1]:'date not verified';
    const header='<h2 id="rivalry-trade-heading">Trade rivalry</h2>';
    const intro='<p class="muted">'+shared.length+' documented shared '+(shared.length===1?'transaction':'transactions')
     +' · '+qualified.length+' complete source-qualified '+(qualified.length===1?'receipt':'receipts')
-    +' · '+multipart+' involving three or more managers. Latest dated receipt in this deployed archive: '+E(cutoff)+'. This is recorded archive coverage, not a complete all-time trade count or proof that either manager won a trade.</p>';
+    +' · '+multipart+' involving three or more managers. Latest dated receipt in the central archive: '+E(cutoff)+'. This is recorded archive coverage, not a complete all-time trade count or proof that either manager won a trade.</p>';
    const items=shared.map(trade=>{
     const assets=trade.sides.filter(side=>norm(side.manager)===norm(firstName)||norm(side.manager)===norm(secondName))
      .map(side=>'<span><strong>'+E(side.manager)+':</strong> '+E(side.assets||'Assets unverified')+'</span>').join(' · ');
