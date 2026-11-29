@@ -1,3 +1,4 @@
+import {loadCentralMatchups} from './fellas-matchup-source.mjs';
 // Opponent scoring-average record: completed regular seasons, canonical matchups only.
 const container=document.getElementById('opponent-average-record');
 const number=(n,dp=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
@@ -16,9 +17,7 @@ const table=(entries,captionText)=>{
 };
 async function loadOpponentAverage(){
  try{
-  const response=await fetch('../data/unified_record_book_2016_2026.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Matchup ledger HTTP '+response.status);
-  const source=await response.json();
+  const source=await loadCentralMatchups();
   if(!Array.isArray(source.games))throw Error('Invalid canonical matchup ledger');
   const bySeason=new Map(),seasonWeeks=new Map();
   for(const game of source.games){
