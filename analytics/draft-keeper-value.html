@@ -85,6 +85,7 @@ const redrawKeepers=()=>{
 };
 for(const id of ['draft-year','draft-manager','draft-position','draft-round'])$(id).addEventListener('change',redrawDraft);
 $('keeper-manager').addEventListener('change',redrawKeepers);
-fetch('../data/draft_keeper_value_pilot_2025_2026w8_v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Research source unavailable');return r.json()}).then(x=>{data=x;redrawDraft();redrawKeepers()}).catch(err=>{console.error(err);$('draft-rows').innerHTML='<tr><td colspan="6">The verified value source is unavailable. Please use the Draft Engine.</td></tr>';$('keeper-rows').textContent='Keeper receipts unavailable.'});
+const loadLeagueData=key=>import('../assets/league-data.mjs').then(m=>m.loadLeagueData(key));
+loadLeagueData('draftKeeperValue').then(x=>{data=x;redrawDraft();redrawKeepers()}).catch(err=>{console.error(err);$('draft-rows').innerHTML='<tr><td colspan="6">The verified value source is unavailable. Please use the Draft Engine.</td></tr>';$('keeper-rows').textContent='Keeper receipts unavailable.'});
 })();
 </script></body></html>
