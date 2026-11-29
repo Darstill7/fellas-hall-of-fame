@@ -1,0 +1,1353 @@
+{
+  "status": "ORIGINAL_RECEIPT_OWNERSHIP_WINDOWS_RESEARCH",
+  "sources": {
+    "data-integrity/trade-grading-v2/2020-original-transaction-inventory.json": "44cea33fea68aa71ad02e7c10bcdea1d005a9c81",
+    "data-integrity/trade-grading-v2/2021-original-transaction-inventory.json": "a0a4ccc710e3b7eaf000fb0ebcbfcae13ca3db9e",
+    "data-integrity/trade-grading-v2/2022-original-transaction-inventory.json": "7eecdfa852b831d975cd31a0ad5be9d5e7cb99fe",
+    "data-integrity/trade-grading-v2/2020-2022-archive-reconciliation.json": "c31eaa1981af4631de33e1409adb07f1b601e1d8"
+  },
+  "summary": {
+    "trades": 21,
+    "spells": 75,
+    "withExit": 18,
+    "reacquisitionSpells": 1,
+    "issues": 0
+  },
+  "diff": [
+    {
+      "year": 2020,
+      "trade": "614849640176623616",
+      "manager": "Evans",
+      "oldIds": [
+        "5052"
+      ],
+      "receiptIds": [
+        "5052",
+        "5347"
+      ],
+      "faabIn": 0,
+      "faabOut": 0
+    },
+    {
+      "year": 2020,
+      "trade": "629416763662086144",
+      "manager": "Stew",
+      "oldIds": [],
+      "receiptIds": [],
+      "faabIn": 5,
+      "faabOut": 0
+    },
+    {
+      "year": 2021,
+      "trade": "748585137259884544",
+      "manager": "Mitch",
+      "oldIds": [],
+      "receiptIds": [],
+      "faabIn": 5,
+      "faabOut": 0
+    }
+  ],
+  "cash": [
+    {
+      "year": 2020,
+      "id": "614536176472264704",
+      "sides": [
+        {
+          "team_id": "1",
+          "acquired": [],
+          "gave_up": [],
+          "faab_acquired": 1
+        },
+        {
+          "team_id": "7",
+          "acquired": [],
+          "gave_up": [],
+          "faab_gave_up": 1
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "625902992721264640",
+      "sides": [
+        {
+          "team_id": "1",
+          "acquired": [],
+          "gave_up": [],
+          "faab_acquired": 1
+        },
+        {
+          "team_id": "4",
+          "acquired": [],
+          "gave_up": [],
+          "faab_gave_up": 1
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "625903284296683520",
+      "sides": [
+        {
+          "team_id": "1",
+          "acquired": [],
+          "gave_up": [],
+          "faab_gave_up": 1
+        },
+        {
+          "team_id": "4",
+          "acquired": [],
+          "gave_up": [],
+          "faab_acquired": 1
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "spells": [
+    {
+      "year": 2020,
+      "trade": "614849640176623616",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "Ronald Jones",
+      "playerId": "5052",
+      "from": "2020-09-24",
+      "fromTimestamp": 1600967274153,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "614849640176623616",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "Nyheim Miller-Hines",
+      "playerId": "5347",
+      "from": "2020-09-24",
+      "fromTimestamp": 1600967274153,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "632243143634399232",
+        "date": "2020-11-11",
+        "timestamp": 1605101021253,
+        "week": 10
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "632243143634399232",
+          "date": "2020-11-11",
+          "timestamp": 1605101021253,
+          "week": 10
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "trade": "614849640176623616",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "A.J. Green",
+      "playerId": "830",
+      "from": "2020-09-24",
+      "fromTimestamp": 1600967274153,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "621850196678103040",
+        "date": "2020-10-14",
+        "timestamp": 1602659144499,
+        "week": 5
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "621850196678103040",
+          "date": "2020-10-14",
+          "timestamp": 1602659144499,
+          "week": 5
+        },
+        {
+          "type": "reacquire",
+          "id": "624366327338975232",
+          "date": "2020-10-21",
+          "timestamp": 1603263929154,
+          "week": 6
+        },
+        {
+          "type": "exit",
+          "id": "629696486346670080",
+          "date": "2020-11-04",
+          "timestamp": 1604493850841,
+          "week": 9
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "trade": "616864423201554432",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "DeSean Jackson",
+      "playerId": "147",
+      "from": "2020-09-30",
+      "fromTimestamp": 1601478249138,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "622504115251048448",
+        "date": "2020-10-15",
+        "timestamp": 1602779055944,
+        "week": 6
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "622504115251048448",
+          "date": "2020-10-15",
+          "timestamp": 1602779055944,
+          "week": 6
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "trade": "616864423201554432",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Travis Kelce",
+      "playerId": "1466",
+      "from": "2020-09-30",
+      "fromTimestamp": 1601478249138,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "616864423201554432",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Marquise Brown",
+      "playerId": "5848",
+      "from": "2020-09-30",
+      "fromTimestamp": 1601478249138,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "616864423201554432",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Allen Robinson",
+      "playerId": "1992",
+      "from": "2020-09-30",
+      "fromTimestamp": 1601478249138,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "616864423201554432",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Tyler Higbee",
+      "playerId": "3271",
+      "from": "2020-09-30",
+      "fromTimestamp": 1601478249138,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "634628022720331776",
+        "date": "2020-11-18",
+        "timestamp": 1605686718092,
+        "week": 10
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "634628022720331776",
+          "date": "2020-11-18",
+          "timestamp": 1605686718092,
+          "week": 10
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "trade": "616864423201554432",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "D'Andre Swift",
+      "playerId": "6790",
+      "from": "2020-09-30",
+      "fromTimestamp": 1601478249138,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "622492390107738112",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Lamar Jackson",
+      "playerId": "4881",
+      "from": "2020-10-15",
+      "fromTimestamp": 1602779024193,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "622492390107738112",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "J.K. Dobbins",
+      "playerId": "6806",
+      "from": "2020-10-15",
+      "fromTimestamp": 1602779024193,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "622492390107738112",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "Kyler Murray",
+      "playerId": "5849",
+      "from": "2020-10-15",
+      "fromTimestamp": 1602779024193,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "629416763662086144",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "George Kittle",
+      "playerId": "4217",
+      "from": "2020-11-03",
+      "fromTimestamp": 1604429247272,
+      "providerWeek": 8,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "629818920752209920",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "Michael Thomas",
+      "playerId": "3199",
+      "from": "2020-11-04",
+      "fromTimestamp": 1604529388114,
+      "providerWeek": 9,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "629818920752209920",
+      "manager": "Stover",
+      "roster": "8",
+      "player": "DJ Moore",
+      "playerId": "4983",
+      "from": "2020-11-04",
+      "fromTimestamp": 1604529388114,
+      "providerWeek": 9,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2020,
+      "trade": "629818920752209920",
+      "manager": "Stover",
+      "roster": "8",
+      "player": "Clyde Edwards-Helaire",
+      "playerId": "6820",
+      "from": "2020-11-04",
+      "fromTimestamp": 1604529388114,
+      "providerWeek": 9,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "737360507476066304",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Tyreek Hill",
+      "playerId": "3321",
+      "from": "2021-08-30",
+      "fromTimestamp": 1630336326433,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "737360507476066304",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Josh Jacobs",
+      "playerId": "5850",
+      "from": "2021-08-30",
+      "fromTimestamp": 1630336326433,
+      "providerWeek": 1,
+      "firstExit": {
+        "type": "exit",
+        "id": "738428315181928448",
+        "date": "2021-08-31",
+        "timestamp": 1630440158693,
+        "week": 1
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "738428315181928448",
+          "date": "2021-08-31",
+          "timestamp": 1630440158693,
+          "week": 1
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "737360507476066304",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Javonte Williams",
+      "playerId": "7588",
+      "from": "2021-08-30",
+      "fromTimestamp": 1630336326433,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "737360507476066304",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "Corey Davis",
+      "playerId": "4036",
+      "from": "2021-08-30",
+      "fromTimestamp": 1630336326433,
+      "providerWeek": 1,
+      "firstExit": {
+        "type": "exit",
+        "id": "761568718777126912",
+        "date": "2021-11-03",
+        "timestamp": 1635934641120,
+        "week": 9
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "761568718777126912",
+          "date": "2021-11-03",
+          "timestamp": 1635934641120,
+          "week": 9
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "737360507476066304",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "A.J. Brown",
+      "playerId": "5859",
+      "from": "2021-08-30",
+      "fromTimestamp": 1630336326433,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "737360507476066304",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "Jonathan Taylor",
+      "playerId": "6813",
+      "from": "2021-08-30",
+      "fromTimestamp": 1630336326433,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "738428315181928448",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Dak Prescott",
+      "playerId": "3294",
+      "from": "2021-08-31",
+      "fromTimestamp": 1630440158693,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "738428315181928448",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Noah Fant",
+      "playerId": "5857",
+      "from": "2021-08-31",
+      "fromTimestamp": 1630440158693,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "738428315181928448",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Antonio Gibson",
+      "playerId": "6945",
+      "from": "2021-08-31",
+      "fromTimestamp": 1630440158693,
+      "providerWeek": 1,
+      "firstExit": {
+        "type": "exit",
+        "id": "754024908207583232",
+        "date": "2021-10-13",
+        "timestamp": 1634136227162,
+        "week": 6
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "754024908207583232",
+          "date": "2021-10-13",
+          "timestamp": 1634136227162,
+          "week": 6
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "738428315181928448",
+      "manager": "Birch",
+      "roster": "10",
+      "player": "Lamar Jackson",
+      "playerId": "4881",
+      "from": "2021-08-31",
+      "fromTimestamp": 1630440158693,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "738428315181928448",
+      "manager": "Birch",
+      "roster": "10",
+      "player": "Mark Andrews",
+      "playerId": "5012",
+      "from": "2021-08-31",
+      "fromTimestamp": 1630440158693,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "738428315181928448",
+      "manager": "Birch",
+      "roster": "10",
+      "player": "Josh Jacobs",
+      "playerId": "5850",
+      "from": "2021-08-31",
+      "fromTimestamp": 1630440158693,
+      "providerWeek": 1,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "746234454665732096",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "Kenyan Drake",
+      "playerId": "3242",
+      "from": "2021-09-22",
+      "fromTimestamp": 1632278741445,
+      "providerWeek": 2,
+      "firstExit": {
+        "type": "exit",
+        "id": "751585745763987456",
+        "date": "2021-10-06",
+        "timestamp": 1633554514879,
+        "week": 5
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "751585745763987456",
+          "date": "2021-10-06",
+          "timestamp": 1633554514879,
+          "week": 5
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "746234454665732096",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "Saquon Barkley",
+      "playerId": "4866",
+      "from": "2021-09-22",
+      "fromTimestamp": 1632278741445,
+      "providerWeek": 2,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "746234454665732096",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "Nyheim Miller-Hines",
+      "playerId": "5347",
+      "from": "2021-09-22",
+      "fromTimestamp": 1632278741445,
+      "providerWeek": 2,
+      "firstExit": {
+        "type": "exit",
+        "id": "768166286810329088",
+        "date": "2021-11-21",
+        "timestamp": 1637507623916,
+        "week": 11
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "768166286810329088",
+          "date": "2021-11-21",
+          "timestamp": 1637507623916,
+          "week": 11
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "746234454665732096",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "Clyde Edwards-Helaire",
+      "playerId": "6820",
+      "from": "2021-09-22",
+      "fromTimestamp": 1632278741445,
+      "providerWeek": 2,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "746234454665732096",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "Ty'Son Williams",
+      "playerId": "7098",
+      "from": "2021-09-22",
+      "fromTimestamp": 1632278741445,
+      "providerWeek": 2,
+      "firstExit": {
+        "type": "exit",
+        "id": "751450400925839360",
+        "date": "2021-10-06",
+        "timestamp": 1633522246155,
+        "week": 5
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "751450400925839360",
+          "date": "2021-10-06",
+          "timestamp": 1633522246155,
+          "week": 5
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "748312121284149248",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "Aaron Rodgers",
+      "playerId": "96",
+      "from": "2021-09-27",
+      "fromTimestamp": 1632774337157,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "748312121284149248",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "Keenan Allen",
+      "playerId": "1479",
+      "from": "2021-09-27",
+      "fromTimestamp": 1632774337157,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "748312121284149248",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "Leonard Fournette",
+      "playerId": "3969",
+      "from": "2021-09-27",
+      "fromTimestamp": 1632774337157,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "751504917667168256",
+        "date": "2021-10-07",
+        "timestamp": 1633571058087,
+        "week": 5
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "751504917667168256",
+          "date": "2021-10-07",
+          "timestamp": 1633571058087,
+          "week": 5
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "748312121284149248",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "Patrick Mahomes",
+      "playerId": "4046",
+      "from": "2021-09-27",
+      "fromTimestamp": 1632774337157,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "748312121284149248",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "Brandon Aiyuk",
+      "playerId": "6803",
+      "from": "2021-09-27",
+      "fromTimestamp": 1632774337157,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "753975854740164608",
+        "date": "2021-10-13",
+        "timestamp": 1634124361265,
+        "week": 6
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "753975854740164608",
+          "date": "2021-10-13",
+          "timestamp": 1634124361265,
+          "week": 6
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "748585137259884544",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "AJ Dillon",
+      "playerId": "6828",
+      "from": "2021-09-28",
+      "fromTimestamp": 1632849690195,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "751165345997402112",
+      "manager": "Koble",
+      "roster": "5",
+      "player": "Zack Moss",
+      "playerId": "6845",
+      "from": "2021-10-05",
+      "fromTimestamp": 1633454535228,
+      "providerWeek": 4,
+      "firstExit": {
+        "type": "exit",
+        "id": "767963743245209600",
+        "date": "2021-11-21",
+        "timestamp": 1637459333767,
+        "week": 11
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "767963743245209600",
+          "date": "2021-11-21",
+          "timestamp": 1637459333767,
+          "week": 11
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "751165345997402112",
+      "manager": "Koble",
+      "roster": "5",
+      "player": "James Robinson",
+      "playerId": "6955",
+      "from": "2021-10-05",
+      "fromTimestamp": 1633454535228,
+      "providerWeek": 4,
+      "firstExit": {
+        "type": "exit",
+        "id": "781666148512055296",
+        "date": "2021-12-28",
+        "timestamp": 1640726241761,
+        "week": 16
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "781666148512055296",
+          "date": "2021-12-28",
+          "timestamp": 1640726241761,
+          "week": 16
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "trade": "751165345997402112",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "Joe Mixon",
+      "playerId": "4018",
+      "from": "2021-10-05",
+      "fromTimestamp": 1633454535228,
+      "providerWeek": 4,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "751504917667168256",
+      "manager": "Stover",
+      "roster": "8",
+      "player": "Leonard Fournette",
+      "playerId": "3969",
+      "from": "2021-10-07",
+      "fromTimestamp": 1633571058087,
+      "providerWeek": 5,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "751504917667168256",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "DeVonta Smith",
+      "playerId": "7525",
+      "from": "2021-10-07",
+      "fromTimestamp": 1633571058087,
+      "providerWeek": 5,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "754017147822415872",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Kareem Hunt",
+      "playerId": "4098",
+      "from": "2021-10-13",
+      "fromTimestamp": 1634134757894,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "754017147822415872",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "CeeDee Lamb",
+      "playerId": "6786",
+      "from": "2021-10-13",
+      "fromTimestamp": 1634134757894,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "754024908207583232",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Amari Cooper",
+      "playerId": "2309",
+      "from": "2021-10-13",
+      "fromTimestamp": 1634136227162,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "754024908207583232",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "Antonio Gibson",
+      "playerId": "6945",
+      "from": "2021-10-13",
+      "fromTimestamp": 1634136227162,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "759191673220775936",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "Kyle Pitts Sr.",
+      "playerId": "7553",
+      "from": "2021-10-27",
+      "fromTimestamp": 1635370780439,
+      "providerWeek": 8,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "759191673220775936",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "Jarvis Landry",
+      "playerId": "1825",
+      "from": "2021-10-27",
+      "fromTimestamp": 1635370780439,
+      "providerWeek": 8,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2021,
+      "trade": "759191673220775936",
+      "manager": "Kuhl",
+      "roster": "9",
+      "player": "George Kittle",
+      "playerId": "4217",
+      "from": "2021-10-27",
+      "fromTimestamp": 1635370780439,
+      "providerWeek": 8,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "875965138744864768",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Jonathan Taylor",
+      "playerId": "6813",
+      "from": "2022-09-15",
+      "fromTimestamp": 1663209531115,
+      "providerWeek": 2,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "875965138744864768",
+      "manager": "Mitch",
+      "roster": "6",
+      "player": "Adam Thielen",
+      "playerId": "1689",
+      "from": "2022-09-15",
+      "fromTimestamp": 1663209531115,
+      "providerWeek": 2,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "875965138744864768",
+      "manager": "Mitch",
+      "roster": "6",
+      "player": "Saquon Barkley",
+      "playerId": "4866",
+      "from": "2022-09-15",
+      "fromTimestamp": 1663209531115,
+      "providerWeek": 2,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "880505837758652416",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "Mike Williams",
+      "playerId": "4068",
+      "from": "2022-09-27",
+      "fromTimestamp": 1664291637734,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "880505837758652416",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "James Conner",
+      "playerId": "4137",
+      "from": "2022-09-27",
+      "fromTimestamp": 1664291637734,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "880505837758652416",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "James Robinson",
+      "playerId": "6955",
+      "from": "2022-09-27",
+      "fromTimestamp": 1664291637734,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "885980047650119680",
+        "date": "2022-10-12",
+        "timestamp": 1665597582411,
+        "week": 6
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "885980047650119680",
+          "date": "2022-10-12",
+          "timestamp": 1665597582411,
+          "week": 6
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "trade": "880505837758652416",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "Cordarrelle Patterson",
+      "playerId": "1535",
+      "from": "2022-09-27",
+      "fromTimestamp": 1664291637734,
+      "providerWeek": 3,
+      "firstExit": {
+        "type": "exit",
+        "id": "896468742987522048",
+        "date": "2022-11-10",
+        "timestamp": 1668098019043,
+        "week": 10
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "896468742987522048",
+          "date": "2022-11-10",
+          "timestamp": 1668098019043,
+          "week": 10
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "trade": "880505837758652416",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "Justin Jefferson",
+      "playerId": "6794",
+      "from": "2022-09-27",
+      "fromTimestamp": 1664291637734,
+      "providerWeek": 3,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "881580705233195008",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "Leonard Fournette",
+      "playerId": "3969",
+      "from": "2022-09-30",
+      "fromTimestamp": 1664549235667,
+      "providerWeek": 4,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "881580705233195008",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "Alvin Kamara",
+      "playerId": "4035",
+      "from": "2022-09-30",
+      "fromTimestamp": 1664549235667,
+      "providerWeek": 4,
+      "firstExit": {
+        "type": "exit",
+        "id": "885980047650119680",
+        "date": "2022-10-12",
+        "timestamp": 1665597582411,
+        "week": 6
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "885980047650119680",
+          "date": "2022-10-12",
+          "timestamp": 1665597582411,
+          "week": 6
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "trade": "885980047650119680",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "Alvin Kamara",
+      "playerId": "4035",
+      "from": "2022-10-12",
+      "fromTimestamp": 1665597582411,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "885980047650119680",
+      "manager": "Evans",
+      "roster": "2",
+      "player": "Gabe Davis",
+      "playerId": "6943",
+      "from": "2022-10-12",
+      "fromTimestamp": 1665597582411,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "885980047650119680",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "A.J. Brown",
+      "playerId": "5859",
+      "from": "2022-10-12",
+      "fromTimestamp": 1665597582411,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "885980047650119680",
+      "manager": "Tony",
+      "roster": "7",
+      "player": "James Robinson",
+      "playerId": "6955",
+      "from": "2022-10-12",
+      "fromTimestamp": 1665597582411,
+      "providerWeek": 6,
+      "firstExit": {
+        "type": "exit",
+        "id": "906201350784819200",
+        "date": "2022-12-07",
+        "timestamp": 1670417747735,
+        "week": 14
+      },
+      "events": [
+        {
+          "type": "exit",
+          "id": "906201350784819200",
+          "date": "2022-12-07",
+          "timestamp": 1670417747735,
+          "week": 14
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "trade": "886267215865982976",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Keenan Allen",
+      "playerId": "1479",
+      "from": "2022-10-13",
+      "fromTimestamp": 1665667812973,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "886267215865982976",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Tee Higgins",
+      "playerId": "6801",
+      "from": "2022-10-13",
+      "fromTimestamp": 1665667812973,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "886267215865982976",
+      "manager": "Stilly",
+      "roster": "1",
+      "player": "Najee Harris",
+      "playerId": "7528",
+      "from": "2022-10-13",
+      "fromTimestamp": 1665667812973,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "886267215865982976",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "DK Metcalf",
+      "playerId": "5846",
+      "from": "2022-10-13",
+      "fromTimestamp": 1665667812973,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "886267215865982976",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "CeeDee Lamb",
+      "playerId": "6786",
+      "from": "2022-10-13",
+      "fromTimestamp": 1665667812973,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "886267215865982976",
+      "manager": "Thommy",
+      "roster": "3",
+      "player": "DeVonta Smith",
+      "playerId": "7525",
+      "from": "2022-10-13",
+      "fromTimestamp": 1665667812973,
+      "providerWeek": 6,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "896468742987522048",
+      "manager": "Stew",
+      "roster": "4",
+      "player": "Ja'Marr Chase",
+      "playerId": "7564",
+      "from": "2022-11-10",
+      "fromTimestamp": 1668098019043,
+      "providerWeek": 10,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "896468742987522048",
+      "manager": "Birch",
+      "roster": "10",
+      "player": "Cordarrelle Patterson",
+      "playerId": "1535",
+      "from": "2022-11-10",
+      "fromTimestamp": 1668098019043,
+      "providerWeek": 10,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "896468742987522048",
+      "manager": "Birch",
+      "roster": "10",
+      "player": "Jeff Wilson",
+      "playerId": "5284",
+      "from": "2022-11-10",
+      "fromTimestamp": 1668098019043,
+      "providerWeek": 10,
+      "firstExit": null,
+      "events": []
+    },
+    {
+      "year": 2022,
+      "trade": "896468742987522048",
+      "manager": "Birch",
+      "roster": "10",
+      "player": "Chase Claypool",
+      "playerId": "6886",
+      "from": "2022-11-10",
+      "fromTimestamp": 1668098019043,
+      "providerWeek": 10,
+      "firstExit": null,
+      "events": []
+    }
+  ],
+  "limitations": [
+    "Only events in requested provider weeks; no exact kickoff chronology certified. Reacquisitions not automatically credited to original trade. Provider week labels can differ from NFL scoring week."
+  ]
+}
