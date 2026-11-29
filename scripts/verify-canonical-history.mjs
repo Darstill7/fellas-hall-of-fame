@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {buildRecordsArchive} from '../assets/records-archive-data.mjs';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const canonical=json('data/manager_record_books_2016_2026.json').managers;
 const generated=json('data/career_core_generated.json').managers;
@@ -30,13 +31,27 @@ for(const [slug,id] of Object.entries(ids)){
  for(const a of m.annual){const s=annual.find(x=>x.year===a.year);check(!!s&&s.w===a.w&&s.l===a.l&&s.t===a.t,id+' '+a.year+' annual record drift')}
 }
 const extract=p=>{const match=read(p).match(/<script id="(?:records-data|book-data)" type="application\/json">([\s\S]*?)<\/script>/);return match?JSON.parse(match[1]):null};
-for(const p of ['analytics/records.html','analytics/records-archive.html']){
+for(const p of ['analytics/records.html']){
  const d=extract(p);check(!!d,p+' missing embedded fallback');
  for(const id of Object.values(ids)){
   const m=canonical.find(x=>x.manager===id);
   const x=(d?.career||d?.career_records||[]).find(x=>x.manager===name(id));
   check(!!x&&x.w===m.regular.w&&x.l===m.regular.l,p+' has stale career record for '+id);
  }
+}
+const centralLedger=json('data/fellas-central-matchups-v1.json');
+const centralCareer=json('data/fellas-central-career-v1.json');
+const centralGuide=json('data/fellas-central-season-guide-v1.json');
+const archive=buildRecordsArchive(centralLedger,centralCareer,centralGuide);
+check(!extract('analytics/records-archive.html'),'Records Archive must not embed independent statistics');
+for(const id of Object.values(ids)){
+ const m=centralCareer.core.managers[id],x=archive.career_records.find(r=>r.manager===id);
+ check(!!m&&!!x&&['w','l','t'].every(k=>x[k]===m[k]),id+' central archive career drift');
+}
+const brackets=json('data/playoff_explorer_verified_2016_2025_v1.json');
+for(const season of brackets.seasons){
+ const final=season.matches.filter(m=>m.round==='final');
+ check(final.length===1&&archive.championships.find(c=>c.year===season.year)?.manager===final[0].winner,'Central archive championship drift '+season.year);
 }
 const matchups=json('data/unified_record_book_2016_2026.json').games;
 const games=seasons.seasonYears.reduce((sum,y)=>sum+seasons.bySeason[y].games.length,0);
