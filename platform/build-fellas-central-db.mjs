@@ -1,0 +1,72 @@
+// Offline consolidated database build. Existing checked-in evidence only.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {DatabaseSync} from 'node:sqlite';
+const root=process.cwd();
+const dir=path.join(root,'data-integrity');
+const target=path.join(dir,'fellas-central-v1.sqlite');
+const tmp=target+'.tmp';
+const builders=['build-fellas-facts.mjs','build-fellas-player-facts.mjs','build-fellas-transaction-facts.mjs'];
+for(const script of builders)execFileSync(process.execPath,[path.join('platform',script)],{stdio:'inherit'});
+const inputs=['fellas-consolidated-facts-v1.json','fellas-player-draft-facts-v1.json','fellas-transaction-ownership-facts-v1.json'];
+const [f,p,t]=inputs.map(x=>JSON.parse(fs.readFileSync(path.join(dir,x),'utf8')));
+const sources={};
+for(const doc of [f,p,t])for(const [source,sha] of Object.entries(doc.sources)){
+ if(sources[source])assert.equal(sources[source],sha,'Conflicting source '+source);
+ sources[source]=sha;
+}
+fs.rmSync(tmp,{force:true});
+const db=new DatabaseSync(tmp);
+try{
+ db.exec('PRAGMA foreign_keys=ON; BEGIN;');
+ db.exec(`
+ CREATE TABLE metadata(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+ CREATE TABLE source_registry(path TEXT PRIMARY KEY,blob_sha TEXT NOT NULL);
+ CREATE TABLE matchup(id TEXT PRIMARY KEY,year INTEGER NOT NULL,week INTEGER NOT NULL,home TEXT NOT NULL,away TEXT NOT NULL,home_score REAL NOT NULL,away_score REAL NOT NULL,stage TEXT NOT NULL,payload TEXT NOT NULL);
+ CREATE TABLE identity(year INTEGER NOT NULL,roster TEXT NOT NULL,manager TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,roster));
+ CREATE TABLE starter(year INTEGER NOT NULL,week INTEGER NOT NULL,roster TEXT NOT NULL,player_id TEXT NOT NULL,points REAL NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,week,roster,player_id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
+ CREATE TABLE draft_pick(year INTEGER NOT NULL,overall INTEGER NOT NULL,roster TEXT NOT NULL,player_id TEXT,payload TEXT NOT NULL,PRIMARY KEY(year,overall),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
+ CREATE TABLE transaction_fact(year INTEGER NOT NULL,id TEXT NOT NULL,type TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,id));
+ CREATE TABLE trade(year INTEGER NOT NULL,id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,id),FOREIGN KEY(year,id) REFERENCES transaction_fact(year,id));
+ CREATE TABLE trade_side(year INTEGER NOT NULL,trade_id TEXT NOT NULL,roster TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,trade_id,roster),FOREIGN KEY(year,trade_id) REFERENCES trade(year,id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
+ CREATE TABLE trade_acquisition(year INTEGER NOT NULL,trade_id TEXT NOT NULL,roster TEXT NOT NULL,player_id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,trade_id,roster,player_id),FOREIGN KEY(year,trade_id,roster) REFERENCES trade_side(year,trade_id,roster));
+ CREATE TABLE trade_ownership(year INTEGER NOT NULL,trade_id TEXT NOT NULL,roster TEXT NOT NULL,player_id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,trade_id,roster,player_id),FOREIGN KEY(year,trade_id,roster,player_id) REFERENCES trade_acquisition(year,trade_id,roster,player_id));
+ CREATE TABLE roster_snapshot(year INTEGER NOT NULL,observed_on TEXT NOT NULL,roster TEXT NOT NULL,player_id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,observed_on,player_id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
+ CREATE TABLE evidence(domain TEXT NOT NULL,ordinal INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(domain,ordinal));
+ CREATE INDEX matchup_season_stage ON matchup(year,stage,week);
+ CREATE INDEX starter_player ON starter(player_id,year,week);
+ CREATE INDEX trade_ownership_player ON trade_ownership(player_id,year);
+ CREATE VIEW regular_matchup AS SELECT * FROM matchup WHERE stage='regular';
+ `);
+ const j=JSON.stringify;
+ const insert=(sql,rows)=>{const stmt=db.prepare(sql);for(const r of rows)stmt.run(...r);};
+ insert('INSERT INTO source_registry VALUES (?,?)',Object.entries(sources).sort(([a],[b])=>a.localeCompare(b)));
+ insert('INSERT INTO matchup VALUES (?,?,?,?,?,?,?,?,?)',f.matchups.map(g=>[g.id,g.year,g.week,g.home,g.away,g.homeScore,g.awayScore,g.stage,j(g)]));
+ insert('INSERT INTO identity VALUES (?,?,?,?)',p.identity.map(r=>[r.year,r.roster,r.manager,j(r)]));
+ insert('INSERT INTO starter VALUES (?,?,?,?,?,?)',p.starts.map(r=>[r.year,r.week,r.roster,r.playerId,r.points,j(r)]));
+ insert('INSERT INTO draft_pick VALUES (?,?,?,?,?)',p.picks.map(r=>[r.year,r.overall,r.roster,r.playerId,j(r)]));
+ insert('INSERT INTO transaction_fact VALUES (?,?,?,?)',t.transactions.map(r=>[r.year,r.id,r.type,j(r)]));
+ insert('INSERT INTO trade VALUES (?,?,?)',f.trades.map(r=>[r.year,r.id,j(r)]));
+ insert('INSERT INTO trade_side VALUES (?,?,?,?)',f.trades.flatMap(r=>r.sides.map(s=>[r.year,r.id,s.rosterId,j(s)])));
+ insert('INSERT INTO trade_acquisition VALUES (?,?,?,?,?)',f.trades.flatMap(r=>r.sides.flatMap(s=>s.incoming.map(a=>[r.year,r.id,s.rosterId,a.id,j(a)]))));
+ insert('INSERT INTO trade_ownership VALUES (?,?,?,?,?)',t.ownership.map(r=>[r.year,r.tradeId,r.roster,r.playerId,j(r)]));
+ insert('INSERT INTO roster_snapshot VALUES (?,?,?,?,?)',t.rosterSnapshot.map(r=>[r.year,r.observedOn,r.roster,r.playerId,j(r)]));
+ for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],corrections:f.corrections,starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
+ const counts={};
+ for(const name of ['matchup','identity','starter','draft_pick','transaction_fact','trade','trade_side','trade_acquisition','trade_ownership','roster_snapshot'])counts[name]=Number(db.prepare('SELECT count(*) AS n FROM '+name).get().n);
+ assert.equal(counts.matchup,f.matchups.length);
+ assert.equal(counts.trade,58);assert.equal(counts.trade_side,118);assert.equal(counts.trade_acquisition,188);assert.equal(counts.trade_ownership,counts.trade_acquisition);
+ assert.equal(counts.starter,p.starts.length);assert.equal(counts.draft_pick,p.picks.length);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM regular_matchup WHERE year=2020").get().n,65);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM regular_matchup WHERE year=2021").get().n,65);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM identity WHERE year=2023 AND roster='2' AND manager='Evans'").get().n,1);
+ assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+ insert('INSERT INTO metadata VALUES (?,?)',[['status','STAGED_NOT_PUBLISHED'],['schema','fellas-central-v1'],['counts',j(counts)],['sourceManifestSha256',crypto.createHash('sha256').update(j(Object.entries(sources).sort())).digest('hex')]]);
+ db.exec('COMMIT;');
+ assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
+ console.log(j({counts,status:'STAGED_NOT_PUBLISHED'}));
+}catch(e){try{db.exec('ROLLBACK')}catch{};throw e;}finally{db.close();}
+fs.renameSync(tmp,target);
