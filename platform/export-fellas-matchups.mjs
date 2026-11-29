@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const project=games=>({schema:"fellas-central-matchups-v1",games:games.map(({id,year,week,home,away,homeScore,awayScore,stage,winner,margin,era,source,round})=>({id,year,week,home,away,homeScore,awayScore,stage,winner,margin,era,source,...(round!==undefined?{round}:{})})).sort((a,b)=>a.year-b.year||a.week-b.week||a.id.localeCompare(b.id))});
+const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
+const games=db.prepare('SELECT payload FROM matchup').all().map(r=>JSON.parse(r.payload));
+db.close();
+const doc=project(games);
+assert.equal(new Set(doc.games.map(g=>g.id)).size,doc.games.length);
+assert.equal(doc.games.length,819);
+for(const year of [2020,2021])assert.equal(doc.games.filter(g=>g.year===year&&g.stage==='regular').length,65);
+const out=JSON.stringify(doc)+'\n';
+const target='data/fellas-central-matchups-v1.json';
+if(process.argv.includes('--check'))assert.equal(fs.readFileSync(target,'utf8'),out,'Central matchup export drift');else fs.writeFileSync(target,out);
+console.log('PASS: central matchup projection '+doc.games.length+' games');
