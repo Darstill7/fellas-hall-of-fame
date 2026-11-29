@@ -17,35 +17,13 @@
       "summary": {
         "trades": 8,
         "sides": 17,
-        "uniqueStarts": 59,
-        "reconciledSides": 14,
-        "observedBracketPoints": 209.78,
-        "observedOutsidePoints": 587.7,
+        "uniqueStarts": 63,
+        "reconciledSides": 17,
+        "observedBracketPoints": 234.88,
+        "observedOutsidePoints": 590,
         "sensitiveSideWeeks": 1
       },
-      "issues": [
-        {
-          "trade": "1023059879336013824",
-          "manager": "Stilly",
-          "observed": 57.68,
-          "expected": 74.38,
-          "delta": 16.7
-        },
-        {
-          "trade": "1031251467312775168",
-          "manager": "Stew",
-          "observed": 60.2,
-          "expected": 62.5,
-          "delta": 2.3
-        },
-        {
-          "trade": "1031121022772555776",
-          "manager": "Mitch",
-          "observed": 35,
-          "expected": 43.4,
-          "delta": 8.4
-        }
-      ],
+      "issues": [],
       "rows": [
         {
           "trade": "1012571602774532096",
@@ -259,6 +237,26 @@
           "manager": "Stilly",
           "weeks": [
             {
+              "week": 15,
+              "round": "opening",
+              "margin": 41.3,
+              "points": 16.7,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "3198",
+                  "points": 3,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                },
+                {
+                  "week": 15,
+                  "id": "2216",
+                  "points": 13.7,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
+            },
+            {
               "week": 16,
               "round": "semifinal",
               "margin": 33.08,
@@ -299,10 +297,10 @@
               ]
             }
           ],
-          "observedTotal": 57.68,
+          "observedTotal": 74.38,
           "expectedTotal": 74.38,
-          "reconciled": false,
-          "bracketPoints": 57.68,
+          "reconciled": true,
+          "bracketPoints": 74.38,
           "outsideBracketPoints": 0,
           "sensitiveWins": [
             16
@@ -692,6 +690,20 @@
           "manager": "Stew",
           "weeks": [
             {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 2.3,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "8155",
+                  "points": 2.3,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
+            },
+            {
               "week": 16,
               "round": "outside_verified_title_bracket",
               "margin": null,
@@ -720,11 +732,11 @@
               ]
             }
           ],
-          "observedTotal": 60.2,
+          "observedTotal": 62.5,
           "expectedTotal": 62.5,
-          "reconciled": false,
+          "reconciled": true,
           "bracketPoints": 0,
-          "outsideBracketPoints": 60.2,
+          "outsideBracketPoints": 62.5,
           "sensitiveWins": [],
           "officialGrade": null
         },
@@ -869,12 +881,26 @@
                   "source": "matched"
                 }
               ]
+            },
+            {
+              "week": 17,
+              "round": "final",
+              "margin": -14.78,
+              "points": 8.4,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "6794",
+                  "points": 8.4,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
             }
           ],
-          "observedTotal": 35,
+          "observedTotal": 43.4,
           "expectedTotal": 43.4,
-          "reconciled": false,
-          "bracketPoints": 35,
+          "reconciled": true,
+          "bracketPoints": 43.4,
           "outsideBracketPoints": 0,
           "sensitiveWins": [],
           "officialGrade": null
@@ -982,21 +1008,13 @@
       "summary": {
         "trades": 8,
         "sides": 17,
-        "uniqueStarts": 38,
-        "reconciledSides": 16,
-        "observedBracketPoints": 83.4,
+        "uniqueStarts": 39,
+        "reconciledSides": 17,
+        "observedBracketPoints": 92.7,
         "observedOutsidePoints": 497.16,
         "sensitiveSideWeeks": 1
       },
-      "issues": [
-        {
-          "trade": "1294402688213057536",
-          "manager": "Thommy",
-          "observed": 25.1,
-          "expected": 34.4,
-          "delta": 9.3
-        }
-      ],
+      "issues": [],
       "rows": [
         {
           "trade": "1273856224776962053",
@@ -1638,12 +1656,26 @@
                   "source": "matched"
                 }
               ]
+            },
+            {
+              "week": 17,
+              "round": "final",
+              "margin": -70.32,
+              "points": 9.3,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "5859",
+                  "points": 9.3,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
             }
           ],
-          "observedTotal": 25.1,
+          "observedTotal": 34.4,
           "expectedTotal": 34.4,
-          "reconciled": false,
-          "bracketPoints": 25.1,
+          "reconciled": true,
+          "bracketPoints": 34.4,
           "outsideBracketPoints": 0,
           "sensitiveWins": [
             16
@@ -1703,40 +1735,115 @@
         "title": false
       }
     ],
-    "remaining": [
-      {
-        "trade": "1023059879336013824",
-        "manager": "Stilly",
-        "observed": 57.68,
-        "expected": 74.38,
-        "delta": 16.7,
-        "year": 2023
-      },
-      {
-        "trade": "1031251467312775168",
-        "manager": "Stew",
-        "observed": 60.2,
-        "expected": 62.5,
-        "delta": 2.3,
-        "year": 2023
-      },
-      {
-        "trade": "1031121022772555776",
-        "manager": "Mitch",
-        "observed": 35,
-        "expected": 43.4,
-        "delta": 8.4,
-        "year": 2023
-      },
-      {
-        "trade": "1294402688213057536",
-        "manager": "Thommy",
-        "observed": 25.1,
-        "expected": 34.4,
-        "delta": 9.3,
-        "year": 2025
-      }
-    ],
-    "remainingPoints": 36.7
+    "remaining": [],
+    "remainingPoints": 0,
+    "freshProvider": {
+      "observedOn": "2026-11-29",
+      "evidence": [
+        {
+          "year": 2023,
+          "league": "946275261279055872",
+          "week": 15,
+          "roster": 1,
+          "manager": "Stilly",
+          "trade": "1023059879336013824",
+          "ids": [
+            "3198",
+            "2216"
+          ],
+          "round": "opening",
+          "margin": 41.3,
+          "owner": "Darstill",
+          "teamPoints": 146.36,
+          "starts": [
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "points": 3
+            },
+            {
+              "id": "2216",
+              "name": "Mike Evans",
+              "position": "WR",
+              "points": 13.7
+            }
+          ],
+          "points": 16.7
+        },
+        {
+          "year": 2023,
+          "league": "946275261279055872",
+          "week": 15,
+          "roster": 4,
+          "manager": "Stew",
+          "trade": "1031251467312775168",
+          "ids": [
+            "8155"
+          ],
+          "round": "outside_verified_title_bracket",
+          "margin": null,
+          "owner": "Dsylvester9",
+          "teamPoints": 72.14,
+          "starts": [
+            {
+              "id": "8155",
+              "name": "Breece Hall",
+              "position": "RB",
+              "points": 2.3
+            }
+          ],
+          "points": 2.3
+        },
+        {
+          "year": 2023,
+          "league": "946275261279055872",
+          "week": 17,
+          "roster": 6,
+          "manager": "Mitch",
+          "trade": "1031121022772555776",
+          "ids": [
+            "6794"
+          ],
+          "round": "final",
+          "margin": -14.78,
+          "owner": "huppdawg80",
+          "teamPoints": 90.18,
+          "starts": [
+            {
+              "id": "6794",
+              "name": "Justin Jefferson",
+              "position": "WR",
+              "points": 8.4
+            }
+          ],
+          "points": 8.4
+        },
+        {
+          "year": 2025,
+          "league": "1181421235163095040",
+          "week": 17,
+          "roster": 3,
+          "manager": "Thommy",
+          "trade": "1294402688213057536",
+          "ids": [
+            "5859"
+          ],
+          "round": "final",
+          "margin": -70.32,
+          "owner": "thommy",
+          "teamPoints": 86,
+          "starts": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown",
+              "position": "WR",
+              "points": 9.3
+            }
+          ],
+          "points": 9.3
+        }
+      ]
+    }
   }
 }
