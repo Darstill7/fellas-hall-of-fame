@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 export function verifyMuseumProjection(legacy){
  const html=fs.readFileSync('analytics/trade-museum.html','utf8');
- assert(html.includes('<script src="../assets/fellas-trade-museum-data.js"></script>'));
+ assert(html.includes("loadLeagueData('trades')"));
+ assert(fs.readFileSync('assets/league-data.mjs','utf8').includes("trades:'../assets/fellas-trade-museum-data.js'"));
  assert(!html.includes('id="archive-data"'),'Independent embedded archive must not return');
  const raw=fs.readFileSync('assets/fellas-trade-museum-data.js','utf8');
  const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
