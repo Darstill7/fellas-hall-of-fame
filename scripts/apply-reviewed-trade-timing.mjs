@@ -7,7 +7,7 @@ assert.equal(audit.status,'COMPLETE');
 const path='data/trade_museum_stage66.json',htmlPath='analytics/trade-museum.html';
 const museum=JSON.parse(fs.readFileSync(path,'utf8'));
 const before=fs.readFileSync(htmlPath,'utf8');
-assert(before.includes("fetch('../data/trade_museum_stage66.json')"));
+assert(before.includes("loadLeagueData('trades')"));
 assert(!before.includes('id="archive-data"'));
 const lookup=new Map(audit.audits.map(t=>[String(t.id),t]));
 assert.equal(museum.filter(t=>t.year===2026).length,lookup.size);
