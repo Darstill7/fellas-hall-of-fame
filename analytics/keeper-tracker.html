@@ -33,6 +33,7 @@ h1{font:700 clamp(40px,7vw,67px)/1.06 Georgia,serif;letter-spacing:-.035em;margi
 <p class="note"><strong>2026 keeper selections.</strong> The next-round column is the cost if retained again in 2027, subject to eligibility and the three-year limit. It does not mean the player has been selected for 2027. A Round 1 keeper remains a Round 1 keeper if eligible to be kept again. This page does not recommend who anyone should keep.</p>
 </main><footer>The Fellas · Keeper rounds only</footer>
 <script>
+const loadLeagueData=key=>import('../assets/league-data.mjs').then(m=>m.loadLeagueData(key));
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const managers=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
@@ -45,9 +46,9 @@ function render(){
  r.keepers.map(k=>'<div class="keeper"><div class="name">'+esc(k.name)+'</div><div class="round"><strong>R'+k.round+'</strong><small>2026 round</small></div><div class="round"><strong>'+('R'+Math.max(1,k.round-1))+'</strong><small>2027 if kept</small></div></div>').join('')+'</section>').join('');
 }
 Promise.all([
- fetch('../data/keeper_tracker_2026_v1.json',{cache:'no-store'}),
- fetch('../data/keeper_rules_commissioner_confirmed_2026_v1.json',{cache:'no-store'})
-]).then(async rs=>{for(const r of rs)if(!r.ok)throw Error('Keeper source unavailable');return Promise.all(rs.map(r=>r.json()))})
+ loadLeagueData('keeperTracker'),
+ loadLeagueData('keeperRules')
+])
  .then(([d,r])=>{
   if(r.confirmed?.keepersPerTeam!==2||r.confirmed?.maxConsecutiveKeeperYears!==3||r.confirmed?.annualKeeperRoundEscalation!==-1||r.confirmed?.firstKeeperRoundForFreeAgentOrWaiverAcquisition!==9||r.confirmed?.keeperTenureResetWhenPlayerTradedToNewManager!==true||r.confirmed?.keeperDraftRoundCostContinuesAcrossTrade!==true)throw Error('Keeper rules mismatch');
   records=(d.managers||[]).map(row=>({manager:row.manager,keepers:row.keepers.map(k=>({name:k.player,round:k.round2026}))})).sort((a,b)=>managers.indexOf(a.manager)-managers.indexOf(b.manager));
