@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {computeDraftValue} from '../assets/fellas-draft-value-lab.mjs';
 const $=id=>document.getElementById(id),safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f=n=>n===null?'Not comparable':Number(n).toFixed(2),signed=n=>n===null?'N/A':(n>0?'+':'')+f(n);
@@ -19,9 +20,8 @@ const render=()=>{
 };
 (async()=>{
  try{
-  const [b,v]=await Promise.all([fetch('../data/fellas_2026_sleeper_draft_board_verified_v1.json',{cache:'no-store'}),fetch('../data/v9_draft_engine.json',{cache:'no-store'})]);
-  if(!b.ok||!v.ok)throw Error('Draft source unavailable');
-  source=computeDraftValue(await b.json(),await v.json());
+  const [b,v]=await Promise.all([loadLeagueData('draftBoard2026'),loadLeagueData('draftProduction')]);
+  source=computeDraftValue(b,v);
   $('manager-choice').innerHTML='<option value="ALL">Entire league</option>'+source.managers.map(x=>'<option value="'+safe(x.manager)+'">'+safe(x.manager)+'</option>').join('');
   const params=new URLSearchParams(location.search);if(source.managers.some(x=>x.manager===params.get('manager')))manager=params.get('manager');
   if(params.get('type')==='keeper')kind='keeper';
