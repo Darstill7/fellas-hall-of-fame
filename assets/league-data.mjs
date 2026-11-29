@@ -22,6 +22,17 @@ const sources=Object.freeze({
  championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
  tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
  currentRosters:'current-rosters-v1.json',
+ draftBoard2026:'fellas_2026_sleeper_draft_board_verified_v1.json',
+ draftProduction:'v9_draft_engine.json',
+ keeperResearch2025:'keeper_2025_website_research_v1.json',
+ keeperResearch2026:'keeper_2026_website_research_v1.json',
+ managerDraftTradeEvidence:'manager_draft_trade_profile_evidence_v1.json',
+ legacyTradeResearch:'v9_trade_engine.json',
+ espnDraftBoards:'espn_draft_boards_named_2016_2019.json',
+ keeperTracker:'keeper_tracker_2026_v1.json',
+ keeperRules:'keeper_rules_commissioner_confirmed_2026_v1.json',
+ draftIntelligence:'draft_intelligence_research_2025_2026w8_v1.json',
+ draftKeeperValue:'draft_keeper_value_pilot_2025_2026w8_v1.json',
  frontOffice:'front-office/managers.json'
 });
 const pending=new Map();
@@ -29,7 +40,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   return r.json();
  }).then(data=>{
