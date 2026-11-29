@@ -71,7 +71,7 @@ for(const fragment of [
 // only to real season pages; the ESPN era uses its existing origins archive.
 const seasons=read('assets/manager-season-history.js');
 for(const fragment of [
- 'data-season-history','career_core_generated.json',
+ 'data-season-history','fellas-central-career-v1.json',
  'manager_verified_season_endings_v1.json',
  'season-entry-record','season-entry-outcome','season-entry-archive',
  'season-finish-champion','season-finish-finalist',
