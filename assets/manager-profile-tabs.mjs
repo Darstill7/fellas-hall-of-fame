@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {sharedProfileJson,mountDeferredProfileTopic,revealProfileHash} from './manager-mobile-v47.mjs';
 const mountFranchiseLegends=async options=>(await import('./manager-franchise-legends-v46.mjs')).mountFranchiseLegends(options);
 const mountAchievementCabinet=async options=>(await import('./manager-achievements-record-watch.mjs')).mountAchievementCabinet(options);
@@ -187,18 +188,18 @@ async function mountProfileRecordOwnership(){
  snapshot.append(link);
  try{
   const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all([
-   sharedProfileJson('../../data/manager_record_books_2016_2026.json'),
-   sharedProfileJson('../../data/season_guide.json'),
-   sharedProfileJson('../../data/verified_espn_playoff_brackets_2016_2019.json'),
-   sharedProfileJson('../../data/verified_sleeper_playoff_brackets_2020_2025.json'),
-   sharedProfileJson('../../data/fellas_final_placements_2020_2025.json'),
-   sharedProfileJson('../../data/sleeper_postseason_placement_receipts_2020_2025.json'),
-   sharedProfileJson('../../data/fellas_final_placements_2016_2025_verified.json')
+   loadLeagueData('careerRecords'),
+   loadLeagueData('seasonGuide'),
+   loadLeagueData('espnBrackets'),
+   loadLeagueData('sleeperBrackets'),
+   loadLeagueData('sleeperPlacements'),
+   loadLeagueData('placementReceipts'),
+   loadLeagueData('finalPlacements')
   ]);
   const standings=guide['2026']?.standings;
   const week=standings?.[0]?.games;
-  const coverage=String(archive.scope||'').match(/2026 Week (\d+)/);
-  if(archive.source!=='data/unified_record_book_2016_2026.json'||!Number.isInteger(week)||standings.length!==10||Number(coverage?.[1])!==week||!Array.isArray(archive.managers)||!standings.every(row=>{
+  const coverage=String(archive.caveats?.join(' ')||'').match(/2026 through Week (\d+)/);
+  if(archive.schema!=='fellas-central-career-v1'||!Number.isInteger(week)||standings.length!==10||Number(coverage?.[1])!==week||!Array.isArray(archive.managers)||!standings.every(row=>{
    const name=row.name==='Tom'?'Thommy':row.name;
    const matches=archive.managers.filter(m=>m.manager===name);
    const annual=matches[0]?.annual;
