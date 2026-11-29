@@ -25,9 +25,8 @@
 <p class="tm-muted" style="line-height:1.6;max-width:76ch">The main collection shows documented fully represented multi-team player exchanges. One-sided or genuinely unverified exchanges are archived separately. Three-team trades are valid transactions and appear here when all participant sides are documented. FAAB may be part of a trade even when not represented by these player-only receipts; keeper eligibility follows the traded player. Draft-pick trading is banned under current rules.</p></section><dialog id="detail" class="tm-dialog"><button id="close" class="tm-close" aria-label="Close trade details">✕ Close</button><div id="detailBody"></div></dialog><footer class="tm-muted" style="margin-top:28px;padding:18px 0;border-top:1px solid #29445b">The Fellas · Historical trade records. Some transactions and scoring comparisons have incomplete coverage.</footer></main>
 <script>
 async function loadTradeMuseum(){
-const response=await fetch('../data/trade_museum_stage66.json');
-if(!response.ok)throw Error('Trade ledger unavailable');
-const trades=await response.json();
+const {loadLeagueData}=await import('../assets/league-data.mjs');
+const trades=await loadLeagueData('trades');
 if(!Array.isArray(trades)||!trades.length||trades.some(t=>!t||typeof t.id!=='string'||!Array.isArray(t.sides))||new Set(trades.map(t=>t.id)).size!==trades.length)throw Error('Invalid trade ledger');
 const latest2026Trade=trades.filter(t=>t.year===2026&&t.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
 const scoreWeekValues=trades.filter(t=>t.year===2026).map(t=>t.scoring_through_week);
