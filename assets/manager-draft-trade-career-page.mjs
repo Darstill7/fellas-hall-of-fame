@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {buildDraftTradeCareer} from './manager-draft-trade-career.mjs';
 import {buildDraftProduction} from './manager-draft-production.mjs';
 import {buildDraftRoundPeers} from './manager-draft-round-peers.mjs';
@@ -10,11 +11,6 @@ const elt=(tag,cls,value)=>{
  if(cls)e.className=cls;
  if(value!==undefined)e.textContent=String(value);
  return e;
-};
-const fetchJSON=async path=>{
- const r=await fetch(root+path);
- if(!r.ok)throw Error('Career source unavailable');
- return r.json();
 };
 const deepLink=(year,manager)=>{
  const link=elt('a','career-resume-link','Review trade archive');
@@ -30,10 +26,10 @@ export async function mountDraftTradeCareer(host,manager){
  host.append(box);
  try{
   const [source,trade,espnBoard,draftProductionRows]=await Promise.all([
-   fetchJSON('data/manager_draft_trade_profile_evidence_v1.json'),
-   fetchJSON('data/v9_trade_engine.json'),
-   fetchJSON('data/espn_draft_boards_named_2016_2019.json'),
-   fetchJSON('data/v9_draft_engine.json')
+   loadLeagueData('managerDraftTradeEvidence'),
+   loadLeagueData('legacyTradeResearch'),
+   loadLeagueData('espnDraftBoards'),
+   loadLeagueData('draftProduction')
   ]);
   if(source.status!=='research_only_no_draft_or_trade_skill_grades'||
      source.seasonCutoff?.year!==2026||
