@@ -65,7 +65,8 @@ assert.equal(woody.round,13);assert.equal(woody.overall,128);
 assert.equal(woody.starts,3);assert.ok(tol(woody.startedPoints,25.9)&&tol(woody.additionalWeek7to8Points,8.6));
 assert.ok(tol(woody.peerMedianStartedPoints,0)&&tol(woody.pointsAbovePeerMedian,25.9));
 const page=fs.readFileSync('analytics/draft-keeper-value.html','utf8');
-assert.ok(page.includes('draft_keeper_value_pilot_2025_2026w8_v1.json'),'Value page must load audited source');
+const hub=fs.readFileSync('assets/league-data.mjs','utf8');
+assert.ok(page.includes("loadLeagueData('draftKeeperValue')")&&hub.includes("draftKeeperValue:'draft_keeper_value_pilot_2025_2026w8_v1.json'"),'Value page must load audited source through shared data access');
 assert.ok(page.includes('Keeper decision grade: not yet verified'),'Research grade disclaimer required');
 assert.ok(page.includes('Bench points')||page.includes('bench scoring'),'Bench scoring exclusion required');
 assert.ok(page.includes('Round 13'),'Woody benchmark must be prominent');
@@ -162,7 +163,7 @@ for(const k of keeperSlotRows){
 assert.equal(report.keeperResearch.roundSlotProxyStatus,'descriptive_only_not_decision_time_opportunity_cost');
 
 const researchPage=fs.readFileSync('analytics/draft-intelligence.html','utf8');
-assert.ok(researchPage.includes('draft_intelligence_research_2025_2026w8_v1.json'));
+assert.ok(researchPage.includes("loadLeagueData('draftIntelligence')")&&hub.includes("draftIntelligence:'draft_intelligence_research_2025_2026w8_v1.json'"));
 assert.ok(researchPage.includes('Keeper value vs. keeper decisions')&&researchPage.includes('no final grades')||researchPage.includes('No 2026 grades before season end.'));
 assert.ok(fs.readFileSync('analytics/draft-value-lab.html','utf8').includes('draft-intelligence.html'));
 assert.ok(fs.readFileSync('analytics/draft-keeper-value.html','utf8').includes('draft-intelligence.html'));
