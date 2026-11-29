@@ -23,8 +23,10 @@
 </section>
 <div class="tm-notice"><a href="trade-value-lab.html" style="color:#f0cc83;font-weight:850">Explore the position-adjusted Trade Value Lab →</a></div><details class="tm-notice" id="trade-methodology"><summary style="cursor:pointer;font-weight:850;min-height:44px">How are trade statistics calculated?</summary><p style="margin:10px 0 0"> Points shown are historical audit snapshots, NOT continuously updated season totals. Where available, scores represent source-audited starter production credited to acquired players. Newly verified exchanges can appear with <b>Not audited</b> values until production is independently calculated. These are <b>not</b> adjusted for positional scarcity, keeper/draft assets, alternate lineups, or trade-time expectations. Some historical trades have incomplete assets or intentionally ungraded sides. For more context, explore <a href="trades.html" style="color:#efd38a">Trade History</a>. The 2026 season is still in progress.</p></details>
 <p class="tm-muted" style="line-height:1.6;max-width:76ch">The main collection shows documented fully represented multi-team player exchanges. One-sided or genuinely unverified exchanges are archived separately. Three-team trades are valid transactions and appear here when all participant sides are documented. FAAB may be part of a trade even when not represented by these player-only receipts; keeper eligibility follows the traded player. Draft-pick trading is banned under current rules.</p></section><dialog id="detail" class="tm-dialog" aria-labelledby="receipt-title"><button id="close" class="tm-close" aria-label="Close trade details">✕ Close</button><div id="detailBody"></div></dialog><footer class="tm-muted" style="margin-top:28px;padding:18px 0;border-top:1px solid #29445b">The Fellas · Historical trade records. Some transactions and scoring comparisons have incomplete coverage.</footer></main>
-<script src="../assets/fellas-trade-museum-data.js"></script><script>
-const trades=window.FELLAS_TRADE_MUSEUM;if(!Array.isArray(trades)||trades.length!==58)throw Error('Central trade data unavailable or incomplete');
+<script>
+async function loadTradeMuseum(){
+const {loadLeagueData}=await import('../assets/league-data.mjs');
+const trades=await loadLeagueData('trades');if(!Array.isArray(trades)||trades.length!==58)throw Error('Central trade data unavailable or incomplete');
 const latest2026Trade=trades.filter(t=>t.year===2026&&t.date).sort((a,b)=>b.date.localeCompare(a.date))[0];
 const scoreWeekValues=trades.filter(t=>t.year===2026).map(t=>t.scoring_through_week);
 const verifiedScoreWeek=scoreWeekValues.length&&scoreWeekValues.every(w=>Number.isInteger(w))?Math.min(...scoreWeekValues):null;
@@ -58,9 +60,9 @@ function lineagePanel(t){
  return `<details class="tm-lineage"><summary>Related trade appearances (${related.length})</summary><p class="tm-muted">Immutable player-ID matches. These are receiving-side trade events, not continuous ownership histories.</p>${related.map(p=>`<div class="tm-lineage-player"><h3>${esc(p.name)} · ${new Set(p.events.map(e=>e.id)).size} recorded trades</h3>${p.events.map(e=>`<div class="tm-lineage-event"><div><small>${esc(e.date)}</small><strong>${esc(e.manager)} received</strong></div>${e.id===t.id?'<span class="tm-lineage-current">This receipt</span>':`<a href="?trade=${encodeURIComponent(e.id)}">Open receipt →</a>`}</div>`).join('')}</div>`).join('')}<p><a href="greatest-worst-trades.html#trade-lineage-records">Read the qualified player movement research →</a></p></details>`;
 }
 let keeperSourcePromise;
-const keeperOwnershipPromise=fetch('../data/keeper_ownership_snapshot_2026_v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('ownership unavailable');return r.json()}).then(d=>{if(d.schema!=='fellas-keeper-ownership-snapshot-v1'||d.rows?.length!==20||d.providerSnapshot?.rostersChecked!==10)throw Error('invalid ownership');return d}).catch(()=>null);
+const keeperOwnershipPromise=loadLeagueData('keeperOwnership').then(d=>{if(d.schema!=='fellas-keeper-ownership-snapshot-v1'||d.rows?.length!==20||d.providerSnapshot?.rostersChecked!==10)throw Error('invalid ownership');return d}).catch(()=>null);
 function loadKeeperSource(){
- if(!keeperSourcePromise)keeperSourcePromise=Promise.all(['keeper_tracker_2026_v1.json','keeper_rules_commissioner_confirmed_2026_v1.json'].map(async name=>{const r=await fetch('../data/'+name,{cache:'no-store'});if(!r.ok)throw Error('Keeper source unavailable');return r.json()})).then(([ledger,rules])=>{
+ if(!keeperSourcePromise)keeperSourcePromise=Promise.all(['keeperTracker','keeperRules'].map(loadLeagueData)).then(([ledger,rules])=>{
   const r=rules.confirmed;
   if(ledger.schema!=='fellas-keeper-tracker-v1'||ledger.season!==2026||ledger.status!=='recorded_keepers_not_next_season_declarations'||ledger.managers?.length!==10||new Set(ledger.managers.map(m=>m.manager)).size!==10||r?.annualKeeperRoundEscalation!==-1||r.minimumKeeperRound!==1||r.keeperTenureResetWhenPlayerTradedToNewManager!==true||r.keeperDraftRoundCostContinuesAcrossTrade!==true||ledger.managers.some(m=>m.keepers?.length!==2||m.keepers.some(k=>!k.player||!Number.isInteger(k.round2026)||k.round2026<1)))throw Error('Keeper source invalid');
   const rows=ledger.managers.flatMap(m=>m.keepers.map(k=>({...k,manager:m.manager})));
@@ -116,4 +118,13 @@ if(requestedTrade){
   document.querySelector('#results').before(note);
  }
 }
+}
+loadTradeMuseum().catch(()=>{
+ document.getElementById('tm-audit-cutoff').textContent='Verified trade archive unavailable. No trade totals can be confirmed.';
+ for(const id of ['tradeTotal','auditedSides'])document.getElementById(id).textContent='—';
+ document.getElementById('count').textContent='Archive unavailable';
+ document.getElementById('results').textContent='Verified trade receipts could not be loaded. Reload to retry.';
+ document.getElementById('loadMore').hidden=true;
+ for(const id of ['q','year','sort','scope','manager','clearFilters','copyFilters'])document.getElementById(id).disabled=true;
+});
 </script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>
