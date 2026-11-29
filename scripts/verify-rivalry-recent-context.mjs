@@ -30,7 +30,7 @@ assert.deepEqual(streak([]),{last:null,count:null});
 assert.deepEqual(streak([{home:'A',away:'B',homeScore:5,awayScore:5}]),{last:null,count:0});
 assert.deepEqual(streak([{home:'A',away:'B',homeScore:10,awayScore:7},{home:'B',away:'A',homeScore:6,awayScore:9},{home:'A',away:'B',homeScore:3,awayScore:8}]),{last:'A',count:2});
 const playoffBook=JSON.parse(readFileSync(new URL('../data/fellas-central-playoffs-v1.json',import.meta.url),'utf8'));
-assert.ok(js.includes("fetch(depth+'data/fellas-central-playoffs-v1.json')"),'Postseason comparisons must use independently verified bracket evidence');
+assert.ok(js.includes("loadLeagueData('playoffBrackets')"),'Postseason comparisons must use independently verified bracket evidence');
 assert.ok(js.includes("season.year>2025"),'Only completed verified seasons may enter postseason matchup history');
 assert.ok(js.includes("m.home===aCanonical&&m.away===bCanonical"),'Postseason outcomes must match both manager identities');
 assert.ok(js.includes('This section is not counted in regular-season head-to-head W/L'),'Playoff records must be explicitly separated from regular-season series');
@@ -46,11 +46,11 @@ for(const m of playoffRows){
 }
 
 
-// Trade Rivalries is gated on the *published* Trade Museum HTML and its embedded archive.
+// Trade Rivalries consumes the shared generated transaction projection.
 // The rivalry page must not manufacture transactions or infer graded trade winners.
-assert.ok(js.includes("fetch(depth+'assets/fellas-trade-museum-data.js')"),'Rivalry and Museum must share generated trade receipts');
+assert.ok(js.includes("loadLeagueData('trades')"),'Rivalry and Museum must share generated trade receipts');
 assert.ok(!js.includes('DOMParser'),'Rivalries must not scrape Museum HTML');
-assert.ok(js.includes("if(!r.ok)throw Error('Central trade projection unavailable')"),'Missing projection must fail closed');
+assert.ok(readFileSync(new URL('../assets/league-data.mjs',import.meta.url),'utf8').includes('if(!r.ok)throw Error'),'Missing projection must fail closed');
 assert.ok(js.includes("norm(firstName)!==norm(secondName)"),'A manager cannot be paired with themselves in trade rivalry filtering');
 assert.ok(js.includes("new Set(trade.sides.map(side=>norm(side.manager))).size===trade.sides.length"),'Source-qualified receipts require unique participants');
 assert.ok(js.includes("side.source_status==='VERIFIED_SOURCE'"),'Verified trade counts must require source-qualified asset sides');
