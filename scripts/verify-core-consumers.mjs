@@ -205,7 +205,7 @@ for(const legacyName of Object.keys(legacyResumes)){
 }
 
 const archiveBrowser=read('managers/record-books.html');
-assert(archiveBrowser.includes("fetch('../data/career_core_generated.json')"),'Archive manager browser must fetch canonical career records');
+assert(archiveBrowser.includes("fetch('../data/fellas-central-career-v1.json')"),'Archive manager browser must fetch canonical career records');
 assert(archiveBrowser.includes('Object.entries(c.h2h)'),'Archive manager browser head-to-head must be canonical');
 assert(archiveBrowser.includes('Object.entries(c.annual)'),'Archive manager browser annual records must be canonical');
 assert(!archiveBrowser.includes('m.regular.w+')&&!archiveBrowser.includes('m.headToHead.map(')&&!archiveBrowser.includes('m.annual.map('),'Archive manager browser still renders duplicate WLT');
