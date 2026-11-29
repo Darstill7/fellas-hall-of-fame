@@ -7,8 +7,8 @@ assert.equal(audit.status,'COMPLETE');
 const path='data/trade_museum_stage66.json',htmlPath='analytics/trade-museum.html';
 const museum=JSON.parse(fs.readFileSync(path,'utf8'));
 const before=fs.readFileSync(htmlPath,'utf8');
-const re=/(<script id="archive-data" type="application\/json">)([\s\S]*?)(<\/script>)/;
-assert.deepEqual(JSON.parse(before.match(re)[2]),museum);
+assert(before.includes("fetch('../data/trade_museum_stage66.json')"));
+assert(!before.includes('id="archive-data"'));
 const lookup=new Map(audit.audits.map(t=>[String(t.id),t]));
 assert.equal(museum.filter(t=>t.year===2026).length,lookup.size);
 for(const t of museum.filter(t=>t.year===2026)){
@@ -24,5 +24,4 @@ for(const t of museum.filter(t=>t.year===2026)){
 }
 assert.equal(lookup.size,0);
 fs.writeFileSync(path,JSON.stringify(museum,null,2)+'\n');
-fs.writeFileSync(htmlPath,before.replace(re,(_,a,b,c)=>a+JSON.stringify(museum).replace(/</g,'\\u003c')+c));
 console.log('Museum scoring refreshed through Week '+audit.through_week+'; historical seasons untouched.');
