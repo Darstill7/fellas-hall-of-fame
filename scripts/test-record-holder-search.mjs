@@ -32,3 +32,26 @@ assert(js.includes('loadManagerIdentity()'),
  'Shared identity registry must be loaded before rendering record owners');
 assert(html.includes('44 expanded regular-season'),'Archive source-scope explanation removed');
 console.log('PASS: Record Holders source-backed search, family filters, ties and evidence links preserved');
+
+ // Synthetic seasons exercise future eligibility without editing historical evidence.
+ const {completedRecordSeasons,buildRecordCategories,findOwnedRecords}=await import('../assets/manager-record-ownership.mjs');
+ const fixtureArchive={asOf:'2091',managers:[{manager:'Fixture A',annual:[{year:2090,w:10},{year:2091,w:14}]}]};
+ const fixtureGuide={
+  2090:{champion:'Fixture A',standings:[{name:'Fixture A',pf:1000}]},
+  2091:{champion:null,standings:[{name:'Fixture A',pf:2000}]}
+ };
+ const seasonRows=(label)=>buildRecordCategories(fixtureArchive,fixtureGuide).find(c=>c.label===label).rows;
+ assert.deepEqual([...completedRecordSeasons(fixtureGuide)],[2090]);
+ for(const label of ['Most wins in a completed regular season','Most points in a completed regular season']){
+  assert.deepEqual(seasonRows(label).map(r=>r.year),[2090],'Unfinished season must not qualify');
+ }
+ fixtureGuide[2091].champion='Fixture A';
+ assert.deepEqual([...completedRecordSeasons(fixtureGuide)],[2090,2091]);
+ for(const label of ['Most wins in a completed regular season','Most points in a completed regular season']){
+  assert.deepEqual(seasonRows(label).map(r=>r.year),[2090,2091],'New completed season must qualify without a code change');
+  const owned=findOwnedRecords(fixtureArchive,fixtureGuide,'Fixture A').find(r=>r.label===label);
+  assert.match(owned.scope,/Completed seasons through 2091/);
+ }
+ fixtureGuide[2091].champion=' ';
+ assert.deepEqual([...completedRecordSeasons(fixtureGuide)],[2090],'Blank champion must not certify a season');
+ console.log('PASS: dynamic completed-season eligibility, unfinished-season exclusion and coverage labels');
