@@ -7,6 +7,7 @@ if(!check&&process.env.FELLAS_APPROVE_WEEKLY_IMPORT!=='YES')throw Error('Approve
 const run=(script,args=[])=>execFileSync(process.execPath,[script,...args],{stdio:'inherit'});
 run('scripts/verify-locked-trade-receipts.mjs');
 run('platform/build-fellas-central-db.mjs');
+run('scripts/verify-domain-coverage.mjs');
 const exporters=['matchups','career','season-guide','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
 for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',check?['--check']:[]);
 run('platform/export-fellas-historical-receipts.mjs',['--validate-only']);

@@ -23,6 +23,9 @@ for(const r of waiver.rows){
  byManager.set(key,s);
 }
 waiver.managerSeasons=[...byManager.values()].sort((a,b)=>a.year-b.year||a.manager.localeCompare(b.manager));
+const acquisitionRows=db.prepare('SELECT * FROM acquisition_receipt ORDER BY year,week,id').all();
+const acquisitionCoverage=db.prepare('SELECT payload FROM acquisition_receipt_coverage ORDER BY year').all().map(r=>json(r.payload));
+const acquisitions={schema:'fellas-central-acquisition-receipts-v1',scope:'Archived acquisitions only; missing drops and full ownership windows are not inferred',coverage:acquisitionCoverage,rows:acquisitionRows.map(r=>({year:r.year,manager:r.manager,roster:r.roster,bid:r.bid,receipt:json(r.payload)}))};
 db.close();
 const read=p=>json(fs.readFileSync(p,'utf8'));
 assert.deepEqual(espn,read('data/espn_draft_boards_named_2016_2019.json'),'ESPN receipt reconstruction differs from original');
@@ -38,7 +41,8 @@ for(const s of coverage){
  assert.equal(s.throughWeek,source.weeks.length);
 }
 for(const key of ['complete','failed','spend'])assert.equal(waiver.totals[key],coverage.reduce((n,s)=>n+s[key],0));
-const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver,'keeper-selections':keepers,'keeper-tracker':legacyTracker};
+for(const s of acquisitionCoverage){const source=read('data/acquisitions_'+s.year+'.json').weeks.flatMap(w=>w.tx);const rows=acquisitions.rows.filter(r=>r.year===s.year);const byId=new Map(rows.map(r=>[r.receipt.id,r.receipt]));assert.equal(rows.length,source.length);for(const r of source)assert.deepEqual(byId.get(r.id),r);}
+const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver,'keeper-selections':keepers,'keeper-tracker':legacyTracker,'acquisition-receipts':acquisitions};
 for(const [name,doc] of Object.entries(outputs)){
  const file='data/fellas-central-'+name+'-v1.json',out=JSON.stringify(doc)+'\n';
  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8'),out,'Historical receipt projection drift '+name);
