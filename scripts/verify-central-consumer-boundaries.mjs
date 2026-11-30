@@ -4,6 +4,10 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'assets/manager-profile-madden.mjs':['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','matchups'],
+ 'assets/manager-madden-cards.mjs':['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','draftProduction','legacyTradeResearch','waiverAwardEvidence','matchups'],
+ 'assets/home-manager-cards.mjs':['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets'],
+ 'assets/fellas-rating-page.mjs':['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets'],
  'assets/manager-dashboard-v42.mjs':['careerCore','seasonGuide','playoffRace','matchups'],
  'assets/manager-franchise-timeline-v43.mjs':['careerCore','seasonGuide','seasonEndings'],
  'assets/manager-rivalry-intelligence-v44.mjs':['careerCore','matchups','frontOffice','espnBrackets','sleeperBrackets'],

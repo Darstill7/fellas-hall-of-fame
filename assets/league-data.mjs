@@ -20,6 +20,7 @@ const sources=Object.freeze({
  sleeperPlacements:'fellas_final_placements_2020_2025.json',
  placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json',
  scheduleLuck:'fellas-central-fortune-v1.json',
+ ratingLuckEvidence:'all_time_luck_ratings_v1.json',
  championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
  tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
  currentRosters:'current-rosters-v1.json',
@@ -48,7 +49,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['weeklyMatchups','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';

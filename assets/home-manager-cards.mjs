@@ -1,9 +1,10 @@
+import {loadLeagueData} from './league-data.mjs';
 import {managerPersonas} from './manager-personas.mjs';
 import {maddenOvr} from './manager-madden-scale.mjs';
 import {makeRatings} from './fellas-rating-model.mjs';
 import {managerCardTier} from './manager-card-tiers.mjs';
 import {earnedArchetypes} from './manager-madden-archetypes.mjs';
-const files=['season_guide.json','career_core_generated.json','all_time_luck_ratings_v1.json','manager_verified_season_endings_v1.json','verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json'];
+const files=['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets'];
 const slug={Stilly:'stilly',Stew:'stew',Thommy:'tom',Stover:'stover',Birch:'birch',Tony:'tony',Mitch:'mitch',Kuhl:'kuhl',JMid:'jmid',Scott:'scott'};
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The current standings must render independently of all-time rating inputs.
@@ -12,9 +13,7 @@ async function renderSeasonSnapshot(){
  const snapshot=document.getElementById('home-season-snapshot');
  if(!snapshot)return;
  try{
-  const response=await fetch('data/season_guide.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Season guide unavailable');
-  const guide=await response.json();
+  const guide=await loadLeagueData('seasonGuide');
     const season=guide['2026'], table=season?.standings||[];
     const weeks=[...new Set(table.map(row=>Number(row.games)).filter(Number.isFinite))];
     const completedWeek=weeks.length===1?weeks[0]:null;
@@ -28,7 +27,7 @@ async function renderSeasonSnapshot(){
 }
 void renderSeasonSnapshot();
 try{
- const [guide,careers,luck,endings,espn,sleeper]=await Promise.all(files.map(async file=>{const response=await fetch('data/'+file,{cache:'no-store'});if(!response.ok)throw Error('Missing canonical source '+file);return response.json()}));
+ const [guide,careers,luck,endings,espn,sleeper]=await Promise.all(files.map(loadLeagueData));
  const ratings=makeRatings({guide,careers,luck,endings,playoffBrackets:[...espn.seasons,...sleeper.seasons]});
  const current=ratings.filter(r=>Object.hasOwn(slug,r.name));
  const cards=document.getElementById('home-manager-cards');
