@@ -141,7 +141,7 @@ try{
  // 3. Rivalry series result, shareable pairing and progressive ledger.
  await go('analytics/rivalry-war-room.html?a=Stew&b=Stilly');
  await page.waitForFunction(()=>/series/i.test(document.querySelector('#verdict strong')?.textContent||''),null,{timeout:14000});
- assert.match(await page.locator('#verdict').innerText(),/10–10/,'Verified Stew–Stilly series must remain tied at 10–10');
+ assert.match(await page.locator('#verdict').innerText(),/9–9/,'Verified regular-season Stew–Stilly series must be tied at 9–9; 2020 and 2021 Week 14 consolation games excluded');
  assert.equal(await page.locator('#a').inputValue(),'Stew');
  assert.equal(await page.locator('#b').inputValue(),'Stilly');
  const count=Number((await page.locator('#total').innerText()).match(/\d+/)?.[0]);
