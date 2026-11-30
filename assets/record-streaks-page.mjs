@@ -1,3 +1,4 @@
+import {openingLosses,resultRuns} from './streak-statistics.mjs';
 import {loadCentralMatchups} from './fellas-matchup-source.mjs';
 // Derived from canonical regular-season matchups, never a hand-maintained leaderboard.
 const host=document.getElementById('verified-streak-records');
@@ -18,7 +19,7 @@ async function render(){
    weekScores.set(weekKey,entries);
    for(const [name,score,against] of [[g.home,g.homeScore,g.awayScore],[g.away,g.awayScore,g.homeScore]]){
     const key=g.year+'|'+name,rows=teamSeasons.get(key)||[];
-    rows.push({year:g.year,name,week:g.week,loss:score<against});
+    rows.push({year:g.year,name,week:g.week,result:Math.round(score*100)>Math.round(against*100)?'W':Math.round(score*100)<Math.round(against*100)?'L':'T'});
     teamSeasons.set(key,rows);
    }
   }
@@ -45,12 +46,12 @@ async function render(){
   const starts=[];
   for(const rows of teamSeasons.values()){
    rows.sort((a,b)=>a.week-b.week);
-   let length=0;
-   for(const row of rows){if(!row.loss)break;length++}
+   const length=openingLosses(rows);
    starts.push({name:rows[0].name,year:rows[0].year,length});
   }
   starts.sort((a,b)=>b.length-a.length||a.year-b.year||a.name.localeCompare(b.name));
   const worst=starts[0];
+  const outcomes=[...teamSeasons.values()].flatMap(rows=>resultRuns(rows).map(run=>({...run,name:rows[0].name,year:rows[0].year}))).sort((a,b)=>b.length-a.length||a.year-b.year||a.start-b.start||a.name.localeCompare(b.name));
   host.replaceChildren();
   host.append(card('Most consecutive weekly top scores',longest.length+' weeks',
    longest.name+' · '+longest.year+' · Weeks '+longest.start+'–'+longest.end,
@@ -58,6 +59,9 @@ async function render(){
   host.append(card('Most consecutive losses to open a season',worst.length+' losses',
    worst.name+' · '+worst.year+' · Opened 0–'+worst.length,
    'Regular-season opening results; ongoing seasons included'));
+  for(const [result,heading] of [['W','Longest within-season winning streak'],['L','Longest within-season losing streak']]){
+   const top=outcomes.find(r=>r.result===result);if(top){const tied=outcomes.filter(r=>r.result===result&&r.length===top.length);host.append(card(heading,top.length+' games',tied.map(r=>r.name+' · '+r.year+' · W'+r.start+'–'+r.end).join(' / '),'Consecutive recorded regular-season weeks; never crosses season boundaries.'));}
+  }
   const details=make('details',undefined,'leader-nonholders');
   const summary=make('summary','Explore every consecutive weekly scoring-title streak ('+twoPlus.length+')');
   const list=make('div',undefined,'category-list');

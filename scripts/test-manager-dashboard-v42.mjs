@@ -27,3 +27,12 @@ assert.equal(buildManagerDashboard(futureCore,futureGuide,race,'Stilly').week,1)
 assert.equal(buildSeasonTrajectory({games:games.map(g=>({...g,year:2027}))},futureGuide,'Stilly',1).streak,'W1');
 assert.throws(()=>buildManagerDashboard(core,futureGuide,race,'Stilly'),/Mixed core and season years/);
 console.log('PASS: next-season dashboard and mismatched year rejection');
+
+const {resultRuns,openingLosses,currentResultStreak}=await import('../assets/streak-statistics.mjs');
+const sample=[{week:1,result:'L'},{week:2,result:'L'},{week:3,result:'T'},{week:4,result:'W'},{week:6,result:'W'}];
+assert.equal(openingLosses(sample),2);
+assert.equal(openingLosses(sample.slice(1)),0);
+assert.equal(currentResultStreak(sample),'W1');
+assert.equal(resultRuns(sample).length,4);
+assert.throws(()=>resultRuns([sample[0],sample[0]]),/Duplicate/);
+console.log('PASS: streak gaps, ties, opening-week coverage and duplicate rejection');

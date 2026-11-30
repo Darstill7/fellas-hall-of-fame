@@ -1,3 +1,4 @@
+import {currentResultStreak} from './streak-statistics.mjs';
 import {latestSeasonYear} from './season-context.mjs';
 import {loadLeagueData} from './league-data.mjs';
 // A single-cutoff personalized dashboard; no stale probability mixing.
@@ -41,8 +42,8 @@ export function buildSeasonTrajectory(ledger,guide,name,week){
  for(const r of rows){const t=totals.get(r.name);if(t.w!==r.w||t.l!==r.l||t.t!==(r.t??0)||t.pf!==cents(r.pf)||t.pa!==cents(r.pa))throw Error('Weekly ledger disagrees with standings: '+r.name)}
  history.sort((a,b)=>a.week-b.week);if(history.length!==week)throw Error('Incomplete manager trajectory');
  const leagueAverage=[...totals.values()].reduce((n,t)=>n+t.pf,0)/100/rows.length/week;
- const recent=history.slice(-5),latest=history.at(-1);let streak=0;for(const g of history.slice().reverse()){if(g.result!==latest.result)break;streak++}
- return {history,recent,leagueAverage,streak:latest.result+streak,seasonHigh:history.reduce((a,b)=>b.pf>a.pf?b:a),recentAverage:recent.reduce((n,g)=>n+g.pf,0)/recent.length};
+ const recent=history.slice(-5),streak=currentResultStreak(history);
+ return {history,recent,leagueAverage,streak,seasonHigh:history.reduce((a,b)=>b.pf>a.pf?b:a),recentAverage:recent.reduce((n,g)=>n+g.pf,0)/recent.length};
 }
 export function buildUpcomingSchedule(core,guide,race,name,week){
  if(race?.verified_through_week!==week)return [];

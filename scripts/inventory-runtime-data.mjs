@@ -10,6 +10,7 @@ const publicationRoots=new Set(['shitter','weekly-shitter','tuesday-hangover']);
 const hub='assets/league-data.mjs';
 const mapping=Object.fromEntries([...read(hub).matchAll(/^\s*(\w+):'([^']+)',?$/gm)].map(m=>[m[1],path.posix.normalize('data/'+m[2])]));
 if(!Object.keys(mapping).length)throw Error('No registered hub sources detected');
+const derivedKeys=new Set([...read(hub).matchAll(/if\(key==='(\w+)'\)\{\s*if\(!pending.has\(key\)\)pending.set/g)].map(m=>m[1]));
 const sourceByBasename=new Map();
 for(const [key,p] of Object.entries(mapping)){
  const base=path.posix.basename(p);
@@ -32,7 +33,7 @@ for(const file of runtime){
  const lines=read(file).split(/\r?\n/);
  for(const [i,line] of lines.entries()){
   const add=(kind,value,keys=[])=>hits.push({line:i+1,kind,value,keys});
-  for(const m of line.matchAll(/\bloadLeagueData\s*\(\s*['"]([\w]+)['"]/g))add(Object.hasOwn(mapping,m[1])?'hub-key':'unknown-hub-key',m[1]);
+  for(const m of line.matchAll(/\bloadLeagueData\s*\(\s*['"]([\w]+)['"]/g))add((Object.hasOwn(mapping,m[1])||derivedKeys.has(m[1]))?'hub-key':'unknown-hub-key',m[1]);
   for(const m of line.matchAll(/['"\x60]([^'"\x60\n]*\.json(?:\?[^'"\x60\n]*)?)['"\x60]/g)){
    const value=m[1],base=path.posix.basename(value.split('?')[0]);
    add(sourceByBasename.has(base)?'registered-file-reference':'unclassified-json-reference',value,sourceByBasename.get(base)||[]);
@@ -48,4 +49,4 @@ for(const file of runtime){
 }
 const counts={};
 for(const {hits} of items)for(const h of hits)counts[h.kind]=(counts[h.kind]||0)+1;
-console.log(JSON.stringify({schema:'fellas-runtime-dependency-inventory-v1',method:'lexical candidates only; comments, fixtures, static prose and legitimate coverage constraints may match; computed paths and embedded data can be missed',scanned:runtime.length,filesWithCandidates:items.length,excludedPublicationFiles:editorial,registeredSources:mapping,counts,items},null,2));
+console.log(JSON.stringify({schema:'fellas-runtime-dependency-inventory-v1',method:'lexical candidates only; comments, fixtures, static prose and legitimate coverage constraints may match; computed paths and embedded data can be missed',scanned:runtime.length,filesWithCandidates:items.length,excludedPublicationFiles:editorial,registeredSources:mapping,derivedKeys:[...derivedKeys].sort(),counts,items},null,2));
