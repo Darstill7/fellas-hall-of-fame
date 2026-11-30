@@ -12,6 +12,23 @@ const receipt='data/trade_receipts_locked_2020_2026_v1.json';
 const original=fs.readFileSync(source),locked=fs.readFileSync(receipt);
 try{
  for(const dir of ['data','data-integrity','platform','scripts','assets'])fs.cpSync(path.join(root,dir),path.join(tmp,dir),{recursive:true});
+ // With complete source coverage, the approved rebuild must restore stale published receipts.
+ const published='data/fellas-central-waiver-receipts-v1.json';
+ const priorWaivers=fs.readFileSync(path.join(tmp,published));
+ fs.writeFileSync(path.join(tmp,published),'{}\n');
+ const stale=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs','--check'],{cwd:tmp,encoding:'utf8'});
+ assert.notEqual(stale.status,0);assert.match(stale.stderr,/Historical receipt projection drift waiver-receipts/);
+ run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
+ assert.deepEqual(fs.readFileSync(path.join(tmp,published)),priorWaivers);
+ // A late exporter failure must roll back earlier writes.
+ const late=path.join(tmp,'platform/export-fellas-historical-receipts.mjs'),originalExporter=fs.readFileSync(late);
+ const careerPath=path.join(tmp,'data/fellas-central-career-v1.json'),originalCareer=fs.readFileSync(careerPath);
+ fs.writeFileSync(careerPath,'{}\n'); // intentionally stale baseline
+ fs.appendFileSync(late,"\nthrow Error('SYNTHETIC_LATE_FAILURE');\n");
+ const rollback=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},encoding:'utf8'});
+ assert.notEqual(rollback.status,0);assert.match(rollback.stderr,/SYNTHETIC_LATE_FAILURE/);
+ assert.equal(fs.readFileSync(careerPath,'utf8'),'{}\n','Late failure must restore prior bytes');
+ fs.writeFileSync(late,originalExporter);fs.writeFileSync(careerPath,originalCareer);
  const ledger=read(source),current=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
  const week=Math.max(...current.map(g=>g.week));
  if(week>=14){console.log('SKIP: current regular season already complete');process.exitCode=0;}

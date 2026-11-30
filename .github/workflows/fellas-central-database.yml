@@ -59,6 +59,7 @@ jobs:
           if-no-files-found: error
       - run: node scripts/test-manager-identity.mjs
       - run: node scripts/test-central-p0-integration.mjs
+      - run: node scripts/rebuild-central-weekly-projections.mjs --check
       - run: node scripts/test-central-weekly-rebuild.mjs
       - run: node scripts/test-central-records-archive.mjs
       - run: node scripts/test-primary-record-book.mjs
