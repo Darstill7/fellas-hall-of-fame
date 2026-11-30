@@ -40,6 +40,7 @@ const sources=Object.freeze({
  managerDraftTradeEvidence:'manager_draft_trade_profile_evidence_v1.json',
  legacyTradeResearch:'v9_trade_engine.json',
  espnDraftBoards:'fellas-central-espn-draft-board-v1.json',
+ waiverReceipts:'fellas-central-waiver-receipts-v1.json',
  keeperTracker:'keeper_tracker_2026_v1.json',
  keeperOwnership:'keeper_ownership_snapshot_2026_v1.json',
  keeperRules:'keeper_rules_commissioner_confirmed_2026_v1.json',
