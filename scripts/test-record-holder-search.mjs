@@ -24,7 +24,11 @@ assert(js.includes("record-category-empty"),'No-results state missing');
 assert(js.includes("clear.addEventListener('click'"),'Search reset action missing');
 assert(js.includes("exact.href='expanded-records.html?group='"),'Full ranked evidence link missing');
 assert(js.includes("const winners=category.leaders.filter(r=>r.rank===1)"),'Tied first-place holders omitted');
-assert(js.includes("for(const name of new Set(winners.map(r=>expandedName(r.manager))))"),
- 'All tied record-owner links must remain');
+assert(js.includes("for(const name of new Set(winners.map(r=>displayName(r.manager))))owners.append(detail(displayName(name),displayName(name)))"),
+ 'All tied record-owner links must remain after shared identity normalization');
+assert(js.includes("const displayName=name=>identity.label(name)??name"),
+ 'Record labels must use the shared identity resolver and preserve unmatched historical labels');
+assert(js.includes('loadManagerIdentity()'),
+ 'Shared identity registry must be loaded before rendering record owners');
 assert(html.includes('44 expanded regular-season'),'Archive source-scope explanation removed');
 console.log('PASS: Record Holders source-backed search, family filters, ties and evidence links preserved');
