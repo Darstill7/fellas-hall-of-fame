@@ -5,6 +5,9 @@ on:
       - '**/*.html'
       - '**/*.js'
       - '**/*.mjs'
+      - 'data/fellas-central-career-v1.json'
+      - 'data/fellas-central-season-guide-v1.json'
+      - 'data/fellas-central-playoffs-v1.json'
       - '.github/workflows/runtime-data-inventory.yml'
   workflow_dispatch:
 permissions:
@@ -17,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify central Legacy evidence and consumers
+        run: node scripts/test-legacy-central-evidence.mjs
       - name: Generate read-only runtime inventory
         run: |
           node --check scripts/inventory-runtime-data.mjs
