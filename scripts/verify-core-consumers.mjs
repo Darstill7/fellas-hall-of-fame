@@ -189,7 +189,7 @@ assert(!seasonGenerator.includes('season_weekly_matchups_2016_2026_v1.json'),'Se
 const weeklyArchivePage=read('seasons/weekly-matchup-archive.html');
 assert(weeklyArchivePage.includes("fetch('../data/fellas-central-matchups-v1.json')"),'Weekly season archive must load canonical ledger');
 assert(!weeklyArchivePage.includes('season_weekly_matchups_2016_2026_v1.json'),'Weekly season archive still loads duplicate matchup snapshot');
-assert(weeklyArchivePage.includes('const rows=new Map()'),'Weekly season standings must be reconstructed from canonical matchups');
+assert(weeklyArchivePage.includes("loadLeagueData('seasonGuide')")&&weeklyArchivePage.includes('guide[year].standings'),'Weekly season standings must use central season standings');
 const legacyResumeRenderer=read('assets/legacy-resume.js');
 assert(legacyResumeRenderer.includes("loadLeagueData('biographyEvidence')")&&hub.includes("['careerCore','seasonGuide','playoffBrackets','managerBiographies'].map(loadLeagueData)")&&hub.includes("careerCore:'fellas-central-career-v1.json'"),'Legacy resume must use generated career WLT via biography evidence');
 assert(!legacyResumeRenderer.includes('esc(d.record)'),'Legacy resume still displays stale stored WLT');
