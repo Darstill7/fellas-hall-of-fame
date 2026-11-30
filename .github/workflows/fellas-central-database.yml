@@ -27,6 +27,7 @@ jobs:
       - run: node scripts/test-historical-analytics.mjs
       - run: node scripts/test-weekly-domain-evidence.mjs
       - run: node scripts/test-live-transaction-observation.mjs
+      - run: node --check scripts/stage-live-transaction-observations.mjs
       - run: node --check scripts/prepare-weekly-domain-evidence.mjs
       - run: node scripts/test-real-weekly-evidence-replay.mjs
       - run: node platform/export-fellas-playoffs.mjs --check
