@@ -17,7 +17,7 @@ export function buildRivalryIntelligence(core,ledger,name){
   const row={year:g.year,week:g.week,stage:g.stage,era:g.era,opponent,pf,pa,margin:pf-pa,result:pf>pa?'W':pf<pa?'L':'T'};
   const group=groups.get(opponent)||{opponent,regular:[],postseason:[]};
   if(g.stage==='regular')group.regular.push(row);
-  else if(['championship_bracket','consolation','postseason_unclassified'].includes(g.stage))group.postseason.push(row);
+  else if(['championship_bracket','consolation','postseason_unclassified','postseason_outside_title_bracket'].includes(g.stage))group.postseason.push(row);
   else throw Error('Unknown game stage');groups.set(opponent,group);
  }
  const summarize=games=>{

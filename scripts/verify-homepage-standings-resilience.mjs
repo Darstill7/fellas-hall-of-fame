@@ -5,17 +5,17 @@ const source=fs.readFileSync('assets/home-manager-cards.mjs','utf8')
  .replace(/^import .*?;\s*$/gm,'')
  .replace('void renderSeasonSnapshot();','await renderSeasonSnapshot();');
 const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
-const launch=new AsyncFunction('document','fetch','managerPersonas','maddenOvr','makeRatings','managerCardTier','earnedArchetypes',source);
+const launch=new AsyncFunction('document','loadLeagueData','managerPersonas','maddenOvr','makeRatings','managerCardTier','earnedArchetypes',source);
 const guide={'2026':{standings:Array.from({length:10},(_,i)=>({name:'Team '+i,w:8-i,l:i,t:0,games:8,pf:900-i*10}))}};
 for(const guideWorks of [true,false]){
  const snapshot={innerHTML:'Loading…'};
  const status={textContent:'Loading…'};
  const document={getElementById:id=>id==='home-season-snapshot'?snapshot:id==='home-manager-status'?status:null};
- const fetch=async url=>{
-  if(url==='data/season_guide.json'&&guideWorks)return {ok:true,json:async()=>guide};
+ const loadLeagueData=async key=>{
+  if(key==='seasonGuide'&&guideWorks)return guide;
   throw Error('Simulated missing rating input or season guide');
  };
- await launch(document,fetch,{},x=>x,()=>[],()=>({}),()=>[]);
+ await launch(document,loadLeagueData,{},x=>x,()=>[],()=>({}),()=>[]);
  if(guideWorks){
   assert.ok(snapshot.innerHTML.includes('Canonical results through Week 8'),
     'Current standings disappeared when unrelated rating data failed');
