@@ -194,7 +194,14 @@ const repeatedTotal=acquisitionCoverage.byManager.reduce((s,r)=>s+r.reacquisitio
 const observedTotal=acquisitionRaw.byManager.reduce((s,r)=>s+r.recordedAcquiredPlayers,0);
 if(distinctTotal!==1472||repeatedTotal!==158||observedTotal!==1630||distinctTotal+repeatedTotal!==observedTotal)throw Error('Acquisition deduplication coverage mismatch');
 const ui=fs.readFileSync('assets/manager-report-card-page.mjs','utf8');
-if(!ui.includes('manager_acquisition_distinct_v1.json')||!ui.includes('distinctSeasonPlayerAcquisitions')||!ui.includes('withRecordedLaterStart')||!ui.includes('not a FAAB skill grade')||!ui.includes('never started is not automatically a bad pickup'))throw Error('KISS pickup usage evidence or no-skill-grade disclosure missing');
+if(!ui.includes("'acquisitionSeasons'")||!ui.includes('reportAcquisitionTotals(pickupSeasons)')||!ui.includes('distinctSeasonPlayerAcquisitions')||!ui.includes('withRecordedLaterStart')||!ui.includes('not a FAAB skill grade')||!ui.includes('never started is not automatically a bad pickup'))throw Error('KISS pickup usage evidence or no-skill-grade disclosure missing');
+// Independently verify the live adapter against the complete central source, not stale W8 totals.
+const {reportAcquisitionTotals,reportFaabTotals}=await import('../assets/report-card-central-evidence.mjs');
+const currentAcquisitions=read('fellas-central-manager-acquisition-seasons-v1.json'),currentClaims=read('fellas-central-waiver-receipts-v1.json');
+const liveAcquisitions=reportAcquisitionTotals(currentAcquisitions);
+for(const row of liveAcquisitions.byManager){const annual=currentAcquisitions.rows.filter(r=>r.manager===row.manager);for(const [a,b] of [['distinctSeasonPlayerAcquisitions','distinctPlayerAdds'],['withRecordedLaterStart','withLaterRecordedStarts'],['reacquisitions','repeatedEventRows']])if(row[a]!==annual.reduce((n,r)=>n+r[b],0))throw Error('Central acquisition adapter mismatch '+row.manager);}
+const liveFaab=reportFaabTotals(currentClaims),legacyFaab=JSON.parse(fs.readFileSync('data-integrity/faab-manager-spend-research-v1.json','utf8'));
+for(const row of legacyFaab.managerSeasons.filter(r=>r.year<2026)){const actual=liveFaab.managerSeasons.find(r=>r.year===row.year&&r.manager===row.manager);if(!actual||Object.keys(row).some(k=>row[k]!==actual[k]))throw Error('Historical FAAB adapter mismatch '+row.year+' '+row.manager);}
 const sameWeek=JSON.parse(fs.readFileSync('data-integrity/ACQUISITION_SAME_WEEK_AMBIGUITIES_2020_2026.json','utf8'));
 if(sameWeek.sameWeekRepeatGroups!==7||sameWeek.additionalSameWeekEventRows!==8||sameWeek.cases.some(x=>x.recordedEvents<2))throw Error('Same-week duplicate acquisition event coverage unexpected');
 // Three visible examples per manager are selected from confirmed later starts.
