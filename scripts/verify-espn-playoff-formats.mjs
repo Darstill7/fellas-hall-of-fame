@@ -157,7 +157,7 @@ for(const [pageName,html] of [
  ['ESPN Origins',espnOriginsPage]
 ]){
  const hub=fs.readFileSync('assets/league-data.mjs','utf8');
- const bound=pageName==='ESPN Origins'?html.includes('espn_shitter_of_the_year_2016_2019.json'):html.includes("loadLeagueData('espnPunishmentAwards')")&&hub.includes("espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json'");
+ const bound=html.includes("loadLeagueData('espnPunishmentAwards')")&&hub.includes("espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json'");
  check(bound&&
   html.includes('Shitter of the Year'),
   pageName+' must read and label the verified ESPN punishment dataset');
