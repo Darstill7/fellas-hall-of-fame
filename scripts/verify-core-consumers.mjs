@@ -187,7 +187,7 @@ const seasonGenerator=read('scripts/generate-season-guide.mjs');
 assert(seasonGenerator.includes('data/unified_record_book_2016_2026.json'),'Season guide must be generated from canonical game ledger');
 assert(!seasonGenerator.includes('season_weekly_matchups_2016_2026_v1.json'),'Season guide still depends on duplicate weekly snapshot');
 const weeklyArchivePage=read('seasons/weekly-matchup-archive.html');
-assert(weeklyArchivePage.includes("fetch('../data/fellas-central-matchups-v1.json')"),'Weekly season archive must load canonical ledger');
+assert(bound(weeklyArchivePage,'matchups','fellas-central-matchups-v1.json'),'Weekly season archive must load canonical ledger');
 assert(!weeklyArchivePage.includes('season_weekly_matchups_2016_2026_v1.json'),'Weekly season archive still loads duplicate matchup snapshot');
 assert(weeklyArchivePage.includes("loadLeagueData('seasonGuide')")&&weeklyArchivePage.includes('guide[year].standings'),'Weekly season standings must use central season standings');
 const legacyResumeRenderer=read('assets/legacy-resume.js');
@@ -275,7 +275,7 @@ const warRoom=read('analytics/rivalry-war-room.html');
 assert(bound(recordsPage,'careerRecords','fellas-central-career-v1.json'),'Primary career board must use generated records');
 assert(bound(recordsPage,'matchups','fellas-central-matchups-v1.json'),'Records board weekly extremes must use canonical ledger');
 assert(!recordsPage.includes("fetch('../data/season_weekly_matchups_2016_2026_v1.json')"),'Records board still fetches duplicated weekly archive');
-assert(/fetch\(['"]\.\.\/data\/unified_record_book_2016_2026\.json['"](?:\s*,|\s*\))/.test(warRoom),'Rivalry war room must use canonical game ledger (optional fetch cache settings allowed)');
+assert(bound(warRoom,'matchups','fellas-central-matchups-v1.json'),'Rivalry war room must use canonical game ledger via shared hub');
 assert(!warRoom.includes("fetch('../data/all_rivalry_matchups_v3.json')"),'Rivalry war room still fetches legacy archive');
 
 for(const [slug,id] of Object.entries(managers)){
@@ -321,6 +321,6 @@ for(const [id,m] of Object.entries(careers.managers)){
 }
 for(const path of ['assets/manager-historical-records.js','assets/manager-verified-season-endings.js','assets/manager-trophy-cases.js','assets/espn-franchise-lineage.js']){
  const script=read(path);
- assert(path==='assets/manager-historical-records.js'?bound(script,'careerDetail','fellas-central-career-v1.json'):script.includes("location.pathname.endsWith('/index.html')"),'Historical module missing profile depth support: '+path);
+ assert(path==='assets/manager-historical-records.js'?bound(script,'careerDetail','fellas-central-career-v1.json'):path==='assets/manager-verified-season-endings.js'?bound(script,'seasonEndings','manager_verified_season_endings_v1.json'):script.includes("location.pathname.endsWith('/index.html')"),'Historical module missing profile depth support: '+path);
 }
 console.log('Public core consumers verified for '+Object.keys(managers).length+' active managers and '+count+' regular-season games');
