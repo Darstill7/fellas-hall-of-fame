@@ -505,8 +505,9 @@ footer{margin-top:48px;color:#8499a8;border-top:1px solid var(--line);padding-to
 </details></div>
 <footer>Trade Lineage v2 · source: reconstructed v9 Trade Engine · updated October 27, 2026. Includes separate draft, keeper, add/waiver, and starter-lineup evidence trails; continuity not presumed.</footer>
 <section class="notice" id="afterlife"><div class="label">Phase 2 · The Asset Afterlife</div><h2 style="margin:8px 0">Drafts, Keepers, Waivers &amp; Starter Production</h2><p>Select a player to see corroborating draft and keeper records, waiver/add receipts, and credited starting-lineup production by manager and season. These are <strong>linked evidence trails</strong> rather than a claim that every event descended from the preceding trade.</p><select id="afterlife-player" aria-label="Select a player" style="width:100%;padding:12px;background:#0a151f;border:1px solid #53697a;border-radius:10px;color:#f6f1e4"></select><div id="afterlife-details" aria-live="polite"></div><small>Waiver/add records preserve original team IDs where historical manager assignment is not independently certified. Regular-season starter production is not equivalent to player-specific trade ROI.</small></section>
-<script>
-fetch('../data/trade_lineage_v2.json').then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json()}).then(db=>{
+<script type="module">
+import {loadLeagueData} from '../assets/league-data.mjs';
+loadLeagueData('tradeLineage').then(db=>{
  const sel=document.getElementById('afterlife-player'),out=document.getElementById('afterlife-details');
  const q=new URLSearchParams(location.search).get('player');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
