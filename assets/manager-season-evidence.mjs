@@ -1,6 +1,7 @@
 // Verified manager season evidence, presented without inventing decision-skill grades.
 // All figures are read from existing repository research and final-result ledgers.
 import {loadLeagueData} from './league-data.mjs';
+const root='../../';
 const make=(tag,className,text)=>{
  const element=document.createElement(tag);
  if(className)element.className=className;
