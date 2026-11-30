@@ -45,5 +45,5 @@ export function buildWeeklyEvidence({league,year,week,providerWeek,matchups,tran
    acquisitions.push({id,date,week,type:t.type,teamIds:rosterIds,players:adds.map(describe)});
   }
  }
- return {schema:'fellas-weekly-domain-evidence-v1',status:'REVIEW_REQUIRED',league,year,week,providerWeek,source:'Sleeper public API explicit finalized matchup and transaction windows',starterWeek:{week,teams},transactionWindow:{week,count:transactions.length,ok:true},completedTransactions:completed,waiverReceipts:claims,acquisitionWeek:{week,tx:acquisitions},rawTransactions:transactions};
+ return {schema:'fellas-weekly-domain-evidence-v1',status:'REVIEW_REQUIRED',league,year,week,providerWeek,source:'Sleeper public API explicit finalized matchup and transaction windows',starterWeek:{week,teams},transactionWindow:{week,count:transactions.length,ok:true},completedTransactions:completed,waiverReceipts:claims,acquisitionWeek:{week,tx:acquisitions},rawTransactions:transactions,rawMatchups:matchups.map(r=>({roster_id:r.roster_id,points:r.points,starters:r.starters,starters_points:r.starters_points})),playerMetadata:Object.fromEntries([...new Set([...teams.flatMap(t=>t.players.map(p=>p[0])),...acquisitions.flatMap(t=>t.players.map(p=>p.id))])].map(id=>[id,players[id]]))};
 }
