@@ -35,6 +35,10 @@ export function prepareWeeklyEvidence(candidate,bundle,read){
  for(const r of b.waiverReceipts){const name=rosterNames.get(Number(r.rosterIds[0])),row=manager.managerSeasons.find(x=>x.year===year&&x.manager===name),total=manager.managerTotals.find(x=>x.manager===name);assert(row&&total,'Unknown FAAB manager '+name);
   for(const x of [row,total])if(r.status==='complete'){x.completedClaims++;x.completedBidSpend+=r.bid;x[r.bid?'paidWins':'zeroDollarWins']++;if(!r.archived)x.completedNotInOldArchive++;}else{x.failedClaims++;x.failedAttemptedBidTotal+=r.bid;}
  }
+ const largest=manager.largestCompletedBids;
+ for(const r of b.waiverReceipts.filter(r=>r.status==='complete'))largest.push({year,manager:rosterNames.get(Number(r.rosterIds[0])),week,transactionId:r.id,bid:r.bid,playerIds:r.playerIds,archiveMatch:r.archived});
+ const unique=[...new Map(largest.map(r=>[r.transactionId,r])).values()];
+ manager.largestCompletedBids=unique.sort((a,b)=>b.bid-a.bid).slice(0,largest.length-b.waiverReceipts.filter(r=>r.status==='complete').length);
  manager.scope=manager.scope.replace(/2026 weeks 1-\d+ \(partial\)/,'2026 weeks 1-'+week+' (partial)');
  for(const total of manager.managerTotals)for(const k of fields)assert.equal(total[k],manager.managerSeasons.filter(r=>r.manager===total.manager).reduce((n,r)=>n+r[k],0),'Manager receipt total mismatch');
  return Object.fromEntries(Object.entries(paths).map(([k,p])=>[p,docs[k]]));
