@@ -63,6 +63,9 @@ const sources=Object.freeze({
  tradePARPreview:'trade_par_preview.json',
  legacyEditorial:'manager_legacy_resumes.json',
  managerBiographies:'manager_biographies_awards.json',
+ managerDefiningMoments:'manager_defining_moments_verified_v1.json',
+ // Archived observational pickup summary, not a decision grade.
+ managerDistinctAcquisitions:'manager_acquisition_distinct_v1.json',
  waiverAwardEvidence:'waiver_award_candidates.json',
  lineupHistory:'lineup_hindsight_coverage_2020_2025.json',
  startSitResearch:'../data-integrity/sleeper-start-sit-ui-benchmarks-2026-week8.json',
@@ -90,7 +93,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
