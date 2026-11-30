@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 // Verified postseason records, separate from regular-season career totals.
 // Source: verified ESPN/Sleeper championship brackets + audited single-week archive.
 const stylesheet=new URL('./postseason-records.css',import.meta.url).href;
@@ -137,9 +138,7 @@ function showDetail(data){
  render();
 }
 try{
- const response=await fetch(new URL('../data/postseason_records_verified_v1.json',import.meta.url));
- if(!response.ok)throw Error('Postseason archive request returned '+response.status);
- const data=await response.json();
+ const data=await loadLeagueData('postseasonRecords');
  if(data.version!==1||data.seasonCount!==10)throw Error('Postseason dataset version or season coverage mismatch');
  showLeague(data);showProfile(data);showManagerBook(data);showDetail(data);
 }catch(error){

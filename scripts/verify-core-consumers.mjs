@@ -177,11 +177,11 @@ assert(encyclopediaRenderer.includes('Pickup history unavailable')&&encyclopedia
 const recordRenderer=read('assets/canonical-manager-record.js');
 const h2hRenderer=read('assets/manager-h2h-explorer.js');
 assert(bound(recordRenderer,'careerCore','fellas-central-career-v1.json'),'Manager headlines must read generated career core');
-assert(h2hRenderer.includes('data/fellas-central-matchups-v1.json'),'Manager H2H must read canonical ledger');
+assert(bound(h2hRenderer,'matchups','fellas-central-matchups-v1.json'),'Manager H2H must read canonical ledger');
 assert(!h2hRenderer.includes('2026 Weeks 1–6'),'Outdated rivalry coverage claim');
 assert(h2hRenderer.includes("==='Tom'?'Thommy'"),'Thommy H2H identity normalization missing');
 const seasonHistoryRenderer=read('assets/manager-season-history.js');
-assert(seasonHistoryRenderer.includes('data/fellas-central-career-v1.json'),'Manager annual history must source regular-season records from generated career core');
+assert(bound(seasonHistoryRenderer,'careerCore','fellas-central-career-v1.json'),'Manager annual history must source regular-season records from generated career core');
 assert(!seasonHistoryRenderer.includes('record:x.regular'),'Manager annual history still uses duplicate archival record');
 const seasonGenerator=read('scripts/generate-season-guide.mjs');
 assert(seasonGenerator.includes('data/unified_record_book_2016_2026.json'),'Season guide must be generated from canonical game ledger');
@@ -212,7 +212,7 @@ assert(archiveBrowser.includes('Object.entries(c.h2h)'),'Archive manager browser
 assert(archiveBrowser.includes('Object.entries(c.annual)'),'Archive manager browser annual records must be canonical');
 assert(!archiveBrowser.includes('m.regular.w+')&&!archiveBrowser.includes('m.headToHead.map(')&&!archiveBrowser.includes('m.annual.map('),'Archive manager browser still renders duplicate WLT');
 const historicalRenderer=read('assets/manager-historical-records.js');
-assert(historicalRenderer.includes('data/fellas-central-career-v1.json'),'Historical manager panel must fetch canonical career core');
+assert(bound(historicalRenderer,'careerDetail','fellas-central-career-v1.json'),'Historical manager panel must fetch canonical career core');
 assert(historicalRenderer.includes('Object.entries(canonical.annual)'),'Historical manager annual table must use canonical seasons');
 assert(historicalRenderer.includes('Object.entries(canonical.h2h)'),'Historical manager rivalries must use canonical head-to-head');
 assert(!historicalRenderer.includes('m.regular.w+')&&!historicalRenderer.includes('m.annual.map(')&&!historicalRenderer.includes('m.headToHead.map('),'Historical manager panel still renders duplicate WLT');
@@ -223,7 +223,7 @@ assert(!weeklyRenderer.includes('season_weekly_matchups_2016_2026_v1.json'),'Wee
 
 assert(!weeklyRenderer.includes("&quot;':'&quot;"),'Weekly log contains invalid quote escaping syntax');
 const resumeRenderer=read('assets/manager-rivalry-resume.js');
-assert(resumeRenderer.includes('data/fellas-central-matchups-v1.json'),'Manager rivalry resumes must load canonical ledger');
+assert(bound(resumeRenderer,'matchups','fellas-central-matchups-v1.json'),'Manager rivalry resumes must load canonical ledger');
 assert(!resumeRenderer.includes('manager_rivalry_resumes_v1.json'),'Manager rivalry resumes still load legacy snapshots');
 const analyticsRenderer=read('assets/manager-rivalry-analytics.js');
 assert(bound(analyticsRenderer,'matchups','fellas-central-matchups-v1.json'),'Manager rivalry analytics must load canonical ledger');
@@ -321,6 +321,6 @@ for(const [id,m] of Object.entries(careers.managers)){
 }
 for(const path of ['assets/manager-historical-records.js','assets/manager-verified-season-endings.js','assets/manager-trophy-cases.js','assets/espn-franchise-lineage.js']){
  const script=read(path);
- assert(script.includes("location.pathname.endsWith('/index.html')"),'Historical module missing profile depth support: '+path);
+ assert(path==='assets/manager-historical-records.js'?bound(script,'careerDetail','fellas-central-career-v1.json'):script.includes("location.pathname.endsWith('/index.html')"),'Historical module missing profile depth support: '+path);
 }
 console.log('Public core consumers verified for '+Object.keys(managers).length+' active managers and '+count+' regular-season games');

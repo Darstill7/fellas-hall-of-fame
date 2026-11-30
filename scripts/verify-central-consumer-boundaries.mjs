@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'assets/manager-rivalry-resume.js':['matchups'],
+ 'assets/manager-h2h-explorer.js':['matchups'],
+ 'assets/manager-season-history.js':['seasonEndings','careerCore'],
  'assets/central-brutal.mjs':['brutalRecords'],
  'assets/central-heartbreak.mjs':['heartbreakRecords'],
  'assets/central-matchup-extremes.mjs':['highestMatchups','lowestMatchups'],
