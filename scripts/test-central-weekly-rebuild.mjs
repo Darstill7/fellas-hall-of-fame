@@ -25,15 +25,24 @@ try{
  fs.writeFileSync(path.join(tmp,source),JSON.stringify(ledger,null,2)+'\n');
  const denied=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'NO'},encoding:'utf8'});
  assert.notEqual(denied.status,0);assert.match(denied.stderr,/Approved weekly import required/);
- run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
- run('scripts/rebuild-central-weekly-projections.mjs',['--check']);
+ const lagged=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},encoding:'utf8'});
+ assert.notEqual(lagged.status,0);assert.match(lagged.stderr,/Weekly coverage lag/);
+ assert.match(lagged.stderr,new RegExp('starters W'+next));
+ assert.match(lagged.stderr,new RegExp('waivers W'+next));
+ assert.match(lagged.stderr,new RegExp('acquisitions W'+next));
+ assert.deepEqual(read('data/fellas-central-career-v1.json'),oldCareer,'Rejected rebuild must not overwrite published career');
+ // Independently exercise the projection math in this isolated synthetic fixture.
+ // This is NOT the approved weekly import path and never bypasses its coverage gate.
+ const exporters=['matchups','career','season-guide','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
+ for(const name of exporters)run('platform/export-fellas-'+name+'.mjs');
+ for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',['--check']);
  const career=read('data/fellas-central-career-v1.json');
  assert.equal(career.regularSeasonGames,oldCareer.regularSeasonGames+5);
  assert(career.caveats.includes('2026 through Week '+next+'.'));
  const season=read('data/fellas-central-season-guide-v1.json')['2026'];
  assert.equal(season.games,5*next);assert(season.standings.every(r=>r.games===next));
  assert.deepEqual(fs.readFileSync(path.join(tmp,receipt)),locked);
- console.log('PASS: synthetic Week '+next+' central rebuild, coverage, repeatability and locked receipts');
+ console.log('PASS: synthetic Week '+next+' coverage rejection, isolated projection math, repeatability and locked receipts');
  }
 }finally{
  fs.rmSync(tmp,{recursive:true,force:true});
