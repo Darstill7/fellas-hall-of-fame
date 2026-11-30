@@ -80,6 +80,14 @@ const sources=Object.freeze({
  franchisePlayerLegends:'franchise_player_legends.json',
  franchiseMountRushmore:'franchise_mount_rushmore.json',
  warResearchLeaderboard:'fellas_war_leaderboard_compact.json',
+ // Research-only WAR pilot evidence; not certified causal wins or player grades.
+ warLineupOptimizer2025:'war_2025_lineup_optimizer_pilot.json',
+ warMatchupCounterfactual2025:'war_2025_matchup_counterfactual_pilot.json',
+ warStarterBenchmark2025:'war_2025_starter_benchmark_audit.json',
+ warManagerSummary:'fellas_war_manager_summary_v1.json',
+ warBenchWeek1:'war_2025_w1_roster_replacement.json',
+ warBenchWeek7:'war_2025_w7_roster_replacement.json',
+ franchiseEnrichmentArchive:'manager_franchise_enrichment_v1.json',
  archivedTrophyCases:'manager_historical_trophy_cases_v1.json',
  frontOffice:'front-office/managers.json'
 });
