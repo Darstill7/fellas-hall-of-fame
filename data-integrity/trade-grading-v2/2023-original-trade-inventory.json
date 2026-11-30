@@ -1,0 +1,1293 @@
+{
+  "year": 2023,
+  "leagueId": "946275261279055872",
+  "observedOn": "2026-11-29",
+  "source": "Sleeper archived completed trade receipts via Flaim; provider week selector",
+  "coverage": [
+    {
+      "week": 1,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 2,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 3,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 4,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 5,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 6,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 7,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 8,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 9,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 10,
+      "success": true,
+      "count": 2
+    },
+    {
+      "week": 11,
+      "success": true,
+      "count": 2
+    },
+    {
+      "week": 12,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 13,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 14,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 15,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 16,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 17,
+      "success": true,
+      "count": 0
+    }
+  ],
+  "managerMap": {
+    "1": "Stilly",
+    "2": "Evans",
+    "3": "Thommy",
+    "4": "Stew",
+    "5": "Koble",
+    "6": "Mitch",
+    "7": "Tony",
+    "8": "Stover",
+    "9": "Kuhl",
+    "10": "Birch"
+  },
+  "rows": [
+    {
+      "transaction_id": "1012571602774532096",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1695778528592,
+      "date": "2023-09-27",
+      "week": 3,
+      "team_ids": [
+        "4",
+        "9"
+      ],
+      "players_added": [
+        {
+          "id": "4137",
+          "name": "James Conner",
+          "position": "RB",
+          "team": "ARI"
+        },
+        {
+          "id": "6786",
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "team": "DAL"
+        },
+        {
+          "id": "7543",
+          "name": "Travis Etienne Jr.",
+          "position": "RB",
+          "team": "NO"
+        },
+        {
+          "id": "9226",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "team": "MIA"
+        },
+        {
+          "id": "9493",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "team": "LAR"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "4137",
+          "name": "James Conner",
+          "position": "RB",
+          "team": "ARI"
+        },
+        {
+          "id": "6786",
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "team": "DAL"
+        },
+        {
+          "id": "7543",
+          "name": "Travis Etienne Jr.",
+          "position": "RB",
+          "team": "NO"
+        },
+        {
+          "id": "9226",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "team": "MIA"
+        },
+        {
+          "id": "9493",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "team": "LAR"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb",
+              "position": "WR",
+              "team": "DAL"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr.",
+              "position": "RB",
+              "team": "NO"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4137",
+              "name": "James Conner",
+              "position": "RB",
+              "team": "ARI"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane",
+              "position": "RB",
+              "team": "MIA"
+            },
+            {
+              "id": "9493",
+              "name": "Puka Nacua",
+              "position": "WR",
+              "team": "LAR"
+            }
+          ]
+        },
+        {
+          "team_id": "9",
+          "acquired": [
+            {
+              "id": "4137",
+              "name": "James Conner",
+              "position": "RB",
+              "team": "ARI"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane",
+              "position": "RB",
+              "team": "MIA"
+            },
+            {
+              "id": "9493",
+              "name": "Puka Nacua",
+              "position": "WR",
+              "team": "LAR"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb",
+              "position": "WR",
+              "team": "DAL"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr.",
+              "position": "RB",
+              "team": "NO"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "FULL SEND",
+        "Underachievers"
+      ]
+    },
+    {
+      "transaction_id": "1018289561511682048",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1697143410205,
+      "date": "2023-10-12",
+      "week": 6,
+      "team_ids": [
+        "4",
+        "10"
+      ],
+      "players_added": [
+        {
+          "id": "5967",
+          "name": "Tony Pollard",
+          "position": "RB",
+          "team": "TEN"
+        },
+        {
+          "id": "6786",
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "team": "DAL"
+        },
+        {
+          "id": "7567",
+          "name": "Kenny Gainwell",
+          "position": "RB",
+          "team": "TB"
+        },
+        {
+          "id": "9488",
+          "name": "Jaxon Smith-Njigba",
+          "position": "WR",
+          "team": "SEA"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "5967",
+          "name": "Tony Pollard",
+          "position": "RB",
+          "team": "TEN"
+        },
+        {
+          "id": "6786",
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "team": "DAL"
+        },
+        {
+          "id": "7567",
+          "name": "Kenny Gainwell",
+          "position": "RB",
+          "team": "TB"
+        },
+        {
+          "id": "9488",
+          "name": "Jaxon Smith-Njigba",
+          "position": "WR",
+          "team": "SEA"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "5967",
+              "name": "Tony Pollard",
+              "position": "RB",
+              "team": "TEN"
+            },
+            {
+              "id": "9488",
+              "name": "Jaxon Smith-Njigba",
+              "position": "WR",
+              "team": "SEA"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb",
+              "position": "WR",
+              "team": "DAL"
+            },
+            {
+              "id": "7567",
+              "name": "Kenny Gainwell",
+              "position": "RB",
+              "team": "TB"
+            }
+          ]
+        },
+        {
+          "team_id": "10",
+          "acquired": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb",
+              "position": "WR",
+              "team": "DAL"
+            },
+            {
+              "id": "7567",
+              "name": "Kenny Gainwell",
+              "position": "RB",
+              "team": "TB"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "5967",
+              "name": "Tony Pollard",
+              "position": "RB",
+              "team": "TEN"
+            },
+            {
+              "id": "9488",
+              "name": "Jaxon Smith-Njigba",
+              "position": "WR",
+              "team": "SEA"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "FULL SEND",
+        "Herbert & Ernie"
+      ]
+    },
+    {
+      "transaction_id": "1023059879336013824",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1698279409969,
+      "date": "2023-10-26",
+      "week": 8,
+      "team_ids": [
+        "1",
+        "7"
+      ],
+      "players_added": [
+        {
+          "id": "2216",
+          "name": "Mike Evans",
+          "position": "WR",
+          "team": "SF"
+        },
+        {
+          "id": "3198",
+          "name": "Derrick Henry",
+          "position": "RB",
+          "team": "BAL"
+        },
+        {
+          "id": "4039",
+          "name": "Cooper Kupp",
+          "position": "WR",
+          "team": "SEA"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2216",
+          "name": "Mike Evans",
+          "position": "WR",
+          "team": "SF"
+        },
+        {
+          "id": "3198",
+          "name": "Derrick Henry",
+          "position": "RB",
+          "team": "BAL"
+        },
+        {
+          "id": "4039",
+          "name": "Cooper Kupp",
+          "position": "WR",
+          "team": "SEA"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "1",
+          "acquired": [
+            {
+              "id": "2216",
+              "name": "Mike Evans",
+              "position": "WR",
+              "team": "SF"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "team": "BAL"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp",
+              "position": "WR",
+              "team": "SEA"
+            }
+          ]
+        },
+        {
+          "team_id": "7",
+          "acquired": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp",
+              "position": "WR",
+              "team": "SEA"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2216",
+              "name": "Mike Evans",
+              "position": "WR",
+              "team": "SF"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "team": "BAL"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Jamesons GamblinAddiction",
+        "Hall & Diggs"
+      ]
+    },
+    {
+      "transaction_id": "1028065885325508608",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1699475311775,
+      "date": "2023-11-08",
+      "week": 10,
+      "team_ids": [
+        "2",
+        "4"
+      ],
+      "players_added": [
+        {
+          "id": "4018",
+          "name": "Joe Mixon",
+          "position": "RB"
+        },
+        {
+          "id": "9756",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "team": "MIN"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "4018",
+          "name": "Joe Mixon",
+          "position": "RB"
+        },
+        {
+          "id": "9756",
+          "name": "Jordan Addison",
+          "position": "WR",
+          "team": "MIN"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [
+        {
+          "round": 2,
+          "league_id": null,
+          "season": "2024",
+          "roster_id": 2,
+          "owner_id": 4,
+          "previous_owner_id": 2
+        }
+      ],
+      "trade_sides": [
+        {
+          "team_id": "2",
+          "acquired": [
+            {
+              "id": "4018",
+              "name": "Joe Mixon",
+              "position": "RB"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ],
+          "draft_picks_gave_up": [
+            {
+              "season": "2024",
+              "round": 2,
+              "original_team_id": "2"
+            }
+          ]
+        },
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4018",
+              "name": "Joe Mixon",
+              "position": "RB"
+            }
+          ],
+          "draft_picks_acquired": [
+            {
+              "season": "2024",
+              "round": 2,
+              "original_team_id": "2"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Team JMidd",
+        "FULL SEND"
+      ]
+    },
+    {
+      "transaction_id": "1028057686711058432",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1699470786745,
+      "date": "2023-11-08",
+      "week": 10,
+      "team_ids": [
+        "1",
+        "3",
+        "4"
+      ],
+      "players_added": [
+        {
+          "id": "1426",
+          "name": "DeAndre Hopkins",
+          "position": "WR"
+        },
+        {
+          "id": "2133",
+          "name": "Davante Adams",
+          "position": "WR",
+          "team": "LAR"
+        },
+        {
+          "id": "2309",
+          "name": "Amari Cooper",
+          "position": "WR"
+        },
+        {
+          "id": "5045",
+          "name": "Courtland Sutton",
+          "position": "WR",
+          "team": "DEN"
+        },
+        {
+          "id": "5248",
+          "name": "Gus Edwards",
+          "position": "RB"
+        },
+        {
+          "id": "5850",
+          "name": "Josh Jacobs",
+          "position": "RB",
+          "team": "GB"
+        },
+        {
+          "id": "5892",
+          "name": "David Montgomery",
+          "position": "RB",
+          "team": "HOU"
+        },
+        {
+          "id": "5967",
+          "name": "Tony Pollard",
+          "position": "RB",
+          "team": "TEN"
+        },
+        {
+          "id": "7526",
+          "name": "Jaylen Waddle",
+          "position": "WR",
+          "team": "DEN"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "1426",
+          "name": "DeAndre Hopkins",
+          "position": "WR"
+        },
+        {
+          "id": "2133",
+          "name": "Davante Adams",
+          "position": "WR",
+          "team": "LAR"
+        },
+        {
+          "id": "2309",
+          "name": "Amari Cooper",
+          "position": "WR"
+        },
+        {
+          "id": "5045",
+          "name": "Courtland Sutton",
+          "position": "WR",
+          "team": "DEN"
+        },
+        {
+          "id": "5248",
+          "name": "Gus Edwards",
+          "position": "RB"
+        },
+        {
+          "id": "5850",
+          "name": "Josh Jacobs",
+          "position": "RB",
+          "team": "GB"
+        },
+        {
+          "id": "5892",
+          "name": "David Montgomery",
+          "position": "RB",
+          "team": "HOU"
+        },
+        {
+          "id": "5967",
+          "name": "Tony Pollard",
+          "position": "RB",
+          "team": "TEN"
+        },
+        {
+          "id": "7526",
+          "name": "Jaylen Waddle",
+          "position": "WR",
+          "team": "DEN"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [
+        {
+          "round": 3,
+          "league_id": null,
+          "season": "2024",
+          "roster_id": 3,
+          "owner_id": 4,
+          "previous_owner_id": 3
+        },
+        {
+          "round": 5,
+          "league_id": null,
+          "season": "2024",
+          "roster_id": 4,
+          "owner_id": 3,
+          "previous_owner_id": 4
+        }
+      ],
+      "trade_sides": [
+        {
+          "team_id": "1",
+          "acquired": [
+            {
+              "id": "5045",
+              "name": "Courtland Sutton",
+              "position": "WR",
+              "team": "DEN"
+            },
+            {
+              "id": "5892",
+              "name": "David Montgomery",
+              "position": "RB",
+              "team": "HOU"
+            },
+            {
+              "id": "7526",
+              "name": "Jaylen Waddle",
+              "position": "WR",
+              "team": "DEN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "1426",
+              "name": "DeAndre Hopkins",
+              "position": "WR"
+            },
+            {
+              "id": "5248",
+              "name": "Gus Edwards",
+              "position": "RB"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs",
+              "position": "RB",
+              "team": "GB"
+            }
+          ]
+        },
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "2133",
+              "name": "Davante Adams",
+              "position": "WR",
+              "team": "LAR"
+            },
+            {
+              "id": "5248",
+              "name": "Gus Edwards",
+              "position": "RB"
+            },
+            {
+              "id": "5967",
+              "name": "Tony Pollard",
+              "position": "RB",
+              "team": "TEN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "position": "WR"
+            },
+            {
+              "id": "5892",
+              "name": "David Montgomery",
+              "position": "RB",
+              "team": "HOU"
+            },
+            {
+              "id": "7526",
+              "name": "Jaylen Waddle",
+              "position": "WR",
+              "team": "DEN"
+            }
+          ],
+          "draft_picks_acquired": [
+            {
+              "season": "2024",
+              "round": 5,
+              "original_team_id": "4"
+            }
+          ],
+          "draft_picks_gave_up": [
+            {
+              "season": "2024",
+              "round": 3,
+              "original_team_id": "3"
+            }
+          ],
+          "faab_acquired": 49
+        },
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "1426",
+              "name": "DeAndre Hopkins",
+              "position": "WR"
+            },
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "position": "WR"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs",
+              "position": "RB",
+              "team": "GB"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2133",
+              "name": "Davante Adams",
+              "position": "WR",
+              "team": "LAR"
+            },
+            {
+              "id": "5045",
+              "name": "Courtland Sutton",
+              "position": "WR",
+              "team": "DEN"
+            },
+            {
+              "id": "5967",
+              "name": "Tony Pollard",
+              "position": "RB",
+              "team": "TEN"
+            }
+          ],
+          "draft_picks_acquired": [
+            {
+              "season": "2024",
+              "round": 3,
+              "original_team_id": "3"
+            }
+          ],
+          "draft_picks_gave_up": [
+            {
+              "season": "2024",
+              "round": 5,
+              "original_team_id": "4"
+            }
+          ],
+          "faab_gave_up": 49
+        }
+      ],
+      "team_names": [
+        "Jamesons GamblinAddiction",
+        "Green Bowl Packers",
+        "FULL SEND"
+      ]
+    },
+    {
+      "transaction_id": "1031251467312775168",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1700263493067,
+      "date": "2023-11-17",
+      "week": 11,
+      "team_ids": [
+        "4",
+        "7"
+      ],
+      "players_added": [
+        {
+          "id": "2309",
+          "name": "Amari Cooper",
+          "position": "WR"
+        },
+        {
+          "id": "7543",
+          "name": "Travis Etienne Jr.",
+          "position": "RB",
+          "team": "NO"
+        },
+        {
+          "id": "8155",
+          "name": "Breece Hall",
+          "position": "RB",
+          "team": "NYJ"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2309",
+          "name": "Amari Cooper",
+          "position": "WR"
+        },
+        {
+          "id": "7543",
+          "name": "Travis Etienne Jr.",
+          "position": "RB",
+          "team": "NO"
+        },
+        {
+          "id": "8155",
+          "name": "Breece Hall",
+          "position": "RB",
+          "team": "NYJ"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [
+        {
+          "round": 5,
+          "league_id": null,
+          "season": "2024",
+          "roster_id": 7,
+          "owner_id": 4,
+          "previous_owner_id": 7
+        }
+      ],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "8155",
+              "name": "Breece Hall",
+              "position": "RB",
+              "team": "NYJ"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "position": "WR"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr.",
+              "position": "RB",
+              "team": "NO"
+            }
+          ],
+          "draft_picks_acquired": [
+            {
+              "season": "2024",
+              "round": 5,
+              "original_team_id": "7"
+            }
+          ]
+        },
+        {
+          "team_id": "7",
+          "acquired": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "position": "WR"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr.",
+              "position": "RB",
+              "team": "NO"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "8155",
+              "name": "Breece Hall",
+              "position": "RB",
+              "team": "NYJ"
+            }
+          ],
+          "draft_picks_gave_up": [
+            {
+              "season": "2024",
+              "round": 5,
+              "original_team_id": "7"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "FULL SEND",
+        "Hall & Diggs"
+      ]
+    },
+    {
+      "transaction_id": "1031121022772555776",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1700228766509,
+      "date": "2023-11-17",
+      "week": 11,
+      "team_ids": [
+        "4",
+        "6"
+      ],
+      "players_added": [
+        {
+          "id": "5850",
+          "name": "Josh Jacobs",
+          "position": "RB",
+          "team": "GB"
+        },
+        {
+          "id": "6794",
+          "name": "Justin Jefferson",
+          "position": "WR",
+          "team": "MIN"
+        },
+        {
+          "id": "6943",
+          "name": "Gabe Davis",
+          "position": "WR"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "5850",
+          "name": "Josh Jacobs",
+          "position": "RB",
+          "team": "GB"
+        },
+        {
+          "id": "6794",
+          "name": "Justin Jefferson",
+          "position": "WR",
+          "team": "MIN"
+        },
+        {
+          "id": "6943",
+          "name": "Gabe Davis",
+          "position": "WR"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [
+        {
+          "round": 1,
+          "league_id": null,
+          "season": "2024",
+          "roster_id": 6,
+          "owner_id": 4,
+          "previous_owner_id": 6
+        }
+      ],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "6943",
+              "name": "Gabe Davis",
+              "position": "WR"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "5850",
+              "name": "Josh Jacobs",
+              "position": "RB",
+              "team": "GB"
+            },
+            {
+              "id": "6794",
+              "name": "Justin Jefferson",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ],
+          "draft_picks_acquired": [
+            {
+              "season": "2024",
+              "round": 1,
+              "original_team_id": "6"
+            }
+          ]
+        },
+        {
+          "team_id": "6",
+          "acquired": [
+            {
+              "id": "5850",
+              "name": "Josh Jacobs",
+              "position": "RB",
+              "team": "GB"
+            },
+            {
+              "id": "6794",
+              "name": "Justin Jefferson",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "6943",
+              "name": "Gabe Davis",
+              "position": "WR"
+            }
+          ],
+          "draft_picks_gave_up": [
+            {
+              "season": "2024",
+              "round": 1,
+              "original_team_id": "6"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "FULL SEND",
+        "Rodgers Gamblin Corner"
+      ]
+    },
+    {
+      "transaction_id": "1038099277249245184",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1701871720442,
+      "date": "2023-12-06",
+      "week": 14,
+      "team_ids": [
+        "2",
+        "9"
+      ],
+      "players_added": [
+        {
+          "id": "2374",
+          "name": "Tyler Lockett",
+          "position": "WR"
+        },
+        {
+          "id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "team": "CIN"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2374",
+          "name": "Tyler Lockett",
+          "position": "WR"
+        },
+        {
+          "id": "7564",
+          "name": "Ja'Marr Chase",
+          "position": "WR",
+          "team": "CIN"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [
+        {
+          "round": 1,
+          "league_id": null,
+          "season": "2024",
+          "roster_id": 2,
+          "owner_id": 9,
+          "previous_owner_id": 2
+        },
+        {
+          "round": 2,
+          "league_id": null,
+          "season": "2025",
+          "roster_id": 2,
+          "owner_id": 9,
+          "previous_owner_id": 2
+        }
+      ],
+      "trade_sides": [
+        {
+          "team_id": "2",
+          "acquired": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase",
+              "position": "WR",
+              "team": "CIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2374",
+              "name": "Tyler Lockett",
+              "position": "WR"
+            }
+          ],
+          "draft_picks_gave_up": [
+            {
+              "season": "2024",
+              "round": 1,
+              "original_team_id": "2"
+            },
+            {
+              "season": "2025",
+              "round": 2,
+              "original_team_id": "2"
+            }
+          ]
+        },
+        {
+          "team_id": "9",
+          "acquired": [
+            {
+              "id": "2374",
+              "name": "Tyler Lockett",
+              "position": "WR"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase",
+              "position": "WR",
+              "team": "CIN"
+            }
+          ],
+          "draft_picks_acquired": [
+            {
+              "season": "2024",
+              "round": 1,
+              "original_team_id": "2"
+            },
+            {
+              "season": "2025",
+              "round": 2,
+              "original_team_id": "2"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Team JMidd",
+        "Underachievers"
+      ]
+    }
+  ]
+}

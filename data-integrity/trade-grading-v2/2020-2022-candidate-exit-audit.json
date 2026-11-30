@@ -1,0 +1,73 @@
+{
+  "status": "CANDIDATE_EXIT_AUDIT_NOT_CERTIFIED",
+  "sourceCommit": "79847c7c2c05b0e58532b1429a0fde0d71d52a17",
+  "sourceBlob": "c31eaa1981af4631de33e1409adb07f1b601e1d8",
+  "method": "Identify subsequent archived acquisitions by another manager using immutable candidate IDs and ordered Sleeper transaction IDs. These are candidate exit bounds, not complete ownership histories. Exclude or defer affected starts pending original receipts; do not infer reacquisition.",
+  "conflicts": [
+    {
+      "year": 2022,
+      "trade": "881580705233195008",
+      "manager": "Tony",
+      "player": "Alvin Kamara",
+      "id": "4035",
+      "subsequentTrade": "885980047650119680",
+      "subsequentWeek": 6,
+      "affected": []
+    },
+    {
+      "year": 2022,
+      "trade": "880505837758652416",
+      "manager": "Evans",
+      "player": "James Robinson",
+      "id": "6955",
+      "subsequentTrade": "885980047650119680",
+      "subsequentWeek": 6,
+      "affected": []
+    },
+    {
+      "year": 2022,
+      "trade": "880505837758652416",
+      "manager": "Stew",
+      "player": "Cordarrelle Patterson",
+      "id": "1535",
+      "subsequentTrade": "896468742987522048",
+      "subsequentWeek": 10,
+      "affected": []
+    },
+    {
+      "year": 2021,
+      "trade": "748312121284149248",
+      "manager": "Kuhl",
+      "player": "Leonard Fournette",
+      "id": "3969",
+      "subsequentTrade": "751504917667168256",
+      "subsequentWeek": 5,
+      "affected": []
+    },
+    {
+      "year": 2021,
+      "trade": "738428315181928448",
+      "manager": "Thommy",
+      "player": "Antonio Gibson",
+      "id": "6945",
+      "subsequentTrade": "754024908207583232",
+      "subsequentWeek": 6,
+      "affected": []
+    },
+    {
+      "year": 2021,
+      "trade": "737360507476066304",
+      "manager": "Thommy",
+      "player": "Josh Jacobs",
+      "id": "5850",
+      "subsequentTrade": "738428315181928448",
+      "subsequentWeek": 1,
+      "affected": []
+    }
+  ],
+  "summary": {
+    "candidateExits": 6,
+    "affectedStarts": 0
+  },
+  "officialGrades": 0
+}

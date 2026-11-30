@@ -1,0 +1,28 @@
+name: Trade grading research foundation
+on:
+  pull_request:
+    paths:
+      - 'scripts/research-trade-grading-v2.mjs'
+      - '.github/workflows/research-trade-grading-v2.yml'
+      - 'scripts/research-2025-grading-report.mjs'
+      - 'data-integrity/trade-grading-v2/**'
+      - 'data/player_starts_2025.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/research-trade-grading-v2.mjs --report > research-report.txt
+      - run: node scripts/research-2025-grading-report.mjs > research-2025-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-grading-research-report
+          path: |
+            research-report.txt
+            research-2025-report.json

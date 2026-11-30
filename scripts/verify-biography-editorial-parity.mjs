@@ -5,7 +5,7 @@ const source=JSON.parse(fs.readFileSync('data/manager_biographies_awards.json','
 const loader=fs.readFileSync('assets/legacy-resume.js','utf8');
 const managers={Stilly:'stilly',Stew:'stew',Tom:'tom',Stover:'stover',Birch:'birch',Tony:'tony',Mitch:'mitch',Kuhl:'kuhl',JMid:'jmid',Scott:'scott'};
 const errors=[];
-if(!loader.includes("fetch('../../data/manager_biographies_awards.json')")||
+if(!(loader.includes("loadLeagueData('managerBiographies')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("managerBiographies:'manager_biographies_awards.json'"))||
    !loader.includes('.managers[manager]')||
    !loader.includes('career-bio-prose')||
    !loader.includes('detail.biography'))

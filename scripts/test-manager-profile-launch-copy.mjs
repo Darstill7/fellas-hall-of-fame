@@ -115,7 +115,8 @@ for(const assertion of [
  "root.classList.add('fr-historical')",
  ".fr-historical .fr-grid{grid-template-columns:repeat(2,minmax(0,1fr))",
  ".fr-historical .fr-stat{display:flex;flex-direction:column",
- "Sleeper 2020–2026 Week 9;"
+ "ESPN 2016–2019 and Sleeper 2020 onward; current season through the latest verified matchup in the central archive.",
+ "data/fellas-central-career-v1.json"
 ]){
  if(!historicalRecordsSource.includes(assertion))
   throw Error('Mobile career record-book spacing or evidence cutoff missing: '+assertion);

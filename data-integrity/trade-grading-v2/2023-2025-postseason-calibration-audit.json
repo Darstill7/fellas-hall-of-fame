@@ -1,0 +1,1849 @@
+{
+  "status": "POSTSEASON_RESEARCH_NOT_CERTIFIED",
+  "sources": {
+    "data-integrity/trade-grading-v2/2023-research-input.json": "07a316f341b4bd2d3ac94977872f04ae3432e5df",
+    "data-integrity/trade-grading-v2/2025-research-input.json": "8d2e9f4cac0cc7e2a79f7122553fd5c1dad1f935",
+    "data/postseason_winners_bracket_record_receipts_2016_2025_v1.json": "c4d67671e87cdbad6b277ec42bf38d466a2b28c6",
+    "data-integrity/trade-grading-v2/2025-ownership-input.json": "395f1b4714d32972eaa3e11c6110340aaff932ae",
+    "data/championship_player_boxscores_2020_2025_v1.json": "a153a7f8e6125bd303dbac6949a5e0be8b8a06e5"
+  },
+  "limitations": [
+    "Paired plus explicit unpaired postseason starts only; discrepancies retained rather than imputed. Missing starts cannot be counted as zero.",
+    "Bracket classification uses verified winner bracket receipts. Margin sensitivity is not causal win credit. No grade mutation."
+  ],
+  "seasons": [
+    {
+      "year": 2023,
+      "summary": {
+        "trades": 8,
+        "sides": 17,
+        "uniqueStarts": 63,
+        "reconciledSides": 17,
+        "observedBracketPoints": 234.88,
+        "observedOutsidePoints": 590,
+        "sensitiveSideWeeks": 1
+      },
+      "issues": [],
+      "rows": [
+        {
+          "trade": "1012571602774532096",
+          "manager": "Stew",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1012571602774532096",
+          "manager": "Kuhl",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 32.9,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "4137",
+                  "points": 17.4,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "9226",
+                  "points": 7.7,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "9493",
+                  "points": 7.8,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 49.2,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "4137",
+                  "points": 19.7,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "9493",
+                  "points": 29.5,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 65.7,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "9493",
+                  "points": 17.2,
+                  "source": "unpaired"
+                },
+                {
+                  "week": 17,
+                  "id": "9226",
+                  "points": 22.7,
+                  "source": "unpaired"
+                },
+                {
+                  "week": 17,
+                  "id": "4137",
+                  "points": 25.8,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 147.8,
+          "expectedTotal": 147.8,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 147.8,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1018289561511682048",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 12.8,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "9488",
+                  "points": 12.8,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 9.1,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "9488",
+                  "points": 9.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 7.7,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "9488",
+                  "points": 7.7,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 29.6,
+          "expectedTotal": 29.6,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 29.6,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1018289561511682048",
+          "manager": "Birch",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": -41.3,
+              "points": 15.1,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "6786",
+                  "points": 15.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 23.2,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "6786",
+                  "points": 23.2,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 34.7,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "6786",
+                  "points": 34.7,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 73,
+          "expectedTotal": 73,
+          "reconciled": true,
+          "bracketPoints": 15.1,
+          "outsideBracketPoints": 57.9,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1023059879336013824",
+          "manager": "Stilly",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": 41.3,
+              "points": 16.7,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "3198",
+                  "points": 3,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                },
+                {
+                  "week": 15,
+                  "id": "2216",
+                  "points": 13.7,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "semifinal",
+              "margin": 33.08,
+              "points": 44.98,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "2216",
+                  "points": 24.1,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "3198",
+                  "points": 20.88,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "final",
+              "margin": 14.78,
+              "points": 12.7,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "2216",
+                  "points": 8.5,
+                  "source": "matched"
+                },
+                {
+                  "week": 17,
+                  "id": "3198",
+                  "points": 4.2,
+                  "source": "matched"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 74.38,
+          "expectedTotal": 74.38,
+          "reconciled": true,
+          "bracketPoints": 74.38,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [
+            16
+          ],
+          "officialGrade": null
+        },
+        {
+          "trade": "1023059879336013824",
+          "manager": "Tony",
+          "weeks": [
+            {
+              "week": 16,
+              "round": "semifinal",
+              "margin": -33.08,
+              "points": 7.9,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "4039",
+                  "points": 7.9,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 10.7,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "4039",
+                  "points": 10.7,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 22.1,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "4039",
+                  "points": 22.1,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 40.7,
+          "expectedTotal": 40.7,
+          "reconciled": true,
+          "bracketPoints": 7.9,
+          "outsideBracketPoints": 32.8,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1028065885325508608",
+          "manager": "Evans",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": -16.1,
+              "points": 13.6,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "4018",
+                  "points": 13.6,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 8,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "4018",
+                  "points": 8,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 16.7,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "4018",
+                  "points": 16.7,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 38.3,
+          "expectedTotal": 38.3,
+          "reconciled": true,
+          "bracketPoints": 13.6,
+          "outsideBracketPoints": 24.7,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1028065885325508608",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 26.1,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "9756",
+                  "points": 26.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 0.7,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "9756",
+                  "points": 0.7,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 4.3,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "9756",
+                  "points": 4.3,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 31.1,
+          "expectedTotal": 31.1,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 31.1,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1028057686711058432",
+          "manager": "Stilly",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": 41.3,
+              "points": 34.4,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "5892",
+                  "points": 9.2,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "7526",
+                  "points": 25.2,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "semifinal",
+              "margin": 33.08,
+              "points": 20.6,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "5892",
+                  "points": 13.9,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "7526",
+                  "points": 6.7,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "final",
+              "margin": 14.78,
+              "points": 12.5,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "5892",
+                  "points": 12.5,
+                  "source": "championship starter boxscore"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 67.5,
+          "expectedTotal": 67.5,
+          "reconciled": true,
+          "bracketPoints": 67.5,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1028057686711058432",
+          "manager": "Thommy",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 40.2,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "2133",
+                  "points": 20.1,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "5248",
+                  "points": 13.4,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "5967",
+                  "points": 6.7,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 19.2,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "2133",
+                  "points": 0.9,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "5248",
+                  "points": 13.5,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "5967",
+                  "points": 4.8,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 47.3,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "2133",
+                  "points": 31.1,
+                  "source": "unpaired"
+                },
+                {
+                  "week": 17,
+                  "id": "5967",
+                  "points": 5.4,
+                  "source": "unpaired"
+                },
+                {
+                  "week": 17,
+                  "id": "5248",
+                  "points": 10.8,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 106.7,
+          "expectedTotal": 106.7,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 106.7,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1028057686711058432",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 3.1,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "1426",
+                  "points": 3.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 3,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "1426",
+                  "points": 3,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 10.7,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "1426",
+                  "points": 10.7,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 16.8,
+          "expectedTotal": 16.8,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 16.8,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1031251467312775168",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 2.3,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "8155",
+                  "points": 2.3,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 37.1,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "8155",
+                  "points": 37.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 23.1,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "8155",
+                  "points": 23.1,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 62.5,
+          "expectedTotal": 62.5,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 62.5,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1031251467312775168",
+          "manager": "Tony",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 7.9,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "7543",
+                  "points": 7.9,
+                  "source": "unpaired"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "semifinal",
+              "margin": -33.08,
+              "points": 4.6,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "7543",
+                  "points": 4.6,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 25.8,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "7543",
+                  "points": 25.8,
+                  "source": "archived conditional championship research actual lineup"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 38.3,
+          "expectedTotal": 38.3,
+          "reconciled": true,
+          "bracketPoints": 4.6,
+          "outsideBracketPoints": 33.7,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1031121022772555776",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 0,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "6943",
+                  "points": 0,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 22,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "6943",
+                  "points": 22,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 3.1,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "6943",
+                  "points": 3.1,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 25.1,
+          "expectedTotal": 25.1,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 25.1,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1031121022772555776",
+          "manager": "Mitch",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": 16.1,
+              "points": 11.9,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "6794",
+                  "points": 11.9,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "semifinal",
+              "margin": 26.92,
+              "points": 23.1,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "6794",
+                  "points": 23.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "final",
+              "margin": -14.78,
+              "points": 8.4,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "6794",
+                  "points": 8.4,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 43.4,
+          "expectedTotal": 43.4,
+          "reconciled": true,
+          "bracketPoints": 43.4,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1038099277249245184",
+          "manager": "Evans",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": -16.1,
+              "points": 8.4,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "7564",
+                  "points": 8.4,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 0,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "7564",
+                  "points": 0,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 5.6,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "7564",
+                  "points": 5.6,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 14,
+          "expectedTotal": 14,
+          "reconciled": true,
+          "bracketPoints": 8.4,
+          "outsideBracketPoints": 5.6,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1038099277249245184",
+          "manager": "Kuhl",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 3.6,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "2374",
+                  "points": 3.6,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 12.1,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "2374",
+                  "points": 12.1,
+                  "source": "matched"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 15.7,
+          "expectedTotal": 15.7,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 15.7,
+          "sensitiveWins": [],
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "summary": {
+        "trades": 8,
+        "sides": 17,
+        "uniqueStarts": 39,
+        "reconciledSides": 17,
+        "observedBracketPoints": 92.7,
+        "observedOutsidePoints": 497.16,
+        "sensitiveSideWeeks": 1
+      },
+      "issues": [],
+      "rows": [
+        {
+          "trade": "1273856224776962053",
+          "manager": "Stew",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1273856224776962053",
+          "manager": "Kuhl",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 23,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "7569",
+                  "points": 23,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 7.9,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "7569",
+                  "points": 7.9,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 7.2,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "7569",
+                  "points": 7.2,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 38.1,
+          "expectedTotal": 38.1,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 38.1,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1276326233327570944",
+          "manager": "Thommy",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1276326233327570944",
+          "manager": "Stover",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1276373761972527104",
+          "manager": "Stew",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1276373761972527104",
+          "manager": "Birch",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1276026193660899328",
+          "manager": "Stilly",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 12.5,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "9224",
+                  "points": 12.5,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 30.9,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "9224",
+                  "points": 30.9,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 27.6,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "9224",
+                  "points": 27.6,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 71,
+          "expectedTotal": 71,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 71,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1276026193660899328",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": -27.26,
+              "points": 18.3,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "9221",
+                  "points": 7.8,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "12489",
+                  "points": 10.5,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 36.9,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "9221",
+                  "points": 16.8,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "12489",
+                  "points": 20.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 21.5,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "9221",
+                  "points": 5.4,
+                  "source": "unpaired"
+                },
+                {
+                  "week": 17,
+                  "id": "12489",
+                  "points": 16.1,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 76.7,
+          "expectedTotal": 76.7,
+          "reconciled": true,
+          "bracketPoints": 18.3,
+          "outsideBracketPoints": 58.4,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1274473433362604032",
+          "manager": "JMid",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 8,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "4199",
+                  "points": 8,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 10.3,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "4199",
+                  "points": 10.3,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 13.8,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "4199",
+                  "points": 13.8,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 32.1,
+          "expectedTotal": 32.1,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 32.1,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1274473433362604032",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": -27.26,
+              "points": 31.1,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "12529",
+                  "points": 31.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 1.7,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "12529",
+                  "points": 1.7,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 8.2,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "12529",
+                  "points": 8.2,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 41,
+          "expectedTotal": 41,
+          "reconciled": true,
+          "bracketPoints": 31.1,
+          "outsideBracketPoints": 9.9,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1294724519813988352",
+          "manager": "Stew",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": -27.26,
+              "points": 8.9,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "8110",
+                  "points": 2.6,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "8228",
+                  "points": 6.3,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 33.5,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "8110",
+                  "points": 3.4,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "8228",
+                  "points": 30.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 12.5,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "8110",
+                  "points": 7.1,
+                  "source": "unpaired"
+                },
+                {
+                  "week": 17,
+                  "id": "8228",
+                  "points": 5.4,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 54.9,
+          "expectedTotal": 54.9,
+          "reconciled": true,
+          "bracketPoints": 8.9,
+          "outsideBracketPoints": 46,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1294724519813988352",
+          "manager": "Kuhl",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 10,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "3198",
+                  "points": 10,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 22.8,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "3198",
+                  "points": 22.8,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 45.6,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "3198",
+                  "points": 45.6,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 78.4,
+          "expectedTotal": 78.4,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 78.4,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1294402688213057536",
+          "manager": "Stilly",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 61.42,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "3163",
+                  "points": 25.52,
+                  "source": "matched"
+                },
+                {
+                  "week": 15,
+                  "id": "7547",
+                  "points": 35.9,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 33.86,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "3163",
+                  "points": 26.46,
+                  "source": "matched"
+                },
+                {
+                  "week": 16,
+                  "id": "7547",
+                  "points": 7.4,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 12.88,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "3163",
+                  "points": 2.08,
+                  "source": "unpaired"
+                },
+                {
+                  "week": 17,
+                  "id": "7547",
+                  "points": 10.8,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 108.16,
+          "expectedTotal": 108.16,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 108.16,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1294402688213057536",
+          "manager": "JMid",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 18.2,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "7564",
+                  "points": 18.2,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 15.4,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "7564",
+                  "points": 15.4,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "outside_verified_title_bracket",
+              "margin": null,
+              "points": 21.5,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "7564",
+                  "points": 21.5,
+                  "source": "unpaired"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 55.1,
+          "expectedTotal": 55.1,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 55.1,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1294402688213057536",
+          "manager": "Thommy",
+          "weeks": [
+            {
+              "week": 15,
+              "round": "opening",
+              "margin": 27.26,
+              "points": 11.1,
+              "starts": [
+                {
+                  "week": 15,
+                  "id": "5859",
+                  "points": 11.1,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 16,
+              "round": "semifinal",
+              "margin": 7.98,
+              "points": 14,
+              "starts": [
+                {
+                  "week": 16,
+                  "id": "5859",
+                  "points": 14,
+                  "source": "matched"
+                }
+              ]
+            },
+            {
+              "week": 17,
+              "round": "final",
+              "margin": -70.32,
+              "points": 9.3,
+              "starts": [
+                {
+                  "week": 17,
+                  "id": "5859",
+                  "points": 9.3,
+                  "source": "fresh archived Sleeper matchup via Flaim"
+                }
+              ]
+            }
+          ],
+          "observedTotal": 34.4,
+          "expectedTotal": 34.4,
+          "reconciled": true,
+          "bracketPoints": 34.4,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [
+            16
+          ],
+          "officialGrade": null
+        },
+        {
+          "trade": "1294424036499025920",
+          "manager": "Stilly",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        },
+        {
+          "trade": "1294424036499025920",
+          "manager": "Stover",
+          "weeks": [],
+          "observedTotal": 0,
+          "expectedTotal": 0,
+          "reconciled": true,
+          "bracketPoints": 0,
+          "outsideBracketPoints": 0,
+          "sensitiveWins": [],
+          "officialGrade": null
+        }
+      ]
+    }
+  ],
+  "recovery": {
+    "sourceCommit": "20fc29a5b85bf49ff02aae3af748a339cda76abd",
+    "updates": [
+      {
+        "trade": "1028057686711058432",
+        "manager": "Stilly",
+        "week": 17,
+        "id": "5892",
+        "points": 12.5,
+        "round": "final",
+        "margin": 14.78,
+        "source": "championship starter boxscore",
+        "title": true
+      },
+      {
+        "trade": "1031251467312775168",
+        "manager": "Tony",
+        "week": 17,
+        "id": "7543",
+        "points": 25.8,
+        "round": "outside_verified_title_bracket",
+        "margin": null,
+        "source": "archived conditional championship research actual lineup",
+        "title": false
+      }
+    ],
+    "remaining": [],
+    "remainingPoints": 0,
+    "freshProvider": {
+      "observedOn": "2026-11-29",
+      "evidence": [
+        {
+          "year": 2023,
+          "league": "946275261279055872",
+          "week": 15,
+          "roster": 1,
+          "manager": "Stilly",
+          "trade": "1023059879336013824",
+          "ids": [
+            "3198",
+            "2216"
+          ],
+          "round": "opening",
+          "margin": 41.3,
+          "owner": "Darstill",
+          "teamPoints": 146.36,
+          "starts": [
+            {
+              "id": "3198",
+              "name": "Derrick Henry",
+              "position": "RB",
+              "points": 3
+            },
+            {
+              "id": "2216",
+              "name": "Mike Evans",
+              "position": "WR",
+              "points": 13.7
+            }
+          ],
+          "points": 16.7
+        },
+        {
+          "year": 2023,
+          "league": "946275261279055872",
+          "week": 15,
+          "roster": 4,
+          "manager": "Stew",
+          "trade": "1031251467312775168",
+          "ids": [
+            "8155"
+          ],
+          "round": "outside_verified_title_bracket",
+          "margin": null,
+          "owner": "Dsylvester9",
+          "teamPoints": 72.14,
+          "starts": [
+            {
+              "id": "8155",
+              "name": "Breece Hall",
+              "position": "RB",
+              "points": 2.3
+            }
+          ],
+          "points": 2.3
+        },
+        {
+          "year": 2023,
+          "league": "946275261279055872",
+          "week": 17,
+          "roster": 6,
+          "manager": "Mitch",
+          "trade": "1031121022772555776",
+          "ids": [
+            "6794"
+          ],
+          "round": "final",
+          "margin": -14.78,
+          "owner": "huppdawg80",
+          "teamPoints": 90.18,
+          "starts": [
+            {
+              "id": "6794",
+              "name": "Justin Jefferson",
+              "position": "WR",
+              "points": 8.4
+            }
+          ],
+          "points": 8.4
+        },
+        {
+          "year": 2025,
+          "league": "1181421235163095040",
+          "week": 17,
+          "roster": 3,
+          "manager": "Thommy",
+          "trade": "1294402688213057536",
+          "ids": [
+            "5859"
+          ],
+          "round": "final",
+          "margin": -70.32,
+          "owner": "thommy",
+          "teamPoints": 86,
+          "starts": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown",
+              "position": "WR",
+              "points": 9.3
+            }
+          ],
+          "points": 9.3
+        }
+      ]
+    }
+  }
+}

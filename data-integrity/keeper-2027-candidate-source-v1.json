@@ -1,0 +1,2158 @@
+{
+  "schema": "fellas-2027-candidate-source-v1",
+  "observedOn": "2026-11-29",
+  "status": "source_inventory_not_eligibility",
+  "source": "Sleeper via Flaim current ten rosters and completed 2026 draft",
+  "picks": [
+    {
+      "playerId": "4034",
+      "name": "Christian McCaffrey",
+      "round": 1,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "6813",
+      "name": "Jonathan Taylor",
+      "round": 1,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "4866",
+      "name": "Saquon Barkley",
+      "round": 1,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "7564",
+      "name": "Ja'Marr Chase",
+      "round": 1,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": true
+    },
+    {
+      "playerId": "8138",
+      "name": "James Cook",
+      "round": 1,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "6794",
+      "name": "Justin Jefferson",
+      "round": 1,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "9493",
+      "name": "Puka Nacua",
+      "round": 1,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": true
+    },
+    {
+      "playerId": "7547",
+      "name": "Amon-Ra St. Brown",
+      "round": 1,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": true
+    },
+    {
+      "playerId": "9509",
+      "name": "Bijan Robinson",
+      "round": 1,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": true
+    },
+    {
+      "playerId": "9221",
+      "name": "Jahmyr Gibbs",
+      "round": 1,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": true
+    },
+    {
+      "playerId": "9224",
+      "name": "Chase Brown",
+      "round": 2,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "12527",
+      "name": "Ashton Jeanty",
+      "round": 2,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "6786",
+      "name": "CeeDee Lamb",
+      "round": 2,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "9226",
+      "name": "De'Von Achane",
+      "round": 2,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "12507",
+      "name": "Omarion Hampton",
+      "round": 2,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "3198",
+      "name": "Derrick Henry",
+      "round": 2,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "8151",
+      "name": "Kenneth Walker",
+      "round": 2,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "5859",
+      "name": "A.J. Brown",
+      "round": 2,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "8112",
+      "name": "Drake London",
+      "round": 2,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "8150",
+      "name": "Kyren Williams",
+      "round": 2,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "8137",
+      "name": "George Pickens",
+      "round": 3,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "4984",
+      "name": "Josh Allen",
+      "round": 3,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "7569",
+      "name": "Nico Collins",
+      "round": 3,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": true
+    },
+    {
+      "playerId": "13287",
+      "name": "Jeremiyah Love",
+      "round": 3,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "8130",
+      "name": "Trey McBride",
+      "round": 3,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "8144",
+      "name": "Chris Olave",
+      "round": 3,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "11632",
+      "name": "Malik Nabers",
+      "round": 3,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "5850",
+      "name": "Josh Jacobs",
+      "round": 3,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "5892",
+      "name": "David Montgomery",
+      "round": 3,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "8146",
+      "name": "Garrett Wilson",
+      "round": 3,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "9997",
+      "name": "Zay Flowers",
+      "round": 4,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "12517",
+      "name": "Colston Loveland",
+      "round": 4,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "8155",
+      "name": "Breece Hall",
+      "round": 4,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "7526",
+      "name": "Jaylen Waddle",
+      "round": 4,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "12526",
+      "name": "Tetairoa McMillan",
+      "round": 4,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "4881",
+      "name": "Lamar Jackson",
+      "round": 4,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "5927",
+      "name": "Terry McLaurin",
+      "round": 4,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "7543",
+      "name": "Travis Etienne",
+      "round": 4,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "11584",
+      "name": "Bucky Irving",
+      "round": 4,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "12512",
+      "name": "Quinshon Judkins",
+      "round": 4,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "7525",
+      "name": "DeVonta Smith",
+      "round": 5,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": true
+    },
+    {
+      "playerId": "6790",
+      "name": "D'Andre Swift",
+      "round": 5,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "8167",
+      "name": "Christian Watson",
+      "round": 5,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "6770",
+      "name": "Joe Burrow",
+      "round": 5,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "10229",
+      "name": "Rashee Rice",
+      "round": 5,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": true
+    },
+    {
+      "playerId": "13286",
+      "name": "Jadarian Price",
+      "round": 5,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "6801",
+      "name": "Tee Higgins",
+      "round": 5,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": true
+    },
+    {
+      "playerId": "12529",
+      "name": "TreVeyon Henderson",
+      "round": 5,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "4983",
+      "name": "DJ Moore",
+      "round": 5,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "12490",
+      "name": "Bhayshul Tuten",
+      "round": 5,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "12514",
+      "name": "Emeka Egbuka",
+      "round": 6,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": true
+    },
+    {
+      "playerId": "12519",
+      "name": "Luther Burden",
+      "round": 6,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "2133",
+      "name": "Davante Adams",
+      "round": 6,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "7611",
+      "name": "Rhamondre Stevenson",
+      "round": 6,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "8148",
+      "name": "Jameson Williams",
+      "round": 6,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "2216",
+      "name": "Mike Evans",
+      "round": 6,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "11620",
+      "name": "Rome Odunze",
+      "round": 6,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": true
+    },
+    {
+      "playerId": "8228",
+      "name": "Jaylen Warren",
+      "round": 6,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "9487",
+      "name": "Parker Washington",
+      "round": 6,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "13279",
+      "name": "Carnell Tate",
+      "round": 6,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "11631",
+      "name": "Brian Thomas",
+      "round": 7,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "9488",
+      "name": "Jaxon Smith-Njigba",
+      "round": 7,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": true
+    },
+    {
+      "playerId": "5045",
+      "name": "Courtland Sutton",
+      "round": 7,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "5967",
+      "name": "Tony Pollard",
+      "round": 7,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "5846",
+      "name": "DK Metcalf",
+      "round": 7,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "11604",
+      "name": "Brock Bowers",
+      "round": 7,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": true
+    },
+    {
+      "playerId": "8408",
+      "name": "Jordan Mason",
+      "round": 7,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "11628",
+      "name": "Marvin Harrison",
+      "round": 7,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "10232",
+      "name": "Michael Wilson",
+      "round": 7,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "6904",
+      "name": "Jalen Hurts",
+      "round": 7,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "6806",
+      "name": "J.K. Dobbins",
+      "round": 8,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "11635",
+      "name": "Ladd McConkey",
+      "round": 8,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": true
+    },
+    {
+      "playerId": "10859",
+      "name": "Sam LaPorta",
+      "round": 8,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "12533",
+      "name": "Jacory Croskey-Merritt",
+      "round": 8,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "7021",
+      "name": "Rico Dowdle",
+      "round": 8,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "7594",
+      "name": "Chuba Hubbard",
+      "round": 8,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "8142",
+      "name": "Alec Pierce",
+      "round": 8,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "7553",
+      "name": "Kyle Pitts",
+      "round": 8,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "12518",
+      "name": "Tyler Warren",
+      "round": 8,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": true
+    },
+    {
+      "playerId": "12489",
+      "name": "RJ Harvey",
+      "round": 8,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "421",
+      "name": "Matthew Stafford",
+      "round": 9,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": true
+    },
+    {
+      "playerId": "13294",
+      "name": "Makai Lemon",
+      "round": 9,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "12534",
+      "name": "Kyle Monangai",
+      "round": 9,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "12506",
+      "name": "Harold Fannin",
+      "round": 9,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "4037",
+      "name": "Chris Godwin",
+      "round": 9,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "11560",
+      "name": "Caleb Williams",
+      "round": 9,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "13417",
+      "name": "De'Zhaun Stribling",
+      "round": 9,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "11583",
+      "name": "Jonathon Brooks",
+      "round": 9,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "11586",
+      "name": "Blake Corum",
+      "round": 9,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "9484",
+      "name": "Tucker Kraft",
+      "round": 9,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "6819",
+      "name": "Michael Pittman",
+      "round": 10,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "8126",
+      "name": "Wan'Dale Robinson",
+      "round": 10,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "13281",
+      "name": "Jordyn Tyson",
+      "round": 10,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "12508",
+      "name": "Jaxson Dart",
+      "round": 10,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "7588",
+      "name": "Javonte Williams",
+      "round": 10,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": true
+    },
+    {
+      "playerId": "12481",
+      "name": "Cam Skattebo",
+      "round": 10,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": true
+    },
+    {
+      "playerId": "9756",
+      "name": "Jordan Addison",
+      "round": 10,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "9754",
+      "name": "Quentin Johnston",
+      "round": 10,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "10222",
+      "name": "Jayden Reed",
+      "round": 10,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "10236",
+      "name": "Dalton Kincaid",
+      "round": 10,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "12501",
+      "name": "Matthew Golden",
+      "round": 11,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "7567",
+      "name": "Kenny Gainwell",
+      "round": 11,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "9500",
+      "name": "Josh Downs",
+      "round": 11,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "13298",
+      "name": "KC Concepcion",
+      "round": 11,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "4199",
+      "name": "Aaron Jones",
+      "round": 11,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "2449",
+      "name": "Stefon Diggs",
+      "round": 11,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "11581",
+      "name": "MarShawn Lloyd",
+      "round": 11,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "4217",
+      "name": "George Kittle",
+      "round": 11,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "8121",
+      "name": "Romeo Doubs",
+      "round": 11,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "5947",
+      "name": "Jakobi Meyers",
+      "round": 11,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "13293",
+      "name": "Ja'Kobi Lane",
+      "round": 12,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "6797",
+      "name": "Justin Herbert",
+      "round": 12,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "11566",
+      "name": "Jayden Daniels",
+      "round": 12,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": true
+    },
+    {
+      "playerId": "7523",
+      "name": "Trevor Lawrence",
+      "round": 12,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "3294",
+      "name": "Dak Prescott",
+      "round": 12,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "1466",
+      "name": "Travis Kelce",
+      "round": 12,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "8183",
+      "name": "Brock Purdy",
+      "round": 12,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "11624",
+      "name": "Xavier Worthy",
+      "round": 12,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "8131",
+      "name": "Isaiah Likely",
+      "round": 12,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "8134",
+      "name": "Khalil Shakir",
+      "round": 12,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "8136",
+      "name": "Rachaad White",
+      "round": 13,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "11646",
+      "name": "Jalen Coker",
+      "round": 13,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "SEA",
+      "name": "Seattle Seahawks",
+      "round": 13,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "8132",
+      "name": "Tyler Allgeier",
+      "round": 13,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "5872",
+      "name": "Deebo Samuel",
+      "round": 13,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "5022",
+      "name": "Dallas Goedert",
+      "round": 13,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "9504",
+      "name": "Kayshon Boutte",
+      "round": 13,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "12474",
+      "name": "Woody Marks",
+      "round": 13,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "13305",
+      "name": "Mike Washington",
+      "round": 13,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "11655",
+      "name": "Tyrone Tracy",
+      "round": 13,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "9753",
+      "name": "Zach Charbonnet",
+      "round": 14,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    },
+    {
+      "playerId": "PHI",
+      "name": "Philadelphia Eagles",
+      "round": 14,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "LAR",
+      "name": "Los Angeles Rams",
+      "round": 14,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "7002",
+      "name": "Juwan Johnson",
+      "round": 14,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "HOU",
+      "name": "Houston Texans",
+      "round": 14,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "4046",
+      "name": "Patrick Mahomes",
+      "round": 14,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "8110",
+      "name": "Jake Ferguson",
+      "round": 14,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "11564",
+      "name": "Drake Maye",
+      "round": 14,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": true
+    },
+    {
+      "playerId": "10219",
+      "name": "Chris Rodriguez",
+      "round": 14,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "DEN",
+      "name": "Denver Broncos",
+      "round": 14,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "13414",
+      "name": "Kaelon Black",
+      "round": 15,
+      "manager": "Stover",
+      "rosterId": 8,
+      "keeper": false
+    },
+    {
+      "playerId": "GB",
+      "name": "Green Bay Packers",
+      "round": 15,
+      "manager": "Mitch",
+      "rosterId": 6,
+      "keeper": false
+    },
+    {
+      "playerId": "9225",
+      "name": "Tank Bigsby",
+      "round": 15,
+      "manager": "Kuhl",
+      "rosterId": 9,
+      "keeper": false
+    },
+    {
+      "playerId": "BAL",
+      "name": "Baltimore Ravens",
+      "round": 15,
+      "manager": "JMid",
+      "rosterId": 2,
+      "keeper": false
+    },
+    {
+      "playerId": "NE",
+      "name": "New England Patriots",
+      "round": 15,
+      "manager": "Birch",
+      "rosterId": 10,
+      "keeper": false
+    },
+    {
+      "playerId": "4035",
+      "name": "Alvin Kamara",
+      "round": 15,
+      "manager": "Tony",
+      "rosterId": 7,
+      "keeper": false
+    },
+    {
+      "playerId": "LAC",
+      "name": "Los Angeles Chargers",
+      "round": 15,
+      "manager": "Thommy",
+      "rosterId": 3,
+      "keeper": false
+    },
+    {
+      "playerId": "11563",
+      "name": "Bo Nix",
+      "round": 15,
+      "manager": "Stilly",
+      "rosterId": 1,
+      "keeper": false
+    },
+    {
+      "playerId": "5849",
+      "name": "Kyler Murray",
+      "round": 15,
+      "manager": "Scott",
+      "rosterId": 5,
+      "keeper": false
+    },
+    {
+      "playerId": "JAX",
+      "name": "Jacksonville Jaguars",
+      "round": 15,
+      "manager": "Stew",
+      "rosterId": 4,
+      "keeper": false
+    }
+  ],
+  "rows": [
+    {
+      "playerId": "11566",
+      "name": "Jayden Daniels",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "12495",
+      "name": "Ollie Gordon II",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "8138",
+      "name": "James Cook III",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "6786",
+      "name": "CeeDee Lamb",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "7564",
+      "name": "Ja'Marr Chase",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "10859",
+      "name": "Sam LaPorta",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "9480",
+      "name": "Brenton Strange",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "13281",
+      "name": "Jordyn Tyson",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "HOU",
+      "name": "Houston Texans",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "12474",
+      "name": "Woody Marks",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "12492",
+      "name": "Pat Bryant",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "13301",
+      "name": "Antonio Williams",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "5850",
+      "name": "Josh Jacobs",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "8132",
+      "name": "Tyler Allgeier",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "9501",
+      "name": "DeMario Douglas",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "12529",
+      "name": "TreVeyon Henderson",
+      "manager": "Stilly",
+      "rosterId": 1
+    },
+    {
+      "playerId": "6770",
+      "name": "Joe Burrow",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "5967",
+      "name": "Tony Pollard",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "8155",
+      "name": "Breece Hall",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "8146",
+      "name": "Garrett Wilson",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "8167",
+      "name": "Christian Watson",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "4217",
+      "name": "George Kittle",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "13337",
+      "name": "Emmett Johnson",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "9753",
+      "name": "Zach Charbonnet",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "TB",
+      "name": "Tampa Bay Buccaneers",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "10218",
+      "name": "Xavier Hutchinson",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "11783",
+      "name": "Ryan Flournoy",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "12506",
+      "name": "Harold Fannin Jr.",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "13276",
+      "name": "Omar Cooper Jr.",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "8183",
+      "name": "Brock Purdy",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "9502",
+      "name": "Tank Dell",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "2133",
+      "name": "Davante Adams",
+      "manager": "JMid",
+      "rosterId": 2
+    },
+    {
+      "playerId": "3163",
+      "name": "Jared Goff",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "12512",
+      "name": "Quinshon Judkins",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "7611",
+      "name": "Rhamondre Stevenson",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "11632",
+      "name": "Malik Nabers",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "6801",
+      "name": "Tee Higgins",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "7526",
+      "name": "Jaylen Waddle",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "13298",
+      "name": "KC Concepcion Jr.",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "11576",
+      "name": "Braelon Allen",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "11583",
+      "name": "Jonathon Brooks",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "13414",
+      "name": "Kaelon Black",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "5022",
+      "name": "Dallas Goedert",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "5872",
+      "name": "Deebo Samuel Sr.",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "8408",
+      "name": "Jordan Mason",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "9493",
+      "name": "Puka Nacua",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "NYG",
+      "name": "New York Giants",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "13417",
+      "name": "De'Zhaun Stribling",
+      "manager": "Thommy",
+      "rosterId": 3
+    },
+    {
+      "playerId": "9758",
+      "name": "C.J. Stroud",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "13345",
+      "name": "Jonah Coleman",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "9221",
+      "name": "Jahmyr Gibbs",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "9997",
+      "name": "Zay Flowers",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "12501",
+      "name": "Matthew Golden",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "8210",
+      "name": "Chig Okonkwo",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "7569",
+      "name": "Nico Collins",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "10219",
+      "name": "Chris Rodriguez Jr.",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "NYJ",
+      "name": "New York Jets",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "11625",
+      "name": "Adonai Mitchell",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "12490",
+      "name": "Bhayshul Tuten",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "4147",
+      "name": "Samaje Perine",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "6804",
+      "name": "Jordan Love",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "8151",
+      "name": "Kenneth Walker III",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "9484",
+      "name": "Tucker Kraft",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "13287",
+      "name": "Jeremiyah Love",
+      "manager": "Stew",
+      "rosterId": 4
+    },
+    {
+      "playerId": "12545",
+      "name": "Tyler Shough",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "11586",
+      "name": "Blake Corum",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "12527",
+      "name": "Ashton Jeanty",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "4983",
+      "name": "DJ Moore",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "12514",
+      "name": "Emeka Egbuka",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "12517",
+      "name": "Colston Loveland",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "9509",
+      "name": "Bijan Robinson",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "12519",
+      "name": "Luther Burden III",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "WAS",
+      "name": "Washington Commanders",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "12533",
+      "name": "Jacory Croskey-Merritt",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "13296",
+      "name": "Caleb Douglas",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "13346",
+      "name": "Denzel Boston",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "5892",
+      "name": "David Montgomery",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "9228",
+      "name": "Bryce Young",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "9482",
+      "name": "Michael Mayer",
+      "manager": "Scott",
+      "rosterId": 5
+    },
+    {
+      "playerId": "4984",
+      "name": "Josh Allen",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "6790",
+      "name": "D'Andre Swift",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "11584",
+      "name": "Bucky Irving",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "9488",
+      "name": "Jaxon Smith-Njigba",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "6794",
+      "name": "Justin Jefferson",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "8131",
+      "name": "Isaiah Likely",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "8112",
+      "name": "Drake London",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "12469",
+      "name": "Dylan Sampson",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "JAX",
+      "name": "Jacksonville Jaguars",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "11646",
+      "name": "Jalen Coker",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "12518",
+      "name": "Tyler Warren",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "5995",
+      "name": "Justice Hill",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "7567",
+      "name": "Kenny Gainwell",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "9487",
+      "name": "Parker Washington",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "MIN",
+      "name": "Minnesota Vikings",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "10222",
+      "name": "Jayden Reed",
+      "manager": "Mitch",
+      "rosterId": 6
+    },
+    {
+      "playerId": "3294",
+      "name": "Dak Prescott",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "7588",
+      "name": "Javonte Williams",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "6813",
+      "name": "Jonathan Taylor",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "12526",
+      "name": "Tetairoa McMillan",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "8144",
+      "name": "Chris Olave",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "11604",
+      "name": "Brock Bowers",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "8148",
+      "name": "Jameson Williams",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "2449",
+      "name": "Stefon Diggs",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "CIN",
+      "name": "Cincinnati Bengals",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "11560",
+      "name": "Caleb Williams",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "12507",
+      "name": "Omarion Hampton",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "13286",
+      "name": "Jadarian Price",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "4993",
+      "name": "Mike Gesicki",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "8136",
+      "name": "Rachaad White",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "KC",
+      "name": "Kansas City Chiefs",
+      "manager": "Tony",
+      "rosterId": 7
+    },
+    {
+      "playerId": "7523",
+      "name": "Trevor Lawrence",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "4034",
+      "name": "Christian McCaffrey",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "9224",
+      "name": "Chase Brown",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "8137",
+      "name": "George Pickens",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "7525",
+      "name": "DeVonta Smith",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "5844",
+      "name": "T.J. Hockenson",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "8150",
+      "name": "Kyren Williams",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "13279",
+      "name": "Carnell Tate",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "DAL",
+      "name": "Dallas Cowboys",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "10236",
+      "name": "Dalton Kincaid",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "11620",
+      "name": "Rome Odunze",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "421",
+      "name": "Matthew Stafford",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "5947",
+      "name": "Jakobi Meyers",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "8134",
+      "name": "Khalil Shakir",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "LAR",
+      "name": "Los Angeles Rams",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "12489",
+      "name": "RJ Harvey",
+      "manager": "Stover",
+      "rosterId": 8
+    },
+    {
+      "playerId": "1166",
+      "name": "Kirk Cousins",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "7543",
+      "name": "Travis Etienne Jr.",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "4866",
+      "name": "Saquon Barkley",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "11635",
+      "name": "Ladd McConkey",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "10213",
+      "name": "Tre Tucker",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "2505",
+      "name": "Darren Waller",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "8228",
+      "name": "Jaylen Warren",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "9500",
+      "name": "Josh Downs",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "DEN",
+      "name": "Denver Broncos",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "11564",
+      "name": "Drake Maye",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "12534",
+      "name": "Kyle Monangai",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "12718",
+      "name": "Konata Mumpfield",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "13394",
+      "name": "Josh Cameron",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "PIT",
+      "name": "Pittsburgh Steelers",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "SEA",
+      "name": "Seattle Seahawks",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "5859",
+      "name": "A.J. Brown",
+      "manager": "Kuhl",
+      "rosterId": 9
+    },
+    {
+      "playerId": "4046",
+      "name": "Patrick Mahomes",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "3198",
+      "name": "Derrick Henry",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "12481",
+      "name": "Cam Skattebo",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "10229",
+      "name": "Rashee Rice",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "7547",
+      "name": "Amon-Ra St. Brown",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "8130",
+      "name": "Trey McBride",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "2216",
+      "name": "Mike Evans",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "7594",
+      "name": "Chuba Hubbard",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "CLE",
+      "name": "Cleveland Browns",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "11610",
+      "name": "Malik Washington",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "12540",
+      "name": "Chimere Dike",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "1466",
+      "name": "Travis Kelce",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "4037",
+      "name": "Chris Godwin Jr.",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "4199",
+      "name": "Aaron Jones Sr.",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "5846",
+      "name": "DK Metcalf",
+      "manager": "Birch",
+      "rosterId": 10
+    },
+    {
+      "playerId": "4881",
+      "name": "Lamar Jackson",
+      "manager": "Birch",
+      "rosterId": 10
+    }
+  ]
+}

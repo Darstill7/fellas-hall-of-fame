@@ -1,0 +1,240 @@
+{
+  "schema": "fellas-keeper-ownership-snapshot-v1",
+  "status": "dated_roster_snapshot_not_future_eligibility",
+  "season": 2026,
+  "observedOn": "2026-11-29",
+  "providerSnapshot": {
+    "type": "current",
+    "pointsWeek": 12,
+    "startersWeek": 12,
+    "rostersChecked": 10
+  },
+  "source": "Sleeper current roster reads via Flaim, all ten teams; confirmed 2026 keeper tracker",
+  "keeperLedgerBlob": "d555eda7c0c4541d199d8b004f7271cf5c0c0f7b",
+  "limitations": [
+    "Current roster membership at observation only, not continuous ownership, keeper tenure, deadline eligibility, or future selection. Conditional round assumes inherited cost remains applicable; drop/reacquisition history may alter eligibility or cost.",
+    "Scope limited to twenty original 2026 keeper selections; not full future candidate pool."
+  ],
+  "rows": [
+    {
+      "player": "Amon-Ra St. Brown",
+      "playerId": "7547",
+      "originalKeeperManager": "Stilly",
+      "round2026": 1,
+      "rosterManagerAtSnapshot": "Birch",
+      "rosterId": 10,
+      "conditionalRound2027": 1,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Jayden Daniels",
+      "playerId": "11566",
+      "originalKeeperManager": "Stilly",
+      "round2026": 12,
+      "rosterManagerAtSnapshot": "Stilly",
+      "rosterId": 1,
+      "conditionalRound2027": 11,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "playerId": "9221",
+      "originalKeeperManager": "Stew",
+      "round2026": 1,
+      "rosterManagerAtSnapshot": "Stew",
+      "rosterId": 4,
+      "conditionalRound2027": 1,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Emeka Egbuka",
+      "playerId": "12514",
+      "originalKeeperManager": "Stew",
+      "round2026": 6,
+      "rosterManagerAtSnapshot": "Scott",
+      "rosterId": 5,
+      "conditionalRound2027": 5,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Puka Nacua",
+      "playerId": "9493",
+      "originalKeeperManager": "Thommy",
+      "round2026": 1,
+      "rosterManagerAtSnapshot": "Thommy",
+      "rosterId": 3,
+      "conditionalRound2027": 1,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Tee Higgins",
+      "playerId": "6801",
+      "originalKeeperManager": "Thommy",
+      "round2026": 5,
+      "rosterManagerAtSnapshot": "Thommy",
+      "rosterId": 3,
+      "conditionalRound2027": 4,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "DeVonta Smith",
+      "playerId": "7525",
+      "originalKeeperManager": "Stover",
+      "round2026": 5,
+      "rosterManagerAtSnapshot": "Stover",
+      "rosterId": 8,
+      "conditionalRound2027": 4,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Matthew Stafford",
+      "playerId": "421",
+      "originalKeeperManager": "Stover",
+      "round2026": 9,
+      "rosterManagerAtSnapshot": "Stover",
+      "rosterId": 8,
+      "conditionalRound2027": 8,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Rashee Rice",
+      "playerId": "10229",
+      "originalKeeperManager": "Birch",
+      "round2026": 5,
+      "rosterManagerAtSnapshot": "Birch",
+      "rosterId": 10,
+      "conditionalRound2027": 4,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Cam Skattebo",
+      "playerId": "12481",
+      "originalKeeperManager": "Birch",
+      "round2026": 10,
+      "rosterManagerAtSnapshot": "Birch",
+      "rosterId": 10,
+      "conditionalRound2027": 9,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Brock Bowers",
+      "playerId": "11604",
+      "originalKeeperManager": "Tony",
+      "round2026": 7,
+      "rosterManagerAtSnapshot": "Tony",
+      "rosterId": 7,
+      "conditionalRound2027": 6,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Javonte Williams",
+      "playerId": "7588",
+      "originalKeeperManager": "Tony",
+      "round2026": 10,
+      "rosterManagerAtSnapshot": "Tony",
+      "rosterId": 7,
+      "conditionalRound2027": 9,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Jaxon Smith-Njigba",
+      "playerId": "9488",
+      "originalKeeperManager": "Mitch",
+      "round2026": 7,
+      "rosterManagerAtSnapshot": "Mitch",
+      "rosterId": 6,
+      "conditionalRound2027": 6,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Tyler Warren",
+      "playerId": "12518",
+      "originalKeeperManager": "Mitch",
+      "round2026": 8,
+      "rosterManagerAtSnapshot": "Mitch",
+      "rosterId": 6,
+      "conditionalRound2027": 7,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Nico Collins",
+      "playerId": "7569",
+      "originalKeeperManager": "Kuhl",
+      "round2026": 3,
+      "rosterManagerAtSnapshot": "Stew",
+      "rosterId": 4,
+      "conditionalRound2027": 2,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Drake Maye",
+      "playerId": "11564",
+      "originalKeeperManager": "Kuhl",
+      "round2026": 14,
+      "rosterManagerAtSnapshot": "Kuhl",
+      "rosterId": 9,
+      "conditionalRound2027": 13,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Ja'Marr Chase",
+      "playerId": "7564",
+      "originalKeeperManager": "JMid",
+      "round2026": 1,
+      "rosterManagerAtSnapshot": "Stilly",
+      "rosterId": 1,
+      "conditionalRound2027": 1,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Rome Odunze",
+      "playerId": "11620",
+      "originalKeeperManager": "JMid",
+      "round2026": 6,
+      "rosterManagerAtSnapshot": "Stover",
+      "rosterId": 8,
+      "conditionalRound2027": 5,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Bijan Robinson",
+      "playerId": "9509",
+      "originalKeeperManager": "Scott",
+      "round2026": 1,
+      "rosterManagerAtSnapshot": "Scott",
+      "rosterId": 5,
+      "conditionalRound2027": 1,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    },
+    {
+      "player": "Ladd McConkey",
+      "playerId": "11635",
+      "originalKeeperManager": "Scott",
+      "round2026": 8,
+      "rosterManagerAtSnapshot": "Kuhl",
+      "rosterId": 9,
+      "conditionalRound2027": 7,
+      "eligibilityAtLock": null,
+      "declaredKeeper2027": null
+    }
+  ]
+}

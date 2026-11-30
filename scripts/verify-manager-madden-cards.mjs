@@ -135,7 +135,7 @@ if(!kissStover.includes('id="franchise-story"')||
    !kissStover.includes('data-legacy-resume="Stover"')||
    !kissStover.includes('src="../../assets/legacy-resume.js"')||
    !biographyLoader.includes('career-bio-prose')||
-   !biographyLoader.includes('manager_biographies_awards.json')||
+   !(biographyLoader.includes("loadLeagueData('managerBiographies')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("managerBiographies:'manager_biographies_awards.json'"))||
    !canonicalBiography?.includes('2022'))
  throw Error('Stover concise intro and fully sourced biography are not connected');
 if(!kissStover.includes('data-canonical-manager-record="Stover"')||

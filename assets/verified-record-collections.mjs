@@ -1,3 +1,4 @@
+import {loadCentralMatchups} from './fellas-matchup-source.mjs';
 // Verified record collections; uses only fully paired regular-season weeks.
 // Historical career/season leaders exclude the latest incomplete season.
 const root=document.getElementById('verified-record-collections');
@@ -39,9 +40,7 @@ function section(name,description,rows,columns,format,limit=10){
 }
 async function start(){
  try{
-  const res=await fetch('../data/unified_record_book_2016_2026.json',{cache:'no-store'});
-  if(!res.ok)throw Error('Canonical ledger unavailable: '+res.status);
-  const ledger=await res.json();
+  const ledger=await loadCentralMatchups();
   if(!Array.isArray(ledger.games))throw Error('Invalid matchup records');
   const games=ledger.games.filter(g=>g.stage==='regular');
   const years=[...new Set(games.map(g=>Number(g.year)))];

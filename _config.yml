@@ -1,0 +1,7 @@
+# GitHub Pages / Jekyll publication boundary.
+# Research evidence remains versioned and available to CI and database builders,
+# but is not a website asset or an official grade publication.
+exclude:
+  - data-integrity/trade-grading-v2
+  - scripts/research-trade-grading-v2.mjs
+  - scripts/research-2025-grading-report.mjs

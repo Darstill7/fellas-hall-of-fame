@@ -1,0 +1,146 @@
+{
+  "status": "ORIGINAL_PROVIDER_COMPENSATION_VERIFIED",
+  "observedOn": "2026-11-29",
+  "source": "Original Sleeper archived completed transactions via Flaim",
+  "rows": [
+    {
+      "year": 2020,
+      "league": "561248176597610496",
+      "week": 8,
+      "id": "629416763662086144",
+      "receipt": {
+        "transaction_id": "629416763662086144",
+        "type": "trade",
+        "status": "complete",
+        "timestamp": 1604429247272,
+        "date": "2020-11-03",
+        "week": 8,
+        "team_ids": [
+          "1",
+          "4"
+        ],
+        "players_added": [
+          {
+            "id": "4217",
+            "name": "George Kittle",
+            "position": "TE",
+            "team": "SF"
+          }
+        ],
+        "players_dropped": [
+          {
+            "id": "4217",
+            "name": "George Kittle",
+            "position": "TE",
+            "team": "SF"
+          }
+        ],
+        "faab_bid": null,
+        "draft_picks": [],
+        "trade_sides": [
+          {
+            "team_id": "1",
+            "acquired": [
+              {
+                "id": "4217",
+                "name": "George Kittle",
+                "position": "TE",
+                "team": "SF"
+              }
+            ],
+            "gave_up": [],
+            "faab_gave_up": 5
+          },
+          {
+            "team_id": "4",
+            "acquired": [],
+            "gave_up": [
+              {
+                "id": "4217",
+                "name": "George Kittle",
+                "position": "TE",
+                "team": "SF"
+              }
+            ],
+            "faab_acquired": 5
+          }
+        ],
+        "team_names": [
+          "CornJulio",
+          "Fresh Prince of Helaire"
+        ]
+      }
+    },
+    {
+      "year": 2021,
+      "league": "668633299786244096",
+      "week": 3,
+      "id": "748585137259884544",
+      "receipt": {
+        "transaction_id": "748585137259884544",
+        "type": "trade",
+        "status": "complete",
+        "timestamp": 1632849690195,
+        "date": "2021-09-28",
+        "week": 3,
+        "team_ids": [
+          "1",
+          "6"
+        ],
+        "players_added": [
+          {
+            "id": "6828",
+            "name": "AJ Dillon",
+            "position": "RB",
+            "team": "CAR"
+          }
+        ],
+        "players_dropped": [
+          {
+            "id": "6828",
+            "name": "AJ Dillon",
+            "position": "RB",
+            "team": "CAR"
+          }
+        ],
+        "faab_bid": null,
+        "draft_picks": [],
+        "trade_sides": [
+          {
+            "team_id": "1",
+            "acquired": [
+              {
+                "id": "6828",
+                "name": "AJ Dillon",
+                "position": "RB",
+                "team": "CAR"
+              }
+            ],
+            "gave_up": [],
+            "faab_gave_up": 5
+          },
+          {
+            "team_id": "6",
+            "acquired": [],
+            "gave_up": [
+              {
+                "id": "6828",
+                "name": "AJ Dillon",
+                "position": "RB",
+                "team": "CAR"
+              }
+            ],
+            "faab_acquired": 5
+          }
+        ],
+        "team_names": [
+          "Diggs in a Blanket",
+          "Hop On The Waller"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Cash transfer verified, not cash opportunity cost or historical budget. No official grade."
+  ]
+}

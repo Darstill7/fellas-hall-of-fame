@@ -71,7 +71,7 @@ for(const fragment of [
 // only to real season pages; the ESPN era uses its existing origins archive.
 const seasons=read('assets/manager-season-history.js');
 for(const fragment of [
- 'data-season-history','career_core_generated.json',
+ 'data-season-history','fellas-central-career-v1.json',
  'manager_verified_season_endings_v1.json',
  'season-entry-record','season-entry-outcome','season-entry-archive',
  'season-finish-champion','season-finish-finalist',
@@ -84,7 +84,7 @@ route('seasons/espn-origins.html');
 // same canonical regular-season game set. No independently typed W/L numbers.
 const rivalry=read('assets/manager-h2h-explorer.js');
 for(const fragment of [
- 'unified_record_book_2016_2026.json',
+ 'fellas-central-matchups-v1.json',
  "g.stage==='regular'",
  'h2h-spotlight',
  'data-rivalry-spotlight',
@@ -98,8 +98,11 @@ for(const fragment of [
 
 // Draft/trade dossier must preserve source limits and a reversible topic flow.
 const transactions=read('assets/manager-draft-trade-career-page.mjs');
+const leagueRegistry=read('assets/league-data.mjs');
+check(transactions.includes("from './league-data.mjs'"),'Transaction dossier must use shared league access');
+check(leagueRegistry.includes("managerDraftTradeEvidence:'manager_draft_trade_profile_evidence_v1.json'"),'Transaction dossier registry must retain source-qualified evidence');
 for(const fragment of [
- 'manager_draft_trade_profile_evidence_v1.json',
+ "loadLeagueData('managerDraftTradeEvidence')",
  'research_only_no_draft_or_trade_skill_grades',
  'career-transaction-lead',
  'career-transaction-scope',

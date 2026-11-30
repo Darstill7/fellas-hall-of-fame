@@ -54,7 +54,7 @@ for(const [slug,manager] of Object.entries(managers)){
   page.includes('src="../../assets/legacy-resume.js"'),
   'Complete biography must be accessible from the manager profile: '+manager);
  const biographyLoader=fs.readFileSync('assets/legacy-resume.js','utf8');
- assert.ok(biographyLoader.includes('manager_biographies_awards.json')&&
+ assert.ok((biographyLoader.includes("loadLeagueData('managerBiographies')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("managerBiographies:'manager_biographies_awards.json'"))&&
   biographyLoader.includes('career-bio-prose')&&biographyLoader.includes('detail.biography'),
   'Complete biography must be rendered from canonical editorial source');
  assert.notEqual(rendered,bio,'Full biography should not replace compact first-screen intro');

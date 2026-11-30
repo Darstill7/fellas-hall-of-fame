@@ -1,3 +1,4 @@
+import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
 // Verify recovered 2026 source-backed scoring and preserve all historical values.
 // This reads only files; no network or writes.
 import assert from 'node:assert/strict';
@@ -25,7 +26,7 @@ if(data.filter(t=>t.year===2026).some(t=>t.scoring_through_week>10)){
   }
  }
  assert.equal(data.filter(t=>t.year!==2026).length,44);
- assert.deepEqual(JSON.parse(html.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/)[1]),data);
+ verifyMuseumProjection(data);
  console.log('W11 trade timing and publication parity PASS');
  process.exit(0);
 }
@@ -62,9 +63,7 @@ assert.equal(matched.size,7);
 assert(differing>=5,'Audit should visibly repair at least five outdated 2026 manager-side amounts');
 assert.equal(data.filter(t=>t.year!==2026&&t.scoring_through_week!==undefined).length,0,'Historical finished seasons must not be rewritten');
 assert.equal(data.filter(t=>t.year!==2026).length,44);
-const embedded=html.match(/<script id="archive-data" type="application\/json">([\s\S]*?)<\/script>/);
-assert(embedded);
-assert.deepEqual(JSON.parse(embedded[1]),data,'Public HTML must precisely mirror reviewed source');
+verifyMuseumProjection(data);
 assert(html.includes('scoringLabel(t)'),'Trade cards and details must show scored-through-week');
 assert(html.includes('starter pts verified through W'));
 assert(html.includes('verifiedScoreWeek'),'Museum header must communicate scoring cutoff independent of transaction date');

@@ -1,0 +1,276 @@
+{
+  "season": 2025,
+  "source": "Original completed Sleeper transactions weeks 1–17",
+  "status": "TRANSACTION_OWNERSHIP_RECOUNT",
+  "spells": [
+    {
+      "trade": "1273856224776962053",
+      "roster": "4",
+      "player": "Derrick Henry",
+      "playerId": "3198",
+      "from": "2025-09-17",
+      "fromUTC": "2025-09-17T01:46:59.734Z",
+      "end": {
+        "id": "1294724519813988352",
+        "date": "2025-11-13",
+        "utc": "2025-11-13T15:59:29.406Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1273856224776962053",
+      "roster": "9",
+      "player": "Nico Collins",
+      "playerId": "7569",
+      "from": "2025-09-17",
+      "fromUTC": "2025-09-17T01:46:59.734Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1274473433362604032",
+      "roster": "2",
+      "player": "Aaron Jones Sr.",
+      "playerId": "4199",
+      "from": "2025-09-21",
+      "fromUTC": "2025-09-21T15:42:54.999Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1274473433362604032",
+      "roster": "2",
+      "player": "Zach Charbonnet",
+      "playerId": "9753",
+      "from": "2025-09-21",
+      "fromUTC": "2025-09-21T15:42:54.999Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1274473433362604032",
+      "roster": "4",
+      "player": "TreVeyon Henderson",
+      "playerId": "12529",
+      "from": "2025-09-21",
+      "fromUTC": "2025-09-21T15:42:54.999Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1276026193660899328",
+      "roster": "1",
+      "player": "Ja'Marr Chase",
+      "playerId": "7564",
+      "from": "2025-09-23",
+      "fromUTC": "2025-09-23T12:13:37.199Z",
+      "end": {
+        "id": "1294402688213057536",
+        "date": "2025-11-12",
+        "utc": "2025-11-12T21:03:48.712Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1276026193660899328",
+      "roster": "1",
+      "player": "Chase Brown",
+      "playerId": "9224",
+      "from": "2025-09-23",
+      "fromUTC": "2025-09-23T12:13:37.199Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1276026193660899328",
+      "roster": "4",
+      "player": "Jahmyr Gibbs",
+      "playerId": "9221",
+      "from": "2025-09-23",
+      "fromUTC": "2025-09-23T12:13:37.199Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1276026193660899328",
+      "roster": "4",
+      "player": "RJ Harvey",
+      "playerId": "12489",
+      "from": "2025-09-23",
+      "fromUTC": "2025-09-23T12:13:37.199Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1276373761972527104",
+      "roster": "4",
+      "player": "Quentin Johnston",
+      "playerId": "9754",
+      "from": "2025-09-24",
+      "fromUTC": "2025-09-24T00:33:42.133Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1276373761972527104",
+      "roster": "10",
+      "player": "Bhayshul Tuten",
+      "playerId": "12490",
+      "from": "2025-09-24",
+      "fromUTC": "2025-09-24T00:33:42.133Z",
+      "end": {
+        "id": "1284542475385438208",
+        "date": "2025-10-16",
+        "utc": "2025-10-16T13:28:21.079Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1276326233327570944",
+      "roster": "3",
+      "player": "Jordan Addison",
+      "playerId": "9756",
+      "from": "2025-09-24",
+      "fromUTC": "2025-09-24T01:02:46.247Z",
+      "end": {
+        "id": "1294402688213057536",
+        "date": "2025-11-12",
+        "utc": "2025-11-12T21:03:48.712Z",
+        "type": "trade"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1276326233327570944",
+      "roster": "8",
+      "player": "Mike Evans",
+      "playerId": "2216",
+      "from": "2025-09-24",
+      "fromUTC": "2025-09-24T01:02:46.247Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294424036499025920",
+      "roster": "1",
+      "player": "Brian Thomas Jr.",
+      "playerId": "11631",
+      "from": "2025-11-12",
+      "fromUTC": "2025-11-12T21:00:04.285Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294424036499025920",
+      "roster": "8",
+      "player": "Stefon Diggs",
+      "playerId": "2449",
+      "from": "2025-11-12",
+      "fromUTC": "2025-11-12T21:00:04.285Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294402688213057536",
+      "roster": "1",
+      "player": "Jared Goff",
+      "playerId": "3163",
+      "from": "2025-11-12",
+      "fromUTC": "2025-11-12T21:03:48.712Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294402688213057536",
+      "roster": "1",
+      "player": "Amon-Ra St. Brown",
+      "playerId": "7547",
+      "from": "2025-11-12",
+      "fromUTC": "2025-11-12T21:03:48.712Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294402688213057536",
+      "roster": "1",
+      "player": "Jordan Addison",
+      "playerId": "9756",
+      "from": "2025-11-12",
+      "fromUTC": "2025-11-12T21:03:48.712Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294402688213057536",
+      "roster": "2",
+      "player": "Ja'Marr Chase",
+      "playerId": "7564",
+      "from": "2025-11-12",
+      "fromUTC": "2025-11-12T21:03:48.712Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294402688213057536",
+      "roster": "3",
+      "player": "A.J. Brown",
+      "playerId": "5859",
+      "from": "2025-11-12",
+      "fromUTC": "2025-11-12T21:03:48.712Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294724519813988352",
+      "roster": "4",
+      "player": "Jake Ferguson",
+      "playerId": "8110",
+      "from": "2025-11-13",
+      "fromUTC": "2025-11-13T15:59:29.406Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294724519813988352",
+      "roster": "4",
+      "player": "Jaylen Warren",
+      "playerId": "8228",
+      "from": "2025-11-13",
+      "fromUTC": "2025-11-13T15:59:29.406Z",
+      "end": null,
+      "reacq": []
+    },
+    {
+      "trade": "1294724519813988352",
+      "roster": "9",
+      "player": "Zach Ertz",
+      "playerId": "1339",
+      "from": "2025-11-13",
+      "fromUTC": "2025-11-13T15:59:29.406Z",
+      "end": {
+        "id": "1304550321342648320",
+        "date": "2025-12-10",
+        "utc": "2025-12-10T18:32:23.282Z",
+        "type": "drop"
+      },
+      "reacq": []
+    },
+    {
+      "trade": "1294724519813988352",
+      "roster": "9",
+      "player": "Derrick Henry",
+      "playerId": "3198",
+      "from": "2025-11-13",
+      "fromUTC": "2025-11-13T15:59:29.406Z",
+      "end": null,
+      "reacq": []
+    }
+  ],
+  "limitations": [
+    "End null means no subsequent departure found within retrieved weeks; not proof of offseason retention.",
+    "Kickoff eligibility separately required."
+  ]
+}

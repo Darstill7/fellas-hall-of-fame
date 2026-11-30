@@ -88,7 +88,7 @@ for(const slug of activeLegacyManagers){
 
 const careerView=fs.readFileSync('assets/manager-draft-trade-career-page.mjs','utf8');
 const seasonView=fs.readFileSync('assets/manager-season-evidence.mjs','utf8');
-check(careerView.includes("fetchJSON('data/espn_draft_boards_named_2016_2019.json')")&&
+check(careerView.includes("loadLeagueData('espnDraftBoards')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("espnDraftBoards:'espn_draft_boards_named_2016_2019.json'")&&
  careerView.includes("year===2018")&&careerView.includes('original round and overall pick order not verified')&&
  careerView.includes("season.platform==='Sleeper'")&&
  careerView.includes("Original pick: Glenn Gronkowski; manually replaced after the draft with Rob Gronkowski"),

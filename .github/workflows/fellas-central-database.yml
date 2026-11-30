@@ -1,0 +1,68 @@
+name: Central historical database validation
+on:
+  pull_request:
+  push:
+    branches: [main, 'research/trade-grading-v2-foundation-20261128']
+permissions:
+  contents: read
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/verify-locked-trade-receipts.mjs
+      - run: node platform/build-fellas-facts.mjs --check
+      - run: node platform/build-fellas-central-db.mjs
+      - run: node platform/export-fellas-trade-museum.mjs --check
+      - run: node platform/export-fellas-matchups.mjs --check
+      - run: node platform/export-fellas-career.mjs --check
+      - run: node platform/export-fellas-season-guide.mjs --check
+      - run: node platform/export-fellas-playoffs.mjs --check
+      - run: node platform/export-fellas-matchup-extremes.mjs --check
+      - run: node platform/export-fellas-all-play.mjs --check
+      - run: node platform/export-fellas-heartbreak.mjs --check
+      - run: node platform/export-fellas-brutal.mjs --check
+      - run: node scripts/test-manager-identity.mjs
+      - run: node scripts/test-central-p0-integration.mjs
+      - run: node scripts/test-central-weekly-rebuild.mjs
+      - run: node scripts/test-central-records-archive.mjs
+      - run: node scripts/test-primary-record-book.mjs
+      - run: node scripts/verify-central-consumer-boundaries.mjs
+      - run: node --check assets/central-brutal.mjs
+      - run: node --check assets/central-fortune.mjs
+      - run: node --check assets/central-heartbreak.mjs
+      - run: node --check assets/central-matchup-extremes.mjs
+      - run: node scripts/verify-rivalry-recent-context.mjs
+      - run: node --check assets/fellas-matchup-source.mjs
+      - run: node --check assets/record-streaks-page.mjs
+      - run: node --check assets/opponent-average-record.mjs
+      - name: Check deterministic logical database contents
+        run: |
+          node --input-type=module <<'JS' > /tmp/before.txt
+          import {DatabaseSync} from 'node:sqlite';
+          const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
+          for(const table of db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all()){
+            const rows=db.prepare('SELECT * FROM '+table.name+' ORDER BY rowid').all();
+            console.log(table.name,JSON.stringify(rows));
+          }
+          db.close();
+          JS
+          node platform/build-fellas-central-db.mjs
+          node --input-type=module <<'JS' > /tmp/after.txt
+          import {DatabaseSync} from 'node:sqlite';
+          const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
+          for(const table of db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all()){
+            const rows=db.prepare('SELECT * FROM '+table.name+' ORDER BY rowid').all();
+            console.log(table.name,JSON.stringify(rows));
+          }
+          db.close();
+          JS
+          diff -u /tmp/before.txt /tmp/after.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fellas-central-db-staged
+          path: data-integrity/fellas-central-v1.sqlite
+          retention-days: 7

@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {fellasLeague,normalizeManager} from './league-config.mjs';
 // Search the already published archive, not the uncertified research candidates.
 export function indexPublishedCategories(archive){
@@ -153,7 +154,7 @@ export async function mountRecordBookDiscovery(){
   else{const fold=el('details');fold.append(el('summary','Explore all '+d.owned.length+' first-place categories'),list);ownership.append(fold)}
  }
  const resetSearch=()=>{limit=8;paint()};search.addEventListener('input',resetSearch);family.addEventListener('change',resetSearch);
- try{const response=await fetch(new URL('../data/expanded_records_verified_v1.json',import.meta.url));if(!response.ok)throw Error('Archive unavailable');const candidate=await response.json();rows=indexPublishedCategories(candidate);for(const name of fellasLeague.managers)managerArchivePortfolio(candidate,name);archive=candidate;
+ try{const candidate=await loadLeagueData('expandedRecords');rows=indexPublishedCategories(candidate);for(const name of fellasLeague.managers)managerArchivePortfolio(candidate,name);archive=candidate;
   for(const group of [...new Set(rows.map(c=>c.group))])family.append(new Option(group,group));
   const note=el('p',String(archive.scope||'Archived expanded records; coverage varies.'),'rb30-status');host.insertBefore(note,controls);paintOwnership();paint();
  }catch{status.textContent='Category index unavailable. The original record collections below remain accessible.';search.disabled=true;family.disabled=true;archive=null;paintOwnership()}

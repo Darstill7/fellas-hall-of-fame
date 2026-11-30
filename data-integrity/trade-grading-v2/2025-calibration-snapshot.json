@@ -1,0 +1,322 @@
+{
+  "status": "INDEPENDENT_RESEARCH_RECOUNT_NOT_OFFICIAL",
+  "assumptions": [
+    "neutral asset score 75 is a scenario, not verified FAAB",
+    "starter proxies not legal lineup gain",
+    "keeper retention bonus 2",
+    "calibration coefficients experimental"
+  ],
+  "sources": {
+    "data-integrity/trade-grading-v2/2025-research-input.json": "8d2e9f4cac0cc7e2a79f7122553fd5c1dad1f935",
+    "data-integrity/trade-grading-v2/2025-ownership-input.json": "395f1b4714d32972eaa3e11c6110340aaff932ae",
+    "data/player_starts_2025.json": "edd4ed006cda105f548c4ee681ad311eceb74441"
+  },
+  "rows": [
+    {
+      "id": "1273856224776962053",
+      "trade": "Henry–Collins",
+      "manager": "Stew",
+      "production": 71.86,
+      "lineup": 88.42,
+      "bonus": 0,
+      "score": 77.25,
+      "grade": "C+",
+      "assetRange": [
+        73.31,
+        78.57
+      ],
+      "gradeRange": [
+        "C",
+        "C+"
+      ]
+    },
+    {
+      "id": "1273856224776962053",
+      "trade": "Henry–Collins",
+      "manager": "Kuhl",
+      "production": 88.22,
+      "lineup": 92.12,
+      "bonus": 2,
+      "score": 90.76,
+      "grade": "A-",
+      "assetRange": [
+        86.81,
+        92.07
+      ],
+      "gradeRange": [
+        "B",
+        "A-"
+      ]
+    },
+    {
+      "id": "1276326233327570944",
+      "trade": "Addison–Evans",
+      "manager": "Thommy",
+      "production": 76.17,
+      "lineup": 85.6,
+      "bonus": 0,
+      "score": 79.08,
+      "grade": "C+",
+      "assetRange": [
+        75.13,
+        80.4
+      ],
+      "gradeRange": [
+        "C",
+        "B-"
+      ]
+    },
+    {
+      "id": "1276326233327570944",
+      "trade": "Addison–Evans",
+      "manager": "Stover",
+      "production": 65.45,
+      "lineup": 60.88,
+      "bonus": 0,
+      "score": 64.51,
+      "grade": "D",
+      "assetRange": [
+        60.56,
+        65.83
+      ],
+      "gradeRange": [
+        "D-",
+        "D"
+      ]
+    },
+    {
+      "id": "1276373761972527104",
+      "trade": "Johnston–Tuten",
+      "manager": "Stew",
+      "production": 77.23,
+      "lineup": 83.55,
+      "bonus": 0,
+      "score": 79.11,
+      "grade": "C+",
+      "assetRange": [
+        75.16,
+        80.42
+      ],
+      "gradeRange": [
+        "C",
+        "B-"
+      ]
+    },
+    {
+      "id": "1276373761972527104",
+      "trade": "Johnston–Tuten",
+      "manager": "Birch",
+      "production": 65.22,
+      "lineup": 67.5,
+      "bonus": 0,
+      "score": 66.46,
+      "grade": "D",
+      "assetRange": [
+        62.51,
+        67.77
+      ],
+      "gradeRange": [
+        "D-",
+        "D+"
+      ]
+    },
+    {
+      "id": "1276026193660899328",
+      "trade": "Chase–Gibbs",
+      "manager": "Stilly",
+      "production": 76.56,
+      "lineup": 92.63,
+      "bonus": 0,
+      "score": 81.56,
+      "grade": "B-",
+      "assetRange": [
+        77.61,
+        82.87
+      ],
+      "gradeRange": [
+        "C+",
+        "B-"
+      ]
+    },
+    {
+      "id": "1276026193660899328",
+      "trade": "Chase–Gibbs",
+      "manager": "Stew",
+      "production": 93.42,
+      "lineup": 95.36,
+      "bonus": 2,
+      "score": 95.06,
+      "grade": "A",
+      "assetRange": [
+        91.12,
+        96.38
+      ],
+      "gradeRange": [
+        "A-",
+        "A"
+      ]
+    },
+    {
+      "id": "1274473433362604032",
+      "trade": "Henderson–Jones/Charbonnet",
+      "manager": "JMid",
+      "production": 64.91,
+      "lineup": 78.17,
+      "bonus": 0,
+      "score": 69.63,
+      "grade": "D+",
+      "assetRange": [
+        65.68,
+        70.94
+      ],
+      "gradeRange": [
+        "D",
+        "C-"
+      ]
+    },
+    {
+      "id": "1274473433362604032",
+      "trade": "Henderson–Jones/Charbonnet",
+      "manager": "Stew",
+      "production": 82.32,
+      "lineup": 87.09,
+      "bonus": 0,
+      "score": 83.44,
+      "grade": "B",
+      "assetRange": [
+        79.49,
+        84.76
+      ],
+      "gradeRange": [
+        "C+",
+        "B"
+      ]
+    },
+    {
+      "id": "1294724519813988352",
+      "trade": "Henry return",
+      "manager": "Stew",
+      "production": 76.41,
+      "lineup": 86.16,
+      "bonus": 0,
+      "score": 79.42,
+      "grade": "C+",
+      "assetRange": [
+        75.47,
+        80.73
+      ],
+      "gradeRange": [
+        "C",
+        "B-"
+      ]
+    },
+    {
+      "id": "1294724519813988352",
+      "trade": "Henry return",
+      "manager": "Kuhl",
+      "production": 87.9,
+      "lineup": 96.25,
+      "bonus": 0,
+      "score": 89.86,
+      "grade": "B+",
+      "assetRange": [
+        85.91,
+        91.17
+      ],
+      "gradeRange": [
+        "B",
+        "A-"
+      ]
+    },
+    {
+      "id": "1294402688213057536",
+      "trade": "Three-team",
+      "manager": "Stilly",
+      "production": 83.89,
+      "lineup": 88.29,
+      "bonus": 2,
+      "score": 86.81,
+      "grade": "B",
+      "assetRange": [
+        82.86,
+        88.13
+      ],
+      "gradeRange": [
+        "B-",
+        "B+"
+      ]
+    },
+    {
+      "id": "1294402688213057536",
+      "trade": "Three-team",
+      "manager": "JMid",
+      "production": 65.89,
+      "lineup": 88.02,
+      "bonus": 2,
+      "score": 75.36,
+      "grade": "C",
+      "assetRange": [
+        71.41,
+        76.68
+      ],
+      "gradeRange": [
+        "C-",
+        "C"
+      ]
+    },
+    {
+      "id": "1294402688213057536",
+      "trade": "Three-team",
+      "manager": "Thommy",
+      "production": 97.42,
+      "lineup": 94.38,
+      "bonus": 0,
+      "score": 95.28,
+      "grade": "A",
+      "assetRange": [
+        91.33,
+        96.6
+      ],
+      "gradeRange": [
+        "A-",
+        "A"
+      ]
+    },
+    {
+      "id": "1294424036499025920",
+      "trade": "Thomas–Diggs",
+      "manager": "Stilly",
+      "production": 65.72,
+      "lineup": 67.5,
+      "bonus": 0,
+      "score": 66.77,
+      "grade": "D",
+      "assetRange": [
+        62.83,
+        68.09
+      ],
+      "gradeRange": [
+        "D-",
+        "D+"
+      ]
+    },
+    {
+      "id": "1294424036499025920",
+      "trade": "Thomas–Diggs",
+      "manager": "Stover",
+      "production": 77.09,
+      "lineup": 77.05,
+      "bonus": 0,
+      "score": 76.96,
+      "grade": "C",
+      "assetRange": [
+        73.02,
+        78.28
+      ],
+      "gradeRange": [
+        "C",
+        "C+"
+      ]
+    }
+  ]
+}

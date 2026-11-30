@@ -152,11 +152,15 @@ for(const m of site.rows){
 const html=fs.readFileSync('analytics/keeper-decision-research.html','utf8');
 const js=fs.readFileSync('assets/keeper-decision-research-page.mjs','utf8');
 assert.ok(html.includes('../assets/keeper-decision-research-page.mjs'));
-assert.ok(js.includes('keeper_2025_website_research_v1.json'));
+const registry=fs.readFileSync('assets/league-data.mjs','utf8');
+assert.ok(js.includes("from './league-data.mjs'"));
+assert.ok(js.includes("loadLeagueData('keeperResearch2025')"));
+assert.ok(registry.includes("keeperResearch2025:'keeper_2025_website_research_v1.json'"));
 assert.ok(html.includes('not an official grade'));
 assert.ok(html.includes('id="keeper-year"'));
 assert.ok(html.includes('value="2026"'));
-assert.ok(js.includes('keeper_2026_website_research_v1.json'));
+assert.ok(js.includes("loadLeagueData('keeperResearch2026')"));
+assert.ok(registry.includes("keeperResearch2026:'keeper_2026_website_research_v1.json'"));
 assert.ok(js.includes('2026 is in progress'));
 assert.ok(js.includes('no comparable Keeper Decision Score'));
 assert.ok(js.includes('researchScore!==null'));

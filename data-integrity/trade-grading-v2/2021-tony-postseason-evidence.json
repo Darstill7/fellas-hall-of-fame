@@ -1,0 +1,121 @@
+{
+  "status": "ARCHIVAL_POSTSEASON_CONTRIBUTIONS_ONLY",
+  "sourceCommit": "af7642420b1d6e855ffdc209e859dc87477eee60",
+  "sources": {
+    "data/tony_2021_championship_trade_case_study_v1.json": "eb9f542be238d4b1ebf506b5e04d95b9317b6e29",
+    "data/championship_player_boxscores_2020_2025_v1.json": "a153a7f8e6125bd303dbac6949a5e0be8b8a06e5",
+    "data/trade_museum_stage66.json": "742755056566510cd4dd988a1eefcd7288d4f4cd"
+  },
+  "regularSeasonCutoff": 13,
+  "scope": "Four named Tony acquisitions only; not exhaustive postseason coverage. Opposing sides, complete ownership and legal lineup alternatives remain unresolved. Do not add to regular-season totals or treat margin comparisons as causal.",
+  "summary": {
+    "trades": 4,
+    "uniqueStarts": 8,
+    "semifinalPoints": 49.2,
+    "championshipPoints": 62.9,
+    "totalPoints": 112.1,
+    "officialGrades": 0
+  },
+  "rows": [
+    {
+      "tradeId": "737360507476066304",
+      "manager": "Tony",
+      "partner": "Thommy",
+      "incoming": "Corey Davis + A.J. Brown + Jonathan Taylor",
+      "outgoing": "Tyreek Hill + Josh Jacobs + Javonte Williams",
+      "starts": [
+        {
+          "name": "Jonathan Taylor",
+          "points": 24,
+          "week": 15,
+          "round": "semifinal"
+        },
+        {
+          "name": "Jonathan Taylor",
+          "points": 11.8,
+          "week": 16,
+          "round": "championship"
+        }
+      ],
+      "observedPlayoffPoints": 35.8,
+      "legalAlternative": null,
+      "causalWinCredit": null,
+      "officialGrade": null
+    },
+    {
+      "tradeId": "751165345997402112",
+      "manager": "Tony",
+      "partner": "Koble",
+      "incoming": "Joe Mixon",
+      "outgoing": "Zack Moss + James Robinson",
+      "starts": [
+        {
+          "name": "Joe Mixon",
+          "points": 6.5,
+          "week": 15,
+          "round": "semifinal"
+        },
+        {
+          "name": "Joe Mixon",
+          "points": 29.5,
+          "week": 16,
+          "round": "championship"
+        }
+      ],
+      "observedPlayoffPoints": 36,
+      "legalAlternative": null,
+      "causalWinCredit": null,
+      "officialGrade": null
+    },
+    {
+      "tradeId": "754017147822415872",
+      "manager": "Tony",
+      "partner": "Stilly",
+      "incoming": "CeeDee Lamb",
+      "outgoing": "Kareem Hunt",
+      "starts": [
+        {
+          "name": "CeeDee Lamb",
+          "points": 8,
+          "week": 15,
+          "round": "semifinal"
+        },
+        {
+          "name": "CeeDee Lamb",
+          "points": 8.4,
+          "week": 16,
+          "round": "championship"
+        }
+      ],
+      "observedPlayoffPoints": 16.4,
+      "legalAlternative": null,
+      "causalWinCredit": null,
+      "officialGrade": null
+    },
+    {
+      "tradeId": "759191673220775936",
+      "manager": "Tony",
+      "partner": "Kuhl",
+      "incoming": "Kyle Pitts Sr.",
+      "outgoing": "Jarvis Landry + George Kittle",
+      "starts": [
+        {
+          "name": "Kyle Pitts Sr.",
+          "points": 10.7,
+          "week": 15,
+          "round": "semifinal"
+        },
+        {
+          "name": "Kyle Pitts Sr.",
+          "points": 13.2,
+          "week": 16,
+          "round": "championship"
+        }
+      ],
+      "observedPlayoffPoints": 23.9,
+      "legalAlternative": null,
+      "causalWinCredit": null,
+      "officialGrade": null
+    }
+  ]
+}

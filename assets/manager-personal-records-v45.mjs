@@ -1,4 +1,4 @@
-import {sharedProfileJson} from './manager-mobile-v47.mjs';
+import {loadLeagueData} from './league-data.mjs';
 import {buildRecordCategories,findOwnedRecords,recordCategoryLabels,nextRecordChallenger} from './manager-record-ownership.mjs';
 const norm=n=>n==='Tom'?'Thommy':n;
 const cents=n=>Math.round(n*100);
@@ -60,9 +60,8 @@ export async function mountPersonalRecordIntelligence({name,host,root='../../'})
  if(!host||host.querySelector('#gm45-records'))return;
  const panel=el('section',null,'gm45-records');panel.id='gm45-records';const h=el('h2','Personal record book');h.id='gm45-heading';panel.setAttribute('aria-labelledby',h.id);
  const status=el('p','Reconciling career records…','gm45-status');status.setAttribute('role','status');panel.append(el('p','FRANCHISE HEADQUARTERS / RECORDS','gm45-kicker'),h,status);host.append(panel);
- const get=file=>sharedProfileJson(root+'data/'+file);
  try{
- const [core,ledger]=await Promise.all([get('career_core_generated.json'),get('unified_record_book_2016_2026.json')]);
+ const [core,ledger]=await Promise.all([loadLeagueData('careerCore'),loadLeagueData('matchups')]);
  const d=buildPersonalRecords(core,ledger,name);status.textContent='Reconciled regular-season archive · '+d.games+' games · raw scoring across eras.';
  // The portfolio starts with a small, readable collection of actual marks.
  const overview=el('div',null,'gm45-portfolio-overview');
@@ -100,7 +99,7 @@ export async function mountPersonalRecordIntelligence({name,host,root='../../'})
  seeHistory.addEventListener('click',()=>{milestones.open=true;milestones.scrollIntoView({block:'start'});milestones.querySelector('summary').focus({preventScroll:true});});
  if(d.alerts.length){const alerts=el('div',null,'gm45-card');alerts.append(el('small','Latest archived matchup · new personal records'));for(const r of d.alerts)alerts.append(el('p',r.label+' · '+fmt(r.value/100)+' PF · '+receipt(r.game)));panel.prepend(alerts)}
  const ownership=el('details');ownership.append(el('summary','League record holdings'));panel.append(ownership);
- try{const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(['manager_record_books_2016_2026.json','season_guide.json','verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json','fellas_final_placements_2020_2025.json','sleeper_postseason_placement_receipts_2020_2025.json','fellas_final_placements_2016_2025_verified.json'].map(get));
+ try{const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(["careerRecords","seasonGuide","espnBrackets","sleeperBrackets","sleeperPlacements","placementReceipts","finalPlacements"].map(loadLeagueData));
  validateRecordArchive(core,archive);const post={espn,sleeper,placements,placementReceipts,allEra};
  const owned=findOwnedRecords(archive,guide,d.name,post);
  ownedSummary.replaceChildren(el('small','LEAGUE RECORD OWNERSHIP'),el('strong',String(owned.length)),el('p','First-place categories in the existing '+recordCategoryLabels.length+'-category archive; shared titles count once per category.'));

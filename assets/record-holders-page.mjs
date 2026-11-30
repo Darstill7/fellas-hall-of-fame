@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {findOwnedRecords,recordCategoryLabels,nextRecordChallenger} from './manager-record-ownership.mjs';
 const active=new Set(['Stilly','JMid','Thommy','Stew','Scott','Mitch','Tony','Stover','Kuhl','Birch']);
 const categories=recordCategoryLabels;
@@ -45,7 +46,7 @@ function renderManagerFinder(){
  });
  const legacy=row.records.map(r=>({label:r.label,group:'Established records',value:toLabel(r),href:target(selected)}));
  const collection=collectionWinners.filter(r=>r.manager===selected).map(r=>({label:r.label,group:r.family,value:r.value+(r.year?' · '+r.year:''),href:'#'+r.anchor}));
-  if(selected==='Birch'&&fortuneRecord)collection.push({label:'Most favorable career schedule draw · Schedule Luck',group:'Career',value:'+'+fortuneRecord.winSurplus.toFixed(2)+' wins',href:'#schedule-luck-record'});
+  if(fortuneRecord&&displayName(fortuneRecord.manager)===selected)collection.push({label:'Most favorable career schedule draw · Schedule Luck',group:'Career',value:'+'+fortuneRecord.winSurplus.toFixed(2)+' wins',href:'#schedule-luck-record'});
   if(championshipTradeRecord&&selected===championshipTradeRecord.holder)collection.push({label:'Most championship-run starter points from one trade · 2020–2025',group:'Postseason',value:championshipTradeRecord.value.toFixed(2)+' points · '+championshipTradeRecord.year,href:'#championship-trade-record'});
   if(tradeRevenge?.recordA?.holder===selected)collection.push({label:'Former players scoring against their original manager · 2020–2025',group:'Postseason',value:tradeRevenge.recordA.points.toFixed(2)+' points · 2024',href:'#playoff-trade-revenge-records'});
   if(tradeRevenge?.recordB?.holder===selected)collection.push({label:'Former-player playoff points from one direct trade · 2020–2025',group:'Postseason',value:tradeRevenge.recordB.points.toFixed(2)+' points · 2023',href:'#playoff-trade-revenge-records'});
@@ -158,18 +159,16 @@ async function start(){
  const list=document.getElementById('record-leaders'),other=document.getElementById('record-other'),otherDisclosure=document.getElementById('leader-other'),categoryHost=document.getElementById('record-categories');
  const expandedHost=document.getElementById('expanded-record-categories'),familyNav=document.getElementById('record-family-nav'),summary=document.getElementById('record-count-summary');
  try{
-  const responses=await Promise.all([
-   fetch('../data/manager_record_books_2016_2026.json'),
-   fetch('../data/season_guide.json'),
-   fetch('../data/verified_espn_playoff_brackets_2016_2019.json'),
-   fetch('../data/verified_sleeper_playoff_brackets_2020_2025.json'),
-   fetch('../data/fellas_final_placements_2020_2025.json'),
-   fetch('../data/sleeper_postseason_placement_receipts_2020_2025.json'),
-   fetch('../data/fellas_final_placements_2016_2025_verified.json'),
-   fetch('../data/expanded_records_verified_v1.json')
+  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra,expanded]=await Promise.all([
+   loadLeagueData('careerRecords'),
+   loadLeagueData('seasonGuide'),
+   loadLeagueData('espnBrackets'),
+   loadLeagueData('sleeperBrackets'),
+   loadLeagueData('sleeperPlacements'),
+   loadLeagueData('placementReceipts'),
+   loadLeagueData('finalPlacements'),
+   loadLeagueData('expandedRecords')
   ]);
-  if(responses.some(r=>!r.ok))throw Error('Record files unavailable');
-  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra,expanded]=await Promise.all(responses.map(r=>r.json()));
   if(expanded.version!==1||expanded.categoryCount!==44||expanded.categories?.length!==44||categories.length!==16)throw Error('Expanded and legacy record catalog mismatch');
   const leadersByManager=new Map();
   for(const category of expanded.categories){
@@ -184,9 +183,9 @@ async function start(){
   for(const [name,records] of leadersByManager)if(!rows.some(row=>expandedName(row.name)===name))rows.push({name,records:[],expandedRecords:records});
   rows.sort((a,b)=>b.expandedRecords.length-a.expandedRecords.length||b.records.length-a.records.length||a.name.localeCompare(b.name));
   managerRows=rows;expandedData=expanded;renderManagerFinder();renderManagerComparison();
-  fetch('../data/hall_of_fortune_2016_2026w9_v1.json').then(r=>{if(!r.ok)throw Error('Schedule Luck registry unavailable');return r.json()}).then(data=>{const ranks=data.careerScheduleSurplusNormalized||[];scheduleLuckRows=ranks;const leader=ranks[0];if(leader?.manager==='Birch'&&leader.winSurplus>0)fortuneRecord=leader;renderManagerFinder()}).catch(()=>{fortuneRecord=null});
-  fetch('../data/championship_trade_awards_2020_2025_v1.json').then(response=>{if(!response.ok)throw Error('Championship trade awards unavailable');return response.json()}).then(data=>{const record=data.officialScopedRecord;if(data.schema==='fellas-championship-trade-awards-2020-2025-v1'&&record?.holder==='Stilly'&&record?.value===57.68){championshipTradeRecord=record;renderManagerFinder()}}).catch(()=>{championshipTradeRecord=null});
-  fetch('../data/playoff_trade_revenge_2020_2025_v1.json').then(r=>{if(!r.ok)throw Error('Trade revenge archive unavailable');return r.json()}).then(data=>{if(data.schema==='fellas-playoff-trade-revenge-2020-2025-v1'&&data.recordA?.holder==='Thommy'&&data.recordB?.holder==='Stilly'){tradeRevenge=data;renderManagerFinder()}}).catch(()=>{tradeRevenge=null});
+  loadLeagueData('scheduleLuck').then(data=>{const ranks=data.careerScheduleSurplusNormalized||[];scheduleLuckRows=ranks;const leader=ranks[0];if(leader&&leader.winSurplus>0)fortuneRecord=leader;renderManagerFinder()}).catch(()=>{fortuneRecord=null});
+  loadLeagueData('championshipTradeAwards').then(data=>{const record=data.officialScopedRecord;if(data.schema==='fellas-championship-trade-awards-2020-2025-v1'&&record?.holder==='Stilly'&&record?.value===57.68){championshipTradeRecord=record;renderManagerFinder()}}).catch(()=>{championshipTradeRecord=null});
+  loadLeagueData('tradeRevenge').then(data=>{if(data.schema==='fellas-playoff-trade-revenge-2020-2025-v1'&&data.recordA?.holder==='Thommy'&&data.recordB?.holder==='Stilly'){tradeRevenge=data;renderManagerFinder()}}).catch(()=>{tradeRevenge=null});
   summary.textContent=expanded.categoryCount+' expanded categories + '+categories.length+' established categories · Tied first-place managers share credit · Some record concepts overlap.';
   list.replaceChildren();
   other.replaceChildren();

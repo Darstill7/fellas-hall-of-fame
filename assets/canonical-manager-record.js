@@ -1,11 +1,10 @@
 (()=>{'use strict';
-const scriptURL=document.currentScript.src;const loadJson=url=>import(new URL('manager-mobile-v47.mjs',scriptURL).href).then(m=>m.sharedProfileJson(url));const targets=[...document.querySelectorAll('[data-canonical-manager-record]')];
+const scriptURL=document.currentScript.src;const loadLeagueData=key=>import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadLeagueData(key));const targets=[...document.querySelectorAll('[data-canonical-manager-record]')];
 if(!targets.length)return;
-const prefix=targets[0].dataset.canonicalRoot||'../';
-loadJson(prefix+'data/career_core_generated.json')
-.then(data=>{
+Promise.all([loadLeagueData('careerCore'),import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadManagerIdentity())])
+.then(([data,identity])=>{
  for(const node of targets){
-  const id=node.dataset.canonicalManagerRecord==='Tom'?'Thommy':node.dataset.canonicalManagerRecord;
+  const id=identity.label(node.dataset.canonicalManagerRecord);
   const m=data.managers[id];
   if(!m){node.dataset.canonicalUpdated='missing';continue}
   node.textContent=m.w+'–'+m.l+(m.t?'–'+m.t:'');
@@ -27,5 +26,5 @@ loadJson(prefix+'data/career_core_generated.json')
    countNode.dataset.canonicalUpdated='yes';
   }
  }
-}).catch(()=>{for(const node of targets)node.dataset.canonicalUpdated='fallback'});
+}).catch(()=>{for(const node of targets){node.textContent='Unavailable';node.dataset.canonicalUpdated='missing'}});
 })();

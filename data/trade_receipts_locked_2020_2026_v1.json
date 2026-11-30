@@ -1,0 +1,3573 @@
+{
+  "schema": "fellas-locked-trade-receipts-v1",
+  "status": "COMMISSIONER_LOCKED_HISTORY_PROVIDER_RECEIPTS",
+  "observedOn": "2026-11-29",
+  "scope": "2020–2026 Sleeper player/pick trades, provider weeks 1 through archived season end or 2026 week 12; 2026 deadline closed per commissioner. Cash-only transfers separately preserved. Historical asset identity and compensation fixed; scoring, interpretation and corrections remain versioned.",
+  "sources": {
+    "data-integrity/trade-grading-v2/2020-original-transaction-inventory.json": "44cea33fea68aa71ad02e7c10bcdea1d005a9c81",
+    "data-integrity/trade-grading-v2/2021-original-transaction-inventory.json": "a0a4ccc710e3b7eaf000fb0ebcbfcae13ca3db9e",
+    "data-integrity/trade-grading-v2/2022-original-transaction-inventory.json": "7eecdfa852b831d975cd31a0ad5be9d5e7cb99fe",
+    "data-integrity/trade-grading-v2/2023-original-trade-inventory.json": "db50fd7d10e388ff3c6759e2c8da81b01b513122",
+    "data-integrity/trade-grading-v2/2024-original-trade-inventory.json": "ab53ff52ddf60ccb268e0afd93cdb423296ac1ea",
+    "data-integrity/trade-grading-v2/2025-original-trade-inventory.json": "96705785c6f64342f98a1d32c9477e0fbee092ce",
+    "data-integrity/trade-grading-v2/2026-original-trade-inventory.json": "25fbf9ad18d3f6fdda19a4857e1b88e747e3c115"
+  },
+  "summary": {
+    "trades": 58,
+    "managerSides": 118,
+    "playerAcquisitions": 188,
+    "cashOnlyTransfers": 3,
+    "pickTransfers": 7,
+    "faabTransferred": 61
+  },
+  "rows": [
+    {
+      "year": 2020,
+      "id": "614849640176623616",
+      "completedAt": "2020-09-24T17:07:54.153Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "Evans",
+          "incoming": [
+            {
+              "id": "5052",
+              "name": "Ronald Jones"
+            },
+            {
+              "id": "5347",
+              "name": "Nyheim Miller-Hines"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "830",
+              "name": "A.J. Green"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "830",
+              "name": "A.J. Green"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5052",
+              "name": "Ronald Jones"
+            },
+            {
+              "id": "5347",
+              "name": "Nyheim Miller-Hines"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "616864423201554432",
+      "completedAt": "2020-09-30T15:04:09.138Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce"
+            },
+            {
+              "id": "147",
+              "name": "DeSean Jackson"
+            },
+            {
+              "id": "5848",
+              "name": "Marquise Brown"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1992",
+              "name": "Allen Robinson"
+            },
+            {
+              "id": "3271",
+              "name": "Tyler Higbee"
+            },
+            {
+              "id": "6790",
+              "name": "D'Andre Swift"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "1992",
+              "name": "Allen Robinson"
+            },
+            {
+              "id": "3271",
+              "name": "Tyler Higbee"
+            },
+            {
+              "id": "6790",
+              "name": "D'Andre Swift"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce"
+            },
+            {
+              "id": "147",
+              "name": "DeSean Jackson"
+            },
+            {
+              "id": "5848",
+              "name": "Marquise Brown"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "622492390107738112",
+      "completedAt": "2020-10-15T16:23:44.193Z",
+      "providerWeek": 6,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "4881",
+              "name": "Lamar Jackson"
+            },
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5849",
+              "name": "Kyler Murray"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "5849",
+              "name": "Kyler Murray"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4881",
+              "name": "Lamar Jackson"
+            },
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "629416763662086144",
+      "completedAt": "2020-11-03T18:47:27.272Z",
+      "providerWeek": 8,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "4217",
+              "name": "George Kittle"
+            }
+          ],
+          "outgoing": [],
+          "faabIn": 0,
+          "faabOut": 5,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [],
+          "outgoing": [
+            {
+              "id": "4217",
+              "name": "George Kittle"
+            }
+          ],
+          "faabIn": 5,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "629818920752209920",
+      "completedAt": "2020-11-04T22:36:28.114Z",
+      "providerWeek": 9,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "3199",
+              "name": "Michael Thomas"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4983",
+              "name": "DJ Moore"
+            },
+            {
+              "id": "6820",
+              "name": "Clyde Edwards-Helaire"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "8",
+          "manager": "Stover",
+          "incoming": [
+            {
+              "id": "4983",
+              "name": "DJ Moore"
+            },
+            {
+              "id": "6820",
+              "name": "Clyde Edwards-Helaire"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3199",
+              "name": "Michael Thomas"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "737360507476066304",
+      "completedAt": "2021-08-30T15:12:06.433Z",
+      "providerWeek": 1,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "3321",
+              "name": "Tyreek Hill"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            },
+            {
+              "id": "7588",
+              "name": "Javonte Williams"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4036",
+              "name": "Corey Davis"
+            },
+            {
+              "id": "5859",
+              "name": "A.J. Brown"
+            },
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "4036",
+              "name": "Corey Davis"
+            },
+            {
+              "id": "5859",
+              "name": "A.J. Brown"
+            },
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3321",
+              "name": "Tyreek Hill"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            },
+            {
+              "id": "7588",
+              "name": "Javonte Williams"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "738428315181928448",
+      "completedAt": "2021-08-31T20:02:38.693Z",
+      "providerWeek": 1,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "3294",
+              "name": "Dak Prescott"
+            },
+            {
+              "id": "5857",
+              "name": "Noah Fant"
+            },
+            {
+              "id": "6945",
+              "name": "Antonio Gibson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4881",
+              "name": "Lamar Jackson"
+            },
+            {
+              "id": "5012",
+              "name": "Mark Andrews"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "10",
+          "manager": "Birch",
+          "incoming": [
+            {
+              "id": "4881",
+              "name": "Lamar Jackson"
+            },
+            {
+              "id": "5012",
+              "name": "Mark Andrews"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3294",
+              "name": "Dak Prescott"
+            },
+            {
+              "id": "5857",
+              "name": "Noah Fant"
+            },
+            {
+              "id": "6945",
+              "name": "Antonio Gibson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "746234454665732096",
+      "completedAt": "2021-09-22T02:45:41.445Z",
+      "providerWeek": 2,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "3242",
+              "name": "Kenyan Drake"
+            },
+            {
+              "id": "4866",
+              "name": "Saquon Barkley"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5347",
+              "name": "Nyheim Miller-Hines"
+            },
+            {
+              "id": "6820",
+              "name": "Clyde Edwards-Helaire"
+            },
+            {
+              "id": "7098",
+              "name": "Ty'Son Williams"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "5347",
+              "name": "Nyheim Miller-Hines"
+            },
+            {
+              "id": "6820",
+              "name": "Clyde Edwards-Helaire"
+            },
+            {
+              "id": "7098",
+              "name": "Ty'Son Williams"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3242",
+              "name": "Kenyan Drake"
+            },
+            {
+              "id": "4866",
+              "name": "Saquon Barkley"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "748312121284149248",
+      "completedAt": "2021-09-27T20:25:37.157Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "Evans",
+          "incoming": [
+            {
+              "id": "1479",
+              "name": "Keenan Allen"
+            },
+            {
+              "id": "96",
+              "name": "Aaron Rodgers"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3969",
+              "name": "Leonard Fournette"
+            },
+            {
+              "id": "4046",
+              "name": "Patrick Mahomes"
+            },
+            {
+              "id": "6803",
+              "name": "Brandon Aiyuk"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "3969",
+              "name": "Leonard Fournette"
+            },
+            {
+              "id": "4046",
+              "name": "Patrick Mahomes"
+            },
+            {
+              "id": "6803",
+              "name": "Brandon Aiyuk"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1479",
+              "name": "Keenan Allen"
+            },
+            {
+              "id": "96",
+              "name": "Aaron Rodgers"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "748585137259884544",
+      "completedAt": "2021-09-28T17:21:30.195Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "6828",
+              "name": "AJ Dillon"
+            }
+          ],
+          "outgoing": [],
+          "faabIn": 0,
+          "faabOut": 5,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "6",
+          "manager": "Mitch",
+          "incoming": [],
+          "outgoing": [
+            {
+              "id": "6828",
+              "name": "AJ Dillon"
+            }
+          ],
+          "faabIn": 5,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "751165345997402112",
+      "completedAt": "2021-10-05T17:22:15.228Z",
+      "providerWeek": 4,
+      "sides": [
+        {
+          "rosterId": "5",
+          "manager": "Koble",
+          "incoming": [
+            {
+              "id": "6845",
+              "name": "Zack Moss"
+            },
+            {
+              "id": "6955",
+              "name": "James Robinson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4018",
+              "name": "Joe Mixon"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "4018",
+              "name": "Joe Mixon"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6845",
+              "name": "Zack Moss"
+            },
+            {
+              "id": "6955",
+              "name": "James Robinson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "751504917667168256",
+      "completedAt": "2021-10-07T01:44:18.087Z",
+      "providerWeek": 5,
+      "sides": [
+        {
+          "rosterId": "8",
+          "manager": "Stover",
+          "incoming": [
+            {
+              "id": "3969",
+              "name": "Leonard Fournette"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7525",
+              "name": "DeVonta Smith"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "7525",
+              "name": "DeVonta Smith"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3969",
+              "name": "Leonard Fournette"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "754017147822415872",
+      "completedAt": "2021-10-13T14:19:17.894Z",
+      "providerWeek": 6,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "4098",
+              "name": "Kareem Hunt"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4098",
+              "name": "Kareem Hunt"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "754024908207583232",
+      "completedAt": "2021-10-13T14:43:47.162Z",
+      "providerWeek": 6,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6945",
+              "name": "Antonio Gibson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "6945",
+              "name": "Antonio Gibson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "id": "759191673220775936",
+      "completedAt": "2021-10-27T21:39:40.439Z",
+      "providerWeek": 8,
+      "sides": [
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "7553",
+              "name": "Kyle Pitts Sr."
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1825",
+              "name": "Jarvis Landry"
+            },
+            {
+              "id": "4217",
+              "name": "George Kittle"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "1825",
+              "name": "Jarvis Landry"
+            },
+            {
+              "id": "4217",
+              "name": "George Kittle"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7553",
+              "name": "Kyle Pitts Sr."
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "875965138744864768",
+      "completedAt": "2022-09-15T02:38:51.115Z",
+      "providerWeek": 2,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1689",
+              "name": "Adam Thielen"
+            },
+            {
+              "id": "4866",
+              "name": "Saquon Barkley"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "6",
+          "manager": "Mitch",
+          "incoming": [
+            {
+              "id": "1689",
+              "name": "Adam Thielen"
+            },
+            {
+              "id": "4866",
+              "name": "Saquon Barkley"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "880505837758652416",
+      "completedAt": "2022-09-27T15:13:57.734Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "Evans",
+          "incoming": [
+            {
+              "id": "4068",
+              "name": "Mike Williams"
+            },
+            {
+              "id": "4137",
+              "name": "James Conner"
+            },
+            {
+              "id": "6955",
+              "name": "James Robinson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1535",
+              "name": "Cordarrelle Patterson"
+            },
+            {
+              "id": "6794",
+              "name": "Justin Jefferson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "1535",
+              "name": "Cordarrelle Patterson"
+            },
+            {
+              "id": "6794",
+              "name": "Justin Jefferson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4068",
+              "name": "Mike Williams"
+            },
+            {
+              "id": "4137",
+              "name": "James Conner"
+            },
+            {
+              "id": "6955",
+              "name": "James Robinson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "881580705233195008",
+      "completedAt": "2022-09-30T14:47:15.667Z",
+      "providerWeek": 4,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "3969",
+              "name": "Leonard Fournette"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4035",
+              "name": "Alvin Kamara"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "4035",
+              "name": "Alvin Kamara"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3969",
+              "name": "Leonard Fournette"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "885980047650119680",
+      "completedAt": "2022-10-12T17:59:42.411Z",
+      "providerWeek": 6,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "Evans",
+          "incoming": [
+            {
+              "id": "4035",
+              "name": "Alvin Kamara"
+            },
+            {
+              "id": "6943",
+              "name": "Gabe Davis"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown"
+            },
+            {
+              "id": "6955",
+              "name": "James Robinson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown"
+            },
+            {
+              "id": "6955",
+              "name": "James Robinson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4035",
+              "name": "Alvin Kamara"
+            },
+            {
+              "id": "6943",
+              "name": "Gabe Davis"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "886267215865982976",
+      "completedAt": "2022-10-13T13:30:12.973Z",
+      "providerWeek": 6,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "1479",
+              "name": "Keenan Allen"
+            },
+            {
+              "id": "6801",
+              "name": "Tee Higgins"
+            },
+            {
+              "id": "7528",
+              "name": "Najee Harris"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5846",
+              "name": "DK Metcalf"
+            },
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            },
+            {
+              "id": "7525",
+              "name": "DeVonta Smith"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "5846",
+              "name": "DK Metcalf"
+            },
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            },
+            {
+              "id": "7525",
+              "name": "DeVonta Smith"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1479",
+              "name": "Keenan Allen"
+            },
+            {
+              "id": "6801",
+              "name": "Tee Higgins"
+            },
+            {
+              "id": "7528",
+              "name": "Najee Harris"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "id": "896468742987522048",
+      "completedAt": "2022-11-10T16:33:39.043Z",
+      "providerWeek": 10,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1535",
+              "name": "Cordarrelle Patterson"
+            },
+            {
+              "id": "5284",
+              "name": "Jeff Wilson"
+            },
+            {
+              "id": "6886",
+              "name": "Chase Claypool"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "10",
+          "manager": "Birch",
+          "incoming": [
+            {
+              "id": "1535",
+              "name": "Cordarrelle Patterson"
+            },
+            {
+              "id": "5284",
+              "name": "Jeff Wilson"
+            },
+            {
+              "id": "6886",
+              "name": "Chase Claypool"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1012571602774532096",
+      "completedAt": "2023-09-27T01:35:28.592Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr."
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4137",
+              "name": "James Conner"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane"
+            },
+            {
+              "id": "9493",
+              "name": "Puka Nacua"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "4137",
+              "name": "James Conner"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane"
+            },
+            {
+              "id": "9493",
+              "name": "Puka Nacua"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr."
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1018289561511682048",
+      "completedAt": "2023-10-12T20:43:30.205Z",
+      "providerWeek": 6,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "5967",
+              "name": "Tony Pollard"
+            },
+            {
+              "id": "9488",
+              "name": "Jaxon Smith-Njigba"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            },
+            {
+              "id": "7567",
+              "name": "Kenny Gainwell"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "10",
+          "manager": "Birch",
+          "incoming": [
+            {
+              "id": "6786",
+              "name": "CeeDee Lamb"
+            },
+            {
+              "id": "7567",
+              "name": "Kenny Gainwell"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5967",
+              "name": "Tony Pollard"
+            },
+            {
+              "id": "9488",
+              "name": "Jaxon Smith-Njigba"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1023059879336013824",
+      "completedAt": "2023-10-26T00:16:49.969Z",
+      "providerWeek": 8,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "2216",
+              "name": "Mike Evans"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2216",
+              "name": "Mike Evans"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1028057686711058432",
+      "completedAt": "2023-11-08T19:13:06.745Z",
+      "providerWeek": 10,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "5045",
+              "name": "Courtland Sutton"
+            },
+            {
+              "id": "5892",
+              "name": "David Montgomery"
+            },
+            {
+              "id": "7526",
+              "name": "Jaylen Waddle"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1426",
+              "name": "DeAndre Hopkins"
+            },
+            {
+              "id": "5248",
+              "name": "Gus Edwards"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "2133",
+              "name": "Davante Adams"
+            },
+            {
+              "id": "5248",
+              "name": "Gus Edwards"
+            },
+            {
+              "id": "5967",
+              "name": "Tony Pollard"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            },
+            {
+              "id": "5892",
+              "name": "David Montgomery"
+            },
+            {
+              "id": "7526",
+              "name": "Jaylen Waddle"
+            }
+          ],
+          "faabIn": 49,
+          "faabOut": 0,
+          "picksIn": [
+            {
+              "season": "2024",
+              "round": 5,
+              "originalRosterId": "4"
+            }
+          ],
+          "picksOut": [
+            {
+              "season": "2024",
+              "round": 3,
+              "originalRosterId": "3"
+            }
+          ]
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "1426",
+              "name": "DeAndre Hopkins"
+            },
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            },
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2133",
+              "name": "Davante Adams"
+            },
+            {
+              "id": "5045",
+              "name": "Courtland Sutton"
+            },
+            {
+              "id": "5967",
+              "name": "Tony Pollard"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 49,
+          "picksIn": [
+            {
+              "season": "2024",
+              "round": 3,
+              "originalRosterId": "3"
+            }
+          ],
+          "picksOut": [
+            {
+              "season": "2024",
+              "round": 5,
+              "originalRosterId": "4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1028065885325508608",
+      "completedAt": "2023-11-08T20:28:31.775Z",
+      "providerWeek": 10,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "Evans",
+          "incoming": [
+            {
+              "id": "4018",
+              "name": "Joe Mixon"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": [
+            {
+              "season": "2024",
+              "round": 2,
+              "originalRosterId": "2"
+            }
+          ]
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4018",
+              "name": "Joe Mixon"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [
+            {
+              "season": "2024",
+              "round": 2,
+              "originalRosterId": "2"
+            }
+          ],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1031121022772555776",
+      "completedAt": "2023-11-17T13:46:06.509Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "6943",
+              "name": "Gabe Davis"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            },
+            {
+              "id": "6794",
+              "name": "Justin Jefferson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [
+            {
+              "season": "2024",
+              "round": 1,
+              "originalRosterId": "6"
+            }
+          ],
+          "picksOut": []
+        },
+        {
+          "rosterId": "6",
+          "manager": "Mitch",
+          "incoming": [
+            {
+              "id": "5850",
+              "name": "Josh Jacobs"
+            },
+            {
+              "id": "6794",
+              "name": "Justin Jefferson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6943",
+              "name": "Gabe Davis"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": [
+            {
+              "season": "2024",
+              "round": 1,
+              "originalRosterId": "6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1031251467312775168",
+      "completedAt": "2023-11-17T23:24:53.067Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "8155",
+              "name": "Breece Hall"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr."
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [
+            {
+              "season": "2024",
+              "round": 5,
+              "originalRosterId": "7"
+            }
+          ],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            },
+            {
+              "id": "7543",
+              "name": "Travis Etienne Jr."
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "8155",
+              "name": "Breece Hall"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": [
+            {
+              "season": "2024",
+              "round": 5,
+              "originalRosterId": "7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "id": "1038099277249245184",
+      "completedAt": "2023-12-06T14:08:40.442Z",
+      "providerWeek": 14,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "Evans",
+          "incoming": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2374",
+              "name": "Tyler Lockett"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": [
+            {
+              "season": "2024",
+              "round": 1,
+              "originalRosterId": "2"
+            },
+            {
+              "season": "2025",
+              "round": 2,
+              "originalRosterId": "2"
+            }
+          ]
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "2374",
+              "name": "Tyler Lockett"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [
+            {
+              "season": "2024",
+              "round": 1,
+              "originalRosterId": "2"
+            },
+            {
+              "season": "2025",
+              "round": 2,
+              "originalRosterId": "2"
+            }
+          ],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1139340571111256064",
+      "completedAt": "2024-09-10T21:22:13.548Z",
+      "providerWeek": 1,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "9502",
+              "name": "Tank Dell"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "9502",
+              "name": "Tank Dell"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1140082401968836608",
+      "completedAt": "2024-09-12T22:16:24.394Z",
+      "providerWeek": 2,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "11632",
+              "name": "Malik Nabers"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2133",
+              "name": "Davante Adams"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "8",
+          "manager": "Stover",
+          "incoming": [
+            {
+              "id": "2133",
+              "name": "Davante Adams"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11632",
+              "name": "Malik Nabers"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1141777905656143872",
+      "completedAt": "2024-09-17T14:50:48.761Z",
+      "providerWeek": 2,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "JMid",
+          "incoming": [
+            {
+              "id": "4981",
+              "name": "Calvin Ridley"
+            },
+            {
+              "id": "8150",
+              "name": "Kyren Williams"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "8138",
+              "name": "James Cook III"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "8138",
+              "name": "James Cook III"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4981",
+              "name": "Calvin Ridley"
+            },
+            {
+              "id": "8150",
+              "name": "Kyren Williams"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1144362000575840256",
+      "completedAt": "2024-09-24T23:39:59.690Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "5927",
+              "name": "Terry McLaurin"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane"
+            },
+            {
+              "id": "9502",
+              "name": "Tank Dell"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4034",
+              "name": "Christian McCaffrey"
+            },
+            {
+              "id": "5937",
+              "name": "Diontae Johnson"
+            },
+            {
+              "id": "6801",
+              "name": "Tee Higgins"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "4034",
+              "name": "Christian McCaffrey"
+            },
+            {
+              "id": "5937",
+              "name": "Diontae Johnson"
+            },
+            {
+              "id": "6801",
+              "name": "Tee Higgins"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5927",
+              "name": "Terry McLaurin"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane"
+            },
+            {
+              "id": "9502",
+              "name": "Tank Dell"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1146946436173623296",
+      "completedAt": "2024-10-01T21:49:56.936Z",
+      "providerWeek": 4,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "5012",
+              "name": "Mark Andrews"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5012",
+              "name": "Mark Andrews"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1146947320588861440",
+      "completedAt": "2024-10-02T12:11:50.855Z",
+      "providerWeek": 4,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "9224",
+              "name": "Chase Brown"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6804",
+              "name": "Jordan Love"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "6804",
+              "name": "Jordan Love"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "9224",
+              "name": "Chase Brown"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1152708228883660800",
+      "completedAt": "2024-10-17T20:37:13.617Z",
+      "providerWeek": 7,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce"
+            },
+            {
+              "id": "6803",
+              "name": "Brandon Aiyuk"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp"
+            },
+            {
+              "id": "4098",
+              "name": "Kareem Hunt"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp"
+            },
+            {
+              "id": "4098",
+              "name": "Kareem Hunt"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce"
+            },
+            {
+              "id": "6803",
+              "name": "Brandon Aiyuk"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "id": "1159892809005076480",
+      "completedAt": "2024-11-09T07:17:45.265Z",
+      "providerWeek": 10,
+      "sides": [
+        {
+          "rosterId": "6",
+          "manager": "Mitch",
+          "incoming": [
+            {
+              "id": "2749",
+              "name": "Raheem Mostert"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4988",
+              "name": "Nick Chubb"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "4988",
+              "name": "Nick Chubb"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2749",
+              "name": "Raheem Mostert"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1273856224776962053",
+      "completedAt": "2025-09-17T01:46:59.734Z",
+      "providerWeek": 2,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "3198",
+              "name": "Derrick Henry"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7569",
+              "name": "Nico Collins"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "7569",
+              "name": "Nico Collins"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3198",
+              "name": "Derrick Henry"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1274473433362604032",
+      "completedAt": "2025-09-21T15:42:54.999Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "JMid",
+          "incoming": [
+            {
+              "id": "4199",
+              "name": "Aaron Jones Sr."
+            },
+            {
+              "id": "9753",
+              "name": "Zach Charbonnet"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "12529",
+              "name": "TreVeyon Henderson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "12529",
+              "name": "TreVeyon Henderson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4199",
+              "name": "Aaron Jones Sr."
+            },
+            {
+              "id": "9753",
+              "name": "Zach Charbonnet"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276026193660899328",
+      "completedAt": "2025-09-23T12:13:37.199Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            },
+            {
+              "id": "9224",
+              "name": "Chase Brown"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "12489",
+              "name": "RJ Harvey"
+            },
+            {
+              "id": "9221",
+              "name": "Jahmyr Gibbs"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "12489",
+              "name": "RJ Harvey"
+            },
+            {
+              "id": "9221",
+              "name": "Jahmyr Gibbs"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            },
+            {
+              "id": "9224",
+              "name": "Chase Brown"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276373761972527104",
+      "completedAt": "2025-09-24T00:33:42.133Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "9754",
+              "name": "Quentin Johnston"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "12490",
+              "name": "Bhayshul Tuten"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "10",
+          "manager": "Birch",
+          "incoming": [
+            {
+              "id": "12490",
+              "name": "Bhayshul Tuten"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "9754",
+              "name": "Quentin Johnston"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1276326233327570944",
+      "completedAt": "2025-09-24T01:02:46.247Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2216",
+              "name": "Mike Evans"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "8",
+          "manager": "Stover",
+          "incoming": [
+            {
+              "id": "2216",
+              "name": "Mike Evans"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294424036499025920",
+      "completedAt": "2025-11-12T21:00:04.285Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "11631",
+              "name": "Brian Thomas Jr."
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2449",
+              "name": "Stefon Diggs"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "8",
+          "manager": "Stover",
+          "incoming": [
+            {
+              "id": "2449",
+              "name": "Stefon Diggs"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11631",
+              "name": "Brian Thomas Jr."
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294402688213057536",
+      "completedAt": "2025-11-12T21:03:48.712Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "3163",
+              "name": "Jared Goff"
+            },
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown"
+            },
+            {
+              "id": "9756",
+              "name": "Jordan Addison"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown"
+            },
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "2",
+          "manager": "JMid",
+          "incoming": [
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "5859",
+              "name": "A.J. Brown"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "3163",
+              "name": "Jared Goff"
+            },
+            {
+              "id": "9756",
+              "name": "Jordan Addison"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "id": "1294724519813988352",
+      "completedAt": "2025-11-13T15:59:29.406Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "8110",
+              "name": "Jake Ferguson"
+            },
+            {
+              "id": "8228",
+              "name": "Jaylen Warren"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "1339",
+              "name": "Zach Ertz"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "1339",
+              "name": "Zach Ertz"
+            },
+            {
+              "id": "3198",
+              "name": "Derrick Henry"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "8110",
+              "name": "Jake Ferguson"
+            },
+            {
+              "id": "8228",
+              "name": "Jaylen Warren"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1399889389147979776",
+      "completedAt": "2026-08-31T00:00:46.345Z",
+      "providerWeek": 1,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "11581",
+              "name": "MarShawn Lloyd"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11583",
+              "name": "Jonathon Brooks"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "11583",
+              "name": "Jonathon Brooks"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11581",
+              "name": "MarShawn Lloyd"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1400522174271340544",
+      "completedAt": "2026-09-01T14:40:15.700Z",
+      "providerWeek": 1,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "11635",
+              "name": "Ladd McConkey"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "12514",
+              "name": "Emeka Egbuka"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "5",
+          "manager": "Scott",
+          "incoming": [
+            {
+              "id": "12514",
+              "name": "Emeka Egbuka"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11635",
+              "name": "Ladd McConkey"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1405999320708268032",
+      "completedAt": "2026-09-16T18:50:48.836Z",
+      "providerWeek": 2,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "12512",
+              "name": "Quinshon Judkins"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7523",
+              "name": "Trevor Lawrence"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "8",
+          "manager": "Stover",
+          "incoming": [
+            {
+              "id": "7523",
+              "name": "Trevor Lawrence"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "12512",
+              "name": "Quinshon Judkins"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1411009536306733056",
+      "completedAt": "2026-09-30T13:13:55.083Z",
+      "providerWeek": 4,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "11564",
+              "name": "Drake Maye"
+            },
+            {
+              "id": "8167",
+              "name": "Christian Watson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11635",
+              "name": "Ladd McConkey"
+            },
+            {
+              "id": "6904",
+              "name": "Jalen Hurts"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "11635",
+              "name": "Ladd McConkey"
+            },
+            {
+              "id": "6904",
+              "name": "Jalen Hurts"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11564",
+              "name": "Drake Maye"
+            },
+            {
+              "id": "8167",
+              "name": "Christian Watson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1411012593170010112",
+      "completedAt": "2026-09-30T13:24:01.323Z",
+      "providerWeek": 4,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "JMid",
+          "incoming": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins"
+            },
+            {
+              "id": "8167",
+              "name": "Christian Watson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "13287",
+              "name": "Jeremiyah Love"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "13287",
+              "name": "Jeremiyah Love"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins"
+            },
+            {
+              "id": "8167",
+              "name": "Christian Watson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1413584172332654592",
+      "completedAt": "2026-10-07T16:34:57.874Z",
+      "providerWeek": 5,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "11834",
+              "name": "Devaughn Vele"
+            },
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "2133",
+              "name": "Davante Adams"
+            },
+            {
+              "id": "4217",
+              "name": "George Kittle"
+            },
+            {
+              "id": "8155",
+              "name": "Breece Hall"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "2",
+          "manager": "JMid",
+          "incoming": [
+            {
+              "id": "2133",
+              "name": "Davante Adams"
+            },
+            {
+              "id": "4217",
+              "name": "George Kittle"
+            },
+            {
+              "id": "8155",
+              "name": "Breece Hall"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11834",
+              "name": "Devaughn Vele"
+            },
+            {
+              "id": "7564",
+              "name": "Ja'Marr Chase"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1414340723225976832",
+      "completedAt": "2026-10-09T17:43:25.762Z",
+      "providerWeek": 5,
+      "sides": [
+        {
+          "rosterId": "3",
+          "manager": "Thommy",
+          "incoming": [
+            {
+              "id": "5872",
+              "name": "Deebo Samuel Sr."
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "MIN",
+              "name": "Minnesota Vikings"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "10",
+          "manager": "Birch",
+          "incoming": [
+            {
+              "id": "MIN",
+              "name": "Minnesota Vikings"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "5872",
+              "name": "Deebo Samuel Sr."
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1424524291990450196",
+      "completedAt": "2026-11-06T20:07:08.259Z",
+      "providerWeek": 9,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "11625",
+              "name": "Adonai Mitchell"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "MIN",
+              "name": "Minnesota Vikings"
+            }
+          ],
+          "faabIn": 2,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "6",
+          "manager": "Mitch",
+          "incoming": [
+            {
+              "id": "MIN",
+              "name": "Minnesota Vikings"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11625",
+              "name": "Adonai Mitchell"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 2,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1427488044335788032",
+      "completedAt": "2026-11-15T01:34:22.308Z",
+      "providerWeek": 10,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "7569",
+              "name": "Nico Collins"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "11564",
+              "name": "Drake Maye"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "9",
+          "manager": "Kuhl",
+          "incoming": [
+            {
+              "id": "11564",
+              "name": "Drake Maye"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7569",
+              "name": "Nico Collins"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428829144581406720",
+      "completedAt": "2026-11-18T17:17:23.705Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "2",
+          "manager": "JMid",
+          "incoming": [
+            {
+              "id": "13337",
+              "name": "Emmett Johnson"
+            },
+            {
+              "id": "8146",
+              "name": "Garrett Wilson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "8151",
+              "name": "Kenneth Walker III"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "8151",
+              "name": "Kenneth Walker III"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "13337",
+              "name": "Emmett Johnson"
+            },
+            {
+              "id": "8146",
+              "name": "Garrett Wilson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428878310045151232",
+      "completedAt": "2026-11-18T21:02:56.825Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "6",
+          "manager": "Mitch",
+          "incoming": [
+            {
+              "id": "6794",
+              "name": "Justin Jefferson"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "6794",
+              "name": "Justin Jefferson"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428887570439245824",
+      "completedAt": "2026-11-18T23:24:25.316Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [
+            {
+              "id": "8138",
+              "name": "James Cook III"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "10",
+          "manager": "Birch",
+          "incoming": [
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "8138",
+              "name": "James Cook III"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "id": "1428927046507069440",
+      "completedAt": "2026-11-18T23:44:41.136Z",
+      "providerWeek": 11,
+      "sides": [
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [
+            {
+              "id": "12501",
+              "name": "Matthew Golden"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "9224",
+              "name": "Chase Brown"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "8",
+          "manager": "Stover",
+          "incoming": [
+            {
+              "id": "9224",
+              "name": "Chase Brown"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "12501",
+              "name": "Matthew Golden"
+            }
+          ],
+          "faabIn": 0,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    }
+  ],
+  "cashOnlyTransfers": [
+    {
+      "year": 2020,
+      "id": "614536176472264704",
+      "completedAt": "2020-09-23T16:43:12.907Z",
+      "providerWeek": 3,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [],
+          "outgoing": [],
+          "faabIn": 1,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "7",
+          "manager": "Tony",
+          "incoming": [],
+          "outgoing": [],
+          "faabIn": 0,
+          "faabOut": 1,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "625902992721264640",
+      "completedAt": "2020-10-25T01:31:00.550Z",
+      "providerWeek": 7,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [],
+          "outgoing": [],
+          "faabIn": 1,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [],
+          "outgoing": [],
+          "faabIn": 0,
+          "faabOut": 1,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "id": "625903284296683520",
+      "completedAt": "2020-10-25T01:31:41.519Z",
+      "providerWeek": 7,
+      "sides": [
+        {
+          "rosterId": "1",
+          "manager": "Stilly",
+          "incoming": [],
+          "outgoing": [],
+          "faabIn": 0,
+          "faabOut": 1,
+          "picksIn": [],
+          "picksOut": []
+        },
+        {
+          "rosterId": "4",
+          "manager": "Stew",
+          "incoming": [],
+          "outgoing": [],
+          "faabIn": 1,
+          "faabOut": 0,
+          "picksIn": [],
+          "picksOut": []
+        }
+      ]
+    }
+  ]
+}

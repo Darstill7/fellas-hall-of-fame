@@ -12,7 +12,7 @@ const cases=[
  ['jmid','JMid',2024,['Kyren Williams','Calvin Ridley']]
 ];
 const errors=[];
-if(!loader.includes('manager_biographies_awards.json')||!loader.includes('career-bio-prose'))
+if(!(loader.includes("loadLeagueData('managerBiographies')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("managerBiographies:'manager_biographies_awards.json'"))||!loader.includes('career-bio-prose'))
  errors.push('Biography renderer does not load full editorial source');
 for(const [slug,manager,year,players] of cases){
  const page=fs.readFileSync('managers/'+slug+'/index.html','utf8');

@@ -1,5 +1,5 @@
 import {selectRecordWatch,renderRecordWatchFeed} from './certified-record-watch-feed.mjs';
-import {sharedProfileJson} from './manager-mobile-v47.mjs';
+import {loadLeagueData} from './league-data.mjs';
 import {buildPersonalRecords} from './manager-personal-records-v45.mjs';
 const norm=n=>n==='Tom'?'Thommy':n;
 export function buildAchievements(core,ledger,guide,endings,brackets,name){
@@ -65,8 +65,8 @@ const activeNames=['Birch','JMid','Kuhl','Mitch','Scott','Stew','Stilly','Stover
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 const receipt=e=>e.week?e.year+' W'+e.week+(e.opponent?' vs '+e.opponent:'')+' · '+(e.pf/100).toFixed(2)+'–'+(e.pa/100).toFixed(2):String(e.year)+' · '+(e.source??'Verified season evidence');
 async function load(root){
- const files=['career_core_generated.json','unified_record_book_2016_2026.json','season_guide.json','manager_verified_season_endings_v1.json','verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json'];
- return Promise.all(files.map(p=>sharedProfileJson(root+'data/'+p)));
+ const keys=['careerCore','matchups','seasonGuide','seasonEndings','espnBrackets','sleeperBrackets'];
+ return Promise.all(keys.map(loadLeagueData));
 }
 export async function mountAchievementCabinet({name,host,root='../../'}){
  if(!host||host.querySelector('#gm452-achievements'))return;
@@ -78,7 +78,7 @@ export async function mountAchievementCabinet({name,host,root='../../'}){
  const watchHost=el('section');watchHost.hidden=true;p.append(watchHost);
  const weeks=Object.values(core.managers??{}).map(m=>m.annual?.['2026']?.games).filter(Number.isInteger);
  const week=core.completedThrough?.week??(weeks.length===10&&new Set(weeks).size===1?weeks[0]:undefined);
- if(Number.isInteger(week))void sharedProfileJson(root+'data/certified-record-watch-feed-v1.json').then(feed=>renderRecordWatchFeed(watchHost,selectRecordWatch(feed,{year:2026,week,surface:'manager',manager:name}),{href:root+'analytics/records.html'})).catch(()=>renderRecordWatchFeed(watchHost,[]));
+ if(Number.isInteger(week))void loadLeagueData('recordWatch').then(feed=>renderRecordWatchFeed(watchHost,selectRecordWatch(feed,{year:2026,week,surface:'manager',manager:name}),{href:root+'analytics/records.html'})).catch(()=>renderRecordWatchFeed(watchHost,[]));
  const earned=rows.filter(r=>r.status==='earned'),locked=rows.filter(r=>r.status==='locked'),unavailable=rows.filter(r=>r.status==='unavailable');
  const showcase=el('div',null,'gm54-trophy-showcase');
  const summary=el('div',null,'gm54-trophy-summary');
@@ -110,7 +110,7 @@ export async function mountWeeklyRecordWatch({host,root='./'}){
  if(!host||host.querySelector('#gm452-watch'))return;
  const p=el('section',null,'gm45-records');p.id='gm452-watch';p.hidden=true;host.append(p);
  try{
- const [core,feed]=await Promise.all(['career_core_generated.json','certified-record-watch-feed-v1.json'].map(f=>sharedProfileJson(root+'data/'+f)));
+ const [core,feed]=await Promise.all(['careerCore','recordWatch'].map(loadLeagueData));
  const weeks=Object.values(core.managers??{}).map(m=>m.annual?.['2026']?.games).filter(Number.isInteger);
  const week=core.completedThrough?.week??(weeks.length===10&&new Set(weeks).size===1?weeks[0]:undefined);
  renderRecordWatchFeed(p,selectRecordWatch(feed,{year:2026,week,surface:'recordBook'}),{href:root+'analytics/records.html'});

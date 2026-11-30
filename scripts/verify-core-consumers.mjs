@@ -131,7 +131,9 @@ for(const [slug,id] of Object.entries(managers)){
  bioTexts.push(biography);
 }
 assert(new Set(bioTexts).size===10,'Every manager needs a distinct biography');
-assert(read('assets/legacy-resume.js').includes('data/manager_biographies_awards.json'),
+const hub=read('assets/league-data.mjs');
+const bound=(source,key,file)=>source.includes('league-data.mjs')&&source.includes("'"+key+"'")&&hub.includes(key+":'"+file+"'");
+assert(bound(read('assets/legacy-resume.js'),'managerBiographies','manager_biographies_awards.json'),
  'Career biography renderer must load editorial source');
 
 const profileNav=read('assets/manager-profile-tabs.mjs');
@@ -174,24 +176,24 @@ assert(encyclopediaRenderer.includes("encyclopediaUpdated='loading'")&&encyclope
 assert(encyclopediaRenderer.includes('Pickup history unavailable')&&encyclopediaRenderer.includes('Trade history unavailable'),'Failed encyclopedia fetch must suppress static stale award figures');
 const recordRenderer=read('assets/canonical-manager-record.js');
 const h2hRenderer=read('assets/manager-h2h-explorer.js');
-assert(recordRenderer.includes('data/career_core_generated.json'),'Manager headlines must read generated career core');
-assert(h2hRenderer.includes('data/unified_record_book_2016_2026.json'),'Manager H2H must read canonical ledger');
+assert(bound(recordRenderer,'careerCore','fellas-central-career-v1.json'),'Manager headlines must read generated career core');
+assert(h2hRenderer.includes('data/fellas-central-matchups-v1.json'),'Manager H2H must read canonical ledger');
 assert(!h2hRenderer.includes('2026 Weeks 1–6'),'Outdated rivalry coverage claim');
 assert(h2hRenderer.includes("==='Tom'?'Thommy'"),'Thommy H2H identity normalization missing');
 const seasonHistoryRenderer=read('assets/manager-season-history.js');
-assert(seasonHistoryRenderer.includes('data/career_core_generated.json'),'Manager annual history must source regular-season records from generated career core');
+assert(seasonHistoryRenderer.includes('data/fellas-central-career-v1.json'),'Manager annual history must source regular-season records from generated career core');
 assert(!seasonHistoryRenderer.includes('record:x.regular'),'Manager annual history still uses duplicate archival record');
 const seasonGenerator=read('scripts/generate-season-guide.mjs');
 assert(seasonGenerator.includes('data/unified_record_book_2016_2026.json'),'Season guide must be generated from canonical game ledger');
 assert(!seasonGenerator.includes('season_weekly_matchups_2016_2026_v1.json'),'Season guide still depends on duplicate weekly snapshot');
 const weeklyArchivePage=read('seasons/weekly-matchup-archive.html');
-assert(weeklyArchivePage.includes("fetch('../data/unified_record_book_2016_2026.json')"),'Weekly season archive must load canonical ledger');
+assert(weeklyArchivePage.includes("fetch('../data/fellas-central-matchups-v1.json')"),'Weekly season archive must load canonical ledger');
 assert(!weeklyArchivePage.includes('season_weekly_matchups_2016_2026_v1.json'),'Weekly season archive still loads duplicate matchup snapshot');
 assert(weeklyArchivePage.includes('const rows=new Map()'),'Weekly season standings must be reconstructed from canonical matchups');
 const legacyResumeRenderer=read('assets/legacy-resume.js');
-assert(legacyResumeRenderer.includes('data/career_core_generated.json'),'Legacy resume must use generated career WLT');
+assert(bound(legacyResumeRenderer,'careerCore','fellas-central-career-v1.json'),'Legacy resume must use generated career WLT');
 assert(!legacyResumeRenderer.includes('esc(d.record)'),'Legacy resume still displays stale stored WLT');
-assert(legacyResumeRenderer.includes("fetch('../../data/season_guide.json')"),'Legacy résumé best season must read canonical season guide');
+assert(bound(legacyResumeRenderer,'seasonGuide','fellas-central-season-guide-v1.json'),'Legacy résumé best season must read canonical season guide');
 assert(legacyResumeRenderer.includes('s.year<=2025'),'Legacy résumé must exclude ongoing season from best-season selection');
 assert(legacyResumeRenderer.includes("manager==='Tom'?'Thommy':manager"),'Legacy résumé must normalize Thommy identity');
 assert(!legacyResumeRenderer.includes('d.bestRecordedRegularSeason'),'Legacy résumé must not display hardcoded best-season snapshot');
@@ -205,30 +207,30 @@ for(const legacyName of Object.keys(legacyResumes)){
 }
 
 const archiveBrowser=read('managers/record-books.html');
-assert(archiveBrowser.includes("fetch('../data/career_core_generated.json')"),'Archive manager browser must fetch canonical career records');
+assert(archiveBrowser.includes("fetch('../data/fellas-central-career-v1.json')"),'Archive manager browser must fetch canonical career records');
 assert(archiveBrowser.includes('Object.entries(c.h2h)'),'Archive manager browser head-to-head must be canonical');
 assert(archiveBrowser.includes('Object.entries(c.annual)'),'Archive manager browser annual records must be canonical');
 assert(!archiveBrowser.includes('m.regular.w+')&&!archiveBrowser.includes('m.headToHead.map(')&&!archiveBrowser.includes('m.annual.map('),'Archive manager browser still renders duplicate WLT');
 const historicalRenderer=read('assets/manager-historical-records.js');
-assert(historicalRenderer.includes('data/career_core_generated.json'),'Historical manager panel must fetch canonical career core');
+assert(historicalRenderer.includes('data/fellas-central-career-v1.json'),'Historical manager panel must fetch canonical career core');
 assert(historicalRenderer.includes('Object.entries(canonical.annual)'),'Historical manager annual table must use canonical seasons');
 assert(historicalRenderer.includes('Object.entries(canonical.h2h)'),'Historical manager rivalries must use canonical head-to-head');
 assert(!historicalRenderer.includes('m.regular.w+')&&!historicalRenderer.includes('m.annual.map(')&&!historicalRenderer.includes('m.headToHead.map('),'Historical manager panel still renders duplicate WLT');
 const weeklyRenderer=read('assets/manager-weekly-game-log.js');
-assert(weeklyRenderer.includes('data/unified_record_book_2016_2026.json'),'Weekly log must use unified ledger');
-assert(weeklyRenderer.includes('data/career_core_generated.json'),'Weekly log must use generated annual WLT');
+assert(bound(weeklyRenderer,'matchups','fellas-central-matchups-v1.json'),'Weekly log must use unified ledger');
+assert(bound(weeklyRenderer,'careerCore','fellas-central-career-v1.json'),'Weekly log must use generated annual WLT');
 assert(!weeklyRenderer.includes('season_weekly_matchups_2016_2026_v1.json'),'Weekly log still reads duplicate season snapshot');
 
 assert(!weeklyRenderer.includes("&quot;':'&quot;"),'Weekly log contains invalid quote escaping syntax');
 const resumeRenderer=read('assets/manager-rivalry-resume.js');
-assert(resumeRenderer.includes('data/unified_record_book_2016_2026.json'),'Manager rivalry resumes must load canonical ledger');
+assert(resumeRenderer.includes('data/fellas-central-matchups-v1.json'),'Manager rivalry resumes must load canonical ledger');
 assert(!resumeRenderer.includes('manager_rivalry_resumes_v1.json'),'Manager rivalry resumes still load legacy snapshots');
 const analyticsRenderer=read('assets/manager-rivalry-analytics.js');
-assert(analyticsRenderer.includes('data/unified_record_book_2016_2026.json'),'Manager rivalry analytics must load canonical ledger');
+assert(bound(analyticsRenderer,'matchups','fellas-central-matchups-v1.json'),'Manager rivalry analytics must load canonical ledger');
 assert(!analyticsRenderer.includes('manager_rivalry_analytics_v1.json'),'Manager rivalry analytics still load legacy snapshot');
 assert(!analyticsRenderer.includes('Week 6'),'Manager rivalry analytics retains stale coverage');
 const rivalryRenderer=read('assets/rivalry-archive-v3.js');
-assert(rivalryRenderer.includes("data/unified_record_book_2016_2026.json"),'Rivalry cards and pair pages must load game ledger');
+assert(bound(rivalryRenderer,'matchups','fellas-central-matchups-v1.json'),'Rivalry cards and pair pages must load game ledger');
 assert(!rivalryRenderer.includes("data/all_rivalry_matchups_v3.json"),'Rivalry renderer still uses legacy archive');
 assert(!rivalryRenderer.includes('2026 Weeks 1–6'),'Rivalry renderer uses outdated Week 6 coverage');
 for(const path of ['rivalries/stilly-vs-tony.html','rivalries/stilly-vs-tony/index.html','analytics/rivalries.html']){
@@ -265,13 +267,13 @@ for(const entry of legacyModel.managers){
 }
 const recordsPage=read('analytics/records.html');
 const recordsArchive=read('analytics/records-archive.html');
-assert(recordsArchive.includes("fetch('../data/career_core_generated.json')"),'Archived Records career table must read generated core');
-assert(recordsArchive.includes('R.career_records=[];'),'Archived Records must withhold stale career fallbacks until canonical fetch succeeds');
+assert(bound(recordsArchive,'careerRecords','fellas-central-career-v1.json'),'Archived Records career table must read generated core');
+assert(!recordsArchive.includes('id="records-data"')&&recordsArchive.includes('rankings withheld'),'Archived Records must withhold stale career fallbacks until canonical fetch succeeds');
 assert(!recordsArchive.includes('showing saved fallback values'),'Archived Records must not misrepresent stale fallback data');
 assert(!recordsArchive.includes("fetch('../data/manager_record_books_2016_2026.json')"),'Archived Records still fetches duplicated career source');
 const warRoom=read('analytics/rivalry-war-room.html');
-assert(recordsPage.includes("fetch('../data/career_core_generated.json')"),'Primary career board must use generated records');
-assert(recordsPage.includes("fetch('../data/unified_record_book_2016_2026.json')"),'Records board weekly extremes must use canonical ledger');
+assert(bound(recordsPage,'careerRecords','fellas-central-career-v1.json'),'Primary career board must use generated records');
+assert(bound(recordsPage,'matchups','fellas-central-matchups-v1.json'),'Records board weekly extremes must use canonical ledger');
 assert(!recordsPage.includes("fetch('../data/season_weekly_matchups_2016_2026_v1.json')"),'Records board still fetches duplicated weekly archive');
 assert(/fetch\(['"]\.\.\/data\/unified_record_book_2016_2026\.json['"](?:\s*,|\s*\))/.test(warRoom),'Rivalry war room must use canonical game ledger (optional fetch cache settings allowed)');
 assert(!warRoom.includes("fetch('../data/all_rivalry_matchups_v3.json')"),'Rivalry war room still fetches legacy archive');

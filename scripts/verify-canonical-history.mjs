@@ -1,4 +1,7 @@
 import fs from 'node:fs';
+import {buildPrimaryRecordBook} from '../assets/primary-record-book-data.mjs';
+import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
+import {buildRecordsArchive} from '../assets/records-archive-data.mjs';
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p));
 const canonical=json('data/manager_record_books_2016_2026.json').managers;
 const generated=json('data/career_core_generated.json').managers;
@@ -30,13 +33,43 @@ for(const [slug,id] of Object.entries(ids)){
  for(const a of m.annual){const s=annual.find(x=>x.year===a.year);check(!!s&&s.w===a.w&&s.l===a.l&&s.t===a.t,id+' '+a.year+' annual record drift')}
 }
 const extract=p=>{const match=read(p).match(/<script id="(?:records-data|book-data)" type="application\/json">([\s\S]*?)<\/script>/);return match?JSON.parse(match[1]):null};
-for(const p of ['analytics/records.html','analytics/records-archive.html']){
- const d=extract(p);check(!!d,p+' missing embedded fallback');
- for(const id of Object.values(ids)){
-  const m=canonical.find(x=>x.manager===id);
-  const x=(d?.career||d?.career_records||[]).find(x=>x.manager===name(id));
-  check(!!x&&x.w===m.regular.w&&x.l===m.regular.l,p+' has stale career record for '+id);
- }
+check(!extract('analytics/records.html'),'Primary Record Book must not embed independent statistics');
+const centralLedger=json('data/fellas-central-matchups-v1.json');
+const centralCareer=json('data/fellas-central-career-v1.json');
+const centralGuide=json('data/fellas-central-season-guide-v1.json');
+const archive=buildRecordsArchive(centralLedger,centralCareer,centralGuide);
+const primary=buildPrimaryRecordBook(centralLedger,centralCareer,centralGuide,json('data/v9_draft_engine.json'),verifyMuseumProjection(json('data/trade_museum_stage66.json')),json('data/fellas-central-playoffs-v1.json'));
+// Reconcile the existing verified Week 14 stage-correction preview, not a
+// manually adjusted career record. The original archive remains frozen evidence.
+const stageAudit=json('data/week14_2020_2021_career_record_impact_v1.json');
+const legacyLedger=json('data/unified_record_book_2016_2026.json');
+const corrected=legacyLedger.games.filter(g=>g.stage==='regular'&&[2020,2021].includes(g.year)&&g.week===14);
+check(corrected.length===stageAudit.summary.gamesToReclassify,'Week 14 correction scope drift');
+const centralById=new Map(centralLedger.games.map(g=>[g.id,g]));
+for(const g of corrected){
+ const key=[g.year,g.week,...[g.home,g.away].sort()].join(':');
+ const row=centralById.get(key);
+ check(!!row&&row.stage!=='regular'&&row.home===g.home&&row.away===g.away&&row.homeScore===g.homeScore&&row.awayScore===g.awayScore,'Week 14 matchup correction lost source evidence '+key);
+}
+check(centralCareer.regularSeasonGames===legacyLedger.games.filter(g=>g.stage==='regular').length-corrected.length,'Regular-season count correction mismatch');
+for(const old of canonical){
+ const id=old.manager,row=primary.career.find(m=>m.manager===id);
+ const own=corrected.filter(g=>g.home===id||g.away===id);
+ const delta={games:own.length,w:0,l:0,t:0};
+ for(const g of own){const p=g.home===id?g.homeScore:g.awayScore,a=g.home===id?g.awayScore:g.homeScore;delta[p>a?'w':p<a?'l':'t']++;}
+ const preview=stageAudit.managerCareers.find(m=>m.manager===id);
+ check(!!preview&&['w','l','t','games'].every(k=>delta[k]===preview.removedStats[k]),id+' verified stage preview drift');
+ check(!!row&&['w','l','t','games'].every(k=>row[k]===old.regular[k]-delta[k]),id+' corrected primary career drift');
+}
+check(!extract('analytics/records-archive.html'),'Records Archive must not embed independent statistics');
+for(const id of Object.values(ids)){
+ const m=centralCareer.core.managers[id],x=archive.career_records.find(r=>r.manager===id);
+ check(!!m&&!!x&&['w','l','t'].every(k=>x[k]===m[k]),id+' central archive career drift');
+}
+const brackets=json('data/playoff_explorer_verified_2016_2025_v1.json');
+for(const season of brackets.seasons){
+ const final=season.matches.filter(m=>m.round==='final');
+ check(final.length===1&&archive.championships.find(c=>c.year===season.year)?.manager===final[0].winner,'Central archive championship drift '+season.year);
 }
 const matchups=json('data/unified_record_book_2016_2026.json').games;
 const games=seasons.seasonYears.reduce((sum,y)=>sum+seasons.bySeason[y].games.length,0);

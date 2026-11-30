@@ -1,0 +1,207 @@
+{
+  "status": "CORRECTED_STRICT_LATER_RESEARCH_NOT_CERTIFIED",
+  "sources": {
+    "data/trade_receipts_locked_2020_2026_v1.json": "8dde32f00327e5fa2930d0da4a4b33b57020fd6d",
+    "data-integrity/trade-grading-v2/2020-2022-original-ownership-windows.json": "5c3c967155409e87d48579a0c4eb9a52a97432e2",
+    "data/player_starts_2020.json": "785d8693643cec1f8dae02c48bca80448c434f44",
+    "data-integrity/trade-grading-v2/2020-2022-calibration-snapshot.json": "a315b4a3fe633d522f2c01b01cbc9f547264e533"
+  },
+  "trade": "614849640176623616",
+  "commissionerPolicy": {
+    "pureFaabOnlyTransfers": "JOKE_TRANSFER_EXCLUDE_FROM_TRADE_COUNTS_GRADES_RECORDS_AND_MUSEUM",
+    "retainRawArchive": true,
+    "playerForFaab": "IN_SCOPE"
+  },
+  "sides": [
+    {
+      "manager": "Evans",
+      "assets": [
+        {
+          "id": "5052",
+          "name": "Ronald Jones",
+          "firstExit": null,
+          "events": []
+        },
+        {
+          "id": "5347",
+          "name": "Nyheim Miller-Hines",
+          "firstExit": {
+            "type": "exit",
+            "id": "632243143634399232",
+            "date": "2020-11-11",
+            "timestamp": 1605101021253,
+            "week": 10
+          },
+          "events": [
+            {
+              "type": "exit",
+              "id": "632243143634399232",
+              "date": "2020-11-11",
+              "timestamp": 1605101021253,
+              "week": 10
+            }
+          ]
+        }
+      ],
+      "strictLaterStarts": [
+        {
+          "week": 6,
+          "id": "5052",
+          "name": "Ronald Jones",
+          "points": 25.1,
+          "baseline": 8.2,
+          "utility": 16.9
+        },
+        {
+          "week": 7,
+          "id": "5052",
+          "name": "Ronald Jones",
+          "points": 10.1,
+          "baseline": 5.6,
+          "utility": 4.5
+        },
+        {
+          "week": 8,
+          "id": "5052",
+          "name": "Ronald Jones",
+          "points": 4.6,
+          "baseline": 6.3,
+          "utility": -1.7
+        },
+        {
+          "week": 10,
+          "id": "5052",
+          "name": "Ronald Jones",
+          "points": 25.3,
+          "baseline": 4.7,
+          "utility": 20.6
+        },
+        {
+          "week": 11,
+          "id": "5052",
+          "name": "Ronald Jones",
+          "points": 2.4,
+          "baseline": 7.6,
+          "utility": -5.2
+        },
+        {
+          "week": 4,
+          "id": "5347",
+          "name": "Nyheim Miller-Hines",
+          "points": 4.7,
+          "baseline": 8.4,
+          "utility": -3.7
+        },
+        {
+          "week": 9,
+          "id": "5347",
+          "name": "Nyheim Miller-Hines",
+          "points": 4.8,
+          "baseline": 3.4,
+          "utility": 1.4
+        }
+      ],
+      "points": 77,
+      "utility": 32.8,
+      "exposure": 16,
+      "prior": {
+        "id": "614849640176623616",
+        "year": 2020,
+        "manager": "Evans",
+        "points": 67.5,
+        "starts": 5,
+        "playerWeeks": 10,
+        "utility": 35.1,
+        "regularSensitive": 0,
+        "regularCases": [],
+        "documentedPlayoffPoints": null,
+        "bracketSensitive": null,
+        "keeperBonus": 0,
+        "assetScore": null,
+        "officialGrade": null,
+        "window": 11,
+        "production": 80.76,
+        "lineup": 87.5,
+        "score": 82.59,
+        "grade": "B-",
+        "assetRange": [
+          78.64,
+          83.9
+        ]
+      }
+    },
+    {
+      "manager": "Stew",
+      "assets": [
+        {
+          "id": "830",
+          "name": "A.J. Green",
+          "firstExit": {
+            "type": "exit",
+            "id": "621850196678103040",
+            "date": "2020-10-14",
+            "timestamp": 1602659144499,
+            "week": 5
+          },
+          "events": [
+            {
+              "type": "exit",
+              "id": "621850196678103040",
+              "date": "2020-10-14",
+              "timestamp": 1602659144499,
+              "week": 5
+            },
+            {
+              "type": "reacquire",
+              "id": "624366327338975232",
+              "date": "2020-10-21",
+              "timestamp": 1603263929154,
+              "week": 6
+            },
+            {
+              "type": "exit",
+              "id": "629696486346670080",
+              "date": "2020-11-04",
+              "timestamp": 1604493850841,
+              "week": 9
+            }
+          ]
+        }
+      ],
+      "strictLaterStarts": [],
+      "points": 0,
+      "utility": 0,
+      "exposure": 1,
+      "prior": {
+        "id": "614849640176623616",
+        "year": 2020,
+        "manager": "Stew",
+        "points": 2.9,
+        "starts": 1,
+        "playerWeeks": 10,
+        "utility": -2.4,
+        "regularSensitive": 0,
+        "regularCases": [],
+        "documentedPlayoffPoints": null,
+        "bracketSensitive": null,
+        "keeperBonus": 0,
+        "assetScore": null,
+        "officialGrade": null,
+        "window": 11,
+        "production": 63.1,
+        "lineup": 66.16,
+        "score": 64.69,
+        "grade": "D",
+        "assetRange": [
+          60.75,
+          66.01
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Regular season through W13 matches existing experimental cutoff; acquisition week and exit week excluded pending kickoff evidence. Week14 appears regular in unified record book; season cutoff requires separate reconciliation.",
+    "A.J. Green Week8 start after reacquisition is not credited to original trade.",
+    "No replacement lineup or final grade certified."
+  ]
+}

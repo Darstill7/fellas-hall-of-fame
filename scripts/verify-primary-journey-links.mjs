@@ -1,3 +1,4 @@
+import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import path from 'node:path';
@@ -26,13 +27,9 @@ for(const {source,nav,skip} of pages){
  assert.equal((content.match(/<h1\b/g)||[]).length,1,'Each page needs one heading: '+source);
 }
 const tradesHtml=readFileSync('analytics/trade-museum.html','utf8');
-const archiveStart='<script id="archive-data" type="application/json">';
-const archiveIndex=tradesHtml.indexOf(archiveStart);
-const archiveEnd=tradesHtml.indexOf('</script>',archiveIndex);
-assert(archiveIndex>=0&&archiveEnd>archiveIndex,'Embedded trade evidence must remain intact');
-const archive=JSON.parse(tradesHtml.slice(archiveIndex+archiveStart.length,archiveEnd));
+const archive=verifyMuseumProjection(JSON.parse(readFileSync('data/trade_museum_stage66.json','utf8')));
 const managers=new Set(archive.flatMap(t=>t.sides.map(s=>s.manager)));
-for(const manager of ['EvansBrandon','Koble'])assert(managers.has(manager),'Historical participant source must be audited: '+manager);
+for(const manager of ['Evans','Koble'])assert(managers.has(manager),'Historical participant source must be audited: '+manager);
 assert(tradesHtml.includes("key==='evansbrandon'?'Evans':name"),'EvansBrandon must resolve to the canonical Evans record book');
 assert(tradesHtml.includes("return '../managers/record-books.html?manager='+encodeURIComponent(historical)"),'Former managers need permanent historical record books');
 assert(tradesHtml.includes('href="${managerPortfolioUrl(s.manager)}"'),'Individual trade cards must use the profile resolver');

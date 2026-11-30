@@ -1,0 +1,526 @@
+{
+  "status": "DATE_TRIAGE_ONLY_NOT_CERTIFIED",
+  "sourceCommit": "736640f85692b64e458662926f821227e7623c41",
+  "sources": {
+    "data/trade_museum_stage66.json": "742755056566510cd4dd988a1eefcd7288d4f4cd",
+    "data-integrity/trade-grading-v2/2020-2022-boundary-baseline-audit.json": "1498e186882bedbed400b3d72493d05c560475cf"
+  },
+  "method": "Join prior boundary candidates by exact transaction ID to archive dates. 2021 NFL opening game September 9; August archive dates precede all Week 1 games. Archive dates are not original completed transaction receipts; no starts restored and no grade assigned. Other candidates require actual player game timing and ownership receipts.",
+  "summary": {
+    "preseason": {
+      "starts": 9,
+      "points": 142.02
+    },
+    "other": {
+      "starts": 26,
+      "points": 318.86
+    },
+    "total": {
+      "starts": 35,
+      "points": 460.88
+    }
+  },
+  "rows": [
+    {
+      "id": "896468742987522048",
+      "year": 2022,
+      "archiveDate": "2022-11-10",
+      "transactionWeek": 10,
+      "cutoff": 14,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Birch",
+          "candidates": [
+            {
+              "week": 10,
+              "id": "1535",
+              "position": "RB",
+              "points": 2.5
+            },
+            {
+              "week": 10,
+              "id": "5284",
+              "position": "RB",
+              "points": 21.3
+            }
+          ],
+          "points": 23.8,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "886267215865982976",
+      "year": 2022,
+      "archiveDate": "2022-10-13",
+      "transactionWeek": 6,
+      "cutoff": 14,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "7528",
+              "position": "RB",
+              "points": 11.9
+            },
+            {
+              "week": 6,
+              "id": "6801",
+              "position": "WR",
+              "points": 7.7
+            }
+          ],
+          "points": 19.6,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Thommy",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "5846",
+              "position": "WR",
+              "points": 4.4
+            },
+            {
+              "week": 6,
+              "id": "7525",
+              "position": "WR",
+              "points": 12.9
+            },
+            {
+              "week": 6,
+              "id": "6786",
+              "position": "WR",
+              "points": 10.2
+            }
+          ],
+          "points": 27.5,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "885980047650119680",
+      "year": 2022,
+      "archiveDate": "2022-10-12",
+      "transactionWeek": 6,
+      "cutoff": 14,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Evans",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "4035",
+              "position": "RB",
+              "points": 15.4
+            },
+            {
+              "week": 6,
+              "id": "6943",
+              "position": "WR",
+              "points": 14.9
+            }
+          ],
+          "points": 30.3,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Tony",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "5859",
+              "position": "WR",
+              "points": 15.2
+            }
+          ],
+          "points": 15.2,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "881580705233195008",
+      "year": 2022,
+      "archiveDate": "2022-09-30",
+      "transactionWeek": 4,
+      "cutoff": 14,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "candidates": [
+            {
+              "week": 4,
+              "id": "3969",
+              "position": "RB",
+              "points": 14.9
+            }
+          ],
+          "points": 14.9,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "875965138744864768",
+      "year": 2022,
+      "archiveDate": "2022-09-15",
+      "transactionWeek": 2,
+      "cutoff": 14,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "candidates": [
+            {
+              "week": 2,
+              "id": "6813",
+              "position": "RB",
+              "points": 6.8
+            }
+          ],
+          "points": 6.8,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Mitch",
+          "candidates": [
+            {
+              "week": 2,
+              "id": "4866",
+              "position": "RB",
+              "points": 10.3
+            },
+            {
+              "week": 2,
+              "id": "1689",
+              "position": "WR",
+              "points": 7.2
+            }
+          ],
+          "points": 17.5,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "759191673220775936",
+      "year": 2021,
+      "archiveDate": "2021-10-27",
+      "transactionWeek": 8,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Tony",
+          "candidates": [
+            {
+              "week": 8,
+              "id": "7553",
+              "position": "TE",
+              "points": 2.3
+            }
+          ],
+          "points": 2.3,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "754024908207583232",
+      "year": 2021,
+      "archiveDate": "2021-10-13",
+      "transactionWeek": 6,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "2309",
+              "position": "WR",
+              "points": 8
+            }
+          ],
+          "points": 8,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Stew",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "6945",
+              "position": "RB",
+              "points": 3.4
+            }
+          ],
+          "points": 3.4,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "754017147822415872",
+      "year": 2021,
+      "archiveDate": "2021-10-13",
+      "transactionWeek": 6,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "4098",
+              "position": "RB",
+              "points": 9.3
+            }
+          ],
+          "points": 9.3,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Tony",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "6786",
+              "position": "WR",
+              "points": 31.6
+            }
+          ],
+          "points": 31.6,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "751504917667168256",
+      "year": 2021,
+      "archiveDate": "2021-10-07",
+      "transactionWeek": 5,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Stover",
+          "candidates": [
+            {
+              "week": 5,
+              "id": "3969",
+              "position": "RB",
+              "points": 19
+            }
+          ],
+          "points": 19,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Kuhl",
+          "candidates": [
+            {
+              "week": 5,
+              "id": "7525",
+              "position": "WR",
+              "points": 11.2
+            }
+          ],
+          "points": 11.2,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "738428315181928448",
+      "year": 2021,
+      "archiveDate": "2021-08-31",
+      "transactionWeek": 1,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": true,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "candidates": [
+            {
+              "week": 1,
+              "id": "3294",
+              "position": "QB",
+              "points": 26.42
+            },
+            {
+              "week": 1,
+              "id": "6945",
+              "position": "RB",
+              "points": 9.3
+            },
+            {
+              "week": 1,
+              "id": "5857",
+              "position": "TE",
+              "points": 9.2
+            }
+          ],
+          "points": 44.92,
+          "disposition": "PRESEASON_DATE_SUPPORTED_CANDIDATE_PENDING_RECEIPT"
+        },
+        {
+          "manager": "Birch",
+          "candidates": [
+            {
+              "week": 1,
+              "id": "4881",
+              "position": "QB",
+              "points": 17
+            },
+            {
+              "week": 1,
+              "id": "5850",
+              "position": "RB",
+              "points": 16.5
+            },
+            {
+              "week": 1,
+              "id": "5012",
+              "position": "TE",
+              "points": 3.5
+            }
+          ],
+          "points": 37,
+          "disposition": "PRESEASON_DATE_SUPPORTED_CANDIDATE_PENDING_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "737360507476066304",
+      "year": 2021,
+      "archiveDate": "2021-08-30",
+      "transactionWeek": 1,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": true,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "candidates": [
+            {
+              "week": 1,
+              "id": "3321",
+              "position": "WR",
+              "points": 32.6
+            }
+          ],
+          "points": 32.6,
+          "disposition": "PRESEASON_DATE_SUPPORTED_CANDIDATE_PENDING_RECEIPT"
+        },
+        {
+          "manager": "Tony",
+          "candidates": [
+            {
+              "week": 1,
+              "id": "6813",
+              "position": "RB",
+              "points": 14.6
+            },
+            {
+              "week": 1,
+              "id": "5859",
+              "position": "WR",
+              "points": 12.9
+            }
+          ],
+          "points": 27.5,
+          "disposition": "PRESEASON_DATE_SUPPORTED_CANDIDATE_PENDING_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "629818920752209920",
+      "year": 2020,
+      "archiveDate": "2020-11-04",
+      "transactionWeek": 9,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Stew",
+          "candidates": [
+            {
+              "week": 9,
+              "id": "3199",
+              "position": "WR",
+              "points": 7.6
+            }
+          ],
+          "points": 7.6,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Stover",
+          "candidates": [
+            {
+              "week": 9,
+              "id": "6820",
+              "position": "RB",
+              "points": 10.9
+            },
+            {
+              "week": 9,
+              "id": "4983",
+              "position": "WR",
+              "points": 2.8
+            }
+          ],
+          "points": 13.7,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    },
+    {
+      "id": "622492390107738112",
+      "year": 2020,
+      "archiveDate": "2020-10-15",
+      "transactionWeek": 6,
+      "cutoff": 13,
+      "preseasonBeforeFirstNFLGame": false,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "4881",
+              "position": "QB",
+              "points": 28.24
+            }
+          ],
+          "points": 28.24,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        },
+        {
+          "manager": "Tony",
+          "candidates": [
+            {
+              "week": 6,
+              "id": "5849",
+              "position": "QB",
+              "points": 28.92
+            }
+          ],
+          "points": 28.92,
+          "disposition": "UNRESOLVED_GAME_TIME_AND_RECEIPT"
+        }
+      ]
+    }
+  ]
+}

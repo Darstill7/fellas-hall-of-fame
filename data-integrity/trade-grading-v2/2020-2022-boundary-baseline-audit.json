@@ -1,0 +1,829 @@
+{
+  "status": "RESEARCH_ONLY_NOT_OWNERSHIP_CERTIFIED",
+  "sources": {
+    "data-integrity/trade-grading-v2/2020-2022-archive-reconciliation.json": "c31eaa1981af4631de33e1409adb07f1b601e1d8",
+    "data/player_starts_2020.json": "785d8693643cec1f8dae02c48bca80448c434f44",
+    "data/player_starts_2021.json": "c0e4adbfd3573759cf67f515639d241cdd837830",
+    "data/player_starts_2022.json": "68a4e60244034c896af7b8dbc13956a0cf90f1e9"
+  },
+  "summary": {
+    "trades": 21,
+    "sides": 40,
+    "boundaryStarts": 35,
+    "boundaryPoints": 460.88,
+    "missingBaseline": 0,
+    "duplicates": [],
+    "singleSided": [
+      "748585137259884544",
+      "629416763662086144"
+    ]
+  },
+  "limitations": [
+    "Boundary candidates are observed starts, not kickoff-certified; not added to strict later totals.",
+    "Starter quartile utility is not replacement value or legal lineup gain.",
+    "Ownership and reacquisition remain unverified; no numerical grade assigned."
+  ],
+  "rows": [
+    {
+      "id": "896468742987522048",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 10,
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 37.7,
+          "starts": 2,
+          "strictLaterUtility": 23.4,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Birch",
+          "points": 33.1,
+          "starts": 6,
+          "strictLaterUtility": -5.9,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 10,
+              "id": "1535",
+              "position": "RB",
+              "points": 2.5
+            },
+            {
+              "week": 10,
+              "id": "5284",
+              "position": "RB",
+              "points": 21.3
+            }
+          ],
+          "boundaryPoints": 23.8,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "886267215865982976",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 219.46,
+          "starts": 18,
+          "strictLaterUtility": 101.86,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "7528",
+              "position": "RB",
+              "points": 11.9
+            },
+            {
+              "week": 6,
+              "id": "6801",
+              "position": "WR",
+              "points": 7.7
+            }
+          ],
+          "boundaryPoints": 19.6,
+          "officialGrade": null
+        },
+        {
+          "manager": "Thommy",
+          "points": 241,
+          "starts": 19,
+          "strictLaterUtility": 121.8,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "5846",
+              "position": "WR",
+              "points": 4.4
+            },
+            {
+              "week": 6,
+              "id": "7525",
+              "position": "WR",
+              "points": 12.9
+            },
+            {
+              "week": 6,
+              "id": "6786",
+              "position": "WR",
+              "points": 10.2
+            }
+          ],
+          "boundaryPoints": 27.5,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "885980047650119680",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 140.9,
+          "starts": 14,
+          "strictLaterUtility": 49.6,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "4035",
+              "position": "RB",
+              "points": 15.4
+            },
+            {
+              "week": 6,
+              "id": "6943",
+              "position": "WR",
+              "points": 14.9
+            }
+          ],
+          "boundaryPoints": 30.3,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "points": 113.7,
+          "starts": 8,
+          "strictLaterUtility": 63.6,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "5859",
+              "position": "WR",
+              "points": 15.2
+            }
+          ],
+          "boundaryPoints": 15.2,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "881580705233195008",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 4,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 85.7,
+          "starts": 6,
+          "strictLaterUtility": 46.5,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 4,
+              "id": "3969",
+              "position": "RB",
+              "points": 14.9
+            }
+          ],
+          "boundaryPoints": 14.9,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "points": 21.4,
+          "starts": 1,
+          "strictLaterUtility": 15.8,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "880505837758652416",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 184.4,
+          "starts": 15,
+          "strictLaterUtility": 93.1,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stew",
+          "points": 216.46,
+          "starts": 11,
+          "strictLaterUtility": 150.16,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "875965138744864768",
+      "year": 2022,
+      "cutoff": 14,
+      "transactionWeek": 2,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 99.3,
+          "starts": 8,
+          "strictLaterUtility": 42.4,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 2,
+              "id": "6813",
+              "position": "RB",
+              "points": 6.8
+            }
+          ],
+          "boundaryPoints": 6.8,
+          "officialGrade": null
+        },
+        {
+          "manager": "Mitch",
+          "points": 239,
+          "starts": 18,
+          "strictLaterUtility": 123.7,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 2,
+              "id": "4866",
+              "position": "RB",
+              "points": 10.3
+            },
+            {
+              "week": 2,
+              "id": "1689",
+              "position": "WR",
+              "points": 7.2
+            }
+          ],
+          "boundaryPoints": 17.5,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "759191673220775936",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 8,
+      "sides": [
+        {
+          "manager": "Tony",
+          "points": 30.5,
+          "starts": 5,
+          "strictLaterUtility": 5.3,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 8,
+              "id": "7553",
+              "position": "TE",
+              "points": 2.3
+            }
+          ],
+          "boundaryPoints": 2.3,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "points": 62.8,
+          "starts": 4,
+          "strictLaterUtility": 44.5,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "754024908207583232",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 39.1,
+          "starts": 4,
+          "strictLaterUtility": 20.4,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "2309",
+              "position": "WR",
+              "points": 8
+            }
+          ],
+          "boundaryPoints": 8,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stew",
+          "points": 59.7,
+          "starts": 5,
+          "strictLaterUtility": 24.1,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "6945",
+              "position": "RB",
+              "points": 3.4
+            }
+          ],
+          "boundaryPoints": 3.4,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "754017147822415872",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 0,
+          "starts": 0,
+          "strictLaterUtility": 0,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "4098",
+              "position": "RB",
+              "points": 9.3
+            }
+          ],
+          "boundaryPoints": 9.3,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "points": 61.7,
+          "starts": 5,
+          "strictLaterUtility": 38.6,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "6786",
+              "position": "WR",
+              "points": 31.6
+            }
+          ],
+          "boundaryPoints": 31.6,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "751504917667168256",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 5,
+      "sides": [
+        {
+          "manager": "Stover",
+          "points": 132.4,
+          "starts": 7,
+          "strictLaterUtility": 81.9,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 5,
+              "id": "3969",
+              "position": "RB",
+              "points": 19
+            }
+          ],
+          "boundaryPoints": 19,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "points": 46.1,
+          "starts": 6,
+          "strictLaterUtility": 15.6,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 5,
+              "id": "7525",
+              "position": "WR",
+              "points": 11.2
+            }
+          ],
+          "boundaryPoints": 11.2,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "751165345997402112",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 4,
+      "sides": [
+        {
+          "manager": "Koble",
+          "points": 119.9,
+          "starts": 12,
+          "strictLaterUtility": 29.3,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "points": 149.3,
+          "starts": 7,
+          "strictLaterUtility": 100.3,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "748585137259884544",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 30.2,
+          "starts": 2,
+          "strictLaterUtility": 16.7,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "748312121284149248",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 296.76,
+          "starts": 17,
+          "strictLaterUtility": 142.98,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "points": 161.16,
+          "starts": 10,
+          "strictLaterUtility": 35.58,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "746234454665732096",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 2,
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 72.7,
+          "starts": 6,
+          "strictLaterUtility": 24,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Kuhl",
+          "points": 49.1,
+          "starts": 5,
+          "strictLaterUtility": 5,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "738428315181928448",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 1,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 314.78,
+          "starts": 23,
+          "strictLaterUtility": 109.4,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 1,
+              "id": "3294",
+              "position": "QB",
+              "points": 26.42
+            },
+            {
+              "week": 1,
+              "id": "6945",
+              "position": "RB",
+              "points": 9.3
+            },
+            {
+              "week": 1,
+              "id": "5857",
+              "position": "TE",
+              "points": 9.2
+            }
+          ],
+          "boundaryPoints": 44.92,
+          "officialGrade": null
+        },
+        {
+          "manager": "Birch",
+          "points": 470,
+          "starts": 29,
+          "strictLaterUtility": 212.48,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 1,
+              "id": "4881",
+              "position": "QB",
+              "points": 17
+            },
+            {
+              "week": 1,
+              "id": "5850",
+              "position": "RB",
+              "points": 16.5
+            },
+            {
+              "week": 1,
+              "id": "5012",
+              "position": "TE",
+              "points": 3.5
+            }
+          ],
+          "boundaryPoints": 37,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "737360507476066304",
+      "year": 2021,
+      "cutoff": 13,
+      "transactionWeek": 1,
+      "sides": [
+        {
+          "manager": "Thommy",
+          "points": 252.9,
+          "starts": 18,
+          "strictLaterUtility": 149.8,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 1,
+              "id": "3321",
+              "position": "WR",
+              "points": 32.6
+            }
+          ],
+          "boundaryPoints": 32.6,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "points": 378.7,
+          "starts": 23,
+          "strictLaterUtility": 231.3,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 1,
+              "id": "6813",
+              "position": "RB",
+              "points": 14.6
+            },
+            {
+              "week": 1,
+              "id": "5859",
+              "position": "WR",
+              "points": 12.9
+            }
+          ],
+          "boundaryPoints": 27.5,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "629818920752209920",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 9,
+      "sides": [
+        {
+          "manager": "Stew",
+          "points": 40.7,
+          "starts": 4,
+          "strictLaterUtility": 16.8,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 9,
+              "id": "3199",
+              "position": "WR",
+              "points": 7.6
+            }
+          ],
+          "boundaryPoints": 7.6,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stover",
+          "points": 69.6,
+          "starts": 6,
+          "strictLaterUtility": 36.2,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 9,
+              "id": "6820",
+              "position": "RB",
+              "points": 10.9
+            },
+            {
+              "week": 9,
+              "id": "4983",
+              "position": "WR",
+              "points": 2.8
+            }
+          ],
+          "boundaryPoints": 13.7,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "629416763662086144",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 8,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 0,
+          "starts": 0,
+          "strictLaterUtility": 0,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "622492390107738112",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 6,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 140.2,
+          "starts": 9,
+          "strictLaterUtility": 39.8,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "4881",
+              "position": "QB",
+              "points": 28.24
+            }
+          ],
+          "boundaryPoints": 28.24,
+          "officialGrade": null
+        },
+        {
+          "manager": "Tony",
+          "points": 146.5,
+          "starts": 6,
+          "strictLaterUtility": 56.76,
+          "missingBaseline": [],
+          "boundaryCandidates": [
+            {
+              "week": 6,
+              "id": "5849",
+              "position": "QB",
+              "points": 28.92
+            }
+          ],
+          "boundaryPoints": 28.92,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "616864423201554432",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Stilly",
+          "points": 204.96,
+          "starts": 15,
+          "strictLaterUtility": 135.36,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Thommy",
+          "points": 177.8,
+          "starts": 15,
+          "strictLaterUtility": 100.9,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    },
+    {
+      "id": "614849640176623616",
+      "year": 2020,
+      "cutoff": 13,
+      "transactionWeek": 3,
+      "sides": [
+        {
+          "manager": "Evans",
+          "points": 67.5,
+          "starts": 5,
+          "strictLaterUtility": 35.1,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        },
+        {
+          "manager": "Stew",
+          "points": 2.9,
+          "starts": 1,
+          "strictLaterUtility": -2.4,
+          "missingBaseline": [],
+          "boundaryCandidates": [],
+          "boundaryPoints": 0,
+          "officialGrade": null
+        }
+      ]
+    }
+  ]
+}

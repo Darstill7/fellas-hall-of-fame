@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {mountRecordShare} from './record-share-v51.mjs';
 import {auditPlacementStatistics} from './placement-statistics.mjs';
 import {auditAllEraFinishes} from './all-era-final-placements.mjs';
@@ -136,17 +137,7 @@ export async function mountRecordOwnership(){
  const picker=document.getElementById('manager');
  if(!root||!picker)return;
  try{
-  const responses=await Promise.all([
-   fetch('../data/manager_record_books_2016_2026.json'),
-   fetch('../data/season_guide.json'),
-   fetch('../data/verified_espn_playoff_brackets_2016_2019.json'),
-   fetch('../data/verified_sleeper_playoff_brackets_2020_2025.json'),
-   fetch('../data/fellas_final_placements_2020_2025.json'),
-   fetch('../data/sleeper_postseason_placement_receipts_2020_2025.json'),
-   fetch('../data/fellas_final_placements_2016_2025_verified.json')
-  ]);
-  if(responses.some(r=>!r.ok))throw Error('Data unavailable');
-  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(responses.map(r=>r.json()));
+  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(["careerRecords","seasonGuide","espnBrackets","sleeperBrackets","sleeperPlacements","placementReceipts","finalPlacements"].map(loadLeagueData));
   const postseason={espn,sleeper,placements,placementReceipts,allEra};
   const draw=()=>{
    const manager=picker.value;

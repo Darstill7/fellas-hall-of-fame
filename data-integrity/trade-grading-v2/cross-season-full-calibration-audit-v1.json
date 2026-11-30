@@ -1,0 +1,119 @@
+{
+  "status": "CROSS_SEASON_RESCAN_RESEARCH_ONLY",
+  "sources": {
+    "2020-2022-calibration-snapshot": "a315b4a3fe633d522f2c01b01cbc9f547264e533",
+    "2023-calibration-snapshot": "dec6b774840a2ee98d8d970a8d50266fd4807053",
+    "2024-calibration-snapshot": "e5c02c11ea5da79f45c8335f009ba674ca249c1c",
+    "2025-calibration-snapshot": "d83a5693b6c41531454de829a6937957882aa055",
+    "2026-calibration-snapshot": "d1a8316798e04bc770ed90c9273f18b2c1005d2b",
+    "faab-only-calibration-snapshot": "249ae264c6af2425a32b44e8cbddb57090bb1d41"
+  },
+  "coverage": {
+    "trades": 58,
+    "conventionalSides": 114,
+    "faabScenarioSides": 4,
+    "officialGrades": 0
+  },
+  "season": [
+    {
+      "year": 2020,
+      "trades": 4,
+      "sides": 8,
+      "mean": 80.71,
+      "min": 64.69,
+      "max": 87.51,
+      "assetGradeSensitive": 8,
+      "keeperBonusSides": 0,
+      "zeroStarts": 0
+    },
+    {
+      "year": 2021,
+      "trades": 9,
+      "sides": 18,
+      "mean": 80.88,
+      "min": 63.48,
+      "max": 96.34,
+      "assetGradeSensitive": 18,
+      "keeperBonusSides": 0,
+      "zeroStarts": 1
+    },
+    {
+      "year": 2022,
+      "trades": 6,
+      "sides": 12,
+      "mean": 82.79,
+      "min": 66.21,
+      "max": 92.08,
+      "assetGradeSensitive": 12,
+      "keeperBonusSides": 0,
+      "zeroStarts": 0
+    },
+    {
+      "year": 2023,
+      "trades": 8,
+      "sides": 17,
+      "mean": 81,
+      "min": 61.97,
+      "max": 96.57,
+      "assetGradeSensitive": 17,
+      "keeperBonusSides": 0,
+      "zeroStarts": 0
+    },
+    {
+      "year": 2024,
+      "trades": 8,
+      "sides": 16,
+      "mean": 80.21,
+      "min": 65.68,
+      "max": 93.8,
+      "assetGradeSensitive": 16,
+      "keeperBonusSides": 0,
+      "zeroStarts": 0
+    },
+    {
+      "year": 2025,
+      "trades": 8,
+      "sides": 17,
+      "mean": 79.84,
+      "min": 64.51,
+      "max": 95.28,
+      "assetGradeSensitive": 17,
+      "keeperBonusSides": 4,
+      "zeroStarts": 0
+    },
+    {
+      "year": 2026,
+      "trades": 13,
+      "sides": 26,
+      "mean": 77.2,
+      "min": 49.2,
+      "max": 96.32,
+      "assetGradeSensitive": 24,
+      "keeperBonusSides": 0,
+      "zeroStarts": 4
+    }
+  ],
+  "arithmeticAnomalies": [],
+  "knownNonComparableAssumptions": [
+    "2020–22 strict-later excludes 35 boundary starts; 2023–26 uses observed transaction-week starts in exposure. Do not combine ranks without harmonizing eligibility and exposure.",
+    "2025 bonus attribution needs confirmed draft-year and ownership audit; not all historical keepers treated identically.",
+    "2026 provisional through W11, unequal short windows. 2026 final outcome unavailable.",
+    "FAAB-only scenarios use assumed cash-equivalent utility and neutral lineup, not comparable point grades. No verified asset valuation on conventional rows.",
+    "No legal alternate lineup or causal win certification. Historical package directions not fully source verified."
+  ],
+  "faab": [
+    {
+      "id": "748585137259884544",
+      "player": "AJ Dillon",
+      "scenarioCount": 8,
+      "officialGrade": null
+    },
+    {
+      "id": "629416763662086144",
+      "player": "George Kittle",
+      "scenarioCount": 8,
+      "officialGrade": null
+    }
+  ],
+  "rankingAuthorized": false
+}

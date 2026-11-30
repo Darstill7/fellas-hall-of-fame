@@ -36,10 +36,14 @@ try{
  // 1. Homepage: real discovery path through the manager directory.
  await go('');
  if(await page.locator('#my-manager').count()){
-  await page.locator('.standing:not(.head)').first().waitFor();
+  // League HQ intentionally hides standings on its default overview tab.
+  await page.locator('.fellas-app-nav a[data-app-tab="league"]').click();
+  await page.locator('.standing:not(.head)').first().waitFor({state:'visible'});
   assert.equal(await page.locator('.standing:not(.head)').count(),10,'Production standings missing managers');
   assert.equal(await page.locator('#my-manager option').count(),11,'Production franchise selection incomplete');
   assert.equal(await page.locator('.fellas-app-nav a').count(),5,'Production primary navigation incomplete');
+  await page.locator('.fellas-app-nav a[data-app-tab="team"]').click();
+  await page.locator('#my-manager').waitFor({state:'visible'});
   assert(await page.locator('#my-manager').evaluate(e=>e.getBoundingClientRect().top<innerHeight*.9),'Franchise selection buried below first screen');
   await page.locator('.fellas-app-nav a[data-app-tab="more"]').click();
   await page.locator('#more .archive summary').click();

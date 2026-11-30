@@ -1,0 +1,991 @@
+{
+  "year": 2024,
+  "leagueId": "1134248931308802048",
+  "observedOn": "2026-11-29",
+  "source": "Sleeper archived completed trade receipts via Flaim; provider week selector",
+  "coverage": [
+    {
+      "week": 1,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 2,
+      "success": true,
+      "count": 2
+    },
+    {
+      "week": 3,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 4,
+      "success": true,
+      "count": 2
+    },
+    {
+      "week": 5,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 6,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 7,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 8,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 9,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 10,
+      "success": true,
+      "count": 1
+    },
+    {
+      "week": 11,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 12,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 13,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 14,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 15,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 16,
+      "success": true,
+      "count": 0
+    },
+    {
+      "week": 17,
+      "success": true,
+      "count": 0
+    }
+  ],
+  "managerMap": {
+    "1": "Stilly",
+    "2": "JMid",
+    "3": "Thommy",
+    "4": "Stew",
+    "5": "Scott",
+    "6": "Mitch",
+    "7": "Tony",
+    "8": "Stover",
+    "9": "Kuhl",
+    "10": "Birch"
+  },
+  "rows": [
+    {
+      "transaction_id": "1139340571111256064",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1726003333548,
+      "date": "2024-09-10",
+      "week": 1,
+      "team_ids": [
+        "3",
+        "9"
+      ],
+      "players_added": [
+        {
+          "id": "6806",
+          "name": "J.K. Dobbins",
+          "position": "RB",
+          "team": "DEN"
+        },
+        {
+          "id": "9502",
+          "name": "Tank Dell",
+          "position": "WR",
+          "team": "HOU"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "6806",
+          "name": "J.K. Dobbins",
+          "position": "RB",
+          "team": "DEN"
+        },
+        {
+          "id": "9502",
+          "name": "Tank Dell",
+          "position": "WR",
+          "team": "HOU"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "9502",
+              "name": "Tank Dell",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins",
+              "position": "RB",
+              "team": "DEN"
+            }
+          ]
+        },
+        {
+          "team_id": "9",
+          "acquired": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins",
+              "position": "RB",
+              "team": "DEN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "9502",
+              "name": "Tank Dell",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Green Bowl Packers",
+        "Just Dobbin(s) & weavin’"
+      ]
+    },
+    {
+      "transaction_id": "1141777905656143872",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1726584648761,
+      "date": "2024-09-17",
+      "week": 2,
+      "team_ids": [
+        "2",
+        "4"
+      ],
+      "players_added": [
+        {
+          "id": "4981",
+          "name": "Calvin Ridley",
+          "position": "WR",
+          "team": "TEN"
+        },
+        {
+          "id": "8138",
+          "name": "James Cook III",
+          "position": "RB",
+          "team": "BUF"
+        },
+        {
+          "id": "8150",
+          "name": "Kyren Williams",
+          "position": "RB",
+          "team": "LAR"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "4981",
+          "name": "Calvin Ridley",
+          "position": "WR",
+          "team": "TEN"
+        },
+        {
+          "id": "8138",
+          "name": "James Cook III",
+          "position": "RB",
+          "team": "BUF"
+        },
+        {
+          "id": "8150",
+          "name": "Kyren Williams",
+          "position": "RB",
+          "team": "LAR"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "2",
+          "acquired": [
+            {
+              "id": "4981",
+              "name": "Calvin Ridley",
+              "position": "WR",
+              "team": "TEN"
+            },
+            {
+              "id": "8150",
+              "name": "Kyren Williams",
+              "position": "RB",
+              "team": "LAR"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "8138",
+              "name": "James Cook III",
+              "position": "RB",
+              "team": "BUF"
+            }
+          ]
+        },
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "8138",
+              "name": "James Cook III",
+              "position": "RB",
+              "team": "BUF"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4981",
+              "name": "Calvin Ridley",
+              "position": "WR",
+              "team": "TEN"
+            },
+            {
+              "id": "8150",
+              "name": "Kyren Williams",
+              "position": "RB",
+              "team": "LAR"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Chasin Burrows",
+        "First Down Syndrome"
+      ]
+    },
+    {
+      "transaction_id": "1140082401968836608",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1726179384394,
+      "date": "2024-09-12",
+      "week": 2,
+      "team_ids": [
+        "4",
+        "8"
+      ],
+      "players_added": [
+        {
+          "id": "2133",
+          "name": "Davante Adams",
+          "position": "WR",
+          "team": "LAR"
+        },
+        {
+          "id": "11632",
+          "name": "Malik Nabers",
+          "position": "WR",
+          "team": "NYG"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2133",
+          "name": "Davante Adams",
+          "position": "WR",
+          "team": "LAR"
+        },
+        {
+          "id": "11632",
+          "name": "Malik Nabers",
+          "position": "WR",
+          "team": "NYG"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "11632",
+              "name": "Malik Nabers",
+              "position": "WR",
+              "team": "NYG"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2133",
+              "name": "Davante Adams",
+              "position": "WR",
+              "team": "LAR"
+            }
+          ]
+        },
+        {
+          "team_id": "8",
+          "acquired": [
+            {
+              "id": "2133",
+              "name": "Davante Adams",
+              "position": "WR",
+              "team": "LAR"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "11632",
+              "name": "Malik Nabers",
+              "position": "WR",
+              "team": "NYG"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "First Down Syndrome",
+        "Gurt"
+      ]
+    },
+    {
+      "transaction_id": "1144362000575840256",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1727221199690,
+      "date": "2024-09-24",
+      "week": 3,
+      "team_ids": [
+        "1",
+        "3"
+      ],
+      "players_added": [
+        {
+          "id": "4034",
+          "name": "Christian McCaffrey",
+          "position": "RB",
+          "team": "SF"
+        },
+        {
+          "id": "5927",
+          "name": "Terry McLaurin",
+          "position": "WR",
+          "team": "WAS"
+        },
+        {
+          "id": "5937",
+          "name": "Diontae Johnson",
+          "position": "WR"
+        },
+        {
+          "id": "6801",
+          "name": "Tee Higgins",
+          "position": "WR",
+          "team": "CIN"
+        },
+        {
+          "id": "9226",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "team": "MIA"
+        },
+        {
+          "id": "9502",
+          "name": "Tank Dell",
+          "position": "WR",
+          "team": "HOU"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "4034",
+          "name": "Christian McCaffrey",
+          "position": "RB",
+          "team": "SF"
+        },
+        {
+          "id": "5927",
+          "name": "Terry McLaurin",
+          "position": "WR",
+          "team": "WAS"
+        },
+        {
+          "id": "5937",
+          "name": "Diontae Johnson",
+          "position": "WR"
+        },
+        {
+          "id": "6801",
+          "name": "Tee Higgins",
+          "position": "WR",
+          "team": "CIN"
+        },
+        {
+          "id": "9226",
+          "name": "De'Von Achane",
+          "position": "RB",
+          "team": "MIA"
+        },
+        {
+          "id": "9502",
+          "name": "Tank Dell",
+          "position": "WR",
+          "team": "HOU"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "1",
+          "acquired": [
+            {
+              "id": "5927",
+              "name": "Terry McLaurin",
+              "position": "WR",
+              "team": "WAS"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane",
+              "position": "RB",
+              "team": "MIA"
+            },
+            {
+              "id": "9502",
+              "name": "Tank Dell",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4034",
+              "name": "Christian McCaffrey",
+              "position": "RB",
+              "team": "SF"
+            },
+            {
+              "id": "5937",
+              "name": "Diontae Johnson",
+              "position": "WR"
+            },
+            {
+              "id": "6801",
+              "name": "Tee Higgins",
+              "position": "WR",
+              "team": "CIN"
+            }
+          ]
+        },
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "4034",
+              "name": "Christian McCaffrey",
+              "position": "RB",
+              "team": "SF"
+            },
+            {
+              "id": "5937",
+              "name": "Diontae Johnson",
+              "position": "WR"
+            },
+            {
+              "id": "6801",
+              "name": "Tee Higgins",
+              "position": "WR",
+              "team": "CIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "5927",
+              "name": "Terry McLaurin",
+              "position": "WR",
+              "team": "WAS"
+            },
+            {
+              "id": "9226",
+              "name": "De'Von Achane",
+              "position": "RB",
+              "team": "MIA"
+            },
+            {
+              "id": "9502",
+              "name": "Tank Dell",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Love Harry Johnson",
+        "Green Bowl Packers"
+      ]
+    },
+    {
+      "transaction_id": "1146947320588861440",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1727871110855,
+      "date": "2024-10-02",
+      "week": 4,
+      "team_ids": [
+        "1",
+        "3"
+      ],
+      "players_added": [
+        {
+          "id": "6804",
+          "name": "Jordan Love",
+          "position": "QB",
+          "team": "GB"
+        },
+        {
+          "id": "9224",
+          "name": "Chase Brown",
+          "position": "RB",
+          "team": "CIN"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "6804",
+          "name": "Jordan Love",
+          "position": "QB",
+          "team": "GB"
+        },
+        {
+          "id": "9224",
+          "name": "Chase Brown",
+          "position": "RB",
+          "team": "CIN"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "1",
+          "acquired": [
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "position": "RB",
+              "team": "CIN"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "6804",
+              "name": "Jordan Love",
+              "position": "QB",
+              "team": "GB"
+            }
+          ]
+        },
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "6804",
+              "name": "Jordan Love",
+              "position": "QB",
+              "team": "GB"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "position": "RB",
+              "team": "CIN"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Love Harry Johnson",
+        "Green Bowl Packers"
+      ]
+    },
+    {
+      "transaction_id": "1146946436173623296",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1727819396936,
+      "date": "2024-10-01",
+      "week": 4,
+      "team_ids": [
+        "3",
+        "4"
+      ],
+      "players_added": [
+        {
+          "id": "2309",
+          "name": "Amari Cooper",
+          "position": "WR"
+        },
+        {
+          "id": "5012",
+          "name": "Mark Andrews",
+          "position": "TE",
+          "team": "BAL"
+        },
+        {
+          "id": "7021",
+          "name": "Rico Dowdle",
+          "position": "RB",
+          "team": "PIT"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2309",
+          "name": "Amari Cooper",
+          "position": "WR"
+        },
+        {
+          "id": "5012",
+          "name": "Mark Andrews",
+          "position": "TE",
+          "team": "BAL"
+        },
+        {
+          "id": "7021",
+          "name": "Rico Dowdle",
+          "position": "RB",
+          "team": "PIT"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "5012",
+              "name": "Mark Andrews",
+              "position": "TE",
+              "team": "BAL"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "position": "RB",
+              "team": "PIT"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "team_id": "4",
+          "acquired": [
+            {
+              "id": "2309",
+              "name": "Amari Cooper",
+              "position": "WR"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "5012",
+              "name": "Mark Andrews",
+              "position": "TE",
+              "team": "BAL"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "position": "RB",
+              "team": "PIT"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Green Bowl Packers",
+        "First Down Syndrome"
+      ]
+    },
+    {
+      "transaction_id": "1152708228883660800",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1729197433617,
+      "date": "2024-10-17",
+      "week": 7,
+      "team_ids": [
+        "3",
+        "7"
+      ],
+      "players_added": [
+        {
+          "id": "1466",
+          "name": "Travis Kelce",
+          "position": "TE",
+          "team": "KC"
+        },
+        {
+          "id": "4039",
+          "name": "Cooper Kupp",
+          "position": "WR",
+          "team": "SEA"
+        },
+        {
+          "id": "4098",
+          "name": "Kareem Hunt",
+          "position": "RB"
+        },
+        {
+          "id": "6803",
+          "name": "Brandon Aiyuk",
+          "position": "WR",
+          "team": "WAS"
+        },
+        {
+          "id": "7021",
+          "name": "Rico Dowdle",
+          "position": "RB",
+          "team": "PIT"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "1466",
+          "name": "Travis Kelce",
+          "position": "TE",
+          "team": "KC"
+        },
+        {
+          "id": "4039",
+          "name": "Cooper Kupp",
+          "position": "WR",
+          "team": "SEA"
+        },
+        {
+          "id": "4098",
+          "name": "Kareem Hunt",
+          "position": "RB"
+        },
+        {
+          "id": "6803",
+          "name": "Brandon Aiyuk",
+          "position": "WR",
+          "team": "WAS"
+        },
+        {
+          "id": "7021",
+          "name": "Rico Dowdle",
+          "position": "RB",
+          "team": "PIT"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "3",
+          "acquired": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce",
+              "position": "TE",
+              "team": "KC"
+            },
+            {
+              "id": "6803",
+              "name": "Brandon Aiyuk",
+              "position": "WR",
+              "team": "WAS"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp",
+              "position": "WR",
+              "team": "SEA"
+            },
+            {
+              "id": "4098",
+              "name": "Kareem Hunt",
+              "position": "RB"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "position": "RB",
+              "team": "PIT"
+            }
+          ]
+        },
+        {
+          "team_id": "7",
+          "acquired": [
+            {
+              "id": "4039",
+              "name": "Cooper Kupp",
+              "position": "WR",
+              "team": "SEA"
+            },
+            {
+              "id": "4098",
+              "name": "Kareem Hunt",
+              "position": "RB"
+            },
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "position": "RB",
+              "team": "PIT"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "1466",
+              "name": "Travis Kelce",
+              "position": "TE",
+              "team": "KC"
+            },
+            {
+              "id": "6803",
+              "name": "Brandon Aiyuk",
+              "position": "WR",
+              "team": "WAS"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Green Bowl Packers",
+        "Stroud Boys"
+      ]
+    },
+    {
+      "transaction_id": "1159892809005076480",
+      "type": "trade",
+      "status": "complete",
+      "timestamp": 1731136665265,
+      "date": "2024-11-09",
+      "week": 10,
+      "team_ids": [
+        "6",
+        "9"
+      ],
+      "players_added": [
+        {
+          "id": "2749",
+          "name": "Raheem Mostert",
+          "position": "RB"
+        },
+        {
+          "id": "4988",
+          "name": "Nick Chubb",
+          "position": "RB"
+        }
+      ],
+      "players_dropped": [
+        {
+          "id": "2749",
+          "name": "Raheem Mostert",
+          "position": "RB"
+        },
+        {
+          "id": "4988",
+          "name": "Nick Chubb",
+          "position": "RB"
+        }
+      ],
+      "faab_bid": null,
+      "draft_picks": [],
+      "trade_sides": [
+        {
+          "team_id": "6",
+          "acquired": [
+            {
+              "id": "2749",
+              "name": "Raheem Mostert",
+              "position": "RB"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "4988",
+              "name": "Nick Chubb",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "team_id": "9",
+          "acquired": [
+            {
+              "id": "4988",
+              "name": "Nick Chubb",
+              "position": "RB"
+            }
+          ],
+          "gave_up": [
+            {
+              "id": "2749",
+              "name": "Raheem Mostert",
+              "position": "RB"
+            }
+          ]
+        }
+      ],
+      "team_names": [
+        "Tyreek’s Daycare Center",
+        "Just Dobbin(s) & weavin’"
+      ]
+    }
+  ]
+}

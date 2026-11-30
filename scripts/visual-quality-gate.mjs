@@ -93,7 +93,22 @@ try{
        if(audit.loading)
         findings.push(engine+' '+width+' '+key+' first-screen content remains in a loading state');
        if(productionApp&&route===''){
-        await page.locator('.standing:not(.head)').first().waitFor({timeout:15000});
+        // Audit each intentional HQ view, then restore the default for screenshots.
+        const nav=page.locator('.fellas-app-nav');
+        await nav.locator('[data-app-tab="league"]').click();
+        await page.locator('.standing:not(.head)').first().waitFor({state:'visible',timeout:15000});
+        const leagueTitle=await page.locator('main h1').innerText();
+        await page.locator('.matchup').first().waitFor({state:'visible',timeout:15000});
+        await nav.locator('[data-app-tab="team"]').click();
+        await page.locator('#my-manager').waitFor({state:'visible'});
+        const franchiseTitle=await page.locator('main h1').innerText();
+        await nav.locator('[data-app-tab="more"]').click();
+        await page.locator('#more .archive summary').waitFor({state:'visible'});
+        const moreTitle=await page.locator('main h1').innerText();
+        await nav.locator('[data-app-tab="home"]').click();
+        await page.locator('#my-manager').waitFor({state:'visible'});
+        if(leagueTitle!=='League Center'||franchiseTitle!=='Franchise HQ'||moreTitle!=='Explore The Fellas')
+         findings.push(engine+' '+width+' '+key+' HQ tab headings incorrect '+JSON.stringify({leagueTitle,franchiseTitle,moreTitle}));
         const app=await page.evaluate(()=>({
           title:document.querySelector('main h1')?.textContent.trim(),
           managers:document.querySelectorAll('#my-manager option').length,
@@ -106,7 +121,7 @@ try{
           watch:!!document.querySelector('#more a[href="home-classic.html#home-record-watch"]'),
           news:document.querySelectorAll('#news [data-news]').length
         }));
-        if(app.title!=='League dashboard'||app.managers!==11||app.standings!==10||app.games!==5||
+        if(app.title!=='League HQ'||app.managers!==11||app.standings!==10||app.games!==5||
            JSON.stringify(app.nav)!==JSON.stringify(['home','team','league','records','more'])||
            app.pickerTop>=app.height*.9||!app.archive||!app.watch||app.news!==2)
           findings.push(engine+' '+width+' '+key+' production dashboard first-screen failure '+JSON.stringify(app));
@@ -983,8 +998,12 @@ try{
         if(await page.locator('#cards .card').count()!==1||await page.locator('#cards .keeper').count()!==2)
          throw Error('Manager filter should display two keepers');
         const text=await page.locator('#cards').innerText();
-        if(!text.includes('2026 round')||!text.includes('2027 if kept'))
-         throw Error('Keeper Tracker must present only keeper cost columns');
+        if(!text.includes('2026 round')||!text.includes('2027 cost reference'))
+         throw Error('Keeper Tracker must distinguish historical cost and conditional future cost');
+        await page.waitForFunction(()=>document.querySelector('#ownershipNotice')?.textContent.includes('roster ownership observed'),null,{timeout:12000});
+        const keeperSnapshot=await page.locator('#cards .keeper').filter({hasText:'Amon-Ra St. Brown'}).innerText();
+        if(!keeperSnapshot.includes('now with Birch')||!keeperSnapshot.includes('2026-11-29'))
+         throw Error('Historical Stilly keeper must show verified Birch ownership at dated snapshot');
         if(/starter points|observed value|peer surplus|decision grade/i.test(text))
          throw Error('Keeper Tracker must not expose keeper performance analysis');
         if(!text.includes('Amon-Ra St. Brown')||!text.includes('R1'))

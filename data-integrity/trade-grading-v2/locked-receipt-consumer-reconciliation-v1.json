@@ -1,0 +1,157 @@
+{
+  "status": "LOCKED_RECEIPT_COMPARISON_RESEARCH",
+  "sources": {
+    "data/trade_receipts_locked_2020_2026_v1.json": "8dde32f00327e5fa2930d0da4a4b33b57020fd6d",
+    "data-integrity/trade-grading-v2/2020-2022-archive-reconciliation.json": "c31eaa1981af4631de33e1409adb07f1b601e1d8",
+    "data-integrity/trade-grading-v2/2023-research-input.json": "07a316f341b4bd2d3ac94977872f04ae3432e5df",
+    "data-integrity/trade-grading-v2/2024-research-input.json": "70a2799ed34495a81f963266951757946f30ef3f",
+    "data-integrity/trade-grading-v2/2025-ownership-input.json": "395f1b4714d32972eaa3e11c6110340aaff932ae",
+    "data-integrity/trade-grading-v2/2026-research-input.json": "44714ef70de51c05ef37261bdd6de4ddb34704b0",
+    "data/trade_museum_stage66.json": "742755056566510cd4dd988a1eefcd7288d4f4cd"
+  },
+  "stats": [
+    {
+      "year": 2020,
+      "sides": 10,
+      "matchingIncomingIds": 8
+    },
+    {
+      "year": 2021,
+      "sides": 20,
+      "matchingIncomingIds": 19
+    },
+    {
+      "year": 2022,
+      "sides": 12,
+      "matchingIncomingIds": 12
+    },
+    {
+      "year": 2023,
+      "sides": 17,
+      "matchingIncomingIds": 17
+    },
+    {
+      "year": 2024,
+      "sides": 16,
+      "matchingIncomingIds": 16
+    },
+    {
+      "year": 2025,
+      "sides": 17,
+      "matchingIncomingIds": 17
+    },
+    {
+      "year": 2026,
+      "sides": 26,
+      "matchingIncomingIds": 26
+    }
+  ],
+  "gradingInputDiscrepancies": [
+    {
+      "year": 2020,
+      "id": "614849640176623616",
+      "manager": "Evans",
+      "expected": [
+        "5052",
+        "5347"
+      ],
+      "observed": [
+        "5052"
+      ],
+      "missing": [
+        "5347"
+      ],
+      "extra": []
+    },
+    {
+      "year": 2020,
+      "id": "629416763662086144",
+      "manager": "Stew",
+      "expected": [],
+      "observed": null,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "year": 2021,
+      "id": "748585137259884544",
+      "manager": "Mitch",
+      "expected": [],
+      "observed": null,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "museumDisplayDiscrepancies": [
+    {
+      "year": 2020,
+      "id": "614849640176623616",
+      "manager": "Evans",
+      "issue": "missing side"
+    },
+    {
+      "year": 2020,
+      "id": "629416763662086144",
+      "manager": "Stew",
+      "issue": "missing side"
+    },
+    {
+      "year": 2021,
+      "id": "748312121284149248",
+      "manager": "Evans",
+      "issue": "missing side"
+    },
+    {
+      "year": 2021,
+      "id": "748585137259884544",
+      "manager": "Mitch",
+      "issue": "missing side"
+    },
+    {
+      "year": 2022,
+      "id": "880505837758652416",
+      "manager": "Evans",
+      "issue": "missing side"
+    },
+    {
+      "year": 2022,
+      "id": "885980047650119680",
+      "manager": "Evans",
+      "issue": "missing side"
+    },
+    {
+      "year": 2023,
+      "id": "1028057686711058432",
+      "issue": "missing trade"
+    },
+    {
+      "year": 2023,
+      "id": "1028065885325508608",
+      "manager": "Evans",
+      "issue": "missing side"
+    },
+    {
+      "year": 2023,
+      "id": "1038099277249245184",
+      "manager": "Evans",
+      "issue": "missing side"
+    },
+    {
+      "year": 2026,
+      "id": "1424524291990450196",
+      "manager": "Stew",
+      "issue": "display package count differs; names and nonplayer assets require separate verification",
+      "display": "Adonai Mitchell + 2 FAAB",
+      "receipt": [
+        {
+          "id": "11625",
+          "name": "Adonai Mitchell"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Museum display check compares package counts only, not exact names or nonplayer compensation. Canonical receipt ledger contains exact IDs and directions; consumers must migrate to it.",
+    "Zero-start acquisition must not be omitted from asset ledger. A matching ownership spell does not establish complete scoring."
+  ]
+}
