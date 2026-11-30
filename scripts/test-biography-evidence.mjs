@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {buildBiographyEvidence} from '../assets/biography-evidence.mjs';
+const read=p=>JSON.parse(fs.readFileSync('data/'+p,'utf8'));
+const core=read('fellas-central-career-v1.json').core,guide=read('fellas-central-season-guide-v1.json'),playoffs=read('fellas-central-playoffs-v1.json'),bios=read('manager_biographies_awards.json');
+const result=buildBiographyEvidence(core,guide,playoffs,bios);
+assert.equal(Object.keys(result).length,10);
+assert.equal(result.JMid.firstSeason,2024);
+assert.deepEqual(result.Thommy.titleYears,[2016,2017,2018,2024]);
+assert.equal(result.Stilly.finalAppearances.find(r=>r.year===2024).result,'runner-up');
+assert.ok(result.Stilly.bestSeason.year<2026);
+const wrong=structuredClone(guide);wrong[2024].champion='Mitch';assert.throws(()=>buildBiographyEvidence(core,wrong,playoffs,bios),/Title evidence disagreement/);
+const changed=structuredClone(core);changed.managers.JMid.annual[2024].w++;assert.throws(()=>buildBiographyEvidence(changed,guide,playoffs,bios),/Career standings disagreement/);
+console.log('PASS: ten biographies connected to canonical career and explicit final evidence');
