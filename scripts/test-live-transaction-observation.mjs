@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {normalizeTransactionWindow} from './transaction-window-evidence.mjs';
+import {mergeTransactionObservation} from './merge-transaction-observation.mjs';
+const rosterNames=new Map([[1,'Stilly']]),players={101:{full_name:'Fixture player',position:'WR'}};
+const t=(id,status,bid,type='waiver')=>({transaction_id:id,status,type,roster_ids:[1],adds:{101:1},drops:{},status_updated:1796000000000,settings:{waiver_bid:bid}});
+const make=(transactions,observedAt='2026-11-30T20:00:00Z')=>({schema:'fellas-live-transaction-observation-v1',league:'1340027406009761792',year:2026,week:12,observedAt,...normalizeTransactionWindow({week:12,transactions,players,rosterNames})});
+const first=make([t('1001','complete',5),t('1002','failed',9)]);
+const next=make([t('1001','complete',5),t('1002','failed',9),t('1003','complete',null,'add')],'2026-11-30T21:00:00Z');
+const updated=mergeTransactionObservation(first,next);
+assert.deepEqual(mergeTransactionObservation(updated,next),updated);
+assert.equal(updated.acquisitionWeek.tx.length,2);
+assert.equal(updated.waiverReceipts.filter(r=>r.status==='complete').reduce((n,r)=>n+r.bid,0),5);
+assert.throws(()=>mergeTransactionObservation(next,first),/Older observation/);
+assert.throws(()=>mergeTransactionObservation(first,make([t('1001','complete',6),t('1002','failed',9)])),/Changed waiver receipt/);
+assert.throws(()=>mergeTransactionObservation(first,make([t('1001','complete',5)])),/Missing or changed terminal receipt/);
+assert(!('games' in updated)&&!('starterWeek' in updated));
+console.log('PASS: independent transaction observations are idempotent, append-safe and never certify scoring');

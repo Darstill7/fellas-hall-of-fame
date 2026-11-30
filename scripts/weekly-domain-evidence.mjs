@@ -1,5 +1,6 @@
 // Provider evidence normalization. No writes, inference of bids, or historical mutations.
 import assert from 'node:assert/strict';
+import {normalizeTransactionWindow} from './transaction-window-evidence.mjs';
 export function buildWeeklyEvidence({league,year,week,providerWeek,matchups,transactions,players,rosterNames,games}){
  assert.equal(league,'1340027406009761792');assert.equal(year,2026);
  assert(Number.isInteger(week)&&week>=1&&week<=14&&providerWeek>week,'Week not finalized');
@@ -24,26 +25,6 @@ export function buildWeeklyEvidence({league,year,week,providerWeek,matchups,tran
   assert.equal(rows.reduce((n,p)=>n+cents(p[3]),0),cents(r.points),'Starter score sum mismatch '+manager);
   return {roster,players:rows};
  }).sort((a,b)=>a.roster-b.roster);
- assert(Array.isArray(transactions),'Missing explicit transaction window');
- const txIds=new Set(),claims=[],acquisitions=[],completed=[];
- for(const t of transactions){
-  const id=String(t.transaction_id??'');assert(/^\d+$/.test(id)&&!txIds.has(id),'Missing or duplicate transaction ID');txIds.add(id);
-  assert(['complete','failed'].includes(t.status),'Unresolved provider transaction '+id);
-  const rosterIds=(t.roster_ids??[]).map(String);assert(rosterIds.length&&new Set(rosterIds).size===rosterIds.length&&rosterIds.every(r=>rosterNames.has(Number(r))),'Unknown transaction owner '+id);
-  const adds=Object.keys(t.adds??{}),drops=Object.keys(t.drops??{});
-  const timestamp=t.status_updated??t.created;assert(Number.isFinite(timestamp),'Missing transaction timestamp '+id);
-  const date=new Date(timestamp).toISOString().slice(0,10);
-  if(t.status==='complete')completed.push({id,type:t.type,date,timestamp,week,teamIds:rosterIds,adds,drops,sides:t.type==='trade'?rosterIds.map(teamId=>({teamId,adds:adds.filter(p=>String(t.adds[p])===teamId),drops:drops.filter(p=>String(t.drops[p])===teamId)})):null});
-  if(t.type==='waiver'){
-   const bid=t.settings?.waiver_bid;assert(Number.isSafeInteger(bid)&&bid>=0,'Missing explicit waiver bid '+id);
-   assert(rosterIds.length===1&&adds.length>0&&adds.every(p=>String(t.adds[p])===rosterIds[0]),'Ambiguous waiver owner '+id);
-   const archived=t.status==='complete';
-   claims.push({id,week,bid,type:'waiver',status:t.status,rosterIds,playerIds:adds,archived,archiveType:archived?'waiver':null,rosterMatch:archived,playerMatch:archived});
-  }
-  if(t.status==='complete'&&['add','waiver'].includes(t.type)&&adds.length){
-   assert(rosterIds.length===1&&adds.every(p=>String(t.adds[p])===rosterIds[0]),'Ambiguous acquisition owner '+id);
-   acquisitions.push({id,date,week,type:t.type,teamIds:rosterIds,players:adds.map(describe)});
-  }
- }
- return {schema:'fellas-weekly-domain-evidence-v1',status:'REVIEW_REQUIRED',league,year,week,providerWeek,source:'Sleeper public API explicit finalized matchup and transaction windows',starterWeek:{week,teams},transactionWindow:{week,count:transactions.length,ok:true},completedTransactions:completed,waiverReceipts:claims,acquisitionWeek:{week,tx:acquisitions},rawTransactions:transactions,rawMatchups:matchups.map(r=>({roster_id:r.roster_id,points:r.points,starters:r.starters,starters_points:r.starters_points})),playerMetadata:Object.fromEntries([...new Set([...teams.flatMap(t=>t.players.map(p=>p[0])),...acquisitions.flatMap(t=>t.players.map(p=>p.id))])].map(id=>[id,players[id]]))};
+ const {transactionWindow,completedTransactions:completed,waiverReceipts:claims,acquisitionWeek}=normalizeTransactionWindow({week,transactions,players,rosterNames});
+ return {schema:'fellas-weekly-domain-evidence-v1',status:'REVIEW_REQUIRED',league,year,week,providerWeek,source:'Sleeper public API explicit finalized matchup and transaction windows',starterWeek:{week,teams},transactionWindow,completedTransactions:completed,waiverReceipts:claims,acquisitionWeek,rawTransactions:transactions,rawMatchups:matchups.map(r=>({roster_id:r.roster_id,points:r.points,starters:r.starters,starters_points:r.starters_points})),playerMetadata:Object.fromEntries([...new Set([...teams.flatMap(t=>t.players.map(p=>p[0])),...acquisitionWeek.tx.flatMap(t=>t.players.map(p=>p.id))])].map(id=>[id,players[id]]))};
 }
