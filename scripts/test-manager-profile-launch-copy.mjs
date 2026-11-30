@@ -111,12 +111,14 @@ for(const slug of managers){
 // stat labels and values collapse into unformatted adjacent text.
 const historicalRecordsSource=fs.readFileSync('assets/manager-historical-records.js','utf8');
 const profileTabSource=fs.readFileSync('assets/manager-profile-tabs.mjs','utf8');
+if(!fs.readFileSync('assets/league-data.mjs','utf8').includes("careerDetail:'fellas-central-career-v1.json'"))throw Error('Historical record hub must resolve the central career projection');
 for(const assertion of [
  "root.classList.add('fr-historical')",
  ".fr-historical .fr-grid{grid-template-columns:repeat(2,minmax(0,1fr))",
  ".fr-historical .fr-stat{display:flex;flex-direction:column",
  "ESPN 2016–2019 and Sleeper 2020 onward; current season through the latest verified matchup in the central archive.",
- "data/fellas-central-career-v1.json"
+ "loadLeagueData(\'careerDetail\')",
+ "league-data.mjs"
 ]){
  if(!historicalRecordsSource.includes(assertion))
   throw Error('Mobile career record-book spacing or evidence cutoff missing: '+assertion);
