@@ -68,3 +68,15 @@ assert.equal(aliasRecords.find(r=>r.label==='Most points in a completed regular 
 assert.equal(identity.sleeperOwner('JMidd',2023),'Evans');
 assert.equal(identity.sleeperOwner('JMidd',2024),'JMid');
 console.log('PASS: shared manager identity, historical season ownership and canonical record attribution');
+
+// Exercise the certified bracket coverage branch, including duplicate aliases.
+const bracketFixtures=Array.from({length:10},(_,i)=>({year:2016+i,participants:['Tom','Thommy','Evans'],finalists:['Tom','Evans']}));
+const bracketCategories=buildRecordCategories(aliasArchive,aliasGuide,{identity,espn:{seasons:bracketFixtures.slice(0,4)},sleeper:{seasons:bracketFixtures.slice(4)}});
+for(const label of ['Most championship-bracket playoff appearances','Most championship-game appearances']){
+ const rows=bracketCategories.find(c=>c.label===label).rows;
+ assert.equal(rows.length,2,'Aliases must not create additional playoff owners');
+ assert.equal(rows.find(r=>r.manager==='Thommy').value,10,'Each season counts once per normalized manager');
+ assert.equal(rows.find(r=>r.manager==='Evans').value,10);
+}
+assert(!buildRecordCategories(aliasArchive,aliasGuide,{identity,espn:{seasons:bracketFixtures.slice(0,3)},sleeper:{seasons:bracketFixtures.slice(4)}}).some(c=>c.label==='Most championship-bracket playoff appearances'),'Incomplete bracket coverage must remain unpublished');
+console.log('PASS: complete bracket identity normalization and incomplete coverage gate');
