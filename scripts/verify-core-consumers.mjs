@@ -247,24 +247,13 @@ for(let i=0;i<rivalrySlugs.length;i++)for(let j=i+1;j<rivalrySlugs.length;j++){
 }
 assert(rivalryRoutes===45,'Expected 45 unique manager rivalries');
 const legacyPage=read('analytics/legacy.html');
-const legacyBlock=legacyPage.match(/<script[^>]*id="legacyData"[^>]*>([\s\S]*?)<\/script>/);
-assert(!!legacyBlock,'All-Time Legacy embedded fallback model missing');
-const legacyModel=JSON.parse(legacyBlock[1]);
+const legacyModelBlock=legacyPage.match(/const model=(\{[^\n]+\});/);
+assert(!!legacyModelBlock,'Legacy methodology missing');
+const legacyModel=JSON.parse(legacyModelBlock[1]);
 assert(Object.values(legacyModel.weights).reduce((sum,n)=>sum+n,0)===100,'Legacy weights must total 100');
 assert(legacyModel.status.includes('No 100-point scores'),'Legacy must disclose withheld full rankings');
-for(const entry of legacyModel.managers){
- const expected=30*Math.sqrt(entry.titles/4);
- assert(Math.abs(entry.championship_component-expected)<0.00001,'Legacy championship weighting differs: '+entry.manager);
- const games=entry.career_wins+entry.career_losses+(entry.career_ties||0);
- assert(games>0&&Math.abs(entry.career_win_pct-((entry.career_wins+(entry.career_ties||0)/2)/games))<0.00001,'Legacy win percentage inconsistent: '+entry.manager);
-}
-for(const entry of legacyModel.managers){
- const id=entry.manager==='Tom'?'Thommy':entry.manager;
- const m=careers.managers[id];
- assert(!!m&&entry.career_wins===m.w&&entry.career_losses===m.l&&(entry.career_ties||0)===m.t,'Legacy page has stale career fallback: '+entry.manager);
- const latest2026=Math.max(...ledger.games.filter(g=>g.year===2026&&g.stage==='regular').map(g=>g.week));
- assert(entry.record_scope.includes('2026 Week '+latest2026),'Legacy page record coverage label is stale: '+entry.manager);
-}
+assert(!Object.hasOwn(legacyModel,'managers'),'Legacy methodology must not embed career facts');
+await import('./test-legacy-central-evidence.mjs');
 const recordsPage=read('analytics/records.html');
 const recordsArchive=read('analytics/records-archive.html');
 assert(bound(recordsArchive,'careerRecords','fellas-central-career-v1.json'),'Archived Records career table must read generated core');
