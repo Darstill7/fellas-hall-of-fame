@@ -30,6 +30,7 @@ jobs:
       - name: Validate historical receipt projections without publishing
         run: |
           node platform/export-fellas-historical-receipts.mjs --validate-only
+          cp data/fellas-central-manager-acquisition-seasons-v1.json /tmp/manager-acquisition-seasons-committed.json
           cp data/fellas-central-acquisition-receipts-v1.json /tmp/acquisition-receipts-committed.json
           cp data/fellas-central-keeper-selections-v1.json /tmp/keeper-selections-committed.json
           cp data/fellas-central-keeper-tracker-v1.json /tmp/keeper-tracker-committed.json
@@ -40,6 +41,7 @@ jobs:
           cmp /tmp/waiver-receipts-committed.json data/fellas-central-waiver-receipts-v1.json
           cmp /tmp/keeper-selections-committed.json data/fellas-central-keeper-selections-v1.json
           cmp /tmp/acquisition-receipts-committed.json data/fellas-central-acquisition-receipts-v1.json
+          cmp /tmp/manager-acquisition-seasons-committed.json data/fellas-central-manager-acquisition-seasons-v1.json
           cmp /tmp/keeper-tracker-committed.json data/fellas-central-keeper-tracker-v1.json
       - uses: actions/upload-artifact@v4
         with:
@@ -51,6 +53,7 @@ jobs:
             data/fellas-central-keeper-selections-v1.json
             data/fellas-central-keeper-tracker-v1.json
             data/fellas-central-acquisition-receipts-v1.json
+            data/fellas-central-manager-acquisition-seasons-v1.json
           if-no-files-found: error
       - run: node scripts/test-manager-identity.mjs
       - run: node scripts/test-central-p0-integration.mjs

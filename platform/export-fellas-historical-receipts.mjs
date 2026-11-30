@@ -26,6 +26,15 @@ waiver.managerSeasons=[...byManager.values()].sort((a,b)=>a.year-b.year||a.manag
 const acquisitionRows=db.prepare('SELECT * FROM acquisition_receipt ORDER BY year,week,id').all();
 const acquisitionCoverage=db.prepare('SELECT payload FROM acquisition_receipt_coverage ORDER BY year').all().map(r=>json(r.payload));
 const acquisitions={schema:'fellas-central-acquisition-receipts-v1',scope:'Archived acquisitions only; missing drops and full ownership windows are not inferred',coverage:acquisitionCoverage,rows:acquisitionRows.map(r=>({year:r.year,manager:r.manager,roster:r.roster,bid:r.bid,receipt:json(r.payload)}))};
+const managerAcquisitions={version:'seasonal-acquisition-coverage-v1',status:'observational_not_skill_rating',method:'Distinct manager/year/player-ID pickups from archived recorded add and waiver events; later starting appearances counted only after recorded transaction week. Reacquisitions are not distinct pickups.',years:acquisitionCoverage.map(r=>r.year),incompleteYear:Math.max(...acquisitionCoverage.map(r=>r.year)),rows:db.prepare(`
+ WITH events AS (SELECT a.year,a.manager,a.roster,a.week,CAST(json_extract(p.value,'$.id') AS TEXT) AS player_id
+ FROM acquisition_receipt a,json_each(a.payload,'$.players') p),
+ distinct_players AS (SELECT year,manager,roster,player_id,min(week) AS first_week,count(*) AS events FROM events GROUP BY year,manager,roster,player_id)
+ SELECT d.year,d.manager,count(*) AS distinctPlayerAdds,
+ sum(CASE WHEN EXISTS(SELECT 1 FROM starter s WHERE s.year=d.year AND s.roster=d.roster AND s.player_id=d.player_id AND s.week>d.first_week) THEN 1 ELSE 0 END) AS withLaterRecordedStarts,
+ sum(d.events-1) AS repeatedEventRows
+ FROM distinct_players d GROUP BY d.year,d.manager ORDER BY d.year,d.manager
+ `).all().map(r=>({...r}))};
 db.close();
 const read=p=>json(fs.readFileSync(p,'utf8'));
 assert.deepEqual(espn,read('data/espn_draft_boards_named_2016_2019.json'),'ESPN receipt reconstruction differs from original');
@@ -42,7 +51,8 @@ for(const s of coverage){
 }
 for(const key of ['complete','failed','spend'])assert.equal(waiver.totals[key],coverage.reduce((n,s)=>n+s[key],0));
 for(const s of acquisitionCoverage){const source=read('data/acquisitions_'+s.year+'.json').weeks.flatMap(w=>w.tx);const rows=acquisitions.rows.filter(r=>r.year===s.year);const byId=new Map(rows.map(r=>[r.receipt.id,r.receipt]));assert.equal(rows.length,source.length);for(const r of source)assert.deepEqual(byId.get(r.id),r);}
-const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver,'keeper-selections':keepers,'keeper-tracker':legacyTracker,'acquisition-receipts':acquisitions};
+assert.deepEqual(managerAcquisitions.rows.filter(r=>r.year<2026),read('data/manager_acquisition_by_season_v1.json').rows.filter(r=>r.year<2026),'Historical acquisition summary parity');
+const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver,'keeper-selections':keepers,'keeper-tracker':legacyTracker,'acquisition-receipts':acquisitions,'manager-acquisition-seasons':managerAcquisitions};
 for(const [name,doc] of Object.entries(outputs)){
  const file='data/fellas-central-'+name+'-v1.json',out=JSON.stringify(doc)+'\n';
  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8'),out,'Historical receipt projection drift '+name);
