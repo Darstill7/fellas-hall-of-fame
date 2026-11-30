@@ -41,6 +41,13 @@ const sources=Object.freeze({
  managerDraftTradeEvidence:'manager_draft_trade_profile_evidence_v1.json',
  legacyTradeResearch:'v9_trade_engine.json',
  espnDraftBoards:'fellas-central-espn-draft-board-v1.json',
+ // Historical source archives and existing derived research; not new canonical facts.
+ espnHistory:'espn_history_2016_2019.json',
+ espnRecordArchive:'espn_record_book_2016_2019.json',
+ foundingCareerArchive:'founding_four_career_2016_2025.json',
+ espnEarlyActivity:'espn_2016_2018_drafts_activity_verified.json',
+ espn2019Activity:'espn_2019_draft_activity_verified.json',
+ historicalScheduleSwap:'all_time_schedule_matrix_v2.json',
  draftReceipts:'fellas-central-draft-receipts-v1.json',
  waiverReceipts:'fellas-central-waiver-receipts-v1.json',
  keeperTracker:'fellas-central-keeper-tracker-v1.json',
