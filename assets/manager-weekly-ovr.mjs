@@ -28,8 +28,8 @@ export function weeklyOvrHistory({ledger,guide,careers,luck,endings,playoffBrack
    for(const k of ['games','w','l','t'])career[k]+=annual[k]-original[k];
    career.annual['2026']=annual;
    const l=luckData.ranked.find(x=>x.manager===name);if(!l?.bySeason?.['2026'])throw Error('Missing 2026 all-play source '+name);
-   const prior=l.bySeason['2026'];l.games+=annual.games-prior.games;l.expectedWins+=expected-prior.expectedWins;l.actualWins+=annual.w-prior.actualWins;
-   l.bySeason['2026']={games:annual.games,actualWins:annual.w,expectedWins:expected};
+   const prior=l.bySeason['2026'];l.games+=annual.games-prior.games;l.expectedWins+=expected-prior.expectedWins;l.actualWins+=annual.w+.5*annual.t-prior.actualWins;
+   l.bySeason['2026']={games:annual.games,actualWins:annual.w+.5*annual.t,expectedWins:expected};
   }
   const rows=makeRatings({guide,careers:careerData,luck:luckData,endings,playoffBrackets});
   output.push({week,rows:rows.filter(r=>names.includes(r.name)).map(r=>({name:r.name,ovr:r.score,rank:r.rank,career:r.career,breakdown:r.breakdown}))});

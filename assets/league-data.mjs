@@ -1,3 +1,4 @@
+import {deriveRatingLuck} from './rating-luck-from-matchups.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
@@ -20,7 +21,7 @@ const sources=Object.freeze({
  sleeperPlacements:'fellas_final_placements_2020_2025.json',
  placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json',
  scheduleLuck:'fellas-central-fortune-v1.json',
- ratingLuckEvidence:'all_time_luck_ratings_v1.json',
+ // ratingLuckEvidence is derived from canonical matchups and career, not a separate file.
  championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
  tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
  currentRosters:'current-rosters-v1.json',
@@ -48,6 +49,10 @@ const sources=Object.freeze({
 });
 const pending=new Map();
 export function loadLeagueData(key){
+ if(key==='ratingLuckEvidence'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('matchups'),loadLeagueData('careerCore')]).then(([ledger,career])=>deriveRatingLuck(ledger,career)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);

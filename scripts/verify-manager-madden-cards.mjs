@@ -1,3 +1,4 @@
+import {deriveRatingLuck} from '../assets/rating-luck-from-matchups.mjs';
 import {managerCardTier} from '../assets/manager-card-tiers.mjs';
 import {managerArchetype,earnedArchetypes} from '../assets/manager-madden-archetypes.mjs';
 import {seasonResume} from '../assets/manager-season-resume.mjs';
@@ -5,7 +6,7 @@ import {weeklyOvrHistory} from '../assets/manager-weekly-ovr.mjs';
 import fs from 'node:fs';import {makeRatings} from '../assets/fellas-rating-model.mjs';import {makeReportCards} from '../assets/manager-report-card.mjs';
 const read=p=>JSON.parse(fs.readFileSync('data/'+p+'.json','utf8'));
 const projection=read('fellas-central-career-v1');
-const guide=read('fellas-central-season-guide-v1'),careers={...projection.core,regularSeasonGames:projection.regularSeasonGames},luck=read('all_time_luck_ratings_v1'),endings=read('manager_verified_season_endings_v1'),brackets=read('verified_sleeper_playoff_brackets_2020_2025'),espn=read('verified_espn_playoff_brackets_2016_2019');
+const guide=read('fellas-central-season-guide-v1'),careers={...projection.core,regularSeasonGames:projection.regularSeasonGames},luck=deriveRatingLuck(read('fellas-central-matchups-v1'),careers),endings=read('manager_verified_season_endings_v1'),brackets=read('verified_sleeper_playoff_brackets_2020_2025'),espn=read('verified_espn_playoff_brackets_2016_2019');
 const ratings=makeRatings({guide,careers,luck,endings,playoffBrackets:[...espn.seasons,...brackets.seasons]});
 const report=makeReportCards({drafts:read('v9_draft_engine'),trades:read('v9_trade_engine'),careers,luck,waivers:read('waiver_award_candidates'),endings,brackets,guide,espn});
 const weekly=weeklyOvrHistory({ledger:read('fellas-central-matchups-v1'),guide,careers,luck,endings,playoffBrackets:[...espn.seasons,...brackets.seasons]});
