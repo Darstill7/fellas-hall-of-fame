@@ -15,7 +15,7 @@
  root.dataset.encyclopediaUpdated='loading';
  try{
   const {loadLeagueData}=await import('./league-data.mjs');
-  const [wr,tr]=await Promise.all([loadLeagueData('waiverAwardEvidence'),loadLeagueData('legacyTradeResearch')]);
+  let timeout;let wr,tr;try{[wr,tr]=await Promise.race([Promise.all([loadLeagueData('waiverAwardEvidence'),loadLeagueData('legacyTradeResearch')]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Evidence loading timed out')),10000)})]);}finally{clearTimeout(timeout)}
   const w=wr.managers?.[manager]?.[0];
   const t=tr.sides?.filter(x=>x.manager===manager&&x.direct_edge>0).sort((a,b)=>b.direct_edge-a.direct_edge)[0];
   if(!w||!t)throw Error('No qualifying source row');

@@ -169,9 +169,9 @@ assert(profileNav.includes("['Records','Personal bests, league records and seaso
  profileNav.includes("['Report Card','Overall ratings, category grades and evidence','../../analytics/manager-report-cards.html?manager='+encodeURIComponent(name)"),
  'Featured Records and Report Card must use canonical manager identity');
 const encyclopediaRenderer=read('assets/manager-encyclopedia.js');
-assert(encyclopediaRenderer.includes('waiver_award_candidates.json')&&encyclopediaRenderer.includes('v9_trade_engine.json'),'Manager encyclopedia must use source evidence');
+assert(bound(encyclopediaRenderer,'waiverAwardEvidence','waiver_award_candidates.json')&&bound(encyclopediaRenderer,'legacyTradeResearch','v9_trade_engine.json'),'Manager encyclopedia must use source evidence');
 assert(encyclopediaRenderer.includes("encyclopediaUpdated='unavailable'"),'Failed encyclopedia fetch must expose unavailable status');
-assert(encyclopediaRenderer.includes('new AbortController()')&&encyclopediaRenderer.includes('controller.abort()')&&encyclopediaRenderer.includes('clearTimeout(timeout)'),'Manager encyclopedia network requests must have a bounded loading state');
+assert(encyclopediaRenderer.includes('Promise.race(')&&encyclopediaRenderer.includes('setTimeout(')&&encyclopediaRenderer.includes('clearTimeout(timeout)'),'Manager encyclopedia network requests must have a bounded loading state');
 assert(encyclopediaRenderer.includes("encyclopediaUpdated='loading'")&&encyclopediaRenderer.includes('Loading player and trade history'),'Manager encyclopedia must clear stale award figures while fetching source evidence');
 assert(encyclopediaRenderer.includes('Pickup history unavailable')&&encyclopediaRenderer.includes('Trade history unavailable'),'Failed encyclopedia fetch must suppress static stale award figures');
 const recordRenderer=read('assets/canonical-manager-record.js');
