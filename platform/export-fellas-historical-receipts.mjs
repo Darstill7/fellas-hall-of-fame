@@ -10,6 +10,7 @@ const meta=evidence('espnDraftMetadata'),seasonMeta=evidence('espnDraftSeasonMet
 const espn={...meta,seasons:Object.fromEntries(Object.entries(seasonMeta).map(([year,m])=>[year,{...m,playerPicks:draftRows.filter(r=>r.provider==='espn'&&r.year===Number(year)).map(r=>json(r.payload))}]))};
 const draft={schema:'fellas-central-draft-receipts-v1',scope:'Original receipt evidence only; not draft grades or keeper eligibility',seasons:[...new Set(draftRows.map(r=>r.year))],rows:draftRows.map(r=>({provider:r.provider,year:r.year,receiptKey:r.receipt_key,roster:r.roster,manager:r.manager,playerId:r.player_id,overall:r.overall,round:r.round,keeper:r.keeper===null?null:Boolean(r.keeper),pickOrderVerified:Boolean(r.pick_order_verified),receipt:json(r.payload)}))};
 const keepers={schema:'fellas-central-keeper-selections-v1',scope:'Recorded original selections only; not future eligibility, ownership or decision grades',rows:db.prepare('SELECT * FROM recorded_keeper_selection ORDER BY year,manager,round').all().map(r=>({year:r.year,manager:r.manager,roster:r.roster,playerId:r.player_id,overall:r.overall,round:r.round,player:json(r.payload).player??json(r.payload).playerName}))};
+const legacyTracker={schema:'fellas-keeper-tracker-v1',season:2026,status:'recorded_keepers_not_next_season_declarations',source:'Central SQLite original draft receipts',managers:db.prepare("SELECT payload FROM evidence WHERE domain='keeperSelections' ORDER BY ordinal").all().map(x=>{const m=json(x.payload);return {manager:m.manager,keepers:keepers.rows.filter(r=>r.year===2026&&r.manager===m.manager).map(r=>({player:r.player,round2026:r.round}))}})};
 const coverage=db.prepare('SELECT payload FROM waiver_receipt_coverage ORDER BY year').all().map(r=>json(r.payload));
 const waiverRows=db.prepare('SELECT * FROM waiver_receipt ORDER BY year,week,id').all();
 const waiver={schema:'fellas-central-waiver-receipts-v1',scope:'Archived provider claim windows only; failed bids are not spending; no skill grades',coverage,totals:{complete:0,failed:0,spend:0},managerSeasons:[],rows:waiverRows.map(r=>({year:r.year,managers:json(r.managers),receipt:json(r.payload)}))};
@@ -37,7 +38,7 @@ for(const s of coverage){
  assert.equal(s.throughWeek,source.weeks.length);
 }
 for(const key of ['complete','failed','spend'])assert.equal(waiver.totals[key],coverage.reduce((n,s)=>n+s[key],0));
-const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver,'keeper-selections':keepers};
+const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver,'keeper-selections':keepers,'keeper-tracker':legacyTracker};
 for(const [name,doc] of Object.entries(outputs)){
  const file='data/fellas-central-'+name+'-v1.json',out=JSON.stringify(doc)+'\n';
  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8'),out,'Historical receipt projection drift '+name);
