@@ -185,7 +185,7 @@ async function start(){
    const names=new Set(category.leaders.filter(r=>r.rank===1).map(r=>displayName(r.manager)));
    for(const name of names){const records=leadersByManager.get(name)||[];records.push({key:category.key,label:category.label,group:category.group});leadersByManager.set(name,records)}
   }
-  const postseason={espn,sleeper,placements,placementReceipts,allEra};
+  const postseason={espn,sleeper,placements,placementReceipts,allEra,identity};
   if(!Array.isArray(archive.managers)||archive.managers.length<10||!archive.asOf)throw Error('Unexpected record archive');
   const rows=archive.managers.map(m=>({name:m.manager,records:findOwnedRecords(archive,guide,m.manager,postseason),expandedRecords:leadersByManager.get(displayName(m.manager))||[]}))
    .sort((a,b)=>b.expandedRecords.length-a.expandedRecords.length||b.records.length-a.records.length||a.name.localeCompare(b.name));

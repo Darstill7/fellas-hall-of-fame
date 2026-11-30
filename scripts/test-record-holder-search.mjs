@@ -55,3 +55,16 @@ console.log('PASS: Record Holders source-backed search, family filters, ties and
  fixtureGuide[2091].champion=' ';
  assert.deepEqual([...completedRecordSeasons(fixtureGuide)],[2090],'Blank champion must not certify a season');
  console.log('PASS: dynamic completed-season eligibility, unfinished-season exclusion and coverage labels');
+
+// Use the real shared registry for alias and ownership regression tests.
+const {buildManagerIdentity}=await import('../assets/manager-identity.mjs');
+const registry=JSON.parse(readFileSync(new URL('../data/manager_identity_map_v1.json',import.meta.url),'utf8'));
+const identity=buildManagerIdentity(registry);
+const aliasArchive={asOf:'2090',managers:[{manager:'Thommy',annual:[]},{manager:'Evans',annual:[]}]};
+const aliasGuide={2090:{champion:'Tom',standings:[{name:'Tom',pf:1000},{name:'Evans',pf:900}]}};
+const aliasRecords=findOwnedRecords(aliasArchive,aliasGuide,'Tom',{identity});
+assert.equal(aliasRecords.find(r=>r.label==='Most championships').value,1);
+assert.equal(aliasRecords.find(r=>r.label==='Most points in a completed regular season').value,1000);
+assert.equal(identity.sleeperOwner('JMidd',2023),'Evans');
+assert.equal(identity.sleeperOwner('JMidd',2024),'JMid');
+console.log('PASS: shared manager identity, historical season ownership and canonical record attribution');
