@@ -54,6 +54,7 @@ const sources=Object.freeze({
  archivedAnnualAwards:'fellas_awards_by_season.json',
  espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json',
  championshipStories:'championship_season_stories_2016_2025_v1.json',
+ championshipBoxscores:'championship_player_boxscores_2020_2025_v1.json',
  tradeCoverage:'war_2025_coverage_gates.json',
  tradeLineage:'trade_lineage_v2.json',
  legacyEditorial:'manager_legacy_resumes.json',

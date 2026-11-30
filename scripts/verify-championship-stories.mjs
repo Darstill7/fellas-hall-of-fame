@@ -93,7 +93,7 @@ if(!page.includes('rivalryRewind')||!page.includes('earlierMeetings')||!page.inc
 if(!page.includes('playoffPlayerProfiles')||!page.includes('postseason-players-grid')||!page.includes('people.set(id,previous)'))throw Error('Verified two-round player profile renderer missing');
 if(!page.includes('editorialVerdicts')||!page.includes('editorial-verdict-grid'))throw Error('Editorial notebook not rendered');
 if(!page.includes('inside-run')||!page.includes('story.insideTheRun.paragraphs'))throw Error('Deep-dive chapter absent from championship feature renderer');
-for(const token of ['championship_season_stories_2016_2025_v1.json','verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json','aria-label="Championship story archive"','id="season-picker"','id="championship-feature"'])
+for(const token of ["loadLeagueData('championshipStories')","loadLeagueData('espnBrackets')","loadLeagueData('sleeperBrackets')",'aria-label="Championship story archive"','id="season-picker"','id="championship-feature"'])
  if(!page.includes(token))throw Error('Missing source or navigation feature: '+token);
 for(let y=2016;y<=2025;y++)if(!hall.includes('championship-stories.html?year='+y))
  throw Error('Hall trophy case cannot open '+y+' championship story');
