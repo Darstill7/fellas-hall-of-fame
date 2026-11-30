@@ -4,6 +4,12 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'assets/central-fortune.mjs':['scheduleLuck'],
+ 'assets/current-advanced-metrics.mjs':['weeklyMatchups'],
+ 'assets/expanded-records.mjs':['expandedRecords','finalPlacements'],
+ 'assets/placement-statistics-ui.mjs':['sleeperPlacements','placementReceipts','finalPlacements'],
+ 'assets/verified-sleeper-placement-ui.mjs':['placementReceipts'],
+ 'assets/manager-playoff-resume.mjs':['espnBrackets','sleeperBrackets','placementReceipts','finalPlacements'],
  'analytics/records.html':['matchups','careerRecords','seasonGuide','draftProduction','trades','recordWatch'],
  'analytics/records-archive.html':['matchups','careerRecords','seasonGuide'],
  'assets/legacy-resume.js':['legacyEditorial','careerCore','seasonGuide'],
@@ -22,6 +28,7 @@ for(const [file,keys] of Object.entries(required)){
  assert(s.includes('league-data.mjs'),file+' must use shared access');
  for(const key of keys){assert(s.includes("'"+key+"'")||s.includes('"'+key+'"'),file+' missing '+key);assert(hub.includes(key+':'),key+' not registered');}
  assert(!retired.test(s),file+' reintroduced direct statistical dependency');
+ if(['assets/central-fortune.mjs','assets/current-advanced-metrics.mjs','assets/expanded-records.mjs','assets/placement-statistics-ui.mjs','assets/verified-sleeper-placement-ui.mjs','assets/manager-playoff-resume.mjs'].includes(file))assert(!/\bfetch\s*\(/.test(s),file+' bypassed the shared loader');
 }
 assert(!read('analytics/records.html').includes('id="book-data"'));
 assert(!read('analytics/records-archive.html').includes('id="records-data"'));

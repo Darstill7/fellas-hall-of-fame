@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 // Source-backed extended records: manager inclusion without invented league titles.
 const css=new URL("./expanded-records.css",import.meta.url).href;
 if(!document.querySelector('link[data-expanded-record-css]')){
@@ -140,14 +141,11 @@ function renderExplorer(data){
  render();
 }
 try{
- const res=await fetch(new URL("../data/expanded_records_verified_v1.json",import.meta.url));
- if(!res.ok)throw Error("Expanded records archive: HTTP "+res.status);
- const data=await res.json();
+ const data=await loadLeagueData('expandedRecords');
  // Keep the first screen resilient: finishing receipt failure must not block every record.
  try{
-  const placement=await fetch(new URL("../data/fellas_final_placements_2016_2025_verified.json",import.meta.url));
-  if(placement.ok){
-   const official=await placement.json();
+  const official=await loadLeagueData('finalPlacements');
+  if(official){
    if(Array.isArray(official.seasons)){
     const map=new Map();
     for(const season of official.seasons)for(const finish of season.finishes||[]){

@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 // Current-season Advanced Metrics: derive all-play from the same verified weekly team scores as the season hub.
 // No historical claims are inferred from incomplete weeks or older editorial snapshots.
 const rows = document.getElementById('current-metrics-rows');
@@ -9,9 +10,7 @@ const fmt = n => Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maxim
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const percent = n => (n>=0?'+':'')+fmt(n);
 try {
-  const response = await fetch('../data/season_weekly_matchups_2016_2026_v1.json', {cache:'no-store'});
-  if (!response.ok) throw Error('Approved season results could not be downloaded');
-  const data = await response.json();
+  const data = await loadLeagueData('weeklyMatchups');
   const season = data.bySeason?.['2026'];
   if (!season) throw Error('Verified 2026 season dataset is missing');
   const games = season.games.filter(g => g.stage === 'regular');
