@@ -1,7 +1,10 @@
+import {latestSeasonYear} from './season-context.mjs';
 import {loadLeagueData} from './league-data.mjs';
 // A single-cutoff personalized dashboard; no stale probability mixing.
 export function buildManagerDashboard(core,guide,race,name){
- const m=core.managers?.[name],season=guide['2026'],rows=season?.standings;
+ const year=latestSeasonYear(guide);
+ if(core.completedThrough?.year!==undefined&&core.completedThrough.year!==year)throw Error('Mixed core and season years');
+ const m=core.managers?.[name],season=guide[year],rows=season?.standings;
  if(!m||!Array.isArray(rows)||rows.length!==10||new Set(rows.map(r=>r.name)).size!==10)throw Error('Missing canonical manager standings');
  const week=Number(core.completedThrough?.week??String(season.summary||'').match(/Week\s+(\d+)/)?.[1]);
  if(!Number.isInteger(week)||week<1||week>14)throw Error('Invalid completed week');
@@ -9,7 +12,7 @@ export function buildManagerDashboard(core,guide,race,name){
  if(guideWeek!==week)throw Error('Mixed core and season cutoffs');
  const valid=r=>['w','l','t'].every(k=>Number.isInteger(r[k]??0)&&(r[k]??0)>=0)&&r.w+r.l+(r.t??0)===week&&Number.isFinite(r.pf)&&Number.isFinite(r.pa);
  if(!rows.every(valid))throw Error('Invalid standings');
- const r=rows.find(x=>x.name===name),annual=m.annual?.['2026'];
+ const r=rows.find(x=>x.name===name),annual=m.annual?.[year];
  if(!r||!annual||['w','l','t'].some(k=>(annual[k]??0)!==(r[k]??0)))throw Error('Career season record mismatch');
  if(m.games!==m.w+m.l+(m.t??0)||m.games<1)throw Error('Invalid career record');
  const scoringRank=1+rows.filter(x=>x.pf>r.pf).length;
@@ -23,7 +26,7 @@ export function buildManagerDashboard(core,guide,race,name){
 }
 // Reconcile the complete weekly ledger before drawing trends or streaks.
 export function buildSeasonTrajectory(ledger,guide,name,week){
- const rows=guide['2026'].standings, games=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
+ const year=latestSeasonYear(guide),rows=guide[year].standings, games=ledger.games.filter(g=>g.year===year&&g.stage==='regular');
  if(games.length!==week*5)throw Error('Weekly ledger cutoff mismatch');
  const names=new Set(rows.map(r=>r.name)),totals=new Map([...names].map(n=>[n,{w:0,l:0,t:0,pf:0,pa:0}]));
  const history=[],seen=new Set(),cents=n=>Math.round(n*100);
@@ -44,7 +47,7 @@ export function buildSeasonTrajectory(ledger,guide,name,week){
 export function buildUpcomingSchedule(core,guide,race,name,week){
  if(race?.verified_through_week!==week)return [];
  const normalize=n=>n==='Tom'?'Thommy':n;
- const names=new Set(guide['2026'].standings.map(r=>r.name)),result=[];
+ const names=new Set(guide[latestSeasonYear(guide)].standings.map(r=>r.name)),result=[];
  for(let w=week+1;w<=14;w++){
   const fixtures=race.fixtures?.[w];if(!Array.isArray(fixtures)||fixtures.length!==5)break;
   const pairs=fixtures.map(p=>Array.isArray(p)?p.map(normalize):[]);

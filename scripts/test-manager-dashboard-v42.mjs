@@ -19,3 +19,11 @@ check(buildUpcomingSchedule(core,guide,{...race,verified_through_week:0},'Stilly
 check(buildUpcomingSchedule(core,guide,{...race,fixtures:{2:Array(5).fill(['Stilly','Tom'])}},'Stilly',1),[]);
 check(careerMilestones(68),{target:70,remaining:2});check(careerMilestones(70),{target:80,remaining:10});
 console.log('MANAGER DASHBOARD 4.2 PASS '+JSON.stringify({checks}));
+
+// Future season fixture: the published season, not a literal year, controls the dashboard.
+const futureGuide={2027:guide[2026]};
+const futureCore={...core,completedThrough:{year:2027,week:1},managers:{Stilly:{...core.managers.Stilly,annual:{2027:core.managers.Stilly.annual[2026]}}}};
+assert.equal(buildManagerDashboard(futureCore,futureGuide,race,'Stilly').week,1);
+assert.equal(buildSeasonTrajectory({games:games.map(g=>({...g,year:2027}))},futureGuide,'Stilly',1).streak,'W1');
+assert.throws(()=>buildManagerDashboard(core,futureGuide,race,'Stilly'),/Mixed core and season years/);
+console.log('PASS: next-season dashboard and mismatched year rejection');

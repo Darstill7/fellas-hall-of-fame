@@ -1,3 +1,4 @@
+import {latestSeasonYear} from './season-context.mjs';
 import {loadLeagueData} from './league-data.mjs';
 // Franchise Timeline 4.3: regular-season performance and postseason placement remain separate.
 const normalize=n=>n==='Tom'?'Thommy':n;
@@ -6,18 +7,19 @@ export function buildFranchiseTimeline(core,guide,endings,name){
  const m=core.managers?.[name];if(!m?.annual)throw Error('Career archive unavailable');
  const finishRows=endings?.managers?.[name]??[];
  if(!Array.isArray(finishRows)||new Set(finishRows.map(r=>r.year)).size!==finishRows.length)throw Error('Duplicate or invalid season endings');
- const rows=[];
+ const latest=latestSeasonYear(guide),rows=[];
  for(const [key,a] of Object.entries(m.annual)){
   const year=Number(key),season=guide[key],standings=season?.standings;
-  if(!Number.isInteger(year)||year<2016||year>2026||!Array.isArray(standings)||new Set(standings.map(r=>normalize(r.name))).size!==standings.length)throw Error('Invalid season archive '+key);
+  if(!Number.isInteger(year)||year<2016||year>latest||!Array.isArray(standings)||new Set(standings.map(r=>normalize(r.name))).size!==standings.length)throw Error('Invalid season archive '+key);
   const r=standings.find(r=>normalize(r.name)===name);
   if(!r||!['w','l','t'].every(k=>Number.isInteger(a[k]??0)&&(a[k]??0)>=0&&(a[k]??0)===(r[k]??0))||a.games!==a.w+a.l+(a.t??0)||a.games!==r.games||a.games<1||![r.pf,r.pa].every(Number.isFinite))throw Error('Season record mismatch '+key);
-  const f=year===2026?null:finishRows.find(x=>x.year===year);
+  const active=year===latest&&!season.champion;
+  const f=active?null:finishRows.find(x=>x.year===year);
   const champion=normalize(season.champion);
   if(f?.finalRank===1&&champion!==name||champion===name&&f?.finalRank!==1)throw Error('Championship sources disagree '+key);
   const finish=Number.isInteger(f?.finalRank)&&f.finalRank>=1&&f.finalRank<=standings.length?f.finalRank:null;
   const award=finish!==null&&finish===standings.length&&f?.awards?.includes('Shitter of the Year');
-  rows.push({year,era:year<2020?'ESPN':'Sleeper',w:r.w,l:r.l,t:r.t??0,games:a.games,pf:r.pf,pa:r.pa,winPct:(r.w+(r.t??0)/2)/a.games,average:r.pf/a.games,scoringRank:1+standings.filter(x=>x.pf>r.pf).length,leagueSize:standings.length,finish,award:!!award,active:year===2026,source:f?.source??null,note:f?.note??null,awardNote:award?f.awardNote:null});
+  rows.push({year,era:year<2020?'ESPN':'Sleeper',w:r.w,l:r.l,t:r.t??0,games:a.games,pf:r.pf,pa:r.pa,winPct:(r.w+(r.t??0)/2)/a.games,average:r.pf/a.games,scoringRank:1+standings.filter(x=>x.pf>r.pf).length,leagueSize:standings.length,finish,award:!!award,active,source:f?.source??null,note:f?.note??null,awardNote:award?f.awardNote:null});
  }
  if(rows.reduce((n,r)=>n+r.games,0)!==m.games||['w','l','t'].some(k=>rows.reduce((n,r)=>n+r[k],0)!==(m[k]??0)))throw Error('Career season totals disagree');
  return rows.sort((a,b)=>b.year-a.year);
@@ -39,7 +41,7 @@ export async function mountFranchiseTimeline({name,host,root='../../'}){
  try{
   const [core,guide,endings]=await Promise.all([loadLeagueData('careerCore'),loadLeagueData('seasonGuide'),loadLeagueData('seasonEndings')]);
   const rows=buildFranchiseTimeline(core,guide,endings,name);
-  status.textContent='Regular-season results and final placements are separate. Completed seasons only for honors; 2026 is ongoing.';
+  status.textContent='Regular-season results and final placements are separate. Completed seasons only for honors.'+(rows.some(r=>r.active)?' '+latestSeasonYear(guide)+' is ongoing.':'');
   const complete=rows.filter(r=>!r.active);
   if(complete.length){
    const best=complete.reduce((a,b)=>b.winPct>a.winPct?b:a),rank=complete.reduce((a,b)=>b.scoringRank<a.scoringRank?b:a);
