@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'assets/schedule-matrix.js':['scheduleIntelligence'],
+ 'assets/alternate-history-what-if.js':['scheduleIntelligence'],
+ 'assets/schedule-superlatives.js':['scheduleIntelligence'],
  'assets/all-time-luck.js':['ratingLuckEvidence','homeProjection'],
  'assets/luck-performance-chart.mjs':['luckPerformance'],
  'assets/manager-schedule-luck.mjs':['scheduleLuck','luckPerformance'],
@@ -44,7 +47,7 @@ const retired=/manager_record_books_2016_2026\.json|career_core_generated\.json|
 for(const [file,keys] of Object.entries(required)){
  const s=read(file);
  assert(s.includes('league-data.mjs'),file+' must use shared access');
- for(const key of keys){assert(s.includes("'"+key+"'")||s.includes('"'+key+'"'),file+' missing '+key);assert(hub.includes(key+':')||key==='ratingLuckEvidence'&&hub.includes("key==='ratingLuckEvidence'")&&hub.includes('deriveRatingLuck(ledger,career)'),key+' not registered');}
+ for(const key of keys){assert(s.includes("'"+key+"'")||s.includes('"'+key+'"'),file+' missing '+key);assert(hub.includes(key+':')||key==='scheduleIntelligence'&&hub.includes("key==='scheduleIntelligence'")&&hub.includes('buildScheduleIntelligence(ledger,guide)')||key==='ratingLuckEvidence'&&hub.includes("key==='ratingLuckEvidence'")&&hub.includes('deriveRatingLuck(ledger,career)'),key+' not registered');}
  assert(!retired.test(s),file+' reintroduced direct statistical dependency');
  if(['assets/central-fortune.mjs','assets/current-advanced-metrics.mjs','assets/expanded-records.mjs','assets/placement-statistics-ui.mjs','assets/verified-sleeper-placement-ui.mjs','assets/manager-playoff-resume.mjs'].includes(file))assert(!/\bfetch\s*\(/.test(s),file+' bypassed the shared loader');
 }

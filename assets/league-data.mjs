@@ -1,3 +1,4 @@
+import {buildScheduleIntelligence} from './schedule-intelligence.mjs';
 import {deriveRatingLuck} from './rating-luck-from-matchups.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
@@ -50,6 +51,10 @@ const sources=Object.freeze({
 });
 const pending=new Map();
 export function loadLeagueData(key){
+ if(key==='scheduleIntelligence'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('matchups'),loadLeagueData('seasonGuide')]).then(([ledger,guide])=>buildScheduleIntelligence(ledger,guide)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='ratingLuckEvidence'){
   if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('matchups'),loadLeagueData('careerCore')]).then(([ledger,career])=>deriveRatingLuck(ledger,career)).catch(e=>{pending.delete(key);throw e}));
   return pending.get(key);
