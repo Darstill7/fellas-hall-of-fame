@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/verify-locked-trade-receipts.mjs
+      - run: node scripts/verify-faab-provider-receipts.mjs
       - run: node platform/build-fellas-facts.mjs --check
       - run: node platform/build-fellas-central-db.mjs
       - run: node platform/export-fellas-trade-museum.mjs --check
