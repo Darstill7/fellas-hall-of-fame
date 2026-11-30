@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'analytics/awards.html':['statisticalAwards'],
  'seasons/historical-awards.html':['statisticalAwards','espnPunishmentAwards','placementReceipts'],
  'analytics/awards-show.html':['statisticalAwards','archivedAnnualAwards','espnPunishmentAwards','placementReceipts'],
  'assets/faab-receipts-page.mjs':['waiverReceipts'],

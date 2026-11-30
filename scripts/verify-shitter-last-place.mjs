@@ -63,9 +63,10 @@ for(const [yearText,winner] of Object.entries(expected)){
 }
 check(Object.values(endings.managers).flat().every(x=>x.year!==2026||!x.awards?.includes('Shitter of the Year')),
  '2026 unfinished season must not have Shitter');
+const hub=fs.readFileSync('assets/league-data.mjs','utf8');
 for(const path of ['seasons/historical-awards.html','analytics/awards-show.html','seasons/espn-origins.html']){
  const html=fs.readFileSync(path,'utf8');
- check(html.includes('espn_shitter_of_the_year_2016_2019.json')&&
+ check((path==='seasons/espn-origins.html'?html.includes('espn_shitter_of_the_year_2016_2019.json'):html.includes("loadLeagueData('espnPunishmentAwards')")&&hub.includes("espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json'"))&&
   html.includes('last')&&html.includes('Shitter of the Year'),
   path+' must show source-backed last-place awards');
  check(!html.includes('not necessarily the last-place finisher')&&
@@ -74,7 +75,7 @@ for(const path of ['seasons/historical-awards.html','analytics/awards-show.html'
 }
 for(const path of ['seasons/historical-awards.html','analytics/awards-show.html']){
  const html=fs.readFileSync(path,'utf8');
- check(html.includes('sleeper_postseason_placement_receipts_2020_2025.json'),
+ check(html.includes("loadLeagueData('placementReceipts')")&&hub.includes("placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json'")&&html.includes('toiletBowl'),
   path+' missing full Sleeper last-place history');
 }
 if(fail.length){console.error('Shitter last-place verification FAILED:\n'+fail.join('\n'));process.exit(1)}
