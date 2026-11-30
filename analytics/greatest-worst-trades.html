@@ -42,6 +42,7 @@
 <p class="source-note">Primary data: <a href="../data/greatest_worst_trades_research_v1.json">audited research registry</a>. These rankings are <strong>not</strong> definitive all-time rankings of every trade since the 2016 league origin.</p></section>
 </main><footer class="wrap">The Fellas Hall of Fame · Source-audited fantasy trade history · Research through completed 2025 seasons</footer>
 <script type="module">
+import {loadLeagueData} from '../assets/league-data.mjs';
 const root=document.getElementById('trade-results'),status=document.getElementById('trade-status');
 const gain=document.getElementById('view-gains'),loss=document.getElementById('view-losses');
 let data=null,mode='gains';
@@ -109,5 +110,5 @@ function render(){
 }
 gain.addEventListener('click',()=>{mode='gains';render()});
 loss.addEventListener('click',()=>{mode='losses';render()});
-fetch('../data/greatest_worst_trades_research_v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Trade research unavailable');return r.json()}).then(d=>{if(d.schema!=='fellas-greatest-worst-trades-research-v1'||d.rankedObservedPARAdvantage?.length!==10)throw Error('Unexpected research registry');data=d;render()}).catch(error=>{root.textContent='The ranking is temporarily unavailable. The documented headline cases remain above.';status.textContent='Source data could not be loaded.';console.warn(error)});
+loadLeagueData('tradeRankingResearch').then(d=>{if(d.schema!=='fellas-greatest-worst-trades-research-v1'||d.rankedObservedPARAdvantage?.length!==10)throw Error('Unexpected research registry');data=d;render()}).catch(error=>{root.textContent='The ranking is temporarily unavailable. The documented headline cases remain above.';status.textContent='Source data could not be loaded.';console.warn(error)});
 </script></body></html>
