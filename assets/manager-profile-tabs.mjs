@@ -141,9 +141,7 @@ async function mountVerifiedDefiningMoment(){
  const name=profileName==='Tom'?'Thommy':profileName;
  if(!profileHero||!name||profileHero.querySelector('[data-defining-moment]'))return;
  try{
-  const response=await fetch('../../data/manager_defining_moments_verified_v1.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Verified defining moments HTTP '+response.status);
-  const archive=await response.json(),record=archive.managers?.[name];
+  const archive=await loadLeagueData('managerDefiningMoments'),record=archive.managers?.[name];
   if(!record)return;
   const safe=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const element=document.createElement('aside');
@@ -530,8 +528,8 @@ function populateManagerResearch(quick,manager){
  void mountDraftTradeCareer(shelfBody,keeperManager);
  void mountManagerSeasonEvidence(shelfBody,keeperManager);
  void Promise.all([
-  fetch('../../data/manager_acquisition_distinct_v1.json').then(res=>{if(!res.ok)throw Error('Pickup source unavailable');return res.json()}),
-  fetch('../../data/keeper_2026_website_research_v1.json').then(res=>{if(!res.ok)throw Error('Keeper source unavailable');return res.json()})
+  loadLeagueData('managerDistinctAcquisitions'),
+  loadLeagueData('keeperResearch2026')
  ]).then(([pickups,keepers])=>{
   if(pickups.status!=='observational_only_not_skill_grade'||!Array.isArray(pickups.byManager)||
      keepers.season!==2026||!Number.isInteger(keepers.throughWeek)||keepers.throughWeek<8||
@@ -791,8 +789,7 @@ function mountCareerExhibit(){
  const hubHeading=hub.querySelector('h2');
  if(hubHeading)hubHeading.textContent='Choose your next chapter';
  // Preview the exact opening sentences of the verified editorial biography.
- fetch('../../data/manager_biographies_awards.json',{cache:'no-store'})
-  .then(response=>{if(!response.ok)throw Error('Biography unavailable');return response.json()})
+ loadLeagueData('managerBiographies')
   .then(data=>{
    const bio=data.managers?.[profileName==='Tom'?'Tom':slug]?.biography;
    if(typeof bio!=='string'||!bio.trim())return;
@@ -826,10 +823,7 @@ function mountManagerSeasonPulse(){
  const exhibit=document.querySelector('.hof-career-exhibit');
  const hub=document.querySelector('.manager-home-hub');
  if(exhibit)exhibit.before(pulse);else if(hub)hub.before(pulse);else hero.after(pulse);
- fetch('../../data/season_guide.json',{cache:'no-store'}).then(response=>{
-  if(!response.ok)throw Error('Season guide unavailable');
-  return response.json();
- }).then(seasons=>{
+ loadLeagueData('seasonGuide').then(seasons=>{
   const season=seasons['2026'],standing=season?.standings?.find(row=>row.name===name);
   if(!standing||!Number.isFinite(standing.w)||!Number.isFinite(standing.l))throw Error('Current-season record unavailable');
   const stats=pulse.querySelector('.profile-season-pulse-stats');
