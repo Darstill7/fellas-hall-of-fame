@@ -64,6 +64,11 @@ const sources=Object.freeze({
  waiverAwardEvidence:'waiver_award_candidates.json',
  lineupHistory:'lineup_hindsight_coverage_2020_2025.json',
  startSitResearch:'../data-integrity/sleeper-start-sit-ui-benchmarks-2026-week8.json',
+ tradeRankingResearch:'greatest_worst_trades_research_v1.json',
+ franchisePlayerLegends:'franchise_player_legends.json',
+ franchiseMountRushmore:'franchise_mount_rushmore.json',
+ warResearchLeaderboard:'fellas_war_leaderboard_compact.json',
+ archivedTrophyCases:'manager_historical_trophy_cases_v1.json',
  frontOffice:'front-office/managers.json'
 });
 const pending=new Map();

@@ -321,6 +321,6 @@ for(const [id,m] of Object.entries(careers.managers)){
 }
 for(const path of ['assets/manager-historical-records.js','assets/manager-verified-season-endings.js','assets/manager-trophy-cases.js','assets/espn-franchise-lineage.js']){
  const script=read(path);
- assert(path==='assets/manager-historical-records.js'?bound(script,'careerDetail','fellas-central-career-v1.json'):path==='assets/manager-verified-season-endings.js'?bound(script,'seasonEndings','manager_verified_season_endings_v1.json'):script.includes("location.pathname.endsWith('/index.html')"),'Historical module missing profile depth support: '+path);
+ assert(path==='assets/manager-historical-records.js'?bound(script,'careerDetail','fellas-central-career-v1.json'):path==='assets/manager-verified-season-endings.js'?bound(script,'seasonEndings','manager_verified_season_endings_v1.json'):path==='assets/manager-trophy-cases.js'?bound(script,'statisticalAwards','fellas-central-statistical-awards-v1.json'):script.includes("location.pathname.endsWith('/index.html')"),'Historical module missing profile depth support: '+path);
 }
 console.log('Public core consumers verified for '+Object.keys(managers).length+' active managers and '+count+' regular-season games');
