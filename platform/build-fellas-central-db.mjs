@@ -56,6 +56,7 @@ try{
  CREATE TABLE roster_snapshot(year INTEGER NOT NULL,observed_on TEXT NOT NULL,roster TEXT NOT NULL,player_id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,observed_on,player_id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
  CREATE TABLE espn_draft_owner(year INTEGER NOT NULL,roster TEXT NOT NULL,manager TEXT NOT NULL,PRIMARY KEY(year,roster));
  CREATE TABLE draft_receipt(provider TEXT NOT NULL,year INTEGER NOT NULL,receipt_key TEXT NOT NULL,roster TEXT NOT NULL,manager TEXT NOT NULL,player_id TEXT NOT NULL,overall INTEGER,round INTEGER,keeper INTEGER,pick_order_verified INTEGER NOT NULL CHECK(pick_order_verified IN (0,1)),payload TEXT NOT NULL,PRIMARY KEY(provider,year,receipt_key),CHECK((pick_order_verified=0 AND overall IS NULL AND round IS NULL) OR (pick_order_verified=1 AND overall IS NOT NULL AND round IS NOT NULL)));
+ CREATE VIEW recorded_keeper_selection AS SELECT year,manager,roster,player_id,overall,round,payload FROM draft_receipt WHERE provider='sleeper' AND keeper=1;
  CREATE TABLE waiver_receipt(year INTEGER NOT NULL,id TEXT NOT NULL,week INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('complete','failed')),bid INTEGER NOT NULL CHECK(bid>=0),managers TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,id));
  CREATE VIEW winning_waiver_receipt AS SELECT * FROM waiver_receipt WHERE status='complete';
  CREATE TABLE waiver_receipt_coverage(year INTEGER PRIMARY KEY,through_week INTEGER NOT NULL,payload TEXT NOT NULL);
@@ -88,6 +89,15 @@ try{
  insert('INSERT INTO waiver_receipt_coverage VALUES (?,?,?)',receipts.coverage.map(r=>[r.year,r.throughWeek,j(r)]));
  assert.equal(db.prepare("SELECT count(*) AS n FROM draft_receipt WHERE provider='espn'").get().n,598);
  assert.equal(db.prepare("SELECT count(*) AS n FROM draft_receipt WHERE year=2018 AND overall IS NULL AND round IS NULL").get().n,160);
+ for(const year of [2025,2026]){
+  assert.equal(db.prepare("SELECT count(*) AS n FROM draft_receipt WHERE year=?").get(year).n,150);
+  assert.equal(db.prepare("SELECT count(*) AS n FROM recorded_keeper_selection WHERE year=?").get(year).n,20);
+  for(const row of db.prepare("SELECT manager,count(*) AS n FROM recorded_keeper_selection WHERE year=? GROUP BY manager").all(year))assert.equal(row.n,2);
+ }
+ const tracked=f.keeperSelections.flatMap(m=>m.keepers.map(k=>({manager:m.manager,round:k.round2026,player:k.player})));
+ const observed=db.prepare("SELECT manager,round,payload FROM recorded_keeper_selection WHERE year=2026").all().map(r=>({manager:r.manager,round:r.round,player:JSON.parse(r.payload).player}));
+ const key=r=>JSON.stringify([r.manager,r.round,r.player]);
+ assert.deepEqual(tracked.map(key).sort(),observed.map(key).sort(),'2026 tracker must match original draft receipts');
  for(const r of receipts.coverage){const actual=db.prepare('SELECT count(*) AS n,coalesce(sum(bid),0) AS spend FROM winning_waiver_receipt WHERE year=?').get(r.year);assert.equal(actual.n,r.complete);assert.equal(actual.spend,r.spend);assert.equal(db.prepare("SELECT count(*) AS n FROM waiver_receipt WHERE year=? AND status='failed'").get(r.year).n,r.failed);}
  const counts={};
  for(const name of ['matchup','championship_matchup','identity','starter','draft_pick','transaction_fact','trade','trade_side','trade_acquisition','trade_ownership','roster_snapshot','espn_draft_owner','draft_receipt','waiver_receipt','waiver_receipt_coverage'])counts[name]=Number(db.prepare('SELECT count(*) AS n FROM '+name).get().n);

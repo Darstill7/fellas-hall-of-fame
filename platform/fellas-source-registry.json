@@ -91,6 +91,10 @@
         2026
       ],
       "role": "Successful and failed provider claims, distinct from completed transaction ledger; only completed bids count as spend"
+    },
+    "sleeper2026DraftReceipts": {
+      "path": "data/fellas_2026_sleeper_draft_board_verified_v1.json",
+      "role": "Confirmed original provider draft picks and recorded keeper flags; not current ownership"
     }
   },
   "pendingDomains": [

@@ -29,6 +29,15 @@ export function loadHistoricalReceipts(identity){
   assert(Number.isInteger(p.overall)&&Number.isInteger(p.round)&&typeof p.isKeeper==='boolean'&&p.playerId);
   draft.push({provider:'sleeper',year:2025,receiptKey:String(p.overall),roster,manager,playerId:String(p.playerId),overall:p.overall,round:p.round,keeper:p.isKeeper,pickOrderVerified:true,payload:p});
  }
+ const provider2026=read('data/fellas_2026_sleeper_draft_board_verified_v1.json');
+ assert.equal(provider2026.year,2026);assert.equal(provider2026.status,'complete');
+ assert.equal(provider2026.picks.length,provider2026.rounds*provider2026.teams);
+ for(const p of provider2026.picks){
+  const roster=String(p.rosterId),manager=owners.get('2026:'+roster);
+  assert(manager&&manager===p.manager,'2026 draft manager mismatch');
+  assert(Number.isInteger(p.overall)&&Number.isInteger(p.round)&&typeof p.keeper==='boolean'&&p.playerId);
+  draft.push({provider:'sleeper',year:2026,receiptKey:String(p.overall),roster,manager,playerId:String(p.playerId),overall:p.overall,round:p.round,keeper:p.keeper,pickOrderVerified:true,payload:p});
+ }
  const claims=[],coverage=[];
  for(let year=2020;year<=2026;year++){
   const file=read('data-integrity/faab-provider-receipts-'+year+'.json');
