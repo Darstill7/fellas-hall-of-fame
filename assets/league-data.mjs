@@ -49,6 +49,7 @@ const sources=Object.freeze({
  draftKeeperValue:'draft_keeper_value_pilot_2025_2026w8_v1.json',
  seasonEndings:'manager_verified_season_endings_v1.json',
  acquisitionSeasons:'manager_acquisition_by_season_v1.json',
+ acquisitionReceipts:'fellas-central-acquisition-receipts-v1.json',
  championshipStories:'championship_season_stories_2016_2025_v1.json',
  tradeCoverage:'war_2025_coverage_gates.json',
  tradeLineage:'trade_lineage_v2.json',

@@ -30,6 +30,7 @@ jobs:
       - name: Validate historical receipt projections without publishing
         run: |
           node platform/export-fellas-historical-receipts.mjs --validate-only
+          cp data/fellas-central-acquisition-receipts-v1.json /tmp/acquisition-receipts-committed.json
           cp data/fellas-central-keeper-selections-v1.json /tmp/keeper-selections-committed.json
           cp data/fellas-central-keeper-tracker-v1.json /tmp/keeper-tracker-committed.json
           cp data/fellas-central-waiver-receipts-v1.json /tmp/waiver-receipts-committed.json
@@ -38,6 +39,7 @@ jobs:
           cmp /tmp/espn-draft-board-committed.json data/fellas-central-espn-draft-board-v1.json
           cmp /tmp/waiver-receipts-committed.json data/fellas-central-waiver-receipts-v1.json
           cmp /tmp/keeper-selections-committed.json data/fellas-central-keeper-selections-v1.json
+          cmp /tmp/acquisition-receipts-committed.json data/fellas-central-acquisition-receipts-v1.json
           cmp /tmp/keeper-tracker-committed.json data/fellas-central-keeper-tracker-v1.json
       - uses: actions/upload-artifact@v4
         with:
