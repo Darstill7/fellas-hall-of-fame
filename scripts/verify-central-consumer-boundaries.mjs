@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'seasons/espn-draft-history.html':['espnDraftBoards'],
  'assets/manager-rivalry-resume.js':['matchups'],
  'assets/manager-h2h-explorer.js':['matchups'],
  'assets/manager-season-history.js':['seasonEndings','careerCore'],

@@ -27,7 +27,19 @@ jobs:
       - run: node platform/export-fellas-heartbreak.mjs --check
       - run: node platform/export-fellas-brutal.mjs --check
       - name: Validate historical receipt projections without publishing
-        run: node platform/export-fellas-historical-receipts.mjs --validate-only
+        run: |
+          node platform/export-fellas-historical-receipts.mjs --validate-only
+          cp data/fellas-central-espn-draft-board-v1.json /tmp/espn-draft-board-committed.json
+          node platform/export-fellas-historical-receipts.mjs
+          cmp /tmp/espn-draft-board-committed.json data/fellas-central-espn-draft-board-v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central-historical-receipt-projections
+          path: |
+            data/fellas-central-espn-draft-board-v1.json
+            data/fellas-central-draft-receipts-v1.json
+            data/fellas-central-waiver-receipts-v1.json
+          if-no-files-found: error
       - run: node scripts/test-manager-identity.mjs
       - run: node scripts/test-central-p0-integration.mjs
       - run: node scripts/test-central-weekly-rebuild.mjs
