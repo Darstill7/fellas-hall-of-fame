@@ -147,7 +147,8 @@ const lineagePage=fs.readFileSync('assets/manager-trade-intelligence-page.mjs','
 const lineageHTML=fs.readFileSync('analytics/manager-trade-intelligence.html','utf8');
 const lineageSource=read('trade_lineage_v2.json');
 if(!Array.isArray(lineageSource.chains)||!lineageSource.chains.length)throw Error('Trade-lineage archive missing');
-if(!lineagePage.includes("fetch('../data/trade_lineage_v2.json'")||!lineagePage.includes("e.transfer_confidence")||!lineagePage.includes('not proof of uninterrupted ownership'))throw Error('Trade lineage provenance and caution disconnected');
+const sharedLeagueSources=fs.readFileSync('assets/league-data.mjs','utf8');
+if(!lineagePage.includes("from './league-data.mjs'")||!lineagePage.includes("loadLeagueData('tradeLineage')")||!sharedLeagueSources.includes("tradeLineage:'trade_lineage_v2.json'")||!lineagePage.includes("e.transfer_confidence")||!lineagePage.includes('not proof of uninterrupted ownership'))throw Error('Trade lineage provenance and caution disconnected');
 if(!lineageHTML.includes('id="asset-query"')||!lineageHTML.includes('id="lineage"'))throw Error('Trade lineage search UI missing');
 console.log('Trade lineage archive and source confidence presentation PASS');
 
@@ -161,7 +162,7 @@ if(missingWeek.benchSnapshotAvailable||missingWeek.causalTradeWarReady)throw Err
 const aggregateGate=aggregateTradeImpactReadiness(eventGroups,tradeGate);
 if(aggregateGate.certifiedCausalWar!==0||aggregateGate.certifiedExAnteDecisionGrades!==0)throw Error('Trade WAR published without ownership/availability evidence');
 const impactPage=fs.readFileSync('assets/manager-trade-intelligence-page.mjs','utf8');
-if(!impactPage.includes("war_2025_coverage_gates.json")||!impactPage.includes('certifiedCausalWar'))throw Error('Trade impact readiness not connected');
+if(!impactPage.includes("loadLeagueData('tradeCoverage')")||!sharedLeagueSources.includes("tradeCoverage:'war_2025_coverage_gates.json'")||!impactPage.includes('certifiedCausalWar'))throw Error('Trade impact readiness not connected');
 console.log('Historical trade impact eligibility gate PASS');
 
 const lineupResearchHTML=fs.readFileSync('analytics/manager-lineup-research.html','utf8');
