@@ -1,0 +1,51 @@
+// Read-only lexical inventory; candidates require human review, not automatic replacement.
+// Run from any directory: node scripts/inventory-runtime-data.mjs > runtime-inventory.json
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const excluded=new Set(['.git','.github','node_modules','_site','scripts','data','data-integrity','docs','platform']);
+const publicationRoots=new Set(['shitter','weekly-shitter','tuesday-hangover']);
+const hub='assets/league-data.mjs';
+const mapping=Object.fromEntries([...read(hub).matchAll(/^\s*(\w+):'([^']+)',?$/gm)].map(m=>[m[1],path.posix.normalize('data/'+m[2])]));
+if(!Object.keys(mapping).length)throw Error('No registered hub sources detected');
+const sourceByBasename=new Map();
+for(const [key,p] of Object.entries(mapping)){
+ const base=path.posix.basename(p);
+ sourceByBasename.set(base,[...(sourceByBasename.get(base)||[]),key]);
+}
+function walk(dir=''){
+ return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>{
+  const p=path.posix.join(dir,e.name);
+  if(e.isSymbolicLink()||(!dir&&excluded.has(e.name)))return [];
+  if(e.isDirectory())return walk(p);
+  return e.isFile()&&/\.(html|[cm]?js)$/i.test(p)?[p]:[];
+ });
+}
+const files=walk();
+const runtime=files.filter(p=>!publicationRoots.has(p.split('/')[0])&&p!==hub);
+const editorial=files.filter(p=>publicationRoots.has(p.split('/')[0]));
+const items=[];
+for(const file of runtime){
+ const hits=[];
+ const lines=read(file).split(/\r?\n/);
+ for(const [i,line] of lines.entries()){
+  const add=(kind,value,keys=[])=>hits.push({line:i+1,kind,value,keys});
+  for(const m of line.matchAll(/\bloadLeagueData\s*\(\s*['"]([\w]+)['"]/g))add(Object.hasOwn(mapping,m[1])?'hub-key':'unknown-hub-key',m[1]);
+  for(const m of line.matchAll(/['"\x60]([^'"\x60\n]*\.json(?:\?[^'"\x60\n]*)?)['"\x60]/g)){
+   const value=m[1],base=path.posix.basename(value.split('?')[0]);
+   add(sourceByBasename.has(base)?'registered-file-reference':'unclassified-json-reference',value,sourceByBasename.get(base)||[]);
+  }
+  for(const m of line.matchAll(/\b(?:fetch|loadLeagueData)\s*\(\s*(?!['"\x60])([^,\n)]{1,120})/g)){
+   if(!/^\s*['"\x60]/.test(m[1]))add('dynamic-access-review',m[1].trim());
+  }
+  for(const m of line.matchAll(/\b(?:api\.sleeper\.app|api\.sleeper\.com|fantasy\.espn\.com|site\.api\.espn\.com)\b/g))add('provider-reference-review',m[0]);
+  for(const m of line.matchAll(/\b(?:19[89]\d|20[0-9]{2})\b/g))add('year-literal-review',m[0]);
+  for(const m of line.matchAll(/\b(?:champion|holder|manager|currentWeek|currentSeason|recordValue|pointsFor|week)\s*(?:===|==|:|=)\s*(?:['"][^'"]{1,80}['"]|\d+(?:\.\d+)?)/gi))add('fact-literal-review',m[0]);
+ }
+ if(hits.length)items.push({file,hits});
+}
+const counts={};
+for(const {hits} of items)for(const h of hits)counts[h.kind]=(counts[h.kind]||0)+1;
+console.log(JSON.stringify({schema:'fellas-runtime-dependency-inventory-v1',method:'lexical candidates only; comments, fixtures, static prose and legitimate coverage constraints may match; computed paths and embedded data can be missed',scanned:runtime.length,filesWithCandidates:items.length,excludedPublicationFiles:editorial,registeredSources:mapping,counts,items},null,2));
