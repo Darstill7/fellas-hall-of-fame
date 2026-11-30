@@ -47,7 +47,7 @@ const required={
  'assets/manager-playoff-resume.mjs':['espnBrackets','sleeperBrackets','placementReceipts','finalPlacements'],
  'analytics/records.html':['matchups','careerRecords','seasonGuide','draftProduction','trades','recordWatch'],
  'analytics/records-archive.html':['matchups','careerRecords','seasonGuide'],
- 'assets/legacy-resume.js':['legacyEditorial','careerCore','seasonGuide'],
+ 'assets/legacy-resume.js':['legacyEditorial','biographyEvidence'],
  'assets/manager-personal-records-v45.mjs':['careerCore','matchups','careerRecords','seasonGuide'],
  'assets/manager-profile-tabs.mjs':['careerRecords','seasonGuide'],
  'assets/manager-record-ownership.mjs':['careerRecords','seasonGuide'],

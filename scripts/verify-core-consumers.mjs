@@ -191,10 +191,10 @@ assert(weeklyArchivePage.includes("fetch('../data/fellas-central-matchups-v1.jso
 assert(!weeklyArchivePage.includes('season_weekly_matchups_2016_2026_v1.json'),'Weekly season archive still loads duplicate matchup snapshot');
 assert(weeklyArchivePage.includes('const rows=new Map()'),'Weekly season standings must be reconstructed from canonical matchups');
 const legacyResumeRenderer=read('assets/legacy-resume.js');
-assert(bound(legacyResumeRenderer,'careerCore','fellas-central-career-v1.json'),'Legacy resume must use generated career WLT');
+assert(legacyResumeRenderer.includes("loadLeagueData('biographyEvidence')")&&hub.includes("['careerCore','seasonGuide','playoffBrackets','managerBiographies'].map(loadLeagueData)")&&hub.includes("careerCore:'fellas-central-career-v1.json'"),'Legacy resume must use generated career WLT via biography evidence');
 assert(!legacyResumeRenderer.includes('esc(d.record)'),'Legacy resume still displays stale stored WLT');
-assert(bound(legacyResumeRenderer,'seasonGuide','fellas-central-season-guide-v1.json'),'Legacy résumé best season must read canonical season guide');
-assert(legacyResumeRenderer.includes('s.year<=2025'),'Legacy résumé must exclude ongoing season from best-season selection');
+assert(hub.includes("seasonGuide:'fellas-central-season-guide-v1.json'")&&legacyResumeRenderer.includes('facts.bestSeason'),'Legacy résumé best season must read canonical season guide');
+assert(read('assets/biography-evidence.mjs').includes('annual.filter(r=>guide[r.year].champion)'),'Legacy résumé must exclude ongoing season from best-season selection');
 assert(legacyResumeRenderer.includes("manager==='Tom'?'Thommy':manager"),'Legacy résumé must normalize Thommy identity');
 assert(!legacyResumeRenderer.includes('d.bestRecordedRegularSeason'),'Legacy résumé must not display hardcoded best-season snapshot');
 const resumeSeasonGuide=JSON.parse(read('data/season_guide.json'));
