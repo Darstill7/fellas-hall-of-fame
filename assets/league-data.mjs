@@ -51,6 +51,8 @@ const sources=Object.freeze({
  acquisitionSeasons:'fellas-central-manager-acquisition-seasons-v1.json',
  acquisitionReceipts:'fellas-central-acquisition-receipts-v1.json',
  statisticalAwards:'fellas-central-statistical-awards-v1.json',
+ archivedAnnualAwards:'fellas_awards_by_season.json',
+ espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json',
  championshipStories:'championship_season_stories_2016_2025_v1.json',
  tradeCoverage:'war_2025_coverage_gates.json',
  tradeLineage:'trade_lineage_v2.json',

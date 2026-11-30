@@ -33,7 +33,7 @@ try{
  assert.deepEqual(read('data/fellas-central-career-v1.json'),oldCareer,'Rejected rebuild must not overwrite published career');
  // Independently exercise the projection math in this isolated synthetic fixture.
  // This is NOT the approved weekly import path and never bypasses its coverage gate.
- const exporters=['matchups','career','season-guide','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
+ const exporters=['matchups','career','season-guide','statistical-awards','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
  for(const name of exporters)run('platform/export-fellas-'+name+'.mjs');
  for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',['--check']);
  const career=read('data/fellas-central-career-v1.json');
