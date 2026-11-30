@@ -3,6 +3,7 @@
 // This does NOT merge or publish. Full release CI must pass before an operator merges.
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
 // Never process a weekly candidate that has not been explicitly approved for canonical import.
 if(process.env.FELLAS_APPROVE_WEEKLY_IMPORT!=='YES')throw Error('Human approval required: set FELLAS_APPROVE_WEEKLY_IMPORT=YES only after reviewing final Sleeper scores');
 const candidatePath=process.argv[2];
@@ -66,6 +67,8 @@ luck.scope=luck.scope.replace(/2026 Week\d+/, '2026 Week'+candidate.week);
 if(process.argv.includes('--dry-run')) {
  console.log('DRY RUN PASS: staged Week '+candidate.week+', five games, '+standings.length+' manager standings, all-play recomputed; canonical files unchanged.');
 } else {
+ // Refuse incomplete domain inputs before writing any canonical score or projection.
+ verifyWeeklyInputCoverage(candidate.week);
  write(path,ledger);write(mirrorPath,mirror);write(luckPath,luck);
 execFileSync(process.execPath,['scripts/generate-career-core.mjs'],{stdio:'inherit'});
 execFileSync(process.execPath,['scripts/generate-season-guide.mjs'],{stdio:'inherit'});

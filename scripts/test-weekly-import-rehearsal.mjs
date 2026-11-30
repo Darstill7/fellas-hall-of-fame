@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
 const ledgerPath='data/unified_record_book_2016_2026.json';
 const ledger=JSON.parse(fs.readFileSync(ledgerPath,'utf8'));
 const seasonGames=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
@@ -15,6 +16,12 @@ const usingReviewedCandidate=fs.existsSync(file);
 const sourceFiles=[ledgerPath,'data/season_weekly_matchups_2016_2026_v1.json','data/all_time_luck_ratings_v1.json','data/career_core_generated.json','data/season_guide.json'];
 const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const before=sourceFiles.map(hash);
+verifyWeeklyInputCoverage(latestWeek);
+// A deliberately incomplete evidence bundle must fail before canonical import.
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+let rejectedCoverage=false;
+try{verifyWeeklyInputCoverage(latestWeek,p=>{const d=read(p);if(p==='data/acquisitions_2026.json')d.weeks=d.weeks.filter(w=>w.week!==latestWeek);return d})}catch(e){if(!String(e).includes('acquisitions W'+latestWeek))throw e;rejectedCoverage=true;}
+if(!rejectedCoverage)throw Error('Weekly preflight accepted incomplete acquisitions');
 fs.mkdirSync('data-integrity/sleeper-sync-candidates',{recursive:true});
 const fixture={status:'REVIEW_REQUIRED',league:'1340027406009761792',year:2026,week:fixtureWeek,matchupCount:5,games:lastFive.map(g=>({...g,week:fixtureWeek,source:'SYNTHETIC_TEST_ONLY'}))};
 try{

@@ -96,6 +96,11 @@ jobs:
             Weekly matchup approval never automatically certifies record claims.
           add-paths: |
             data/*.json
+            data-integrity/faab-provider-receipts-2026.json
+            data-integrity/faab-manager-spend-research-v1.json
+            data-integrity/keeper-2026-transaction-source-v1.json
+            data-integrity/trade-grading-v2/2026-week10-11-baseline-extension.json
+            assets/fellas-trade-museum-data.js
             index.html
             analytics/*.html
             seasons/*.html
