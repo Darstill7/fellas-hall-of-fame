@@ -98,8 +98,11 @@ for(const fragment of [
 
 // Draft/trade dossier must preserve source limits and a reversible topic flow.
 const transactions=read('assets/manager-draft-trade-career-page.mjs');
+const leagueRegistry=read('assets/league-data.mjs');
+check(transactions.includes("from './league-data.mjs'"),'Transaction dossier must use shared league access');
+check(leagueRegistry.includes("managerDraftTradeEvidence:'manager_draft_trade_profile_evidence_v1.json'"),'Transaction dossier registry must retain source-qualified evidence');
 for(const fragment of [
- 'manager_draft_trade_profile_evidence_v1.json',
+ "loadLeagueData('managerDraftTradeEvidence')",
  'research_only_no_draft_or_trade_skill_grades',
  'career-transaction-lead',
  'career-transaction-scope',
