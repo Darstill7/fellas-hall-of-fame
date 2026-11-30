@@ -10,7 +10,7 @@ export function awardCards(s){
  add('Most Points Against','pointsAgainstLeader',manager,r=>points(r.value)+' points conceded');
  const weeks=r=>r.holders.map(x=>x.manager+' W'+x.week+' vs '+x.opponent).join('; ');
  add('Single-Week Explosion','highestWeek',manager,r=>points(r.value)+' points · '+weeks(r));
- add('The Basement','lowestWeek',manager,r=>points(r.value)+' points · '+weeks(r));
+ add('The Basement · regular season','lowestWeek',manager,r=>points(r.value)+' points · '+weeks(r));
  add('Biggest Blowout','biggestBlowout',r=>r.winner,r=>points(r.value)+' point margin · '+r.holders.map(x=>'W'+x.week+' '+matchup(x)).join('; '));
  add('Closest Finish','closestFinish',matchup,r=>points(r.value)+' point margin · '+r.holders.map(x=>'W'+x.week).join(', '));
  add('Closest Victory','closestVictory',r=>r.winner,r=>points(r.value)+' point margin · '+r.holders.map(x=>'W'+x.week+' '+matchup(x)).join('; '));
