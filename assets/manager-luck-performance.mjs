@@ -1,11 +1,10 @@
+import {loadLeagueData,loadManagerIdentity} from './league-data.mjs';
 // Visual scoring-strength vs opponent-draw summary for every verified manager.
 export async function mountManagerLuckPerformance(profileName,hero,mountTarget=null){
  if(!hero||!profileName||(mountTarget||hero).querySelector('[data-luck-performance]'))return;
- const manager=profileName==='Tom'?'Thommy':profileName;
  try{
-  const response=await fetch('../../data/luck_performance_profiles_2016_2026_v1.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Luck/performance profile data unavailable');
-  const data=await response.json();
+  const [data,identity]=await Promise.all([loadLeagueData('luckPerformance'),loadManagerIdentity()]);
+  const manager=identity.label(profileName)??profileName;
   const row=data.managers?.find(r=>r.manager===manager);
   if(!row||!Number.isFinite(row.completedScoringStrengthPct)||!row.completedWeeks)return;
   const el=(tag,cls,text)=>{
@@ -17,7 +16,7 @@ export async function mountManagerLuckPerformance(profileName,hero,mountTarget=n
   section.dataset.luckPerformance=manager;
   section.setAttribute('aria-label','Luck versus performance');
   const title=el('h2','','Luck vs. Performance');
-  const intro=el('p','flp-muted','How strong were your weekly scores, and how kind were your opponents? Completed seasons through 2025.');
+  const intro=el('p','flp-muted','How strong were your weekly scores, and how kind were your opponents? Completed seasons through '+data.completedThrough+'.');
   const grid=el('div','flp-grid');
   const strength=el('div','flp-panel');
   strength.append(el('div','flp-label','SCORING STRENGTH'),el('strong','flp-value',row.completedScoringStrengthPct.toFixed(1)+'%'));
@@ -50,7 +49,7 @@ export async function mountManagerLuckPerformance(profileName,hero,mountTarget=n
    tbody.append(tr);
   }
   table.append(tbody);tableWrap.append(table);details.append(tableWrap);
-  const note=el('p','flp-footnote','* 2026 is provisional through approved Week '+(data.currentThroughWeek??'—')+' and is excluded from the career metrics above. League size is accounted for in weekly scoring strength; incomplete 2020/2021 Week 14 is excluded.');
+  const note=el('p','flp-footnote','* '+data.currentYear+' is provisional through approved Week '+(data.currentThroughWeek??'—')+' and is excluded from the career metrics above. League size is accounted for in weekly scoring strength; incomplete 2020/2021 Week 14 is excluded.');
   const link=el('a','flp-link','Compare every manager on the interactive chart →');
   link.href='../../analytics/luck-vs-performance.html?manager='+encodeURIComponent(manager);
   details.append(note,link);section.append(details);
