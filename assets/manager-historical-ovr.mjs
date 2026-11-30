@@ -4,7 +4,7 @@ import {makeRatings} from './fellas-rating-model.mjs';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const round=n=>Math.round(n*1000)/1000;
 export function historicalOvrHistory({guide,careers,luck,endings,playoffBrackets}){
- const years=Object.keys(guide).map(Number).filter(y=>y>=2016&&y<=2025&&guide[y]?.champion).sort((a,b)=>a-b);
+ const years=Object.keys(guide).map(Number).filter(y=>Number.isInteger(y)&&y>=2016&&guide[y]?.champion).sort((a,b)=>a-b);
  const results=[];
  for(const year of years){
   const careerData=clone(careers),luckData=clone(luck),active=[];
@@ -42,7 +42,7 @@ export const SEASON_WEIGHTS=Object.freeze({regular:35,allPlay:35,playoffs:8,semi
 export function singleSeasonOvrHistory({guide,careers,luck,playoffBrackets}){
  const bracketByYear=new Map(playoffBrackets.map(s=>[s.year,s]));
  const luckBy=new Map(luck.ranked.map(x=>[x.manager,x]));
- const years=Object.keys(guide).map(Number).filter(y=>y>=2016&&y<=2025&&guide[y]?.champion).sort((a,b)=>a-b);
+ const years=Object.keys(guide).map(Number).filter(y=>Number.isInteger(y)&&y>=2016&&guide[y]?.champion).sort((a,b)=>a-b);
  return years.map(year=>{
   const bracket=bracketByYear.get(year);
   if(!bracket)throw Error('Missing certified playoff bracket for '+year);
@@ -74,7 +74,7 @@ export function careerOvrMilestones(seasons,scale){
  if(!Array.isArray(seasons)||typeof scale!=='function')throw Error('Invalid career timeline');
  let previous=null;
  const rows=seasons.map(s=>{
-  if(!Number.isInteger(s.year)||s.year<2016||s.year>2025||
+  if(!Number.isInteger(s.year)||s.year<2016||
      !s.row||!Number.isFinite(s.row.ovr)||
      !Number.isInteger(s.row.titles)||s.row.titles<0||
      !Number.isInteger(s.row.playoffs)||s.row.playoffs<0||

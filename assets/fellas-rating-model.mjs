@@ -1,11 +1,13 @@
+import {latestSeasonYear} from './season-context.mjs';
 // Fellas living 0–100 rating v1. Never derive a championship from regular season standings.
-// Last completed championship season is 2025; 2026 Week 8 is provisional.
+// Season coverage follows published canonical evidence.
 export const WEIGHTS=Object.freeze({titles:30,finals:5,playoffs:10,regular:20,allPlay:15,recent:5,peak:10,tenure:5});
 const round=n=>Math.round((n+Number.EPSILON)*10)/10;
 const clamp=n=>Math.max(0,Math.min(1,n));
 const pct=(wins,ties,games,prior=14)=>clamp((wins+ties*.5+prior*.5)/(games+prior));
-export function makeRatings({guide,careers,luck,endings,playoffBrackets,asOfYear=null},names=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott','Koble','Halderman','Evans','Schermerhorn']){
- const asOf=asOfYear??Math.max(...Object.keys(guide).map(Number));
+export function makeRatings({guide,careers,luck,endings,playoffBrackets,asOfYear=null},names=Object.keys(careers.managers)){
+ const asOf=asOfYear??latestSeasonYear(guide);
+ const active=new Set((guide[asOf]?.standings??[]).map(r=>r.name==='Tom'?'Thommy':r.name));
  const latestFinished=Math.max(...Object.entries(guide).filter(([year,season])=>Number(year)<=asOf&&season.champion).map(([year])=>Number(year)));
  const luckBy=new Map(luck.ranked.map(x=>[x.manager,x]));
  const rows=names.map(name=>{
@@ -47,7 +49,7 @@ export function makeRatings({guide,careers,luck,endings,playoffBrackets,asOfYear
   const tenurePoints=WEIGHTS.tenure*(1-Math.exp(-seasons/5));
   const breakdown={titles:round(titlePoints),finals:round(finalsPoints),playoffs:round(playoffPoints),regular:round(regPoints),allPlay:round(allPoints),recent:round(recentPoints),peak:round(peakPoints),tenure:round(tenurePoints)};
   const score=round(titlePoints+finalsPoints+playoffPoints+regPoints+allPoints+recentPoints+peakPoints+tenurePoints);
-  return {name,score,rank:0,breakdown,career:`${observed.w}–${observed.l}${observed.t?'–'+observed.t:''}`,titleYears,sevenYearTitles:titleYears.filter(y=>y>=latestFinished-6).length,runnerYears,qualifiedYears,tenure:seasons,form:round(form*100),effectiveTitles:round(titleEquivalent),historical:!['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'].includes(name),provisional2026:true};
+  return {name,score,rank:0,breakdown,career:`${observed.w}–${observed.l}${observed.t?'–'+observed.t:''}`,titleYears,sevenYearTitles:titleYears.filter(y=>y>=latestFinished-6).length,runnerYears,qualifiedYears,tenure:seasons,form:round(form*100),effectiveTitles:round(titleEquivalent),historical:!active.has(name),provisional:!guide[asOf]?.champion,provisional2026:asOf===2026&&!guide[asOf]?.champion};
  });
  rows.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
  rows.forEach((x,i)=>{x.rank=i+1});

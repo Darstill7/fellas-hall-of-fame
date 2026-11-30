@@ -1,9 +1,12 @@
+import {deriveRatingLuck} from '../assets/rating-luck-from-matchups.mjs';
 // Formula integrity and reproducibility checks for the living all-time rating.
 // Run: node scripts/verify-fellas-rating.mjs
 import fs from 'node:fs';
 import {makeRatings,WEIGHTS} from '../assets/fellas-rating-model.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-const inputs={guide:read('data/season_guide.json'),careers:read('data/career_core_generated.json'),luck:read('data/all_time_luck_ratings_v1.json'),endings:read('data/manager_verified_season_endings_v1.json'),playoffBrackets:[...read('data/verified_espn_playoff_brackets_2016_2019.json').seasons,...read('data/verified_sleeper_playoff_brackets_2020_2025.json').seasons]};
+const projection=read('data/fellas-central-career-v1.json');
+const careers={...projection.core,regularSeasonGames:projection.regularSeasonGames};
+const inputs={guide:read('data/fellas-central-season-guide-v1.json'),careers,luck:deriveRatingLuck(read('data/fellas-central-matchups-v1.json'),careers),endings:read('data/manager_verified_season_endings_v1.json'),playoffBrackets:[...read('data/verified_espn_playoff_brackets_2016_2019.json').seasons,...read('data/verified_sleeper_playoff_brackets_2020_2025.json').seasons]};
 const rows=makeRatings(inputs);
 const fail=msg=>{throw Error(msg)};
 if(rows.length!==14||new Set(rows.map(x=>x.name)).size!==14)fail('Current franchises must be unique and total 10');
@@ -26,7 +29,7 @@ if(!rows.find(x=>x.name==='Scott').titleYears.includes(2025))fail('2025 champion
 const page=fs.readFileSync('analytics/power-ratings.html','utf8');
 const ui=fs.readFileSync('assets/fellas-rating-page.mjs','utf8');
 if(!page.includes('Eight bounded components')||!page.includes('Verified playoff appearances <strong>10</strong>')||!page.includes('Recent competitive form <strong>5</strong>')||!page.includes('Scoring dimensions</small>'))fail('Public rating method text is stale');
-if(!ui.includes("playoffs:'Playoffs'")||!ui.includes('verified_espn_playoff_brackets_2016_2019.json')||!ui.includes('verified_sleeper_playoff_brackets_2020_2025.json'))fail('Rating UI not sourcing verified playoff brackets');
+if(!ui.includes("playoffs:'Playoffs'")||!ui.includes("'espnBrackets'")||!ui.includes("'sleeperBrackets'"))fail('Rating UI not sourcing verified playoff brackets');
 if(!page.includes('id="ranking"')||!page.includes('fellas-rating-page.mjs')||!ui.includes('makeRatings')||!ui.includes('fellas-rating-model.mjs'))fail('Rating page not connected to canonical model');
 console.log('Fellas ratings PASS: '+rows.map(r=>r.name+' '+r.score.toFixed(1)).join(' | '));
 
