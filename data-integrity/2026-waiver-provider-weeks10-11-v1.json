@@ -1,0 +1,2419 @@
+{
+  "schema": "fellas-2026-waiver-source-extension-v1",
+  "source": "Connected Sleeper explicit provider weeks",
+  "weekWindows": [
+    {
+      "window": {
+        "mode": "explicit_week",
+        "weeks": [
+          10
+        ],
+        "returned_rows": 47
+      },
+      "limitations": null,
+      "transactions": [
+        {
+          "transaction_id": "1428622254828158976",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "9482",
+              "name": "Michael Mayer",
+              "position": "TE",
+              "team": "LV"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "7600",
+              "name": "Pat Freiermuth",
+              "position": "TE",
+              "team": "PIT"
+            }
+          ],
+          "faab_bid": 5,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1428622033595412480",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "9758",
+              "name": "C.J. Stroud",
+              "position": "QB",
+              "team": "HOU"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1428621776073543680",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "DEN",
+              "name": "Denver Broncos",
+              "position": "DEF",
+              "team": "DEN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 4,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1428620750406811648",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "12533",
+              "name": "Jacory Croskey-Merritt",
+              "position": "RB",
+              "team": "WAS"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "12491",
+              "name": "Corey Kiner",
+              "position": "RB",
+              "team": "NE"
+            }
+          ],
+          "faab_bid": 5,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1428592534338158621",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "9758",
+              "name": "C.J. Stroud",
+              "position": "QB",
+              "team": "HOU"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 5,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1428592405996670988",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "9482",
+              "name": "Michael Mayer",
+              "position": "TE",
+              "team": "LV"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 3,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1428537365894287360",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [
+            {
+              "id": "12509",
+              "name": "Tre' Harris",
+              "position": "WR",
+              "team": "LAC"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 5,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1428537210138791936",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [
+            {
+              "id": "13414",
+              "name": "Kaelon Black",
+              "position": "RB",
+              "team": "SF"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 8,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1428537082577440768",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [
+            {
+              "id": "12533",
+              "name": "Jacory Croskey-Merritt",
+              "position": "RB",
+              "team": "WAS"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 7,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1428435584912732160",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "10"
+          ],
+          "players_added": [
+            {
+              "id": "DEN",
+              "name": "Denver Broncos",
+              "position": "DEF",
+              "team": "DEN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 8,
+          "draft_picks": [],
+          "team_names": [
+            "Nacua Matata"
+          ]
+        },
+        {
+          "transaction_id": "1428425216882647040",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "6"
+          ],
+          "players_added": [
+            {
+              "id": "11637",
+              "name": "Keon Coleman",
+              "position": "WR",
+              "team": "BUF"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Suck My Njigba"
+          ]
+        },
+        {
+          "transaction_id": "1428425108392792064",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "6"
+          ],
+          "players_added": [
+            {
+              "id": "12499",
+              "name": "Elic Ayomanor",
+              "position": "WR",
+              "team": "TEN"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "4663",
+              "name": "Austin Ekeler",
+              "position": "RB",
+              "team": "WAS"
+            }
+          ],
+          "faab_bid": 8,
+          "draft_picks": [],
+          "team_names": [
+            "Suck My Njigba"
+          ]
+        },
+        {
+          "transaction_id": "1428148428814188544",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "1"
+          ],
+          "players_added": [
+            {
+              "id": "13414",
+              "name": "Kaelon Black",
+              "position": "RB",
+              "team": "SF"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Harry Woody"
+          ]
+        },
+        {
+          "transaction_id": "1428592318839005184",
+          "type": "drop",
+          "status": "complete",
+          "timestamp": 1794965460075,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [],
+          "players_dropped": [
+            {
+              "id": "13274",
+              "name": "Germie Bernard",
+              "position": "WR",
+              "team": "PIT"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1428592174101970944",
+          "type": "drop",
+          "status": "complete",
+          "timestamp": 1794965425566,
+          "date": "2026-11-18",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [],
+          "players_dropped": [
+            {
+              "id": "BAL",
+              "name": "Baltimore Ravens",
+              "position": "DEF",
+              "team": "BAL"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1428536872681897984",
+          "type": "drop",
+          "status": "complete",
+          "timestamp": 1794952240680,
+          "date": "2026-11-17",
+          "week": 10,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [],
+          "players_dropped": [
+            {
+              "id": "8126",
+              "name": "Wan'Dale Robinson",
+              "position": "WR",
+              "team": "TEN"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1428087857486008320",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794845187116,
+          "date": "2026-11-16",
+          "week": 10,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [
+            {
+              "id": "9754",
+              "name": "Quentin Johnston",
+              "position": "WR",
+              "team": "LAC"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1427800414346039296",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794776655330,
+          "date": "2026-11-15",
+          "week": 10,
+          "team_ids": [
+            "1"
+          ],
+          "players_added": [
+            {
+              "id": "9479",
+              "name": "Darnell Washington",
+              "position": "TE",
+              "team": "PIT"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "8122",
+              "name": "Zonovan Knight",
+              "position": "RB",
+              "team": "ARI"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Harry Woody"
+          ]
+        },
+        {
+          "transaction_id": "1427541119381561344",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794714834593,
+          "date": "2026-11-15",
+          "week": 10,
+          "team_ids": [
+            "1"
+          ],
+          "players_added": [
+            {
+              "id": "8122",
+              "name": "Zonovan Knight",
+              "position": "RB",
+              "team": "ARI"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Harry Woody"
+          ]
+        },
+        {
+          "transaction_id": "1427488044335788032",
+          "type": "trade",
+          "status": "complete",
+          "timestamp": 1794706462308,
+          "date": "2026-11-15",
+          "week": 10,
+          "team_ids": [
+            "4",
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "7569",
+              "name": "Nico Collins",
+              "position": "WR",
+              "team": "HOU"
+            },
+            {
+              "id": "11564",
+              "name": "Drake Maye",
+              "position": "QB",
+              "team": "NE"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "7569",
+              "name": "Nico Collins",
+              "position": "WR",
+              "team": "HOU"
+            },
+            {
+              "id": "11564",
+              "name": "Drake Maye",
+              "position": "QB",
+              "team": "NE"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "trade_sides": [
+            {
+              "team_id": "4",
+              "acquired": [
+                {
+                  "id": "7569",
+                  "name": "Nico Collins",
+                  "position": "WR",
+                  "team": "HOU"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "11564",
+                  "name": "Drake Maye",
+                  "position": "QB",
+                  "team": "NE"
+                }
+              ]
+            },
+            {
+              "team_id": "9",
+              "acquired": [
+                {
+                  "id": "11564",
+                  "name": "Drake Maye",
+                  "position": "QB",
+                  "team": "NE"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "7569",
+                  "name": "Nico Collins",
+                  "position": "WR",
+                  "team": "HOU"
+                }
+              ]
+            }
+          ],
+          "team_names": [
+            "Worst Team on Paper!",
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1427428323906031616",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794687942057,
+          "date": "2026-11-14",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "2505",
+              "name": "Darren Waller",
+              "position": "TE",
+              "team": "CAR"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "5844",
+              "name": "T.J. Hockenson",
+              "position": "TE",
+              "team": "MIN"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426312718234681344",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1794589515697,
+          "date": "2026-11-13",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR",
+              "team": "MIN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 3,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1427011808434089984",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794588637029,
+          "date": "2026-11-13",
+          "week": 10,
+          "team_ids": [
+            "1"
+          ],
+          "players_added": [
+            {
+              "id": "9501",
+              "name": "DeMario Douglas",
+              "position": "WR",
+              "team": "NE"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "11199",
+              "name": "Emari Demercado",
+              "position": "RB",
+              "team": "HOU"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Harry Woody"
+          ]
+        },
+        {
+          "transaction_id": "1426796462586466304",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794537294578,
+          "date": "2026-11-13",
+          "week": 10,
+          "team_ids": [
+            "1"
+          ],
+          "players_added": [
+            {
+              "id": "11199",
+              "name": "Emari Demercado",
+              "position": "RB",
+              "team": "HOU"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "11628",
+              "name": "Marvin Harrison Jr.",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Harry Woody"
+          ]
+        },
+        {
+          "transaction_id": "1426370901670105088",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794435832950,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "10"
+          ],
+          "players_added": [
+            {
+              "id": "IND",
+              "name": "Indianapolis Colts",
+              "position": "DEF",
+              "team": "IND"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "NO",
+              "name": "New Orleans Saints",
+              "position": "DEF",
+              "team": "NO"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Nacua Matata"
+          ]
+        },
+        {
+          "transaction_id": "1426312658822397952",
+          "type": "drop",
+          "status": "complete",
+          "timestamp": 1794421946772,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [],
+          "players_dropped": [
+            {
+              "id": "5849",
+              "name": "Kyler Murray",
+              "position": "QB",
+              "team": "MIN"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426312553994129408",
+          "type": "drop",
+          "status": "complete",
+          "timestamp": 1794421921779,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [],
+          "players_dropped": [
+            {
+              "id": "13305",
+              "name": "Mike Washington Jr.",
+              "position": "RB",
+              "team": "LV"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426308192341622784",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794420881880,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [
+            {
+              "id": "7002",
+              "name": "Juwan Johnson",
+              "position": "TE",
+              "team": "NO"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "7553",
+              "name": "Kyle Pitts Sr.",
+              "position": "TE",
+              "team": "ATL"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1426308096191385600",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794420858956,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [
+            {
+              "id": "BUF",
+              "name": "Buffalo Bills",
+              "position": "DEF",
+              "team": "BUF"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "CIN",
+              "name": "Cincinnati Bengals",
+              "position": "DEF",
+              "team": "CIN"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1426306351444807680",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794420442976,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [
+            {
+              "id": "MIA",
+              "name": "Miami Dolphins",
+              "position": "DEF",
+              "team": "MIA"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "DET",
+              "name": "Detroit Lions",
+              "position": "DEF",
+              "team": "DET"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1426306285602611200",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794420427278,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "7600",
+              "name": "Pat Freiermuth",
+              "position": "TE",
+              "team": "PIT"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "6130",
+              "name": "Devin Singletary",
+              "position": "RB",
+              "team": "NYG"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1426306124641996800",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1794420388902,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "GB",
+              "name": "Green Bay Packers",
+              "position": "DEF",
+              "team": "GB"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "NYG",
+              "name": "New York Giants",
+              "position": "DEF",
+              "team": "NYG"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1426292501009948672",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "GB",
+              "name": "Green Bay Packers",
+              "position": "DEF",
+              "team": "GB"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1426292464276234240",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "BAL",
+              "name": "Baltimore Ravens",
+              "position": "DEF",
+              "team": "BAL"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1426292442943979520",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "LAR",
+              "name": "Los Angeles Rams",
+              "position": "DEF",
+              "team": "LAR"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1426285194305867776",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "LAR",
+              "name": "Los Angeles Rams",
+              "position": "DEF",
+              "team": "LAR"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 5,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1426283444677136384",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "10"
+          ],
+          "players_added": [
+            {
+              "id": "LAR",
+              "name": "Los Angeles Rams",
+              "position": "DEF",
+              "team": "LAR"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 7,
+          "draft_picks": [],
+          "team_names": [
+            "Nacua Matata"
+          ]
+        },
+        {
+          "transaction_id": "1426283401513566208",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "10"
+          ],
+          "players_added": [
+            {
+              "id": "5947",
+              "name": "Jakobi Meyers",
+              "position": "WR",
+              "team": "JAX"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 4,
+          "draft_picks": [],
+          "team_names": [
+            "Nacua Matata"
+          ]
+        },
+        {
+          "transaction_id": "1426272510042734592",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "12491",
+              "name": "Corey Kiner",
+              "position": "RB",
+              "team": "NE"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 12,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1426217671258574848",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [
+            {
+              "id": "BAL",
+              "name": "Baltimore Ravens",
+              "position": "DEF",
+              "team": "BAL"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1426216975939416064",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [
+            {
+              "id": "12491",
+              "name": "Corey Kiner",
+              "position": "RB",
+              "team": "NE"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 9,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1426210601817878528",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "PIT",
+              "name": "Pittsburgh Steelers",
+              "position": "DEF",
+              "team": "PIT"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "11624",
+              "name": "Xavier Worthy",
+              "position": "WR",
+              "team": "KC"
+            }
+          ],
+          "faab_bid": 3,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426209503493263360",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "11579",
+              "name": "Audric Estime",
+              "position": "RB",
+              "team": "NO"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "4035",
+              "name": "Alvin Kamara",
+              "position": "RB",
+              "team": "NO"
+            }
+          ],
+          "faab_bid": 1,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426209033957691392",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "7600",
+              "name": "Pat Freiermuth",
+              "position": "TE",
+              "team": "PIT"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 2,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426208935072784384",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "5844",
+              "name": "T.J. Hockenson",
+              "position": "TE",
+              "team": "MIN"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "5022",
+              "name": "Dallas Goedert",
+              "position": "TE",
+              "team": "PHI"
+            }
+          ],
+          "faab_bid": 2,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426208859243966464",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1794420311544,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "5947",
+              "name": "Jakobi Meyers",
+              "position": "WR",
+              "team": "JAX"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 3,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1426292355962523648",
+          "type": "drop",
+          "status": "complete",
+          "timestamp": 1794417106193,
+          "date": "2026-11-11",
+          "week": 10,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [],
+          "players_dropped": [
+            {
+              "id": "1479",
+              "name": "Keenan Allen",
+              "position": "WR",
+              "team": "SF"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        }
+      ]
+    },
+    {
+      "window": {
+        "mode": "explicit_week",
+        "weeks": [
+          11
+        ],
+        "returned_rows": 27
+      },
+      "limitations": null,
+      "transactions": [
+        {
+          "transaction_id": "1431153006992187392",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795629905765,
+          "date": "2026-11-25",
+          "week": 11,
+          "team_ids": [
+            "1"
+          ],
+          "players_added": [
+            {
+              "id": "13301",
+              "name": "Antonio Williams",
+              "position": "WR",
+              "team": "WAS"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "11199",
+              "name": "Emari Demercado",
+              "position": "RB",
+              "team": "HOU"
+            }
+          ],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Harry Woody"
+          ]
+        },
+        {
+          "transaction_id": "1430984265771778049",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795629905765,
+          "date": "2026-11-25",
+          "week": 11,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [
+            {
+              "id": "NYG",
+              "name": "New York Giants",
+              "position": "DEF",
+              "team": "NYG"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "BUF",
+              "name": "Buffalo Bills",
+              "position": "DEF",
+              "team": "BUF"
+            }
+          ],
+          "faab_bid": 6,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1430984210302115840",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795629905765,
+          "date": "2026-11-25",
+          "week": 11,
+          "team_ids": [
+            "3"
+          ],
+          "players_added": [
+            {
+              "id": "5022",
+              "name": "Dallas Goedert",
+              "position": "TE",
+              "team": "PHI"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "7002",
+              "name": "Juwan Johnson",
+              "position": "TE",
+              "team": "NO"
+            }
+          ],
+          "faab_bid": 4,
+          "draft_picks": [],
+          "team_names": [
+            "Green Bowl Packers"
+          ]
+        },
+        {
+          "transaction_id": "1430979041564844032",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795629905765,
+          "date": "2026-11-25",
+          "week": 11,
+          "team_ids": [
+            "6"
+          ],
+          "players_added": [
+            {
+              "id": "5995",
+              "name": "Justice Hill",
+              "position": "RB",
+              "team": "BAL"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "13424",
+              "name": "Seth McGowan",
+              "position": "RB",
+              "team": "IND"
+            }
+          ],
+          "faab_bid": 10,
+          "draft_picks": [],
+          "team_names": [
+            "Suck My Njigba"
+          ]
+        },
+        {
+          "transaction_id": "1430978924854136832",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795629905765,
+          "date": "2026-11-25",
+          "week": 11,
+          "team_ids": [
+            "6"
+          ],
+          "players_added": [
+            {
+              "id": "12469",
+              "name": "Dylan Sampson",
+              "position": "RB",
+              "team": "CLE"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "12499",
+              "name": "Elic Ayomanor",
+              "position": "WR",
+              "team": "TEN"
+            }
+          ],
+          "faab_bid": 12,
+          "draft_picks": [],
+          "team_names": [
+            "Suck My Njigba"
+          ]
+        },
+        {
+          "transaction_id": "1430804012667506688",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795629905765,
+          "date": "2026-11-25",
+          "week": 11,
+          "team_ids": [
+            "6"
+          ],
+          "players_added": [
+            {
+              "id": "4663",
+              "name": "Austin Ekeler",
+              "position": "RB",
+              "team": "WAS"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Suck My Njigba"
+          ]
+        },
+        {
+          "transaction_id": "1429613039585329152",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795208818865,
+          "date": "2026-11-20",
+          "week": 11,
+          "team_ids": [
+            "8"
+          ],
+          "players_added": [
+            {
+              "id": "5844",
+              "name": "T.J. Hockenson",
+              "position": "TE",
+              "team": "MIN"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "13301",
+              "name": "Antonio Williams",
+              "position": "WR",
+              "team": "WAS"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Gurt"
+          ]
+        },
+        {
+          "transaction_id": "1429303589188165632",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795135040141,
+          "date": "2026-11-20",
+          "week": 11,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "8210",
+              "name": "Chig Okonkwo",
+              "position": "TE",
+              "team": "WAS"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "5001",
+              "name": "Dalton Schultz",
+              "position": "TE",
+              "team": "HOU"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1428955977289302016",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795052163006,
+          "date": "2026-11-19",
+          "week": 11,
+          "team_ids": [
+            "10"
+          ],
+          "players_added": [
+            {
+              "id": "12540",
+              "name": "Chimere Dike",
+              "position": "WR",
+              "team": "TEN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Nacua Matata"
+          ]
+        },
+        {
+          "transaction_id": "1428928764036800513",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795045674860,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "8"
+          ],
+          "players_added": [
+            {
+              "id": "DAL",
+              "name": "Dallas Cowboys",
+              "position": "DEF",
+              "team": "DAL"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "3214",
+              "name": "Hunter Henry",
+              "position": "TE",
+              "team": "NE"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Gurt"
+          ]
+        },
+        {
+          "transaction_id": "1428927046507069440",
+          "type": "trade",
+          "status": "complete",
+          "timestamp": 1795045481136,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "4",
+            "8"
+          ],
+          "players_added": [
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "position": "RB",
+              "team": "CIN"
+            },
+            {
+              "id": "12501",
+              "name": "Matthew Golden",
+              "position": "WR",
+              "team": "GB"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "9224",
+              "name": "Chase Brown",
+              "position": "RB",
+              "team": "CIN"
+            },
+            {
+              "id": "12501",
+              "name": "Matthew Golden",
+              "position": "WR",
+              "team": "GB"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "trade_sides": [
+            {
+              "team_id": "4",
+              "acquired": [
+                {
+                  "id": "12501",
+                  "name": "Matthew Golden",
+                  "position": "WR",
+                  "team": "GB"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "9224",
+                  "name": "Chase Brown",
+                  "position": "RB",
+                  "team": "CIN"
+                }
+              ]
+            },
+            {
+              "team_id": "8",
+              "acquired": [
+                {
+                  "id": "9224",
+                  "name": "Chase Brown",
+                  "position": "RB",
+                  "team": "CIN"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "12501",
+                  "name": "Matthew Golden",
+                  "position": "WR",
+                  "team": "GB"
+                }
+              ]
+            }
+          ],
+          "team_names": [
+            "Worst Team on Paper!",
+            "Gurt"
+          ]
+        },
+        {
+          "transaction_id": "1428887570439245824",
+          "type": "trade",
+          "status": "complete",
+          "timestamp": 1795044265316,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "1",
+            "10"
+          ],
+          "players_added": [
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown",
+              "position": "WR",
+              "team": "DET"
+            },
+            {
+              "id": "8138",
+              "name": "James Cook III",
+              "position": "RB",
+              "team": "BUF"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "7547",
+              "name": "Amon-Ra St. Brown",
+              "position": "WR",
+              "team": "DET"
+            },
+            {
+              "id": "8138",
+              "name": "James Cook III",
+              "position": "RB",
+              "team": "BUF"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "trade_sides": [
+            {
+              "team_id": "1",
+              "acquired": [
+                {
+                  "id": "8138",
+                  "name": "James Cook III",
+                  "position": "RB",
+                  "team": "BUF"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "7547",
+                  "name": "Amon-Ra St. Brown",
+                  "position": "WR",
+                  "team": "DET"
+                }
+              ]
+            },
+            {
+              "team_id": "10",
+              "acquired": [
+                {
+                  "id": "7547",
+                  "name": "Amon-Ra St. Brown",
+                  "position": "WR",
+                  "team": "DET"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "8138",
+                  "name": "James Cook III",
+                  "position": "RB",
+                  "team": "BUF"
+                }
+              ]
+            }
+          ],
+          "team_names": [
+            "Harry Woody",
+            "Nacua Matata"
+          ]
+        },
+        {
+          "transaction_id": "1428892072911310848",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795036927015,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "10"
+          ],
+          "players_added": [
+            {
+              "id": "CAR",
+              "name": "Carolina Panthers",
+              "position": "DEF",
+              "team": "CAR"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "IND",
+              "name": "Indianapolis Colts",
+              "position": "DEF",
+              "team": "IND"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Nacua Matata"
+          ]
+        },
+        {
+          "transaction_id": "1428878310045151232",
+          "type": "trade",
+          "status": "complete",
+          "timestamp": 1795035776825,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "6",
+            "7"
+          ],
+          "players_added": [
+            {
+              "id": "6794",
+              "name": "Justin Jefferson",
+              "position": "WR",
+              "team": "MIN"
+            },
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor",
+              "position": "RB",
+              "team": "IND"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "6794",
+              "name": "Justin Jefferson",
+              "position": "WR",
+              "team": "MIN"
+            },
+            {
+              "id": "6813",
+              "name": "Jonathan Taylor",
+              "position": "RB",
+              "team": "IND"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "trade_sides": [
+            {
+              "team_id": "6",
+              "acquired": [
+                {
+                  "id": "6794",
+                  "name": "Justin Jefferson",
+                  "position": "WR",
+                  "team": "MIN"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "6813",
+                  "name": "Jonathan Taylor",
+                  "position": "RB",
+                  "team": "IND"
+                }
+              ]
+            },
+            {
+              "team_id": "7",
+              "acquired": [
+                {
+                  "id": "6813",
+                  "name": "Jonathan Taylor",
+                  "position": "RB",
+                  "team": "IND"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "6794",
+                  "name": "Justin Jefferson",
+                  "position": "WR",
+                  "team": "MIN"
+                }
+              ]
+            }
+          ],
+          "team_names": [
+            "Suck My Njigba",
+            "Bowers Castle"
+          ]
+        },
+        {
+          "transaction_id": "1428843560194572288",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795025360681,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "5"
+          ],
+          "players_added": [
+            {
+              "id": "DET",
+              "name": "Detroit Lions",
+              "position": "DEF",
+              "team": "DET"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "GB",
+              "name": "Green Bay Packers",
+              "position": "DEF",
+              "team": "GB"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Team Sheffla"
+          ]
+        },
+        {
+          "transaction_id": "1428843422092894208",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795025327756,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [
+            {
+              "id": "TB",
+              "name": "Tampa Bay Buccaneers",
+              "position": "DEF",
+              "team": "TB"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "MIA",
+              "name": "Miami Dolphins",
+              "position": "DEF",
+              "team": "MIA"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1428843173534261248",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795025268494,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "4147",
+              "name": "Samaje Perine",
+              "position": "RB",
+              "team": "CIN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1428843085873299456",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795025247595,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "5001",
+              "name": "Dalton Schultz",
+              "position": "TE",
+              "team": "HOU"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Worst Team on Paper!"
+          ]
+        },
+        {
+          "transaction_id": "1428842852133130240",
+          "type": "add",
+          "status": "complete",
+          "timestamp": 1795025191867,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "1"
+          ],
+          "players_added": [
+            {
+              "id": "11199",
+              "name": "Emari Demercado",
+              "position": "RB",
+              "team": "HOU"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "9479",
+              "name": "Darnell Washington",
+              "position": "TE",
+              "team": "PIT"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Harry Woody"
+          ]
+        },
+        {
+          "transaction_id": "1428842325336932352",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "DEN",
+              "name": "Denver Broncos",
+              "position": "DEF",
+              "team": "DEN"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "11579",
+              "name": "Audric Estime",
+              "position": "RB",
+              "team": "NO"
+            }
+          ],
+          "faab_bid": 10,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1428842177013743616",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "5844",
+              "name": "T.J. Hockenson",
+              "position": "TE",
+              "team": "MIN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 2,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1428842116716449792",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "12499",
+              "name": "Elic Ayomanor",
+              "position": "WR",
+              "team": "TEN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 2,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1428842096835436544",
+          "type": "waiver",
+          "status": "complete",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [
+            {
+              "id": "10218",
+              "name": "Xavier Hutchinson",
+              "position": "WR",
+              "team": "HOU"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins",
+              "position": "RB",
+              "team": "DEN"
+            }
+          ],
+          "faab_bid": 4,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1428841993550716928",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "9"
+          ],
+          "players_added": [
+            {
+              "id": "11199",
+              "name": "Emari Demercado",
+              "position": "RB",
+              "team": "HOU"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 3,
+          "draft_picks": [],
+          "team_names": [
+            "Kirko Chains"
+          ]
+        },
+        {
+          "transaction_id": "1428789269568159744",
+          "type": "waiver",
+          "status": "failed",
+          "timestamp": 1795025142541,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [
+            {
+              "id": "DEN",
+              "name": "Denver Broncos",
+              "position": "DEF",
+              "team": "DEN"
+            }
+          ],
+          "players_dropped": [],
+          "faab_bid": 0,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1428841889162858496",
+          "type": "drop",
+          "status": "complete",
+          "timestamp": 1795024962276,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "2"
+          ],
+          "players_added": [],
+          "players_dropped": [
+            {
+              "id": "9754",
+              "name": "Quentin Johnston",
+              "position": "WR",
+              "team": "LAC"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "team_names": [
+            "Tony Pollard Fan Club"
+          ]
+        },
+        {
+          "transaction_id": "1428829144581406720",
+          "type": "trade",
+          "status": "complete",
+          "timestamp": 1795022243705,
+          "date": "2026-11-18",
+          "week": 11,
+          "team_ids": [
+            "2",
+            "4"
+          ],
+          "players_added": [
+            {
+              "id": "8146",
+              "name": "Garrett Wilson",
+              "position": "WR",
+              "team": "NYJ"
+            },
+            {
+              "id": "8151",
+              "name": "Kenneth Walker III",
+              "position": "RB",
+              "team": "KC"
+            },
+            {
+              "id": "13337",
+              "name": "Emmett Johnson",
+              "position": "RB",
+              "team": "KC"
+            }
+          ],
+          "players_dropped": [
+            {
+              "id": "8146",
+              "name": "Garrett Wilson",
+              "position": "WR",
+              "team": "NYJ"
+            },
+            {
+              "id": "8151",
+              "name": "Kenneth Walker III",
+              "position": "RB",
+              "team": "KC"
+            },
+            {
+              "id": "13337",
+              "name": "Emmett Johnson",
+              "position": "RB",
+              "team": "KC"
+            }
+          ],
+          "faab_bid": null,
+          "draft_picks": [],
+          "trade_sides": [
+            {
+              "team_id": "2",
+              "acquired": [
+                {
+                  "id": "8146",
+                  "name": "Garrett Wilson",
+                  "position": "WR",
+                  "team": "NYJ"
+                },
+                {
+                  "id": "13337",
+                  "name": "Emmett Johnson",
+                  "position": "RB",
+                  "team": "KC"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "8151",
+                  "name": "Kenneth Walker III",
+                  "position": "RB",
+                  "team": "KC"
+                }
+              ]
+            },
+            {
+              "team_id": "4",
+              "acquired": [
+                {
+                  "id": "8151",
+                  "name": "Kenneth Walker III",
+                  "position": "RB",
+                  "team": "KC"
+                }
+              ],
+              "gave_up": [
+                {
+                  "id": "8146",
+                  "name": "Garrett Wilson",
+                  "position": "WR",
+                  "team": "NYJ"
+                },
+                {
+                  "id": "13337",
+                  "name": "Emmett Johnson",
+                  "position": "RB",
+                  "team": "KC"
+                }
+              ]
+            }
+          ],
+          "team_names": [
+            "Tony Pollard Fan Club",
+            "Worst Team on Paper!"
+          ]
+        }
+      ]
+    }
+  ]
+}
