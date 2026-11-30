@@ -30,7 +30,23 @@ const editorial=files.filter(p=>publicationRoots.has(p.split('/')[0]));
 const items=[];
 for(const file of runtime){
  const hits=[];
- const lines=read(file).split(/\r?\n/);
+ const raw=read(file);
+ const lines=raw.split(/\r?\n/);
+ // Locate complete script blocks across line breaks; report only metadata,
+ // not potentially large embedded data or private source values.
+ for(const m of raw.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)){
+  const attrs=m[1],body=m[2];
+  const line=raw.slice(0,m.index).split(/\r?\n/).length;
+  if(/\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs)){
+   const kind=/application\/ld\+json/i.test(attrs)?'embedded-structured-metadata-review':'embedded-json-review';
+   hits.push({line,kind,value:'script payload ('+body.length+' characters)',keys:[]});
+  }
+ }
+ // Inline JS array/object assignments can hold stale statistics even without
+ // a JSON filename or script type. This is a candidate detector, not a parser.
+ for(const m of raw.matchAll(/\b(?:const|let|var)\s+([\w$]+)\s*=\s*(?:\[\s*\{|\{\s*["'][^"']+["']\s*:)/g)){
+  hits.push({line:raw.slice(0,m.index).split(/\r?\n/).length,kind:'embedded-js-data-review',value:m[1],keys:[]});
+ }
  for(const [i,line] of lines.entries()){
   const add=(kind,value,keys=[])=>hits.push({line:i+1,kind,value,keys});
   for(const m of line.matchAll(/\bloadLeagueData\s*\(\s*['"]([\w]+)['"]/g))add((Object.hasOwn(mapping,m[1])||derivedKeys.has(m[1]))?'hub-key':'unknown-hub-key',m[1]);
@@ -49,4 +65,4 @@ for(const file of runtime){
 }
 const counts={};
 for(const {hits} of items)for(const h of hits)counts[h.kind]=(counts[h.kind]||0)+1;
-console.log(JSON.stringify({schema:'fellas-runtime-dependency-inventory-v1',method:'lexical candidates only; comments, fixtures, static prose and legitimate coverage constraints may match; computed paths and embedded data can be missed',scanned:runtime.length,filesWithCandidates:items.length,excludedPublicationFiles:editorial,registeredSources:mapping,derivedKeys:[...derivedKeys].sort(),counts,items},null,2));
+console.log(JSON.stringify({schema:'fellas-runtime-dependency-inventory-v2',method:'lexical candidates only; comments, fixtures, static prose and legitimate coverage constraints may match; computed paths and embedded data can still be missed; script payloads and common inline data assignments are flagged separately',scanned:runtime.length,filesWithCandidates:items.length,excludedPublicationFiles:editorial,registeredSources:mapping,derivedKeys:[...derivedKeys].sort(),counts,items},null,2));
