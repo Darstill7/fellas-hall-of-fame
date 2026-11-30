@@ -41,6 +41,7 @@ const sources=Object.freeze({
  managerDraftTradeEvidence:'manager_draft_trade_profile_evidence_v1.json',
  legacyTradeResearch:'v9_trade_engine.json',
  espnDraftBoards:'fellas-central-espn-draft-board-v1.json',
+ draftReceipts:'fellas-central-draft-receipts-v1.json',
  waiverReceipts:'fellas-central-waiver-receipts-v1.json',
  keeperTracker:'fellas-central-keeper-tracker-v1.json',
  keeperSelections:'fellas-central-keeper-selections-v1.json',

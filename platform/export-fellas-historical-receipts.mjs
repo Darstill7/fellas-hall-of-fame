@@ -54,8 +54,6 @@ for(const s of acquisitionCoverage){const source=read('data/acquisitions_'+s.yea
 assert.deepEqual(managerAcquisitions.rows.filter(r=>r.year<2026),read('data/manager_acquisition_by_season_v1.json').rows.filter(r=>r.year<2026),'Historical acquisition summary parity');
 const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver,'keeper-selections':keepers,'keeper-tracker':legacyTracker,'acquisition-receipts':acquisitions,'manager-acquisition-seasons':managerAcquisitions};
 for(const [name,doc] of Object.entries(outputs)){
- // Full draft receipts remain a validated research artifact until committed and certified.
- if(process.argv.includes('--published-only')&&name==='draft-receipts')continue;
  const file='data/fellas-central-'+name+'-v1.json',out=JSON.stringify(doc)+'\n';
  if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8'),out,'Historical receipt projection drift '+name);
  else if(!process.argv.includes('--validate-only'))fs.writeFileSync(file,out);

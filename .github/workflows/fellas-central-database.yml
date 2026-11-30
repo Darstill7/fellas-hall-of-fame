@@ -29,22 +29,8 @@ jobs:
       - run: node platform/export-fellas-all-play.mjs --check
       - run: node platform/export-fellas-heartbreak.mjs --check
       - run: node platform/export-fellas-brutal.mjs --check
-      - name: Validate historical receipt projections without publishing
-        run: |
-          node platform/export-fellas-historical-receipts.mjs --validate-only
-          cp data/fellas-central-manager-acquisition-seasons-v1.json /tmp/manager-acquisition-seasons-committed.json
-          cp data/fellas-central-acquisition-receipts-v1.json /tmp/acquisition-receipts-committed.json
-          cp data/fellas-central-keeper-selections-v1.json /tmp/keeper-selections-committed.json
-          cp data/fellas-central-keeper-tracker-v1.json /tmp/keeper-tracker-committed.json
-          cp data/fellas-central-waiver-receipts-v1.json /tmp/waiver-receipts-committed.json
-          cp data/fellas-central-espn-draft-board-v1.json /tmp/espn-draft-board-committed.json
-          node platform/export-fellas-historical-receipts.mjs
-          cmp /tmp/espn-draft-board-committed.json data/fellas-central-espn-draft-board-v1.json
-          cmp /tmp/waiver-receipts-committed.json data/fellas-central-waiver-receipts-v1.json
-          cmp /tmp/keeper-selections-committed.json data/fellas-central-keeper-selections-v1.json
-          cmp /tmp/acquisition-receipts-committed.json data/fellas-central-acquisition-receipts-v1.json
-          cmp /tmp/manager-acquisition-seasons-committed.json data/fellas-central-manager-acquisition-seasons-v1.json
-          cmp /tmp/keeper-tracker-committed.json data/fellas-central-keeper-tracker-v1.json
+      - name: Verify every published historical receipt projection
+        run: node platform/export-fellas-historical-receipts.mjs --check
       - uses: actions/upload-artifact@v4
         with:
           name: central-historical-receipt-projections

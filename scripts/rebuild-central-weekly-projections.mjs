@@ -10,15 +10,15 @@ run('platform/build-fellas-central-db.mjs');
 run('scripts/verify-domain-coverage.mjs');
 const exporters=['matchups','career','season-guide','statistical-awards','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
 // Only generated outputs may change; preserve the previous coherent release if any exporter fails.
-const published=['matchups','career','season-guide','statistical-awards','playoffs','highest-matchups','lowest-matchups','fortune','luck-performance','all-play','heartbreak','brutal','espn-draft-board','waiver-receipts','keeper-selections','keeper-tracker','acquisition-receipts','manager-acquisition-seasons'].map(name=>'data/fellas-central-'+name+'-v1.json').concat('assets/fellas-trade-museum-data.js');
+const published=['matchups','career','season-guide','statistical-awards','playoffs','highest-matchups','lowest-matchups','fortune','luck-performance','all-play','heartbreak','brutal','espn-draft-board','draft-receipts','waiver-receipts','keeper-selections','keeper-tracker','acquisition-receipts','manager-acquisition-seasons'].map(name=>'data/fellas-central-'+name+'-v1.json').concat('assets/fellas-trade-museum-data.js');
 const previous=check?null:new Map(published.map(path=>[path,fs.readFileSync(path)]));
 try{
  for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',check?['--check']:[]);
- run('platform/export-fellas-historical-receipts.mjs',['--published-only',...(check?['--check']:[])]);
+ run('platform/export-fellas-historical-receipts.mjs',check?['--check']:[]);
  // Validate all written projections again before returning a successful rebuild.
  if(!check){
   for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',['--check']);
-  run('platform/export-fellas-historical-receipts.mjs',['--published-only','--check']);
+  run('platform/export-fellas-historical-receipts.mjs',['--check']);
  }
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const source=read('data/unified_record_book_2016_2026.json'),projection=read('data/fellas-central-matchups-v1.json');
