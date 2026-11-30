@@ -1054,7 +1054,7 @@ try{
       await faabHistory.locator('summary').click();
       const count=await faabHistory.locator('li').count();
       const historyText=await faabHistory.innerText();
-      if(count<2||!historyText.includes('2026 (through W'+JSON.parse(fs.readFileSync('data/fellas-central-waiver-receipts-v1.json','utf8')).coverage.find(r=>r.year===2026).throughWeek+')')||
+      if(count<2||!historyText.includes('2026 (through W'+JSON.parse(await fs.readFile('data/fellas-central-waiver-receipts-v1.json','utf8')).coverage.find(r=>r.year===2026).throughWeek+')')||
          !historyText.includes('winning spend')||!historyText.includes('$0 wins'))
        errors.push(width+' incomplete provider FAAB by-season history');
       await faabHistory.locator('summary').click();
