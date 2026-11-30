@@ -1,8 +1,8 @@
+import {scorePairedWeek} from './paired-week-statistics.mjs';
 import {latestSeasonYear} from './season-context.mjs';
 import {makeRatings} from './fellas-rating-model.mjs';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const zero=()=>({games:0,w:0,l:0,t:0});
-function result(a,b){return a>b?'w':a<b?'l':'t'}
 export function weeklyOvrHistory({ledger,guide,careers,luck,endings,playoffBrackets}){
  const year=latestSeasonYear(guide),complete=ledger.games.filter(g=>g.year===year&&g.stage==='regular');
  const latestWeek=Math.max(0,...complete.map(g=>g.week));
@@ -17,14 +17,15 @@ export function weeklyOvrHistory({ledger,guide,careers,luck,endings,playoffBrack
   for(let w=1;w<=week;w++){
    const matches=games.filter(g=>g.week===w);
    if(matches.length!==names.length/2)throw Error('Missing '+year+' weekly pairing '+w);
-   const scores=matches.flatMap(g=>[[g.home,g.homeScore],[g.away,g.awayScore]]);
-   if(new Set(scores.map(x=>x[0])).size!==names.length||scores.some(x=>!names.includes(x[0])||!Number.isFinite(x[1])))throw Error('Duplicate or missing owner '+w);
-   weeks.set(w,scores);
+   weeks.set(w,scorePairedWeek(matches,names));
   }
   for(const name of names){
    const annual=zero();let expected=0;
-   for(const g of games)for(const [owner,points,against] of [[g.home,g.homeScore,g.awayScore],[g.away,g.awayScore,g.homeScore]])if(owner===name){annual.games++;annual[result(points,against)]++}
-   for(const scores of weeks.values()){const own=scores.find(s=>s[0]===name);if(!own)throw Error('Missing weekly owner '+name);expected+=scores.reduce((n,x)=>n+(x[0]!==name?(own[1]>x[1]?1:own[1]===x[1]?.5:0):0),0)/(names.length-1)}
+   for(const scores of weeks.values()){
+    const own=scores.find(s=>s.name===name);if(!own)throw Error('Missing weekly owner '+name);
+    for(const k of ['games','w','l','t'])annual[k]+=own[k];
+    expected+=own.expectedWins;
+   }
    const career=careerData.managers[name];if(!career?.annual?.[year])throw Error('Missing current manager '+name);
    const original=career.annual[year];
    for(const k of ['games','w','l','t'])career[k]+=annual[k]-original[k];
