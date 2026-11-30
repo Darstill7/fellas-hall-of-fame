@@ -1,6 +1,6 @@
 import {loadLeagueData} from './league-data.mjs';
 import {findOwnedRecords,recordCategoryLabels,nextRecordChallenger} from './manager-record-ownership.mjs';
-const active=new Set(['Stilly','JMid','Thommy','Stew','Scott','Mitch','Tony','Stover','Kuhl','Birch']);
+let active=new Set(),currentManagers=[],currentSeason;
 const categories=recordCategoryLabels;
 const catalogGroups=['All','Single-game','Career','Season','Rivalries','Final standings'];
 const expandedName=name=>name==='Thommy'?'Tom':name;
@@ -9,7 +9,7 @@ const formatExpanded=(record,unit)=>{const val=Number(record.value);const format
 const toLabel=record=>{const n=Number(record.value);const value=Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):String(record.value);return value+(record.unit==='pts'?' pts':record.unit==='%'?'%':' '+record.unit)};
 const target=name=>'../managers/record-books.html?manager='+encodeURIComponent(name)+'#owned-records';
 const tag=(name,value,cls)=>{const e=document.createElement(name);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
-const currentManagers=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
+
 let collectionWinners=[],managerRows=[],expandedData=null,fortuneRecord=null,scheduleLuckRows=[],championshipTradeRecord=null,tradeRevenge=null;
 function renderManagerFinder(){
  // Read the source snapshot as well as event updates; either module may load first.
@@ -18,7 +18,7 @@ function renderManagerFinder(){
  if(!root||!managerRows.length||!expandedData)return;
  const requested=new URLSearchParams(location.search).get('manager');
  const names=new Set(managerRows.map(r=>r.name));
- const selected=names.has(requested)?requested:'Stilly';
+ const selected=names.has(requested)?requested:currentManagers.find(n=>names.has(n))??managerRows[0].name;
  const chooser=document.getElementById('record-manager-choices');
  const selectedLabel=document.getElementById('record-manager-selected');
  const results=document.getElementById('record-manager-results');
@@ -55,7 +55,7 @@ function renderManagerFinder(){
  const count=collection.length+expanded.length+legacy.length;
  selectedLabel.textContent=selected+' · '+count+' first-place category entries';
  results.replaceChildren();
- const warning=tag('p','These are first-place category entries, not '+count+' necessarily distinct records. Overlapping concepts across collections are retained for transparency. Ties share first place. Ongoing 2026 season watchlists are excluded.','muted');
+ const warning=tag('p','These are first-place category entries, not '+count+' necessarily distinct records. Overlapping concepts across collections are retained for transparency. Ties share first place. Current-season ('+currentSeason+') watchlists are excluded.','muted');
  results.append(warning);
  const luck=scheduleLuckRows.find(r=>displayName(r.manager)===selected);
  for(const [heading,items] of sections){
@@ -96,9 +96,9 @@ function renderManagerComparison(){
  if(!left||!right||!results)return;
  const names=[...new Set(managerRows.map(row=>row.name))];
  const requested=new URLSearchParams(location.search).get('manager');
- const first=names.includes(left.value)?left.value:names.includes(requested)?requested:names.includes('Stilly')?'Stilly':names[0];
+ const first=names.includes(left.value)?left.value:names.includes(requested)?requested:currentManagers.find(n=>names.includes(n))??names[0];
  const second=names.includes(right.value)&&right.value!==first?right.value:
-  (names.includes('Stew')&&first!=='Stew'?'Stew':names.find(n=>n!==first));
+  (currentManagers.find(n=>n!==first&&names.includes(n))??names.find(n=>n!==first));
  const populate=(select,chosen)=>{
   select.replaceChildren();
   for(const name of names){const option=tag('option',name);option.value=name;select.append(option)}
@@ -159,7 +159,7 @@ async function start(){
  const list=document.getElementById('record-leaders'),other=document.getElementById('record-other'),otherDisclosure=document.getElementById('leader-other'),categoryHost=document.getElementById('record-categories');
  const expandedHost=document.getElementById('expanded-record-categories'),familyNav=document.getElementById('record-family-nav'),summary=document.getElementById('record-count-summary');
  try{
-  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra,expanded]=await Promise.all([
+  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra,expanded,rosters,home]=await Promise.all([
    loadLeagueData('careerRecords'),
    loadLeagueData('seasonGuide'),
    loadLeagueData('espnBrackets'),
@@ -167,9 +167,15 @@ async function start(){
    loadLeagueData('sleeperPlacements'),
    loadLeagueData('placementReceipts'),
    loadLeagueData('finalPlacements'),
-   loadLeagueData('expandedRecords')
+   loadLeagueData('expandedRecords'),
+   loadLeagueData('currentRosters'),
+   loadLeagueData('homeProjection')
   ]);
   if(expanded.version!==1||expanded.categoryCount!==44||expanded.categories?.length!==44||categories.length!==16)throw Error('Expanded and legacy record catalog mismatch');
+  if(rosters.schemaVersion!==1||home.schemaVersion!==1||!Number.isInteger(home.year)||rosters.season!==home.year||!Array.isArray(rosters.teams)||!rosters.teams.length||!Number.isFinite(Date.parse(rosters.collectedAt)))throw Error('Invalid membership snapshot');
+  const members=rosters.teams.map(t=>t.manager);
+  if(members.some(n=>typeof n!=='string'||!n.trim())||new Set(members).size!==members.length||new Set(rosters.teams.map(t=>t.rosterId)).size!==members.length||rosters.teams.some(t=>!Number.isInteger(t.rosterId)))throw Error('Invalid roster membership');
+  currentManagers=members;active=new Set(members);currentSeason=home.year;
   const leadersByManager=new Map();
   for(const category of expanded.categories){
    if(!category.key||!category.label||!Array.isArray(category.leaders)||!category.leaders.length)throw Error('Incomplete expanded category: '+category.key);
@@ -182,6 +188,7 @@ async function start(){
    .sort((a,b)=>b.expandedRecords.length-a.expandedRecords.length||b.records.length-a.records.length||a.name.localeCompare(b.name));
   for(const [name,records] of leadersByManager)if(!rows.some(row=>expandedName(row.name)===name))rows.push({name,records:[],expandedRecords:records});
   rows.sort((a,b)=>b.expandedRecords.length-a.expandedRecords.length||b.records.length-a.records.length||a.name.localeCompare(b.name));
+  if(currentManagers.some(n=>!rows.some(r=>r.name===n)))throw Error('Membership not reconciled with record archive');
   managerRows=rows;expandedData=expanded;renderManagerFinder();renderManagerComparison();
   loadLeagueData('scheduleLuck').then(data=>{const ranks=data.careerScheduleSurplusNormalized||[];scheduleLuckRows=ranks;const leader=ranks[0];if(leader&&leader.winSurplus>0)fortuneRecord=leader;renderManagerFinder()}).catch(()=>{fortuneRecord=null});
   loadLeagueData('championshipTradeAwards').then(data=>{const record=data.officialScopedRecord;if(data.schema==='fellas-championship-trade-awards-2020-2025-v1'&&data.status==='scoped_verifiable_awards_no_counterfactual_winners'&&typeof record?.holder==='string'&&record.holder.trim()&&Number.isFinite(record.value)&&Number.isInteger(record.year)&&typeof record.tradeId==='string'&&typeof record.scope==='string'){championshipTradeRecord=record;renderManagerFinder()}}).catch(()=>{championshipTradeRecord=null});
