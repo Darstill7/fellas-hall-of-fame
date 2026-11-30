@@ -95,6 +95,19 @@
     "sleeper2026DraftReceipts": {
       "path": "data/fellas_2026_sleeper_draft_board_verified_v1.json",
       "role": "Confirmed original provider draft picks and recorded keeper flags; not current ownership"
+    },
+    "acquisitionReceipts": {
+      "pathPattern": "data/acquisitions_{year}.json",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "role": "Existing completed acquisition evidence; joins successful provider waiver claims by ID; does not establish drops, timestamps or full transaction history"
     }
   },
   "pendingDomains": [

@@ -55,7 +55,26 @@ export function loadHistoricalReceipts(identity){
   assert.equal(complete,file.outcomeSummary.completedClaims);assert.equal(failed,file.outcomeSummary.failedClaims);assert.equal(spend,file.outcomeSummary.completedSpend);
   coverage.push({year,throughWeek:file.weeks.length,complete,failed,spend,scope:'Archived provider waiver receipts only; not all transactions'});
  }
+ const acquisitions=[],acquisitionCoverage=[];
+ for(let year=2020;year<=2026;year++){
+  const archive=read('data/acquisitions_'+year+'.json');
+  assert.equal(archive.year,year);assert(archive.weeks.every((w,i)=>w.week===i+1));
+  const seen=new Set();
+  for(const w of archive.weeks)for(const r of w.tx){
+   assert(!seen.has(r.id),'Duplicate archived acquisition '+r.id);seen.add(r.id);
+   assert(['add','waiver'].includes(r.type));assert.equal(r.week,w.week);
+   assert(Array.isArray(r.players)&&r.players.length&&Array.isArray(r.teamIds)&&r.teamIds.length===1);
+   const roster=String(r.teamIds[0]),manager=owners.get(year+':'+roster);assert(manager,'Unknown acquisition owner');
+   const claim=claims.find(c=>c.year===year&&c.id===r.id);
+   if(r.type==='waiver'){
+    assert(claim&&claim.status==='complete','Missing successful waiver receipt '+r.id);
+    assert(claim.managers.includes(manager)&&claim.payload.playerIds.every(id=>r.players.some(p=>String(p.id)===String(id))));
+   }
+   acquisitions.push({year,id:r.id,week:r.week,type:r.type,roster,manager,bid:claim?.bid??null,payload:r});
+  }
+  acquisitionCoverage.push({year,throughWeek:archive.weeks.at(-1).week,count:seen.size,scope:'Archived additions and successful waivers; not full transaction or drop history'});
+ }
  const {seasons,...espnMetadata}=espn;
  const espnSeasonMetadata=Object.fromEntries(Object.entries(seasons).map(([year,s])=>{const {playerPicks,...rest}=s;return [year,rest]}));
- return {sources,draft,claims,coverage,espnMetadata,espnSeasonMetadata,espnOwners:[...espnOwners].map(([key,manager])=>{const [year,roster]=key.split(':');return {year:Number(year),roster,manager}})};
+ return {sources,draft,claims,coverage,acquisitions,acquisitionCoverage,espnMetadata,espnSeasonMetadata,espnOwners:[...espnOwners].map(([key,manager])=>{const [year,roster]=key.split(':');return {year:Number(year),roster,manager}})};
 }
