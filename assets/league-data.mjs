@@ -62,6 +62,8 @@ const sources=Object.freeze({
  legacyEditorial:'manager_legacy_resumes.json',
  managerBiographies:'manager_biographies_awards.json',
  waiverAwardEvidence:'waiver_award_candidates.json',
+ lineupHistory:'lineup_hindsight_coverage_2020_2025.json',
+ startSitResearch:'../data-integrity/sleeper-start-sit-ui-benchmarks-2026-week8.json',
  frontOffice:'front-office/managers.json'
 });
 const pending=new Map();

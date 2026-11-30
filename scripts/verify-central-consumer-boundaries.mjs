@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'assets/manager-report-card-page.mjs':['draftProduction','legacyTradeResearch','careerCore','ratingLuckEvidence','waiverAwardEvidence','seasonEndings','sleeperBrackets','seasonGuide','espnBrackets','finalPlacements','keeperResearch2025','managerDraftTradeEvidence','keeperResearch2026','acquisitionSeasons','lineupHistory','waiverReceipts','startSitResearch'],
  'seasons/unified-record-book.html':['matchups'],
  'seasons/weekly-matchup-archive.html':['matchups','seasonGuide'],
  'assets/manager-verified-season-endings.js':['seasonEndings'],
