@@ -1,10 +1,11 @@
+import {loadLeagueData} from './league-data.mjs';
 // Existing Brutal Wins & Losses collections, generated from central facts.
 const root=document.getElementById('brutal-wins-losses');
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toFixed(2);
 const set=(sel,v)=>{const el=root.querySelector(sel);if(el)el.textContent=v};
 function fill(kind,rows,loss){const body=root.querySelector('[data-brutal-table="'+kind+'"] tbody');body.innerHTML=rows.map(r=>'<tr><td data-label="Rank">'+r.rank+'</td><td data-label="Manager"><strong>'+E(loss?r.loser:r.winner)+'</strong></td><td data-label="Score">'+fmt(loss?r.loserScore:r.winnerScore)+'</td><td data-label="Opponent">'+E(loss?r.winner:r.loser)+' ('+fmt(loss?r.winnerScore:r.loserScore)+')</td><td data-label="Week">'+r.year+' · W'+r.week+'</td></tr>').join('')}
-if(root)fetch(new URL('../data/fellas-central-brutal-v1.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(d=>{
+if(root)loadLeagueData('brutalRecords').then(d=>{
  if(d.id!=='brutal-wins-losses'||!d.highestScoresInLosses?.length||!d.lowestScoresInWins?.length)throw Error('Invalid projection');
  const high=d.highestScoresInLosses[0],low=d.lowestScoresInWins[0],s=d.fullSpectrum;
  set('[data-brutal-high]',high.loser+' scored '+fmt(high.loserScore)+' in defeat against '+high.winner+' ('+fmt(high.winnerScore)+') in '+high.year+' Week '+high.week+'.');

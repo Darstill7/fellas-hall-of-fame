@@ -22,6 +22,11 @@ const sources=Object.freeze({
  sleeperPlacements:'fellas_final_placements_2020_2025.json',
  placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json',
  scheduleLuck:'fellas-central-fortune-v1.json',
+ brutalRecords:'fellas-central-brutal-v1.json',
+ heartbreakRecords:'fellas-central-heartbreak-v1.json',
+ highestMatchups:'fellas-central-highest-matchups-v1.json',
+ lowestMatchups:'fellas-central-lowest-matchups-v1.json',
+ careerDetail:'fellas-central-career-v1.json',
  luckPerformance:'fellas-central-luck-performance-v1.json',
  // ratingLuckEvidence is derived from canonical matchups and career, not a separate file.
  championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
