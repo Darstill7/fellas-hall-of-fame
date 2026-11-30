@@ -24,6 +24,7 @@ jobs:
       - run: node platform/export-fellas-season-guide.mjs --check
       - run: node platform/export-fellas-statistical-awards.mjs --check
       - run: node scripts/test-biography-evidence.mjs
+      - run: node scripts/test-historical-analytics.mjs
       - run: node platform/export-fellas-playoffs.mjs --check
       - run: node platform/export-fellas-matchup-extremes.mjs --check
       - run: node platform/export-fellas-all-play.mjs --check

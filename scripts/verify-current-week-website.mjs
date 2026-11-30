@@ -36,7 +36,7 @@ const sourceRoutes={
 };
 for(const [path,source] of Object.entries(sourceRoutes)){
  const html=fs.readFileSync(path,'utf8');
- if(!(path==='analytics/playoff-race.html'?bound(html,'playoffRace','playoff_race_v1.json'):html.includes(source)))throw Error('Current page relies on stale embedded snapshot: '+path);
+ if(!(path==='analytics/playoff-race.html'?bound(html,'playoffRace','playoff_race_v1.json'):path==='analytics/sportscenter.html'?bound(html,'matchups','fellas-central-matchups-v1.json')&&bound(html,'seasonGuide','fellas-central-season-guide-v1.json'):html.includes(source)))throw Error('Current page relies on stale embedded snapshot: '+path);
  if(html.includes('ARCHIVED OCTOBER 27, 2026'))throw Error('Current page displays obsolete Week 7 as current: '+path);
 }
 const homepage=fs.readFileSync('index.html','utf8');
