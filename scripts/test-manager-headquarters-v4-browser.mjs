@@ -24,7 +24,7 @@ try{
     const cutoff={year:2026,week:10},total={supported_starts:12,supported_pf_cents:123456,strict_pf_cents:120000};
     const fixture={status:'VERIFIED_RELEASE',completedThrough:cutoff,supportedEvidence:{careerScorecards:[{manager:name,total,categories:{DRAFT:{...total,acquisitions:3}},draftSeasons:[],tradeRivalries:[],keeperSlots:[],tradeSurplusCents:null}]}};
     await page.route('**/data/front-office/managers.json',r=>r.fulfill({json:fixture}));
-    await page.route('**/data/career_core_generated.json',async r=>{const response=await r.fetch();const data=await response.json();await r.fulfill({json:{...data,completedThrough:cutoff}})});
+    await page.route('**/data/fellas-central-career-v1.json',async r=>{const response=await r.fetch();const data=await response.json();await r.fulfill({json:{...data,core:{...data.core,completedThrough:cutoff}}})});
     const slug=name==='Thommy'?'tom':name.toLowerCase();
     await page.goto(base+'managers/'+slug+'/',{waitUntil:'domcontentloaded'});
     const topic=page.locator('#gm47-front-office');await topic.locator(':scope > summary').waitFor({timeout:15000});assert.equal(await topic.evaluate(e=>e.open),false,'Front office should be deferred');await topic.locator(':scope > summary').click();const panel=page.locator('#gm4-headquarters');await panel.locator('.gm4-metrics').waitFor({timeout:15000});

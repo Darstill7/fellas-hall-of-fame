@@ -10,7 +10,8 @@ const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript
 const server=http.createServer(async(req,res)=>{try{let p=new URL(req.url,'http://localhost').pathname;if(!p.startsWith(prefix))throw Error();p=decodeURIComponent(p.slice(prefix.length));if(!p||p.endsWith('/'))p+='index.html';const file=path.resolve(root,p);if(!file.startsWith(root+path.sep))throw Error();const b=await fs.readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(b)}catch{res.writeHead(404);res.end()}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+prefix;
 const names=['Birch','JMid','Kuhl','Mitch','Scott','Stew','Stilly','Stover','Thommy','Tony'];
-const core=JSON.parse(await fs.readFile('data/career_core_generated.json','utf8')),ledger=JSON.parse(await fs.readFile('data/unified_record_book_2016_2026.json','utf8'));
+const projection=JSON.parse(await fs.readFile('data/fellas-central-career-v1.json','utf8'));
+const core={...projection.core,regularSeasonGames:projection.regularSeasonGames},ledger=JSON.parse(await fs.readFile('data/fellas-central-matchups-v1.json','utf8'));
 const results=[],failures=[];
 try{
  for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){
