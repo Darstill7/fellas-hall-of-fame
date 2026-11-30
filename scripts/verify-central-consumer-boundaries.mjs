@@ -4,6 +4,12 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'assets/manager-annual-report-cards.mjs':['seasonGuide','seasonEndings','espnBrackets','sleeperBrackets','draftProduction','legacyTradeResearch','waiverAwardEvidence','acquisitionSeasons','homeProjection'],
+ 'assets/manager-decision-audit.mjs':['draftProduction','legacyTradeResearch','waiverAwardEvidence'],
+ 'assets/manager-season-evidence.mjs':['seasonEndings','acquisitionSeasons','keeperResearch2025','keeperResearch2026','managerDraftTradeEvidence'],
+ 'assets/manager-franchise-legends-v46.mjs':['careerCore','matchups','seasonGuide','seasonEndings'],
+ 'assets/legends-library-v46.mjs':['careerCore','matchups','seasonGuide','seasonEndings'],
+ 'assets/manager-championship-stories.mjs':['championshipStories','seasonGuide','weeklyMatchups','espnBrackets','sleeperBrackets'],
  'assets/manager-profile-madden.mjs':['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','matchups'],
  'assets/manager-madden-cards.mjs':['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','draftProduction','legacyTradeResearch','waiverAwardEvidence','matchups'],
  'assets/home-manager-cards.mjs':['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets'],

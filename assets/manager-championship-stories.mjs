@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 // One evidence-backed title exhibit per championship-winning Fellas manager.
 // All champion identities and seasons are resolved against the canonical season guide.
 export async function mountManagerChampionshipStories(){
@@ -7,13 +8,11 @@ export async function mountManagerChampionshipStories(){
  const selected=heading.textContent.trim(),canonical=selected==='Tom'?'Thommy':selected;
  try{
   const paths=[
-   'championship_season_stories_2016_2025_v1.json','season_guide.json',
-   'season_weekly_matchups_2016_2026_v1.json',
-   'verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json'
+   'championshipStories','seasonGuide',
+   'weeklyMatchups',
+   'espnBrackets','sleeperBrackets'
   ];
-  const responses=await Promise.all(paths.map(file=>fetch('../../data/'+file,{cache:'no-store'})));
-  if(responses.some(response=>!response.ok))throw Error('Canonical championship evidence unavailable');
-  const [archive,guide,ledger,espn,sleeper]=await Promise.all(responses.map(response=>response.json()));
+  const [archive,guide,ledger,espn,sleeper]=await Promise.all(paths.map(loadLeagueData));
   const brackets=[...espn.seasons,...sleeper.seasons];
   if(!Array.isArray(archive.seasons)||archive.seasons.length!==10)throw Error('Championship archive incomplete');
   const titles=archive.seasons.filter(story=>guide[story.year]?.champion===canonical).sort((a,b)=>b.year-a.year);
