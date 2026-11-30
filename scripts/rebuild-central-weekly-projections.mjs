@@ -8,7 +8,7 @@ const run=(script,args=[])=>execFileSync(process.execPath,[script,...args],{stdi
 run('scripts/verify-locked-trade-receipts.mjs');
 run('platform/build-fellas-central-db.mjs');
 run('scripts/verify-domain-coverage.mjs');
-const exporters=['matchups','career','season-guide','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
+const exporters=['matchups','career','season-guide','statistical-awards','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
 for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',check?['--check']:[]);
 run('platform/export-fellas-historical-receipts.mjs',['--validate-only']);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));

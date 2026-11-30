@@ -50,6 +50,7 @@ const sources=Object.freeze({
  seasonEndings:'manager_verified_season_endings_v1.json',
  acquisitionSeasons:'fellas-central-manager-acquisition-seasons-v1.json',
  acquisitionReceipts:'fellas-central-acquisition-receipts-v1.json',
+ statisticalAwards:'fellas-central-statistical-awards-v1.json',
  championshipStories:'championship_season_stories_2016_2025_v1.json',
  tradeCoverage:'war_2025_coverage_gates.json',
  tradeLineage:'trade_lineage_v2.json',

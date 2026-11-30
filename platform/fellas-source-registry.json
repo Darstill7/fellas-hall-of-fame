@@ -108,6 +108,10 @@
         2026
       ],
       "role": "Existing completed acquisition evidence; joins successful provider waiver claims by ID; does not establish drops, timestamps or full transaction history"
+    },
+    "statisticalAwards": {
+      "role": "Derived exclusively from central regular matchups and verified season guide; retain co-holders and provisional current season; not subjective awards",
+      "projection": "data/fellas-central-statistical-awards-v1.json"
     }
   },
   "pendingDomains": [
