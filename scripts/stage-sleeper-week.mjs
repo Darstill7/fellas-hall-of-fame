@@ -1,6 +1,7 @@
 // Fetch a complete, finalized Sleeper regular-season week as a REVIEW CANDIDATE.
 // Never mutate canonical history directly; a pull request and full CI must approve updates.
 import fs from 'node:fs';
+import {buildWeeklyEvidence} from './weekly-domain-evidence.mjs';
 const league='1340027406009761792';
 const canonical='data/unified_record_book_2016_2026.json';
 const ledger=JSON.parse(fs.readFileSync(canonical,'utf8'));
@@ -36,7 +37,11 @@ const games=[...groups.values()].map(pair=>{
  return {year:season,week,home,away,homeScore,awayScore,winner:homeScore>awayScore?'HOME':awayScore>homeScore?'AWAY':'TIE',margin:round(Math.abs(homeScore-awayScore)),stage:'regular',era:'Sleeper',source:'sleeper_api_staged_week_'+week};
 });
 const staged={status:'REVIEW_REQUIRED',league,year:season,week,source:'Sleeper public API',matchupCount:games.length,reason:'Automated source fetch does not itself certify stat corrections or downstream projection parity',games};
+// Capture all supporting domains from the same finalized matchup response.
+const [transactions,players]=await Promise.all([api('league/'+league+'/transactions/'+week),api('players/nfl')]);
+const evidence=buildWeeklyEvidence({league,year:season,week,providerWeek:Number(state.week),matchups,transactions,players,rosterNames,games});
 fs.mkdirSync('data-integrity/sleeper-sync-candidates',{recursive:true});
+fs.writeFileSync('data-integrity/sleeper-sync-candidates/2026-domain-evidence-week'+week+'.json',JSON.stringify(evidence,null,2)+'\n');
 const path='data-integrity/sleeper-sync-candidates/2026-week'+week+'.json';
 fs.writeFileSync(path,JSON.stringify(staged,null,2)+'\n');
 console.log('Staged '+path+'; canonical ledger unchanged. Review and run full projection generators before merging.');
