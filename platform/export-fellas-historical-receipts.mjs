@@ -1,0 +1,43 @@
+// Rebuild read-only historical receipt projections from SQLite; never overwrite the original sources.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
+const json=JSON.parse;
+const evidence=domain=>json(db.prepare('SELECT payload FROM evidence WHERE domain=? AND ordinal=0').get(domain).payload);
+const draftRows=db.prepare('SELECT * FROM draft_receipt ORDER BY year,CAST(receipt_key AS INTEGER)').all();
+const meta=evidence('espnDraftMetadata'),seasonMeta=evidence('espnDraftSeasonMetadata');
+const espn={...meta,seasons:Object.fromEntries(Object.entries(seasonMeta).map(([year,m])=>[year,{...m,playerPicks:draftRows.filter(r=>r.provider==='espn'&&r.year===Number(year)).map(r=>json(r.payload))}]))};
+const draft={schema:'fellas-central-draft-receipts-v1',scope:'Original receipt evidence only; not draft grades or keeper eligibility',seasons:[...new Set(draftRows.map(r=>r.year))],rows:draftRows.map(r=>({provider:r.provider,year:r.year,receiptKey:r.receipt_key,roster:r.roster,manager:r.manager,playerId:r.player_id,overall:r.overall,round:r.round,keeper:r.keeper===null?null:Boolean(r.keeper),pickOrderVerified:Boolean(r.pick_order_verified),receipt:json(r.payload)}))};
+const coverage=db.prepare('SELECT payload FROM waiver_receipt_coverage ORDER BY year').all().map(r=>json(r.payload));
+const waiverRows=db.prepare('SELECT * FROM waiver_receipt ORDER BY year,week,id').all();
+const waiver={schema:'fellas-central-waiver-receipts-v1',scope:'Archived provider claim windows only; failed bids are not spending; no skill grades',coverage,totals:{complete:0,failed:0,spend:0},managerSeasons:[],rows:waiverRows.map(r=>({year:r.year,managers:json(r.managers),receipt:json(r.payload)}))};
+const byManager=new Map();
+for(const r of waiver.rows){
+ const tx=r.receipt;
+ assert.equal(r.managers.length,1,'Claim allocation requires exactly one recorded claimant');
+ const manager=r.managers[0],key=JSON.stringify([r.year,manager]),s=byManager.get(key)||{year:r.year,manager,complete:0,failed:0,spend:0,failedAttemptedBidTotal:0};
+ if(tx.status==='complete'){s.complete++;s.spend+=tx.bid;waiver.totals.complete++;waiver.totals.spend+=tx.bid}else{s.failed++;s.failedAttemptedBidTotal+=tx.bid;waiver.totals.failed++}
+ byManager.set(key,s);
+}
+waiver.managerSeasons=[...byManager.values()].sort((a,b)=>a.year-b.year||a.manager.localeCompare(b.manager));
+db.close();
+const read=p=>json(fs.readFileSync(p,'utf8'));
+assert.deepEqual(espn,read('data/espn_draft_boards_named_2016_2019.json'),'ESPN receipt reconstruction differs from original');
+assert.deepEqual(draft.rows.filter(r=>r.year===2025).map(r=>r.receipt),read('data-integrity/fellas-2025-provider-draft-pick-ids-v1.json').picks);
+for(const s of coverage){
+ const source=read('data-integrity/faab-provider-receipts-'+s.year+'.json');
+ const rows=waiver.rows.filter(r=>r.year===s.year).map(r=>r.receipt);
+ const byId=new Map(rows.map(r=>[r.id,r]));
+ assert.equal(rows.length,source.receipts.length);
+ for(const r of source.receipts)assert.deepEqual(byId.get(r.id),r);
+ assert.equal(s.throughWeek,source.weeks.length);
+}
+for(const key of ['complete','failed','spend'])assert.equal(waiver.totals[key],coverage.reduce((n,s)=>n+s[key],0));
+const outputs={'espn-draft-board':espn,'draft-receipts':draft,'waiver-receipts':waiver};
+for(const [name,doc] of Object.entries(outputs)){
+ const file='data/fellas-central-'+name+'-v1.json',out=JSON.stringify(doc)+'\n';
+ if(process.argv.includes('--check'))assert.equal(fs.readFileSync(file,'utf8'),out,'Historical receipt projection drift '+name);
+ else if(!process.argv.includes('--validate-only'))fs.writeFileSync(file,out);
+}
+console.log('PASS: '+draft.rows.length+' draft receipts; '+waiver.totals.complete+' successful / '+waiver.totals.failed+' failed waiver claims; $'+waiver.totals.spend+' spend');

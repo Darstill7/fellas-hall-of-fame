@@ -46,5 +46,7 @@ export function loadHistoricalReceipts(identity){
   assert.equal(complete,file.outcomeSummary.completedClaims);assert.equal(failed,file.outcomeSummary.failedClaims);assert.equal(spend,file.outcomeSummary.completedSpend);
   coverage.push({year,throughWeek:file.weeks.length,complete,failed,spend,scope:'Archived provider waiver receipts only; not all transactions'});
  }
- return {sources,draft,claims,coverage,espnOwners:[...espnOwners].map(([key,manager])=>{const [year,roster]=key.split(':');return {year:Number(year),roster,manager}})};
+ const {seasons,...espnMetadata}=espn;
+ const espnSeasonMetadata=Object.fromEntries(Object.entries(seasons).map(([year,s])=>{const {playerPicks,...rest}=s;return [year,rest]}));
+ return {sources,draft,claims,coverage,espnMetadata,espnSeasonMetadata,espnOwners:[...espnOwners].map(([key,manager])=>{const [year,roster]=key.split(':');return {year:Number(year),roster,manager}})};
 }

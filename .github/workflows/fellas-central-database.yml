@@ -26,6 +26,8 @@ jobs:
       - run: node platform/export-fellas-all-play.mjs --check
       - run: node platform/export-fellas-heartbreak.mjs --check
       - run: node platform/export-fellas-brutal.mjs --check
+      - name: Validate historical receipt projections without publishing
+        run: node platform/export-fellas-historical-receipts.mjs --validate-only
       - run: node scripts/test-manager-identity.mjs
       - run: node scripts/test-central-p0-integration.mjs
       - run: node scripts/test-central-weekly-rebuild.mjs

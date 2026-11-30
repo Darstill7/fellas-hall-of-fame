@@ -9,6 +9,7 @@ run('scripts/verify-locked-trade-receipts.mjs');
 run('platform/build-fellas-central-db.mjs');
 const exporters=['matchups','career','season-guide','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
 for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',check?['--check']:[]);
+run('platform/export-fellas-historical-receipts.mjs',['--validate-only']);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const source=read('data/unified_record_book_2016_2026.json'),projection=read('data/fellas-central-matchups-v1.json');
 const rows=d=>d.games.filter(g=>g.year===2026&&g.stage==='regular');
