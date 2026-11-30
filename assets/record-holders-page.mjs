@@ -1,10 +1,11 @@
-import {loadLeagueData} from './league-data.mjs';
+import {loadLeagueData,loadManagerIdentity} from './league-data.mjs';
 import {findOwnedRecords,recordCategoryLabels,nextRecordChallenger} from './manager-record-ownership.mjs';
 let active=new Set(),currentManagers=[],currentSeason;
 const categories=recordCategoryLabels;
 const catalogGroups=['All','Single-game','Career','Season','Rivalries','Final standings'];
-const expandedName=name=>name==='Thommy'?'Tom':name;
-const displayName=name=>name==='Tom'?'Thommy':name;
+let identity;
+// Preserve explicit historical labels not present in the registry; never infer provider ownership.
+const displayName=name=>identity.label(name)??name;
 const formatExpanded=(record,unit)=>{const val=Number(record.value);const formatted=Number.isFinite(val)?new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(val):String(record.value);return unit==='%'?formatted+'%':unit==='score / 100'?formatted+'/100':formatted+(unit?' '+unit:'')};
 const toLabel=record=>{const n=Number(record.value);const value=Number.isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):String(record.value);return value+(record.unit==='pts'?' pts':record.unit==='%'?'%':' '+record.unit)};
 const target=name=>'../managers/record-books.html?manager='+encodeURIComponent(name)+'#owned-records';
@@ -42,7 +43,7 @@ function renderManagerFinder(){
  if(!row)return;
  const expanded=expandedData.categories.flatMap(c=>{
   const winners=c.leaders.filter(r=>r.rank===1&&displayName(r.manager)===selected);
-  return winners.length?[{label:c.label,group:c.group,value:formatExpanded(winners[0],c.unit),href:'expanded-records.html?group='+encodeURIComponent(c.group)+'&category='+encodeURIComponent(c.key)+'&manager='+encodeURIComponent(expandedName(selected))}]:[];
+  return winners.length?[{label:c.label,group:c.group,value:formatExpanded(winners[0],c.unit),href:'expanded-records.html?group='+encodeURIComponent(c.group)+'&category='+encodeURIComponent(c.key)+'&manager='+encodeURIComponent(winners[0].manager)}]:[];
  });
  const legacy=row.records.map(r=>({label:r.label,group:'Established records',value:toLabel(r),href:target(selected)}));
  const collection=collectionWinners.filter(r=>r.manager===selected).map(r=>({label:r.label,group:r.family,value:r.value+(r.year?' · '+r.year:''),href:'#'+r.anchor}));
@@ -159,7 +160,7 @@ async function start(){
  const list=document.getElementById('record-leaders'),other=document.getElementById('record-other'),otherDisclosure=document.getElementById('leader-other'),categoryHost=document.getElementById('record-categories');
  const expandedHost=document.getElementById('expanded-record-categories'),familyNav=document.getElementById('record-family-nav'),summary=document.getElementById('record-count-summary');
  try{
-  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra,expanded,rosters,home]=await Promise.all([
+  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra,expanded,rosters,home,managerIdentity]=await Promise.all([
    loadLeagueData('careerRecords'),
    loadLeagueData('seasonGuide'),
    loadLeagueData('espnBrackets'),
@@ -169,24 +170,26 @@ async function start(){
    loadLeagueData('finalPlacements'),
    loadLeagueData('expandedRecords'),
    loadLeagueData('currentRosters'),
-   loadLeagueData('homeProjection')
+   loadLeagueData('homeProjection'),
+   loadManagerIdentity()
   ]);
   if(expanded.version!==1||expanded.categoryCount!==44||expanded.categories?.length!==44||categories.length!==16)throw Error('Expanded and legacy record catalog mismatch');
   if(rosters.schemaVersion!==1||home.schemaVersion!==1||!Number.isInteger(home.year)||rosters.season!==home.year||!Array.isArray(rosters.teams)||!rosters.teams.length||!Number.isFinite(Date.parse(rosters.collectedAt)))throw Error('Invalid membership snapshot');
-  const members=rosters.teams.map(t=>t.manager);
+  identity=managerIdentity;
+  const members=rosters.teams.map(t=>identity.label(t.manager));
   if(members.some(n=>typeof n!=='string'||!n.trim())||new Set(members).size!==members.length||new Set(rosters.teams.map(t=>t.rosterId)).size!==members.length||rosters.teams.some(t=>!Number.isInteger(t.rosterId)))throw Error('Invalid roster membership');
   currentManagers=members;active=new Set(members);currentSeason=home.year;
   const leadersByManager=new Map();
   for(const category of expanded.categories){
    if(!category.key||!category.label||!Array.isArray(category.leaders)||!category.leaders.length)throw Error('Incomplete expanded category: '+category.key);
-   const names=new Set(category.leaders.filter(r=>r.rank===1).map(r=>expandedName(r.manager)));
+   const names=new Set(category.leaders.filter(r=>r.rank===1).map(r=>displayName(r.manager)));
    for(const name of names){const records=leadersByManager.get(name)||[];records.push({key:category.key,label:category.label,group:category.group});leadersByManager.set(name,records)}
   }
   const postseason={espn,sleeper,placements,placementReceipts,allEra};
   if(!Array.isArray(archive.managers)||archive.managers.length<10||!archive.asOf)throw Error('Unexpected record archive');
-  const rows=archive.managers.map(m=>({name:m.manager,records:findOwnedRecords(archive,guide,m.manager,postseason),expandedRecords:leadersByManager.get(expandedName(m.manager))||[]}))
+  const rows=archive.managers.map(m=>({name:m.manager,records:findOwnedRecords(archive,guide,m.manager,postseason),expandedRecords:leadersByManager.get(displayName(m.manager))||[]}))
    .sort((a,b)=>b.expandedRecords.length-a.expandedRecords.length||b.records.length-a.records.length||a.name.localeCompare(b.name));
-  for(const [name,records] of leadersByManager)if(!rows.some(row=>expandedName(row.name)===name))rows.push({name,records:[],expandedRecords:records});
+  for(const [name,records] of leadersByManager)if(!rows.some(row=>displayName(row.name)===name))rows.push({name,records:[],expandedRecords:records});
   rows.sort((a,b)=>b.expandedRecords.length-a.expandedRecords.length||b.records.length-a.records.length||a.name.localeCompare(b.name));
   if(currentManagers.some(n=>!rows.some(r=>r.name===n)))throw Error('Membership not reconciled with record archive');
   managerRows=rows;expandedData=expanded;renderManagerFinder();renderManagerComparison();
@@ -249,7 +252,7 @@ async function start(){
     if(!winners.length){card.append(tag('p','No verified leader','empty'));expandedHost.append(card);continue}
     card.append(tag('div',formatExpanded(winners[0],category.unit),'category-meta'));
     const owners=tag('div',undefined,'category-owners');
-    for(const name of new Set(winners.map(r=>expandedName(r.manager))))owners.append(detail(displayName(name),displayName(name)));
+    for(const name of new Set(winners.map(r=>displayName(r.manager))))owners.append(detail(displayName(name),displayName(name)));
     card.append(owners);
     const receipt=winners[0];const evidence=receipt.evidence||{};
     const context=[receipt.year?String(receipt.year):'',receipt.week?'Week '+receipt.week:'',evidence.opponent?'vs '+evidence.opponent:''].filter(Boolean).join(' · ');
