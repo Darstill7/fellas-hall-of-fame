@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 const read=p=>fs.readFileSync(p,'utf8');
 const hub=read('assets/league-data.mjs');
 const required={
+ 'assets/all-time-luck.js':['ratingLuckEvidence','homeProjection'],
+ 'assets/luck-performance-chart.mjs':['luckPerformance'],
  'assets/manager-schedule-luck.mjs':['scheduleLuck','luckPerformance'],
  'assets/manager-luck-performance.mjs':['luckPerformance'],
  'assets/manager-annual-report-cards.mjs':['seasonGuide','seasonEndings','espnBrackets','sleeperBrackets','draftProduction','legacyTradeResearch','waiverAwardEvidence','acquisitionSeasons','homeProjection'],
@@ -21,7 +23,7 @@ const required={
  'assets/manager-rivalry-intelligence-v44.mjs':['careerCore','matchups','frontOffice','espnBrackets','sleeperBrackets'],
  'assets/manager-performance-timeline.mjs':['seasonGuide','seasonEndings','homeProjection','currentRosters'],
  'assets/central-fortune.mjs':['scheduleLuck'],
- 'assets/current-advanced-metrics.mjs':['weeklyMatchups'],
+ 'assets/current-advanced-metrics.mjs':['weeklyMatchups','seasonGuide'],
  'assets/expanded-records.mjs':['expandedRecords','finalPlacements'],
  'assets/placement-statistics-ui.mjs':['sleeperPlacements','placementReceipts','finalPlacements'],
  'assets/verified-sleeper-placement-ui.mjs':['placementReceipts'],
