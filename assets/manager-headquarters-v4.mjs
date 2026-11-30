@@ -1,4 +1,4 @@
-import {sharedProfileJson} from './manager-mobile-v47.mjs';
+import {loadLeagueData} from './league-data.mjs';
 // Manager Profiles 4.0: a compact, source-backed front office dossier.
 // Optional production dataset is never substituted with research-only data.
 const labels={DRAFT:'Draft selections',ARCHIVED_KEEPER:'Archived keeper selections',DRAFT_KEEPER_UNKNOWN:'Draft / keeper status unknown',WAIVER:'Waiver claims',FREE_AGENT:'Free agents',TRADE:'Trades',COMMISSIONER:'Commissioner adjustments'};
@@ -36,7 +36,7 @@ function disclosure(title,rows){
  if(!rows.length)body.append(node('p','No qualifying verified entries.'));
  d.append(body);return d;
 }
-export async function mountManagerHeadquarters({name,host,root='../../',fetcher=fetch}){
+export async function mountManagerHeadquarters({name,host,root='../../',fetcher}){
  if(!host||!name||host.querySelector('#gm4-headquarters'))return;
  const section=node('section',null,'gm4-headquarters');section.id='gm4-headquarters';section.setAttribute('aria-labelledby','gm4-heading');
  const heading=node('h2','Front office résumé');heading.id='gm4-heading';heading.tabIndex=-1;
@@ -47,7 +47,8 @@ export async function mountManagerHeadquarters({name,host,root='../../',fetcher=
  const method=node('details',null,'gm4-disclosure');method.append(node('summary','How these numbers are calculated'),node('p','Received starter PF counts only recorded starting-lineup production during the acquisition’s ownership window. Strict receipts and timing-supported receipts are tracked separately. Draft grades compare observed returns within the same season and round; unknown keeper flags and incomplete evidence limit interpretation. Trade surplus compares eligible two-manager player exchanges, not hypothetical points or managerial skill. Keeper comparisons use observed later selections, not counterfactual production. ESPN-era acquisitions and postseason scoring are outside this dataset.'));section.append(method);
  host.append(section);
  try{
-  const [core,data]=await Promise.all([root+'data/career_core_generated.json',root+'data/front-office/managers.json'].map(url=>fetcher===fetch?sharedProfileJson(url):fetcher(url).then(r=>{if(!r.ok)throw Error('Released evidence not available');return r.json()})));
+  // Keep the injected fetcher seam for tests; production always uses the hub.
+  const [core,data]=await (fetcher&&fetcher!==fetch?Promise.all([root+'data/career_core_generated.json',root+'data/front-office/managers.json'].map(url=>fetcher(url).then(r=>{if(!r.ok)throw Error('Released evidence not available');return r.json()}))):Promise.all(['careerCore','frontOffice'].map(loadLeagueData)));
   if(data.status==='NOT_PUBLISHED'){status.textContent='Front Office scoring has not been approved for publication. Existing draft and trade research remains accessible.';return;}
   const m=validateScorecard(data,name,core.completedThrough);
   status.textContent='Sleeper era · 2020–'+data.completedThrough.year+' · through Week '+data.completedThrough.week+' · regular season only';
