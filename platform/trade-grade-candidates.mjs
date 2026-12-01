@@ -9,7 +9,7 @@ function variant(r,include){
  if(r.utility===null||extra.some(b=>b.baseline===null))return null;
  const starts=r.assets.flatMap(a=>a.observed).concat(extra);
  const used=r.assets.filter(a=>a.observed.length||include&&a.boundaries.some(b=>b.disposition==='UNRESOLVED')).length;
- return {utility:r.utility+extra.reduce((n,b)=>n+b.points-b.baseline,0),starts:starts.length,positive:starts.filter(b=>b.points>b.baseline).length,used,exposure:r.exposure===null?null:r.exposure+extra.length};
+ return {utility:r.utility+extra.reduce((n,b)=>n+b.points-b.baseline,0),starts:starts.length,observations:starts,positive:starts.filter(b=>b.points>b.baseline).length,used,exposure:r.exposure===null?null:r.exposure+extra.length};
 }
 export function buildCandidates(rows,{postseason=[],regularGames=[]}={}){
  const post=new Map(postseason.map(r=>[key(r),r]));
@@ -19,9 +19,12 @@ export function buildCandidates(rows,{postseason=[],regularGames=[]}={}){
   const window=Math.max(1,r.throughWeek-r.transactionWeek+1);
   const postEvidence=post.get(key(r))??null;
   const regularSensitive=new Set(r.assets.flatMap(a=>a.observed.map(p=>p.week))).size; // diagnostic only; never causal
-  const pointsByWeek=new Map();for(const p of r.assets.flatMap(a=>a.observed))pointsByWeek.set(p.week,(pointsByWeek.get(p.week)??0)+p.points);
-  const wins=regularGames.filter(g=>g.year===r.year&&g.stage==='regular'&&((g.home===r.manager&&g.homeScore>g.awayScore)||(g.away===r.manager&&g.awayScore>g.homeScore))&&pointsByWeek.has(g.week)&&pointsByWeek.get(g.week)>=Math.abs(g.homeScore-g.awayScore));
-  const regularCount=new Set(wins.map(g=>g.week)).size;
+  const sensitiveCount=observations=>{
+   const pointsByWeek=new Map();for(const p of observations)pointsByWeek.set(p.week,(pointsByWeek.get(p.week)??0)+p.points);
+   const wins=regularGames.filter(g=>g.year===r.year&&g.stage==='regular'&&((g.home===r.manager&&g.homeScore>g.awayScore)||(g.away===r.manager&&g.awayScore>g.homeScore))&&pointsByWeek.has(g.week)&&pointsByWeek.get(g.week)>=Math.abs(g.homeScore-g.awayScore));
+   return new Set(wins.map(g=>g.week)).size;
+  };
+  const regularCount=sensitiveCount(r.assets.flatMap(a=>a.observed));
   const bracketCount=postEvidence?.sensitiveCount??null;
   const keeperBonus=Math.min(5,2*r.keeperRetention.length);
   const blockers=[...r.issues];
@@ -31,21 +34,25 @@ export function buildCandidates(rows,{postseason=[],regularGames=[]}={}){
   if(r.provisional)blockers.push('Season ongoing');
   if(!postEvidence||postEvidence.reconciled===false)blockers.push('Postseason evidence incomplete');
   if(r.netFaab!==0&&r.year!==2026)blockers.push('Historical FAAB budget unverified');
-  const scenario=(include,assetOverride=null)=>{
+  const unknownAsset=r.issues.includes('Unadjudicated pick compensation')||r.netFaab!==0&&r.year!==2026;
+  const knownAsset=unknownAsset?null:clamp(75+(r.year===2026?r.netFaab:0));
+  const scenario=(include,assetOverride=null,bracketOverride=null)=>{
    const v=variant(r,include),others=peers.map(p=>variant(p,include));
    if(r.kind!=='player-trade'||!v||!v.exposure||!others.length||others.some(p=>!p))return null;
    // Multi-team benchmark is a peer mean, not an outgoing package counterfactual.
    const diff=v.utility-others.reduce((n,p)=>n+p.utility,0)/others.length;
    const production=.5*clamp(75+3*diff/window)+.25*clamp(65+3*v.utility/window)+.15*clamp(50+50*v.starts/v.exposure)+.10*clamp(65+5*v.utility/v.exposure);
-   const lineup=.40*clamp(75+4*(v.starts?v.utility/v.starts:0))+.25*(v.starts?50+50*v.positive/v.starts:50)+.05*(50+50*v.used/r.incoming.length)+.15*(75+25*Math.min(1,3*regularCount/window))+.15*(75+25*Math.min(1,(bracketCount??0)/2));
-   const asset=assetOverride??(r.year===2026?clamp(75+r.netFaab):75);
+   const lineup=.40*clamp(75+4*(v.starts?v.utility/v.starts:0))+.25*(v.starts?50+50*v.positive/v.starts:50)+.05*(50+50*v.used/r.incoming.length)+.15*(75+25*Math.min(1,3*sensitiveCount(v.observations)/window))+.15*(75+25*Math.min(1,(bracketOverride??bracketCount??0)/2));
+   const asset=assetOverride??knownAsset??75;
    const base=round((60*production+30*lineup+5*asset)/95);
    return {production:round(production),lineup:round(lineup),asset,base,score:round(Math.min(100,base+keeperBonus)),grade:letter(round(Math.min(100,base+keeperBonus)))};
   };
   const candidate=scenario(false),inclusive=scenario(true);
-  const low=scenario(false,0),high=scenario(false,100);
+  const low=scenario(false,unknownAsset?0:knownAsset),high=scenario(false,unknownAsset?100:knownAsset);
+  const bracketLow=scenario(false,null,0),bracketHigh=scenario(false,null,2);
+  const postseasonIncomplete=!postEvidence||postEvidence.reconciled===false||bracketCount===null;
   const explanation=r.manager+' received '+(r.incoming.map(p=>p.name).join(', ')||'FAAB')+' and sent '+(r.outgoing.map(p=>p.name).join(', ')||'FAAB')+'. Recorded '+r.starts+' attributed regular-season starts for '+r.points.toFixed(2)+' points'+(r.utility!==null?' and '+r.utility.toFixed(2)+' points above the observed positional starter quartile':'')+'. '+(keeperBonus?'Potential +'+keeperBonus+' keeper retention bonus. ':'')+(postEvidence?'Archived postseason contribution: '+(postEvidence.bracketPoints??'unknown')+' title-bracket points. ':'')+(blockers.length?'Limitations: '+blockers.join('; ')+'.':'')+' No causal win claim.';
-  return {...r,candidate,inclusiveBoundaryScenario:inclusive,assetSensitivity:low&&high?[low.score,high.score]:null,keeperBonus,postseason:postEvidence,regularMarginSensitiveWeeks:regularCount,observedStartWeeks:regularSensitive,blockers,explanation,officialGrade:null};
+  return {...r,candidate,inclusiveBoundaryScenario:inclusive,assetSensitivity:low&&high?[low.score,high.score]:null,assetBasis:unknownAsset?'UNCERTAIN_COMPENSATION':'KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET',postseasonSensitivity:postseasonIncomplete&&bracketLow&&bracketHigh?[bracketLow.score,bracketHigh.score]:null,keeperBonus,postseason:postEvidence,regularMarginSensitiveWeeks:regularCount,observedStartWeeks:regularSensitive,blockers,explanation,officialGrade:null};
  });
 }
 export function aggregateCandidates(rows){
@@ -111,7 +118,8 @@ export function buildCandidateReview(rows){
  const peerIssues=byTrade.get(r.id).some(p=>p.issues.length||p.unresolvedBoundaryStarts||p.assets.some(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE'));
  const gradeChanged=!!(r.candidate&&r.inclusiveBoundaryScenario&&r.candidate.grade!==r.inclusiveBoundaryScenario.grade);
  const assetGradeChanged=!!(r.assetSensitivity&&letter(r.assetSensitivity[0])!==letter(r.assetSensitivity[1]));
- return {id:r.id,year:r.year,manager:r.manager,gradeChanged,assetGradeChanged,peerIssues,blockers:r.blockers,requiresReview:peerIssues||gradeChanged||assetGradeChanged||r.blockers.length>0};
+ const postseasonGradeChanged=!!(r.postseasonSensitivity&&letter(r.postseasonSensitivity[0])!==letter(r.postseasonSensitivity[1]));
+ return {id:r.id,year:r.year,manager:r.manager,gradeChanged,assetGradeChanged,postseasonGradeChanged,peerIssues,blockers:r.blockers,requiresReview:peerIssues||gradeChanged||assetGradeChanged||postseasonGradeChanged||r.blockers.length>0};
  });
- return {rows:items,summary:{reviewRequired:items.filter(r=>r.requiresReview).length,boundarySensitive:items.filter(r=>r.gradeChanged).length,assetSensitive:items.filter(r=>r.assetGradeChanged).length,peerEvidenceSensitive:items.filter(r=>r.peerIssues).length}};
+ return {rows:items,summary:{reviewRequired:items.filter(r=>r.requiresReview).length,boundarySensitive:items.filter(r=>r.gradeChanged).length,assetSensitive:items.filter(r=>r.assetGradeChanged).length,postseasonSensitive:items.filter(r=>r.postseasonGradeChanged).length,peerEvidenceSensitive:items.filter(r=>r.peerIssues).length}};
 }
