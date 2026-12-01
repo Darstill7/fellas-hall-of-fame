@@ -42,6 +42,12 @@ jobs:
           assert p.is_file(), 'Committed JPEG required before release'
           with Image.open(p) as im: assert im.size==(1200,630) and im.format=='JPEG'
           assert p.stat().st_size<500000
+          svg=Path('tuesday-hangover/assets/2026-week-12-social.svg')
+          out=svg.with_suffix('.jpg')
+          with Image.open(io.BytesIO(cairosvg.svg2png(url=str(svg)))) as im:
+              im.convert('RGB').save(out,quality=90,optimize=True)
+          with Image.open(out) as im: assert im.size==(1200,630) and im.format=='JPEG'
+          assert out.stat().st_size<500000
           PY
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium webkit
@@ -53,3 +59,4 @@ jobs:
           path: |
             data-integrity/hangover-preview/
             tuesday-hangover/assets/2026-week-11-social.jpg
+            tuesday-hangover/assets/2026-week-12-social.jpg
