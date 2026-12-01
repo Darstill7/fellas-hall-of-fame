@@ -67,7 +67,7 @@ function mountHallOfFameManagerSwitcher(){
  const nav=document.createElement('nav');
  nav.className='hof-manager-switcher';nav.setAttribute('aria-label','Browse Hall of Fame manager profiles');
  const label=document.createElement('label');label.className='hof-manager-switcher-label';
- label.textContent='Browse the Fellas';
+ label.textContent='Switch manager';
  const select=document.createElement('select');select.className='hof-manager-select';
  select.setAttribute('aria-label','Choose a Fellas manager profile');
  for(const name of names){
@@ -174,7 +174,7 @@ async function mountProfileRecordOwnership(){
  link.href='../record-books.html?manager='+encodeURIComponent(normalized)+'#owned-records';
  link.setAttribute('aria-label','View '+profileName+' league records and personal bests');
  const heading=document.createElement('strong');
- heading.textContent='Records you own';
+ heading.textContent='Records held';
  const result=document.createElement('span');
  result.className='profile-owned-record-count';
  result.textContent='Checking records…';
@@ -269,7 +269,7 @@ if(profileSnapshot&&!profileSnapshot.querySelector('.profile-snapshot-receipts')
   const records=profileSnapshot.querySelector('.profile-owned-records');
   // Preserve the detailed ownership source link inside the evidence disclosure.
   // The primary Records destination remains separate from personal-best shortcuts.
-  if(records)evidence.append(records);
+  if(records)profileSnapshot.append(records);
   profileSnapshot.append(evidence);
   const heading=profileSnapshot.querySelector('.profile-snapshot-heading');
   if(heading)heading.textContent='Career highlights';
@@ -611,10 +611,11 @@ function mountManagerHomeHub(){
  if(!quick||document.querySelector('.manager-home-hub'))return;
  const who=profileName==='Tom'?'Thommy':profileName;
  if(!who)return;
+ document.body.classList.add('franchise-v60');
  const hub=document.createElement('section');hub.className='manager-home-hub';
  hub.setAttribute('aria-label',who+' personal league hub');
  const chapterLabel=document.createElement('p');chapterLabel.className='manager-home-kicker';
- chapterLabel.textContent='03 / EXPLORE THE FRANCHISE';
+ chapterLabel.textContent='FRANCHISE DIRECTORY';
  const h=document.createElement('h2');h.textContent='Explore '+who+'’s career';
  const note=document.createElement('p');note.textContent='Start with the story or your record book. The remaining paths lead to seasons, rivalries, report cards and roster decisions.';
  note.className='manager-home-hub-note';
@@ -662,8 +663,8 @@ function mountManagerHomeHub(){
  tradeResearch.className='manager-home-trade-research';
  tradeResearch.style.cssText='font-size:13px;line-height:1.6;margin:10px 0 0;color:#cbd9e0';
  const tradeAnchor=document.createElement('a');
- tradeAnchor.href='../../analytics/greatest-worst-trades.html?manager='+encodeURIComponent(who)+'#research-heading';
- tradeAnchor.textContent='See '+who+' in the researched trade rankings →';
+ tradeAnchor.href='../../analytics/trade-museum.html?manager='+encodeURIComponent(who);
+ tradeAnchor.textContent='Explore '+who+'’s trade grades →';
  tradeAnchor.style.cssText='display:inline-flex;align-items:center;min-height:44px;color:#e5c780;font-weight:800;text-decoration:underline;text-underline-offset:3px';
  tradeResearch.append(tradeAnchor);
  hub.append(tradeResearch);
@@ -724,7 +725,7 @@ if(gm4Host&&profileName){
  const ownershipLink=profileHero?.querySelector('[data-profile-owned-records]');
  const ownershipCount=ownershipLink?.querySelector('.profile-owned-record-count');
  if(ownershipCount){
-  const caption=document.createElement('p');caption.className='portfolio54-ownership-caption';
+  const caption=document.createElement('p');caption.className='portfolio54-ownership-caption';caption.hidden=true;
   const sync=()=>{caption.textContent=ownershipCount.textContent;};sync();
   new MutationObserver(sync).observe(ownershipCount,{childList:true,subtree:true,characterData:true});
   shortcuts.before(caption);

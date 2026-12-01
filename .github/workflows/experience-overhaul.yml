@@ -15,5 +15,8 @@ jobs:
           node-version: '22'
       - run: node scripts/test-universal-navigation.mjs
       - run: node scripts/test-hq-v60.mjs
+      - run: node scripts/test-franchise-v60.mjs
+      - run: node scripts/test-manager-mobile-v47.mjs
+      - run: node scripts/test-phase2-profile-chapters.mjs
       - run: node scripts/test-home-app-v3.mjs
       - run: node scripts/verify-primary-journey-links.mjs

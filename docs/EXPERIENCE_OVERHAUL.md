@@ -4,3 +4,6 @@ Next: simplify HQ, then profiles, Trade Museum, Record Book and historical exhib
 
 ## Batch 2 — HQ
 Compact franchise panel, next matchup, news-first hierarchy, flat briefing rows, direct record/trade links and collapsed archive discovery. Retain the original League, Franchise and More views. No change to statistical formulas, data sources or historical URLs. Actual screenshot and browser journey review still required.
+
+## Batch 3 — Franchise profiles
+Shared compact career panel, visible record ownership, flattened six existing destination tiles, simplified manager switcher and biography exhibit. Trade shortcut now opens manager-filtered graded Museum. Existing deferred research, focus restoration, old URLs and tab controllers unchanged. Browser proof remains outstanding.
