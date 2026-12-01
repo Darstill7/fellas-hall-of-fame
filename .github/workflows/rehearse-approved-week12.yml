@@ -47,3 +47,21 @@ jobs:
           git status --short
           git diff --stat
           git diff --stat >> "$GITHUB_STEP_SUMMARY"
+      - name: Package validated release diff
+        if: success()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/week12-release"
+          git diff --binary HEAD -- . > "$RUNNER_TEMP/week12-release/canonical.patch"
+          git diff --name-only HEAD > "$RUNNER_TEMP/week12-release/changed-files.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/week12-release/rehearsal-head.txt"
+          sha256sum "$RUNNER_TEMP/week12-release/canonical.patch" > "$RUNNER_TEMP/week12-release/patch.sha256"
+          test -s "$RUNNER_TEMP/week12-release/canonical.patch"
+      - name: Retain validated release diff
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week12-validated-release-diff
+          path: ${{ runner.temp }}/week12-release/
+          if-no-files-found: error
+          retention-days: 7
