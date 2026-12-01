@@ -19,3 +19,6 @@ Compact playoff and SportsCenter headers, flattened scores and weekly highlights
 
 ## Batch 6 — Shared visual rhythm and accessibility
 Modern shell only: consistent control heights, focus outlines, numeric table alignment, bounded horizontal table scrolling and keyboard access for overflowing tables. Targeted mobile archive gutters, headings and scenario rows normalized. No statistical or source changes. Browser verification must cover table scrolling, focus, mobile input zoom, and legacy preview isolation. Existing source checks are not browser certification.
+
+## Batch 7 — Navigation continuity
+Playoff manager selection prioritizes an explicit URL manager, stored franchise, last playoff selection, then default. Alias handling preserves Tom/Thommy identity. Changing the playoff selection updates the shareable URL without overwriting franchise preference. Shared shell link propagation covers additional archive destinations; page restoration refreshes the Legacy link. Modified-click behavior remains native. Browser journeys, back/forward restoration and all deep links still require certification.
