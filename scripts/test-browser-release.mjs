@@ -1526,7 +1526,8 @@ try{
     await method.locator(':scope > summary').click();
     if(!await method.locator('a[href="trade-museum.html"]').isVisible())
      errors.push(width+' weekly archive source links inaccessible');
-    if(await page.locator('.callout .metric').innerText()!=='Weeks 1–6')
+    await page.waitForFunction(()=>/^\d{4}–\d{4}$/.test(document.querySelector('#history-years')?.textContent||''));
+    if(await page.locator('.callout .metric').innerText()!=='2016–2026')
      errors.push(width+' weekly archive coverage window unclear');
     if(await page.locator('a[href="power-ratings.html"]').count()!==1||await page.locator('nav a[href="legacy.html"]').count()>0)
      errors.push(width+' weekly archive navigation points to obsolete Legacy prototype');
