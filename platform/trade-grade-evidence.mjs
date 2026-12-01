@@ -20,7 +20,7 @@ export function recountTradeEvidence({trades,starts,ownership,coverage,games,tra
  const calendarWeek=(year,date)=>{const opening={2023:'2023-09-07',2024:'2024-09-05',2025:'2025-09-04'}[year];if(!opening||!date)return null;const n=(Date.parse(date.slice(0,10))-Date.parse(opening))/86400000;return Number.isFinite(n)?Math.max(1,Math.floor(n/7)+1):null;};
  const localDate=ms=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
  const firstDates={2020:'2020-09-10',2021:'2021-09-09',2022:'2022-09-08',2023:'2023-09-07',2024:'2024-09-05',2025:'2025-09-04',2026:'2026-09-09'};
- const order=(year,week,id,date)=>{if(!date)return 'UNKNOWN';const day=localDate(date);const first=week===1?firstDates[year]:year===2026?timing.week_first_game_date?.[week]:year===2023&&week===14?'2023-12-07':null;const game=year===2026?timing.individual_game_dates?.find(g=>g.week===week&&g.player_id===id)?.date:null;if(game&&day!==game)return day<game?'BEFORE':'AFTER';if(first&&day<first)return 'BEFORE';return 'UNKNOWN';};
+ const order=(year,week,id,date)=>{if(!date)return 'UNKNOWN';const day=localDate(date);const first=week===1?firstDates[year]:year===2026?timing.week_first_game_date?.[week]:timing.historical_first_game_dates?.[year]?.[week]??(year===2023&&week===14?'2023-12-07':null);const game=year===2026?timing.individual_game_dates?.find(g=>g.week===week&&g.player_id===id)?.date:null;if(game&&day!==game)return day<game?'BEFORE':'AFTER';if(first&&day<first)return 'BEFORE';return 'UNKNOWN';};
  for(const t of trades){
   const through=Math.min(regularEnd(t.year),cutoff.get(t.year)??0);
   const covered=new Set(coverage.filter(c=>c.year===t.year&&c.teams===10).map(c=>c.week));
