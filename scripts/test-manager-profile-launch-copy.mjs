@@ -148,7 +148,7 @@ if(!featureMenu.includes("import {findOwnedRecords,recordCategoryLabels} from '.
  throw Error('Every manager must expose a source-backed record ownership preview and honest zero state');
 
 const recordBook=fs.readFileSync('managers/record-books.html','utf8');
-if(!featureMenu.includes("heading.textContent='Records you own'")||!featureMenu.includes("link.href='../record-books.html?manager='+encodeURIComponent(normalized)+'#owned-records'"))
+if(!featureMenu.includes("heading.textContent='Records held'")||!featureMenu.includes("link.href='../record-books.html?manager='+encodeURIComponent(normalized)+'#owned-records'"))
  throw Error('Manager feature menu lost its personal record book deep link');
 if(!featureMenu.includes("items:[0,1,10]"))
  throw Error('Record books are no longer in the Career & Results feature group');
