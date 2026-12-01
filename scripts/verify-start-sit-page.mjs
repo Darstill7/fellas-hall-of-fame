@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const html=fs.readFileSync('analytics/manager-lineup-research.html','utf8');
 const client=fs.readFileSync('assets/manager-lineup-research-page.mjs','utf8');
+const shared=fs.readFileSync('assets/league-data.mjs','utf8');
+assert.ok(shared.includes("keeperResearch2026:'keeper_2026_website_research_v1.json'"));
+assert.ok(shared.includes('week>(year<=2021?13:14)'));
+assert.ok(client.includes('loadWeeklyRosterEvidence(year,week)'));
 const generator=fs.readFileSync('scripts/analyze-2026-start-sit-hindsight.mjs','utf8');
 const report=fs.readFileSync('analytics/manager-report-cards.html','utf8');
 for(const s of ['Start/Sit Accuracy</th>','2026 (Weeks 1–8)','manager-lineup-research-page.mjs',
@@ -16,11 +20,11 @@ assert.ok(reportClient.includes('startSitNote(x.name)')&&
  reportClient.includes('manager-lineup-research.html?season=career&amp;manager='),
  'Individual manager report cards lack deep links into Start/Sit history');
 
-for(const s of ['function yearWeeks(year){return year===2020?13:year===2026?current2026Weeks:14}',
+for(const s of ['function yearWeeks(year){return year<=2021?13:year===2026?current2026Weeks:14}',
  'currentTeamManagers','stat.accuracySum+=result.accuracy','map.set(key,stat)',
  'stilly.accuracySum/current2026Weeks','kuhl.accuracySum/current2026Weeks',"toFixed(1)+'%'"])
  assert.ok(client.includes(s),'Start/Sit browser computation or UI missing '+s);
-for(const field of ['current2026Weeks=count','keeper_2026_website_research_v1.json',
+for(const field of ['current2026Weeks=count',"loadLeagueData('keeperResearch2026')",
  'detailSelect.onchange=()=>{drawWeekly();drawProgression();}','stat.observations.push',
  "$('current-coverage').textContent='through completed Week '+count",
  "const best=comparable.length?","const worst=comparable.length?",
@@ -105,13 +109,13 @@ for(const [slug,name] of Object.entries(names)){
   profile.includes('<h1>'+name+'</h1>'),
   'Missing shared manager Start/Sit navigation mount: '+slug);
 }
-// Audit all 830 historical team-weeks rather than assuming a complete bench
+// Audit all 820 regular-season historical team-weeks rather than assuming a complete bench
 // means an actually legal/filled lineup. Exactly five known historical
 // observations contain placeholder empty starters and must remain N/A.
 const historicalVacancies=[];
 let historicalTeamWeeks=0;
 for(let year=2020;year<=2025;year++){
- const lastWeek=year===2020?13:14;
+ const lastWeek=year<=2021?13:14;
  for(let week=1;week<=lastWeek;week++){
   const file=year===2025&&(week===1||week===7)?
    'data/war_rosters_2025_week'+week+'.json':
@@ -133,7 +137,7 @@ for(let year=2020;year<=2025;year++){
   }
  }
 }
-assert.equal(historicalTeamWeeks,830);
+assert.equal(historicalTeamWeeks,820);
 assert.deepEqual(historicalVacancies,[
  {year:2022,week:3,owner:'thommy',vacant:2},
  {year:2022,week:13,owner:'evansbrandonm',vacant:1},
