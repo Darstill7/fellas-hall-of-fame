@@ -16,6 +16,7 @@ jobs:
       - run: node scripts/test-universal-navigation.mjs
       - run: node scripts/test-hq-v60.mjs
       - run: node scripts/test-franchise-v60.mjs
+      - run: node scripts/test-archive-density-v60.mjs
       - run: node scripts/test-manager-mobile-v47.mjs
       - run: node scripts/test-phase2-profile-chapters.mjs
       - run: node scripts/test-home-app-v3.mjs

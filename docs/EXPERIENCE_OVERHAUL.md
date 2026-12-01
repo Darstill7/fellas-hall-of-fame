@@ -7,3 +7,6 @@ Compact franchise panel, next matchup, news-first hierarchy, flat briefing rows,
 
 ## Batch 3 — Franchise profiles
 Shared compact career panel, visible record ownership, flattened six existing destination tiles, simplified manager switcher and biography exhibit. Trade shortcut now opens manager-filtered graded Museum. Existing deferred research, focus restoration, old URLs and tab controllers unchanged. Browser proof remains outstanding.
+
+## Batch 4 — Historical archives
+Trade grades now precede received assets, compact search/manager/year controls stay visible, extra filters and sharing are disclosed, and manager head-to-head results are expandable. Record search precedes category discovery; archive stories and first leaderboard start collapsed. Existing receipt IDs, record loaders, deep links, central sources and full evidence retained. Targeted source checks added; actual browser validation required, including filtered URL behavior, keyboard disclosures and opening every record collection.
