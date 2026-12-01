@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   rehearse:
-    if: github.head_ref == 'release/week12-source-review'
+    if: github.head_ref == 'release/week12-source-review' && github.event.pull_request.head.sha == 'cb96cf53ea86477fccea470b1d719aaa5436d302'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
