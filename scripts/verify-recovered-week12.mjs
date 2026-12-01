@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {buildWeeklyEvidence} from './weekly-domain-evidence.mjs';
+import {paths,rosterNames} from './prepare-weekly-domain-evidence.mjs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const b=read('data-integrity/sleeper-sync-candidates/2026-domain-evidence-week12.json');
+const games=read('data/unified_record_book_2016_2026.json').games.filter(g=>g.year===2026&&g.week===12&&g.stage==='regular');
+const normalized=buildWeeklyEvidence({league:b.league,year:b.year,week:b.week,providerWeek:b.providerWeek,matchups:b.rawMatchups,transactions:b.rawTransactions,players:b.playerMetadata,rosterNames,games});
+for(const k of ['starterWeek','transactionWindow','completedTransactions','waiverReceipts','acquisitionWeek'])assert.deepEqual(b[k],normalized[k]);
+assert.deepEqual(read(paths.starters).weeks.find(w=>w.week===12),b.starterWeek);
+assert.deepEqual(read(paths.waivers).weeks.find(w=>w.week===12),b.transactionWindow);
+const sorted=rows=>[...rows].sort((a,b)=>a.id.localeCompare(b.id));
+assert.deepEqual(sorted(read(paths.waivers).receipts.filter(r=>r.week===12)),sorted(b.waiverReceipts));
+assert.deepEqual(sorted(read(paths.acq).weeks.find(w=>w.week===12).tx),sorted(b.acquisitionWeek.tx));
+assert.deepEqual(sorted(read(paths.tx).rows.filter(r=>r.week===12)),sorted(b.completedTransactions));
+console.log('PASS: archived Week 12 raw evidence matches every integrated receipt');

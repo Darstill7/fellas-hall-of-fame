@@ -23,7 +23,9 @@ jobs:
           SLEEPER_WEEK: '12'
         run: |
           node --check scripts/stage-sleeper-week.mjs
-          node scripts/stage-sleeper-week.mjs --recover-evidence
+          if [ ! -f data-integrity/sleeper-sync-candidates/2026-domain-evidence-week12.json ]; then
+            node scripts/stage-sleeper-week.mjs --recover-evidence
+          fi
           git diff --exit-code
           node scripts/test-weekly-domain-evidence.mjs
       - uses: actions/upload-artifact@v4
@@ -35,7 +37,11 @@ jobs:
         env:
           FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
         run: |
-          node scripts/prepare-recovered-evidence.mjs 12
+          if node -e "const d=require('./data/acquisitions_2026.json');process.exit(d.weeks.some(w=>w.week===12)?0:1)"; then
+            node scripts/verify-recovered-week12.mjs
+          else
+            node scripts/prepare-recovered-evidence.mjs 12
+          fi
           node scripts/rebuild-central-weekly-projections.mjs
           node scripts/verify-faab-provider-receipts.mjs
           git diff --exit-code -- data/unified_record_book_2016_2026.json

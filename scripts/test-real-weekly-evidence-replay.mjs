@@ -49,10 +49,16 @@ const updates=prepareWeeklyEvidence(candidate,bundle,p=>byPath[p]);
 const sorted=(rows,key)=>[...rows].sort((a,b)=>String(key(a)).localeCompare(String(key(b))));
 const eq=(a,b,key)=>assert.deepEqual(sorted(a,key),sorted(b,key));
 eq(updates[paths.starters].weeks.at(-1).teams,original.starters.weeks.find(w=>w.week===week).teams,r=>r.roster);
-eq(updates[paths.waivers].receipts,original.waivers.receipts,r=>r.id);
+eq(updates[paths.waivers].receipts,original.waivers.receipts.filter(r=>r.week<=week),r=>r.id);
 eq(updates[paths.acq].weeks.at(-1).tx,original.acq.weeks.find(w=>w.week===week).tx,r=>r.id);
 assert.deepEqual(updates[paths.manager].managerTotals,original.manager.managerTotals);
 assert.deepEqual(updates[paths.manager].managerSeasons,original.manager.managerSeasons);
+// Preserve subsequent independently certified windows during historical replay.
+for(const k of ['starters','waivers','acq'])updates[paths[k]].weeks.push(...original[k].weeks.filter(w=>w.week>week));
+updates[paths.waivers].receipts.push(...original.waivers.receipts.filter(r=>r.week>week));
+for(const k of ['archiveRecords','archiveWaivers','outcomeSummary'])updates[paths.waivers][k]=original.waivers[k];
+updates[paths.manager].scope=original.manager.scope;
+updates[paths.manager].largestCompletedBids=original.manager.largestCompletedBids;
 const bad=structuredClone(bundle);bad.rawTransactions.pop();
 assert.throws(()=>prepareWeeklyEvidence(candidate,bad,p=>byPath[p]),/Evidence normalization changed/);
 const root=process.cwd(),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'fellas-real-replay-'));
