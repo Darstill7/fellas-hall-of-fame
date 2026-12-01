@@ -62,6 +62,30 @@ for(const r of evidence.rows.filter(r=>r.year===2021&&r.manager==='Tony')){
  p.sensitiveCount=weeks.filter(w=>w.margin>0&&w.points>=w.margin).length;
  p.reconciled=true;p.titleCoverage='COMPLETE_CHAMPION_BOXES';p.weeks=weeks;p.source='Archived full champion starting lineups matched to continuous trade ownership and verified central title games';
 }
+// Optional newly recovered provider receipts are staging evidence, not a live runtime fetch.
+if(process.env.FELLAS_2021_POSTSEASON){
+ const recovered=read(process.env.FELLAS_2021_POSTSEASON);
+ for(const r of evidence.rows.filter(r=>r.year===2021)){
+  const played=titleGames.filter(g=>g.year===r.year&&(g.home===r.manager||g.away===r.manager));
+  if(!played.length)continue;
+  if(r.assets.some(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE'||played.some(g=>a.exitWeek===g.week)))continue;
+  const weeks=[];
+  for(const g of played){
+   const team=recovered.games.find(w=>w.week===g.week)?.teams.find(t=>t.roster===String(r.roster));
+   const score=g.home===r.manager?g.homeScore:g.awayScore;
+   if(!team?.scoreReconciled||Math.abs(team.points-score)>.011)continue;
+   const eligible=r.assets.filter(a=>a.exitWeek===null||a.exitWeek>g.week);
+   const starts=team.starts.filter(s=>eligible.some(a=>a.playerId===s.playerId));
+   weeks.push({week:g.week,margin:g.home===r.manager?g.homeScore-g.awayScore:g.awayScore-g.homeScore,points:Math.round(starts.reduce((n,s)=>n+s.points,0)*100)/100,starts});
+  }
+  if(weeks.length!==played.length)continue;
+  const p=post.find(p=>p.id===r.id&&p.manager===r.manager);assert(p);
+  p.bracketPoints=Math.round(weeks.reduce((n,w)=>n+w.points,0)*100)/100;
+  p.sensitiveCount=weeks.filter(w=>w.margin>0&&w.points>=w.margin).length;
+  p.reconciled=true;p.titleCoverage='COMPLETE_PROVIDER_PLAYOFF_LINEUPS';p.weeks=weeks;p.source='Original Sleeper player IDs and starting points reconciled to central title-bracket scores';
+  console.log('RECOVERED_2021 '+JSON.stringify({id:r.id,manager:r.manager,weeks,bracketPoints:p.bracketPoints,sensitiveCount:p.sensitiveCount}));
+ }
+}
 const faabReceipts=read('data-integrity/faab-provider-receipts-2023.json');
 const transfer=read(dir+'2023-research-input.json').faab.faab;
 assert.equal(transfer.trade_id,'1028057686711058432');assert.equal(transfer.received,49);

@@ -8,6 +8,7 @@ on:
       - 'platform/audit-fellas-trade-grade-evidence.mjs'
       - 'scripts/test-trade-grade-evidence.mjs'
       - 'scripts/build-historical-kickoff-dates.mjs'
+      - 'scripts/recover-2021-postseason.mjs'
       - '.github/workflows/trade-grade-batch.yml'
       - 'platform/*trade-grade-candidates.mjs'
       - 'scripts/test-trade-grade-candidates.mjs'
@@ -37,7 +38,15 @@ jobs:
         env:
           FELLAS_HISTORICAL_GAME_DATES: /tmp/historical-first-game-dates.json
       - run: node scripts/test-trade-grade-candidates.mjs
+      - run: |
+          mkdir -p /tmp/sleeper-2021
+          for week in 14 15 16; do
+            curl --fail --silent --show-error --location --retry 2 --max-time 45 "https://api.sleeper.app/v1/league/668633299786244096/matchups/$week" -o "/tmp/sleeper-2021/2021-week$week.json"
+          done
+          node scripts/recover-2021-postseason.mjs /tmp/sleeper-2021 /tmp/fellas-2021-postseason.json
       - run: node platform/audit-fellas-trade-grade-candidates.mjs /tmp/trade-grade-evidence.json /tmp/trade-grade-candidates.json
+        env:
+          FELLAS_2021_POSTSEASON: /tmp/fellas-2021-postseason.json
       - run: node platform/export-trade-grade-preview.mjs /tmp/trade-grade-candidates.json /tmp/fellas-trade-grade-preview-v1.json
       - run: node scripts/test-trade-grade-preview.mjs /tmp/fellas-trade-grade-preview-v1.json
       - run: |
@@ -61,4 +70,6 @@ jobs:
             /tmp/trade-grade-candidates.json
             /tmp/historical-first-game-dates.json
             /tmp/historical-trade-review-queue.json
+            /tmp/fellas-2021-postseason.json
+            /tmp/sleeper-2021
           if-no-files-found: error
