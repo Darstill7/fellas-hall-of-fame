@@ -35,7 +35,7 @@ registry.rankedObservedPARAdvantage.forEach((row,index)=>{
  assert(museum.some(x=>x.id===row.id),'Missing archival trade '+row.id);
 });
 assert.equal(registry.awards[0].transactionId,candidates[0].id);
-for(const value of ['738428315181928448','1023059879336013824','1144362000575840256','44.98','34.60','+131.79 PAR','No voided-pick shortcuts.'])
+for(const value of ['738428315181928448','+131.79 PAR','No voided-pick shortcuts.','central-championship-award-cards','central-championship-impact-cards','central-championship-starter-leaders',"'championshipTradeImpact','championshipBoxscores','trades','playoffBrackets'",'Duplicate credited starter'])
  assert(page.includes(value),'Page is missing published evidence '+value);
 for(const fragment of ['id="view-gains"','id="view-losses"','aria-pressed','data/greatest_worst_trades_research_v1.json','not</strong> definitive all-time'])
  assert(page.includes(fragment),'Ranking UI or limitation missing '+fragment);
