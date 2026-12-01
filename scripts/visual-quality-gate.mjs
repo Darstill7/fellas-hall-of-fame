@@ -182,12 +182,14 @@ try{
          findings.push(engine+' '+width+' manager research details not grouped under disclosure');
        }
        if(route==='analytics/franchise-timeline.html'){
-        const card=page.locator('#seasons article.season').filter({hasText:'2025'}).first();
+        await page.locator('#manager').selectOption('Stilly');
+        const card=page.locator('#seasons article.season[data-year="2025"]');
         const trade=card.locator('details.timeline-event-group').first();
         if(!await trade.count())throw Error('2025 archived transaction list missing');
         await trade.locator('summary').click({timeout:5000});
         const events=await trade.locator('ol.timeline-trades li').count();
-        if(events!==3)findings.push(engine+' '+width+' timeline lost one or more 2025 Stilly trade events: '+events);
+        const ids=await trade.locator('ol.timeline-trades li').evaluateAll(nodes=>nodes.map(n=>n.dataset.tradeId).sort());
+        if(events!==3||JSON.stringify(ids)!==JSON.stringify(['1276026193660899328','1294402688213057536','1294424036499025920']))findings.push(engine+' '+width+' timeline 2025 Stilly receipt mismatch: '+ids.join(','));
         if(!await page.locator('a[href="../seasons/2026.html"]').count())
          findings.push(engine+' '+width+' timeline archival freshness notice missing');
        }
