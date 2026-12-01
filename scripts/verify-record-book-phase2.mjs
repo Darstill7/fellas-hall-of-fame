@@ -57,7 +57,21 @@ leader('bottom-three-wins','Stover',9);
 leader('season-weekly-highs','Mitch',5,2025);
 leader('season-weekly-lows','Thommy',6,2019);
 leader('high-streak','Evans',3,2016);
-leader('low-streak','Stew',4,2023);
+// Independent consecutive lowest-score audit, including tied lows.
+const lowRuns=new Map(),lowBest=new Map();
+for(const [key,rows] of [...scoringWeeks].sort((a,b)=>{const [ay,aw]=a[0].split('|').map(Number),[by,bw]=b[0].split('|').map(Number);return ay-by||aw-bw;})){
+ const [year,week]=key.split('|').map(Number);
+ if(rows.length!==(year===2016?8:10)&&!([2020,2021].includes(year)&&week===14&&rows.length===8))continue;
+ const low=Math.min(...rows.map(x=>x[1]));
+ for(const [raw,score] of rows)if(score===low){
+ const name=raw==='Tom'?'Thommy':raw,k=year+'|'+name,prev=lowRuns.get(k);
+ const value=prev?.week===week-1?prev.value+1:1;
+ lowRuns.set(k,{week,value});lowBest.set(k,Math.max(value,lowBest.get(k)||0));
+ }
+}
+const maxLow=Math.max(...lowBest.values());
+const expectedLow=[...lowBest].filter(x=>x[1]===maxLow).map(([key,value])=>{const [year,manager]=key.split('|');return JSON.stringify([manager,Number(year),value]);}).sort();
+assert.deepEqual([...new Set(get('low-streak').holders.map(x=>JSON.stringify([x.manager,x.year,x.value])))].sort(),expectedLow);
 leader('combined-high','Stover',342.30,2026,10);
 leader('combined-low','Thommy',119,2017,1);
 const rivalry=get('rival-win-run');
