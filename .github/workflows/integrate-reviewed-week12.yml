@@ -1,0 +1,44 @@
+name: Integrate validated Week 12 recovery into Phase 2
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/integrate-reviewed-week12.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: phase2-week12-recovery-integration
+  cancel-in-progress: false
+jobs:
+  integrate:
+    if: github.event.pull_request.number == 334 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'architecture/central-db-phase2-overnight'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: week12-reviewed-source-candidate
+          run-id: 46686619836
+          github-token: ${{ github.token }}
+          path: data-integrity/sleeper-sync-candidates
+      - name: Reproduce certified recovery from fixed artifact
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/prepare-recovered-evidence.mjs 12
+          node scripts/rebuild-central-weekly-projections.mjs
+          node scripts/verify-faab-provider-receipts.mjs
+          git diff --exit-code -- data/unified_record_book_2016_2026.json data/season_weekly_matchups_2016_2026_v1.json
+          git add data-integrity/sleeper-sync-candidates/2026-domain-evidence-week12.json data-integrity/trade-grading-v2/2026-week10-11-baseline-extension.json data-integrity/keeper-2026-transaction-source-v1.json data-integrity/faab-provider-receipts-2026.json data-integrity/faab-manager-spend-research-v1.json data/acquisitions_2026.json data/fellas-central-*-v1.json assets/fellas-trade-museum-data.js
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Integrate reconciled Week 12 supporting receipts and central projections'
+          git push origin HEAD:refs/heads/architecture/central-db-phase2-overnight
