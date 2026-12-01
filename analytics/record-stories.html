@@ -48,12 +48,13 @@ a{color:var(--gold)}a:hover{color:#fff}a:focus-visible,button:focus-visible,sele
 <section class="section" aria-labelledby="evidence-heading"><h2 id="evidence-heading">Definition &amp; source evidence</h2><div class="evidence"><dl><dt>Eligibility rule</dt><dd id="evidence-rule"></dd><dt>Historical coverage</dt><dd id="evidence-coverage"></dd><dt>Source dataset</dt><dd id="evidence-source"></dd><dt>Registry updated</dt><dd id="evidence-updated"></dd></dl><p id="evidence-disclosure" class="section-intro"></p><a id="registry-link" href="../data/fellas-central-highest-matchups-v1.json">Read the source registry ↗</a></div></section>
 <section class="section" aria-labelledby="continue-heading"><h2 id="continue-heading">Keep exploring</h2><div class="related"><a href="records.html#highest-scoring-matchups">Full matchup research</a><a href="record-holders.html">Record holders</a><a href="legendary-records.html">Legendary moments</a><a href="../managers/">All manager profiles</a><a href="../index.html">League home</a></div></section></article></main>
 <footer class="footer"><div class="wrap">The Fellas · All-time archive · Statistics are presented with explicit source coverage. <a href="../index.html">Back to league home</a></div></footer>
-<script>
+<script type="module">
+import {loadLeagueData} from '../assets/league-data.mjs';
 (function(){
 'use strict';
 var CONFIG={
-highest:{path:'../data/fellas-central-highest-matchups-v1.json',heading:'The greatest shootouts.',intro:'When both managers go off, somebody still has to lose.',archive:'records.html#highest-scoring-matchups'},
-lowest:{path:'../data/fellas-central-lowest-matchups-v1.json',heading:'The games nobody wants to remember.',intro:'Sometimes winning is less about greatness than surviving the scoreboard.',archive:'records.html#lowest-scoring-matchups'}
+highest:{key:'highestMatchups',path:'../data/fellas-central-highest-matchups-v1.json',heading:'The greatest shootouts.',intro:'When both managers go off, somebody still has to lose.',archive:'records.html#highest-scoring-matchups'},
+lowest:{key:'lowestMatchups',path:'../data/fellas-central-lowest-matchups-v1.json',heading:'The games nobody wants to remember.',intro:'Sometimes winning is less about greatness than surviving the scoreboard.',archive:'records.html#lowest-scoring-matchups'}
 };
 var $=function(id){return document.getElementById(id)}, select=$('record-choice');var slug={Thommy:'tom',Tom:'tom',Stilly:'stilly',Stew:'stew',Mitch:'mitch',Birch:'birch',Tony:'tony',Kuhl:'kuhl',Stover:'stover',Scott:'scott',JMid:'jmid'};
 var e=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -71,7 +72,7 @@ $('record-count').textContent=data.eligibleMatchups==null?'See source':Number(da
 $('record-coverage').textContent=data.coverage||'See source registry';
 $('record-context').textContent='Combined scoring ranks both teams together. Raw ESPN and Sleeper scores are not era-adjusted.';$('evidence-rule').textContent=data.rule||'See source registry';$('evidence-coverage').textContent=data.coverage||'See source registry';$('evidence-source').textContent=data.sourceDataset||'See source registry';$('evidence-updated').textContent=data.updated||'Not specified';$('evidence-disclosure').textContent=data.disclosure||'Scoring conventions differ between ESPN and Sleeper; these rankings are based on raw archived totals, not era-adjusted points.';$('registry-link').href=info.path;
 document.querySelector('.related a').href=info.archive;$('record-content').hidden=false;$('data-status').hidden=true}
-function load(key){select.value=key;$('record-content').hidden=true;$('data-status').hidden=false;$('data-status').textContent='Loading the verified matchup record…';fetch(CONFIG[key].path).then(function(r){if(!r.ok)throw Error('Registry unavailable ('+r.status+')');return r.json()}).then(function(data){render(key,data)}).catch(function(err){$('data-status').textContent='The verified leaderboard could not be loaded. Open the full Record Book to see archived results. '+err.message;$('data-status').hidden=false})}
+function load(key){select.value=key;$('record-content').hidden=true;$('data-status').hidden=false;$('data-status').textContent='Loading the verified matchup record…';loadLeagueData(CONFIG[key].key).then(function(data){render(key,data)}).catch(function(err){$('data-status').textContent='The verified leaderboard could not be loaded. Open the full Record Book to see archived results. '+err.message;$('data-status').hidden=false})}
 select.addEventListener('change',function(){var url=new URL(location.href);url.searchParams.set('record',select.value);url.searchParams.delete('rank');url.searchParams.delete('matchup');history.replaceState(null,'',url);load(select.value)});
 var requested=new URLSearchParams(location.search).get('record');load(requested==='lowest'?'lowest':'highest');
 })();
