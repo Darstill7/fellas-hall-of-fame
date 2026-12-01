@@ -2,6 +2,19 @@ name: Experience overhaul targeted checks
 on:
   push:
     branches: ['feature/fellas-experience-overhaul']
+  pull_request:
+    branches: [main]
+    paths:
+      - 'assets/**'
+      - 'analytics/**'
+      - 'managers/**'
+      - 'hall/**'
+      - 'seasons/**'
+      - 'tuesday-hangover/**'
+      - 'weekly-shitter/**'
+      - 'index.html'
+      - 'scripts/test-experience-v60-browser.mjs'
+      - '.github/workflows/experience-overhaul.yml'
   workflow_dispatch:
 permissions:
   contents: read
