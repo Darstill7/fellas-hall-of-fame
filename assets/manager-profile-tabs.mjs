@@ -680,6 +680,12 @@ function mountManagerHomeHub(){
   const rankedResearch=document.createElement('a');rankedResearch.href='../../analytics/greatest-worst-trades.html?manager='+encodeURIComponent(who)+'#research-heading';rankedResearch.textContent='Historical ranked trade research →';rankedResearch.className='profile-ranked-trade-research';more.append(rankedResearch);
   const reveal=()=>{more.open=true};
   hub.querySelector('.manager-home-hub-tile')?.addEventListener('click',reveal,{capture:true});
+  // All existing Explore topics links and hash history must open the archive disclosure.
+  document.addEventListener('click',event=>{
+   const link=event.target.closest?.('a[href="#profile-features"]');
+   if(link&&!event.defaultPrevented&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&event.button===0)reveal();
+  },true);
+  window.addEventListener('hashchange',()=>{if(location.hash==='#profile-features')reveal()});
   if(location.hash==='#profile-features')reveal();
  }
 }
