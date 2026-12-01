@@ -1,11 +1,7 @@
 // Verified manager season evidence, presented without inventing decision-skill grades.
 // All figures are read from existing repository research and final-result ledgers.
+import {loadLeagueData} from './league-data.mjs';
 const root='../../';
-const read=async path=>{
- const res=await fetch(root+path);
- if(!res.ok)throw Error('Source unavailable: '+path);
- return res.json();
-};
 const make=(tag,className,text)=>{
  const element=document.createElement(tag);
  if(className)element.className=className;
@@ -23,11 +19,11 @@ export async function mountManagerSeasonEvidence(host,manager){
  host.append(shell);
  try{
   const [endings,acquisitions,keeper2025,keeper2026,draftTrade]=await Promise.all([
-   read('data/manager_verified_season_endings_v1.json'),
-   read('data/manager_acquisition_by_season_v1.json'),
-   read('data/keeper_2025_website_research_v1.json'),
-   read('data/keeper_2026_website_research_v1.json'),
-   read('data/manager_draft_trade_profile_evidence_v1.json')
+   loadLeagueData('seasonEndings'),
+   loadLeagueData('acquisitionSeasons'),
+   loadLeagueData('keeperResearch2025'),
+   loadLeagueData('keeperResearch2026'),
+   loadLeagueData('managerDraftTradeEvidence')
   ]);
   if(!Array.isArray(endings.managers?.[manager])||
      acquisitions.status!=='observational_not_skill_rating'||

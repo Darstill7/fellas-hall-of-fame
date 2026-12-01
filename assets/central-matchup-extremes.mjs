@@ -1,11 +1,11 @@
+import {loadLeagueData} from './league-data.mjs';
 // Render the existing specialty tables using the same generated sources as record stories.
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toFixed(2);
 for(const kind of ['highest','lowest']){
  const root=document.getElementById(kind+'-scoring-matchups');if(!root)continue;
  const status=root.querySelector('[data-extremes-status]'),body=root.querySelector('tbody'),note=root.querySelector('[data-extremes-coverage]');
- const url=new URL('../data/fellas-central-'+kind+'-matchups-v1.json',import.meta.url);
- fetch(url).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(d=>{
+ loadLeagueData(kind==='highest'?'highestMatchups':'lowestMatchups').then(d=>{
   if(d.id!==kind+'-scoring-single-week-matchups'||!Array.isArray(d.leaderboard)||!d.leaderboard.length)throw Error('Invalid leaderboard');
   const first=d.leaderboard[0];
   status.textContent='The record: '+first.winner+' '+fmt(first.winnerScore)+' – '+first.loser+' '+fmt(first.loserScore)+' — '+fmt(first.combinedScore)+' combined points in Week '+first.week+' of '+first.year+'.';

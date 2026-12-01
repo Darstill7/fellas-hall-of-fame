@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {buildFranchiseLegends} from './manager-franchise-legends-v46.mjs';
 const names=['Birch','JMid','Kuhl','Mitch','Scott','Stew','Stilly','Stover','Thommy','Tony'];
 export function buildLegendsLibrary(core,ledger,guide,endings){
@@ -21,8 +22,7 @@ export async function mountLegendsLibrary(host,root='../'){
  if(!host)return;
  const status=el('p','Checking historical archives…');status.setAttribute('role','status');host.append(status);
  try{
- const get=async p=>{const r=await fetch(root+'data/'+p);if(!r.ok)throw Error('Unavailable '+p);return r.json()};
- const stories=buildLegendsLibrary(...await Promise.all(['career_core_generated.json','unified_record_book_2016_2026.json','season_guide.json','manager_verified_season_endings_v1.json'].map(get)));
+ const stories=buildLegendsLibrary(...await Promise.all(['careerCore','matchups','seasonGuide','seasonEndings'].map(loadLeagueData)));
  const filters=el('div'),category=el('select'),manager=el('select'),search=el('input'),results=el('div');
  search.type='search';search.placeholder='Search stories';search.setAttribute('aria-label','Search legends');
  for(const [select,label,options] of [[category,'Story category',['All',...new Set(stories.map(s=>s.category))]],[manager,'Manager',['All',...names]]]){

@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {auditPlacementStatistics} from './placement-statistics.mjs';
 import {auditAllEraFinishes} from './all-era-final-placements.mjs';
 const root=document.getElementById('placement-stat-results');
@@ -42,13 +43,7 @@ function allEraTable(members){
 async function show(){
  if(!root)return;
  try{
-  const responses=await Promise.all([
-   fetch('../data/fellas_final_placements_2020_2025.json'),
-   fetch('../data/sleeper_postseason_placement_receipts_2020_2025.json'),
-   fetch('../data/fellas_final_placements_2016_2025_verified.json')
-  ]);
-  if(responses.some(r=>!r.ok))throw Error('Placement sources unavailable');
-  const [master,receipts,allEra]=await Promise.all(responses.map(r=>r.json()));
+  const [master,receipts,allEra]=await Promise.all(['sleeperPlacements','placementReceipts','finalPlacements'].map(loadLeagueData));
   const audit=auditPlacementStatistics(master,receipts);
   const fullHistory=auditAllEraFinishes(allEra);
   if(espnHistory){

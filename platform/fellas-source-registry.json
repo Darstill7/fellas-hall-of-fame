@@ -8,17 +8,118 @@
     "cashOnlyTrades": "exclude from legitimate trade analytics; preserve original receipts"
   },
   "domains": {
-    "matchups": {"path":"data/unified_record_book_2016_2026.json","role":"approved matchup migration input","knownIssues":["2020 and 2021 Week 14 stage requires bracket-backed correction"],"derivedConsumers":["data/season_weekly_matchups_2016_2026_v1.json"]},
-    "trades": {"path":"data/trade_receipts_locked_2020_2026_v1.json","role":"locked transaction terms","derivedConsumers":["data/trade_museum_stage66.json"]},
-    "starterScores": {"pathPattern":"data/player_starts_{year}.json","years":[2020,2021,2022,2023,2024,2025,2026],"role":"archived observed starter rows; coverage assessed separately"},
-    "brackets": {"path":"data/verified_sleeper_playoff_brackets_2020_2025.json","role":"confirmed bracket participants and progression"},
-    "bracketScores": {"path":"data/postseason_winners_bracket_record_receipts_2016_2025_v1.json","role":"verified score receipts; partial coverage does not imply absent games"},
-    "openingRoundCorrection": {"path":"data-integrity/trade-grading-v2/2020-2021-week14-opening-round-receipts.json","role":"source-backed stage correction"},
-    "championLineups": {"path":"data/championship_player_boxscores_2020_2025_v1.json","role":"additional observed player evidence; name-only rows must not invent player IDs"},
-    "keeperRules": {"path":"data/keeper_rules_commissioner_confirmed_2026_v1.json","role":"commissioner-confirmed rule facts"},
-    "keeperSelections": {"path":"data/keeper_tracker_2026_v1.json","role":"recorded 2026 historical selections; not future eligibility"},
-    "draftLegacy": {"path":"data/v9_draft_engine.json","role":"legacy selection projection, not certified original draft receipt; grades excluded from fact import"},
-    "ownershipLegacy": {"path":"data-integrity/trade-grading-v2/2020-2022-original-ownership-windows.json","role":"source-backed historical acquisition and exit research"}
+    "matchups": {
+      "path": "data/unified_record_book_2016_2026.json",
+      "role": "approved matchup migration input",
+      "knownIssues": [
+        "2020 and 2021 Week 14 stage requires bracket-backed correction"
+      ],
+      "derivedConsumers": [
+        "data/season_weekly_matchups_2016_2026_v1.json"
+      ]
+    },
+    "trades": {
+      "path": "data/trade_receipts_locked_2020_2026_v1.json",
+      "role": "locked transaction terms",
+      "derivedConsumers": [
+        "data/trade_museum_stage66.json"
+      ]
+    },
+    "starterScores": {
+      "pathPattern": "data/player_starts_{year}.json",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "role": "archived observed starter rows; coverage assessed separately"
+    },
+    "brackets": {
+      "path": "data/verified_sleeper_playoff_brackets_2020_2025.json",
+      "role": "confirmed bracket participants and progression"
+    },
+    "bracketScores": {
+      "path": "data/postseason_winners_bracket_record_receipts_2016_2025_v1.json",
+      "role": "verified score receipts; partial coverage does not imply absent games"
+    },
+    "openingRoundCorrection": {
+      "path": "data-integrity/trade-grading-v2/2020-2021-week14-opening-round-receipts.json",
+      "role": "source-backed stage correction"
+    },
+    "championLineups": {
+      "path": "data/championship_player_boxscores_2020_2025_v1.json",
+      "role": "additional observed player evidence; name-only rows must not invent player IDs"
+    },
+    "keeperRules": {
+      "path": "data/keeper_rules_commissioner_confirmed_2026_v1.json",
+      "role": "commissioner-confirmed rule facts"
+    },
+    "keeperSelections": {
+      "path": "data/keeper_tracker_2026_v1.json",
+      "role": "recorded 2026 historical selections; not future eligibility"
+    },
+    "draftLegacy": {
+      "path": "data/v9_draft_engine.json",
+      "role": "legacy selection projection, not certified original draft receipt; grades excluded from fact import"
+    },
+    "ownershipLegacy": {
+      "path": "data-integrity/trade-grading-v2/2020-2022-original-ownership-windows.json",
+      "role": "source-backed historical acquisition and exit research"
+    },
+    "espnDraftReceipts": {
+      "path": "data/espn_draft_boards_named_2016_2019.json",
+      "role": "Recovered original selection evidence; 2018 source order is not pick order",
+      "identitySource": "data/espn_draft_player_identity_2016_2019.json"
+    },
+    "sleeper2025DraftReceipts": {
+      "path": "data-integrity/fellas-2025-provider-draft-pick-ids-v1.json",
+      "role": "Original provider selection and keeper flags; not keeper deadline eligibility"
+    },
+    "waiverReceipts": {
+      "pathPattern": "data-integrity/faab-provider-receipts-{year}.json",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "role": "Successful and failed provider claims, distinct from completed transaction ledger; only completed bids count as spend"
+    },
+    "sleeper2026DraftReceipts": {
+      "path": "data/fellas_2026_sleeper_draft_board_verified_v1.json",
+      "role": "Confirmed original provider draft picks and recorded keeper flags; not current ownership"
+    },
+    "acquisitionReceipts": {
+      "pathPattern": "data/acquisitions_{year}.json",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "role": "Existing completed acquisition evidence; joins successful provider waiver claims by ID; does not establish drops, timestamps or full transaction history"
+    },
+    "statisticalAwards": {
+      "role": "Derived exclusively from central regular matchups and verified season guide; retain co-holders and provisional current season; not subjective awards",
+      "projection": "data/fellas-central-statistical-awards-v1.json"
+    }
   },
-  "pendingDomains":["full original draft receipts","complete transaction and roster snapshots across all seasons","historical identity registry","ESPN player-level coverage","editorial facts and references","remaining feature consumer inventory"]
+  "pendingDomains": [
+    "full original draft receipts",
+    "complete transaction and roster snapshots across all seasons",
+    "historical identity registry",
+    "ESPN player-level coverage",
+    "editorial facts and references",
+    "remaining feature consumer inventory"
+  ]
 }

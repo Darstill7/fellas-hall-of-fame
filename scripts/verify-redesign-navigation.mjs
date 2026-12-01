@@ -71,8 +71,8 @@ for(const fragment of [
 // only to real season pages; the ESPN era uses its existing origins archive.
 const seasons=read('assets/manager-season-history.js');
 for(const fragment of [
- 'data-season-history','fellas-central-career-v1.json',
- 'manager_verified_season_endings_v1.json',
+ 'data-season-history','league-data.mjs',"'careerCore'",
+ "'seasonEndings'",
  'season-entry-record','season-entry-outcome','season-entry-archive',
  'season-finish-champion','season-finish-finalist',
  'Explore the ESPN origins archive'
@@ -84,7 +84,7 @@ route('seasons/espn-origins.html');
 // same canonical regular-season game set. No independently typed W/L numbers.
 const rivalry=read('assets/manager-h2h-explorer.js');
 for(const fragment of [
- 'fellas-central-matchups-v1.json',
+ 'league-data.mjs',"'matchups'",
  "g.stage==='regular'",
  'h2h-spotlight',
  'data-rivalry-spotlight',

@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {historicalOvrHistory,singleSeasonOvrHistory} from './manager-historical-ovr.mjs';
 import {maddenOvr,seasonMaddenOvr} from './manager-madden-scale.mjs';
 import {managerCardTier} from './manager-card-tiers.mjs';
@@ -6,14 +7,14 @@ import {seasonResume} from './manager-season-resume.mjs';
 import {weeklyOvrHistory} from './manager-weekly-ovr.mjs';
 import {makeRatings} from './fellas-rating-model.mjs';
 import {makeReportCards} from './manager-report-card.mjs';
-const files=['season_guide.json','career_core_generated.json','all_time_luck_ratings_v1.json','manager_verified_season_endings_v1.json','verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json','v9_draft_engine.json','v9_trade_engine.json','waiver_award_candidates.json','unified_record_book_2016_2026.json'];
+const files=['seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','draftProduction','legacyTradeResearch','waiverAwardEvidence','matchups'];
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const profileSlug={Stilly:'stilly',Stew:'stew',Thommy:'tom',Stover:'stover',Birch:'birch',Tony:'tony',Mitch:'mitch',Kuhl:'kuhl',JMid:'jmid',Scott:'scott'};
 const active=new Set(['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott']);
 const labelName={regular:'Regular-season winning',allPlay:'All-play performance',playoffs:'Playoff success',championships:'Championships',finals:'Championship game appearances',drafting:'Drafting',trading:'Trading',waivers:'Waiver pickups',lineups:'Start/sit decisions'};
 const labelHelp={regular:'Win-loss performance over the recorded regular season, adjusted for sample size.',allPlay:'How often a manager would beat the rest of the league in the same week, regardless of actual opponent.',playoffs:'Verified championship-bracket qualifications; repeat appearances and recent success matter.',championships:'Verified league titles, weighted toward more recent seasons.',finals:'Verified runner-up finishes and championship-game appearances, weighted toward recent seasons.',drafting:'Estimated draft-pick value versus comparable managers. Provisional, based on available non-keeper picks.',trading:'Estimated value gained from verified trades. Provisional and limited by documented trade coverage.',waivers:'Free-agent and waiver acquisition skill. Not rated: full pickup and opportunity history is incomplete.',lineups:'Start/sit decision-making skill. Not rated: hindsight bench points do not prove pregame decision quality.'};
 try {
- const [guide,careers,luck,endings,espn,brackets,drafts,trades,waivers,ledger]=await Promise.all(files.map(async name=>{const r=await fetch('../data/'+name,{cache:'no-store'});if(!r.ok)throw Error(name+': HTTP '+r.status);return r.json()}));
+ const [guide,careers,luck,endings,espn,brackets,drafts,trades,waivers,ledger]=await Promise.all(files.map(loadLeagueData));
  const playoffBrackets=[...espn.seasons,...brackets.seasons];
  const ratings=makeRatings({guide,careers,luck,endings,playoffBrackets});
  const reports=makeReportCards({drafts,trades,careers,luck,waivers,endings,brackets,guide,espn});

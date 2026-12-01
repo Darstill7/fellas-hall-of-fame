@@ -58,25 +58,21 @@ const expected=generate();
 const serialized=JSON.stringify(expected,null,2)+'\n';
 const guidePath='data/season_guide.json',pagePath='seasons/index.html';
 const page=read(pagePath);
-const block=/<script\s+type="application\/json"\s+id="seasons-data">[\s\S]*?<\/script>/;
-if(!block.test(page))throw Error('Missing seasons-data embedded block');
-const html=page.replace(block,'<script type="application/json" id="seasons-data">'+JSON.stringify(expected)+'</script>');
+if(page.includes('id="seasons-data"')||!page.includes("loadLeagueData('seasonGuide')"))throw Error('Seasons directory must use the shared central projection without an embedded snapshot');
 if(process.argv.includes('--check')){
  const errors=[];
  if(read(guidePath)!==serialized)errors.push('Season guide is not regenerated');
- if(page!==html)errors.push('Seasons page embedded data differs from generated guide');
  const earlySeasons=[2016,2017,2018,2019].map(year=>expected[year]);
  const earlyGames=earlySeasons.reduce((total,season)=>total+(season?.games||0),0);
  if(earlySeasons.some(season=>!Array.isArray(season?.standings)||season.standings.length<8)||earlyGames!==242)
   errors.push('Recovered 2016–2019 ESPN regular-season evidence count changed; revisit seasons index coverage statement');
  if(page.includes('Seasons 2016–2019 have champion records only.')||
     !page.includes('reconstructed standings from 242 recorded games')||
-    !page.includes('archived Week 9 snapshot; use the 2026 Season hub'))
-  errors.push('Seasons index coverage note must match recovered ESPN standings and historical 2026 cutoff');
+    !page.includes('current season selector uses the same central season guide')||page.includes('archived Week 9 snapshot'))
+  errors.push('Seasons index coverage note must match recovered ESPN standings and dynamic current-season coverage');
  if(errors.length){console.error(errors.join('\n'));process.exit(1)}
- console.log('Season guide and embedded seasons page PASS; '+Object.keys(expected).length+' years');
+ console.log('Season guide and shared consumer binding PASS; '+Object.keys(expected).length+' years');
 }else{
  fs.writeFileSync(guidePath,serialized);
- fs.writeFileSync(pagePath,html);
- console.log('Regenerated season guide and seasons page through 2026 Week '+latest2026Week);
+ console.log('Regenerated season guide through 2026 Week '+latest2026Week);
 }

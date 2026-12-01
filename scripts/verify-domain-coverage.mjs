@@ -1,0 +1,26 @@
+// Coverage is domain-specific. Observed activity is not proof of finalized scores.
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
+const year=db.prepare('SELECT max(year) AS y FROM regular_matchup').get().y;
+const group=(sql,...args)=>db.prepare(sql).all(...args);
+const contiguous=(weeks,label)=>{assert(weeks.length,label+' missing coverage');for(let i=0;i<weeks.length;i++)assert.equal(weeks[i],i+1,label+' gap');return weeks.at(-1)};
+const regular=group('SELECT week,count(*) AS n FROM regular_matchup WHERE year=? GROUP BY week ORDER BY week',year);
+const teams=db.prepare('SELECT count(*) AS n FROM identity WHERE year=?').get(year).n;
+assert(teams>0&&teams%2===0);
+for(const r of regular)assert.equal(r.n,teams/2,'Incomplete finalized matchup week '+r.week);
+const finalized=contiguous(regular.map(r=>r.week),'Matchups');
+const starter=group("SELECT payload FROM evidence WHERE domain='starterCoverage' ORDER BY ordinal").map(r=>JSON.parse(r.payload)).filter(r=>r.year===year).sort((a,b)=>a.week-b.week);
+for(const r of starter)assert.equal(r.teams,teams,'Incomplete starter roster coverage '+r.week);
+const starterThrough=contiguous(starter.map(r=>r.week),'Starter receipts');
+const tx=group("SELECT payload FROM evidence WHERE domain='transactionCoverage' ORDER BY ordinal").map(r=>JSON.parse(r.payload)).find(r=>r.year===year);
+assert(Array.isArray(tx?.weeks),'Missing explicit transaction collection windows');
+const transactionObservedThrough=contiguous(tx.weeks.map(r=>r.week),'Transaction collection');
+const waiver=db.prepare('SELECT through_week FROM waiver_receipt_coverage WHERE year=?').get(year)?.through_week;
+const acquisition=db.prepare('SELECT through_week FROM acquisition_receipt_coverage WHERE year=?').get(year)?.through_week;
+assert(Number.isInteger(waiver)&&Number.isInteger(acquisition),'Missing receipt coverage');
+const domains=[{domain:'matchups',throughWeek:finalized,kind:'finalized_regular_games'},{domain:'starters',throughWeek:starterThrough,kind:'archived_starter_receipts'},{domain:'transactions',throughWeek:transactionObservedThrough,kind:'observed_provider_windows_not_finalized'},{domain:'waivers',throughWeek:waiver,kind:'provider_claim_windows'},{domain:'acquisitions',throughWeek:acquisition,kind:'archived_additions_and_successful_waivers'}].map(r=>({...r,missingFinalizedWeeks:Array.from({length:Math.max(0,finalized-r.throughWeek)},(_,i)=>r.throughWeek+i+1)}));
+const gaps=domains.filter(r=>r.missingFinalizedWeeks.length);
+console.log(JSON.stringify({schema:'fellas-domain-coverage-v1',year,finalizedThroughWeek:finalized,domains,gaps},null,2));
+db.close();
+assert.equal(gaps.length,0,'Weekly coverage lag: '+gaps.map(r=>r.domain+' W'+r.missingFinalizedWeeks.join(',')).join('; '));

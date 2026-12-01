@@ -72,6 +72,8 @@ const cardSource=fs.readFileSync('assets/manager-report-card.mjs','utf8');
 if(!cardSource.includes('waivers:null,lineups:null,keepers:null'))
  throw Error('Ungraded managerial decision categories should remain null');
 const page=fs.readFileSync('assets/manager-report-card-page.mjs','utf8');
+const hub=fs.readFileSync('assets/league-data.mjs','utf8');
+const bound=(key,file)=>page.includes('league-data.mjs')&&page.includes("'"+key+"'")&&hub.includes(key+":'"+file+"'");
 if(!page.includes("key==='trading'&&row.scores.trading===null")||
    !page.includes("row.coverage.verifiedTradeSides+'/4 verified sides'"))
  throw Error('Unrated trading cards must show verified sample counts');
@@ -82,12 +84,12 @@ if(!page.includes("v===null?'Not rated'")||!page.includes("score===null?'Not rat
  throw Error('N/A grades must be labeled Not rated with descriptive evidence rather than false scores');
 if(!page.includes('buildEvidenceSnapshots(')||!page.includes("evidenceSnapshot(x.name)")||
    !page.includes('report-fact-grid')||!page.includes('report-fact-method')||
-   !page.includes('keeper_2025_website_research_v1.json')||
-   !page.includes('keeper_2026_website_research_v1.json')||
-   !page.includes('faab-manager-spend-research-v1.json')||!page.includes('report-faab-history')||
-   !page.includes('manager_acquisition_by_season_v1.json')||!page.includes('report-pickup-history')||
+   !bound('keeperResearch2025','keeper_2025_website_research_v1.json')||
+   !bound('keeperResearch2026','keeper_2026_website_research_v1.json')||
+   !bound('waiverReceipts','fellas-central-waiver-receipts-v1.json')||!page.includes('report-faab-history')||
+   !bound('acquisitionSeasons','fellas-central-manager-acquisition-seasons-v1.json')||!page.includes('report-pickup-history')||
    !page.includes('report-keeper-history')||
-   !page.includes('lineup_hindsight_coverage_2020_2025.json')||!page.includes('report-lineup-history'))
+   !bound('lineupHistory','lineup_hindsight_coverage_2020_2025.json')||!page.includes('report-lineup-history'))
  throw Error('Evidence not wired into the public report card page');
 const css=fs.readFileSync('analytics/manager-report-cards.html','utf8');
 if(!css.includes('.report-fact-grid')||!css.includes('min-height:46px'))

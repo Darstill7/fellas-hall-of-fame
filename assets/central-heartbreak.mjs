@@ -1,10 +1,11 @@
+import {loadLeagueData} from './league-data.mjs';
 // Existing Hall of Heartbreak tables are generated from the central projection.
 const host=document.getElementById('hall-of-heartbreak');
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toFixed(2);
 const set=(sel,v)=>{const el=host.querySelector(sel);if(el)el.textContent=v};
 function fill(key,rows,cols){const body=host.querySelector('[data-heartbreak-table="'+key+'"] tbody');if(!body)return;body.innerHTML=rows.map(r=>'<tr>'+cols.map(([label,get])=>'<td data-label="'+E(label)+'">'+E(get(r))+'</td>').join('')+'</tr>').join('')}
-if(host)fetch(new URL('../data/fellas-central-heartbreak-v1.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(d=>{
+if(host)loadLeagueData('heartbreakRecords').then(d=>{
  if(d.id!=='hall-of-heartbreak'||!d.closestRegularSeasonLosses?.length||!d.secondHighestScoreLosses?.length)throw Error('Invalid Heartbreak projection');
  const second=d.secondHighestScoreLosses[0],close=d.closestRegularSeasonLosses[0];
  set('[data-heartbreak-second]',second.manager+' leads with '+second.count+' fully paired regular-season weeks when the only higher score belonged to the actual opponent.');

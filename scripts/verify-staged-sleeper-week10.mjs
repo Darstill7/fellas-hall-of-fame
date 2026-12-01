@@ -14,7 +14,14 @@ assert.equal(candidate.week,10);
 assert.equal(receipt.throughWeek,10);
 assert.equal(candidate.matchupCount,5);
 assert.equal(candidate.games.length,5);
-const prior=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
+// The Week 10 receipt is a frozen historical review, not the current-week cutoff.
+const regular=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
+const prior=regular.filter(g=>g.week<10);
+const imported=regular.filter(g=>g.week===10);
+if(imported.length||regular.some(g=>g.week>10)){
+ const key=g=>JSON.stringify([g.year,g.week,...[g.home,g.away].sort().flatMap(n=>[n,g.home===n?g.homeScore:g.awayScore])]);
+ assert.deepEqual(imported.map(key).sort(),candidate.games.map(key).sort(),'Published Week 10 must exactly match reviewed source scores');
+}
 assert.equal(prior.length,45,'45 canonical 2026 regular games through Week 9 expected');
 assert.equal(Math.max(...prior.map(g=>g.week)),9);
 for(const week of Array.from({length:9},(_,i)=>i+1))

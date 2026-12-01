@@ -940,7 +940,7 @@ try{
     if(await notes.count()!==1||await notes.evaluate(el=>el.open))
      errors.push(width+' career timeline methodology should begin collapsed');
     await notes.locator('summary').click();
-    if(!await notes.locator('a[href="../data/season_guide.json"]').isVisible())
+    if(!await notes.locator('a[href="../data/fellas-central-season-guide-v1.json"]').isVisible())
      errors.push(width+' career timeline archive sources not accessible');
     if((await page.locator('body').innerText()).includes('Loading canonical season records'))
      errors.push(width+' career timeline exposes developer-facing load message');
@@ -1054,7 +1054,7 @@ try{
       await faabHistory.locator('summary').click();
       const count=await faabHistory.locator('li').count();
       const historyText=await faabHistory.innerText();
-      if(count<2||!historyText.includes('2026 (through W7)')||
+      if(count<2||!historyText.includes('2026 (through W'+JSON.parse(await fs.readFile('data/fellas-central-waiver-receipts-v1.json','utf8')).coverage.find(r=>r.year===2026).throughWeek+')')||
          !historyText.includes('winning spend')||!historyText.includes('$0 wins'))
        errors.push(width+' incomplete provider FAAB by-season history');
       await faabHistory.locator('summary').click();
@@ -1526,7 +1526,8 @@ try{
     await method.locator(':scope > summary').click();
     if(!await method.locator('a[href="trade-museum.html"]').isVisible())
      errors.push(width+' weekly archive source links inaccessible');
-    if(await page.locator('.callout .metric').innerText()!=='Weeks 1–6')
+    await page.waitForFunction(()=>/^\d{4}–\d{4}$/.test(document.querySelector('#history-years')?.textContent||''));
+    if(await page.locator('.callout .metric').innerText()!=='2016–2026')
      errors.push(width+' weekly archive coverage window unclear');
     if(await page.locator('a[href="power-ratings.html"]').count()!==1||await page.locator('nav a[href="legacy.html"]').count()>0)
      errors.push(width+' weekly archive navigation points to obsolete Legacy prototype');

@@ -1,7 +1,11 @@
-import {sharedProfileJson} from './manager-mobile-v47.mjs';
+import {currentResultStreak} from './streak-statistics.mjs';
+import {latestSeasonYear} from './season-context.mjs';
+import {loadLeagueData} from './league-data.mjs';
 // A single-cutoff personalized dashboard; no stale probability mixing.
 export function buildManagerDashboard(core,guide,race,name){
- const m=core.managers?.[name],season=guide['2026'],rows=season?.standings;
+ const year=latestSeasonYear(guide);
+ if(core.completedThrough?.year!==undefined&&core.completedThrough.year!==year)throw Error('Mixed core and season years');
+ const m=core.managers?.[name],season=guide[year],rows=season?.standings;
  if(!m||!Array.isArray(rows)||rows.length!==10||new Set(rows.map(r=>r.name)).size!==10)throw Error('Missing canonical manager standings');
  const week=Number(core.completedThrough?.week??String(season.summary||'').match(/Week\s+(\d+)/)?.[1]);
  if(!Number.isInteger(week)||week<1||week>14)throw Error('Invalid completed week');
@@ -9,7 +13,7 @@ export function buildManagerDashboard(core,guide,race,name){
  if(guideWeek!==week)throw Error('Mixed core and season cutoffs');
  const valid=r=>['w','l','t'].every(k=>Number.isInteger(r[k]??0)&&(r[k]??0)>=0)&&r.w+r.l+(r.t??0)===week&&Number.isFinite(r.pf)&&Number.isFinite(r.pa);
  if(!rows.every(valid))throw Error('Invalid standings');
- const r=rows.find(x=>x.name===name),annual=m.annual?.['2026'];
+ const r=rows.find(x=>x.name===name),annual=m.annual?.[year];
  if(!r||!annual||['w','l','t'].some(k=>(annual[k]??0)!==(r[k]??0)))throw Error('Career season record mismatch');
  if(m.games!==m.w+m.l+(m.t??0)||m.games<1)throw Error('Invalid career record');
  const scoringRank=1+rows.filter(x=>x.pf>r.pf).length;
@@ -23,7 +27,7 @@ export function buildManagerDashboard(core,guide,race,name){
 }
 // Reconcile the complete weekly ledger before drawing trends or streaks.
 export function buildSeasonTrajectory(ledger,guide,name,week){
- const rows=guide['2026'].standings, games=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
+ const year=latestSeasonYear(guide),rows=guide[year].standings, games=ledger.games.filter(g=>g.year===year&&g.stage==='regular');
  if(games.length!==week*5)throw Error('Weekly ledger cutoff mismatch');
  const names=new Set(rows.map(r=>r.name)),totals=new Map([...names].map(n=>[n,{w:0,l:0,t:0,pf:0,pa:0}]));
  const history=[],seen=new Set(),cents=n=>Math.round(n*100);
@@ -38,13 +42,13 @@ export function buildSeasonTrajectory(ledger,guide,name,week){
  for(const r of rows){const t=totals.get(r.name);if(t.w!==r.w||t.l!==r.l||t.t!==(r.t??0)||t.pf!==cents(r.pf)||t.pa!==cents(r.pa))throw Error('Weekly ledger disagrees with standings: '+r.name)}
  history.sort((a,b)=>a.week-b.week);if(history.length!==week)throw Error('Incomplete manager trajectory');
  const leagueAverage=[...totals.values()].reduce((n,t)=>n+t.pf,0)/100/rows.length/week;
- const recent=history.slice(-5),latest=history.at(-1);let streak=0;for(const g of history.slice().reverse()){if(g.result!==latest.result)break;streak++}
- return {history,recent,leagueAverage,streak:latest.result+streak,seasonHigh:history.reduce((a,b)=>b.pf>a.pf?b:a),recentAverage:recent.reduce((n,g)=>n+g.pf,0)/recent.length};
+ const recent=history.slice(-5),streak=currentResultStreak(history);
+ return {history,recent,leagueAverage,streak,seasonHigh:history.reduce((a,b)=>b.pf>a.pf?b:a),recentAverage:recent.reduce((n,g)=>n+g.pf,0)/recent.length};
 }
 export function buildUpcomingSchedule(core,guide,race,name,week){
  if(race?.verified_through_week!==week)return [];
  const normalize=n=>n==='Tom'?'Thommy':n;
- const names=new Set(guide['2026'].standings.map(r=>r.name)),result=[];
+ const names=new Set(guide[latestSeasonYear(guide)].standings.map(r=>r.name)),result=[];
  for(let w=week+1;w<=14;w++){
   const fixtures=race.fixtures?.[w];if(!Array.isArray(fixtures)||fixtures.length!==5)break;
   const pairs=fixtures.map(p=>Array.isArray(p)?p.map(normalize):[]);
@@ -66,8 +70,7 @@ export async function mountManagerDashboard({name,host,root='../../'}){
  if(!host||host.querySelector('.gm42-dashboard'))return;
  const panel=make('div',null,'gm42-dashboard'),status=make('p','Checking synchronized career and playoff evidence…','gm42-status');status.setAttribute('role','status');panel.append(status);host.append(panel);
  try{
-  const get=file=>sharedProfileJson(root+'data/'+file);
-  const [core,guide,race,ledger]=await Promise.all([get('career_core_generated.json'),get('season_guide.json'),get('playoff_race_v1.json').catch(()=>null),get('unified_record_book_2016_2026.json').catch(()=>null)]);
+  const [core,guide,race,ledger]=await Promise.all([loadLeagueData('careerCore'),loadLeagueData('seasonGuide'),loadLeagueData('playoffRace').catch(()=>null),loadLeagueData('matchups').catch(()=>null)]);
   const d=buildManagerDashboard(core,guide,race,name),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
   status.textContent='Synchronized through Week '+d.week+' · regular season';
   const grid=make('div',null,'gm42-grid');

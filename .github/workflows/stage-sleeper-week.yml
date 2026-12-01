@@ -22,6 +22,7 @@ jobs:
       - name: Check staging script syntax
         run: |
           node --check scripts/stage-sleeper-week.mjs
+          node scripts/test-weekly-domain-evidence.mjs
           node --check scripts/stage-sleeper-trades.mjs
           node --check scripts/review-staged-trades.mjs
           node --check scripts/stage-sleeper-keeper-evidence.mjs

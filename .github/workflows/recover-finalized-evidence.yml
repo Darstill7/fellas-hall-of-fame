@@ -1,0 +1,53 @@
+name: Recover finalized supporting evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/stage-sleeper-week.mjs'
+      - 'scripts/transaction-window-evidence.mjs'
+      - 'scripts/prepare-recovered-evidence.mjs'
+      - '.github/workflows/recover-finalized-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover Week 12 source receipts without canonical writes
+        env:
+          SLEEPER_WEEK: '12'
+        run: |
+          node --check scripts/stage-sleeper-week.mjs
+          if [ ! -f data-integrity/sleeper-sync-candidates/2026-domain-evidence-week12.json ]; then
+            node scripts/stage-sleeper-week.mjs --recover-evidence
+          fi
+          git diff --exit-code
+          node scripts/test-weekly-domain-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week12-reviewed-source-candidate
+          path: data-integrity/sleeper-sync-candidates/2026-domain-evidence-week12.json
+          if-no-files-found: error
+      - name: Reconcile source receipts and regenerate review-only projections
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+        run: |
+          if node -e "const d=require('./data/acquisitions_2026.json');process.exit(d.weeks.some(w=>w.week===12)?0:1)"; then
+            node scripts/verify-recovered-week12.mjs
+          else
+            node scripts/prepare-recovered-evidence.mjs 12
+          fi
+          node scripts/rebuild-central-weekly-projections.mjs
+          node scripts/verify-faab-provider-receipts.mjs
+          git diff --exit-code -- data/unified_record_book_2016_2026.json
+          git diff --binary > /tmp/week12-reviewed.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week12-reconciled-projections
+          path: /tmp/week12-reviewed.patch
+          if-no-files-found: error

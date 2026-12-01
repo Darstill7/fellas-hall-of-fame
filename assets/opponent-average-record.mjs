@@ -1,4 +1,4 @@
-import {loadCentralMatchups} from './fellas-matchup-source.mjs';
+import {loadLeagueData} from './league-data.mjs';
 // Opponent scoring-average record: completed regular seasons, canonical matchups only.
 const container=document.getElementById('opponent-average-record');
 const number=(n,dp=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
@@ -17,28 +17,10 @@ const table=(entries,captionText)=>{
 };
 async function loadOpponentAverage(){
  try{
-  const source=await loadCentralMatchups();
-  if(!Array.isArray(source.games))throw Error('Invalid canonical matchup ledger');
-  const bySeason=new Map(),seasonWeeks=new Map();
-  for(const game of source.games){
-   if(game.stage!=='regular')continue;
-   const year=Number(game.year),week=Number(game.week);
-   if(!Number.isInteger(year)||!Number.isInteger(week))throw Error('Invalid game year or week');
-   const weeks=seasonWeeks.get(year)||new Set();weeks.add(week);seasonWeeks.set(year,weeks);
-   const scoreHome=Math.round(Number(game.homeScore)*100),scoreAway=Math.round(Number(game.awayScore)*100);
-   if(!Number.isSafeInteger(scoreHome)||!Number.isSafeInteger(scoreAway))throw Error('Non-numeric matchup score');
-   for(const [name,forCents,againstCents] of [[game.home,scoreHome,scoreAway],[game.away,scoreAway,scoreHome]]){
-    const key=year+'|'+name,item=bySeason.get(key)||{year,manager:name,paCents:0,games:0,w:0,l:0,t:0};
-    item.paCents+=againstCents;item.games++;
-    if(forCents>againstCents)item.w++;else if(forCents<againstCents)item.l++;else item.t++;
-    bySeason.set(key,item);
-   }
-  }
-  const latestYear=Math.max(...seasonWeeks.keys());
-  if(!Number.isFinite(latestYear))throw Error('No regular seasons');
-  const rows=[...bySeason.values()].map(item=>({...item,pa:item.paCents/100,average:item.paCents/(100*item.games)}));
-  // Completed-season results are intentionally not mixed with the in-progress latest year.
-  const completed=rows.filter(item=>item.year<latestYear&&item.games>=12)
+  const archive=await loadLeagueData('scheduleIntelligence');
+  const latestYear=archive.currentYear;
+  const rows=Object.entries(archive.years).flatMap(([year,season])=>season.stats.map(r=>({...r,year:Number(year),average:r.sos})));
+  const completed=rows.filter(item=>archive.years[item.year].completed&&item.games>=12)
    .sort((a,b)=>b.average-a.average||b.pa-a.pa||a.year-b.year||a.manager.localeCompare(b.manager));
   if(!completed.length)throw Error('No completed eligible seasons');
   completed.forEach((item,i)=>{item.rank=1+completed.findIndex(other=>other.average===item.average)});
@@ -54,13 +36,13 @@ async function loadOpponentAverage(){
   details.append(el('summary','Explore all '+completed.length+' eligible manager-seasons'));
   details.append(table(completed,'All completed seasons, ranked by opponent points per game'));
   container.append(details);
-  const ongoing=rows.filter(item=>item.year===latestYear)
+  const ongoing=rows.filter(item=>item.year===latestYear&&!archive.years[item.year].completed)
    .sort((a,b)=>b.average-a.average||b.pa-a.pa);
   if(ongoing.length){
    const preview=el('details',undefined,'leader-nonholders');
    preview.append(el('summary',latestYear+' in progress · opponent scoring averages (not eligible for the record yet)'));
    ongoing.forEach((item,i)=>{item.rank=i+1});
-   preview.append(table(ongoing,'Current season through Week '+Math.max(...seasonWeeks.get(latestYear))+' · provisional standings'));
+   preview.append(table(ongoing,'Current season through Week '+archive.years[latestYear].throughWeek+' · provisional standings'));
    container.append(preview);
   }
   container.append(el('p','Method: opponents\u2019 total regular-season points divided by recorded matchups. Completed seasons with at least 12 recovered games qualify. All years are compared descriptively; ESPN and Sleeper scoring rules differed. Bye weeks are not counted as games.','muted'));

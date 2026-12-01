@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 // Verified championship brackets only. Bye seasons count; consolation does not.
 export function buildPlayoffResume(espn,sleeper,name,placementArchive=null,allEra=null){
  const seasons=[...(espn?.seasons||[]),...(sleeper?.seasons||[])].sort((a,b)=>a.year-b.year);
@@ -70,14 +71,7 @@ export async function mountManagerPlayoffResume(){
  section.append(title,intro,status);
  snapshot.after(section);
  try{
-  const responses=await Promise.all([
-   fetch('../../data/verified_espn_playoff_brackets_2016_2019.json'),
-   fetch('../../data/verified_sleeper_playoff_brackets_2020_2025.json'),
-   fetch('../../data/sleeper_postseason_placement_receipts_2020_2025.json'),
-   fetch('../../data/fellas_final_placements_2016_2025_verified.json')
-  ]);
-  if(responses.some(r=>!r.ok))throw Error('Verified brackets unavailable');
-  const [espn,sleeper,placementArchive,allEra]=await Promise.all(responses.map(r=>r.json()));
+  const [espn,sleeper,placementArchive,allEra]=await Promise.all(['espnBrackets','sleeperBrackets','placementReceipts','finalPlacements'].map(loadLeagueData));
   const resume=buildPlayoffResume(espn,sleeper,heading.textContent.trim(),placementArchive,allEra);
   // Show the high-level finishing résumé before the deeper season-by-season archive.
   const completed=resume.timeline.filter(year=>Number.isInteger(year.finalPlace));

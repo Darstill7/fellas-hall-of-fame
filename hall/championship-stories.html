@@ -61,6 +61,8 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
 <div class="notice"><strong>Source standard:</strong> The season and postseason scores are drawn from the verified ESPN and Sleeper historical records. ESPN 2016 and 2017 playoff results are two-week aggregate scores. A narrative interpretation is not evidence that a specific player, trade or lineup decision caused a victory.</div>
 </main>
 <script type="module">
+import {loadLeagueData} from '../assets/league-data.mjs';
+import {championshipEvidence} from '../assets/championship-evidence.mjs';
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=x=>Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -75,14 +77,10 @@ const storyParagraphs=text=>{
  const pivot=candidates.reduce((a,b)=>Math.abs(a-text.length/2)<Math.abs(b-text.length/2)?a:b);
  return [text.slice(0,pivot).trim(),text.slice(pivot).trim()];
 };
-const load=async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)throw Error(p+' HTTP '+res.status);return res.json()};
 (async()=>{try{
- const [archive,guide,ledger,espn,sleeper,playerArchive]=await Promise.all([
-  load('../data/championship_season_stories_2016_2025_v1.json'),
-  load('../data/season_guide.json'),load('../data/season_weekly_matchups_2016_2026_v1.json'),
-  load('../data/verified_espn_playoff_brackets_2016_2019.json'),
-  load('../data/verified_sleeper_playoff_brackets_2020_2025.json'),
-  load('../data/championship_player_boxscores_2020_2025_v1.json')
+ const [archive,guide,ledger,espn,sleeper,playerArchive,playoffs]=await Promise.all([
+  loadLeagueData('championshipStories'),loadLeagueData('seasonGuide'),loadLeagueData('matchups'),
+  loadLeagueData('espnBrackets'),loadLeagueData('sleeperBrackets'),loadLeagueData('championshipBoxscores'),loadLeagueData('playoffBrackets')
  ]);
  if(archive.seasons.length!==10||new Set(archive.seasons.map(x=>x.year)).size!==10)throw Error('Incomplete ten-year championship collection');
  const all=[...espn.seasons,...sleeper.seasons],years=archive.seasons.map(x=>x.year).sort((a,b)=>b-a);
@@ -94,15 +92,16 @@ const load=async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)thro
  const draw=()=>{
   const story=archive.seasons.find(s=>s.year===active),season=guide[active],bracket=all.find(x=>x.year===active);
   if(!story||!season||!bracket||bracket.champion!==season.champion)throw Error('Unverified championship year '+active);
-  const g=ledger.bySeason[String(active)].games;
-  const regular=g.filter(x=>x.stage==='regular'&&(x.home===season.champion||x.away===season.champion));
+  const evidence=championshipEvidence(active,guide,ledger,playoffs);
+  const regular=evidence.regular;
   const wins=regular.filter(x=>x.winner===(x.home===season.champion?'HOME':'AWAY')).length;
   const ties=regular.filter(x=>x.winner==='TIE').length;
   const losses=regular.length-wins-ties;
   const runner=bracket.runnerUp||bracket.finalists.find(x=>x!==season.champion);
-  const postseason=g.filter(x=>x.stage!=='regular'&&(x.home===season.champion||x.away===season.champion));
+  const postseason=evidence.postseason;
+  if(evidence.runner!==runner)throw Error('Bracket runner-up conflict '+active);
   const seed=bracket.seedByManager?.[season.champion]??null;
-  const finalGame=postseason[postseason.length-1];
+  const finalGame=evidence.final;
   if(!finalGame||!([finalGame.home,finalGame.away].includes(runner)))throw Error('Missing verified '+active+' championship final');
   const championScore=Number(finalGame.home===season.champion?finalGame.homeScore:finalGame.awayScore);
   const runnerScore=Number(finalGame.home===season.champion?finalGame.awayScore:finalGame.homeScore);
@@ -116,7 +115,7 @@ const load=async p=>{const res=await fetch(p,{cache:'no-store'});if(!res.ok)thro
    const mine=game.home===season.champion?game.homeScore:game.awayScore;
    const theirs=game.home===season.champion?game.awayScore:game.homeScore;
    const opp=game.home===season.champion?game.away:game.home;
-   const round=game===postseason[postseason.length-1]?'Championship':game===postseason[postseason.length-2]?'Semifinal':'Opening round';
+   const round=game.round==='final'?'Championship':game.round==='semifinal'?'Semifinal':'Opening round';
    const when=game.twoWeekAggregate?'Two-week aggregate':'Week '+game.week;
    return '<div class="game"><strong>'+esc(round)+' vs '+esc(name(opp))+'</strong><span class="score">'+num(mine)+'–'+num(theirs)+'</span><small>'+esc(when)+'</small></div>'
   }).join('');

@@ -35,7 +35,7 @@ registry.rankedObservedPARAdvantage.forEach((row,index)=>{
  assert(museum.some(x=>x.id===row.id),'Missing archival trade '+row.id);
 });
 assert.equal(registry.awards[0].transactionId,candidates[0].id);
-for(const value of ['738428315181928448','1023059879336013824','1144362000575840256','44.98','34.60','+131.79 PAR','No voided-pick shortcuts.'])
+for(const value of ['738428315181928448','+131.79 PAR','No voided-pick shortcuts.','central-championship-award-cards','central-championship-impact-cards','central-championship-starter-leaders',"'championshipTradeImpact','championshipBoxscores','trades','playoffBrackets'",'Duplicate credited starter'])
  assert(page.includes(value),'Page is missing published evidence '+value);
 for(const fragment of ['id="view-gains"','id="view-losses"','aria-pressed','data/greatest_worst_trades_research_v1.json','not</strong> definitive all-time'])
  assert(page.includes(fragment),'Ranking UI or limitation missing '+fragment);
@@ -60,7 +60,8 @@ for(const fragment of ['new URLSearchParams(location.search)','knownManagers.has
 }
 // All ten current manager encyclopedia entrypoints use the same verified trade-legacy component.
 const encyclopedia=fs.readFileSync('assets/manager-encyclopedia.js','utf8');
-for(const fragment of ['data-trade-legacy','greatest_worst_trades_research_v1.json','rankedObservedPARAdvantage','greatest-worst-trades.html?manager=','encodeURIComponent(name)','fully matched two-manager deals','2020–2025','Unexpected research schema']){
+assert(fs.readFileSync('assets/league-data.mjs','utf8').includes("tradeRankingResearch:'greatest_worst_trades_research_v1.json'"));
+for(const fragment of ['data-trade-legacy',"loadLeagueData('tradeRankingResearch')",'rankedObservedPARAdvantage','greatest-worst-trades.html?manager=','encodeURIComponent(name)','fully matched two-manager deals','2020–2025','Unexpected research schema']){
  assert(encyclopedia.includes(fragment),'Missing sourced manager trade legacy guard: '+fragment);
 }
 for(const slug of ['birch','jmid','kuhl','mitch','scott','stew','stilly','stover','tom','tony']){
@@ -79,5 +80,23 @@ assert.equal(caseStudies.repeatTradeIndex[0].player,"Ja'Marr Chase");
 assert.equal(caseStudies.repeatTradeIndex[0].trades,5);
 assert(caseStudies.identityAudit.warning.includes('JMid joined after the 2023 season'));
 assert(page.includes('id="three-team-trade"')&&page.includes('id="trade-lineage-records"'));
-assert(page.includes('113.50')&&page.includes('2023 JMid starter attribution'));
+// Dynamic exhibits must consume locked receipts, never legacy player attribution.
+for(const fragment of ["loadLeagueData('trades')","loadLeagueData('keeperResearch2026')","central-three-team-exchange","central-three-team-keeper","central-three-team-followup","central-trade-lineage-leaders","players.get(p.id)","row.events.set(trade.id,trade.date)"]){
+ assert(page.includes(fragment),'Missing central trade evidence binding '+fragment);
+}
+const lockedText=fs.readFileSync('assets/fellas-trade-museum-data.js','utf8');
+const locked=JSON.parse(lockedText.split('window.FELLAS_TRADE_MUSEUM=')[1].trim().replace(/;$/,''));
+const first=locked.find(t=>t.id===caseStudies.threeTeamCase.id);
+assert.equal(first.sides.length,3);
+assert(first.sides.every(s=>s.source_status==='VERIFIED_SOURCE'&&Array.isArray(s.incoming)&&Array.isArray(s.outgoing)));
+const counts=new Map();
+for(const t of locked)for(const s of t.sides)for(const p of s.incoming){
+ assert(p.id&&p.name);
+ const ids=counts.get(p.id)||new Set();ids.add(t.id);counts.set(p.id,ids);
+}
+assert(counts.get('7564').size>=caseStudies.repeatTradeIndex[0].trades);
+const keeper=load('data/keeper_2026_website_research_v1.json');
+const amon=keeper.rows.find(r=>r.manager==='Stilly').keepers.find(p=>p.name==='Amon-Ra St. Brown');
+assert(amon&&Number.isFinite(amon.startedPoints)&&Number.isInteger(amon.starts));
+if(keeper.throughWeek===8)assert.equal(amon.startedPoints,caseStudies.threeTeamCase.knownDownstreamEvents[0].verifiedPointsThroughWeek8);
 console.log('PASS: 18 qualifying two-manager trades; top 10 derived from receipts, playoff exceptions preserved, no voided-pick awards, both archives linked.');

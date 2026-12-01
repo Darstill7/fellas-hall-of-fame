@@ -12,6 +12,23 @@ const receipt='data/trade_receipts_locked_2020_2026_v1.json';
 const original=fs.readFileSync(source),locked=fs.readFileSync(receipt);
 try{
  for(const dir of ['data','data-integrity','platform','scripts','assets'])fs.cpSync(path.join(root,dir),path.join(tmp,dir),{recursive:true});
+ // With complete source coverage, the approved rebuild must restore stale published receipts.
+ const published='data/fellas-central-waiver-receipts-v1.json';
+ const priorWaivers=fs.readFileSync(path.join(tmp,published));
+ fs.writeFileSync(path.join(tmp,published),'{}\n');
+ const stale=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs','--check'],{cwd:tmp,encoding:'utf8'});
+ assert.notEqual(stale.status,0);assert.match(stale.stderr,/Historical receipt projection drift waiver-receipts/);
+ run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
+ assert.deepEqual(fs.readFileSync(path.join(tmp,published)),priorWaivers);
+ // A late exporter failure must roll back earlier writes.
+ const late=path.join(tmp,'platform/export-fellas-historical-receipts.mjs'),originalExporter=fs.readFileSync(late);
+ const careerPath=path.join(tmp,'data/fellas-central-career-v1.json'),originalCareer=fs.readFileSync(careerPath);
+ fs.writeFileSync(careerPath,'{}\n'); // intentionally stale baseline
+ fs.appendFileSync(late,"\nthrow Error('SYNTHETIC_LATE_FAILURE');\n");
+ const rollback=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},encoding:'utf8'});
+ assert.notEqual(rollback.status,0);assert.match(rollback.stderr,/SYNTHETIC_LATE_FAILURE/);
+ assert.equal(fs.readFileSync(careerPath,'utf8'),'{}\n','Late failure must restore prior bytes');
+ fs.writeFileSync(late,originalExporter);fs.writeFileSync(careerPath,originalCareer);
  const ledger=read(source),current=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
  const week=Math.max(...current.map(g=>g.week));
  if(week>=14){console.log('SKIP: current regular season already complete');process.exitCode=0;}
@@ -25,15 +42,24 @@ try{
  fs.writeFileSync(path.join(tmp,source),JSON.stringify(ledger,null,2)+'\n');
  const denied=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'NO'},encoding:'utf8'});
  assert.notEqual(denied.status,0);assert.match(denied.stderr,/Approved weekly import required/);
- run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
- run('scripts/rebuild-central-weekly-projections.mjs',['--check']);
+ const lagged=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},encoding:'utf8'});
+ assert.notEqual(lagged.status,0);assert.match(lagged.stderr,/Weekly coverage lag/);
+ assert.match(lagged.stderr,new RegExp('starters W'+next));
+ assert.match(lagged.stderr,new RegExp('waivers W'+next));
+ assert.match(lagged.stderr,new RegExp('acquisitions W'+next));
+ assert.deepEqual(read('data/fellas-central-career-v1.json'),oldCareer,'Rejected rebuild must not overwrite published career');
+ // Independently exercise the projection math in this isolated synthetic fixture.
+ // This is NOT the approved weekly import path and never bypasses its coverage gate.
+ const exporters=['matchups','career','season-guide','statistical-awards','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum'];
+ for(const name of exporters)run('platform/export-fellas-'+name+'.mjs');
+ for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',['--check']);
  const career=read('data/fellas-central-career-v1.json');
  assert.equal(career.regularSeasonGames,oldCareer.regularSeasonGames+5);
  assert(career.caveats.includes('2026 through Week '+next+'.'));
  const season=read('data/fellas-central-season-guide-v1.json')['2026'];
  assert.equal(season.games,5*next);assert(season.standings.every(r=>r.games===next));
  assert.deepEqual(fs.readFileSync(path.join(tmp,receipt)),locked);
- console.log('PASS: synthetic Week '+next+' central rebuild, coverage, repeatability and locked receipts');
+ console.log('PASS: synthetic Week '+next+' coverage rejection, isolated projection math, repeatability and locked receipts');
  }
 }finally{
  fs.rmSync(tmp,{recursive:true,force:true});

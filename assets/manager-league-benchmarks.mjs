@@ -1,10 +1,11 @@
+import {loadLeagueData} from './league-data.mjs';
 import {draftContext,tradeContext,managerDecisionSummary} from './manager-decision-context.mjs';
 const names=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=x=>Number.isFinite(x)?x.toLocaleString():'N/A';
 const metric=x=>x===null?'N/A':Number(x).toFixed(1);
 try{
- const [drafts,trades]=await Promise.all(['v9_draft_engine.json','v9_trade_engine.json'].map(async name=>{const r=await fetch('../data/'+name,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status+' for '+name);return r.json()}));
+ const [drafts,trades]=await Promise.all(['draftProduction','legacyTradeResearch'].map(loadLeagueData));
  if(!Array.isArray(drafts)||!Array.isArray(trades.sides))throw Error('Invalid evidence source structure');
  const d=draftContext(drafts),t=tradeContext(trades);
  const rows=names.map(name=>managerDecisionSummary(name,d,t));

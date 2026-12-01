@@ -1,10 +1,11 @@
+import {loadLeagueData} from './league-data.mjs';
 // Shared renderer for Hall of Fortune and career schedule luck.
 const root=document.getElementById('hall-of-fortune'),leader=document.getElementById('schedule-luck-record'),board=document.getElementById('schedule-luck-leaderboard');
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(n,p=2)=>Number(n).toFixed(p),signed=(n,p=2)=>(n>=0?'+':'')+fmt(n,p);
 const fill=(host,rows,columns)=>{const body=host?.querySelector('tbody');if(!body)return;body.innerHTML=rows.map(r=>'<tr>'+columns.map(([label,get])=>'<td data-label="'+E(label)+'">'+E(get(r))+'</td>').join('')+'</tr>').join('')};
 const set=(host,selector,value)=>{const node=host?.querySelector(selector);if(node)node.textContent=value};
-if(root||leader||board)fetch(new URL('../data/fellas-central-fortune-v1.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(d=>{
+if(root||leader||board)loadLeagueData('scheduleLuck').then(d=>{
  if(d.id!=='hall-of-fortune'||!d.careerScheduleSurplusNormalized?.length)throw Error('Invalid fortune dataset');
  const career=d.careerScheduleSurplusNormalized,top=[...career].sort((a,b)=>b.winSurplus-a.winSurplus||a.manager.localeCompare(b.manager))[0],season=d.mostFavorableCompletedSeasons[0],low=d.lowestRegularSeasonWinningScores[0],second=d.secondLowestScoringWinsByManager[0];
  const careerSummary=top.manager+' earned '+top.actualWinCredits+' actual win credits against '+fmt(top.expectedWins,3)+' expected across '+top.seasons+' completed seasons ('+top.pairedWeeks+' weeks).';

@@ -1,9 +1,13 @@
-import {loadLeagueData} from './league-data.mjs';
+import {loadLeagueData,loadManagerIdentity} from './league-data.mjs';
 import {mountRecordShare} from './record-share-v51.mjs';
 import {auditPlacementStatistics} from './placement-statistics.mjs';
 import {auditAllEraFinishes} from './all-era-final-placements.mjs';
 // Archived category leaders, computed from verified manager record-book rows.
-// Career-wide comparisons include former managers; 2026 is excluded from season wins.
+// Career-wide comparisons include former managers; unfinished seasons are excluded from season records.
+// A published champion is conservative evidence that a season has finished.
+export function completedRecordSeasons(guide){
+ return new Set(Object.entries(guide).filter(([key,season])=>/^\d{4}$/.test(key)&&typeof season?.champion==='string'&&season.champion.trim().length>0).map(([key])=>Number(key)));
+}
 export const recordCategoryLabels=[
  'Highest regular-season weekly score',
  'Largest regular-season victory',
@@ -24,13 +28,16 @@ export const recordCategoryLabels=[
 ];
 export function buildRecordCategories(archive,guide,postseason){
  const all=archive.managers||[];
+ const completed=completedRecordSeasons(guide);
+ // Inputs without an identity registry must already use canonical labels.
+ const normalizeManager=name=>postseason?.identity?.label(name)??name;
  const categories=[
   {label:'Highest regular-season weekly score',rows:all.filter(m=>Number.isFinite(m.bestWeek?.points)).map(m=>({manager:m.manager,value:m.bestWeek.points,game:m.bestWeek})),direction:'max',unit:'pts'},
   {label:'Largest regular-season victory',rows:all.filter(m=>Number.isFinite(m.biggestWin?.margin)).map(m=>({manager:m.manager,value:m.biggestWin.margin,game:m.biggestWin})),direction:'max',unit:'pts'},
   {label:'Most career regular-season wins',rows:all.filter(m=>Number.isInteger(m.regular?.w)).map(m=>({manager:m.manager,value:m.regular.w})),direction:'max',unit:'wins'},
-  {label:'Most wins in a completed regular season',rows:all.flatMap(m=>(m.annual||[]).filter(y=>y.year<=2025&&Number.isInteger(y.w)).map(y=>({manager:m.manager,value:y.w,year:y.year}))),direction:'max',unit:'wins'},
-  {label:'Most championships',rows:all.map(m=>({manager:m.manager,value:Object.values(guide).filter(y=>(y.champion==='Tom'?'Thommy':y.champion)===m.manager).length})),direction:'max',unit:'titles'},
-  {label:'Most points in a completed regular season',rows:Object.entries(guide).filter(([year])=>Number(year)<=2025).flatMap(([year,season])=>(season.standings||[]).filter(row=>Number.isFinite(row.pf)).map(row=>({manager:row.name==='Tom'?'Thommy':row.name,value:row.pf,year:Number(year)}))),direction:'max',unit:'pts'},
+  {label:'Most wins in a completed regular season',rows:all.flatMap(m=>(m.annual||[]).filter(y=>completed.has(y.year)&&Number.isInteger(y.w)).map(y=>({manager:m.manager,value:y.w,year:y.year}))),direction:'max',unit:'wins'},
+  {label:'Most championships',rows:all.map(m=>({manager:m.manager,value:Object.values(guide).filter(y=>normalizeManager(y.champion)===normalizeManager(m.manager)).length})),direction:'max',unit:'titles'},
+  {label:'Most points in a completed regular season',rows:Object.entries(guide).filter(([year])=>completed.has(Number(year))).flatMap(([year,season])=>(season.standings||[]).filter(row=>Number.isFinite(row.pf)).map(row=>({manager:normalizeManager(row.name),value:row.pf,year:Number(year)}))),direction:'max',unit:'pts'},
   {label:'Closest regular-season victory',rows:all.filter(m=>Number.isFinite(m.closestWin?.margin)&&m.closestWin.margin>0).map(m=>({manager:m.manager,value:m.closestWin.margin,game:m.closestWin})),direction:'min',unit:'pts'},
   {label:'Highest career regular-season winning percentage (50+ games)',rows:all.filter(m=>m.regular?.games>=50&&Number.isInteger(m.regular.w)&&Number.isInteger(m.regular.t)).map(m=>({manager:m.manager,value:Number((100*(m.regular.w+m.regular.t/2)/m.regular.games).toFixed(2)),games:m.regular.games})),direction:'max',unit:'%'},
   {label:'Most regular-season wins against a single opponent',rows:all.flatMap(m=>(m.headToHead||[]).filter(h=>Number.isInteger(h.w)&&h.w>=0&&h.opponent&&h.opponent!==m.manager).map(h=>({manager:m.manager,value:h.w,opponent:h.opponent,games:h.games}))),direction:'max',unit:'wins'}
@@ -48,8 +55,7 @@ export function buildRecordCategories(archive,guide,postseason){
    for(const season of seasons){
     const names=property==='entrants'?(season.participants||season.seeds):season.finalists;
     if(!Array.isArray(names))throw Error('Incomplete verified postseason bracket for '+season.year);
-    for(const original of new Set(names)){
-     const manager=original==='Tom'?'Thommy':original;
+    for(const manager of new Set(names.map(normalizeManager))){
      if(!manager||typeof manager!=='string')throw Error('Invalid playoff entry');
      const seasonsForManager=byManager.get(manager)||[];
      seasonsForManager.push(season.year);byManager.set(manager,seasonsForManager);
@@ -84,10 +90,13 @@ export function buildRecordCategories(archive,guide,postseason){
     direction:'max',unit:'podiums'}
   );
  }
- return categories;
+ return categories.map(category=>({...category,rows:category.rows.map(row=>({...row,manager:normalizeManager(row.manager)}))}));
 }
 export function findOwnedRecords(archive,guide,manager,postseason){
+ manager=postseason?.identity?.label(manager)??manager;
  const categories=buildRecordCategories(archive,guide,postseason);
+ const completed=[...completedRecordSeasons(guide)].sort((a,b)=>a-b);
+ const through=completed.at(-1);
  return categories.flatMap(category=>{
   if(!category.rows.length)return [];
   const recordValue=Math[category.direction](...category.rows.map(x=>x.value));
@@ -107,8 +116,8 @@ export function findOwnedRecords(archive,guide,manager,postseason){
     category.label==='Best average final finish (all six Sleeper seasons)'?'Only managers present for all six completed Sleeper seasons, 2020–2025; lower is better':
     category.label==='Most top-three final finishes (2020–2025)'||category.label==='Most top-five final finishes (2020–2025)'?'Verified 2020–2025 final placements across all twelve participating managers':
     category.label==='Most championship-bracket playoff appearances'||category.label==='Most championship-game appearances'?'Verified ESPN and Sleeper championship brackets, 2016–2025; consolation excluded':
-    category.label==='Most championships'?'Verified title seasons through 2025':
-    category.label==='Most wins in a completed regular season'||category.label==='Most points in a completed regular season'?'Completed seasons through 2025; raw ESPN/Sleeper scores are not normalized':
+    category.label==='Most championships'?'Verified title seasons through '+(through??'unavailable'):
+    category.label==='Most wins in a completed regular season'||category.label==='Most points in a completed regular season'?'Completed seasons through '+(through??'unavailable')+'; raw ESPN/Sleeper scores are not normalized':
     category.unit==='%'?'At least 50 archived regular-season games, ties count as half a win':
     'Recorded 2016–'+archive.asOf
   }));
@@ -138,7 +147,8 @@ export async function mountRecordOwnership(){
  if(!root||!picker)return;
  try{
   const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(["careerRecords","seasonGuide","espnBrackets","sleeperBrackets","sleeperPlacements","placementReceipts","finalPlacements"].map(loadLeagueData));
-  const postseason={espn,sleeper,placements,placementReceipts,allEra};
+  const identity=await loadManagerIdentity();
+  const postseason={espn,sleeper,placements,placementReceipts,allEra,identity};
   const draw=()=>{
    const manager=picker.value;
    const owned=findOwnedRecords(archive,guide,manager,postseason);

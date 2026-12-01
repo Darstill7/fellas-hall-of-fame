@@ -80,7 +80,7 @@ console.log('All 10 manager profiles mount manager-specific report-card deep lin
 const auditHTML=fs.readFileSync('analytics/manager-decision-audit.html','utf8');
 const auditJS=fs.readFileSync('assets/manager-decision-audit.mjs','utf8');
 if(!auditHTML.includes('manager-decision-audit.mjs')||!fs.readFileSync('analytics/manager-report-cards.html','utf8').includes('manager-decision-audit.html'))throw Error('Decision audit not wired');
-for(const source of ['v9_draft_engine.json','v9_trade_engine.json','waiver_award_candidates.json'])if(!auditJS.includes(source))throw Error('Decision audit source missing: '+source);
+for(const source of ['draftProduction','legacyTradeResearch','waiverAwardEvidence'])if(!auditJS.includes("'"+source+"'"))throw Error('Decision audit source missing: '+source);
 for(const rule of ["!x.keeper","x.year<=2025","String(x.confidence).startsWith('verified')","x.provisional===false","No qualifying evidence","no fallback values shown"])if(!auditJS.includes(rule))throw Error('Decision audit evidence guard missing: '+rule);
 console.log('Decision audit source and certification guard PASS');
 
@@ -92,15 +92,15 @@ console.log('Decision audit season filtering and source links PASS');
 const annualHTML=fs.readFileSync('analytics/manager-annual-report-cards.html','utf8');
 const annualJS=fs.readFileSync('assets/manager-annual-report-cards.mjs','utf8');
 if(!annualHTML.includes('manager-annual-report-cards.mjs')||!fs.readFileSync('analytics/manager-report-cards.html','utf8').includes('manager-annual-report-cards.html'))throw Error('Annual report cards not integrated');
-for(const source of ['season_guide.json','manager_verified_season_endings_v1.json','verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json','v9_draft_engine.json','v9_trade_engine.json','waiver_award_candidates.json'])if(!annualJS.includes(source))throw Error('Annual report source missing '+source);
-for(const rule of ["standing=guide[year].standings.find","year===2026?'Season ongoing'","['Champion','Runner-up'].includes","x.provisional===false","!x.keeper","No scores are shown when source loading fails"])if(!annualJS.includes(rule))throw Error('Annual evidence rule missing '+rule);
+for(const source of ['seasonGuide','seasonEndings','espnBrackets','sleeperBrackets','draftProduction','legacyTradeResearch','waiverAwardEvidence','acquisitionSeasons','homeProjection'])if(!annualJS.includes("'"+source+"'"))throw Error('Annual report source missing '+source);
+for(const rule of ["standing=guide[year].standings.find","year===home.year&&!guide[year].champion?'Season ongoing'","['Champion','Runner-up'].includes","x.provisional===false","!x.keeper","No scores are shown when source loading fails"])if(!annualJS.includes(rule))throw Error('Annual evidence rule missing '+rule);
 console.log('Annual report card source and incomplete-season protections PASS');
 
 for(const row of rows){if(row.evidence.gradedWeight!==row.availableWeight||row.evidence.ungradedWeight!==100-row.availableWeight||row.evidence.notAStatisticalConfidenceInterval!==true)throw Error('Report-card evidence coverage inconsistent '+row.name)}
 const timelineHTML=fs.readFileSync('analytics/manager-performance-timeline.html','utf8'),timelineJS=fs.readFileSync('assets/manager-performance-timeline.mjs','utf8');
 for(const expected of ['manager-performance-timeline.mjs','id="seasons"','not an overall manager skill rating','ESPN and Sleeper used different scoring formats'])if(!timelineHTML.toLowerCase().includes(expected.toLowerCase()))throw Error('Missing historical timeline guard '+expected);
-for(const source of ['season_guide.json','manager_verified_season_endings_v1.json'])if(!timelineJS.includes(source))throw Error('Timeline missing source '+source);
-if(!timelineJS.includes('record.w+.5*record.t')||!timelineJS.includes("year===2026?'Ongoing")||!timelineJS.includes('No substitute scores displayed.'))throw Error('Timeline scoring and provisional-year guard missing');
+for(const source of ['seasonGuide','seasonEndings','homeProjection','currentRosters'])if(!timelineJS.includes("'"+source+"'"))throw Error('Timeline missing source '+source);
+if(!timelineJS.includes('record.w+.5*record.t')||!timelineJS.includes("year===home.year&&!guide[year].champion?'Ongoing")||!timelineJS.includes('No substitute scores displayed.'))throw Error('Timeline scoring and provisional-year guard missing');
 console.log('Timeline and evidence coverage integrity PASS');
 
 import {scoutingProfile} from '../assets/manager-scouting-profile.mjs';
@@ -168,7 +168,7 @@ console.log('Historical trade impact eligibility gate PASS');
 const lineupResearchHTML=fs.readFileSync('analytics/manager-lineup-research.html','utf8');
 const lineupResearchJS=fs.readFileSync('assets/manager-lineup-research-page.mjs','utf8');
 if(!lineupResearchHTML.includes('manager-lineup-research-page.mjs')||!lineupResearchHTML.includes('rather than a certified manager-skill grade'))throw Error('Lineup pilot missing provenance warning');
-if(!lineupResearchJS.includes('sleeper_roster_snapshots_')||!lineupResearchJS.includes('war_rosters_2025_week')||!lineupResearchJS.includes('evaluate(r)'))throw Error('Lineup research source linkage missing');
+if(!lineupResearchJS.includes('loadWeeklyRosterEvidence(year,week)')||!lineupResearchJS.includes('evaluate(r)')||!sharedLeagueSources.includes('export function loadWeeklyRosterEvidence(year,week)')||!sharedLeagueSources.includes('sleeper_roster_snapshots_')||!sharedLeagueSources.includes('war_rosters_2025_week'))throw Error('Lineup research shared source linkage missing');
 if(!fs.readFileSync('analytics/manager-report-cards.html','utf8').includes('manager-lineup-research.html'))throw Error('Lineup research navigation missing');
 console.log('Six-season lineup research page provenance and navigation PASS');
 
@@ -194,7 +194,14 @@ const repeatedTotal=acquisitionCoverage.byManager.reduce((s,r)=>s+r.reacquisitio
 const observedTotal=acquisitionRaw.byManager.reduce((s,r)=>s+r.recordedAcquiredPlayers,0);
 if(distinctTotal!==1472||repeatedTotal!==158||observedTotal!==1630||distinctTotal+repeatedTotal!==observedTotal)throw Error('Acquisition deduplication coverage mismatch');
 const ui=fs.readFileSync('assets/manager-report-card-page.mjs','utf8');
-if(!ui.includes('manager_acquisition_distinct_v1.json')||!ui.includes('distinctSeasonPlayerAcquisitions')||!ui.includes('withRecordedLaterStart')||!ui.includes('not a FAAB skill grade')||!ui.includes('never started is not automatically a bad pickup'))throw Error('KISS pickup usage evidence or no-skill-grade disclosure missing');
+if(!ui.includes("'acquisitionSeasons'")||!ui.includes('reportAcquisitionTotals(pickupSeasons)')||!ui.includes('distinctSeasonPlayerAcquisitions')||!ui.includes('withRecordedLaterStart')||!ui.includes('not a FAAB skill grade')||!ui.includes('never started is not automatically a bad pickup'))throw Error('KISS pickup usage evidence or no-skill-grade disclosure missing');
+// Independently verify the live adapter against the complete central source, not stale W8 totals.
+const {reportAcquisitionTotals,reportFaabTotals}=await import('../assets/report-card-central-evidence.mjs');
+const currentAcquisitions=read('fellas-central-manager-acquisition-seasons-v1.json'),currentClaims=read('fellas-central-waiver-receipts-v1.json');
+const liveAcquisitions=reportAcquisitionTotals(currentAcquisitions);
+for(const row of liveAcquisitions.byManager){const annual=currentAcquisitions.rows.filter(r=>r.manager===row.manager);for(const [a,b] of [['distinctSeasonPlayerAcquisitions','distinctPlayerAdds'],['withRecordedLaterStart','withLaterRecordedStarts'],['reacquisitions','repeatedEventRows']])if(row[a]!==annual.reduce((n,r)=>n+r[b],0))throw Error('Central acquisition adapter mismatch '+row.manager);}
+const liveFaab=reportFaabTotals(currentClaims),legacyFaab=JSON.parse(fs.readFileSync('data-integrity/faab-manager-spend-research-v1.json','utf8'));
+for(const row of legacyFaab.managerSeasons.filter(r=>r.year<2026)){const actual=liveFaab.managerSeasons.find(r=>r.year===row.year&&r.manager===row.manager);if(!actual||Object.keys(row).some(k=>row[k]!==actual[k]))throw Error('Historical FAAB adapter mismatch '+row.year+' '+row.manager);}
 const sameWeek=JSON.parse(fs.readFileSync('data-integrity/ACQUISITION_SAME_WEEK_AMBIGUITIES_2020_2026.json','utf8'));
 if(sameWeek.sameWeekRepeatGroups!==7||sameWeek.additionalSameWeekEventRows!==8||sameWeek.cases.some(x=>x.recordedEvents<2))throw Error('Same-week duplicate acquisition event coverage unexpected');
 // Three visible examples per manager are selected from confirmed later starts.
@@ -228,7 +235,7 @@ console.log('Same-week duplicate-acquisition event caveats PASS');
 const annualAcquisitions=JSON.parse(fs.readFileSync('data/manager_acquisition_by_season_v1.json','utf8'));
 if(annualAcquisitions.rows.length!==70||annualAcquisitions.rows.reduce((s,x)=>s+x.distinctPlayerAdds,0)!==1472||annualAcquisitions.rows.some(x=>x.withLaterRecordedStarts>x.distinctPlayerAdds))throw Error('Annual acquisition evidence coverage inconsistent');
 const annualUI=fs.readFileSync('assets/manager-annual-report-cards.mjs','utf8');
-if(!annualUI.includes('manager_acquisition_by_season_v1.json')||!annualUI.includes('Distinct recorded pickups'))throw Error('Annual report cards missing deduplicated acquisition evidence');
+if(!annualUI.includes("'acquisitionSeasons'")||!annualUI.includes('Distinct recorded pickups'))throw Error('Annual report cards missing deduplicated acquisition evidence');
 console.log('Annual acquisition evidence and manager views PASS');
 
 // Recovered benches and certified, legal lineup alternatives are distinct evidence tiers.

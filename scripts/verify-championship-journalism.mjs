@@ -71,7 +71,8 @@ for(const [year,manager,player] of regularLeader){
  assert(text.includes(player)&&text.includes(total.toFixed(2)),'season cornerstone fact omitted or mismatched '+year+' '+player);
 }
 const page=fs.readFileSync('hall/championship-stories.html','utf8');
-for(const marker of ['championship_player_boxscores_2020_2025_v1.json','mvp-showcase','mvp-scores','verifiedTradeReceipts','story-trade-receipts','story-section'])
+assert(fs.readFileSync('assets/league-data.mjs','utf8').includes("championshipBoxscores:'championship_player_boxscores_2020_2025_v1.json'"),'shared hub must bind original championship lineup evidence');
+for(const marker of ["loadLeagueData('championshipBoxscores')",'mvp-showcase','mvp-scores','verifiedTradeReceipts','story-trade-receipts','story-section'])
  assert(page.includes(marker),'article renderer lacks '+marker);
 const named=players.games.filter(g=>g.round==='championship').map(g=>{
  const best=[...g.starters].sort((a,b)=>b.points-a.points)[0];

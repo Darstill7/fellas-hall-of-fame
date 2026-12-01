@@ -1,8 +1,10 @@
+import {loadLeagueData,loadTransactionReceiptEvidence} from './league-data.mjs';
+import {reportAcquisitionTotals,reportFaabTotals} from './report-card-central-evidence.mjs';
 import {makeReportCards} from './manager-report-card.mjs';
 import {scoutingProfile} from './manager-scouting-profile.mjs';
 import {pickupCostLabel} from './pickup-cost-label.mjs';
 import {buildEvidenceSnapshots} from './manager-evidence-snapshots.mjs';
-const targets=['manager_acquisition_distinct_v1.json','manager_acquisition_coverage_v1.json','v9_draft_engine.json','v9_trade_engine.json','career_core_generated.json','all_time_luck_ratings_v1.json','waiver_award_candidates.json','manager_verified_season_endings_v1.json','verified_sleeper_playoff_brackets_2020_2025.json','season_guide.json','verified_espn_playoff_brackets_2016_2019.json','fellas_final_placements_2016_2025_verified.json','keeper_2025_website_research_v1.json','manager_draft_trade_profile_evidence_v1.json','keeper_2026_website_research_v1.json','manager_acquisition_by_season_v1.json','lineup_hindsight_coverage_2020_2025.json'];
+const targets=['draftProduction','legacyTradeResearch','careerCore','ratingLuckEvidence','waiverAwardEvidence','seasonEndings','sleeperBrackets','seasonGuide','espnBrackets','finalPlacements','keeperResearch2025','managerDraftTradeEvidence','keeperResearch2026','acquisitionSeasons','lineupHistory','waiverReceipts'];
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[ch]));
 const categoryEvidence=k=>['drafting','trading'].includes(k)?'Provisional outcome': ['waivers','lineups','keepers'].includes(k)?'Not yet rated':'Verified results';
 const labels={drafting:'Drafting',trading:'Trading',championships:'Championships',finals:'Runner-up finishes',playoffs:'Playoff qualification',regular:'Winning',allPlay:'All-play',waivers:'Free agency / waivers',lineups:'Start / sit',keepers:'Keeper decision'};
@@ -26,13 +28,9 @@ const categoryScoreGuide=()=>'<details class="report-score-guide"><summary>What 
 const scoreSummary=x=>'<p class="report-score-summary"><strong>'+x.provisional.toFixed(1)+' / 100 is a provisional report-card score.</strong> It is a weighted summary of the rated categories only ('+x.availableWeight+' of 100 possible weight points). It is not a win percentage, historical Legacy OVR, or a complete grade of manager decisions.</p>';
 
 try {
- const [distinctCoverage,acquisitionCoverage,drafts,trades,careers,luck,waivers,endings,brackets,guide,espn,placements,keeperResearch,draftTrade,keeper2026,pickupSeasons,lineupHistory]=await Promise.all(targets.map(async p=>{const r=await fetch('../data/'+p);if(!r.ok)throw Error('Could not load '+p);return r.json()}));
- const [startSitResponse,faabResponse]=await Promise.all([
-  fetch('../data-integrity/sleeper-start-sit-ui-benchmarks-2026-week8.json'),
-  fetch('../data-integrity/faab-manager-spend-research-v1.json')
- ]);
- if(!startSitResponse.ok||!faabResponse.ok)throw Error('Could not load source-backed lineup and FAAB evidence');
- const [startSit,faab]=await Promise.all([startSitResponse.json(),faabResponse.json()]);
+ const [drafts,trades,careers,luck,waivers,endings,brackets,guide,espn,placements,keeperResearch,draftTrade,keeper2026,pickupSeasons,lineupHistory,waiverReceipts]=await Promise.all(targets.map(loadLeagueData));
+ const distinctCoverage=reportAcquisitionTotals(pickupSeasons),faab=reportFaabTotals(waiverReceipts);
+ const startSit=await loadLeagueData('startSitResearch');
  const evidenceByManager=new Map(buildEvidenceSnapshots({placements,acquisitions:distinctCoverage,pickupSeasons,keeperResearch,keeper2026,startSit,draftTrade,faab,lineupHistory}).map(e=>[e.manager,e]));
  const unratedEvidence=(row,key)=>{
   const e=evidenceByManager.get(row.name);
@@ -44,7 +42,6 @@ try {
   return '';
  };
  const rows=makeReportCards({drafts,trades,careers,luck,waivers,endings,brackets,guide,espn});
- const acquisitionByManager=new Map(acquisitionCoverage.byManager.map(x=>[x.manager,x]));
  const distinctByManager=new Map(distinctCoverage.byManager.map(x=>[x.manager,x]));
  const startSitNote=name=>'<p class="fine"><strong>Start/Sit history:</strong> <a href="manager-lineup-research.html?season=career&amp;manager='+encodeURIComponent(name)+'">Explore '+esc(name)+'\'s season-by-season accuracy and coverage</a>. Descriptive Sleeper-style hindsight efficiency only; report-card Start/Sit decision grade stays N/A.</p>';
  const acquisitionNote=name=>{
@@ -70,7 +67,7 @@ try {
    '<p class="fine"><strong>Career results:</strong> '+e.finishing.seasons+' completed seasons, '+e.finishing.score.toFixed(2)+'/100 field-adjusted finish score, '+e.finishing.lastPlace+' final last-place finishes. ESPN final ranks and verified Sleeper brackets (2016–2025).</p>'+
    '<p class="fine"><strong>Pickups:</strong> '+e.pickups.started+' of '+e.pickups.distinct+' distinct season-player pickups had a documented later start ('+e.pickups.percent.toFixed(1)+'%). Sleeper records 2020–2026; 2026 partial. Not a waiver skill grade.</p>'+
    '<p class="fine"><strong>FAAB claims:</strong> '+e.faab.completedClaims+' successful waiver claims ('+e.faab.paidWins+' paid, '+e.faab.zeroDollarWins+' won for $0), '+e.faab.failedClaims+' failed claims, $'+e.faab.winningSpend+' provider-observed winning spend. '+e.faab.period+'. Failed attempts are not spending; successful $0 waiver claims are not free-agent adds. '+e.faab.sourceOnlyClaims+' winning provider claims were absent from the earlier archived transaction extract and remain separately identified. Not a waiver-skill grade.</p>'+
-   '<details class="report-faab-history"><summary>View provider FAAB by season</summary><ul>'+e.faab.years.map(y=>'<li><strong>'+y.year+(y.year===2026?' (through W7)':'')+'</strong><span>$'+y.winningSpend+' winning spend · '+y.paidWins+' paid · '+y.zeroDollarWins+' $0 wins · '+y.failedClaims+' failed claims</span></li>').join('')+'</ul></details>'+
+   '<details class="report-faab-history"><summary>View provider FAAB by season</summary><ul>'+e.faab.years.map(y=>'<li><strong>'+y.year+(' (through W'+waiverReceipts.coverage.find(c=>c.year===y.year).throughWeek+')')+'</strong><span>$'+y.winningSpend+' winning spend · '+y.paidWins+' paid · '+y.zeroDollarWins+' $0 wins · '+y.failedClaims+' failed claims</span></li>').join('')+'</ul></details>'+
    '<details class="report-pickup-history"><summary>View pickup usage by season</summary><ul>'+e.pickups.years.map(y=>'<li><strong>'+y.year+(y.year===2026?' (partial)':'')+'</strong><span>'+y.laterStarted+' of '+y.distinct+' later started · '+y.repeats+' repeat adds</span></li>').join('')+'</ul></details>'+
    '<p class="fine"><strong>Historical lineups, 2020–2025:</strong> '+e.historicalLineup.comparableWeeks+' of '+e.historicalLineup.observedWeeks+' archived team-weeks meet the research model ('+e.historicalLineup.excludedWeeks+' excluded). Mean hindsight accuracy '+e.historicalLineup.averageHindsightAccuracy.toFixed(1)+'%, average '+e.historicalLineup.averageHindsightGap.toFixed(2)+' points below the postgame optimum. This is not pre-kickoff decision skill.</p>'+
    '<details class="report-lineup-history"><summary>View historical lineup coverage by season</summary><ul>'+e.historicalLineup.seasons.map(y=>'<li><strong>'+y.year+'</strong><span>'+y.comparableWeeks+'/'+y.observedWeeks+' comparable · '+(y.averageHindsightAccuracy===null?'Not comparable':y.averageHindsightAccuracy.toFixed(1)+'% hindsight')+(y.excludedWeeks?' · source exclusions: '+y.excludedReasons.map(r=>'W'+r.week+' '+esc(r.reason)).join('; '):'')+'</span></li>').join('')+'</ul><p class="fine">Excluded weeks are not failures or zero scores. A manager may deliberately bench a player to protect a narrow lead from negative points; the motive for any particular week is unverified. Historical eligibility and lock-time availability remain incomplete.</p></details>'+
@@ -196,7 +193,6 @@ try {
  // Load original provider receipts only when the selected pickup set is opened.
  // A completed free-agent add costs $0; a successful $0 waiver is a separate route.
  // Invalid/missing provider receipts remain N/A rather than being assumed free.
- const receiptCache=new Map();
  async function verifyPickupCost(node){
   const year=Number(node.dataset.pickupYear),week=Number(node.dataset.pickupWeek);
   const id=node.dataset.pickupTransaction,player=node.dataset.pickupPlayer;
@@ -205,15 +201,8 @@ try {
      !Number.isInteger(week)||week<1||week>18||!/^\d+$/.test(id)){
    node.textContent='Cost: N/A (invalid receipt reference)';return;
   }
-  const file='../data-integrity/provider-recovered-transactions-'+year+'-week'+week+'.json';
   try{
-   if(!receiptCache.has(file)){
-    receiptCache.set(file,fetch(file).then(r=>{
-     if(!r.ok)throw Error('Source not available');
-     return r.json();
-    }));
-   }
-   const source=await receiptCache.get(file);
+   const source=await loadTransactionReceiptEvidence(year,week);
    const hits=(source.transactions??[]).filter(t=>
     String(t.transactionId)===id&&t.status==='complete'&&t.type===requestedType&&
     (t.added??[]).some(p=>p.name===player));

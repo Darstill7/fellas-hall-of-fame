@@ -14,16 +14,8 @@
  }
  root.dataset.encyclopediaUpdated='loading';
  try{
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),10000);
-  let wr,tr;
-  try{
-   [wr,tr]=await Promise.all(['waiver_award_candidates.json','v9_trade_engine.json'].map(async name=>{
-    const r=await fetch('../../data/'+name,{cache:'no-cache',signal:controller.signal});
-    if(!r.ok)throw Error(name+' HTTP '+r.status);
-    return r.json();
-   }));
-  }finally{clearTimeout(timeout)}
+  const {loadLeagueData}=await import('./league-data.mjs');
+  let timeout;let wr,tr;try{[wr,tr]=await Promise.race([Promise.all([loadLeagueData('waiverAwardEvidence'),loadLeagueData('legacyTradeResearch')]),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Evidence loading timed out')),10000)})]);}finally{clearTimeout(timeout)}
   const w=wr.managers?.[manager]?.[0];
   const t=tr.sides?.filter(x=>x.manager===manager&&x.direct_edge>0).sort((a,b)=>b.direct_edge-a.direct_edge)[0];
   if(!w||!t)throw Error('No qualifying source row');
@@ -85,9 +77,8 @@
  panel.append(kicker,title,detail,link);
  wrap.append(panel);
  try{
-  const response=await fetch('../../data/greatest_worst_trades_research_v1.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Trade legacy feed unavailable');
-  const data=await response.json();
+  const {loadLeagueData}=await import('./league-data.mjs');
+  const data=await loadLeagueData('tradeRankingResearch');
   if(data.schema!=='fellas-greatest-worst-trades-research-v1'||data.rankedObservedPARAdvantage?.length!==10)throw Error('Unexpected research schema');
   const entries=data.rankedObservedPARAdvantage.filter(row=>row.betterReturn?.manager===name||row.lowerReturn?.manager===name);
   if(entries.length){

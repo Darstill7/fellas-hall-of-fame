@@ -1,7 +1,7 @@
+import {loadLeagueData} from './league-data.mjs';
 // Verified Sleeper postseason placements, sourced from user screenshots and source match receipts.
 // Championship results and Toilet Bowl outcomes are different competitions.
 // "Shitter of the Year" = last-place loser of the King (Last Place) / Toilet Bowl final.
-const source='../data/sleeper_postseason_placement_receipts_2020_2025.json';
 const make=(type,text,className)=>{
  const el=document.createElement(type);
  if(text!==undefined&&text!==null)el.textContent=text;
@@ -94,9 +94,7 @@ async function mount(){
  if(!seasonRoot&&!historyRoot)return;
  addCSS();
  try{
-  const response=await fetch(source);
-  if(!response.ok)throw Error('Postseason source is unavailable');
-  const data=await response.json();
+  const data=await loadLeagueData('placementReceipts');
   if(!Array.isArray(data.seasons))throw Error('Invalid placement source');
   if(seasonRoot){
    const s=data.seasons.find(x=>String(x.year)===seasonYear);

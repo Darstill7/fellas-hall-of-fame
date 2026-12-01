@@ -1,3 +1,5 @@
+import {loadLeagueData} from './league-data.mjs';
+import {championshipEvidence} from './championship-evidence.mjs';
 // One evidence-backed title exhibit per championship-winning Fellas manager.
 // All champion identities and seasons are resolved against the canonical season guide.
 export async function mountManagerChampionshipStories(){
@@ -7,13 +9,11 @@ export async function mountManagerChampionshipStories(){
  const selected=heading.textContent.trim(),canonical=selected==='Tom'?'Thommy':selected;
  try{
   const paths=[
-   'championship_season_stories_2016_2025_v1.json','season_guide.json',
-   'season_weekly_matchups_2016_2026_v1.json',
-   'verified_espn_playoff_brackets_2016_2019.json','verified_sleeper_playoff_brackets_2020_2025.json'
+   'championshipStories','seasonGuide',
+   'matchups','playoffBrackets',
+   'espnBrackets','sleeperBrackets'
   ];
-  const responses=await Promise.all(paths.map(file=>fetch('../../data/'+file,{cache:'no-store'})));
-  if(responses.some(response=>!response.ok))throw Error('Canonical championship evidence unavailable');
-  const [archive,guide,ledger,espn,sleeper]=await Promise.all(responses.map(response=>response.json()));
+  const [archive,guide,ledger,playoffs,espn,sleeper]=await Promise.all(paths.map(loadLeagueData));
   const brackets=[...espn.seasons,...sleeper.seasons];
   if(!Array.isArray(archive.seasons)||archive.seasons.length!==10)throw Error('Championship archive incomplete');
   const titles=archive.seasons.filter(story=>guide[story.year]?.champion===canonical).sort((a,b)=>b.year-a.year);
@@ -60,13 +60,10 @@ export async function mountManagerChampionshipStories(){
    const storyTitle=make('strong',null,story.title);
    const summary=make('small',null,story.dek);
    const bracket=brackets.find(b=>b.year===story.year);
-   const games=ledger.bySeason?.[String(story.year)]?.games||[];
+   const evidence=championshipEvidence(story.year,guide,ledger,playoffs);
    const runner=bracket?.runnerUp||bracket?.finalists?.find(name=>name!==canonical);
-   const final=games.filter(game=>game.stage!=='regular'&&(game.home===canonical||game.away===canonical)).at(-1);
-   if(!bracket||bracket.champion!==canonical||!final||
-      ![final.home,final.away].includes(runner)||
-      final.winner!==(final.home===canonical?'HOME':'AWAY'))
-    throw Error('Championship score evidence disagreement for '+story.year);
+   const final=evidence.final;
+   if(bracket?.champion!==canonical||evidence.runner!==runner)throw Error('Championship evidence disagreement '+story.year);
    const mine=final.home===canonical?final.homeScore:final.awayScore;
    const theirs=final.home===canonical?final.awayScore:final.homeScore;
    const format=n=>Number(n).toFixed(2);

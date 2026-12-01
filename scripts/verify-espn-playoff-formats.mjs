@@ -156,11 +156,14 @@ for(const [pageName,html] of [
  ['Annual Awards Show',annualAwardsShow],
  ['ESPN Origins',espnOriginsPage]
 ]){
- check(html.includes('espn_shitter_of_the_year_2016_2019.json')&&
+ const hub=fs.readFileSync('assets/league-data.mjs','utf8');
+ const bound=html.includes("loadLeagueData('espnPunishmentAwards')")&&hub.includes("espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json'");
+ check(bound&&
   html.includes('Shitter of the Year'),
   pageName+' must read and label the verified ESPN punishment dataset');
 }
-check(historicalAwardsPage.includes('The Basement · regular season')&&
+const awardCardsSource=fs.readFileSync('assets/statistical-award-cards.mjs','utf8');
+check(historicalAwardsPage.includes('awardCards(s)')&&awardCardsSource.includes("add('The Basement · regular season','lowestWeek'")&&
  historicalAwardsPage.includes('final consolation'),
  'Historical Awards must keep regular-season Basement separate from postseason punishment');
 check(annualAwardsShow.includes('data-shitter-award')&&

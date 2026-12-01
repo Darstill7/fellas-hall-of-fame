@@ -8,7 +8,11 @@ import vm from 'node:vm';
 const source=fs.readFileSync('assets/manager-lineup-research-page.mjs','utf8');
 const importLine="import {validateLineupCoverage} from './lineup-history-coverage.mjs';";
 assert.ok(source.includes(importLine),'Historical lineup source validator must remain imported');
-const code=source.replace(importLine,''); // vm script harness; coverage module has separate receipt tests
+const loaderImport="import {loadLeagueData,loadWeeklyRosterEvidence} from './league-data.mjs';";
+assert.ok(source.includes(loaderImport),'Shared evidence loader must remain imported');
+const code=source.replace(importLine,'').replace(loaderImport,'');
+const loaderSource=fs.readFileSync('assets/league-data.mjs','utf8');
+assert.ok(loaderSource.includes('export function loadWeeklyRosterEvidence(year,week)'));
 
 const completedWeek=JSON.parse(fs.readFileSync('data/keeper_2026_website_research_v1.json','utf8')).throughWeek;
 assert.ok(Number.isInteger(completedWeek)&&completedWeek>=8&&completedWeek<=14);
@@ -55,7 +59,12 @@ async function runQuery(query){
   return {ok:true,status:200,json:async()=>data};
  }
  const requested=new URL('https://fellas.invalid/analytics/manager-lineup-research.html'+query);
- const context={document,fetch:fetchMock,location:{search:requested.search},
+ // Execute the real shared loader in an isolated module instance per query.
+// Its fetch is routed to the same file-backed harness, retaining validation and caching.
+const loaderCode=loaderSource.replace(/^import .*;$/gm,'').replace(/export (async )?function /g,(_,a)=>(a??'')+'function ').replaceAll('import.meta.url','"https://fellas.invalid/assets/league-data.mjs"');
+const loaderContext={fetch:url=>fetchMock(new URL(url).pathname.slice(1)),URL,Map,Set,Promise,Object,Array,Number,Error,JSON};
+vm.runInNewContext(loaderCode+'\n;globalThis.api={loadLeagueData,loadWeeklyRosterEvidence};',loaderContext);
+const context={document,fetch:fetchMock,...loaderContext.api,location:{search:requested.search},
    URLSearchParams,Date,Number,Map,Set,Array,String,Math,console:{error(e){throw e;}}};
  // Capture the actual async page-load promise rather than relying on
  // a fixed count of event-loop turns (which can make CI flaky).

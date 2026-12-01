@@ -7,6 +7,8 @@ const recent=read('data/espn_2019_draft_activity_verified.json');
 const identity=read('data/espn_draft_player_identity_2016_2019.json');
 const board=read('data/espn_draft_boards_named_2016_2019.json');
 const errors=[];const check=(ok,msg)=>{if(!ok)errors.push(msg)};
+const {isDeepStrictEqual}=await import('node:util');
+check(isDeepStrictEqual(read('data/fellas-central-espn-draft-board-v1.json'),board),'Central ESPN draft projection must preserve original names, IDs, order and corrections');
 const expected={2016:128,2017:160,2018:160,2019:150};
 const all=[],known=new Set(),unresolved=new Set();
 for(const [yearText,n] of Object.entries(expected)){
@@ -68,7 +70,7 @@ check(positionRounds.every((positions,i)=>positions.every(p=>p===['QB','RB','RB'
  '2018 position-grouped ESPN import evidence changed; re-evaluate draft-order confidence');
 const website=fs.readFileSync('seasons/espn-draft-history.html','utf8');
 const archive=fs.readFileSync('seasons/espn-origins.html','utf8');
-check(website.includes('espn_draft_boards_named_2016_2019.json')&&
+check(website.includes("loadLeagueData('espnDraftBoards')")&&website.includes('league-data.mjs')&&
  website.includes("offline?'—':String(item.overall)")&&website.includes("item.player||'Name not verified'"),
  'Draft browser must use canonical names, and never show false 2018 pick numbers');
 check(archive.includes('espn-draft-history.html'),'ESPN Origins must link to complete searchable draft history');
@@ -88,7 +90,7 @@ for(const slug of activeLegacyManagers){
 
 const careerView=fs.readFileSync('assets/manager-draft-trade-career-page.mjs','utf8');
 const seasonView=fs.readFileSync('assets/manager-season-evidence.mjs','utf8');
-check(careerView.includes("loadLeagueData('espnDraftBoards')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("espnDraftBoards:'espn_draft_boards_named_2016_2019.json'")&&
+check(careerView.includes("loadLeagueData('espnDraftBoards')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("espnDraftBoards:'fellas-central-espn-draft-board-v1.json'")&&
  careerView.includes("year===2018")&&careerView.includes('original round and overall pick order not verified')&&
  careerView.includes("season.platform==='Sleeper'")&&
  careerView.includes("Original pick: Glenn Gronkowski; manually replaced after the draft with Rob Gronkowski"),

@@ -59,6 +59,8 @@ jobs:
           CANDIDATE="data-integrity/sleeper-sync-candidates/2026-week${REVIEWED_WEEK}.json"
           mkdir -p data-integrity/sleeper-sync-candidates
           git show "$SOURCE_COMMIT:${CANDIDATE}" > "$CANDIDATE"
+          EVIDENCE="data-integrity/sleeper-sync-candidates/2026-domain-evidence-week${REVIEWED_WEEK}.json"
+          git show "$SOURCE_COMMIT:${EVIDENCE}" > "$EVIDENCE"
           node -e "const fs=require('fs');const x=JSON.parse(fs.readFileSync(process.argv[1]));if(x.source!=='Sleeper public API'||x.games?.some(g=>g.source!=='sleeper_api_staged_week_'+x.week)||x.year!==2026||x.week!==Number(process.argv[2])||x.status!=='REVIEW_REQUIRED'||x.matchupCount!==5||x.games?.length!==5)process.exit(1)" "$CANDIDATE" "$REVIEWED_WEEK"
           echo "CANDIDATE=$CANDIDATE" >> "$GITHUB_ENV"
           echo "REVIEWED_WEEK=$REVIEWED_WEEK" >> "$GITHUB_ENV"
@@ -96,6 +98,12 @@ jobs:
             Weekly matchup approval never automatically certifies record claims.
           add-paths: |
             data/*.json
+            data-integrity/sleeper-sync-candidates/2026-domain-evidence-week*.json
+            data-integrity/faab-provider-receipts-2026.json
+            data-integrity/faab-manager-spend-research-v1.json
+            data-integrity/keeper-2026-transaction-source-v1.json
+            data-integrity/trade-grading-v2/2026-week10-11-baseline-extension.json
+            assets/fellas-trade-museum-data.js
             index.html
             analytics/*.html
             seasons/*.html

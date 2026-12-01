@@ -1,0 +1,34 @@
+name: Runtime data dependency inventory
+on:
+  pull_request:
+    paths:
+      - '**/*.html'
+      - '**/*.js'
+      - '**/*.mjs'
+      - 'data/fellas-central-career-v1.json'
+      - 'data/fellas-central-season-guide-v1.json'
+      - 'data/fellas-central-playoffs-v1.json'
+      - '.github/workflows/runtime-data-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify central Legacy evidence and consumers
+        run: node scripts/test-legacy-central-evidence.mjs
+      - name: Generate read-only runtime inventory
+        run: |
+          node --check scripts/inventory-runtime-data.mjs
+          node scripts/inventory-runtime-data.mjs > "$RUNNER_TEMP/runtime-inventory.json"
+          node --input-type=module -e 'import fs from "node:fs"; const x=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/runtime-inventory.json")); if(!x.scanned||!Object.keys(x.registeredSources).length||!x.items.length)throw Error("Empty inventory"); console.log(JSON.stringify({scanned:x.scanned,filesWithCandidates:x.filesWithCandidates,counts:x.counts,registeredSources:Object.keys(x.registeredSources).length},null,2)); for(const item of x.items){const hits=item.hits.filter(h=>["registered-file-reference","unclassified-json-reference","unknown-hub-key","provider-reference-review","embedded-json-review","embedded-js-data-review","dynamic-access-review"].includes(h.kind)); if(hits.length)console.log(item.file+" "+JSON.stringify([...new Set(hits.map(h=>h.kind+": "+h.value))]));}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-dependency-inventory
+          path: ${{ runner.temp }}/runtime-inventory.json
+          if-no-files-found: error

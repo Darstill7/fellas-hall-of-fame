@@ -1,3 +1,6 @@
+import {buildScheduleIntelligence} from './schedule-intelligence.mjs';
+import {deriveRatingLuck} from './rating-luck-from-matchups.mjs';
+import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
@@ -20,7 +23,18 @@ const sources=Object.freeze({
  sleeperPlacements:'fellas_final_placements_2020_2025.json',
  placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json',
  scheduleLuck:'fellas-central-fortune-v1.json',
+ brutalRecords:'fellas-central-brutal-v1.json',
+ heartbreakRecords:'fellas-central-heartbreak-v1.json',
+ highestMatchups:'fellas-central-highest-matchups-v1.json',
+ lowestMatchups:'fellas-central-lowest-matchups-v1.json',
+ careerDetail:'fellas-central-career-v1.json',
+ postseasonRecords:'postseason_records_verified_v1.json',
+ postseasonMomentReceipts:'postseason_winners_bracket_record_receipts_2016_2025_v1.json',
+ luckPerformance:'fellas-central-luck-performance-v1.json',
+ // ratingLuckEvidence is derived from canonical matchups and career, not a separate file.
  championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
+ championshipTradeImpact:'championship_trade_impact_receipts_2020_2025_v1.json',
+ expandedTradeRevenge:'expanded_playoff_trade_revenge_2020_2025_v1.json',
  tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
  currentRosters:'current-rosters-v1.json',
  draftBoard2026:'fellas_2026_sleeper_draft_board_verified_v1.json',
@@ -29,26 +43,107 @@ const sources=Object.freeze({
  keeperResearch2026:'keeper_2026_website_research_v1.json',
  managerDraftTradeEvidence:'manager_draft_trade_profile_evidence_v1.json',
  legacyTradeResearch:'v9_trade_engine.json',
- espnDraftBoards:'espn_draft_boards_named_2016_2019.json',
- keeperTracker:'keeper_tracker_2026_v1.json',
+ espnDraftBoards:'fellas-central-espn-draft-board-v1.json',
+ // Historical source archives and existing derived research; not new canonical facts.
+ espnHistory:'espn_history_2016_2019.json',
+ espnFranchiseProvenance:'espn_franchise_roster_provenance_2016_2019.json',
+ espnRecoveredDraft2016:'espn_2016_draft_recovered_v1.json',
+ espnRosterSnapshot2016:'espn_2016_roster_snapshot_v1.json',
+ espnRecoveredDraft2017:'espn_2017_draft_recovered_v1.json',
+ espnRosterSnapshot2017:'espn_2017_roster_snapshot_v1.json',
+ espnRecoveredDraft2018:'espn_2018_draft_recovered_v1.json',
+ espnRosterSnapshot2018:'espn_2018_roster_snapshot_v1.json',
+ espnRecoveredDraft2019:'espn_2019_draft_recovered_v1.json',
+ espnRosterSnapshot2019:'espn_2019_roster_snapshot_v1.json',
+ espnRecordArchive:'espn_record_book_2016_2019.json',
+ foundingCareerArchive:'founding_four_career_2016_2025.json',
+ espnEarlyActivity:'espn_2016_2018_drafts_activity_verified.json',
+ espn2019Activity:'espn_2019_draft_activity_verified.json',
+ historicalScheduleSwap:'all_time_schedule_matrix_v2.json',
+ draftReceipts:'fellas-central-draft-receipts-v1.json',
+ waiverReceipts:'fellas-central-waiver-receipts-v1.json',
+ keeperTracker:'fellas-central-keeper-tracker-v1.json',
+ keeperSelections:'fellas-central-keeper-selections-v1.json',
  keeperOwnership:'keeper_ownership_snapshot_2026_v1.json',
  keeperRules:'keeper_rules_commissioner_confirmed_2026_v1.json',
  draftIntelligence:'draft_intelligence_research_2025_2026w8_v1.json',
  draftKeeperValue:'draft_keeper_value_pilot_2025_2026w8_v1.json',
  seasonEndings:'manager_verified_season_endings_v1.json',
+ acquisitionSeasons:'fellas-central-manager-acquisition-seasons-v1.json',
+ acquisitionReceipts:'fellas-central-acquisition-receipts-v1.json',
+ statisticalAwards:'fellas-central-statistical-awards-v1.json',
+ archivedAnnualAwards:'fellas_awards_by_season.json',
+ espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json',
+ championshipStories:'championship_season_stories_2016_2025_v1.json',
+ championshipBoxscores:'championship_player_boxscores_2020_2025_v1.json',
  tradeCoverage:'war_2025_coverage_gates.json',
  tradeLineage:'trade_lineage_v2.json',
+ // Archived experimental PAR preview; not a certified grade or database fact.
+ tradePARPreview:'trade_par_preview.json',
  legacyEditorial:'manager_legacy_resumes.json',
  managerBiographies:'manager_biographies_awards.json',
+ managerDefiningMoments:'manager_defining_moments_verified_v1.json',
+ // Archived observational pickup summary, not a decision grade.
+ managerDistinctAcquisitions:'manager_acquisition_distinct_v1.json',
  waiverAwardEvidence:'waiver_award_candidates.json',
+ lineupHistory:'lineup_hindsight_coverage_2020_2025.json',
+ startSitResearch:'../data-integrity/sleeper-start-sit-ui-benchmarks-2026-week8.json',
+ tradeRankingResearch:'greatest_worst_trades_research_v1.json',
+ franchisePlayerLegends:'franchise_player_legends.json',
+ franchiseMountRushmore:'franchise_mount_rushmore.json',
+ warResearchLeaderboard:'fellas_war_leaderboard_compact.json',
+ // Research-only WAR pilot evidence; not certified causal wins or player grades.
+ warLineupOptimizer2025:'war_2025_lineup_optimizer_pilot.json',
+ warMatchupCounterfactual2025:'war_2025_matchup_counterfactual_pilot.json',
+ warStarterBenchmark2025:'war_2025_starter_benchmark_audit.json',
+ warManagerSummary:'fellas_war_manager_summary_v1.json',
+ warBenchWeek1:'war_2025_w1_roster_replacement.json',
+ warBenchWeek7:'war_2025_w7_roster_replacement.json',
+ franchiseEnrichmentArchive:'manager_franchise_enrichment_v1.json',
+ archivedTrophyCases:'manager_historical_trophy_cases_v1.json',
  frontOffice:'front-office/managers.json'
 });
 const pending=new Map();
+// Scoped original evidence families, not certified decision grades.
+// Keep the provider's exceptional 2025 snapshot naming inside the shared loader.
+function loadArchivedEvidence(key,file,validate){
+ if(pending.has(key))return pending.get(key);
+ const request=fetch(new URL('../'+file,import.meta.url),{cache:'no-store'}).then(r=>{
+  if(!r.ok)throw Error('Archived evidence unavailable: '+key+' ('+r.status+')');
+  return r.json();
+ }).then(doc=>{if(!validate(doc))throw Error('Invalid archived evidence: '+key);return doc;}).catch(e=>{pending.delete(key);throw e;});
+ pending.set(key,request);return request;
+}
+export function loadWeeklyRosterEvidence(year,week){
+ if(!Number.isInteger(year)||year<2020||year>2026||!Number.isInteger(week)||week<1||week>(year<=2021?13:14))return Promise.reject(Error('Invalid regular-season roster evidence scope'));
+ const name=year===2025&&(week===1||week===7)?'war_rosters_2025_week'+week+'.json':'sleeper_roster_snapshots_'+year+'_week'+week+'.json';
+ return loadArchivedEvidence('weeklyRoster:'+year+':'+week,'data/'+name,doc=>{
+  const rows=Array.isArray(doc)?doc:doc?.rosters;
+  return Array.isArray(rows)&&rows.length===10&&rows.every(r=>Array.isArray(r.starters)&&Array.isArray(r.bench));
+ });
+}
+export function loadTransactionReceiptEvidence(year,week){
+ if(!Number.isInteger(year)||year<2020||year>2026||!Number.isInteger(week)||week<1||week>18)return Promise.reject(Error('Invalid transaction receipt scope'));
+ return loadArchivedEvidence('transactionReceipt:'+year+':'+week,'data-integrity/provider-recovered-transactions-'+year+'-week'+week+'.json',doc=>Array.isArray(doc?.transactions));
+}
+
 export function loadLeagueData(key){
+ if(key==='biographyEvidence'){
+  if(!pending.has(key))pending.set(key,Promise.all(['careerCore','seasonGuide','playoffBrackets','managerBiographies'].map(loadLeagueData)).then(args=>buildBiographyEvidence(...args)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
+ if(key==='scheduleIntelligence'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('matchups'),loadLeagueData('seasonGuide')]).then(([ledger,guide])=>buildScheduleIntelligence(ledger,guide)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
+ if(key==='ratingLuckEvidence'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('matchups'),loadLeagueData('careerCore')]).then(([ledger,career])=>deriveRatingLuck(ledger,career)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
@@ -61,6 +156,7 @@ export function loadLeagueData(key){
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
   if(key==='careerCore'){if(data.schema!=='fellas-central-career-v1'||!data.core?.managers)throw Error('Invalid central career projection');return {...data.core,regularSeasonGames:data.regularSeasonGames};}
+  if(key==='tradePARPreview'&&!Array.isArray(data.records))throw Error('Invalid archived trade PAR preview');
   if(key==='matchups'&&(data.schema!=='fellas-central-matchups-v1'||!Array.isArray(data.games)||new Set(data.games.map(g=>g.id)).size!==data.games.length))throw Error('Invalid central matchups');
   return data;
  }).catch(e=>{pending.delete(key);throw e});

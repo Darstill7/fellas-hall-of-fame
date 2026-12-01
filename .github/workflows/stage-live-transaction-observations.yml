@@ -1,0 +1,44 @@
+name: Stage independent Sleeper transaction observations
+on:
+  schedule:
+    # Daily refresh: includes 8 AM Eastern in both daylight and standard time
+    - cron: '0 12,13 * * *'
+    # Wednesday refresh includes 1:20 PM Eastern in both daylight and standard time
+    - cron: '20 17,18 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: fellas-live-transaction-observations
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      # Both UTC offsets are intentionally collected; idempotent receipts prevent duplicate spending.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve previous review observations
+        run: |
+          if git ls-remote --exit-code --heads origin automation/sleeper-live-transactions >/dev/null; then
+            git fetch origin automation/sleeper-live-transactions
+            git checkout FETCH_HEAD -- data-integrity/live-transaction-observations
+          fi
+      - name: Validate and collect terminal transaction receipts
+        run: |
+          node scripts/test-live-transaction-observation.mjs
+          node scripts/stage-live-transaction-observations.mjs
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/sleeper-live-transactions
+          delete-branch: false
+          commit-message: 'Stage independent Sleeper transaction observations'
+          title: 'Review independent Sleeper transactions and waiver receipts'
+          body: |
+            Review-only provider observations. No scores, standings, canonical receipts or public projections are modified.
+            Terminal receipts must reconcile by transaction ID before approved publication.
+          add-paths: data-integrity/live-transaction-observations/*.json

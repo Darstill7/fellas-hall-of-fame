@@ -36,19 +36,44 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/verify-locked-trade-receipts.mjs
+      - run: node scripts/verify-faab-provider-receipts.mjs
       - run: node platform/build-fellas-facts.mjs --check
       - run: node platform/build-fellas-central-db.mjs
+      - run: node scripts/verify-domain-coverage.mjs
       - run: node platform/export-fellas-trade-museum.mjs --check
       - run: node platform/export-fellas-matchups.mjs --check
       - run: node platform/export-fellas-career.mjs --check
       - run: node platform/export-fellas-season-guide.mjs --check
+      - run: node platform/export-fellas-statistical-awards.mjs --check
+      - run: node scripts/test-biography-evidence.mjs
+      - run: node scripts/test-historical-analytics.mjs
+      - run: node scripts/test-weekly-domain-evidence.mjs
+      - run: node scripts/test-live-transaction-observation.mjs
+      - run: node --check scripts/stage-live-transaction-observations.mjs
+      - run: node --check scripts/prepare-weekly-domain-evidence.mjs
+      - run: node scripts/test-real-weekly-evidence-replay.mjs
       - run: node platform/export-fellas-playoffs.mjs --check
       - run: node platform/export-fellas-matchup-extremes.mjs --check
       - run: node platform/export-fellas-all-play.mjs --check
       - run: node platform/export-fellas-heartbreak.mjs --check
       - run: node platform/export-fellas-brutal.mjs --check
+      - name: Verify every published historical receipt projection
+        run: node platform/export-fellas-historical-receipts.mjs --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central-historical-receipt-projections
+          path: |
+            data/fellas-central-espn-draft-board-v1.json
+            data/fellas-central-draft-receipts-v1.json
+            data/fellas-central-waiver-receipts-v1.json
+            data/fellas-central-keeper-selections-v1.json
+            data/fellas-central-keeper-tracker-v1.json
+            data/fellas-central-acquisition-receipts-v1.json
+            data/fellas-central-manager-acquisition-seasons-v1.json
+          if-no-files-found: error
       - run: node scripts/test-manager-identity.mjs
       - run: node scripts/test-central-p0-integration.mjs
+      - run: node scripts/rebuild-central-weekly-projections.mjs --check
       - run: node scripts/test-central-weekly-rebuild.mjs
       - run: node scripts/test-central-records-archive.mjs
       - run: node scripts/test-primary-record-book.mjs

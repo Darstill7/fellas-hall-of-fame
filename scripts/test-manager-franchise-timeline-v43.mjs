@@ -25,3 +25,13 @@ assert.throws(()=>buildFranchiseTimeline(core,bad,endings,'Stilly'));checks++;
 const duplicate=structuredClone(endings);duplicate.managers.Stilly.push(duplicate.managers.Stilly[0]);assert.throws(()=>buildFranchiseTimeline(core,guide,duplicate,'Stilly'));checks++;
 const wrongChampion=structuredClone(guide);wrongChampion['2023'].champion='Mitch';assert.throws(()=>buildFranchiseTimeline(core,wrongChampion,endings,'Stilly'));checks++;
 console.log('TIMELINE ACTUAL ARCHIVE '+JSON.stringify({checks,results,failures}));assert.equal(failures.length,0,JSON.stringify(failures));
+
+const futureCore={managers:{Fixture:{games:1,w:1,l:0,t:0,annual:{2027:{games:1,w:1,l:0,t:0}}}}};
+const futureGuide={2027:{champion:null,standings:[{name:'Fixture',games:1,w:1,l:0,t:0,pf:100,pa:90}]}};
+const futureEndings={managers:{Fixture:[{year:2027,finalRank:1}]}};
+assert.equal(buildFranchiseTimeline(futureCore,futureGuide,futureEndings,'Fixture')[0].active,true);
+assert.equal(buildFranchiseTimeline(futureCore,futureGuide,futureEndings,'Fixture')[0].finish,null);
+futureGuide[2027].champion='Fixture';
+assert.equal(buildFranchiseTimeline(futureCore,futureGuide,futureEndings,'Fixture')[0].finish,1);
+assert.equal(buildFranchiseTimeline(futureCore,futureGuide,futureEndings,'Fixture')[0].active,false);
+console.log('PASS: future season and completed championship transition');

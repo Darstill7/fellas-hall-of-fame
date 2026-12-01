@@ -1,5 +1,5 @@
 // Interactive all-play comparison; single verified dataset, no hard-coded manager ratings.
-const source='../data/fellas-central-luck-performance-v1.json';
+import {loadLeagueData} from './league-data.mjs';
 const svgNS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('luck-plot'),scope=document.getElementById('scope');
 const includeShort=document.getElementById('include-short'),managerChoice=document.getElementById('manager-choice'),status=document.getElementById('chart-status');
@@ -26,7 +26,7 @@ function showSelected(name){
  const r=visible.find(x=>x.manager===name);
  detail.replaceChildren();
  if(!r)return;
- const title=dom('h3',null,display(name)+(r.kind==='provisional'?' · 2026 provisional':''));
+ const title=dom('h3',null,display(name)+(r.kind==='provisional'?' · '+archive.currentYear+' provisional':''));
  const line=dom('p','muted',r.scoring.toFixed(1)+'% scoring strength · '+fmt(r.luck)+' actual wins vs expectation · '+fmt(r.per14)+' per 14 weeks.');
  const info=dom('p','note',r.actual+' actual win credits against '+r.expected.toFixed(2)+' expected in '+r.weeks+' fully paired weeks'+(r.kind==='career'?' across '+r.seasons+' completed seasons.':'.'));
  const a=dom('a','detail-action','Explore '+display(name)+'’s profile →');a.href=managerHref(name);
@@ -97,14 +97,18 @@ function draw(){
   for(const value of [m.kind==='career'?m.seasons+' / '+m.weeks:'1 / '+m.weeks,m.scoring.toFixed(1)+'%',fmt(m.luck),fmt(m.per14)])tr.append(dom('td',null,value));
   tbody.append(tr);
  }
- status.textContent=visible.length+' verified managers · '+(scope.value==='career'?'Completed seasons 2016–2025':scope.value==='2026'?'2026 provisional through approved Week '+archive.currentThroughWeek:'Season '+scope.value)+'. Click a dot or a manager name for details.';
+ status.textContent=visible.length+' verified managers · '+(scope.value==='career'?'Completed seasons through '+archive.completedThrough:scope.value===String(archive.currentYear)?archive.currentYear+' provisional through approved Week '+archive.currentThroughWeek:'Season '+scope.value)+'. Click a dot or a manager name for details.';
  showSelected(selected);
 }
 async function start(){
  try{
-  const response=await fetch(source,{cache:'no-store'});if(!response.ok)throw Error('Cannot load verified dataset');
-  archive=await response.json();
+  archive=await loadLeagueData('luckPerformance');
   if(!Array.isArray(archive.managers)||archive.managers.length<10||archive.schema!=='fellas-luck-performance-profiles-v1')throw Error('Unexpected chart data schema');
+  const years=[...new Set(archive.managers.flatMap(m=>m.seasonHistory.map(s=>s.year)))].sort((a,b)=>b-a);
+  const priorScope=scope.value;scope.replaceChildren();
+  const careerOption=dom('option',null,'Completed career');careerOption.value='career';scope.append(careerOption);
+  for(const year of years){const option=dom('option',null,String(year)+(year===archive.currentYear?' (provisional)':''));option.value=String(year);scope.append(option)}
+  if([...scope.options].some(o=>o.value===priorScope))scope.value=priorScope;
   const query=new URLSearchParams(location.search);
   if(query.get('manager')){const raw=query.get('manager');selected=raw==='Tom'?'Thommy':raw}
   if([...scope.options].some(o=>o.value===query.get('season')))scope.value=query.get('season');
