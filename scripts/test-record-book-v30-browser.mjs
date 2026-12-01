@@ -69,7 +69,11 @@ try{
      await page.getByText('Category index unavailable.',{exact:false}).waitFor({timeout:15000});
      assert(await page.locator('#rb30-search').isDisabled());assert.equal(await page.locator('.rb30-metrics').count(),0);
      assert(await page.locator('#personal-record-entry-link').isVisible());
-     assert(await page.locator('#highest-scoring-matchups').isVisible());
+     const fold=page.locator('details[data-collection="highest-scoring-matchups"]');
+     assert(await fold.locator('summary').isVisible());
+     if(!await fold.evaluate(e=>e.open))await fold.locator('summary').click();
+     await page.locator('#highest-scoring-matchups').waitFor({state:'visible'});
+     assert(await fold.evaluate(e=>e.open));
      results.push({...meta,mode:'unavailable'});
     }catch(e){failures.push({...meta,mode:'unavailable',error:String(e)})}
     await ctx.close();
