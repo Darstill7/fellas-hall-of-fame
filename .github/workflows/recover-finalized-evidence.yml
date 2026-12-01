@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/stage-sleeper-week.mjs'
+      - 'scripts/transaction-window-evidence.mjs'
+      - 'scripts/prepare-recovered-evidence.mjs'
       - '.github/workflows/recover-finalized-evidence.yml'
   workflow_dispatch:
 permissions:
@@ -23,8 +25,23 @@ jobs:
           node --check scripts/stage-sleeper-week.mjs
           node scripts/stage-sleeper-week.mjs --recover-evidence
           git diff --exit-code
+          node scripts/test-weekly-domain-evidence.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: week12-reviewed-source-candidate
           path: data-integrity/sleeper-sync-candidates/2026-domain-evidence-week12.json
+          if-no-files-found: error
+      - name: Reconcile source receipts and regenerate review-only projections
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+        run: |
+          node scripts/prepare-recovered-evidence.mjs 12
+          node scripts/rebuild-central-weekly-projections.mjs
+          node scripts/verify-faab-provider-receipts.mjs
+          git diff --exit-code -- data/unified_record_book_2016_2026.json
+          git diff --binary > /tmp/week12-reviewed.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week12-reconciled-projections
+          path: /tmp/week12-reviewed.patch
           if-no-files-found: error

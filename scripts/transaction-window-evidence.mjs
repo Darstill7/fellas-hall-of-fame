@@ -19,9 +19,9 @@ export function normalizeTransactionWindow({week,transactions,players,rosterName
    const archived=t.status==='complete';
    claims.push({id,week,bid,type:'waiver',status:t.status,rosterIds,playerIds:adds,archived,archiveType:archived?'waiver':null,rosterMatch:archived,playerMatch:archived});
   }
-  if(t.status==='complete'&&['add','waiver'].includes(t.type)&&adds.length){
+  if(t.status==='complete'&&['add','free_agent','waiver'].includes(t.type)&&adds.length){
    assert(rosterIds.length===1&&adds.every(p=>String(t.adds[p])===rosterIds[0]),'Ambiguous acquisition owner '+id);
-   acquisitions.push({id,date,week,type:t.type,teamIds:rosterIds,players:adds.map(describe)});
+   acquisitions.push({id,date,week,type:t.type==='free_agent'?'add':t.type,teamIds:rosterIds,players:adds.map(describe)});
   }
  }
  return {transactionWindow:{week,count:transactions.length,ok:true},completedTransactions:completed,waiverReceipts:claims,acquisitionWeek:{week,tx:acquisitions}};

@@ -9,11 +9,11 @@ const matchups=Array.from(rosterNames.keys(),roster_id=>{
 });
 const games=Array.from({length:5},(_,i)=>({year:2026,week:12,stage:'regular',home:rosterNames.get(i*2+1),away:rosterNames.get(i*2+2),homeScore:90,awayScore:90}));
 const transaction=(id,status,bid,type='waiver')=>({transaction_id:id,status,type,roster_ids:[1],adds:{101:1},drops:{},status_updated:1796000000000,settings:{waiver_bid:bid}});
-const input={league:'1340027406009761792',year:2026,week:12,providerWeek:13,matchups,transactions:[transaction('1001','complete',5),transaction('1002','failed',9),transaction('1003','complete',0),transaction('1004','complete',null,'add')],players,rosterNames,games};
+const input={league:'1340027406009761792',year:2026,week:12,providerWeek:13,matchups,transactions:[transaction('1001','complete',5),transaction('1002','failed',9),transaction('1003','complete',0),transaction('1004','complete',null,'add'),transaction('1006','complete',null,'free_agent')],players,rosterNames,games};
 const d=buildWeeklyEvidence(input);
 assert.equal(d.starterWeek.teams.length,10);assert.equal(d.starterWeek.teams.flatMap(t=>t.players).length,90);
 assert.equal(d.waiverReceipts.length,3);assert.equal(d.waiverReceipts.filter(t=>t.status==='complete').reduce((n,t)=>n+t.bid,0),5);
-assert.equal(d.acquisitionWeek.tx.length,3);assert.equal(d.completedTransactions.length,3);assert(!d.acquisitionWeek.tx.some(t=>t.id==='1002'));
+assert.equal(d.acquisitionWeek.tx.length,4);assert.equal(d.completedTransactions.length,4);assert(!d.acquisitionWeek.tx.some(t=>t.id==='1002'));assert.equal(d.acquisitionWeek.tx.find(t=>t.id==='1006').type,'add');
 assert.throws(()=>buildWeeklyEvidence({...input,providerWeek:12}),/not finalized/);
 assert.throws(()=>buildWeeklyEvidence({...input,transactions:[transaction('1005','failed',null)]}),/Missing explicit waiver bid/);
 assert.throws(()=>buildWeeklyEvidence({...input,matchups:matchups.slice(1)}));
