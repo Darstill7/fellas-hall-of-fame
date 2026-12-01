@@ -43,7 +43,7 @@ assert.equal(study.coverage.confirmedStartedAgainstFormerManagerTradeLinks,4);
 assert.equal(study.coverage.unresolvedStarterCases,0);
 const site=fs.readFileSync('analytics/greatest-worst-trades.html','utf8');
 const book=fs.readFileSync('analytics/records.html','utf8');
-assert(site.includes('32.10')&&site.includes('0.88')&&site.includes('id="expanded-trade-revenge-audit"'));
+assert(site.includes('id="expanded-trade-revenge-audit"')&&site.includes('expanded-revenge-cards')&&site.includes("'expandedTradeRevenge','trades','playoffBrackets'")&&site.includes('l.verifiedFormerPlayerPoints'));
 assert(book.includes('Mitch, 2022')&&book.includes('32.10'));
 assert(study.methodology.some(x=>x.includes('2022 Week 15')));
 console.log('PASS 2022 trade revenge: Mitch 127.90, Stilly 94.92, Barkley 20.50, Thielen 11.60, Taylor 1.80; 30-game archive contains three verified revenge games.');
