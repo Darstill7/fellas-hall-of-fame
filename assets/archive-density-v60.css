@@ -45,3 +45,34 @@
 .records-v60 .record-collection-fold{border-color:#304350!important;box-shadow:none!important}
 @media(max-width:650px){.records-v60 .pathfinder-grid{grid-template-columns:1fr!important}.records-v60 .record-cover .lead{font-size:13px}.trade-v60 .tm-list{grid-template-columns:minmax(0,1fr)!important}}
 @media(min-width:760px){.trade-v60 .tm-controls:not(.tm60-extra-controls){grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)!important}.trade-v60 .tm-controls:not(.tm60-extra-controls)>label:first-child{grid-column:auto}}
+
+/* Batch 5 — compact mobile league and legacy entry points. */
+@media(max-width:700px){
+ body:has(#race-title) main.page>.hero,body:has(#recap-title) main.wrap>.hero{padding:12px 0;margin:8px 0 12px;border:0;background:none;border-radius:0}
+ body:has(#race-title) .hero h1,body:has(#recap-title) .hero h1{font-size:34px;line-height:1.12;margin:4px 0}
+ body:has(#race-title) .metrics{display:flex;flex-wrap:wrap;gap:8px 18px}
+ body:has(#race-title) .metric{background:none;border:0;padding:0;display:flex;gap:5px;align-items:baseline}
+ body:has(#race-title) .command{padding:12px;margin:16px 0}
+ body:has(#race-title) .command h2{font-size:22px}
+ body:has(#race-title) .command summary{min-height:44px}
+ body:has(#race-title) .leaders>.card,body:has(#recap-title) .scores>.score{border:0;border-bottom:1px solid #304350;border-radius:0;background:none;padding:10px 2px}
+ body:has(#recap-title) .cards>.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;background:none;border:0;border-bottom:1px solid #304350;border-radius:0;padding:10px 2px}
+ body:has(#recap-title) .cards>.card strong{margin:0;font-size:18px;text-align:right}
+ body:has(#recap-title) .cards>.card p{grid-column:1/-1}
+ body:has(#recap-title) .links{gap:6px;margin:10px 0}
+ body:has(#rivalry-main) .war h1{font-size:34px!important;line-height:1.1}
+ body:has(#rivalry-main) .war .controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+ body:has(#rivalry-main) .war .controls select{min-width:0;padding:8px 4px;font-size:16px!important}
+ body:has(#rivalry-main) .war-moments .grid3{gap:0}
+ body:has(#rivalry-main) .war-moments .panel{border:0;border-bottom:1px solid #304350;border-radius:0!important;background:none;padding:10px 2px}
+ body:has(#rivalry-main) .war-moments .stat{font-size:24px}
+ body:has(#season-buttons) .season-masthead{padding-block:8px}
+ body:has(#season-buttons) .season-masthead h1{font-size:36px;line-height:1.1}
+ body:has(#season-buttons) .season-select-wrap{margin:10px 0}
+ body:has(#season-buttons) .season-select-wrap select{max-width:100%;min-height:44px}
+ body:has(#season-buttons) .season-year-fold>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#e3bd71}
+ body:has(#championship-trophy-case) main .section>.grid{gap:0;margin:8px 0}
+ body:has(#championship-trophy-case) main .section>.grid>.tile{display:grid;grid-template-columns:26px minmax(0,1fr);min-height:0;padding:12px 4px;gap:3px 9px;border:0;border-bottom:1px solid #304350;border-radius:0;background:none;box-shadow:none}
+ body:has(#championship-trophy-case) main .section>.grid>.tile h3{margin:0;font-size:16px}
+ body:has(#championship-trophy-case) main .section>.grid>.tile p,body:has(#championship-trophy-case) main .section>.grid>.tile .small{grid-column:2;margin:0;padding:0}
+}
