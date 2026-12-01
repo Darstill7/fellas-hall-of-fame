@@ -14,6 +14,11 @@ on:
       - 'scripts/test-trade-grade-candidates.mjs'
       - 'platform/export-trade-grade-preview.mjs'
       - 'assets/trade-grade-preview.mjs'
+      - 'assets/trade-grade-release.mjs'
+      - 'assets/league-data.mjs'
+      - 'analytics/trade-museum.html'
+      - 'platform/export-trade-grade-release.mjs'
+      - 'scripts/test-trade-grade-release.mjs'
       - 'analytics/trade-museum-review.html'
       - 'scripts/test-trade-grade-preview.mjs'
       - 'scripts/test-browser-trade-grade-preview.mjs'
@@ -49,6 +54,8 @@ jobs:
           FELLAS_2021_POSTSEASON: /tmp/fellas-2021-postseason.json
       - run: node platform/export-trade-grade-preview.mjs /tmp/trade-grade-candidates.json /tmp/fellas-trade-grade-preview-v1.json
       - run: node scripts/test-trade-grade-preview.mjs /tmp/fellas-trade-grade-preview-v1.json
+      - run: node platform/export-trade-grade-release.mjs /tmp/fellas-trade-grade-preview-v1.json /tmp/fellas-central-trade-grades-v1.json
+      - run: node scripts/test-trade-grade-release.mjs /tmp/fellas-central-trade-grades-v1.json
       - run: |
           mkdir -p /tmp/trade-preview/data /tmp/trade-preview/analytics /tmp/trade-preview/assets
           cp /tmp/fellas-trade-grade-preview-v1.json /tmp/trade-preview/data/
@@ -70,6 +77,7 @@ jobs:
             /tmp/trade-grade-candidates.json
             /tmp/historical-first-game-dates.json
             /tmp/historical-trade-review-queue.json
+            /tmp/fellas-central-trade-grades-v1.json
             /tmp/fellas-2021-postseason.json
             /tmp/sleeper-2021
           if-no-files-found: error
