@@ -6,5 +6,5 @@
  .fellas-universal-shell .fellas-app-nav{background:#0b1520;padding-top:6px;box-shadow:0 -5px 18px #0002}
  .fellas-universal-shell .fellas-app-nav a{min-height:48px;font-size:11px;white-space:nowrap}
  .fellas-universal-shell .fellas-app-nav a[aria-current]{background:#ffffff08;border-radius:8px}
- .fellas-universal-shell nav[data-global-nav-duplicate]{display:none!important}
+ .fellas-universal-shell [data-global-nav-duplicate]{display:none!important}
 }

@@ -677,6 +677,7 @@ function mountManagerHomeHub(){
   const summary=document.createElement('summary');summary.textContent='More stats & research';
   more.append(summary);
   featureDirectory.before(more);more.append(featureDirectory);
+  const rankedResearch=document.createElement('a');rankedResearch.href='../../analytics/greatest-worst-trades.html?manager='+encodeURIComponent(who)+'#research-heading';rankedResearch.textContent='Historical ranked trade research →';rankedResearch.className='profile-ranked-trade-research';more.append(rankedResearch);
   const reveal=()=>{more.open=true};
   hub.querySelector('.manager-home-hub-tile')?.addEventListener('click',reveal,{capture:true});
   if(location.hash==='#profile-features')reveal();

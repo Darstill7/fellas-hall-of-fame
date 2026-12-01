@@ -21,3 +21,23 @@ jobs:
       - run: node scripts/test-phase2-profile-chapters.mjs
       - run: node scripts/test-home-app-v3.mjs
       - run: node scripts/verify-primary-journey-links.mjs
+      - run: node scripts/verify-greatest-worst-trades.mjs
+  browser-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: node scripts/test-experience-v60-browser.mjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experience-v60-${{ matrix.engine }}
+          path: /tmp/fellas-experience-v60/
+          if-no-files-found: warn

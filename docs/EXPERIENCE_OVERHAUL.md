@@ -10,3 +10,6 @@ Shared compact career panel, visible record ownership, flattened six existing de
 
 ## Batch 4 — Historical archives
 Trade grades now precede received assets, compact search/manager/year controls stay visible, extra filters and sharing are disclosed, and manager head-to-head results are expandable. Record search precedes category discovery; archive stories and first leaderboard start collapsed. Existing receipt IDs, record loaders, deep links, central sources and full evidence retained. Targeted source checks added; actual browser validation required, including filtered URL behavior, keyboard disclosures and opening every record collection.
+
+## Batch 5 — Integration
+Restore filtered greatest/worst historical trade research as an optional manager link. Add browser checks on 320, 390 and 1280 widths in both engines, verify full trade receipt, personalized record links, navigation and collection deep links; collect screenshots. Use matching pinned Playwright container to avoid repeated OS dependency downloads. Existing release gates still required. No production changes.
