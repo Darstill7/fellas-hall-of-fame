@@ -76,3 +76,20 @@
  body:has(#championship-trophy-case) main .section>.grid>.tile h3{margin:0;font-size:16px}
  body:has(#championship-trophy-case) main .section>.grid>.tile p,body:has(#championship-trophy-case) main .section>.grid>.tile .small{grid-column:2;margin:0;padding:0}
 }
+
+/* Batch 6 — consistent archive hierarchy without stripping editorial exhibits. */
+@media(max-width:700px){
+ body.fellas-universal-shell:has(#race-title) main.page,
+ body.fellas-universal-shell:has(#recap-title) main.wrap,
+ body.fellas-universal-shell:has(#rivalry-main) main.war{padding-inline:16px}
+ body.fellas-universal-shell:has(#race-title) main>section>h2,
+ body.fellas-universal-shell:has(#recap-title) main>section>h2,
+ body.fellas-universal-shell:has(#rivalry-main) main>section>h2{font-size:22px;line-height:1.25;margin-block:24px 8px}
+ body.fellas-universal-shell:has(#race-title) .command .result-grid article{border:0;border-bottom:1px solid #304350;border-radius:0;padding:8px 2px}
+ body.fellas-universal-shell:has(#race-title) .command .result-grid{gap:4px 12px}
+ body.fellas-universal-shell:has(#recap-title) .score{min-height:44px}
+ body.fellas-universal-shell:has(#rivalry-main) .war-share button{min-height:44px}
+ body.fellas-universal-shell:has(#season-buttons) .season-year-fold{border:0;border-block:1px solid #304350;background:none;box-shadow:none;padding:0;margin:12px 0}
+ body.fellas-universal-shell:has(#season-buttons) .season-year-fold #season-buttons{margin:8px 0 12px!important}
+ body.fellas-universal-shell:has(#championship-trophy-case) main>.section{padding-block:20px}
+}
