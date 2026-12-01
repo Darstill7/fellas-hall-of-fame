@@ -19,7 +19,10 @@ function renderCommand(data){
  const m=prepare(data),picks={};const display=n=>clean(n);
  const manager=$('path-manager'),goal=$('path-goal'),names=m.names.slice().sort((a,b)=>display(a).localeCompare(display(b)));
  manager.replaceChildren(...names.map(n=>{const o=document.createElement('option');o.value=n;o.textContent=display(n)+' · '+data.teams[n].team;return o;}));
- try{const saved=localStorage.getItem('fellas-playoff-manager');if(names.includes(saved))manager.value=saved;}catch{}
+ const matchManager=value=>names.find(n=>clean(n)===clean(value));
+ const requested=matchManager(new URL(location.href).searchParams.get('manager'));
+ let preferred,previous;try{preferred=matchManager(localStorage.getItem('fellas.franchise.v1'));previous=matchManager(localStorage.getItem('fellas-playoff-manager'));}catch{}
+ manager.value=requested||preferred||previous||names[0];
  let sos=[];try{sos=remainingSOS(data);}catch{}
  const ranked=m.names.slice().sort((a,b)=>data.teams[b].w-data.teams[a].w||data.teams[b].pf-data.teams[a].pf);
  const drawPersonal=a=>{
@@ -50,7 +53,7 @@ function renderCommand(data){
  let championship=null;
  $('championship-forecast').ontoggle=()=>{if(!$('championship-forecast').open||championship)return;try{championship=championshipForecast(data);const pct=n=>fmt(100*n/championship.iterations,1)+'%';$('championship-results').innerHTML=championship.rows.map((x,i)=>'<article class="card"><div class="card-row"><h3>#'+(i+1)+' '+esc(display(x.name))+'</h3><span class="score">'+pct(x.champion)+' title</span></div><div class="small">Playoffs '+pct(x.playoffs)+' · Bye '+pct(x.bye)+'<br>Semifinal '+pct(x.semifinal)+' · Final '+pct(x.final)+'</div></article>').join('');}catch(e){$('championship-results').textContent='Forecast unavailable for this snapshot.';console.warn(e);}};
  const draw=()=>{const a=analyze(m,picks);$('command-status').textContent=a.outcomes.toLocaleString()+' remaining outcome combinations';$('command-results').innerHTML=a.rows.slice().sort((a,b)=>a.best-b.best||a.worst-b.worst).map(x=>'<article><strong>'+esc(display(x.name))+'</strong><small>Wins '+x.minWins+'–'+x.maxWins+' · Seed '+x.best+'–'+x.worst+'</small><small>Playoffs: '+x.playoff+'</small><small>Bye: '+x.bye+'</small></article>').join('');drawPersonal(a);};
- manager.onchange=()=>{try{localStorage.setItem('fellas-playoff-manager',manager.value);}catch{}draw();};goal.onchange=draw;$('personal-rooting').closest('details').ontoggle=draw;$('personal-bracket').closest('details').ontoggle=draw;
+ manager.onchange=()=>{try{localStorage.setItem('fellas-playoff-manager',manager.value);}catch{}const u=new URL(location.href);u.searchParams.set('manager',clean(manager.value));history.replaceState(history.state,'',u);draw();};goal.onchange=draw;$('personal-rooting').closest('details').ontoggle=draw;$('personal-bracket').closest('details').ontoggle=draw;
  const root=$('command-picks');root.replaceChildren(...m.games.map((g,i)=>{const label=document.createElement('label');label.textContent='Week '+g.week+' · '+display(m.names[g.a])+' vs '+display(m.names[g.b]);const select=document.createElement('select');for(const [v,t] of [['','Undecided'],[String(g.a),display(m.names[g.a])],[String(g.b),display(m.names[g.b])]]){const opt=document.createElement('option');opt.value=v;opt.textContent=t;select.append(opt);}select.onchange=()=>{if(select.value==='')delete picks[i];else picks[i]=+select.value;draw();};label.append(select);return label;}));$('command-reset').onclick=()=>{for(const k of Object.keys(picks))delete picks[k];root.querySelectorAll('select').forEach(s=>s.value='');draw();};draw();
  }catch(e){$('command-status').textContent='Scenario analysis unavailable for this snapshot.';console.warn(e);}
 }
