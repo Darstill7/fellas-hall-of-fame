@@ -317,7 +317,9 @@ for(const label of expectedKinds){
   throw Error('Record challenger must be a different manager for '+label);
 }
 const closestChallenger=nextRecordChallenger(book,guide,'Closest regular-season victory',postseason);
-if(closestChallenger.manager!=='Tony'||closestChallenger.value!==0.24)
+// Week 12 adds JMid to the existing 0.24 runner-up tier.
+const closestTier=book.managers.filter(m=>m.manager==='Tony'||m.manager==='JMid');
+if(closestTier.length!==2||!['Tony','JMid'].includes(closestChallenger.manager)||closestChallenger.value!==0.24)
  throw Error('Closest victory record challenger requires review');
 const categoryPage=fs.readFileSync('assets/record-holders-page.mjs','utf8');
 if(!categoryPage.includes('nextRecordChallenger(archive,guide,label,postseason)')||

@@ -1,0 +1,67 @@
+name: Rehearse approved Week 12 import (isolated)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/rehearse-approved-week12.yml'
+      - 'data-integrity/sleeper-sync-candidates/2026-week12.json'
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    if: github.head_ref == 'release/week12-source-review' && github.event.pull_request.head.sha == 'cb96cf53ea86477fccea470b1d719aaa5436d302'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned evidence and dry run
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+        run: |
+          set -euo pipefail
+          git fetch origin f4fb71b278b37306110ef45e4fc62991ae6f1458
+          git show FETCH_HEAD:data-integrity/sleeper-sync-candidates/2026-week12.json | cmp - data-integrity/sleeper-sync-candidates/2026-week12.json
+          node scripts/apply-reviewed-sleeper-week.mjs data-integrity/sleeper-sync-candidates/2026-week12.json --dry-run
+      - name: Rehearse full import and downstream checks
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/apply-reviewed-sleeper-week.mjs data-integrity/sleeper-sync-candidates/2026-week12.json
+          node scripts/sync-franchise-timeline-current.mjs
+          node scripts/sync-weekly-manager-portfolios.mjs
+          node scripts/sync-weekly-manager-fallbacks.mjs
+          node scripts/sync-records-career-fallbacks.mjs
+          node scripts/verify-weekly-ledger-parity.mjs
+          node scripts/verify-current-week-website.mjs
+          node scripts/verify-core-consumers.mjs
+          node scripts/verify-franchise-timeline-freshness.mjs
+          node scripts/verify-canonical-history.mjs
+          node scripts/audit-weekly-publication.mjs --expected-week=12
+      - name: Capture changed file inventory
+        if: always()
+        run: |
+          git status --short
+          git diff --stat
+          git diff --stat >> "$GITHUB_STEP_SUMMARY"
+      - name: Package validated release diff
+        if: success()
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/week12-release"
+          git diff --binary HEAD -- . > "$RUNNER_TEMP/week12-release/canonical.patch"
+          git diff --name-only HEAD > "$RUNNER_TEMP/week12-release/changed-files.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/week12-release/rehearsal-head.txt"
+          sha256sum "$RUNNER_TEMP/week12-release/canonical.patch" > "$RUNNER_TEMP/week12-release/patch.sha256"
+          test -s "$RUNNER_TEMP/week12-release/canonical.patch"
+      - name: Retain validated release diff
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week12-validated-release-diff
+          path: ${{ runner.temp }}/week12-release/
+          if-no-files-found: error
+          retention-days: 7
