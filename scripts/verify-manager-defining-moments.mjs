@@ -52,6 +52,6 @@ assert.equal(points(2024,'Tee Higgins'),34.6);
 assert.ok(data.managers.Stew.story.includes('canceled')&&data.managers.Stover.story.includes('interrupted'),'Canceled 2022 game context absent');
 assert.ok(data.managers.JMid.story.includes('Evans'),'JMid must not inherit Evans 2023 team');
 const code=fs.readFileSync('assets/manager-profile-tabs.mjs','utf8'),css=fs.readFileSync('assets/manager-profile-readability.css','utf8');
-assert.ok(code.includes('mountVerifiedDefiningMoment()')&&code.includes('data/manager_defining_moments_verified_v1.json'));
+assert.ok(code.includes('mountVerifiedDefiningMoment()')&&code.includes("loadLeagueData('managerDefiningMoments')")&&fs.readFileSync('assets/league-data.mjs','utf8').includes("managerDefiningMoments:'manager_defining_moments_verified_v1.json'"));
 assert.ok(css.includes('.profile-moment-champion')&&css.includes('.profile-moment-career'));
 console.log('10 VERIFIED MANAGER DEFINING MOMENTS PASS: 6 gold champion moments, 4 nonchampion stories, documented seasons, player scores and manager identity.');
