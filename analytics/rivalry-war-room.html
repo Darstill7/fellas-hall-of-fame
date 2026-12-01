@@ -73,4 +73,4 @@ el('swap').addEventListener('click',()=>{const a=el('a').value;el('a').value=el(
 el('moreGames').addEventListener('click',()=>{visible+=5;render()});
 el('share').addEventListener('click',async()=>{const label=el('share');try{await navigator.clipboard.writeText(location.href);label.textContent='Link copied';setTimeout(()=>label.textContent='Copy matchup link',1800)}catch(e){label.textContent='Copy the page URL from your browser'}});
 try{const d=await loadLeagueData('matchups');history=Array.isArray(d.games)?d.games.filter(g=>g.stage==='regular'&&Number.isFinite(Number(g.homeScore))&&Number.isFinite(Number(g.awayScore))):[];render()}catch(e){el('alert').textContent='The historical matchup archive could not be loaded. Use the Rivalries directory instead.';el('verdict').textContent='Verified series unavailable';el('games').textContent='No results loaded.'}
-})();</script></body></html>
+})();</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>

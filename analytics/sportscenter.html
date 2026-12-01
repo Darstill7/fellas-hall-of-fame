@@ -13,4 +13,4 @@ Promise.all([loadLeagueData('matchups'),loadLeagueData('seasonGuide')]).then(([s
  $('recap-highlights').innerHTML=cards.map(([title,who,detail])=>'<article class="card"><small>'+esc(title)+'</small><strong>'+esc(who)+'</strong><p>'+esc(detail)+'</p></article>').join('');
  $('score-heading').textContent='Week '+w+' · final scoreboard';$('recap-scores').innerHTML=games.map(g=>'<div class="score"><strong>'+esc(name(g.home))+' vs '+esc(name(g.away))+'</strong><span>'+fmt(g.homeScore)+' – '+fmt(g.awayScore)+'</span></div>').join('');
 }).catch(e=>{$('recap-status').textContent='Verified weekly scores cannot be loaded. Please use the historical archive only as an archived snapshot.';console.error(e)});
-</script></body></html>
+</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>

@@ -1,0 +1,3 @@
+# Experience overhaul — Batch 1
+Baseline fc13bf7; separate feature branch. One shared Home / My Team / League / Legacy / More mobile shell on priority routes. Existing direct URLs, legacy preview, franchise preference, records scope and local links preserved. Only explicitly identified duplicate global menus hidden on mobile; breadcrumbs and section controls remain. Desktop layout retained except universal footer navigation on newly opted-in routes.
+Next: simplify HQ, then profiles, Trade Museum, Record Book and historical exhibits. Validate actual mobile screenshots, keyboard access, deep links and browser journeys before release. No historical data changes.

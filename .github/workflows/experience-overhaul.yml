@@ -1,0 +1,18 @@
+name: Experience overhaul targeted checks
+on:
+  push:
+    branches: ['feature/fellas-experience-overhaul']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  navigation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-universal-navigation.mjs
+      - run: node scripts/test-home-app-v3.mjs
+      - run: node scripts/verify-primary-journey-links.mjs
