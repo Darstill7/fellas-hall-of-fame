@@ -32,7 +32,26 @@ const leader=(id,name,val,year,week)=>{
 };
 leader('weekly-highs','Mitch',22);
 leader('weekly-lows','Stilly',20);
-leader('weekly-runnerups','Tony',19);
+// Independently tally weekly runner-up scores from canonical matchups.
+const scoringWeeks=new Map();
+for(const g of ledger.games.filter(g=>g.stage==='regular')){
+ const key=g.year+'|'+g.week;
+ const rows=scoringWeeks.get(key)||[];
+ rows.push([g.home,Math.round(g.homeScore*100)],[g.away,Math.round(g.awayScore*100)]);
+ scoringWeeks.set(key,rows);
+}
+const runnerups=new Map();
+for(const [key,rows] of scoringWeeks){
+ const [year,week]=key.split('|').map(Number);
+ if(rows.length!==(year===2016?8:10)&&!([2020,2021].includes(year)&&week===14&&rows.length===8))continue;
+ rows.sort((a,b)=>b[1]-a[1]);
+ if(rows[0][1]===rows[1][1])continue;
+ for(const [name,score] of rows)if(score===rows[1][1]){
+ const n=name==='Tom'?'Thommy':name;runnerups.set(n,(runnerups.get(n)||0)+1);
+ }
+}
+const maxRunnerups=Math.max(...runnerups.values());
+assert.deepEqual(get('weekly-runnerups').holders.map(x=>[x.manager,x.value]).sort(),[...runnerups].filter(x=>x[1]===maxRunnerups).sort());
 leader('top-three-losses','Stilly',8);
 leader('bottom-three-wins','Stover',9);
 leader('season-weekly-highs','Mitch',5,2025);
