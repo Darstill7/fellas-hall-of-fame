@@ -7,6 +7,7 @@ on:
       - 'platform/trade-grade-evidence.mjs'
       - 'platform/audit-fellas-trade-grade-evidence.mjs'
       - 'scripts/test-trade-grade-evidence.mjs'
+      - 'scripts/build-historical-kickoff-dates.mjs'
       - '.github/workflows/trade-grade-batch.yml'
       - 'platform/*trade-grade-candidates.mjs'
       - 'scripts/test-trade-grade-candidates.mjs'
@@ -29,7 +30,12 @@ jobs:
       - run: node scripts/test-trade-grade-evidence.mjs
       - run: node scripts/verify-locked-trade-receipts.mjs
       - run: node platform/build-fellas-central-db.mjs
+      - run: |
+          curl --fail --silent --show-error --location --retry 3 'https://raw.githubusercontent.com/nflverse/nfldata/363112443ef4c9bf141c40563d3cce8967ad8f48/data/games.csv' -o /tmp/nfl-games-pinned.csv
+          node scripts/build-historical-kickoff-dates.mjs /tmp/nfl-games-pinned.csv /tmp/historical-first-game-dates.json
       - run: node platform/audit-fellas-trade-grade-evidence.mjs /tmp/trade-grade-evidence.json
+        env:
+          FELLAS_HISTORICAL_GAME_DATES: /tmp/historical-first-game-dates.json
       - run: node scripts/test-trade-grade-candidates.mjs
       - run: node platform/audit-fellas-trade-grade-candidates.mjs /tmp/trade-grade-evidence.json /tmp/trade-grade-candidates.json
       - run: node platform/export-trade-grade-preview.mjs /tmp/trade-grade-candidates.json /tmp/fellas-trade-grade-preview-v1.json
@@ -53,4 +59,6 @@ jobs:
           path: |
             /tmp/trade-grade-evidence.json
             /tmp/trade-grade-candidates.json
+            /tmp/historical-first-game-dates.json
+            /tmp/historical-trade-review-queue.json
           if-no-files-found: error
