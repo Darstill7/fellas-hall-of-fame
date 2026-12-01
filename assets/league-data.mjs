@@ -32,6 +32,8 @@ const sources=Object.freeze({
  luckPerformance:'fellas-central-luck-performance-v1.json',
  // ratingLuckEvidence is derived from canonical matchups and career, not a separate file.
  championshipTradeAwards:'championship_trade_awards_2020_2025_v1.json',
+ championshipTradeImpact:'championship_trade_impact_receipts_2020_2025_v1.json',
+ expandedTradeRevenge:'expanded_playoff_trade_revenge_2020_2025_v1.json',
  tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
  currentRosters:'current-rosters-v1.json',
  draftBoard2026:'fellas_2026_sleeper_draft_board_verified_v1.json',
