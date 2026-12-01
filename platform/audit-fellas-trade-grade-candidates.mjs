@@ -2,15 +2,16 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {buildCandidates,aggregateCandidates,buildHeadToHead,buildBangers,attachCashScenarios,buildSeasonManagerCandidates,buildCandidateReview} from './trade-grade-candidates.mjs';
-const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+import {readTradeGradeSource} from './trade-grade-sources.mjs';
+const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
+const read=p=>readTradeGradeSource(db,p);
 const dir='data-integrity/trade-grading-v2/';
-const evidence=read(process.argv[2]);
+const evidence=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const post=[];
 for(const s of read(dir+'2023-2025-postseason-calibration-audit.json').seasons)for(const r of s.rows)post.push({id:r.trade,manager:r.manager,bracketPoints:r.bracketPoints,reconciled:r.reconciled,sensitiveCount:r.sensitiveWins?.length??null,source:'archived postseason audit'});
 for(const r of read(dir+'2024-championship-bracket-calibration-audit.json').rows)if(!post.some(p=>p.id===r.trade&&p.manager===r.manager))post.push({id:r.trade,manager:r.manager,bracketPoints:r.bracketPoints,sensitiveCount:r.sensitiveWins?.length??null,source:'2024 bracket audit'});
 for(const r of read(dir+'2021-tony-postseason-evidence.json').rows)post.push({id:r.tradeId,manager:r.manager,bracketPoints:r.observedPlayoffPoints,reconciled:false,sensitiveCount:null,source:'partial Tony championship evidence'});
-const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
-const games=db.prepare('SELECT year,week,home,away,home_score AS homeScore,away_score AS awayScore,stage FROM matchup').all();const earlyStarters=db.prepare('SELECT year,week,roster,player_id AS playerId,points FROM starter WHERE year<=2022 AND week=14').all();const titleGames=db.prepare('SELECT m.year,m.week,m.home,m.away,m.home_score AS homeScore,m.away_score AS awayScore,c.round FROM championship_matchup c JOIN matchup m ON m.id=c.matchup_id WHERE m.year>=2020').all();db.close();
+const games=db.prepare('SELECT year,week,home,away,home_score AS homeScore,away_score AS awayScore,stage FROM matchup').all();const earlyStarters=db.prepare('SELECT year,week,roster,player_id AS playerId,points FROM starter WHERE year<=2022 AND week=14').all();const titleGames=db.prepare('SELECT m.year,m.week,m.home,m.away,m.home_score AS homeScore,m.away_score AS awayScore,c.round FROM championship_matchup c JOIN matchup m ON m.id=c.matchup_id WHERE m.year>=2020').all();
 // A complete title bracket proves no title-bracket participation for a manager,
 // even where their consolation starter evidence is absent. Do not infer zero
 // playoff production for participants with missing player-level evidence.
@@ -63,8 +64,8 @@ for(const r of evidence.rows.filter(r=>r.year===2021&&r.manager==='Tony')){
  p.reconciled=true;p.titleCoverage='COMPLETE_CHAMPION_BOXES';p.weeks=weeks;p.source='Archived full champion starting lineups matched to continuous trade ownership and verified central title games';
 }
 // Optional newly recovered provider receipts are staging evidence, not a live runtime fetch.
-if(process.env.FELLAS_2021_POSTSEASON){
- const recovered=read(process.env.FELLAS_2021_POSTSEASON);
+{
+ const recovered=read('data-integrity/trade-grading-v2/2021-postseason-provider-receipts-v1.json');
  for(const r of evidence.rows.filter(r=>r.year===2021)){
   const played=titleGames.filter(g=>g.year===r.year&&(g.home===r.manager||g.away===r.manager));
   if(!played.length)continue;
@@ -108,3 +109,5 @@ const report={schema:'fellas-trade-grade-candidates-v1',status:'EXPERIMENTAL_NOT
 const queue=report.review.rows.filter(r=>r.requiresReview&&r.year<2026).map(r=>{const side=rows.find(s=>s.id===r.id&&s.manager===r.manager);return {...r,grade:side.candidate?.grade,unresolved:side.assets.flatMap(a=>a.boundaries.filter(b=>b.disposition==='UNRESOLVED').map(b=>({playerId:a.playerId,name:a.name,week:b.week,points:b.points}))),estimatedExits:side.assets.filter(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE').map(a=>({playerId:a.playerId,name:a.name,week:a.exitWeek}))};});fs.writeFileSync('/tmp/historical-trade-review-queue.json',JSON.stringify(queue,null,2)+'\n');console.log('Historical review queue: '+queue.length+' sides; '+queue.filter(r=>r.gradeChanged||r.assetGradeChanged||r.postseasonGradeChanged).length+' letter-sensitive sides');
 console.log('LETTER_SENSITIVE_CASES '+JSON.stringify(queue.filter(r=>r.gradeChanged||r.assetGradeChanged||r.postseasonGradeChanged)));
 fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({...summary,managerCount:report.managerCandidates.length,directionalPairCount:headToHead.length,bangerCount:bangers.length,cashScenarioSides:rows.filter(r=>r.cashScenario).length,seasonManagerCount:report.seasonManagers.length,review:report.review.summary}));console.log(JSON.stringify({bangerDistribution:[1,2,3,4,5].map(rating=>({rating,count:bangers.filter(b=>b.rating===rating).length})),reviewBySeason:[2020,2021,2022,2023,2024,2025,2026].map(year=>({year,...buildCandidateReview(rows.filter(r=>r.year===year)).summary})),headlineBangers:bangers.filter(b=>featuredIds.includes(b.id)||headlineIds.includes(b.id)).map(b=>({id:b.id,rating:b.rating,reasons:b.reasons}))}));console.log(JSON.stringify(rows.filter(r=>!r.candidate).map(r=>({id:r.id,manager:r.manager,kind:r.kind,exposure:r.exposure}))));
+
+db.close();
