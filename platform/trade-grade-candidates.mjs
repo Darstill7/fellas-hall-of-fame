@@ -26,6 +26,7 @@ export function buildCandidates(rows,{postseason=[],regularGames=[]}={}){
   };
   const regularCount=sensitiveCount(r.assets.flatMap(a=>a.observed));
   const bracketCount=postEvidence?.sensitiveCount??null;
+  const bracketUpper=postEvidence?.maxSensitiveCount??2;
   const keeperBonus=Math.min(5,2*r.keeperRetention.length);
   const blockers=[...r.issues];
   if(r.kind!=='player-trade')blockers.push('Player-for-FAAB requires separate economic model');
@@ -49,8 +50,8 @@ export function buildCandidates(rows,{postseason=[],regularGames=[]}={}){
   };
   const candidate=scenario(false),inclusive=scenario(true);
   const low=scenario(false,unknownAsset?0:knownAsset),high=scenario(false,unknownAsset?100:knownAsset);
-  const bracketLow=scenario(false,null,0),bracketHigh=scenario(false,null,2);
-  const postseasonIncomplete=postEvidence?.titleCoverage!=='VERIFIED_NONPARTICIPANT'&&(!postEvidence||postEvidence.reconciled===false||bracketCount===null);
+  const bracketLow=scenario(false,null,bracketCount??0),bracketHigh=scenario(false,null,Math.max(bracketCount??0,bracketUpper));
+  const postseasonIncomplete=postEvidence?.titleMarginCoverage!=='VERIFIED_NO_TITLE_BRACKET_WINS'&&postEvidence?.titleCoverage!=='VERIFIED_NONPARTICIPANT'&&(!postEvidence||postEvidence.reconciled===false||bracketCount===null);
   const leading=r.assets.map(a=>({name:a.name,points:round(a.observed.reduce((n,p)=>n+p.points,0)),starts:a.observed.length})).filter(a=>a.starts).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name))[0];
   const peerUtility=peers.every(p=>p.utility!==null)?round(peers.reduce((n,p)=>n+p.utility,0)/peers.length):null;
   const explanation=r.manager+' received '+(r.incoming.map(p=>p.name).join(', ')||'FAAB')+' and sent '+(r.outgoing.map(p=>p.name).join(', ')||'FAAB')+'. Recorded '+r.starts+' attributed regular-season starts for '+r.points.toFixed(2)+' points'+(r.utility!==null?' and '+r.utility.toFixed(2)+' points above the observed positional starter quartile':'')+'. '+(keeperBonus?'Potential +'+keeperBonus+' keeper retention bonus. ':'')+(postEvidence?'Documented title-bracket contribution: '+(postEvidence.bracketPoints??'unknown')+' title-bracket points. ':'')+(blockers.length?'Limitations: '+blockers.join('; ')+'.':'')+(leading?' Leading acquired starter: '+leading.name+' ('+leading.points.toFixed(2)+' points across '+leading.starts+' starts). ':'')+(peerUtility!==null&&r.utility!==null&&r.kind==='player-trade'?' Relative to '+(peers.length>1?'the other managers’ average':'the other receiving package')+', this side recorded '+Math.abs(round(r.utility-peerUtility)).toFixed(2)+' '+(r.utility>=peerUtility?'more':'fewer')+' positional surplus points. ':'')+(r.netFaab?' Net FAAB: '+(r.netFaab>0?'+':'')+r.netFaab+'. ':'')+(r.voidedPicks?' Historical voided pick transfers carry no realized value. ':'')+(regularCount?' '+regularCount+' regular-season winning margins were no larger than acquired starter production. ':'')+' No causal win claim.';

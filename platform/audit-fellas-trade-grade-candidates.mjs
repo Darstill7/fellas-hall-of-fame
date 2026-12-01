@@ -35,6 +35,14 @@ for(const r of evidence.rows.filter(r=>r.year<=2021)){
  else post.push({id:r.id,manager:r.manager,bracketPoints:pts,reconciled:complete,sensitiveCount:complete?sensitive:null,openingRoundEvidence:detail,source:'Central Week 14 starter archive; later rounds unavailable where applicable'});
 }
 
+// Bound possible margin-sensitive wins by actual verified wins, not rounds played.
+for(const r of evidence.rows.filter(r=>!r.provisional)){
+ const wins=titleGames.filter(g=>g.year===r.year&&((g.home===r.manager&&g.homeScore>g.awayScore)||(g.away===r.manager&&g.awayScore>g.homeScore)));
+ let p=post.find(p=>p.id===r.id&&p.manager===r.manager);
+ if(!p){p={id:r.id,manager:r.manager,bracketPoints:null,reconciled:false,sensitiveCount:null,source:'Central bracket outcome; player contribution unavailable'};post.push(p);}
+ p.maxSensitiveCount=Math.min(2,wins.length);
+ if(!wins.length){p.sensitiveCount=0;p.titleMarginCoverage='VERIFIED_NO_TITLE_BRACKET_WINS';}
+}
 const rows=attachCashScenarios(buildCandidates(evidence.rows,{postseason:post,regularGames:games}),read(dir+'faab-only-calibration-snapshot.json').cases);
 assert.equal(rows.length,118);assert(rows.every(r=>r.officialGrade===null&&r.keeperBonus>=0&&r.keeperBonus<=5&&r.explanation));
 assert(rows.filter(r=>r.kind==='player-for-FAAB').every(r=>!r.candidate&&r.cashScenario?.scenarios.length===4));
@@ -44,4 +52,5 @@ const headlineIds=read('data/championship_trade_impact_receipts_2020_2025_v1.jso
 const headToHead=buildHeadToHead(rows),bangers=buildBangers(rows,{featuredIds,headlineIds});assert.equal(bangers.length,58);assert(bangers.every(b=>b.rating>=1&&b.rating<=5));assert(headToHead.every(p=>p.count===p.events.length&&p.officialGrade===null));
 const report={schema:'fellas-trade-grade-candidates-v1',status:'EXPERIMENTAL_NOT_FOR_PUBLICATION',summary,rows,managerCandidates:aggregateCandidates(rows),headToHead,bangers,seasonManagers:buildSeasonManagerCandidates(rows),review:buildCandidateReview(rows)};
 const queue=report.review.rows.filter(r=>r.requiresReview&&r.year<2026).map(r=>{const side=rows.find(s=>s.id===r.id&&s.manager===r.manager);return {...r,grade:side.candidate?.grade,unresolved:side.assets.flatMap(a=>a.boundaries.filter(b=>b.disposition==='UNRESOLVED').map(b=>({playerId:a.playerId,name:a.name,week:b.week,points:b.points}))),estimatedExits:side.assets.filter(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE').map(a=>({playerId:a.playerId,name:a.name,week:a.exitWeek}))};});fs.writeFileSync('/tmp/historical-trade-review-queue.json',JSON.stringify(queue,null,2)+'\n');console.log('Historical review queue: '+queue.length+' sides; '+queue.filter(r=>r.gradeChanged||r.assetGradeChanged||r.postseasonGradeChanged).length+' letter-sensitive sides');
+console.log('LETTER_SENSITIVE_CASES '+JSON.stringify(queue.filter(r=>r.gradeChanged||r.assetGradeChanged||r.postseasonGradeChanged)));
 fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({...summary,managerCount:report.managerCandidates.length,directionalPairCount:headToHead.length,bangerCount:bangers.length,cashScenarioSides:rows.filter(r=>r.cashScenario).length,seasonManagerCount:report.seasonManagers.length,review:report.review.summary}));console.log(JSON.stringify({bangerDistribution:[1,2,3,4,5].map(rating=>({rating,count:bangers.filter(b=>b.rating===rating).length})),reviewBySeason:[2020,2021,2022,2023,2024,2025,2026].map(year=>({year,...buildCandidateReview(rows.filter(r=>r.year===year)).summary})),headlineBangers:bangers.filter(b=>featuredIds.includes(b.id)||headlineIds.includes(b.id)).map(b=>({id:b.id,rating:b.rating,reasons:b.reasons}))}));console.log(JSON.stringify(rows.filter(r=>!r.candidate).map(r=>({id:r.id,manager:r.manager,kind:r.kind,exposure:r.exposure}))));
