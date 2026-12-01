@@ -15,6 +15,9 @@ export function recountTradeEvidence({trades,starts,ownership,coverage,games,tra
  }
  const baseline=new Map([...byWeek].filter(([,a])=>a.length>=8).map(([k,a])=>[k,a.sort((a,b)=>a-b)[Math.floor((a.length-1)*.25)]]));
  const rows=[],credited=new Set();
+ // Calendar-week fallback for archived dated departures with no provider week.
+ // This is a conservative Thursday-to-Wednesday convention, not kickoff proof.
+ const calendarWeek=(year,date)=>{const opening={2023:'2023-09-07',2024:'2024-09-05',2025:'2025-09-04'}[year];if(!opening||!date)return null;const n=(Date.parse(date.slice(0,10))-Date.parse(opening))/86400000;return Number.isFinite(n)?Math.max(1,Math.floor(n/7)+1):null;};
  const localDate=ms=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms));
  const firstDates={2020:'2020-09-10',2021:'2021-09-09',2022:'2022-09-08',2023:'2023-09-07',2024:'2024-09-05',2025:'2025-09-04',2026:'2026-09-09'};
  const order=(year,week,id,date)=>{if(!date)return 'UNKNOWN';const day=localDate(date);const first=week===1?firstDates[year]:year===2026?timing.week_first_game_date?.[week]:null;const game=year===2026?timing.individual_game_dates?.find(g=>g.week===week&&g.player_id===id)?.date:null;if(game&&day!==game)return day<game?'BEFORE':'AFTER';if(first&&day<first)return 'BEFORE';return 'UNKNOWN';};
@@ -28,7 +31,7 @@ export function recountTradeEvidence({trades,starts,ownership,coverage,games,tra
     // Provider transaction windows are not kickoff timestamps. Exclude both
     // boundary weeks consistently; report excluded starts explicitly.
     const exit=spell.firstExit;
-    const exitWeek=exit?(exit.week??tx.get(t.year+':'+exit.id)?.week??null):null;
+    const exitWeek=exit?(exit.week??tx.get(t.year+':'+exit.id)?.week??calendarWeek(t.year,exit.date)??null):null;
     if(exit&&exitWeek===null)issues.add('Unresolved exit week: '+a.id);
     const last=exit?exitWeek===null?null:Math.min(through,exitWeek-1):through;
     const candidates=(byPlayer.get([t.year,s.rosterId,a.id].join(':'))??[]).filter(p=>p.week>=t.providerWeek&&p.week<=through);
@@ -48,7 +51,7 @@ export function recountTradeEvidence({trades,starts,ownership,coverage,games,tra
      return {week:p.week,position:p.position,points:p.points,baseline:ref};
     });
     const retained=t.year>=2024&&t.year<2026&&!exit?keepers.filter(k=>k.year===t.year+1&&k.manager===s.manager&&k.player_id===a.id).map(k=>({playerId:a.id,round:k.round})):[]; 
-    assets.push({playerId:a.id,name:a.name,exitWeek,exposure,observed,boundaries:boundaries.map(p=>({week:p.week,points:p.points,disposition:included.includes(p)?'SUPPORTED_INCLUDED':p.week===t.providerWeek&&incomingOrder==='AFTER'||p.week===exitWeek&&outgoingOrder==='BEFORE'?'SUPPORTED_EXCLUDED':'UNRESOLVED'})),retained});
+    assets.push({playerId:a.id,name:a.name,exitWeek,exitWeekBasis:!exit?'NO_RECORDED_EXIT':exit.week!=null||tx.get(t.year+':'+exit.id)?.week!=null?'PROVIDER_WEEK':'CALENDAR_ESTIMATE',exposure,observed,boundaries:boundaries.map(p=>({week:p.week,points:p.points,disposition:included.includes(p)?'SUPPORTED_INCLUDED':p.week===t.providerWeek&&incomingOrder==='AFTER'||p.week===exitWeek&&outgoingOrder==='BEFORE'?'SUPPORTED_EXCLUDED':'UNRESOLVED'})),retained});
    }
    const observed=assets.flatMap(a=>a.observed);
    const utility=observed.every(p=>p.baseline!==null)?round(observed.reduce((n,p)=>n+p.points-p.baseline,0)):null;

@@ -9,7 +9,7 @@ db.close();
 assert.equal(rows.length,118);assert.equal(new Set(rows.map(r=>r.id)).size,58);assert.equal(rows.flatMap(r=>r.assets).length,188);
 assert.equal(rows.filter(r=>r.kind==='player-for-FAAB').length,4);
 assert(rows.filter(r=>r.year===2026).every(r=>r.throughWeek===12&&r.provisional));
-const summary=Array.from({length:7},(_,i)=>2020+i).map(year=>{const sides=rows.filter(r=>r.year===year);return {year,trades:new Set(sides.map(r=>r.id)).size,sides:sides.length,starts:sides.reduce((n,r)=>n+r.starts,0),boundaryStarts:sides.reduce((n,r)=>n+r.boundaryStarts,0),unresolvedBoundaryStarts:sides.reduce((n,r)=>n+r.unresolvedBoundaryStarts,0),blocked:sides.filter(r=>r.issues.length).length,retentionMatches:sides.reduce((n,r)=>n+r.keeperRetention.length,0)}});
+const summary=Array.from({length:7},(_,i)=>2020+i).map(year=>{const sides=rows.filter(r=>r.year===year);return {year,trades:new Set(sides.map(r=>r.id)).size,sides:sides.length,starts:sides.reduce((n,r)=>n+r.starts,0),boundaryStarts:sides.reduce((n,r)=>n+r.boundaryStarts,0),unresolvedBoundaryStarts:sides.reduce((n,r)=>n+r.unresolvedBoundaryStarts,0),estimatedExitWeeks:sides.flatMap(r=>r.assets).filter(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE').length,blocked:sides.filter(r=>r.issues.length).length,retentionMatches:sides.reduce((n,r)=>n+r.keeperRetention.length,0)}});
 const report={schema:'fellas-trade-grade-evidence-v1',status:'RESEARCH_ONLY',method:'Uniform conservative provider-window interior plus archived date-supported boundary starts; observed starts above position-week lower quartile; no causal win or market-value claims.',summary,rows};
 const target=process.argv[2];if(target)fs.writeFileSync(target,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(summary,null,2));
