@@ -16,3 +16,6 @@ Restore filtered greatest/worst historical trade research as an optional manager
 
 ## Batch 5 — Remaining mobile entry points
 Compact playoff and SportsCenter headers, flattened scores and weekly highlights, side-by-side rivalry selectors, compact landmark results, season year picker with optional full year list, and flattened Hall of Fame exhibit rows. No source, calculation, historical URL or interactive ID changes. Browser verification remains required. Existing hardcoded editorial and championship content needs a separate canonical accuracy audit before release.
+
+## Batch 6 — Shared visual rhythm and accessibility
+Modern shell only: consistent control heights, focus outlines, numeric table alignment, bounded horizontal table scrolling and keyboard access for overflowing tables. Targeted mobile archive gutters, headings and scenario rows normalized. No statistical or source changes. Browser verification must cover table scrolling, focus, mobile input zoom, and legacy preview isolation. Existing source checks are not browser certification.
