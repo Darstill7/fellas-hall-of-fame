@@ -55,3 +55,34 @@ export function aggregateCandidates(rows){
  }
  return [...map].map(([manager,rs])=>({manager,sides:rs.length,mean:round(rs.reduce((n,r)=>n+r.candidate.score,0)/rs.length),provisionalSides:rs.filter(r=>r.provisional).length,officialGrade:null})).sort((a,b)=>a.manager.localeCompare(b.manager));
 }
+
+ // Directional head-to-head: each shared event counts once per pair.
+ // A three-way event is not interpreted as a bilateral asset exchange.
+ export function buildHeadToHead(rows){
+ const groups=new Map(),pairs=new Map();
+ for(const r of rows){if(!groups.has(r.id))groups.set(r.id,[]);groups.get(r.id).push(r);}
+ for(const rs of groups.values())for(const a of rs)for(const b of rs){
+ if(a===b||a.kind!=='player-trade'||!a.candidate||!b.candidate)continue;
+ const k=a.manager+'|'+b.manager;
+ if(!pairs.has(k))pairs.set(k,{manager:a.manager,opponent:b.manager,events:[]});
+ pairs.get(k).events.push({id:a.id,year:a.year,score:a.candidate.score,opponentScore:b.candidate.score,multiTeam:rs.length>2,provisional:a.provisional});
+ }
+ return [...pairs.values()].map(p=>({...p,count:p.events.length,mean:round(p.events.reduce((n,e)=>n+e.score,0)/p.events.length),opponentMean:round(p.events.reduce((n,e)=>n+e.opponentScore,0)/p.events.length),officialGrade:null})).sort((a,b)=>a.manager.localeCompare(b.manager)||a.opponent.localeCompare(b.opponent));
+ }
+ // Banger is a descriptive entertainment index, deliberately not a grade.
+ // No unverifiable player reputation or imagined league reaction.
+ export function buildBangers(rows){
+ const groups=new Map();for(const r of rows){if(!groups.has(r.id))groups.set(r.id,[]);groups.get(r.id).push(r);}
+ return [...groups].map(([id,rs])=>{
+ const players=rs.reduce((n,r)=>n+r.incoming.length,0);
+ const total=rs.reduce((n,r)=>n+r.points,0);
+ const reasons=[];
+ if(players>=4)reasons.push('Four or more players moved');
+ if(players>=7)reasons.push('Seven or more players moved');
+ if(rs.length>=3)reasons.push('Multi-manager deal');
+ if(total>=200)reasons.push('200+ attributed regular-season starter points');
+ if(rs.some(r=>r.keeperRetention.length))reasons.push('Observed later keeper retention');
+ if(rs.some(r=>(r.postseason?.bracketPoints??0)>=25))reasons.push('25+ documented title-bracket points on one side');
+ return {id,year:rs[0].year,players,participants:rs.map(r=>r.manager),rating:Math.min(5,1+reasons.length),reasons,status:'EXPERIMENTAL_RULE_BASED',provisional:rs[0].provisional};
+ });
+ }

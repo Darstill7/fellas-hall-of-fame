@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {buildCandidates,aggregateCandidates} from './trade-grade-candidates.mjs';
+import {buildCandidates,aggregateCandidates,buildHeadToHead,buildBangers} from './trade-grade-candidates.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const dir='data-integrity/trade-grading-v2/';
 const evidence=read(process.argv[2]);
@@ -15,5 +15,6 @@ const rows=buildCandidates(evidence.rows,{postseason:post,regularGames:games});
 assert.equal(rows.length,118);assert(rows.every(r=>r.officialGrade===null&&r.keeperBonus>=0&&r.keeperBonus<=5&&r.explanation));
 assert(rows.filter(r=>r.kind==='player-for-FAAB').every(r=>!r.candidate));
 const summary={sides:rows.length,candidates:rows.filter(r=>r.candidate).length,withheld:rows.filter(r=>!r.candidate).length,official:0,postseasonEvidence:rows.filter(r=>r.postseason).length,keeperBonusSides:rows.filter(r=>r.keeperBonus>0).length,boundaryLetterChanges:rows.filter(r=>r.candidate&&r.inclusiveBoundaryScenario&&r.candidate.grade!==r.inclusiveBoundaryScenario.grade).length};
-const report={schema:'fellas-trade-grade-candidates-v1',status:'EXPERIMENTAL_NOT_FOR_PUBLICATION',summary,rows,managerCandidates:aggregateCandidates(rows)};
-fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(summary));console.log(JSON.stringify(rows.filter(r=>!r.candidate).map(r=>({id:r.id,manager:r.manager,kind:r.kind,exposure:r.exposure}))));
+const headToHead=buildHeadToHead(rows),bangers=buildBangers(rows);assert.equal(bangers.length,58);assert(bangers.every(b=>b.rating>=1&&b.rating<=5));assert(headToHead.every(p=>p.count===p.events.length&&p.officialGrade===null));
+const report={schema:'fellas-trade-grade-candidates-v1',status:'EXPERIMENTAL_NOT_FOR_PUBLICATION',summary,rows,managerCandidates:aggregateCandidates(rows),headToHead,bangers};
+fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({...summary,managerCount:report.managerCandidates.length,directionalPairCount:headToHead.length,bangerCount:bangers.length}));console.log(JSON.stringify(rows.filter(r=>!r.candidate).map(r=>({id:r.id,manager:r.manager,kind:r.kind,exposure:r.exposure}))));
