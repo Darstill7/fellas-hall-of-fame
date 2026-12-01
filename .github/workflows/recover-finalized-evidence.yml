@@ -1,0 +1,30 @@
+name: Recover finalized supporting evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/stage-sleeper-week.mjs'
+      - '.github/workflows/recover-finalized-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover Week 12 source receipts without canonical writes
+        env:
+          SLEEPER_WEEK: '12'
+        run: |
+          node --check scripts/stage-sleeper-week.mjs
+          node scripts/stage-sleeper-week.mjs --recover-evidence
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week12-reviewed-source-candidate
+          path: data-integrity/sleeper-sync-candidates/2026-domain-evidence-week12.json
+          if-no-files-found: error

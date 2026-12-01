@@ -18,7 +18,7 @@ const approved=JSON.parse(await fs.readFile('data/unified_record_book_2016_2026.
 const approvedWeek=Math.max(...approved.map(g=>g.week));
 assert.equal(approved.length,approvedWeek*5);
 function expectedStreak(name){
- const outcomes=approved.filter(g=>g.home===name||g.away===name).sort((a,b)=>b.week-a.week).map(g=>g.homeScore===g.awayScore?'T':g.winner===name?'W':'L');
+ const outcomes=approved.filter(g=>g.home===name||g.away===name).sort((a,b)=>b.week-a.week).map(g=>g.homeScore===g.awayScore?'T':(g.home===name?g.homeScore>g.awayScore:g.awayScore>g.homeScore)?'W':'L');
  assert.equal(outcomes.length,approvedWeek);
  const end=outcomes.findIndex(v=>v!==outcomes[0]);return outcomes[0]+(end<0?outcomes.length:end);
 }
