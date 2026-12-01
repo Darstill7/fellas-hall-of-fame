@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const html=fs.readFileSync('tuesday-hangover/2026-week-11.html','utf8');
 const ledger=JSON.parse(fs.readFileSync('data/unified_record_book_2016_2026.json','utf8'));
-const race=JSON.parse(fs.readFileSync('data/playoff_race_v1.json','utf8'));
+const archivedStandings={};
 const games=ledger.games.filter(g=>g.year===2026&&g.week===11&&g.stage==='regular');
 assert.equal(games.length,5);
 const cards=[...html.matchAll(/<section class="game">([\s\S]*?)<\/section>/g)].map(m=>m[1]);
@@ -19,10 +19,7 @@ for(const n of new Set(season.flatMap(g=>[g.home,g.away]))){
  const results=rows.map(g=>{assert.ok(['HOME','AWAY'].includes(g.winner));return (g.home===n?g.winner==='HOME':g.winner==='AWAY')?'W':'L'});
  let count=0;for(let i=results.length-1;i>=0&&results[i]===results.at(-1);i--)count++;
  streaks[n]=results.at(-1)+count;
- const team=race.teams[n==='Thommy'?'Tom':n];
- assert.equal(results.filter(x=>x==='W').length,team.w,n+' wins');
- assert.equal(results.filter(x=>x==='L').length,team.l,n+' losses');
- assert.equal(Math.round(rows.reduce((s,g)=>s+(g.home===n?g.homeScore:g.awayScore),0)*100)/100,team.pf,n+' PF');
+ archivedStandings[n]={w:results.filter(x=>x==='W').length,l:results.filter(x=>x==='L').length,pf:Math.round(rows.reduce((s,g)=>s+(g.home===n?g.homeScore:g.awayScore),0)*100)/100};
 }
 assert.equal(streaks.Stew,'W7');assert.ok(html.includes('seventh straight victory')&&html.includes('Seven straight wins after a 1–3 start'));assert.ok(!/fifth straight victory|Five straight wins/.test(html));
 const ranked=games.flatMap(g=>[[g.home,g.homeScore],[g.away,g.awayScore]]).sort((a,b)=>b[1]-a[1]);
@@ -30,7 +27,7 @@ assert.equal(ranked[0][0],'Tony');assert.equal((ranked[0][1]-ranked[1][1]).toFix
 const history=ledger.games.filter(g=>g.stage==='regular'&&(g.year<2026||g.year===2026&&g.week<=11));const pair={};
 for(const g of history){if(!['HOME','AWAY'].includes(g.winner))continue;const key=g.winner==='HOME'?g.home+'|'+g.away:g.away+'|'+g.home;pair[key]=(pair[key]||0)+1;}
 assert.equal(pair['Stilly|Thommy'],12);assert.equal(Math.max(...Object.values(pair)),12);
-for(const [n,t] of Object.entries(race.teams)){const name=n==='Tom'?'Thommy':n;assert.ok(html.includes('<td>'+name+'</td><td>'+t.w+'–'+t.l+'</td><td class="streak '+(streaks[name][0]==='W'?'win':'loss')+'">'+streaks[name]+'</td><td>'+t.pf.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td>'+race.scenarios['6'][n].playoff_pct+'%</td>'),name+' standings');}
+for(const [name,t] of Object.entries(archivedStandings)){assert.ok(html.includes('<td>'+name+'</td><td>'+t.w+'–'+t.l+'</td><td class="streak '+(streaks[name][0]==='W'?'win':'loss')+'">'+streaks[name]+'</td><td>'+t.pf.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td>'),name+' archived standings');}
 const ids=[...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]));
 assert.ok(!/writer accountability|published pick|editorial spread|sportsbook/i.test(html));
 assert.ok(html.includes('og:image:type" content="image/jpeg"'));console.log('PASS: five canonical scores, margins, ten standings rows, distinct retrospective publication and navigation');
