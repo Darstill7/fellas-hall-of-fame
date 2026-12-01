@@ -1,4 +1,4 @@
-import {loadLeagueData} from './league-data.mjs';
+import {loadLeagueData,loadTransactionReceiptEvidence} from './league-data.mjs';
 import {reportAcquisitionTotals,reportFaabTotals} from './report-card-central-evidence.mjs';
 import {makeReportCards} from './manager-report-card.mjs';
 import {scoutingProfile} from './manager-scouting-profile.mjs';
@@ -193,7 +193,6 @@ try {
  // Load original provider receipts only when the selected pickup set is opened.
  // A completed free-agent add costs $0; a successful $0 waiver is a separate route.
  // Invalid/missing provider receipts remain N/A rather than being assumed free.
- const receiptCache=new Map();
  async function verifyPickupCost(node){
   const year=Number(node.dataset.pickupYear),week=Number(node.dataset.pickupWeek);
   const id=node.dataset.pickupTransaction,player=node.dataset.pickupPlayer;
@@ -202,15 +201,8 @@ try {
      !Number.isInteger(week)||week<1||week>18||!/^\d+$/.test(id)){
    node.textContent='Cost: N/A (invalid receipt reference)';return;
   }
-  const file='../data-integrity/provider-recovered-transactions-'+year+'-week'+week+'.json';
   try{
-   if(!receiptCache.has(file)){
-    receiptCache.set(file,fetch(file).then(r=>{
-     if(!r.ok)throw Error('Source not available');
-     return r.json();
-    }));
-   }
-   const source=await receiptCache.get(file);
+   const source=await loadTransactionReceiptEvidence(year,week);
    const hits=(source.transactions??[]).filter(t=>
     String(t.transactionId)===id&&t.status==='complete'&&t.type===requestedType&&
     (t.added??[]).some(p=>p.name===player));
