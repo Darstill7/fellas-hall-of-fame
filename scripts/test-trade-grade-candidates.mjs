@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';
+import {letter,buildCandidates,aggregateCandidates} from '../platform/trade-grade-candidates.mjs';
+const row={year:2025,id:'x',manager:'A',kind:'player-trade',transactionWeek:4,throughWeek:14,issues:[],incoming:[{name:'X'}],outgoing:[{name:'Y'}],starts:1,points:20,utility:10,exposure:2,assets:[{observed:[{week:5,points:20,baseline:10}],boundaries:[]}],keeperRetention:[{playerId:'1'}],netFaab:0,unresolvedBoundaryStarts:0};
+const rows=buildCandidates([row,{...row,manager:'B',keeperRetention:[]}]);assert.equal(rows[0].keeperBonus,2);assert.equal(rows[1].keeperBonus,0);assert.equal(rows[0].candidate.score,Math.round((rows[1].candidate.score+2)*100)/100);assert.equal(rows[0].officialGrade,null);assert.equal(aggregateCandidates(rows).length,2);assert.equal(letter(97),'A+');assert.equal(letter(59),'F');
+assert.equal(buildCandidates([{...row,kind:'player-for-FAAB'},{...row,manager:'B'}])[0].candidate,null);
+console.log('PASS: grade anchors, retention bonus, aggregation and FAAB exclusion');

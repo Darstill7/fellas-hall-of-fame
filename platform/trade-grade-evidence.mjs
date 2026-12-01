@@ -51,7 +51,7 @@ export function recountTradeEvidence({trades,starts,ownership,coverage,games,tra
      return {week:p.week,position:p.position,points:p.points,baseline:ref};
     });
     const retained=t.year>=2024&&t.year<2026&&!exit?keepers.filter(k=>k.year===t.year+1&&k.manager===s.manager&&k.player_id===a.id).map(k=>({playerId:a.id,round:k.round})):[]; 
-    assets.push({playerId:a.id,name:a.name,exitWeek,exitWeekBasis:!exit?'NO_RECORDED_EXIT':exit.week!=null||tx.get(t.year+':'+exit.id)?.week!=null?'PROVIDER_WEEK':'CALENDAR_ESTIMATE',exposure,observed,boundaries:boundaries.map(p=>({week:p.week,points:p.points,disposition:included.includes(p)?'SUPPORTED_INCLUDED':p.week===t.providerWeek&&incomingOrder==='AFTER'||p.week===exitWeek&&outgoingOrder==='BEFORE'?'SUPPORTED_EXCLUDED':'UNRESOLVED'})),retained});
+    assets.push({playerId:a.id,name:a.name,exitWeek,exitWeekBasis:!exit?'NO_RECORDED_EXIT':exit.week!=null||tx.get(t.year+':'+exit.id)?.week!=null?'PROVIDER_WEEK':'CALENDAR_ESTIMATE',exposure,observed,boundaries:boundaries.map(p=>({week:p.week,points:p.points,position:p.position,baseline:baseline.get([p.year,p.week,p.position].join(':'))??null,disposition:included.includes(p)?'SUPPORTED_INCLUDED':p.week===t.providerWeek&&incomingOrder==='AFTER'||p.week===exitWeek&&outgoingOrder==='BEFORE'?'SUPPORTED_EXCLUDED':'UNRESOLVED'})),retained});
    }
    const observed=assets.flatMap(a=>a.observed);
    const utility=observed.every(p=>p.baseline!==null)?round(observed.reduce((n,p)=>n+p.points-p.baseline,0)):null;
@@ -60,7 +60,7 @@ export function recountTradeEvidence({trades,starts,ownership,coverage,games,tra
    const kind=cashExchange?'player-for-FAAB':'player-trade';
    const voidedPicks=t.year===2023?s.picksIn.length+s.picksOut.length:0;
    if(t.year!==2023&&(s.picksIn.length||s.picksOut.length))issues.add('Unadjudicated pick compensation');
-   rows.push({year:t.year,id:t.id,manager:s.manager,roster:s.rosterId,kind,throughWeek:through,provisional:t.year===2026,incoming:s.incoming,outgoing:s.outgoing,netFaab:s.faabIn-s.faabOut,voidedPicks,assets,starts:observed.length,points:round(observed.reduce((n,p)=>n+p.points,0)),utility,exposure,boundaryStarts:assets.reduce((n,a)=>n+a.boundaries.length,0),keeperRetention:assets.flatMap(a=>a.retained),unresolvedBoundaryStarts:assets.flatMap(a=>a.boundaries).filter(b=>b.disposition==='UNRESOLVED').length,issues:[...issues],officialGrade:null});
+   rows.push({year:t.year,id:t.id,manager:s.manager,roster:s.rosterId,kind,throughWeek:through,transactionWeek:t.providerWeek,provisional:t.year===2026,incoming:s.incoming,outgoing:s.outgoing,netFaab:s.faabIn-s.faabOut,voidedPicks,assets,starts:observed.length,points:round(observed.reduce((n,p)=>n+p.points,0)),utility,exposure,boundaryStarts:assets.reduce((n,a)=>n+a.boundaries.length,0),keeperRetention:assets.flatMap(a=>a.retained),unresolvedBoundaryStarts:assets.flatMap(a=>a.boundaries).filter(b=>b.disposition==='UNRESOLVED').length,issues:[...issues],officialGrade:null});
   }
  }
  return rows;
