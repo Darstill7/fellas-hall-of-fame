@@ -13,3 +13,6 @@ Trade grades now precede received assets, compact search/manager/year controls s
 
 ## Batch 5 — Integration
 Restore filtered greatest/worst historical trade research as an optional manager link. Add browser checks on 320, 390 and 1280 widths in both engines, verify full trade receipt, personalized record links, navigation and collection deep links; collect screenshots. Use matching pinned Playwright container to avoid repeated OS dependency downloads. Existing release gates still required. No production changes.
+
+## Batch 5 — Remaining mobile entry points
+Compact playoff and SportsCenter headers, flattened scores and weekly highlights, side-by-side rivalry selectors, compact landmark results, season year picker with optional full year list, and flattened Hall of Fame exhibit rows. No source, calculation, historical URL or interactive ID changes. Browser verification remains required. Existing hardcoded editorial and championship content needs a separate canonical accuracy audit before release.
