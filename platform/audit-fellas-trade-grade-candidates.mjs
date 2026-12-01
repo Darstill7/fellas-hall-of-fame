@@ -10,7 +10,12 @@ for(const s of read(dir+'2023-2025-postseason-calibration-audit.json').seasons)f
 for(const r of read(dir+'2024-championship-bracket-calibration-audit.json').rows)if(!post.some(p=>p.id===r.trade&&p.manager===r.manager))post.push({id:r.trade,manager:r.manager,bracketPoints:r.bracketPoints,sensitiveCount:r.sensitiveWins?.length??null,source:'2024 bracket audit'});
 for(const r of read(dir+'2021-tony-postseason-evidence.json').rows)post.push({id:r.tradeId,manager:r.manager,bracketPoints:r.observedPlayoffPoints,reconciled:false,sensitiveCount:null,source:'partial Tony championship evidence'});
 const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
-const games=db.prepare('SELECT year,week,home,away,home_score AS homeScore,away_score AS awayScore,stage FROM matchup').all();db.close();
+const games=db.prepare('SELECT year,week,home,away,home_score AS homeScore,away_score AS awayScore,stage FROM matchup').all();const titleGames=db.prepare('SELECT m.year,m.week,m.home,m.away,m.home_score AS homeScore,m.away_score AS awayScore,c.round FROM championship_matchup c JOIN matchup m ON m.id=c.matchup_id WHERE m.year>=2020').all();db.close();
+// A complete title bracket proves no title-bracket participation for a manager,
+// even where their consolation starter evidence is absent. Do not infer zero
+// playoff production for participants with missing player-level evidence.
+const bracketYears=new Set(titleGames.map(g=>g.year));
+for(const r of evidence.rows){if(!bracketYears.has(r.year)||r.provisional)continue;const games=titleGames.filter(g=>g.year===r.year&&(g.home===r.manager||g.away===r.manager));const old=post.find(p=>p.id===r.id&&p.manager===r.manager);if(!games.length){if(old){assert.equal(old.bracketPoints,0,'Nonparticipant reported title points '+r.id+'/'+r.manager);old.sensitiveCount=0;old.titleCoverage='VERIFIED_NONPARTICIPANT';}else post.push({id:r.id,manager:r.manager,bracketPoints:0,reconciled:true,sensitiveCount:0,titleCoverage:'VERIFIED_NONPARTICIPANT',source:'Central championship bracket: manager did not participate'});}}
 const rows=attachCashScenarios(buildCandidates(evidence.rows,{postseason:post,regularGames:games}),read(dir+'faab-only-calibration-snapshot.json').cases);
 assert.equal(rows.length,118);assert(rows.every(r=>r.officialGrade===null&&r.keeperBonus>=0&&r.keeperBonus<=5&&r.explanation));
 assert(rows.filter(r=>r.kind==='player-for-FAAB').every(r=>!r.candidate&&r.cashScenario?.scenarios.length===4));
