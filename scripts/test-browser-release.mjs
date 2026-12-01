@@ -363,7 +363,7 @@ try{
      });
      if(!editorialOrder.validOrder||!editorialOrder.labels[0].startsWith('01 /')||
         !editorialOrder.labels[1].startsWith('02 /')||!editorialOrder.labels[2].startsWith('03 /')||
-        editorialOrder.columns!==2||editorialOrder.guideLabels!==1||
+        editorialOrder.columns!==1||editorialOrder.guideLabels!==1||
         !editorialOrder.guideDescription.includes('The remaining paths lead to seasons'))
       errors.push(width+' '+route+' season/story/guide hierarchy or mobile columns incorrect: '+JSON.stringify(editorialOrder));
     }
