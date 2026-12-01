@@ -103,6 +103,29 @@ const sources=Object.freeze({
  frontOffice:'front-office/managers.json'
 });
 const pending=new Map();
+// Scoped original evidence families, not certified decision grades.
+// Keep the provider's exceptional 2025 snapshot naming inside the shared loader.
+function loadArchivedEvidence(key,file,validate){
+ if(pending.has(key))return pending.get(key);
+ const request=fetch(new URL('../'+file,import.meta.url),{cache:'no-store'}).then(r=>{
+  if(!r.ok)throw Error('Archived evidence unavailable: '+key+' ('+r.status+')');
+  return r.json();
+ }).then(doc=>{if(!validate(doc))throw Error('Invalid archived evidence: '+key);return doc;}).catch(e=>{pending.delete(key);throw e;});
+ pending.set(key,request);return request;
+}
+export function loadWeeklyRosterEvidence(year,week){
+ if(!Number.isInteger(year)||year<2020||year>2026||!Number.isInteger(week)||week<1||week>(year<=2021?13:14))return Promise.reject(Error('Invalid regular-season roster evidence scope'));
+ const name=year===2025&&(week===1||week===7)?'war_rosters_2025_week'+week+'.json':'sleeper_roster_snapshots_'+year+'_week'+week+'.json';
+ return loadArchivedEvidence('weeklyRoster:'+year+':'+week,'data/'+name,doc=>{
+  const rows=Array.isArray(doc)?doc:doc?.rosters;
+  return Array.isArray(rows)&&rows.length===10&&rows.every(r=>Array.isArray(r.starters)&&Array.isArray(r.bench));
+ });
+}
+export function loadTransactionReceiptEvidence(year,week){
+ if(!Number.isInteger(year)||year<2020||year>2026||!Number.isInteger(week)||week<1||week>18)return Promise.reject(Error('Invalid transaction receipt scope'));
+ return loadArchivedEvidence('transactionReceipt:'+year+':'+week,'data-integrity/provider-recovered-transactions-'+year+'-week'+week+'.json',doc=>Array.isArray(doc?.transactions));
+}
+
 export function loadLeagueData(key){
  if(key==='biographyEvidence'){
   if(!pending.has(key))pending.set(key,Promise.all(['careerCore','seasonGuide','playoffBrackets','managerBiographies'].map(loadLeagueData)).then(args=>buildBiographyEvidence(...args)).catch(e=>{pending.delete(key);throw e}));
