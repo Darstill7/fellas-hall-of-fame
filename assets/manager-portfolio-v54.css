@@ -47,3 +47,12 @@ body.franchise-v60 .portfolio54-shortcuts a{background:none!important;border:0!i
  body.franchise-v60 .portfolio54-avatar{float:left;margin:5px 10px 0 0}
  body.franchise-v60 main>.portfolio54-hero h1{font-size:clamp(32px,9vw,46px)!important}
 }
+
+/* Release profile contract: outrank older premium landing tile rules. */
+@media(max-width:650px){
+ body.premium-franchise.franchise-v60.profile-landing .manager-home-hub-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ body.premium-franchise.franchise-v60.profile-landing .manager-home-hub-grid>.manager-home-hub-tile,
+ body.premium-franchise.franchise-v60.profile-landing .manager-home-hub-grid>.manager-home-hub-tile:nth-child(-n+2){grid-column:1!important;min-height:64px!important;padding:10px 6px!important;align-items:center!important;flex-direction:row!important;background:none!important;border:0!important;border-bottom:1px solid #304350!important;border-radius:0!important;box-shadow:none!important}
+}
+body.franchise-v60.profile-landing main>.manager-home-base{display:block!important}
+body.franchise-v60.profile-landing .manager-home-more[open]>#profile-features{display:block!important}
