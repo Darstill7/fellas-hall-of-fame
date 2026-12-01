@@ -58,10 +58,15 @@
       "week": 11,
       "count": 27,
       "ok": true
+    },
+    {
+      "week": 12,
+      "count": 10,
+      "ok": true
     }
   ],
-  "archiveRecords": 191,
-  "archiveWaivers": 94,
+  "archiveRecords": 198,
+  "archiveWaivers": 95,
   "policy": "Only status=complete bids are actual winning expenditures. status=failed bids are attempted claims; do not count them as spend. Never infer a failed reason or manager skill. Archive reconciliation requires transaction ID, roster IDs and player IDs. Do not substitute editorial numbers.",
   "issues": [],
   "receipts": [
@@ -3294,13 +3299,81 @@
       "archiveType": null,
       "rosterMatch": false,
       "playerMatch": false
+    },
+    {
+      "id": "1431345504385523712",
+      "week": 12,
+      "bid": 0,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "4"
+      ],
+      "playerIds": [
+        "13301"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
+    },
+    {
+      "id": "1431345392364056598",
+      "week": 12,
+      "bid": 0,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "4"
+      ],
+      "playerIds": [
+        "NYJ"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1431345364090224640",
+      "week": 12,
+      "bid": 0,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "4"
+      ],
+      "playerIds": [
+        "NYG"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
+    },
+    {
+      "id": "1431315172546338816",
+      "week": 12,
+      "bid": 2,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "2"
+      ],
+      "playerIds": [
+        "5995"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
     }
   ],
   "outcomeSummary": {
-    "completedClaims": 94,
-    "failedClaims": 96,
+    "completedClaims": 95,
+    "failedClaims": 99,
     "completedSpend": 413,
-    "failedAttemptedBidTotal": 243,
-    "completedWithArchiveMatch": 94
+    "failedAttemptedBidTotal": 245,
+    "completedWithArchiveMatch": 95
   }
 }

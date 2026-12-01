@@ -1,7 +1,7 @@
 {
   "schema": "fellas-2026-keeper-transaction-source-v1",
   "observedOn": "2026-11-29",
-  "source": "Sleeper via Flaim explicit weeks 1–12, completed transactions",
+  "source": "Archived completed provider transactions with explicit observed windows; approved weekly extensions from Sleeper public API",
   "coverage": [
     {
       "week": 1,
@@ -137,13 +137,13 @@
     },
     {
       "week": 12,
-      "count": 9,
+      "count": 10,
       "window": {
         "mode": "explicit_week",
         "weeks": [
           12
         ],
-        "returned_rows": 9
+        "returned_rows": 10
       },
       "limitations": null
     }
@@ -4296,53 +4296,51 @@
       "sides": null
     },
     {
-      "id": "1431345392364056598",
-      "type": "waiver",
-      "date": "2026-11-25",
-      "timestamp": 1795629905765,
-      "week": 12,
-      "teamIds": [
-        "4"
-      ],
-      "adds": [
-        "NYJ"
-      ],
-      "drops": [
-        "CHI"
-      ],
-      "sides": null
-    },
-    {
-      "id": "1431379320072327168",
+      "id": "1432859823615012864",
       "type": "add",
-      "date": "2026-11-25",
-      "timestamp": 1795629932949,
-      "week": 12,
-      "teamIds": [
-        "5"
-      ],
-      "adds": [
-        "WAS"
-      ],
-      "drops": [
-        "DET"
-      ],
-      "sides": null
-    },
-    {
-      "id": "1431379371066683392",
-      "type": "add",
-      "date": "2026-11-25",
-      "timestamp": 1795629945107,
+      "date": "2026-11-29",
+      "timestamp": 1795982912499,
       "week": 12,
       "teamIds": [
         "7"
       ],
       "adds": [
-        "CIN"
+        "3214"
       ],
       "drops": [
-        "7021"
+        "8136"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1432514002872713216",
+      "type": "add",
+      "date": "2026-11-28",
+      "timestamp": 1795900462409,
+      "week": 12,
+      "teamIds": [
+        "9"
+      ],
+      "adds": [
+        "13394"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1431679297910763520",
+      "type": "add",
+      "date": "2026-11-26",
+      "timestamp": 1795701453238,
+      "week": 12,
+      "teamIds": [
+        "10"
+      ],
+      "adds": [
+        "CLE"
+      ],
+      "drops": [
+        "CAR"
       ],
       "sides": null
     },
@@ -4364,35 +4362,54 @@
       "sides": null
     },
     {
-      "id": "1431679297910763520",
+      "id": "1431379371066683392",
       "type": "add",
-      "date": "2026-11-26",
-      "timestamp": 1795701453238,
+      "date": "2026-11-25",
+      "timestamp": 1795629945107,
       "week": 12,
       "teamIds": [
-        "10"
+        "7"
       ],
       "adds": [
-        "CLE"
+        "CIN"
       ],
       "drops": [
-        "CAR"
+        "7021"
       ],
       "sides": null
     },
     {
-      "id": "1432514002872713216",
+      "id": "1431379320072327168",
       "type": "add",
-      "date": "2026-11-28",
-      "timestamp": 1795900462409,
+      "date": "2026-11-25",
+      "timestamp": 1795629932949,
       "week": 12,
       "teamIds": [
-        "9"
+        "5"
       ],
       "adds": [
-        "13394"
+        "WAS"
       ],
-      "drops": [],
+      "drops": [
+        "DET"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1431345392364056598",
+      "type": "waiver",
+      "date": "2026-11-25",
+      "timestamp": 1795629905765,
+      "week": 12,
+      "teamIds": [
+        "4"
+      ],
+      "adds": [
+        "NYJ"
+      ],
+      "drops": [
+        "CHI"
+      ],
       "sides": null
     }
   ]

@@ -3,7 +3,7 @@
   "generatedFor": "2026-11-10 Week 9 receipts reconciliation",
   "source": "Provider-reported complete and failed Sleeper claims, validated against archived transaction IDs",
   "status": "provider_observed_no_skill_grade",
-  "scope": "2020-2025 weeks 1-18; 2026 weeks 1-11 (partial); commissioner-confirmed 2023 former JMidd team owner Evans, JMid began 2024",
+  "scope": "2020-2025 weeks 1-18; 2026 weeks 1-12 (partial); commissioner-confirmed 2023 former JMidd team owner Evans, JMid began 2024",
   "policy": "Only status=complete claims contribute to reported winning spend. Failed bids are attempted; causes not established. Historical starting budgets, waiver alternatives and decision skill are NOT established.",
   "managerSeasons": [
     {
@@ -681,11 +681,11 @@
       "year": 2026,
       "manager": "JMid",
       "completedClaims": 13,
-      "failedClaims": 14,
+      "failedClaims": 15,
       "paidWins": 12,
       "zeroDollarWins": 1,
       "completedBidSpend": 73,
-      "failedAttemptedBidTotal": 45,
+      "failedAttemptedBidTotal": 47,
       "completedNotInOldArchive": 0
     },
     {
@@ -724,10 +724,10 @@
     {
       "year": 2026,
       "manager": "Stew",
-      "completedClaims": 12,
-      "failedClaims": 22,
+      "completedClaims": 13,
+      "failedClaims": 24,
       "paidWins": 5,
-      "zeroDollarWins": 7,
+      "zeroDollarWins": 8,
       "completedBidSpend": 37,
       "failedAttemptedBidTotal": 25,
       "completedNotInOldArchive": 0
@@ -836,10 +836,10 @@
     {
       "manager": "Stew",
       "seasons": 7,
-      "completedClaims": 108,
-      "failedClaims": 143,
+      "completedClaims": 109,
+      "failedClaims": 145,
       "paidWins": 46,
-      "zeroDollarWins": 62,
+      "zeroDollarWins": 63,
       "completedBidSpend": 445,
       "failedAttemptedBidTotal": 455,
       "completedNotInOldArchive": 1
@@ -892,11 +892,11 @@
       "manager": "JMid",
       "seasons": 3,
       "completedClaims": 45,
-      "failedClaims": 41,
+      "failedClaims": 42,
       "paidWins": 35,
       "zeroDollarWins": 10,
       "completedBidSpend": 218,
-      "failedAttemptedBidTotal": 155,
+      "failedAttemptedBidTotal": 157,
       "completedNotInOldArchive": 1
     },
     {

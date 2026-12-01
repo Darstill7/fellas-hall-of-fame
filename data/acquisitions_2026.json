@@ -3111,6 +3111,123 @@
           ]
         }
       ]
+    },
+    {
+      "week": 12,
+      "tx": [
+        {
+          "id": "1432859823615012864",
+          "date": "2026-11-29",
+          "week": 12,
+          "type": "add",
+          "teamIds": [
+            "7"
+          ],
+          "players": [
+            {
+              "id": "3214",
+              "name": "Hunter Henry",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1432514002872713216",
+          "date": "2026-11-28",
+          "week": 12,
+          "type": "add",
+          "teamIds": [
+            "9"
+          ],
+          "players": [
+            {
+              "id": "13394",
+              "name": "Josh Cameron",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "id": "1431679297910763520",
+          "date": "2026-11-26",
+          "week": 12,
+          "type": "add",
+          "teamIds": [
+            "10"
+          ],
+          "players": [
+            {
+              "id": "CLE",
+              "name": "Cleveland Browns",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1431379805642706944",
+          "date": "2026-11-25",
+          "week": 12,
+          "type": "add",
+          "teamIds": [
+            "9"
+          ],
+          "players": [
+            {
+              "id": "12718",
+              "name": "Konata Mumpfield",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "id": "1431379371066683392",
+          "date": "2026-11-25",
+          "week": 12,
+          "type": "add",
+          "teamIds": [
+            "7"
+          ],
+          "players": [
+            {
+              "id": "CIN",
+              "name": "Cincinnati Bengals",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1431379320072327168",
+          "date": "2026-11-25",
+          "week": 12,
+          "type": "add",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "WAS",
+              "name": "Washington Commanders",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1431345392364056598",
+          "date": "2026-11-25",
+          "week": 12,
+          "type": "waiver",
+          "teamIds": [
+            "4"
+          ],
+          "players": [
+            {
+              "id": "NYJ",
+              "name": "New York Jets",
+              "position": "DEF"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
