@@ -6,6 +6,9 @@ on:
     paths:
       - 'platform/trade-grade-evidence.mjs'
       - 'platform/closed-trade-inventory.mjs'
+      - 'platform/refresh-trade-ownership.mjs'
+      - 'scripts/test-refresh-trade-ownership.mjs'
+      - 'scripts/prepare-weekly-domain-evidence.mjs'
       - 'platform/build-fellas-transaction-facts.mjs'
       - 'scripts/rebuild-central-weekly-projections.mjs'
       - 'scripts/test-closed-trade-inventory.mjs'
@@ -44,6 +47,7 @@ jobs:
       - run: node scripts/test-trade-grade-evidence.mjs
       - run: node scripts/verify-locked-trade-receipts.mjs
       - run: node scripts/test-closed-trade-inventory.mjs
+      - run: node scripts/test-refresh-trade-ownership.mjs
       - name: Retain historical source receipts once
         run: |
           set -euo pipefail
