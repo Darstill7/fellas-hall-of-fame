@@ -66,7 +66,7 @@ check(Object.values(endings.managers).flat().every(x=>x.year!==2026||!x.awards?.
 const hub=fs.readFileSync('assets/league-data.mjs','utf8');
 for(const path of ['seasons/historical-awards.html','analytics/awards-show.html','seasons/espn-origins.html']){
  const html=fs.readFileSync(path,'utf8');
- check((path==='seasons/espn-origins.html'?html.includes('espn_shitter_of_the_year_2016_2019.json'):html.includes("loadLeagueData('espnPunishmentAwards')")&&hub.includes("espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json'"))&&
+ check((html.includes("loadLeagueData('espnPunishmentAwards')")&&hub.includes("espnPunishmentAwards:'espn_shitter_of_the_year_2016_2019.json'"))&&
   html.includes('last')&&html.includes('Shitter of the Year'),
   path+' must show source-backed last-place awards');
  check(!html.includes('not necessarily the last-place finisher')&&
