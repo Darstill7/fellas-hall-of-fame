@@ -43,6 +43,25 @@ for(const r of evidence.rows.filter(r=>!r.provisional)){
  p.maxSensitiveCount=Math.min(2,wins.length);
  if(!wins.length){p.sensitiveCount=0;p.titleMarginCoverage='VERIFIED_NO_TITLE_BRACKET_WINS';}
 }
+const norm=n=>n.toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(jr|sr|iii|ii)$/,'');
+const championBoxes=read('data/championship_player_boxscores_2020_2025_v1.json').games;
+for(const r of evidence.rows.filter(r=>r.year===2021&&r.manager==='Tony')){
+ const played=titleGames.filter(g=>g.year===r.year&&(g.home===r.manager||g.away===r.manager));
+ const boxes=championBoxes.filter(g=>g.year===r.year&&g.champion===r.manager);
+ if(!played.length||!played.every(g=>boxes.some(b=>b.week===g.week)))continue;
+ if(r.assets.some(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE'||a.exitWeek===null&&a.exitWeekBasis!=='NO_RECORDED_EXIT'||played.some(g=>a.exitWeek===g.week)))continue;
+ const weeks=played.map(g=>{const box=boxes.find(b=>b.week===g.week);const margin=g.home===r.manager?g.homeScore-g.awayScore:g.awayScore-g.homeScore;
+ assert(Math.abs(box.score-(g.home===r.manager?g.homeScore:g.awayScore))<.011,'Champion boxscore mismatch');
+ const eligible=r.assets.filter(a=>a.exitWeek===null||a.exitWeek>g.week);
+ const starts=box.starters.filter(s=>eligible.some(a=>norm(a.name)===norm(s.name)));
+ const points=Math.round(starts.reduce((n,s)=>n+s.points,0)*100)/100;
+ return {week:g.week,points,margin,starts};
+ });
+ const p=post.find(p=>p.id===r.id&&p.manager===r.manager);if(!p)continue;
+ p.bracketPoints=Math.round(weeks.reduce((n,w)=>n+w.points,0)*100)/100;
+ p.sensitiveCount=weeks.filter(w=>w.margin>0&&w.points>=w.margin).length;
+ p.reconciled=true;p.titleCoverage='COMPLETE_CHAMPION_BOXES';p.weeks=weeks;p.source='Archived full champion starting lineups matched to continuous trade ownership and verified central title games';
+}
 const rows=attachCashScenarios(buildCandidates(evidence.rows,{postseason:post,regularGames:games}),read(dir+'faab-only-calibration-snapshot.json').cases);
 assert.equal(rows.length,118);assert(rows.every(r=>r.officialGrade===null&&r.keeperBonus>=0&&r.keeperBonus<=5&&r.explanation));
 assert(rows.filter(r=>r.kind==='player-for-FAAB').every(r=>!r.candidate&&r.cashScenario?.scenarios.length===4));
