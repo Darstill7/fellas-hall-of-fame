@@ -12,7 +12,7 @@ export function normalizeTransactionWindow({week,transactions,players,rosterName
   const adds=Object.keys(t.adds??{}),drops=Object.keys(t.drops??{});
   const timestamp=t.status_updated??t.created;assert(Number.isFinite(timestamp),'Missing transaction timestamp '+id);
   const date=new Date(timestamp).toISOString().slice(0,10);
-  if(t.status==='complete')completed.push({id,type:t.type,date,timestamp,week,teamIds:rosterIds,adds,drops,sides:t.type==='trade'?rosterIds.map(teamId=>({teamId,adds:adds.filter(p=>String(t.adds[p])===teamId),drops:drops.filter(p=>String(t.drops[p])===teamId)})):null});
+  if(t.status==='complete')completed.push({id,type:t.type==='free_agent'?'add':t.type,date,timestamp,week,teamIds:rosterIds,adds,drops,sides:t.type==='trade'?rosterIds.map(teamId=>({teamId,adds:adds.filter(p=>String(t.adds[p])===teamId),drops:drops.filter(p=>String(t.drops[p])===teamId)})):null});
   if(t.type==='waiver'){
    const bid=t.settings?.waiver_bid;assert(Number.isSafeInteger(bid)&&bid>=0,'Missing explicit waiver bid '+id);
    assert(rosterIds.length===1&&adds.length>0&&adds.every(p=>String(t.adds[p])===rosterIds[0]),'Ambiguous waiver owner '+id);
