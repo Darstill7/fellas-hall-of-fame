@@ -22,3 +22,6 @@ Modern shell only: consistent control heights, focus outlines, numeric table ali
 
 ## Batch 7 — Navigation continuity
 Playoff manager selection prioritizes an explicit URL manager, stored franchise, last playoff selection, then default. Alias handling preserves Tom/Thommy identity. Changing the playoff selection updates the shareable URL without overwriting franchise preference. Shared shell link propagation covers additional archive destinations; page restoration refreshes the Legacy link. Modified-click behavior remains native. Browser journeys, back/forward restoration and all deep links still require certification.
+
+## Batch 8 — Editorial experience
+Shared reading CSS for Hangover and Shitter archives plus Weeks 11–12 and issues 02–03. Native collapsible contents retain all section anchors; reading hierarchy simplified while preserving mastheads, covers, original article bodies, metadata and share controls. SportsCenter promotes the publication directories and moves the old Week 10 feature into an archive disclosure. Browser review of article layout, anchor links, native disclosure keyboard interaction and sharing remains required. Future edition templates/generators still need inspection before declaring this style automatic.
