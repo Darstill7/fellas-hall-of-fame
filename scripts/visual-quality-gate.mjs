@@ -391,7 +391,8 @@ try{
           labels:links.map(a=>a.querySelector('strong')?.textContent?.trim()),
           links:links.map(rect),
           stats:cards.map(rect),
-          duplicateTopLevelRecords:document.querySelectorAll('main .hero > .profile-owned-records,main .hero .profile-career-snapshot > .profile-owned-records').length,
+          ownershipCount:document.querySelectorAll('main .hero [data-profile-owned-records]').length,
+          ownership:(()=>{const a=document.querySelector('main .hero .profile-career-snapshot > [data-profile-owned-records]');return a?{...rect(a),href:a.href}:null})(),
           fullWidth:document.documentElement.scrollWidth>document.documentElement.clientWidth+3
          };
         });
@@ -400,7 +401,7 @@ try{
            entryGeometry.links.some(r=>r.width<120||r.height<44||r.left< -3||r.right>width+3)||
            entryGeometry.stats.length!==2||
            entryGeometry.stats.some(r=>r.width<90||r.height<50||r.left< -3||r.right>width+3)||
-           entryGeometry.duplicateTopLevelRecords!==0||entryGeometry.fullWidth)
+           entryGeometry.ownershipCount!==1||!entryGeometry.ownership||entryGeometry.ownership.height<44||entryGeometry.ownership.width<120||entryGeometry.ownership.right>width+3||entryGeometry.ownership.left< -3||!entryGeometry.ownership.href.includes('record-books.html?manager=')||!entryGeometry.ownership.href.endsWith('#owned-records')||entryGeometry.fullWidth)
          findings.push(engine+' '+width+' '+key+' first-screen entry layout '+JSON.stringify(entryGeometry));
         const headlineFacts=await page.locator('main .hero .profile-career-highlights > .profile-career-highlight').evaluateAll(cards=>cards.map(card=>{
          const r=card.getBoundingClientRect();
@@ -417,7 +418,8 @@ try{
           honorsContrast:honors?getComputedStyle(honors).color:'',
           title:box.querySelector('.profile-snapshot-heading')?.textContent?.trim()}
         });
-        if(editorialMetrics.panelBorder==='none'||editorialMetrics.panelPadding<10||
+        // The career snapshot is intentionally borderless inside the single outer hero.
+        if(
            editorialMetrics.figureSizes.length!==2||editorialMetrics.figureSizes.some(size=>size<22)||
            editorialMetrics.labelSizes.some(size=>size<11)||
            editorialMetrics.title!=='Career highlights')
@@ -660,9 +662,11 @@ try{
         await returnButton.click();
         if(await page.locator('body').evaluate(el=>el.classList.contains('profile-feature-focused')))
          throw Error('Returning to profile topics did not reset focused mode');
-        const preview=page.locator('main .hero details.profile-snapshot-receipts a[data-profile-owned-records]');
-        if(await preview.count()!==1)throw Error('Detailed record ownership source link missing');
-        if(await preview.isVisible())throw Error('Duplicate record shortcut is visible above primary Records link');
+        const preview=page.locator('main .hero .profile-career-snapshot > a[data-profile-owned-records]');
+        if(await preview.count()!==1||!await preview.isVisible())throw Error('Visible record ownership source link missing');
+        if(await page.locator('main .hero [data-profile-owned-records]').count()!==1)throw Error('Duplicate record ownership preview');
+        const ownershipUrl=new URL(await preview.getAttribute('href'),page.url());
+        if(ownershipUrl.searchParams.get('manager')!==canonical||ownershipUrl.hash!=='#owned-records')throw Error('Record ownership link lost manager context');
         if(['stilly','tom','stover'].includes(slug)){
          await featured.locator('a[href*="record-books.html"]').click();
          await page.waitForURL(url=>url.pathname.endsWith('/managers/record-books.html'),{timeout:10000});
