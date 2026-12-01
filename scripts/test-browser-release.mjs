@@ -1362,7 +1362,7 @@ try{
      if(await directManager.count()!==1||!await directManager.isVisible())
       errors.push(width+' first-visit direct Stilly link missing');
      else await directManager.click();
-     await visitor.waitForURL('**/managers/stilly/',{timeout:10000});
+     await visitor.waitForURL(u=>u.pathname.endsWith('/managers/stilly/'),{timeout:10000});
      await visitor.locator('.manager-home-hub').waitFor({state:'visible',timeout:10000});
      if(!(await visitor.locator('main .hero h1').innerText()).includes('Stilly')||
         !await visitor.locator('.manager-home-hub-grid').isVisible()||
@@ -1376,16 +1376,16 @@ try{
       await menu.locator(':scope > summary').click();
       await menu.locator('nav.menu-links > a[href="managers/"]').click();
      }else await visitor.locator('.main-nav > a[href="managers/"]').click();
-     await visitor.waitForURL('**/managers/',{timeout:10000});
+     await visitor.waitForURL(u=>u.pathname.endsWith('/managers/'),{timeout:10000});
      if(!(await visitor.locator('main h1').innerText()).includes('Meet the Fellas'))
       errors.push(width+' first-visit navigation failed to reach manager directory');
      await visitor.locator('#manager-directory-cards a.manager[href="stilly/"]').click();
-     await visitor.waitForURL('**/managers/stilly/',{timeout:10000});
+     await visitor.waitForURL(u=>u.pathname.endsWith('/managers/stilly/'),{timeout:10000});
      await visitor.locator('.manager-home-hub').waitFor({state:'visible',timeout:10000});
      if(!await visitor.locator('.manager-home-hub-grid').isVisible())
       errors.push(width+' first-visit directory manager link failed to reveal manager home hub');
     }catch(error){
-     errors.push(width+' first-visit end-to-end navigation journey failed: '+String(error));
+     errors.push(width+' first-visit end-to-end navigation journey failed: '+String(error)+' at '+visitor.url());
     }finally{await visitor.close();}
    }
    if(route===classicRoute){
