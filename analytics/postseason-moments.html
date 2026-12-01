@@ -27,7 +27,8 @@ main{max-width:1060px;margin:auto;padding:39px 17px 80px;min-width:0}.eyebrow{fo
 <section class="panel"><h2>What doesn't count</h2><p>The 2025 Week 15 Stilly–Kuhl game ended 122.12–122.00, just 0.12 points apart. It was outside the six-team championship bracket, so <strong>it is not the closest championship-bracket game</strong>. Likewise, the two-week 2016 and 2017 ESPN finals should not compete for a single-week high-score or margin record.</p><p class="sub">Source archive: <code>data/postseason_winners_bracket_record_receipts_2016_2025_v1.json</code>. Records describe recovered matchups, not a reconstructed complete playoff win-loss history.</p></section>
 <div class="links"><a href="records.html">Return to Record Book</a><a href="../hall/championship-stories.html">Read Championship Stories</a></div>
 </main><footer style="border-top:1px solid #476476;padding:25px 16px;text-align:center;color:#b9cbd5">The Fellas · Verified postseason history · No invented brackets</footer>
-<script>
+<script type="module">
+import {loadLeagueData} from '../assets/league-data.mjs';
 const el=id=>document.getElementById(id),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const roundText={opening:'Opening round',semifinal:'Semifinal',final:'Championship'};
 let data=null,mode='close';const names=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
@@ -43,5 +44,5 @@ if(moment){const g=moment.closest[0];el('manager-title').textContent=mgr+"'s pos
 el('status').textContent='';}
 for(const btn of document.querySelectorAll('[data-mode]'))btn.addEventListener('click',()=>{mode=btn.dataset.mode;render()});
 el('manager').addEventListener('change',render);
-fetch('../data/postseason_winners_bracket_record_receipts_2016_2025_v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Source unavailable');return r.json()}).then(d=>{if(d.recoveredGames!==41||d.completeFinals!==10||d.closestSingleWeek[0]?.winner!=='Birch'||d.closestSingleWeek[0]?.margin!==0.72)throw Error('Source requires revalidation');data=d;render()}).catch(e=>{console.error(e);el('status').textContent='Postseason receipts could not be verified. Return to the Record Book for the existing archive.'});
+loadLeagueData('postseasonMomentReceipts').then(d=>{if(d.recoveredGames!==41||d.completeFinals!==10||d.closestSingleWeek[0]?.winner!=='Birch'||d.closestSingleWeek[0]?.margin!==0.72)throw Error('Source requires revalidation');data=d;render()}).catch(e=>{console.error(e);el('status').textContent='Postseason receipts could not be verified. Return to the Record Book for the existing archive.'});
 </script></body></html>
