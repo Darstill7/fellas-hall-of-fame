@@ -2,24 +2,33 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../seasons/index.html',import.meta.url),'utf8');
 const css=readFileSync(new URL('../assets/season-editorial-history-v1.css',import.meta.url),'utf8');
-const match=html.match(/<script type="application\/json" id="seasons-data">([\s\S]*?)<\/script>/);
-assert(match,'Historical season JSON is required');
-const seasons=JSON.parse(match[1]);
+assert(!html.includes('id="seasons-data"'),'Embedded season dataset must not return');
+assert(html.includes("loadLeagueData('seasonGuide')"),'Season directory must use the shared data loader');
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(readFileSync(url,'utf8'))});
+const {loadLeagueData}=await import('../assets/league-data.mjs');
+let seasons,ledger;
+try{
+ [seasons,ledger]=await Promise.all([loadLeagueData('seasonGuide'),loadLeagueData('matchups')]);
+}finally{globalThis.fetch=originalFetch;}
 const years=Array.from({length:11},(_,i)=>String(i+2016));
 assert.deepEqual(Object.keys(seasons).sort(),years,'Every season 2016–2026 must be present');
 for(const year of years){
  const entry=seasons[year];
  assert.equal(Number(entry.year),Number(year),'Year label mismatch '+year);
  assert(Array.isArray(entry.standings)&&entry.standings.length>=8,'Missing reconstructed standings '+year);
+ for(const row of entry.standings){
+  assert([row.w,row.l,row.t,row.games,row.pf,row.pa].every(Number.isFinite),'Invalid standing values '+year);
+  assert.equal(row.games,row.w+row.l+row.t,'Standing game count mismatch '+year);
+ }
  assert(entry.coverage&&entry.summary,'Missing historical source notes '+year);
  if(Number(year)<2026)assert(entry.champion,'Completed season lacks champion '+year);
 }
 assert.equal(seasons['2026'].champion,null,'2026 cannot have a finalized champion');
-const ledger=JSON.parse(readFileSync(new URL('../data/unified_record_book_2016_2026.json',import.meta.url),'utf8'));
 const regular2026=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
 const latestWeek=Math.max(...regular2026.map(g=>g.week));
 assert.equal(regular2026.length,latestWeek*5,'2026 final-matchup coverage must be complete');
-assert(seasons['2026'].coverage.includes('Week '+latestWeek),'Current embedded season coverage is stale: expected Week '+latestWeek);
+assert(seasons['2026'].coverage.includes('Week '+latestWeek),'Current central season coverage is stale: expected Week '+latestWeek);
 assert(!html.includes('archived through completed Week 7'),'Outdated reader-facing season coverage');
 for(const id of ['season','season-buttons','headline','story','coverage','standings','highlights','seasonarchive','edition-primary','edition-secondary'])
  assert(html.includes('id="'+id+'"'),'Season selector control missing '+id);
