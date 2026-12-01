@@ -14,6 +14,14 @@ const rows=names.map((name,i)=>({name,w:i%2?0:1,l:i%2?1:0,t:0,pf:i%2?100:120,pa:
 const core={completedThrough:{year:2026,week:1},managers:Object.fromEntries(rows.map(r=>[r.name,{w:r.w,l:r.l,t:0,games:1,annual:{2026:{w:r.w,l:r.l,t:0}},h2h:{}}]))};
 const guide={'2026':{summary:'Through Week 1',standings:rows}};
 const race={verified_through_week:1,teams:Object.fromEntries(rows.map(r=>[r.name,r])),scenarios:{6:Object.fromEntries(names.map(n=>[n,{playoff_pct:70,top2_pct:30}]))},fixtures:{2:games.map(g=>[g.home,g.away])}};
+const approved=JSON.parse(await fs.readFile('data/unified_record_book_2016_2026.json','utf8')).games.filter(g=>g.year===2026&&g.stage==='regular');
+const approvedWeek=Math.max(...approved.map(g=>g.week));
+assert.equal(approved.length,approvedWeek*5);
+function expectedStreak(name){
+ const outcomes=approved.filter(g=>g.home===name||g.away===name).sort((a,b)=>b.week-a.week).map(g=>g.homeScore===g.awayScore?'T':g.winner===name?'W':'L');
+ assert.equal(outcomes.length,approvedWeek);
+ const end=outcomes.findIndex(v=>v!==outcomes[0]);return outcomes[0]+(end<0?outcomes.length:end);
+}
 const results=[],failures=[];
 try{
  for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){
@@ -31,7 +39,7 @@ try{
     await page.unroute('**/data/playoff_race_v1.json');await page.route('**/data/playoff_race_v1.json',r=>r.fulfill({json:{...race,verified_through_week:0}}));await page.reload();await p.getByText(/No outdated odds displayed/).waitFor();assert.equal(await p.locator('.gm42-probability').count(),0);await page.unrouteAll();
     const slug=name==='Thommy'?'tom':name.toLowerCase();await page.goto(base+'managers/'+slug+'/',{waitUntil:'domcontentloaded'});
     const topic=page.locator('#gm47-season');await topic.locator(':scope > summary').waitFor({timeout:15000});assert.equal(await topic.evaluate(e=>e.open),false);await topic.locator(':scope > summary').click();
-    const actual=topic.locator('.gm42-dashboard');await actual.getByText('Season trajectory',{exact:true}).waitFor({timeout:15000});assert.match(await actual.innerText(),/Synchronized through Week 11/);assert.equal(await actual.locator('.gm42-trend-item').count(),11);if(name==='Stew')assert.match(await actual.innerText(),/Current streak: W7/);
+    const actual=topic.locator('.gm42-dashboard');await actual.getByText('Season trajectory',{exact:true}).waitFor({timeout:15000});assert.match(await actual.innerText(),new RegExp('Synchronized through Week '+approvedWeek+' ·'));assert.equal(await actual.locator('.gm42-trend-item').count(),approvedWeek);assert.match(await actual.innerText(),new RegExp('Current streak: '+expectedStreak(name)+' ·'));
     assert(await actual.evaluate(e=>e.scrollWidth<=e.clientWidth+2));results.push(meta);
    }catch(e){failures.push({...meta,error:String(e)})}finally{await page.unrouteAll()}}await ctx.close()}}finally{await browser.close()}
  }
