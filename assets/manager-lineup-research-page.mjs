@@ -1,3 +1,4 @@
+import {loadLeagueData} from './league-data.mjs';
 import {validateLineupCoverage} from './lineup-history-coverage.mjs';
 const $=id=>document.getElementById(id);
 const slots=['QB','RB','RB','WR','WR','TE','FLEX','FLEX','DEF'];
@@ -8,9 +9,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 async function renderHistoricalCoverage(){
  const target=$('historical-coverage');if(!target)return;
  try{
-  const response=await fetch('../data/lineup_hindsight_coverage_2020_2025.json');
-  if(!response.ok)throw Error('Historical coverage source unavailable');
-  const data=validateLineupCoverage(await response.json());
+  const data=validateLineupCoverage(await loadLeagueData('lineupHistory'));
   const details=document.createElement('details'),summary=document.createElement('summary');
   summary.textContent='2020–2025 archive: '+data.researchComparable+' / '+data.teamWeeks+
    ' comparable weeks · '+data.excludedWeeks+' excluded';
@@ -53,9 +52,7 @@ async function load(){
   $(id).textContent='';
  $('detail-manager').replaceChildren();const years=selected==='career'?[2020,2021,2022,2023,2024,2025,2026]:selected==='all'?[2020,2021,2022,2023,2024,2025]:[Number(selected)];$('status').textContent='Checking '+(selected==='career'?'2020–2026':selected==='all'?'2020–2025':selected)+' evidence…';$('results').textContent='';try{
  if(years.includes(2026)){
-  const response=await fetch('../data/keeper_2026_website_research_v1.json');
-  if(!response.ok)throw Error('Missing certified 2026 research coverage metadata');
-  const metadata=await response.json();
+  const metadata=await loadLeagueData('keeperResearch2026');
   const count=Number(metadata.throughWeek);
   if(metadata.season!==2026||!Number.isInteger(count)||count<8||count>14)
    throw Error('Invalid 2026 completed-week coverage');
