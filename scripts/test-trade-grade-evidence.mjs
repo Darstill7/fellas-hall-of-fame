@@ -7,3 +7,5 @@ const [r]=recountTradeEvidence(args);assert.equal(r.points,20);assert.equal(r.ut
 const [unknown]=recountTradeEvidence({...args,ownership:[{...args.ownership[0],firstExit:{id:'unknown'}}]});assert.equal(unknown.exposure,null);assert(unknown.issues.length);
 assert.throws(()=>recountTradeEvidence({...args,ownership:[]}),/Missing ownership/);
 console.log('PASS: common trade evidence boundaries, baseline, unresolved exit and no official grade');
+
+const [preseason]=recountTradeEvidence({...args,trades:[{...t,completedAt:'2026-08-31T12:00:00Z'}]});assert.equal(preseason.points,40);assert.equal(preseason.exposure,2);assert.equal(preseason.assets[0].boundaries[0].disposition,'SUPPORTED_INCLUDED');
