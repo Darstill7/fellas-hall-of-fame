@@ -8,3 +8,39 @@
  .fellas-universal-shell .fellas-app-nav a[aria-current]{background:#ffffff08;border-radius:8px}
  .fellas-universal-shell [data-global-nav-duplicate]{display:none!important}
 }
+
+/* Batch 6 — shared experience rhythm. Scoped to modern shell, not legacy preview.
+   Page-specific editorial treatments and data visibility remain unchanged. */
+.fellas-universal-shell{
+ --experience-line:#304350;
+ --experience-focus:#ffdfa0;
+ --experience-gap:12px;
+ --experience-radius:10px;
+ --experience-control:44px;
+ scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom));
+}
+.fellas-universal-shell main :is(button,select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range])){
+ min-height:var(--experience-control);max-width:100%;box-sizing:border-box
+}
+.fellas-universal-shell main :is(button,select,input,summary,a):focus-visible{
+ outline:3px solid var(--experience-focus);outline-offset:2px
+}
+.fellas-universal-shell main :is(button,summary,select){touch-action:manipulation}
+.fellas-universal-shell main :is(.table-wrap,.tablewrap,.records-table-wrap){
+ max-width:100%;overflow-x:auto;overscroll-behavior-x:contain
+}
+.fellas-universal-shell main table{font-variant-numeric:tabular-nums}
+.fellas-universal-shell main :is(.table-wrap,.tablewrap,.records-table-wrap):focus-visible{
+ outline:3px solid var(--experience-focus);outline-offset:2px
+}
+.fellas-universal-shell main :is(.table-wrap,.tablewrap,.records-table-wrap) :is(th,td){vertical-align:middle}
+@media(max-width:759px){
+ .fellas-universal-shell main :is(select,input[type=search],input[type=text],input:not([type])){font-size:max(16px,1em)}
+ .fellas-universal-shell main :is(.table-wrap,.tablewrap,.records-table-wrap) :is(th,td){padding-block:10px}
+ .fellas-universal-shell main :is(.table-wrap,.tablewrap,.records-table-wrap) th{white-space:nowrap}
+ .fellas-universal-shell main :is(.btn,.button,.action){min-height:44px;box-sizing:border-box}
+ .fellas-universal-shell main :is(h2,h3){scroll-margin-top:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .fellas-universal-shell .fellas-app-nav a{transition:none}
+}
