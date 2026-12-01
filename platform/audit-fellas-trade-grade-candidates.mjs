@@ -62,7 +62,18 @@ for(const r of evidence.rows.filter(r=>r.year===2021&&r.manager==='Tony')){
  p.sensitiveCount=weeks.filter(w=>w.margin>0&&w.points>=w.margin).length;
  p.reconciled=true;p.titleCoverage='COMPLETE_CHAMPION_BOXES';p.weeks=weeks;p.source='Archived full champion starting lineups matched to continuous trade ownership and verified central title games';
 }
-const rows=attachCashScenarios(buildCandidates(evidence.rows,{postseason:post,regularGames:games}),read(dir+'faab-only-calibration-snapshot.json').cases);
+const faabReceipts=read('data-integrity/faab-provider-receipts-2023.json');
+const transfer=read(dir+'2023-research-input.json').faab.faab;
+assert.equal(transfer.trade_id,'1028057686711058432');assert.equal(transfer.received,49);
+const paid=faabReceipts.receipts.filter(r=>r.status==='complete'&&r.type==='waiver'&&r.bid>0&&r.rosterIds.includes('3'));
+const postPaid=paid.filter(r=>BigInt(r.id)>BigInt(transfer.trade_id));
+const prePaid=paid.filter(r=>BigInt(r.id)<BigInt(transfer.trade_id));
+assert.equal(prePaid.reduce((n,r)=>n+r.bid,0),transfer.pretrade_sum);
+assert.equal(postPaid.reduce((n,r)=>n+r.bid,0),transfer.posttrade_sum);
+const rows=attachCashScenarios(buildCandidates(evidence.rows,{postseason:post,regularGames:games}),read(dir+'faab-only-calibration-snapshot.json').cases).map(r=>{
+ if(r.id!==transfer.trade_id||!r.netFaab)return r;
+ return {...r,faabContext:{transferred:49,recipient:'Thommy',sender:'Stew',recipientPaidBefore:85,recipientPaidAfter:11,subsequentClaims:transfer.posttrade_paid_bids,startingBudgetVerified:false},explanation:r.explanation+' Verified historical waiver receipts show Thommy spent $85 before receiving $49 from Stew and $11 afterward on Isaiah Likely. Starting budget and marginal dollar value remain unverified; the $38 difference is not an ending balance.'};
+});
 assert.equal(rows.length,118);assert(rows.every(r=>r.officialGrade===null&&r.keeperBonus>=0&&r.keeperBonus<=5&&r.explanation));
 assert(rows.filter(r=>r.kind==='player-for-FAAB').every(r=>!r.candidate&&r.cashScenario?.scenarios.length===4));
 const summary={sides:rows.length,candidates:rows.filter(r=>r.candidate).length,withheld:rows.filter(r=>!r.candidate).length,official:0,postseasonEvidence:rows.filter(r=>r.postseason).length,keeperBonusSides:rows.filter(r=>r.keeperBonus>0).length,boundaryLetterChanges:rows.filter(r=>r.candidate&&r.inclusiveBoundaryScenario&&r.candidate.grade!==r.inclusiveBoundaryScenario.grade).length};
