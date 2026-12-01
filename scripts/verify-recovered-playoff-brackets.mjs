@@ -43,6 +43,6 @@ assert.equal(mitchOverStover.winningMargin,28.82);
 assert.equal(recon.status,'playoff_explorer_and_bracket_metadata_corrected_weekly_stage_classification_pending');
 assert.deepEqual(bracket.find(x=>x.year===2020).semifinalists,['Mitch','Stover','Birch','Koble']);
 const museum=fs.readFileSync('analytics/greatest-worst-trades.html','utf8');
-assert(museum.includes('30 verified championship-bracket games'));
+assert(museum.includes('expanded-revenge-coverage')&&museum.includes('map.size!==archive.coverage.verifiedWinnersBracketGames')&&museum.includes('coverage.textContent=map.size+'));
 assert(museum.includes('recovered_winners_bracket_2020_2021_v1.json'));
 console.log('PASS playoff source recovery: five new 2020-21 winners-bracket fixtures; 30 of 30 2020-25 games in research; 2020 Stover/Evans semifinalist metadata corrected; weekly classifications still pending audit.');
