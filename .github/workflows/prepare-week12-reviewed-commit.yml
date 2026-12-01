@@ -5,11 +5,11 @@ on:
     paths:
       - '.github/workflows/prepare-week12-reviewed-commit.yml'
 permissions:
-  contents: write
+  contents: read
   actions: read
 jobs:
   prepare:
-    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'release/week12-source-review' && github.event.pull_request.number == 336
+    if: false # One-time promotion completed at f361c00; retain workflow as evidence only.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
