@@ -1,0 +1,14 @@
+{
+  "schema": "historical-first-game-dates-v1",
+  "scope": "Selected historical weeks; date-only evidence, same-day timing remains unresolved",
+  "source": "NFL regular-season Thursday opening game dates; 2021 W6 Buccaneers-Eagles, W8 Packers-Cardinals; 2022 W6 Commanders-Bears",
+  "dates": {
+    "2021": {
+      "6": "2021-10-14",
+      "8": "2021-10-28"
+    },
+    "2022": {
+      "6": "2022-10-13"
+    }
+  }
+}

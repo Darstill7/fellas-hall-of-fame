@@ -1,5 +1,6 @@
 // Exercise the next completed week in an isolated copy; never publish fixture scores.
 import fs from 'node:fs';
+import {copyWeeklyFixture} from './copy-weekly-fixture.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ const source='data/unified_record_book_2016_2026.json';
 const receipt='data/trade_receipts_locked_2020_2026_v1.json';
 const original=fs.readFileSync(source),locked=fs.readFileSync(receipt);
 try{
- for(const dir of ['data','data-integrity','platform','scripts','assets'])fs.cpSync(path.join(root,dir),path.join(tmp,dir),{recursive:true});
+ copyWeeklyFixture(root,tmp);
  // With complete source coverage, the approved rebuild must restore stale published receipts.
  const published='data/fellas-central-waiver-receipts-v1.json';
  const priorWaivers=fs.readFileSync(path.join(tmp,published));
@@ -20,6 +21,12 @@ try{
  assert.notEqual(stale.status,0);assert.match(stale.stderr,/Historical receipt projection drift waiver-receipts/);
  run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
  assert.deepEqual(fs.readFileSync(path.join(tmp,published)),priorWaivers);
+ const gradePath=path.join(tmp,'data/fellas-central-trade-grades-v1.json'),priorGrades=fs.readFileSync(gradePath);
+ fs.writeFileSync(gradePath,'{}\n');
+ const staleGrade=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs','--check'],{cwd:tmp,encoding:'utf8'});
+ assert.notEqual(staleGrade.status,0);assert.match(staleGrade.stderr,/Stale published grade projection/);
+ run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
+ assert(fs.readFileSync(gradePath).equals(priorGrades),'Grade repair must restore exact bytes');
  // A late exporter failure must roll back earlier writes.
  const late=path.join(tmp,'platform/export-fellas-historical-receipts.mjs'),originalExporter=fs.readFileSync(late);
  const careerPath=path.join(tmp,'data/fellas-central-career-v1.json'),originalCareer=fs.readFileSync(careerPath);

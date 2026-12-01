@@ -51,7 +51,7 @@ jobs:
           test ! -e _site/data-integrity/trade-grading-v2
           test ! -e _site/scripts/research-trade-grading-v2.mjs
           test ! -e _site/scripts/research-2025-grading-report.mjs
-          for file in index.html analytics/trade-museum.html assets/league-data.mjs assets/fellas-trade-museum-data.js data/fellas-central-matchups-v1.json data/fellas-central-career-v1.json data/fellas-central-playoffs-v1.json; do
+          for file in index.html analytics/trade-museum.html assets/league-data.mjs assets/trade-grade-release.mjs data/fellas-central-trade-grades-v1.json assets/fellas-trade-museum-data.js data/fellas-central-matchups-v1.json data/fellas-central-career-v1.json data/fellas-central-playoffs-v1.json; do
             test -s "_site/$file"
             cmp "$file" "_site/$file"
           done

@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {refreshCurrentOwnership} from '../platform/refresh-trade-ownership.mjs';
+const s={year:2026,roster:'1',playerId:'123',acquiredAt:'2026-11-18T00:00:00Z',firstExit:null};
+const event={year:2026,id:'drop',type:'waiver',teamIds:['1'],drops:['123'],timestamp:Date.parse('2026-12-02T15:00:00Z'),date:'2026-12-02',week:13};
+assert.equal(refreshCurrentOwnership([s],[event])[0].firstExit.week,13);
+assert.equal(refreshCurrentOwnership([s],[{...event,teamIds:['2']}])[0].firstExit,null);
+assert.equal(refreshCurrentOwnership([s],[{...event,timestamp:Date.parse('2026-11-01')}])[0].firstExit,null);
+const old={...s,firstExit:{id:'prior',utc:'2026-11-20T00:00:00Z'}};
+assert.deepEqual(refreshCurrentOwnership([old],[event]),[old]);
+assert.deepEqual(refreshCurrentOwnership([s],[{...event,teamIds:['1','2']}]),[s]);
+console.log('PASS: current-season ownership closes at verified first departure without reopening on reacquisition');

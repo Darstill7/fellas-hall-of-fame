@@ -19,6 +19,7 @@ export function prepareWeeklyEvidence(candidate,bundle,read){
  // Previously observed current-window transactions may grow; none may disappear or change identity.
  const oldWindow=tx.rows.filter(r=>r.week===week);
  for(const r of oldWindow){const n=b.completedTransactions.find(t=>t.id===r.id);assert(n&&r.type===n.type&&sameSet(r.teamIds,n.teamIds)&&sameSet(r.adds,n.adds)&&sameSet(r.drops,n.drops),'Observed transaction changed '+r.id);}
+ if(year===2026)assert(b.completedTransactions.filter(t=>t.type==='trade').every(t=>tx.rows.some(r=>r.type==='trade'&&r.id===t.id)),'Unexpected completed trade after closed inventory: Commissioner review required');
  const previousIds=new Set(tx.rows.filter(r=>r.week!==week).map(r=>r.id));
  assert(b.completedTransactions.every(r=>!previousIds.has(r.id)),'Cross-week transaction duplicate');
  tx.rows=tx.rows.filter(r=>r.week!==week).concat(b.completedTransactions);

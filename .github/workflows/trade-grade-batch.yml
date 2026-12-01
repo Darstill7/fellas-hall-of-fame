@@ -1,0 +1,90 @@
+name: Trade Museum targeted evidence batch
+on:
+  push:
+    branches:
+      - 'feature/trade-museum-grading-batch1'
+    paths:
+      - 'platform/trade-grade-evidence.mjs'
+      - 'platform/closed-trade-inventory.mjs'
+      - 'platform/refresh-trade-ownership.mjs'
+      - 'scripts/test-refresh-trade-ownership.mjs'
+      - 'scripts/prepare-weekly-domain-evidence.mjs'
+      - 'platform/build-fellas-transaction-facts.mjs'
+      - 'scripts/rebuild-central-weekly-projections.mjs'
+      - 'scripts/test-central-weekly-rebuild.mjs'
+      - 'scripts/test-real-weekly-evidence-replay.mjs'
+      - 'scripts/copy-weekly-fixture.mjs'
+      - 'scripts/test-closed-trade-inventory.mjs'
+      - 'platform/trade-grade-sources.mjs'
+      - 'platform/build-fellas-central-db.mjs'
+      - 'scripts/rebuild-trade-grade-projection.mjs'
+      - 'platform/audit-fellas-trade-grade-evidence.mjs'
+      - 'scripts/test-trade-grade-evidence.mjs'
+      - 'scripts/build-historical-kickoff-dates.mjs'
+      - 'scripts/recover-2021-postseason.mjs'
+      - '.github/workflows/trade-grade-batch.yml'
+      - 'platform/*trade-grade-candidates.mjs'
+      - 'scripts/test-trade-grade-candidates.mjs'
+      - 'platform/export-trade-grade-preview.mjs'
+      - 'assets/trade-grade-preview.mjs'
+      - 'assets/trade-grade-release.mjs'
+      - 'assets/league-data.mjs'
+      - 'analytics/trade-museum.html'
+      - 'platform/export-trade-grade-release.mjs'
+      - 'scripts/test-trade-grade-release.mjs'
+      - 'scripts/test-browser-trade-grade-production.mjs'
+      - 'analytics/trade-museum-review.html'
+      - 'scripts/test-trade-grade-preview.mjs'
+      - 'scripts/test-browser-trade-grade-preview.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-trade-grade-evidence.mjs
+      - run: node scripts/verify-locked-trade-receipts.mjs
+      - run: node scripts/test-closed-trade-inventory.mjs
+      - run: node scripts/test-refresh-trade-ownership.mjs
+      - run: test -s data-integrity/trade-grading-v2/historical-first-game-dates-full-v1.json && test -s data-integrity/trade-grading-v2/2021-postseason-provider-receipts-v1.json
+      - run: node platform/build-fellas-central-db.mjs
+      - run: node platform/audit-fellas-trade-grade-evidence.mjs /tmp/trade-grade-evidence.json
+      - run: node scripts/test-trade-grade-candidates.mjs
+      - run: node platform/audit-fellas-trade-grade-candidates.mjs /tmp/trade-grade-evidence.json /tmp/trade-grade-candidates.json
+      - run: node platform/export-trade-grade-preview.mjs /tmp/trade-grade-candidates.json /tmp/fellas-trade-grade-preview-v1.json
+      - run: node scripts/test-trade-grade-preview.mjs /tmp/fellas-trade-grade-preview-v1.json
+      - run: node platform/export-trade-grade-release.mjs /tmp/fellas-trade-grade-preview-v1.json /tmp/fellas-central-trade-grades-v1.json
+      - run: node scripts/test-trade-grade-release.mjs /tmp/fellas-central-trade-grades-v1.json
+      - run: |
+          mkdir -p /tmp/trade-preview/data /tmp/trade-preview/analytics /tmp/trade-preview/assets
+          cp /tmp/fellas-trade-grade-preview-v1.json /tmp/trade-preview/data/
+          cp analytics/trade-museum-review.html /tmp/trade-preview/analytics/
+          cp assets/trade-grade-preview.mjs /tmp/trade-preview/assets/
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/test-browser-trade-grade-preview.mjs /tmp/trade-preview
+      - run: node scripts/test-browser-trade-grade-production.mjs /tmp/fellas-central-trade-grades-v1.json
+      - run: node scripts/rebuild-trade-grade-projection.mjs --db-ready --check
+      - run: node scripts/rebuild-central-weekly-projections.mjs --check
+      - run: node scripts/test-central-weekly-rebuild.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-museum-review-preview
+          path: /tmp/trade-preview
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-grade-evidence
+          path: |
+            /tmp/trade-grade-evidence.json
+            /tmp/trade-grade-candidates.json
+            data-integrity/trade-grading-v2/historical-first-game-dates-full-v1.json
+            /tmp/historical-trade-review-queue.json
+            /tmp/fellas-central-trade-grades-v1.json
+            data-integrity/trade-grading-v2/2021-postseason-provider-receipts-v1.json
+          if-no-files-found: error

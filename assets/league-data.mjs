@@ -4,6 +4,7 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
+ tradeGrades:'fellas-central-trade-grades-v1.json',
  matchups:'fellas-central-matchups-v1.json',
  trades:'../assets/fellas-trade-museum-data.js',
  playoffMetadata:'playoff_explorer_verified_2016_2025_v1.json',
@@ -156,6 +157,7 @@ export function loadLeagueData(key){
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
   if(key==='careerCore'){if(data.schema!=='fellas-central-career-v1'||!data.core?.managers)throw Error('Invalid central career projection');return {...data.core,regularSeasonGames:data.regularSeasonGames};}
+  if(key==='tradeGrades')return import('./trade-grade-release.mjs').then(m=>m.validateTradeGrades(data));
   if(key==='tradePARPreview'&&!Array.isArray(data.records))throw Error('Invalid archived trade PAR preview');
   if(key==='matchups'&&(data.schema!=='fellas-central-matchups-v1'||!Array.isArray(data.games)||new Set(data.games.map(g=>g.id)).size!==data.games.length))throw Error('Invalid central matchups');
   return data;

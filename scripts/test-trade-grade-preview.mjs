@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {validatePreview,selectPreview,groupPreview} from '../assets/trade-grade-preview.mjs';
+const d=validatePreview(JSON.parse(fs.readFileSync(process.argv[2],'utf8')));
+assert.equal(groupPreview(selectPreview(d)).length,58);
+assert.equal(selectPreview(d,{year:2026}).length,26);
+assert.equal(selectPreview(d,{reviewOnly:true}).length,d.review.summary.reviewRequired);
+assert(selectPreview(d,{manager:'Evans'}).every(r=>r.manager==='Evans'));
+assert.throws(()=>validatePreview({...d,status:'CERTIFIED'}));
+assert.throws(()=>validatePreview({...d,rows:d.rows.map((r,i)=>i? r:{...r,officialGrade:'A'})}));
+console.log('PASS: preview scope, filters, group coverage and publication boundary');
