@@ -39,19 +39,16 @@ fixed.coverage=String(fixed.coverage).replace(/verified 2026 Weeks 1–\d+/, 've
 if(!fixed.coverage.includes('verified 2026 Weeks 1–'+week))throw Error('Coverage sentence not found');
 const dataOut=JSON.stringify(fixed,null,2)+'\n';
 const html=fs.readFileSync(htmlPath,'utf8');
-const marker='<script id="timeline-data" type="application/json">';
-const i=html.indexOf(marker),j=html.indexOf('</script>',i);
-if(i<0||j<i)throw Error('Missing Franchise Timeline embedded source JSON');
-let pre=html.slice(0,i);
-let post=html.slice(j);
-pre=pre.replace(/through Week \d+/g,'through Week '+week);
-post=post.replace(/Current season · through Week \d+/g,'Current season · through Week '+week);
-const htmlOut=pre+marker+JSON.stringify(fixed)+post;
+// The public Timeline now derives its statistics from central projections.
+// Preserve the historical archive projection for remaining build consumers,
+// but never recreate the removed HTML payload.
+if(html.includes('id="timeline-data"'))throw Error('Legacy embedded Franchise Timeline data must not return');
+if(!html.includes("['seasonGuide','matchups','trades'"))throw Error('Franchise Timeline central binding missing');
 if(process.argv.includes('--check')){
- if(fs.readFileSync(dataPath,'utf8')!==dataOut||html!==htmlOut)
+ if(fs.readFileSync(dataPath,'utf8')!==dataOut)
   throw Error('Franchise Timeline current season stale relative to verified '+week+'-week ledger');
  console.log('FRANCHISE TIMELINE PARITY PASS: 10 managers through 2026 Week '+week);
 }else{
- fs.writeFileSync(dataPath,dataOut);fs.writeFileSync(htmlPath,htmlOut);
+ fs.writeFileSync(dataPath,dataOut);
  console.log('Regenerated editorial Franchise Timeline: 10 managers through Week '+week+'; historical trade/draft evidence preserved.');
 }
