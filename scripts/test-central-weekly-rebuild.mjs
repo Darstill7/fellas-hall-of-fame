@@ -20,6 +20,12 @@ try{
  assert.notEqual(stale.status,0);assert.match(stale.stderr,/Historical receipt projection drift waiver-receipts/);
  run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
  assert.deepEqual(fs.readFileSync(path.join(tmp,published)),priorWaivers);
+ const gradePath=path.join(tmp,'data/fellas-central-trade-grades-v1.json'),priorGrades=fs.readFileSync(gradePath);
+ fs.writeFileSync(gradePath,'{}\n');
+ const staleGrade=spawnSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs','--check'],{cwd:tmp,encoding:'utf8'});
+ assert.notEqual(staleGrade.status,0);assert.match(staleGrade.stderr,/Stale published grade projection/);
+ run('scripts/rebuild-central-weekly-projections.mjs',[],{FELLAS_APPROVE_WEEKLY_IMPORT:'YES'});
+ assert.deepEqual(fs.readFileSync(gradePath),priorGrades);
  // A late exporter failure must roll back earlier writes.
  const late=path.join(tmp,'platform/export-fellas-historical-receipts.mjs'),originalExporter=fs.readFileSync(late);
  const careerPath=path.join(tmp,'data/fellas-central-career-v1.json'),originalCareer=fs.readFileSync(careerPath);

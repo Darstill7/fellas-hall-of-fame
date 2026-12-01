@@ -65,7 +65,7 @@ const required={
  'assets/manager-record-ownership.mjs':['careerRecords','seasonGuide'],
  'assets/manager-weekly-game-log.js':['matchups','careerCore'],
  'assets/canonical-manager-record.js':['careerCore'],
- 'analytics/trade-museum.html':['trades','keeperOwnership'],
+ 'analytics/trade-museum.html':['trades','tradeGrades','keeperOwnership'],
  'assets/rivalry-archive-v3.js':['matchups','playoffBrackets','trades'],
  'analytics/keeper-tracker.html':['keeperTracker','keeperRules','keeperOwnership']
 };

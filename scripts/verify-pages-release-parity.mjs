@@ -9,6 +9,10 @@ import {resolve} from 'node:path';
 
 export const checkedPaths=[
  'index.html',
+ 'analytics/trade-museum.html',
+ 'assets/league-data.mjs',
+ 'assets/trade-grade-release.mjs',
+ 'data/fellas-central-trade-grades-v1.json',
  'managers/stilly/index.html',
  'managers/tom/index.html',
  'managers/stover/index.html',

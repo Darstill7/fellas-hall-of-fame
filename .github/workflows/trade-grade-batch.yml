@@ -5,6 +5,10 @@ on:
       - 'feature/trade-museum-grading-batch1'
     paths:
       - 'platform/trade-grade-evidence.mjs'
+      - 'platform/closed-trade-inventory.mjs'
+      - 'platform/build-fellas-transaction-facts.mjs'
+      - 'scripts/rebuild-central-weekly-projections.mjs'
+      - 'scripts/test-closed-trade-inventory.mjs'
       - 'platform/trade-grade-sources.mjs'
       - 'platform/build-fellas-central-db.mjs'
       - 'scripts/rebuild-trade-grade-projection.mjs'
@@ -39,6 +43,7 @@ jobs:
           node-version: '22'
       - run: node scripts/test-trade-grade-evidence.mjs
       - run: node scripts/verify-locked-trade-receipts.mjs
+      - run: node scripts/test-closed-trade-inventory.mjs
       - name: Retain historical source receipts once
         run: |
           set -euo pipefail
@@ -73,6 +78,8 @@ jobs:
       - run: node scripts/test-browser-trade-grade-production.mjs /tmp/fellas-central-trade-grades-v1.json
       - run: node scripts/rebuild-trade-grade-projection.mjs --db-ready
       - run: node scripts/rebuild-trade-grade-projection.mjs --db-ready --check
+      - run: node scripts/rebuild-central-weekly-projections.mjs --check
+      - run: node scripts/test-central-weekly-rebuild.mjs
       - name: Retain verified sources and generated projection on development branch only
         if: github.ref == 'refs/heads/feature/trade-museum-grading-batch1'
         run: |

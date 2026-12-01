@@ -7,10 +7,11 @@ const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:tr
 const payload=(table,where='')=>db.prepare('SELECT payload FROM '+table+' '+where).all().map(r=>JSON.parse(r.payload));
 const historical=readTradeGradeSource(db,'data-integrity/trade-grading-v2/historical-first-game-dates-full-v1.json');
 const rows=recountTradeEvidence({trades:payload('trade','ORDER BY year,id'),starts:payload('starter'),ownership:payload('trade_ownership'),coverage:payload('evidence',"WHERE domain='starterCoverage'"),games:payload('matchup'),transactions:payload('transaction_fact'),timing:{...readTradeGradeSource(db,'data-integrity/trade-point-recalculations/2026-kickoff-evidence-through-week11.json'),historical_first_game_dates:historical.dates,historical_kickoff_bounds:historical.kickoffBounds,historical_player_game_dates:readTradeGradeSource(db,'data-integrity/trade-grading-v2/historical-player-game-dates-v1.json').dates},keepers:db.prepare('SELECT year,manager,player_id,round FROM recorded_keeper_selection').all()});
+const currentWeek=db.prepare("SELECT max(week) AS week FROM matchup WHERE year=2026 AND stage='regular'").get().week;
 db.close();
 assert.equal(rows.length,118);assert.equal(new Set(rows.map(r=>r.id)).size,58);assert.equal(rows.flatMap(r=>r.assets).length,188);
 assert.equal(rows.filter(r=>r.kind==='player-for-FAAB').length,4);
-assert(rows.filter(r=>r.year===2026).every(r=>r.throughWeek===12&&r.provisional));
+assert(rows.filter(r=>r.year===2026).every(r=>r.throughWeek===Math.min(14,currentWeek)&&r.provisional));
 const summary=Array.from({length:7},(_,i)=>2020+i).map(year=>{const sides=rows.filter(r=>r.year===year);return {year,trades:new Set(sides.map(r=>r.id)).size,sides:sides.length,starts:sides.reduce((n,r)=>n+r.starts,0),boundaryStarts:sides.reduce((n,r)=>n+r.boundaryStarts,0),unresolvedBoundaryStarts:sides.reduce((n,r)=>n+r.unresolvedBoundaryStarts,0),estimatedExitWeeks:sides.flatMap(r=>r.assets).filter(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE').length,blocked:sides.filter(r=>r.issues.length).length,retentionMatches:sides.reduce((n,r)=>n+r.keeperRetention.length,0)}});
 const report={schema:'fellas-trade-grade-evidence-v1',status:'RESEARCH_ONLY',method:'Uniform conservative provider-window interior plus archived date-supported boundary starts; observed starts above position-week lower quartile; no causal win or market-value claims.',summary,rows};
 const target=process.argv[2];if(target)fs.writeFileSync(target,JSON.stringify(report,null,2)+'\n');
