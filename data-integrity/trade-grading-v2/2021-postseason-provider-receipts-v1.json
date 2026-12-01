@@ -1,0 +1,1349 @@
+{
+  "schema": "fellas-2021-postseason-provider-receipts-v1",
+  "games": [
+    {
+      "year": 2021,
+      "week": 14,
+      "source": "https://api.sleeper.app/v1/league/668633299786244096/matchups/14",
+      "sha256": "4089c88ab67555dc1c954a5bb9d4bac993f46d7a8621f07e361333ec7b1e2160",
+      "teams": [
+        {
+          "roster": "1",
+          "points": 108.94,
+          "matchupId": 4,
+          "starts": [
+            {
+              "playerId": "1166",
+              "points": 14.04
+            },
+            {
+              "playerId": "4199",
+              "points": 20
+            },
+            {
+              "playerId": "6828",
+              "points": 7.1
+            },
+            {
+              "playerId": "2449",
+              "points": 10.9
+            },
+            {
+              "playerId": "5937",
+              "points": 12.8
+            },
+            {
+              "playerId": "6081",
+              "points": 3.9
+            },
+            {
+              "playerId": "4983",
+              "points": 11.4
+            },
+            {
+              "playerId": "4098",
+              "points": 2.8
+            },
+            {
+              "playerId": "KC",
+              "points": 26
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "2",
+          "points": 162.04,
+          "matchupId": 1,
+          "starts": [
+            {
+              "playerId": "96",
+              "points": 28.64
+            },
+            {
+              "playerId": "4029",
+              "points": 34.7
+            },
+            {
+              "playerId": "7528",
+              "points": 23.9
+            },
+            {
+              "playerId": "4037",
+              "points": 15.5
+            },
+            {
+              "playerId": "5086",
+              "points": 3.5
+            },
+            {
+              "playerId": "5906",
+              "points": 15.5
+            },
+            {
+              "playerId": "2078",
+              "points": 17.7
+            },
+            {
+              "playerId": "6803",
+              "points": 15.6
+            },
+            {
+              "playerId": "SEA",
+              "points": 7
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "3",
+          "points": 104.54,
+          "matchupId": 2,
+          "starts": [
+            {
+              "playerId": "3294",
+              "points": 8.94
+            },
+            {
+              "playerId": "4663",
+              "points": 15.4
+            },
+            {
+              "playerId": "7588",
+              "points": 20.8
+            },
+            {
+              "playerId": "2309",
+              "points": 13.6
+            },
+            {
+              "playerId": "3321",
+              "points": 9.6
+            },
+            {
+              "playerId": "7600",
+              "points": 10.2
+            },
+            {
+              "playerId": "6824",
+              "points": 11.5
+            },
+            {
+              "playerId": "5038",
+              "points": 8.5
+            },
+            {
+              "playerId": "LAC",
+              "points": 6
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "4",
+          "points": 111.32,
+          "matchupId": 4,
+          "starts": [
+            {
+              "playerId": "167",
+              "points": 30.12
+            },
+            {
+              "playerId": "4111",
+              "points": 13.2
+            },
+            {
+              "playerId": "6945",
+              "points": 3.1
+            },
+            {
+              "playerId": "560",
+              "points": 0
+            },
+            {
+              "playerId": "2374",
+              "points": 25.7
+            },
+            {
+              "playerId": "1339",
+              "points": 6.7
+            },
+            {
+              "playerId": "4866",
+              "points": 17
+            },
+            {
+              "playerId": "6886",
+              "points": 13.5
+            },
+            {
+              "playerId": "ARI",
+              "points": 2
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "5",
+          "points": 73.32,
+          "matchupId": 5,
+          "starts": [
+            {
+              "playerId": "5849",
+              "points": 16.42
+            },
+            {
+              "playerId": "4035",
+              "points": 22.5
+            },
+            {
+              "playerId": "5892",
+              "points": 11.1
+            },
+            {
+              "playerId": "2410",
+              "points": 3.4
+            },
+            {
+              "playerId": "947",
+              "points": 5.3
+            },
+            {
+              "playerId": "5001",
+              "points": 0.9
+            },
+            {
+              "playerId": "6955",
+              "points": 0.4
+            },
+            {
+              "playerId": "5536",
+              "points": 1.3
+            },
+            {
+              "playerId": "GB",
+              "points": 12
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "6",
+          "points": 134.82,
+          "matchupId": 1,
+          "starts": [
+            {
+              "playerId": "4984",
+              "points": 35.22
+            },
+            {
+              "playerId": "4988",
+              "points": 8
+            },
+            {
+              "playerId": "5284",
+              "points": 5.6
+            },
+            {
+              "playerId": "4039",
+              "points": 25.8
+            },
+            {
+              "playerId": "1426",
+              "points": 7.9
+            },
+            {
+              "playerId": "367",
+              "points": 7.8
+            },
+            {
+              "playerId": "4068",
+              "points": 9.1
+            },
+            {
+              "playerId": "5872",
+              "points": 12.4
+            },
+            {
+              "playerId": "TEN",
+              "points": 23
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "7",
+          "points": 119.08,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "421",
+              "points": 22.48
+            },
+            {
+              "playerId": "7594",
+              "points": 9.3
+            },
+            {
+              "playerId": "4018",
+              "points": 7.8
+            },
+            {
+              "playerId": "6786",
+              "points": 11.1
+            },
+            {
+              "playerId": "2133",
+              "points": 29.1
+            },
+            {
+              "playerId": "7553",
+              "points": 8.6
+            },
+            {
+              "playerId": "1535",
+              "points": 12.9
+            },
+            {
+              "playerId": "6853",
+              "points": 14.8
+            },
+            {
+              "playerId": "TB",
+              "points": 3
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "8",
+          "points": 144.8,
+          "matchupId": 2,
+          "starts": [
+            {
+              "playerId": "6797",
+              "points": 24.9
+            },
+            {
+              "playerId": "3969",
+              "points": 22.2
+            },
+            {
+              "playerId": "2168",
+              "points": 9.7
+            },
+            {
+              "playerId": "6794",
+              "points": 17
+            },
+            {
+              "playerId": "5846",
+              "points": 6.3
+            },
+            {
+              "playerId": "515",
+              "points": 8.7
+            },
+            {
+              "playerId": "7564",
+              "points": 22.8
+            },
+            {
+              "playerId": "5955",
+              "points": 22.2
+            },
+            {
+              "playerId": "DEN",
+              "points": 11
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "9",
+          "points": 109.52,
+          "matchupId": 5,
+          "starts": [
+            {
+              "playerId": "4046",
+              "points": 19.32
+            },
+            {
+              "playerId": "6820",
+              "points": 17.7
+            },
+            {
+              "playerId": "4962",
+              "points": 7.9
+            },
+            {
+              "playerId": "7496",
+              "points": 4.6
+            },
+            {
+              "playerId": "5848",
+              "points": 6.6
+            },
+            {
+              "playerId": "1466",
+              "points": 4.2
+            },
+            {
+              "playerId": "4217",
+              "points": 27.6
+            },
+            {
+              "playerId": "1825",
+              "points": 12.6
+            },
+            {
+              "playerId": "NO",
+              "points": 9
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "10",
+          "points": 65.48,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "4881",
+              "points": 1.18
+            },
+            {
+              "playerId": "5850",
+              "points": 7.5
+            },
+            {
+              "playerId": "3164",
+              "points": 8.5
+            },
+            {
+              "playerId": "2216",
+              "points": 18.1
+            },
+            {
+              "playerId": "5927",
+              "points": 0
+            },
+            {
+              "playerId": "5012",
+              "points": 23
+            },
+            {
+              "playerId": "6783",
+              "points": 7.2
+            },
+            {
+              "playerId": "7596",
+              "points": 0
+            },
+            {
+              "playerId": "MIA",
+              "points": 0
+            }
+          ],
+          "scoreReconciled": true
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "week": 15,
+      "source": "https://api.sleeper.app/v1/league/668633299786244096/matchups/15",
+      "sha256": "5824c8efa508ecf83be736a0b90ff30e37c7af403697ade036ed073ed9710cb4",
+      "teams": [
+        {
+          "roster": "1",
+          "points": 88.68,
+          "matchupId": 4,
+          "starts": [
+            {
+              "playerId": "1166",
+              "points": 9.48
+            },
+            {
+              "playerId": "4199",
+              "points": 14
+            },
+            {
+              "playerId": "2320",
+              "points": 6.6
+            },
+            {
+              "playerId": "2449",
+              "points": 11.5
+            },
+            {
+              "playerId": "5937",
+              "points": 7.3
+            },
+            {
+              "playerId": "5022",
+              "points": 18
+            },
+            {
+              "playerId": "4983",
+              "points": 9.8
+            },
+            {
+              "playerId": "6828",
+              "points": 10
+            },
+            {
+              "playerId": "JAX",
+              "points": 2
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "2",
+          "points": 109.02,
+          "matchupId": 1,
+          "starts": [
+            {
+              "playerId": "96",
+              "points": 23.82
+            },
+            {
+              "playerId": "4029",
+              "points": 10.1
+            },
+            {
+              "playerId": "7528",
+              "points": 3.6
+            },
+            {
+              "playerId": "4037",
+              "points": 7.9
+            },
+            {
+              "playerId": "1479",
+              "points": 16.8
+            },
+            {
+              "playerId": "5906",
+              "points": 5.8
+            },
+            {
+              "playerId": "4950",
+              "points": 19.9
+            },
+            {
+              "playerId": "6803",
+              "points": 4.1
+            },
+            {
+              "playerId": "DAL",
+              "points": 17
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "3",
+          "points": 84.68,
+          "matchupId": 3,
+          "starts": [
+            {
+              "playerId": "3294",
+              "points": 10.58
+            },
+            {
+              "playerId": "4663",
+              "points": 16.2
+            },
+            {
+              "playerId": "7588",
+              "points": 10.1
+            },
+            {
+              "playerId": "2309",
+              "points": 1.8
+            },
+            {
+              "playerId": "3321",
+              "points": 27.8
+            },
+            {
+              "playerId": "7600",
+              "points": 5.7
+            },
+            {
+              "playerId": "6824",
+              "points": 6.8
+            },
+            {
+              "playerId": "5038",
+              "points": 4.7
+            },
+            {
+              "playerId": "LAC",
+              "points": 1
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "4",
+          "points": 62.76,
+          "matchupId": 5,
+          "starts": [
+            {
+              "playerId": "167",
+              "points": 4.76
+            },
+            {
+              "playerId": "4111",
+              "points": 14.5
+            },
+            {
+              "playerId": "5000",
+              "points": 5.3
+            },
+            {
+              "playerId": "7571",
+              "points": 1
+            },
+            {
+              "playerId": "6886",
+              "points": 1.9
+            },
+            {
+              "playerId": "1339",
+              "points": 10.4
+            },
+            {
+              "playerId": "4866",
+              "points": 7.4
+            },
+            {
+              "playerId": "6945",
+              "points": 15.5
+            },
+            {
+              "playerId": "ARI",
+              "points": 2
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "5",
+          "points": 98.18,
+          "matchupId": 4,
+          "starts": [
+            {
+              "playerId": "5849",
+              "points": 11.58
+            },
+            {
+              "playerId": "4035",
+              "points": 4.1
+            },
+            {
+              "playerId": "5892",
+              "points": 8.8
+            },
+            {
+              "playerId": "2319",
+              "points": 14.8
+            },
+            {
+              "playerId": "830",
+              "points": 8.4
+            },
+            {
+              "playerId": "5001",
+              "points": 16.7
+            },
+            {
+              "playerId": "6955",
+              "points": 16.3
+            },
+            {
+              "playerId": "7611",
+              "points": 3.5
+            },
+            {
+              "playerId": "MIN",
+              "points": 14
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "6",
+          "points": 107.7,
+          "matchupId": 3,
+          "starts": [
+            {
+              "playerId": "4984",
+              "points": 19.8
+            },
+            {
+              "playerId": "4988",
+              "points": 15.8
+            },
+            {
+              "playerId": "5347",
+              "points": 7.3
+            },
+            {
+              "playerId": "4039",
+              "points": 31.2
+            },
+            {
+              "playerId": "6801",
+              "points": 3.3
+            },
+            {
+              "playerId": "6279",
+              "points": 0
+            },
+            {
+              "playerId": "4068",
+              "points": 6.4
+            },
+            {
+              "playerId": "5872",
+              "points": 16.9
+            },
+            {
+              "playerId": "TEN",
+              "points": 7
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "7",
+          "points": 94.96,
+          "matchupId": 2,
+          "starts": [
+            {
+              "playerId": "421",
+              "points": 15.46
+            },
+            {
+              "playerId": "6813",
+              "points": 24
+            },
+            {
+              "playerId": "4018",
+              "points": 6.5
+            },
+            {
+              "playerId": "6786",
+              "points": 8
+            },
+            {
+              "playerId": "2133",
+              "points": 13.4
+            },
+            {
+              "playerId": "7553",
+              "points": 10.7
+            },
+            {
+              "playerId": "1535",
+              "points": 3.3
+            },
+            {
+              "playerId": "7594",
+              "points": 4.6
+            },
+            {
+              "playerId": "TB",
+              "points": 9
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "8",
+          "points": 73.44,
+          "matchupId": 2,
+          "starts": [
+            {
+              "playerId": "6797",
+              "points": 23.04
+            },
+            {
+              "playerId": "3969",
+              "points": 10.2
+            },
+            {
+              "playerId": "2168",
+              "points": 2.9
+            },
+            {
+              "playerId": "6794",
+              "points": 12.7
+            },
+            {
+              "playerId": "5846",
+              "points": 8.2
+            },
+            {
+              "playerId": "515",
+              "points": 3.9
+            },
+            {
+              "playerId": "7564",
+              "points": 0.8
+            },
+            {
+              "playerId": "5955",
+              "points": 2.7
+            },
+            {
+              "playerId": "CLE",
+              "points": 9
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "9",
+          "points": 116.7,
+          "matchupId": 5,
+          "starts": [
+            {
+              "playerId": "4046",
+              "points": 29.6
+            },
+            {
+              "playerId": "6820",
+              "points": 8
+            },
+            {
+              "playerId": "5916",
+              "points": 3.7
+            },
+            {
+              "playerId": "6819",
+              "points": 1.2
+            },
+            {
+              "playerId": "5848",
+              "points": 9.3
+            },
+            {
+              "playerId": "1466",
+              "points": 37.1
+            },
+            {
+              "playerId": "4217",
+              "points": 12.3
+            },
+            {
+              "playerId": "7525",
+              "points": 5.5
+            },
+            {
+              "playerId": "BUF",
+              "points": 10
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "10",
+          "points": 96.28,
+          "matchupId": 1,
+          "starts": [
+            {
+              "playerId": "6770",
+              "points": 12.78
+            },
+            {
+              "playerId": "5850",
+              "points": 10.9
+            },
+            {
+              "playerId": "3164",
+              "points": 14.7
+            },
+            {
+              "playerId": "2216",
+              "points": 1.9
+            },
+            {
+              "playerId": "6783",
+              "points": 0
+            },
+            {
+              "playerId": "5012",
+              "points": 31.6
+            },
+            {
+              "playerId": "5980",
+              "points": 5.4
+            },
+            {
+              "playerId": "4137",
+              "points": 8
+            },
+            {
+              "playerId": "MIA",
+              "points": 11
+            }
+          ],
+          "scoreReconciled": true
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "week": 16,
+      "source": "https://api.sleeper.app/v1/league/668633299786244096/matchups/16",
+      "sha256": "0f58c88de0d5a7c9e756bbb6b2411abf38a9c5b1d3b4152ee54b2a1bd88371de",
+      "teams": [
+        {
+          "roster": "1",
+          "points": 82.24,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "1234",
+              "points": 16.54
+            },
+            {
+              "playerId": "4199",
+              "points": 11.2
+            },
+            {
+              "playerId": "2320",
+              "points": 0.5
+            },
+            {
+              "playerId": "2449",
+              "points": 18
+            },
+            {
+              "playerId": "5937",
+              "points": 12.1
+            },
+            {
+              "playerId": "5022",
+              "points": 3.8
+            },
+            {
+              "playerId": "4983",
+              "points": 8
+            },
+            {
+              "playerId": "6828",
+              "points": 7.1
+            },
+            {
+              "playerId": "SEA",
+              "points": 5
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "2",
+          "points": 133.98,
+          "matchupId": 1,
+          "starts": [
+            {
+              "playerId": "96",
+              "points": 19.98
+            },
+            {
+              "playerId": "5131",
+              "points": 30.2
+            },
+            {
+              "playerId": "7528",
+              "points": 13.5
+            },
+            {
+              "playerId": "2078",
+              "points": 11.7
+            },
+            {
+              "playerId": "1479",
+              "points": 5.5
+            },
+            {
+              "playerId": "4993",
+              "points": 3.7
+            },
+            {
+              "playerId": "4950",
+              "points": 8.3
+            },
+            {
+              "playerId": "5052",
+              "points": 15.1
+            },
+            {
+              "playerId": "DAL",
+              "points": 26
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "3",
+          "points": 63.5,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "3294",
+              "points": 30.3
+            },
+            {
+              "playerId": "4663",
+              "points": 0
+            },
+            {
+              "playerId": "7588",
+              "points": 9
+            },
+            {
+              "playerId": "2309",
+              "points": 18
+            },
+            {
+              "playerId": "3321",
+              "points": 2.9
+            },
+            {
+              "playerId": "7600",
+              "points": 0
+            },
+            {
+              "playerId": "6824",
+              "points": 1
+            },
+            {
+              "playerId": "5038",
+              "points": 7.3
+            },
+            {
+              "playerId": "LAC",
+              "points": -5
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "4",
+          "points": 90.68,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "167",
+              "points": 14.38
+            },
+            {
+              "playerId": "4111",
+              "points": 7.7
+            },
+            {
+              "playerId": "5000",
+              "points": 22.7
+            },
+            {
+              "playerId": "7571",
+              "points": 10.6
+            },
+            {
+              "playerId": "6886",
+              "points": 6.1
+            },
+            {
+              "playerId": "1339",
+              "points": 9.4
+            },
+            {
+              "playerId": "4866",
+              "points": 3.3
+            },
+            {
+              "playerId": "2374",
+              "points": 4.5
+            },
+            {
+              "playerId": "LAR",
+              "points": 12
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "5",
+          "points": 114,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "5849",
+              "points": 20.9
+            },
+            {
+              "playerId": "4035",
+              "points": 6.9
+            },
+            {
+              "playerId": "6955",
+              "points": 1
+            },
+            {
+              "playerId": "7547",
+              "points": 21.5
+            },
+            {
+              "playerId": "2319",
+              "points": 0
+            },
+            {
+              "playerId": "5001",
+              "points": 18.2
+            },
+            {
+              "playerId": "5892",
+              "points": 20.1
+            },
+            {
+              "playerId": "7607",
+              "points": 13.4
+            },
+            {
+              "playerId": "GB",
+              "points": 12
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "6",
+          "points": 147.46,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "4984",
+              "points": 30.96
+            },
+            {
+              "playerId": "4988",
+              "points": 26.9
+            },
+            {
+              "playerId": "5347",
+              "points": 2.3
+            },
+            {
+              "playerId": "4039",
+              "points": 16.3
+            },
+            {
+              "playerId": "6801",
+              "points": 38.4
+            },
+            {
+              "playerId": "6279",
+              "points": 0
+            },
+            {
+              "playerId": "4068",
+              "points": 0
+            },
+            {
+              "playerId": "5872",
+              "points": 22.6
+            },
+            {
+              "playerId": "TEN",
+              "points": 10
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "7",
+          "points": 138.28,
+          "matchupId": 1,
+          "starts": [
+            {
+              "playerId": "421",
+              "points": 5.68
+            },
+            {
+              "playerId": "6813",
+              "points": 11.8
+            },
+            {
+              "playerId": "4018",
+              "points": 29.5
+            },
+            {
+              "playerId": "6786",
+              "points": 8.4
+            },
+            {
+              "playerId": "2133",
+              "points": 28.4
+            },
+            {
+              "playerId": "7553",
+              "points": 13.2
+            },
+            {
+              "playerId": "1535",
+              "points": 7.8
+            },
+            {
+              "playerId": "5987",
+              "points": 14.5
+            },
+            {
+              "playerId": "TB",
+              "points": 19
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "8",
+          "points": 93.24,
+          "matchupId": 2,
+          "starts": [
+            {
+              "playerId": "6797",
+              "points": 16.94
+            },
+            {
+              "playerId": "6151",
+              "points": 5.3
+            },
+            {
+              "playerId": "2168",
+              "points": 9
+            },
+            {
+              "playerId": "6794",
+              "points": 15.6
+            },
+            {
+              "playerId": "5846",
+              "points": 12.1
+            },
+            {
+              "playerId": "515",
+              "points": 2.8
+            },
+            {
+              "playerId": "7564",
+              "points": 16
+            },
+            {
+              "playerId": "5955",
+              "points": 11.5
+            },
+            {
+              "playerId": "ATL",
+              "points": 4
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "9",
+          "points": 87.12,
+          "matchupId": null,
+          "starts": [
+            {
+              "playerId": "4046",
+              "points": 21.32
+            },
+            {
+              "playerId": "5916",
+              "points": 1.7
+            },
+            {
+              "playerId": "6820",
+              "points": 9.6
+            },
+            {
+              "playerId": "6819",
+              "points": 12.5
+            },
+            {
+              "playerId": "5848",
+              "points": 6.9
+            },
+            {
+              "playerId": "4217",
+              "points": 3.1
+            },
+            {
+              "playerId": "1689",
+              "points": 5.5
+            },
+            {
+              "playerId": "7525",
+              "points": 17.5
+            },
+            {
+              "playerId": "NO",
+              "points": 9
+            }
+          ],
+          "scoreReconciled": true
+        },
+        {
+          "roster": "10",
+          "points": 118.2,
+          "matchupId": 2,
+          "starts": [
+            {
+              "playerId": "6770",
+              "points": 38.1
+            },
+            {
+              "playerId": "5850",
+              "points": 10.9
+            },
+            {
+              "playerId": "3164",
+              "points": 16.7
+            },
+            {
+              "playerId": "6783",
+              "points": 8.5
+            },
+            {
+              "playerId": "5927",
+              "points": 5.5
+            },
+            {
+              "playerId": "5012",
+              "points": 22.5
+            },
+            {
+              "playerId": "5967",
+              "points": 6
+            },
+            {
+              "playerId": "4137",
+              "points": 0
+            },
+            {
+              "playerId": "NYJ",
+              "points": 10
+            }
+          ],
+          "scoreReconciled": true
+        }
+      ]
+    }
+  ]
+}
