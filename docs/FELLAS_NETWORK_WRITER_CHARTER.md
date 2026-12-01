@@ -15,3 +15,6 @@ Complementary publication after Wednesday waivers: upcoming games, new transacti
 
 ## Release gate
 Use approved canonical hub data for scorecards, standings and records. Validate exact edition claims against the issue-week cutoff, distinguish regular season from postseason, disclose incomplete historical coverage and unresolved evidence. Verify external NFL facts, and avoid unsupported playoff probabilities. Preserve the amber/dark mobile editorial design and sharing experience. No publication until required source and browser checks pass. Correct factual errors transparently. Existing editions remain intact.
+
+## Commissioner and publication rule (December 1, 2026)
+The columnist has no known editor. Stilly is the Commissioner and a regular target, never the editor. Tuesday Hangover includes a distinct broken-records section with new league records, ties and personal bests clearly distinguished, when evidence warrants. Comedy must be ruthless, creative and grounded in verified facts; profanity alone is not a punchline.

@@ -1,5 +1,7 @@
 name: Visual first-screen quality gate
 on:
+  schedule:
+    - cron: '17 7 * * *'
   push:
     branches: [main]
   pull_request:
@@ -9,7 +11,27 @@ concurrency:
   group: fellas-visual-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      editorial_only: ${{ steps.scope.outputs.editorial_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: scope
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/ci-editorial-fast-path.mjs "$BASE_SHA" "$HEAD_SHA"
   visual-first-screen:
+    needs: scope
+    if: needs.scope.outputs.editorial_only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

@@ -20,8 +20,9 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/verify-tuesday-hangover.mjs
-      - run: node --check tuesday-hangover/week-12.mjs
+      - run: git fetch --no-tags origin e2d46f67f2c2d98db65b6525891fa54305679f09
       - run: node scripts/verify-tuesday-hangover-week12.mjs
+      - run: node --check tuesday-hangover/week-12.mjs
   iphone:
     runs-on: ubuntu-24.04
     steps:
@@ -38,16 +39,11 @@ jobs:
           import cairosvg, io
           from PIL import Image
           from pathlib import Path
-          p=Path('tuesday-hangover/assets/2026-week-11-social.jpg')
-          assert p.is_file(), 'Committed JPEG required before release'
-          with Image.open(p) as im: assert im.size==(1200,630) and im.format=='JPEG'
-          assert p.stat().st_size<500000
-          svg=Path('tuesday-hangover/assets/2026-week-12-social.svg')
-          out=svg.with_suffix('.jpg')
-          with Image.open(io.BytesIO(cairosvg.svg2png(url=str(svg)))) as im:
-              im.convert('RGB').save(out,quality=90,optimize=True)
-          with Image.open(out) as im: assert im.size==(1200,630) and im.format=='JPEG'
-          assert out.stat().st_size<500000
+          for week in (11,12):
+              p=Path(f'tuesday-hangover/assets/2026-week-{week}-social.jpg')
+              assert p.is_file(), 'Committed JPEG required before release'
+              with Image.open(p) as im: assert im.size==(1200,630) and im.format=='JPEG'
+              assert p.stat().st_size<500000
           PY
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium webkit
@@ -60,32 +56,3 @@ jobs:
             data-integrity/hangover-preview/
             tuesday-hangover/assets/2026-week-11-social.jpg
             tuesday-hangover/assets/2026-week-12-social.jpg
-  commit-week12-social:
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 335 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'editorial/tuesday-hangover-week-12'
-    permissions:
-      contents: write
-      actions: read
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: editorial/tuesday-hangover-week-12
-      - uses: actions/download-artifact@v4
-        with:
-          name: hangover-iphone-preview
-          run-id: 46653993699
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/week12-social
-      - name: Commit exact verified JPEG if absent
-        run: |
-          set -euo pipefail
-          FILE=tuesday-hangover/assets/2026-week-12-social.jpg
-          SRC="$RUNNER_TEMP/week12-social/$FILE"
-          echo "ebc4858f570bfef3c3cb0ed695081435d134284883f58f293e3ea3fdabfefd62  $SRC" | sha256sum -c -
-          if test -f "$FILE"; then cmp "$SRC" "$FILE"; exit 0; fi
-          cp "$SRC" "$FILE"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- "$FILE"
-          git commit -m 'Commit verified Tuesday Hangover Week 12 social JPEG'
-          git push origin HEAD:refs/heads/editorial/tuesday-hangover-week-12
