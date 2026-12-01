@@ -615,7 +615,7 @@ function mountManagerHomeHub(){
  const hub=document.createElement('section');hub.className='manager-home-hub';
  hub.setAttribute('aria-label',who+' personal league hub');
  const chapterLabel=document.createElement('p');chapterLabel.className='manager-home-kicker';
- chapterLabel.textContent='FRANCHISE DIRECTORY';
+ chapterLabel.textContent='03 / FRANCHISE DIRECTORY';
  const h=document.createElement('h2');h.textContent='Explore '+who+'’s career';
  const note=document.createElement('p');note.textContent='Start with the story or your record book. The remaining paths lead to seasons, rivalries, report cards and roster decisions.';
  note.className='manager-home-hub-note';
@@ -678,14 +678,9 @@ function mountManagerHomeHub(){
   more.append(summary);
   featureDirectory.before(more);more.append(featureDirectory);
   const rankedResearch=document.createElement('a');rankedResearch.href='../../analytics/greatest-worst-trades.html?manager='+encodeURIComponent(who)+'#research-heading';rankedResearch.textContent='Historical ranked trade research →';rankedResearch.className='profile-ranked-trade-research';more.append(rankedResearch);
+  // Native disclosure plus explicit routing: never depend on fragment auto-reveal.
   const reveal=()=>{more.open=true};
   hub.querySelector('.manager-home-hub-tile')?.addEventListener('click',reveal,{capture:true});
-  // All existing Explore topics links and hash history must open the archive disclosure.
-  document.addEventListener('click',event=>{
-   const link=event.target.closest?.('a[href="#profile-features"]');
-   if(link&&!event.defaultPrevented&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&event.button===0)reveal();
-  },true);
-  window.addEventListener('hashchange',()=>{if(location.hash==='#profile-features')reveal()});
   if(location.hash==='#profile-features')reveal();
  }
 }
@@ -1016,6 +1011,28 @@ if(main&&tabs){
   });
  }
  focusBack.addEventListener('click',returnToFeatureDirectory);
+ // One owner for directory navigation, after all profile controllers have mounted.
+ function openTopicDirectory({navigate=false,focus=false}={}){
+  const directory=document.getElementById('profile-features');
+  if(!directory)return;
+  clearFeatureFocus();
+  document.body.classList.add('profile-landing');
+  for(let node=directory;node&&node!==main;node=node.parentElement){
+   if(node.tagName==='DETAILS')node.open=true;
+   if(node===directory||node.classList.contains('manager-home-base'))node.hidden=false;
+  }
+  if(navigate&&location.hash!=='#profile-features')history.pushState(null,'','#profile-features');
+  directory.scrollIntoView({block:'start',behavior:'instant'});
+  if(focus){const heading=directory.querySelector('h2')||directory;heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ }
+ document.addEventListener('click',event=>{
+  const link=event.target.closest?.('a[href="#profile-features"]');
+  if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+  event.preventDefault();openTopicDirectory({navigate:true,focus:true});
+ },true);
+ window.addEventListener('hashchange',()=>{if(location.hash==='#profile-features')openTopicDirectory()});
+ window.addEventListener('popstate',()=>{if(location.hash==='#profile-features')openTopicDirectory()});
+
  // Escape provides a predictable exit from a focused evidence view.
  document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&document.body.classList.contains('profile-feature-focused')&&
@@ -1171,7 +1188,7 @@ if(main&&tabs){
  back.setAttribute('aria-label','Return to the manager feature directory');
  back.hidden=true;
  document.body.append(back);
- back.addEventListener('click',()=>document.getElementById('profile-features')?.scrollIntoView({behavior:'smooth',block:'start'}));
+ back.addEventListener('click',()=>openTopicDirectory({navigate:true,focus:true}));
  let framePending=false;
  const updateBack=()=>{
   framePending=false;
