@@ -14,6 +14,7 @@ on:
       - 'assets/trade-grade-preview.mjs'
       - 'analytics/trade-museum-review.html'
       - 'scripts/test-trade-grade-preview.mjs'
+      - 'scripts/test-browser-trade-grade-preview.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,6 +39,9 @@ jobs:
           cp /tmp/fellas-trade-grade-preview-v1.json /tmp/trade-preview/data/
           cp analytics/trade-museum-review.html /tmp/trade-preview/analytics/
           cp assets/trade-grade-preview.mjs /tmp/trade-preview/assets/
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/test-browser-trade-grade-preview.mjs /tmp/trade-preview
       - uses: actions/upload-artifact@v4
         with:
           name: trade-museum-review-preview

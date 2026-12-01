@@ -14,3 +14,7 @@ assert.equal(rows[0].assetSensitivity[0],rows[0].assetSensitivity[1]);
 const unknown=buildCandidates([{...row,netFaab:10},{...row,manager:'B',netFaab:-10}]);assert(unknown[0].assetSensitivity[0]<unknown[0].assetSensitivity[1]);
 assert.equal(unknown[0].assetBasis,'UNCERTAIN_COMPENSATION');
 assert(rows[0].postseasonSensitivity[0]<=rows[0].postseasonSensitivity[1]);
+
+assert(buildBangers(three,{featuredIds:['x']})[0].rating>=4);
+assert(buildBangers(three,{headlineIds:['x']})[0].reasons.includes('Documented championship trade headline'));
+assert(rows[0].explanation.includes('Leading acquired starter'));

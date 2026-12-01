@@ -51,7 +51,9 @@ export function buildCandidates(rows,{postseason=[],regularGames=[]}={}){
   const low=scenario(false,unknownAsset?0:knownAsset),high=scenario(false,unknownAsset?100:knownAsset);
   const bracketLow=scenario(false,null,0),bracketHigh=scenario(false,null,2);
   const postseasonIncomplete=!postEvidence||postEvidence.reconciled===false||bracketCount===null;
-  const explanation=r.manager+' received '+(r.incoming.map(p=>p.name).join(', ')||'FAAB')+' and sent '+(r.outgoing.map(p=>p.name).join(', ')||'FAAB')+'. Recorded '+r.starts+' attributed regular-season starts for '+r.points.toFixed(2)+' points'+(r.utility!==null?' and '+r.utility.toFixed(2)+' points above the observed positional starter quartile':'')+'. '+(keeperBonus?'Potential +'+keeperBonus+' keeper retention bonus. ':'')+(postEvidence?'Archived postseason contribution: '+(postEvidence.bracketPoints??'unknown')+' title-bracket points. ':'')+(blockers.length?'Limitations: '+blockers.join('; ')+'.':'')+' No causal win claim.';
+  const leading=r.assets.map(a=>({name:a.name,points:round(a.observed.reduce((n,p)=>n+p.points,0)),starts:a.observed.length})).filter(a=>a.starts).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name))[0];
+  const peerUtility=peers.every(p=>p.utility!==null)?round(peers.reduce((n,p)=>n+p.utility,0)/peers.length):null;
+  const explanation=r.manager+' received '+(r.incoming.map(p=>p.name).join(', ')||'FAAB')+' and sent '+(r.outgoing.map(p=>p.name).join(', ')||'FAAB')+'. Recorded '+r.starts+' attributed regular-season starts for '+r.points.toFixed(2)+' points'+(r.utility!==null?' and '+r.utility.toFixed(2)+' points above the observed positional starter quartile':'')+'. '+(keeperBonus?'Potential +'+keeperBonus+' keeper retention bonus. ':'')+(postEvidence?'Archived postseason contribution: '+(postEvidence.bracketPoints??'unknown')+' title-bracket points. ':'')+(blockers.length?'Limitations: '+blockers.join('; ')+'.':'')+(leading?' Leading acquired starter: '+leading.name+' ('+leading.points.toFixed(2)+' points across '+leading.starts+' starts). ':'')+(peerUtility!==null&&r.utility!==null&&r.kind==='player-trade'?' Relative to '+(peers.length>1?'the other managers’ average':'the other receiving package')+', this side recorded '+Math.abs(round(r.utility-peerUtility)).toFixed(2)+' '+(r.utility>=peerUtility?'more':'fewer')+' positional surplus points. ':'')+(r.netFaab?' Net FAAB: '+(r.netFaab>0?'+':'')+r.netFaab+'. ':'')+(r.voidedPicks?' Historical voided pick transfers carry no realized value. ':'')+(regularCount?' '+regularCount+' regular-season winning margins were no larger than acquired starter production. ':'')+' No causal win claim.';
   return {...r,candidate,inclusiveBoundaryScenario:inclusive,assetSensitivity:low&&high?[low.score,high.score]:null,assetBasis:unknownAsset?'UNCERTAIN_COMPENSATION':'KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET',postseasonSensitivity:postseasonIncomplete&&bracketLow&&bracketHigh?[bracketLow.score,bracketHigh.score]:null,keeperBonus,postseason:postEvidence,regularMarginSensitiveWeeks:regularCount,observedStartWeeks:regularSensitive,blockers,explanation,officialGrade:null};
  });
 }
@@ -78,7 +80,7 @@ export function aggregateCandidates(rows){
  }
  // Banger is a descriptive entertainment index, deliberately not a grade.
  // No unverifiable player reputation or imagined league reaction.
- export function buildBangers(rows){
+ export function buildBangers(rows,{featuredIds=[],headlineIds=[]}={}){
  const groups=new Map();for(const r of rows){if(!groups.has(r.id))groups.set(r.id,[]);groups.get(r.id).push(r);}
  return [...groups].map(([id,rs])=>{
  const players=rs.reduce((n,r)=>n+r.incoming.length,0);
@@ -88,9 +90,11 @@ export function aggregateCandidates(rows){
  if(players>=7)reasons.push('Seven or more players moved');
  if(rs.length>=3)reasons.push('Multi-manager deal');
  if(total>=200)reasons.push('200+ attributed regular-season starter points');
+ if(featuredIds.includes(id))reasons.push('Documented franchise-defining trade storyline');
+ if(headlineIds.includes(id))reasons.push('Documented championship trade headline');
  if(rs.some(r=>r.keeperRetention.length))reasons.push('Observed later keeper retention');
  if(rs.some(r=>(r.postseason?.bracketPoints??0)>=25))reasons.push('25+ documented title-bracket points on one side');
- return {id,year:rs[0].year,players,participants:rs.map(r=>r.manager),rating:Math.min(5,1+reasons.length),reasons,status:'EXPERIMENTAL_RULE_BASED',provisional:rs[0].provisional};
+ return {id,year:rs[0].year,players,participants:rs.map(r=>r.manager),rating:Math.min(5,Math.max(featuredIds.includes(id)?4:1,headlineIds.includes(id)?4:1,1+reasons.length)),reasons,status:'EXPERIMENTAL_RULE_BASED',provisional:rs[0].provisional};
  });
  }
 
