@@ -1,6 +1,7 @@
 // Real Week 11 replay in a disposable checkout. Provider-normalized archived
 // Flaim receipts are adapted into the Sleeper wire shape; no live requests.
 import fs from 'node:fs';
+import {copyWeeklyFixture} from './copy-weekly-fixture.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -63,7 +64,7 @@ const bad=structuredClone(bundle);bad.rawTransactions.pop();
 assert.throws(()=>prepareWeeklyEvidence(candidate,bad,p=>byPath[p]),/Evidence normalization changed/);
 const root=process.cwd(),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'fellas-real-replay-'));
 try{
- for(const d of ['data','data-integrity','platform','scripts','assets'])fs.cpSync(path.join(root,d),path.join(tmp,d),{recursive:true});
+ copyWeeklyFixture(root,tmp);
  // Restore approved scoring ledger; the replay reconstructs the supporting
  // domains and regenerates all central public projections from those inputs.
  for(const [p,d] of Object.entries(updates))fs.writeFileSync(path.join(tmp,p),JSON.stringify(d,null,2)+'\n');
@@ -71,6 +72,6 @@ try{
  assert.equal(outputs.length,21);
  assert(outputs.includes('data/fellas-central-trade-grades-v1.json'),'Trade grades must participate in real weekly replay parity');
  execFileSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},stdio:'inherit'});
- for(const p of outputs)assert.deepEqual(fs.readFileSync(path.join(tmp,p)),fs.readFileSync(path.join(root,p)),'Week 11 replay projection mismatch '+p);
+ for(const p of outputs)assert(fs.readFileSync(path.join(tmp,p)).equals(fs.readFileSync(path.join(root,p))),'Week 11 replay projection mismatch '+p);
  console.log('PASS: real Week 11 supporting receipt replay, 21/21 published projections byte-identical');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}

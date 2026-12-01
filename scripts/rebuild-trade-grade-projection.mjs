@@ -8,6 +8,6 @@ try{
  run('platform/export-trade-grade-preview.mjs',[path.join(tmp,'candidates.json'),path.join(tmp,'preview.json')]);
  run('platform/export-trade-grade-release.mjs',[path.join(tmp,'preview.json'),output]);
  run('scripts/test-trade-grade-release.mjs',[output]);
- if(process.argv.includes('--check'))assert.deepEqual(fs.readFileSync(target),fs.readFileSync(output),'Stale published grade projection');else fs.copyFileSync(output,target);
+ if(process.argv.includes('--check'))assert(fs.readFileSync(target).equals(fs.readFileSync(output)),'Stale published grade projection');else fs.copyFileSync(output,target);
  console.log('PASS: offline central grade projection '+(process.argv.includes('--check')?'parity':'generation'));
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}

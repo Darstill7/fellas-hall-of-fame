@@ -11,6 +11,9 @@ on:
       - 'scripts/prepare-weekly-domain-evidence.mjs'
       - 'platform/build-fellas-transaction-facts.mjs'
       - 'scripts/rebuild-central-weekly-projections.mjs'
+      - 'scripts/test-central-weekly-rebuild.mjs'
+      - 'scripts/test-real-weekly-evidence-replay.mjs'
+      - 'scripts/copy-weekly-fixture.mjs'
       - 'scripts/test-closed-trade-inventory.mjs'
       - 'platform/trade-grade-sources.mjs'
       - 'platform/build-fellas-central-db.mjs'
@@ -35,7 +38,7 @@ on:
       - 'scripts/test-browser-trade-grade-preview.mjs'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -48,21 +51,7 @@ jobs:
       - run: node scripts/verify-locked-trade-receipts.mjs
       - run: node scripts/test-closed-trade-inventory.mjs
       - run: node scripts/test-refresh-trade-ownership.mjs
-      - name: Retain historical source receipts once
-        run: |
-          set -euo pipefail
-          d=data-integrity/trade-grading-v2
-          if [ ! -s "$d/historical-first-game-dates-full-v1.json" ]; then
-            curl --fail --silent --show-error --location --retry 3 'https://raw.githubusercontent.com/nflverse/nfldata/363112443ef4c9bf141c40563d3cce8967ad8f48/data/games.csv' -o /tmp/nfl-games-pinned.csv
-            node scripts/build-historical-kickoff-dates.mjs /tmp/nfl-games-pinned.csv "$d/historical-first-game-dates-full-v1.json"
-          fi
-          if [ ! -s "$d/2021-postseason-provider-receipts-v1.json" ]; then
-            mkdir -p /tmp/sleeper-2021
-            for week in 14 15 16; do
-              curl --fail --silent --show-error --location --retry 2 --max-time 45 "https://api.sleeper.app/v1/league/668633299786244096/matchups/$week" -o "/tmp/sleeper-2021/2021-week$week.json"
-            done
-            node scripts/recover-2021-postseason.mjs /tmp/sleeper-2021 "$d/2021-postseason-provider-receipts-v1.json"
-          fi
+      - run: test -s data-integrity/trade-grading-v2/historical-first-game-dates-full-v1.json && test -s data-integrity/trade-grading-v2/2021-postseason-provider-receipts-v1.json
       - run: node platform/build-fellas-central-db.mjs
       - run: node platform/audit-fellas-trade-grade-evidence.mjs /tmp/trade-grade-evidence.json
       - run: node scripts/test-trade-grade-candidates.mjs
@@ -80,19 +69,9 @@ jobs:
       - run: npx playwright install --with-deps chromium webkit
       - run: node scripts/test-browser-trade-grade-preview.mjs /tmp/trade-preview
       - run: node scripts/test-browser-trade-grade-production.mjs /tmp/fellas-central-trade-grades-v1.json
-      - run: node scripts/rebuild-trade-grade-projection.mjs --db-ready
       - run: node scripts/rebuild-trade-grade-projection.mjs --db-ready --check
       - run: node scripts/rebuild-central-weekly-projections.mjs --check
       - run: node scripts/test-central-weekly-rebuild.mjs
-      - name: Retain verified sources and generated projection on development branch only
-        if: github.ref == 'refs/heads/feature/trade-museum-grading-batch1'
-        run: |
-          git config user.name 'fellas-release-bot'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data-integrity/trade-grading-v2/historical-first-game-dates-full-v1.json data-integrity/trade-grading-v2/2021-postseason-provider-receipts-v1.json data/fellas-central-trade-grades-v1.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Retain verified historical grade sources and generated projection'
-          git push origin HEAD:refs/heads/feature/trade-museum-grading-batch1
       - uses: actions/upload-artifact@v4
         with:
           name: trade-museum-review-preview
