@@ -1,0 +1,30 @@
+name: Trade Museum targeted evidence batch
+on:
+  push:
+    branches:
+      - 'feature/trade-museum-grading-batch1'
+    paths:
+      - 'platform/trade-grade-evidence.mjs'
+      - 'platform/audit-fellas-trade-grade-evidence.mjs'
+      - 'scripts/test-trade-grade-evidence.mjs'
+      - '.github/workflows/trade-grade-batch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-trade-grade-evidence.mjs
+      - run: node scripts/verify-locked-trade-receipts.mjs
+      - run: node platform/build-fellas-central-db.mjs
+      - run: node platform/audit-fellas-trade-grade-evidence.mjs /tmp/trade-grade-evidence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-grade-evidence
+          path: /tmp/trade-grade-evidence.json
+          if-no-files-found: error

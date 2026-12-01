@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import {recountTradeEvidence} from '../platform/trade-grade-evidence.mjs';
+const t={year:2026,id:'x',providerWeek:1,sides:[{manager:'A',rosterId:'1',incoming:[{id:'p',name:'Player'}],outgoing:[{id:'q',name:'Other'}],faabIn:0,faabOut:0,picksIn:[],picksOut:[]}]};
+const starts=[1,2,3,4].flatMap(week=>Array.from({length:10},(_,i)=>({year:2026,week,roster:String(i+1),playerId:i===0?'p':'q'+i,position:'RB',points:i===0?20:10})));
+const args={trades:[t],starts,ownership:[{year:2026,tradeId:'x',roster:'1',playerId:'p',firstExit:{id:'exit',week:3}}],coverage:[1,2,3,4].map(week=>({year:2026,week,teams:10})),games:[{year:2026,week:4,stage:'regular'}],transactions:[],keepers:[]};
+const [r]=recountTradeEvidence(args);assert.equal(r.points,20);assert.equal(r.utility,10);assert.equal(r.exposure,1);assert.equal(r.boundaryStarts,2);assert.equal(r.officialGrade,null);
+const [unknown]=recountTradeEvidence({...args,ownership:[{...args.ownership[0],firstExit:{id:'unknown'}}]});assert.equal(unknown.exposure,null);assert(unknown.issues.length);
+assert.throws(()=>recountTradeEvidence({...args,ownership:[]}),/Missing ownership/);
+console.log('PASS: common trade evidence boundaries, baseline, unresolved exit and no official grade');
