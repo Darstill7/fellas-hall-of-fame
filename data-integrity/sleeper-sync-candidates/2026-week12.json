@@ -1,0 +1,76 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "league": "1340027406009761792",
+  "year": 2026,
+  "week": 12,
+  "source": "Sleeper via Flaim Fantasy connector",
+  "matchupCount": 5,
+  "reason": "Provider final scores and roster identities reconciled; downstream parity and stat correction review required",
+  "games": [
+    {
+      "year": 2026,
+      "week": 12,
+      "home": "Stilly",
+      "away": "JMid",
+      "homeScore": 86.8,
+      "awayScore": 87.04,
+      "winner": "AWAY",
+      "margin": 0.24,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_12"
+    },
+    {
+      "year": 2026,
+      "week": 12,
+      "home": "Thommy",
+      "away": "Tony",
+      "homeScore": 87.72,
+      "awayScore": 161.04,
+      "winner": "AWAY",
+      "margin": 73.32,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_12"
+    },
+    {
+      "year": 2026,
+      "week": 12,
+      "home": "Stew",
+      "away": "Birch",
+      "homeScore": 161.14,
+      "awayScore": 115.66,
+      "winner": "HOME",
+      "margin": 45.48,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_12"
+    },
+    {
+      "year": 2026,
+      "week": 12,
+      "home": "Scott",
+      "away": "Stover",
+      "homeScore": 120.72,
+      "awayScore": 137.62,
+      "winner": "AWAY",
+      "margin": 16.9,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_12"
+    },
+    {
+      "year": 2026,
+      "week": 12,
+      "home": "Mitch",
+      "away": "Kuhl",
+      "homeScore": 120.54,
+      "awayScore": 43.84,
+      "winner": "HOME",
+      "margin": 76.7,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_12"
+    }
+  ]
+}

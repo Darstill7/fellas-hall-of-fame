@@ -1,0 +1,52 @@
+name: Prepare Week 12 reviewed release commit
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/prepare-week12-reviewed-commit.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: false # One-time promotion completed at f361c00; retain workflow as evidence only.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/week12-source-review
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: week12-validated-release-diff
+          run-id: 46651422957
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/reviewed-week12
+      - name: Verify exact reviewed patch and apply to review branch
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/reviewed-week12/canonical.patch"
+          echo "9e6c66987615d9760dd3370291837ead1bfb6f164767d2d0f1fd2e560c6f461c  $P" | sha256sum -c -
+          test "$(cat "$RUNNER_TEMP/reviewed-week12/rehearsal-head.txt")" = "21d273435992e0f000b94334770a764b47b0ccef"
+          git apply --check --index "$P"
+          git apply --index "$P"
+          git diff --cached --name-only > "$RUNNER_TEMP/actual-paths"
+          diff -u "$RUNNER_TEMP/reviewed-week12/changed-files.txt" "$RUNNER_TEMP/actual-paths"
+          test "$(wc -l < "$RUNNER_TEMP/actual-paths")" -eq 38
+          if grep -Ev '^(data/[^/]+\.json|data-integrity/fellas-consolidated-facts-v1\.json|analytics/[^/]+\.html|managers/[^/]+/index\.html|seasons/index\.html)$' "$RUNNER_TEMP/actual-paths"; then exit 1; fi
+          node scripts/verify-weekly-ledger-parity.mjs
+          node scripts/verify-current-week-website.mjs
+          node scripts/verify-canonical-history.mjs
+          node scripts/verify-franchise-timeline-freshness.mjs
+          node scripts/audit-weekly-publication.mjs --expected-week=12
+          git diff --quiet
+      - name: Commit only validated patch to review branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate reviewed canonical Week 12 data from validated release package'
+          git push origin HEAD:refs/heads/release/week12-source-review
