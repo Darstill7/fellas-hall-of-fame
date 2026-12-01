@@ -18,10 +18,11 @@ try{
  try{
  await page.goto(url,{waitUntil:'domcontentloaded'});
  await page.locator('.hq40-briefing-item').first().waitFor({timeout:20000});
- assert.deepEqual(await page.locator('.fellas-app-nav a span').allTextContents(),['HQ','Franchise','League','Legacy','More']);
+ assert.deepEqual(await page.locator('.fellas-app-nav a span').allTextContents(),['Home','My Team','League','Legacy','More']);
  const picker=page.locator('#my-manager');
- for(const name of fellasLeague.managers){await picker.selectOption(name);await page.locator('.hq40-legacy-glance').waitFor({timeout:15000});assert.match(await page.locator('.personal-top').innerText(),new RegExp(name));assert.equal(new URL(await page.locator('[data-app-tab=records]').getAttribute('href')).searchParams.get('manager'),name)}
- await picker.selectOption('Stilly');await page.locator('.hq40-legacy-glance').waitFor();
+ for(const name of fellasLeague.managers){await picker.selectOption(name);await page.locator('.hq40-legacy-glance').waitFor({state:'attached',timeout:15000});assert.match(await page.locator('.personal-top').innerText(),new RegExp(name));assert.equal(new URL(await page.locator('[data-app-tab=records]').getAttribute('href')).searchParams.get('manager'),name)}
+ await picker.selectOption('Stilly');await page.locator('.hq40-legacy-glance').waitFor({state:'attached'});
+ assert(!await page.locator('.hq60-history-fold').evaluate(e=>e.open));await page.locator('.hq60-history-fold>summary').click();
  await page.locator('#hq40-history').waitFor();assert(await page.locator('#hq40-history button').last().isEnabled());
  await page.locator('#hq40-history button').last().click();assert.match(await page.locator('.hq40-history-controls [role=status]').innerText(),/^2 of/);
  assert(await page.locator('#hq40-competition').isHidden());assert(await page.locator('.hq40-recent-form').isHidden());
