@@ -1025,13 +1025,27 @@ if(main&&tabs){
   directory.scrollIntoView({block:'start',behavior:'instant'});
   if(focus){const heading=directory.querySelector('h2')||directory;heading.tabIndex=-1;heading.focus({preventScroll:true});}
  }
+ function openPlayoffResume({navigate=false,focus=false}={}){
+  const resume=document.getElementById('profile-playoff-resume');
+  if(!resume)return;
+  clearFeatureFocus();
+  document.body.classList.remove('profile-landing');
+  activate('overview');
+  resume.hidden=false;
+  for(let node=resume;node&&node!==main;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+  history.replaceState(null,'','#profile-playoff-resume');
+  resume.scrollIntoView({block:'start',behavior:'instant'});
+  if(focus){const heading=resume.querySelector('h2')||resume;heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ }
  document.addEventListener('click',event=>{
-  const link=event.target.closest?.('a[href="#profile-features"]');
+  const link=event.target.closest?.('a[href="#profile-features"],a[href="#profile-playoff-resume"]');
   if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
-  event.preventDefault();openTopicDirectory({navigate:true,focus:true});
+  event.preventDefault();
+  if(link.hash==='#profile-playoff-resume')openPlayoffResume({navigate:true,focus:true});
+  else openTopicDirectory({navigate:true,focus:true});
  },true);
- window.addEventListener('hashchange',()=>{if(location.hash==='#profile-features')openTopicDirectory()});
- window.addEventListener('popstate',()=>{if(location.hash==='#profile-features')openTopicDirectory()});
+ window.addEventListener('hashchange',()=>{if(location.hash==='#profile-features')openTopicDirectory();else if(location.hash==='#profile-playoff-resume')openPlayoffResume()});
+ window.addEventListener('popstate',()=>{if(location.hash==='#profile-features')openTopicDirectory();else if(location.hash==='#profile-playoff-resume')openPlayoffResume()});
 
  // Escape provides a predictable exit from a focused evidence view.
  document.addEventListener('keydown',event=>{
@@ -1325,6 +1339,7 @@ if(main&&tabs){
    }
   }catch{}
  }
+ if(initial==='profile-playoff-resume')openPlayoffResume();
  if(target&&!categories[initial]&&!directoryDeepLink)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
  // Homepage directory shortcuts use category hashes, not physical element IDs.
  // On a fresh deep link, bring the selected profile section navigation into view.
