@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/verify-tuesday-hangover.mjs
+      - run: node --check tuesday-hangover/week-12.mjs
+      - run: node scripts/verify-tuesday-hangover-week12.mjs
   iphone:
     runs-on: ubuntu-24.04
     steps:
