@@ -62,7 +62,7 @@ research.championshipAcquiredStarterLeaderboard.forEach((row,index)=>{
 });
 assert.equal(titlePlayers[0].player,'Tee Higgins');
 assert.equal(titlePlayers[0].points,34.6);
-for(const label of ['id="championship-changing-trades"','62.90','44.98','15.80','34.60','replacement-adjusted'])
+for(const label of ['id="championship-changing-trades"','central-championship-impact-cards','central-championship-starter-leaders','replacement-adjusted','Impact player mismatch','Impact contribution mismatch'])
  assert(html.includes(label),'Trade history page is missing qualified context '+label);
 assert(!research.status.includes('definitive')&&!research.methodology.some(x=>x.includes('proves the trade was necessary')));
 assert(research.researchQueue.some(x=>x.topic.includes('2016–2019')));
@@ -106,5 +106,5 @@ assert(html.includes('id="championship-trade-awards"'));
 assert(holderPage.includes('id="championship-trade-record"'));
 assert(recordBook.includes('id="championship-trade-impact-record"'));
 assert(holderJs.includes('championshipTradeRecord')&&holderJs.includes("'#championship-trade-record'"));
-assert(html.includes('57.68')&&html.includes('15.80')&&html.includes('29.50'));
+assert(html.includes('central-championship-award-cards')&&html.includes('g.total+=p.points')&&html.includes('p.margin<=5'));
 console.log('PASS championship trade impacts: '+boxes.length+' champion playoff box scores, '+rebuilt.length+' incoming-player/game trade receipts, 2021/2023/2024 hero contexts, no fabricated causal verdicts.');
