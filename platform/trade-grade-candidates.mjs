@@ -86,3 +86,32 @@ export function aggregateCandidates(rows){
  return {id,year:rs[0].year,players,participants:rs.map(r=>r.manager),rating:Math.min(5,1+reasons.length),reasons,status:'EXPERIMENTAL_RULE_BASED',provisional:rs[0].provisional};
  });
  }
+
+export function attachCashScenarios(rows,cases){
+ const byId=new Map(cases.map(c=>[c.id,c]));
+ return rows.map(r=>{
+  if(r.kind!=='player-for-FAAB')return r;
+  const c=byId.get(r.id);assert(c,'Missing archived cash scenario '+r.id);
+  const buyer=r.manager===c.buyer;
+  assert(buyer||r.manager===c.seller,'Cash scenario manager mismatch');
+  assert.equal(r.netFaab,buyer?-c.faab:c.faab);
+  const scenarios=c.sensitivity.filter(s=>s.manager===r.manager).map(s=>({assumedUtilityPerFaab:s.assumedUtilityPerFaab,score:s.score,grade:s.grade}));
+  assert.equal(scenarios.length,4);
+  return {...r,cashScenario:{role:buyer?'buyer':'seller',player:c.player,faab:c.faab,scenarios,archivedPlayerPoints:c.recordedThroughW16,archivedPlayerStarts:c.recordedStartsThroughW16,laterSellerBidTotal:c.laterVerifiedBidTotal,rankingEligible:false,source:'Archived FAAB sensitivity; hypothetical exchange rates, not observed market value'},explanation:r.explanation+' Separate historical FAAB valuation sensitivity is available; not directly comparable to player-package grades.'};
+ });
+}
+export function buildSeasonManagerCandidates(rows){
+ const years=[...new Set(rows.map(r=>r.year))].sort();
+ return years.flatMap(year=>aggregateCandidates(rows.filter(r=>r.year===year)).map(r=>({...r,year})));
+}
+export function buildCandidateReview(rows){
+ const byTrade=new Map();
+ for(const r of rows){if(!byTrade.has(r.id))byTrade.set(r.id,[]);byTrade.get(r.id).push(r);}
+ const items=rows.filter(r=>r.kind==='player-trade').map(r=>{
+ const peerIssues=byTrade.get(r.id).some(p=>p.issues.length||p.unresolvedBoundaryStarts||p.assets.some(a=>a.exitWeekBasis==='CALENDAR_ESTIMATE'));
+ const gradeChanged=!!(r.candidate&&r.inclusiveBoundaryScenario&&r.candidate.grade!==r.inclusiveBoundaryScenario.grade);
+ const assetGradeChanged=!!(r.assetSensitivity&&letter(r.assetSensitivity[0])!==letter(r.assetSensitivity[1]));
+ return {id:r.id,year:r.year,manager:r.manager,gradeChanged,assetGradeChanged,peerIssues,blockers:r.blockers,requiresReview:peerIssues||gradeChanged||assetGradeChanged||r.blockers.length>0};
+ });
+ return {rows:items,summary:{reviewRequired:items.filter(r=>r.requiresReview).length,boundarySensitive:items.filter(r=>r.gradeChanged).length,assetSensitive:items.filter(r=>r.assetGradeChanged).length,peerEvidenceSensitive:items.filter(r=>r.peerIssues).length}};
+}
