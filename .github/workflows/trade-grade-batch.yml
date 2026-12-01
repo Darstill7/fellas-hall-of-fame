@@ -10,6 +10,10 @@ on:
       - '.github/workflows/trade-grade-batch.yml'
       - 'platform/*trade-grade-candidates.mjs'
       - 'scripts/test-trade-grade-candidates.mjs'
+      - 'platform/export-trade-grade-preview.mjs'
+      - 'assets/trade-grade-preview.mjs'
+      - 'analytics/trade-museum-review.html'
+      - 'scripts/test-trade-grade-preview.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +31,18 @@ jobs:
       - run: node platform/audit-fellas-trade-grade-evidence.mjs /tmp/trade-grade-evidence.json
       - run: node scripts/test-trade-grade-candidates.mjs
       - run: node platform/audit-fellas-trade-grade-candidates.mjs /tmp/trade-grade-evidence.json /tmp/trade-grade-candidates.json
+      - run: node platform/export-trade-grade-preview.mjs /tmp/trade-grade-candidates.json /tmp/fellas-trade-grade-preview-v1.json
+      - run: node scripts/test-trade-grade-preview.mjs /tmp/fellas-trade-grade-preview-v1.json
+      - run: |
+          mkdir -p /tmp/trade-preview/data /tmp/trade-preview/analytics /tmp/trade-preview/assets
+          cp /tmp/fellas-trade-grade-preview-v1.json /tmp/trade-preview/data/
+          cp analytics/trade-museum-review.html /tmp/trade-preview/analytics/
+          cp assets/trade-grade-preview.mjs /tmp/trade-preview/assets/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-museum-review-preview
+          path: /tmp/trade-preview
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: trade-grade-evidence
