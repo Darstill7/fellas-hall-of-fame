@@ -19,6 +19,7 @@ on:
       - 'analytics/trade-museum.html'
       - 'platform/export-trade-grade-release.mjs'
       - 'scripts/test-trade-grade-release.mjs'
+      - 'scripts/test-browser-trade-grade-production.mjs'
       - 'analytics/trade-museum-review.html'
       - 'scripts/test-trade-grade-preview.mjs'
       - 'scripts/test-browser-trade-grade-preview.mjs'
@@ -64,6 +65,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium webkit
       - run: node scripts/test-browser-trade-grade-preview.mjs /tmp/trade-preview
+      - run: node scripts/test-browser-trade-grade-production.mjs /tmp/fellas-central-trade-grades-v1.json
       - uses: actions/upload-artifact@v4
         with:
           name: trade-museum-review-preview

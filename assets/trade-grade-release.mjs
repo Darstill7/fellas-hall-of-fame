@@ -13,3 +13,23 @@ export function joinTradeGrades(receipts,grades,canonicalManager){
  if(receipts.length!==bangers.size||receipts.reduce((n,t)=>n+t.sides.length,0)!==sides.size||receipts.some(t=>!bangers.has(t.id)||t.sides.some(s=>!sides.has(t.id+':'+canonicalManager(s.manager)))))throw Error('Grade receipt coverage mismatch');
  return {side:(t,s)=>sides.get(t.id+':'+canonicalManager(s.manager)),banger:t=>bangers.get(t.id)};
 }
+
+export function managerHeadToHead(grades,manager,tradeIds){
+ const allowed=new Set(tradeIds);
+ const rows=new Map(grades.rows.map(r=>[r.id+':'+r.manager,r]));
+ const seen=new Set();
+ const mean=xs=>Math.round(xs.reduce((n,x)=>n+x,0)/xs.length*100)/100;
+ const letter=n=>[[97,'A+'],[93,'A'],[90,'A-'],[87,'B+'],[83,'B'],[80,'B-'],[77,'C+'],[73,'C'],[70,'C-'],[67,'D+'],[63,'D'],[60,'D-']].find(([v])=>n>=v)?.[1]??'F';
+ return grades.headToHead.filter(p=>p.manager===manager).map(p=>{
+  const events=p.events.filter(e=>allowed.has(e.id)).map(e=>{
+   const key=p.opponent+':'+e.id;
+   if(seen.has(key))throw Error('Duplicate head-to-head event');seen.add(key);
+   const own=rows.get(e.id+':'+manager),peer=rows.get(e.id+':'+p.opponent);
+   if(!own?.candidate||!peer?.candidate||own.candidate.score!==e.score||peer.candidate.score!==e.opponentScore)throw Error('Head-to-head score mismatch');
+   return {...e,grade:own.candidate.grade,opponentGrade:peer.candidate.grade,classification:own.classification,opponentClassification:peer.classification};
+  }).sort((a,b)=>b.year-a.year||b.id.localeCompare(a.id));
+  if(!events.length)return null;
+  const ownMean=mean(events.map(e=>e.score)),opponentMean=mean(events.map(e=>e.opponentScore));
+  return {opponent:p.opponent,count:events.length,ownMean,opponentMean,ownGrade:letter(ownMean),opponentGrade:letter(opponentMean),multiTeamCount:events.filter(e=>e.multiTeam).length,qualifiedCount:events.filter(e=>e.classification!=='Reconciled model grade'||e.opponentClassification!=='Reconciled model grade').length,events};
+ }).filter(Boolean).sort((a,b)=>b.count-a.count||a.opponent.localeCompare(b.opponent));
+}
