@@ -8,8 +8,9 @@
 <section id="season-latest"><h2 id="game-heading">Latest completed matchups</h2><div id="latest-games" class="fixtures"></div></section>
 <section id="season-research" class="season-read-more"><h2>More from the 2026 season</h2><p class="muted">Follow the weekly reporting or visit the permanent franchise and historical collections. Projections are separate from verified results.</p><div class="link-bar"><a href="../analytics/sportscenter.html">Latest SportsCenter</a><a href="../analytics/playoff-race.html">Simulated playoff race</a><a href="./?year=2026">Season history library</a><a href="../managers/">Manager career hubs</a><a href="../analytics/rivalries.html">Rivalries</a></div><details><summary>Historical snapshot archive</summary><p class="small">The <a href="2026-week7-archive.html">original Week 7 season snapshot</a> is retained for historical comparison. It does not represent current 2026 standings.</p></details></section>
 </main><script type="module">
+import {loadLeagueData} from '../assets/league-data.mjs';
 const $=id=>document.getElementById(id),num=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),clean=n=>n==='Tom'?'Thommy':n,esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-fetch('../data/season_weekly_matchups_2016_2026_v1.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(source=>{
+loadLeagueData('weeklyMatchups').then(source=>{
  const archive=source.bySeason?.['2026'];if(!archive||!Array.isArray(archive.games))throw Error('Missing canonical 2026 season');
  const regular=archive.games.filter(g=>g.stage==='regular'),week=Math.max(...regular.map(g=>g.week)),latest=regular.filter(g=>g.week===week);
  if(!Number.isInteger(week)||latest.length!==5||archive.standings.length!==10||regular.length!==week*5)throw Error('Incomplete current week or standings');
