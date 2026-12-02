@@ -32,6 +32,15 @@ const rivals=['stilly','jmid','tom','stew','scott','mitch','tony','stover','kuhl
 for(let i=0;i<rivals.length;i++)for(let j=i+1;j<rivals.length;j++)routes.push('rivalries/'+rivals[i]+'-vs-'+rivals[j]+'.html');
 const preflight=process.env.FELLAS_HOME_PREFLIGHT==='1';
 if(preflight)routes.splice(1);
+// The punishment award and official final placement are separate source facts.
+const sleeperAwardReceipts=JSON.parse(await fs.readFile(path.join(root,'data','sleeper_postseason_placement_receipts_2020_2025.json'),'utf8'));
+const espnAwardReceipts=JSON.parse(await fs.readFile(path.join(root,'data','espn_shitter_of_the_year_2016_2019.json'),'utf8'));
+const expectedPunishments=[...Object.entries(espnAwardReceipts.seasons).map(([year,a])=>({year:String(year),manager:a.awardWinner,era:'ESPN'})),
+ ...sleeperAwardReceipts.seasons.map(s=>{
+  const b=s.shitterBowl;
+  if(!b||b.standings.length!==4||b.manager!==b.standings[0].manager||b.points!==b.standings[0].total)throw Error('Unverified cumulative punishment '+s.year);
+  return {year:String(s.year),manager:b.manager,era:'Sleeper',points:b.points,weeks:b.weeks};
+ })];
 const errors=[];
 const pageAudits=[];
 const captureVisuals=process.env.FELLAS_VISUAL_AUDIT==='1';
@@ -710,8 +719,9 @@ try{
       if(slug==='stilly'){
        const seasons=await page.locator('#season-history details.season-entry').evaluateAll(nodes=>nodes.map(node=>({text:node.textContent,year:node.querySelector('.season-entry-year')?.textContent,award:node.querySelector('.season-award-label')?.textContent})));
        const awards=seasons.filter(x=>x.award==='Shitter of the Year').map(x=>Number(x.year)).sort((a,b)=>a-b);
-       if(JSON.stringify(awards)!==JSON.stringify([2018,2021]))
-        errors.push(width+' Stilly awards should cover verified 2018 and 2021, not 2016');
+       const expected=expectedPunishments.filter(a=>a.manager==='Stilly').map(a=>Number(a.year)).sort((a,b)=>a-b);
+       if(JSON.stringify(awards)!==JSON.stringify(expected))
+        errors.push(width+' Stilly punishment awards disagree with verified receipts: '+JSON.stringify({awards,expected}));
       }
      }
      const shelf=page.locator('details.profile-research-shelf');
@@ -2624,11 +2634,11 @@ try{
      await buttons.last().click();
      const chosen=await buttons.last().getAttribute('data-year');
      if(!(await page.locator('#heading').innerText()).includes(chosen))errors.push(width+' Awards Show year selection not reflected');
-     for(const [year,manager] of [['2016','Schermerhorn'],['2017','Birch'],['2018','Stilly'],['2019','Evans'],['2020','Tony'],['2021','Stilly'],['2022','Birch'],['2023','Stew'],['2024','Kuhl'],['2025','Stover']]){
+     for(const {year,manager,era,points,weeks} of expectedPunishments){
       await page.locator('#years button[data-year="'+year+'"]').click();
       const award=page.locator('#awards [data-shitter-award="'+year+'"]');
       if(await award.count()!==1||!(await award.innerText()).includes(manager)||
-         !(await award.innerText()).includes('Last place in losers bracket'))
+         !(await award.innerText()).includes(era==='ESPN'?'Last place in losers bracket':points.toFixed(2)+' points'))
        errors.push(width+' Awards Show '+year+' Shitter punishment missing or conflated with regular season');
      }
      await page.locator('#years button[data-year="2026"]').click();
@@ -2640,10 +2650,10 @@ try{
     const select=page.locator('#year');
     await select.waitFor({state:'visible',timeout:8000}).catch(()=>{});
     if(await select.count()===1){
-     for(const [year,manager] of [['2016','Schermerhorn'],['2017','Birch'],['2018','Stilly'],['2019','Evans'],['2020','Tony'],['2021','Stilly'],['2022','Birch'],['2023','Stew'],['2024','Kuhl'],['2025','Stover']]){
+     for(const {year,manager,era,points,weeks} of expectedPunishments){
       await select.selectOption(year);
       const awards=await page.locator('#awards').innerText();
-      if(!awards.includes('Shitter of the Year')||!awards.includes(manager)||!awards.includes('Last in losers bracket')||
+      if(!awards.includes('Shitter of the Year')||!awards.includes(manager)||!awards.includes(era==='ESPN'?'Last in losers bracket':points.toFixed(2)+' cumulative points')||
          !awards.includes('The Basement'))
        errors.push(width+' '+year+' historical award list lacks separate punishment and regular-season Basement');
      }
