@@ -864,7 +864,12 @@ try{
     await direct.setViewportSize({width:390,height:844});
     for(const section of ['seasons','rivalries']){
      await direct.goto(baseUrl+route+'#'+section,{waitUntil:'networkidle'});
-     const result=await direct.evaluate(section=>{
+     await direct.waitForFunction(section=>{
+       const selected=document.querySelector('[data-profile-tab="'+section+'"]');
+       const bounds=document.querySelector('[data-manager-profile-tabs]')?.getBoundingClientRect();
+       return selected?.getAttribute('aria-selected')==='true'&&!!bounds&&bounds.bottom>0&&bounds.top<window.innerHeight;
+      },section,{timeout:5000}).catch(()=>{});
+      const result=await direct.evaluate(section=>{
       const selected=document.querySelector('[data-profile-tab="'+section+'"]');
       const nav=document.querySelector('[data-manager-profile-tabs]');
       const bounds=nav?.getBoundingClientRect();
@@ -2784,11 +2789,13 @@ try{
     // conflate it with the independently refreshed canonical career core.
     const archiveResponse=await page.request.get(baseUrl+'data/expanded_records_verified_v1.json');
     if(!archiveResponse.ok())errors.push(width+' expanded signature research source unavailable');
-    const researchScope=archiveResponse.ok()?(await archiveResponse.json()).scope:'';
+    const signatureArchive=archiveResponse.ok()?await archiveResponse.json():null;
+     const researchScope=signatureArchive?.scope||'';
+     const rivalWins=signatureArchive?.categories.find(c=>c.key==='rival-wins')?.leaders.filter(r=>r.manager==='Stilly').sort((a,b)=>a.rank-b.rank)[0]?.evidence?.wins;
     if(sigText.includes('undefined')||sigText.includes('NaN')||!sigText.includes('Research snapshot:')||!sigText.includes(researchScope)||
        !sigText.includes('2017 · Week 9 vs Tony · Win')||
        !sigText.includes('2017 (3rd) · 2023 (1st) · 2024 (2nd)')||
-       !sigText.includes('11 wins'))
+       !Number.isInteger(rivalWins)||!sigText.includes(rivalWins+' wins'))
      errors.push(width+' Stilly signature research lacks truthful source cutoff, verified game, podium, or rivalry context');
     if(width===390){
      const tiles=await sig.locator('.records-lab-tile').evaluateAll(els=>els.map(el=>({width:el.getBoundingClientRect().width,right:el.getBoundingClientRect().right})));

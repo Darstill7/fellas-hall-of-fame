@@ -1,25 +1,25 @@
 {
   "version": 1,
-  "asOf": "2026-11-10",
+  "asOf": "2026-12-01",
   "title": "Fellas Expanded Records Lab",
-  "scope": "Recovered 2016–2026 Week 9 regular-season matchups, verified completed final placements 2016–2025",
+  "scope": "Recovered 2016–2026 Week 12 regular-season matchups, verified completed final placements 2016–2025",
   "sources": [
-    "data/unified_record_book_2016_2026.json",
+    "data/fellas-central-matchups-v1.json",
     "data/fellas_final_placements_2016_2025_verified.json"
   ],
   "rules": [
-    "Regular-season games and postseason are separate. The 2026 regular season is incomplete (Week 8).",
+    "Regular-season games and postseason are separate. Coverage is derived from the canonical ledger.",
     "ESPN scoring, rounding and PPR changed; comparing raw fantasy points across eras is descriptive, not scoring-normalized.",
     "Career streaks mean consecutive recorded appearances, not necessarily consecutive NFL weeks. Missing matchups cannot be inferred.",
-    "Season scoring leaderboards require a completed season with at least 12 recovered regular-season games; never mix 2026 partial totals with full seasons.",
+    "Season scoring leaderboards require a verified completed season with at least 12 recovered regular-season games; partial seasons are excluded.",
     "Final placement achievements rely on verified official finishing ranks; 2016 had eight teams, later seasons ten. The normalized finish percentile adjusts for field size.",
     "Rivalry rate thresholds suppress small-sample leaders. No claim is made that fantasy points allowed measures defensive skill.",
     "An individual personal best is not necessarily a league-wide record. Highlight cards distinguish league top-three from personal records.",
     "Tied record marks share their best competition rank (1, 1, 3), rather than being assigned arbitrary consecutive placements.",
     "Commissioner-corrected ownership: Evans managed the 2023 season; JMid entered in 2024. All 2023 roster-slot games and finishes are credited to Evans. Historical provider handle JMidd is not manager identity."
   ],
-  "recoveredRegularGames": 705,
-  "gameContributions": 1410,
+  "recoveredRegularGames": 712,
+  "gameContributions": 1424,
   "currentManagers": [
     "Stilly",
     "Stew",
@@ -41,7 +41,7 @@
       "description": "Highest recovered team total in one regular-season matchup.",
       "unit": "pts",
       "direction": "high",
-      "entries": 1410,
+      "entries": 1424,
       "qualifier": null,
       "leaders": [
         {
@@ -77,6 +77,22 @@
           "rank": 2
         },
         {
+          "manager": "Birch",
+          "year": 2026,
+          "week": 10,
+          "value": 178.32,
+          "evidence": {
+            "year": 2026,
+            "week": 10,
+            "opponent": "Stover",
+            "points": 178.32,
+            "opponentPoints": 163.98,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "rank": 3
+        },
+        {
           "manager": "Mitch",
           "year": 2025,
           "week": 5,
@@ -90,7 +106,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Tony",
@@ -106,7 +122,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "manager": "Stilly",
@@ -122,7 +138,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 5
+          "rank": 6
         },
         {
           "manager": "Mitch",
@@ -138,7 +154,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Kuhl",
@@ -154,7 +170,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 7
+          "rank": 8
         },
         {
           "manager": "Birch",
@@ -170,7 +186,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 8
+          "rank": 9
         },
         {
           "manager": "Halderman",
@@ -186,7 +202,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Birch",
@@ -202,7 +218,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 10
+          "rank": 11
         },
         {
           "manager": "Tony",
@@ -218,7 +234,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Mitch",
@@ -234,7 +250,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 12
+          "rank": 13
         },
         {
           "manager": "Mitch",
@@ -250,7 +266,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Evans",
@@ -266,7 +282,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 14
+          "rank": 15
         },
         {
           "manager": "Stew",
@@ -282,7 +298,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 15
+          "rank": 16
         },
         {
           "manager": "Birch",
@@ -298,7 +314,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 16
+          "rank": 17
         },
         {
           "manager": "Tony",
@@ -314,7 +330,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 17
+          "rank": 18
         },
         {
           "manager": "Mitch",
@@ -330,7 +346,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 18
+          "rank": 19
         },
         {
           "manager": "Stew",
@@ -346,22 +362,6 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 19
-        },
-        {
-          "manager": "Tom",
-          "year": 2025,
-          "week": 4,
-          "value": 165.5,
-          "evidence": {
-            "year": 2025,
-            "week": 4,
-            "opponent": "Scott",
-            "points": 165.5,
-            "opponentPoints": 130.74,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
           "rank": 20
         }
       ]
@@ -373,9 +373,25 @@
       "description": "Lowest recovered team total in one regular-season matchup.",
       "unit": "pts",
       "direction": "low",
-      "entries": 1410,
+      "entries": 1424,
       "qualifier": null,
       "leaders": [
+        {
+          "manager": "Kuhl",
+          "year": 2026,
+          "week": 12,
+          "value": 43.84,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Mitch",
+            "points": 43.84,
+            "opponentPoints": 120.54,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "rank": 1
+        },
         {
           "manager": "Tony",
           "year": 2017,
@@ -390,7 +406,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 1
+          "rank": 2
         },
         {
           "manager": "Stilly",
@@ -406,7 +422,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 2
+          "rank": 3
         },
         {
           "manager": "Scott",
@@ -422,7 +438,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Schermerhorn",
@@ -438,7 +454,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "manager": "Evans",
@@ -454,7 +470,23 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 5
+          "rank": 6
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2026,
+          "week": 10,
+          "value": 48.92,
+          "evidence": {
+            "year": 2026,
+            "week": 10,
+            "opponent": "Tony",
+            "points": 48.92,
+            "opponentPoints": 89.52,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "rank": 7
         },
         {
           "manager": "Halderman",
@@ -470,7 +502,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 6
+          "rank": 8
         },
         {
           "manager": "Schermerhorn",
@@ -486,7 +518,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 6
+          "rank": 8
         },
         {
           "manager": "Tom",
@@ -502,7 +534,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 8
+          "rank": 10
         },
         {
           "manager": "Mitch",
@@ -518,7 +550,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 9
+          "rank": 11
         },
         {
           "manager": "Koble",
@@ -534,7 +566,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 10
+          "rank": 12
         },
         {
           "manager": "Stover",
@@ -550,7 +582,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 11
+          "rank": 13
         },
         {
           "manager": "Birch",
@@ -566,7 +598,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 12
+          "rank": 14
         },
         {
           "manager": "Stilly",
@@ -582,7 +614,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 13
+          "rank": 15
         },
         {
           "manager": "Halderman",
@@ -598,7 +630,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 14
+          "rank": 16
         },
         {
           "manager": "JMid",
@@ -614,7 +646,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 15
+          "rank": 17
         },
         {
           "manager": "Stilly",
@@ -630,7 +662,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 16
+          "rank": 18
         },
         {
           "manager": "Kuhl",
@@ -646,7 +678,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 17
+          "rank": 19
         },
         {
           "manager": "Stover",
@@ -662,38 +694,6 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 18
-        },
-        {
-          "manager": "Tony",
-          "year": 2025,
-          "week": 6,
-          "value": 58.02,
-          "evidence": {
-            "year": 2025,
-            "week": 6,
-            "opponent": "Stover",
-            "points": 58.02,
-            "opponentPoints": 121.22,
-            "outcome": "L",
-            "era": "Sleeper"
-          },
-          "rank": 19
-        },
-        {
-          "manager": "Stew",
-          "year": 2016,
-          "week": 5,
-          "value": 59,
-          "evidence": {
-            "year": 2016,
-            "week": 5,
-            "opponent": "Tom",
-            "points": 59,
-            "opponentPoints": 86,
-            "outcome": "L",
-            "era": "ESPN"
-          },
           "rank": 20
         }
       ]
@@ -705,7 +705,7 @@
       "description": "A high-scoring defeat; regular-season matchups only.",
       "unit": "pts",
       "direction": "high",
-      "entries": 704,
+      "entries": 711,
       "qualifier": null,
       "leaders": [
         {
@@ -725,6 +725,22 @@
           "rank": 1
         },
         {
+          "manager": "Stover",
+          "year": 2026,
+          "week": 10,
+          "value": 163.98,
+          "evidence": {
+            "year": 2026,
+            "week": 10,
+            "opponent": "Birch",
+            "points": 163.98,
+            "opponentPoints": 178.32,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "rank": 2
+        },
+        {
           "manager": "Stew",
           "year": 2026,
           "week": 1,
@@ -738,7 +754,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 2
+          "rank": 3
         },
         {
           "manager": "Tony",
@@ -754,7 +770,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Stew",
@@ -770,7 +786,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "manager": "Koble",
@@ -786,7 +802,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 5
+          "rank": 6
         },
         {
           "manager": "Evans",
@@ -802,7 +818,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Tom",
@@ -818,7 +834,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Kuhl",
@@ -834,7 +850,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 8
+          "rank": 9
         },
         {
           "manager": "Tom",
@@ -850,7 +866,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Tom",
@@ -866,7 +882,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 10
+          "rank": 11
         },
         {
           "manager": "Stew",
@@ -882,7 +898,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Koble",
@@ -898,7 +914,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 12
+          "rank": 13
         },
         {
           "manager": "Kuhl",
@@ -914,7 +930,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Stilly",
@@ -930,7 +946,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 14
+          "rank": 15
         },
         {
           "manager": "Scott",
@@ -943,22 +959,6 @@
             "opponent": "Mitch",
             "points": 136.06,
             "opponentPoints": 180.86,
-            "outcome": "L",
-            "era": "Sleeper"
-          },
-          "rank": 15
-        },
-        {
-          "manager": "Mitch",
-          "year": 2021,
-          "week": 14,
-          "value": 134.82,
-          "evidence": {
-            "year": 2021,
-            "week": 14,
-            "opponent": "Evans",
-            "points": 134.82,
-            "opponentPoints": 162.04,
             "outcome": "L",
             "era": "Sleeper"
           },
@@ -981,6 +981,22 @@
           "rank": 17
         },
         {
+          "manager": "Mitch",
+          "year": 2026,
+          "week": 10,
+          "value": 134.04,
+          "evidence": {
+            "year": 2026,
+            "week": 10,
+            "opponent": "Stew",
+            "points": 134.04,
+            "opponentPoints": 161.4,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "rank": 18
+        },
+        {
           "manager": "Stilly",
           "year": 2020,
           "week": 4,
@@ -994,7 +1010,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 18
+          "rank": 19
         },
         {
           "manager": "Mitch",
@@ -1010,23 +1026,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 19
-        },
-        {
-          "manager": "Stilly",
-          "year": 2022,
-          "week": 8,
-          "value": 132,
-          "evidence": {
-            "year": 2022,
-            "week": 8,
-            "opponent": "Tony",
-            "points": 132,
-            "opponentPoints": 177.14,
-            "outcome": "L",
-            "era": "Sleeper"
-          },
-          "rank": 19
+          "rank": 20
         }
       ]
     },
@@ -1037,7 +1037,7 @@
       "description": "A win achieved with the fewest team points in a regular-season matchup.",
       "unit": "pts",
       "direction": "low",
-      "entries": 704,
+      "entries": 711,
       "qualifier": null,
       "leaders": [
         {
@@ -1369,7 +1369,7 @@
       "description": "Largest verified winning margin.",
       "unit": "pts",
       "direction": "high",
-      "entries": 704,
+      "entries": 711,
       "qualifier": null,
       "leaders": [
         {
@@ -1533,6 +1533,22 @@
           "rank": 10
         },
         {
+          "manager": "Mitch",
+          "year": 2026,
+          "week": 12,
+          "value": 76.7,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Kuhl",
+            "points": 120.54,
+            "opponentPoints": 43.84,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "rank": 11
+        },
+        {
           "manager": "Stover",
           "year": 2021,
           "week": 13,
@@ -1546,7 +1562,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "JMid",
@@ -1562,7 +1578,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 12
+          "rank": 13
         },
         {
           "manager": "Stilly",
@@ -1578,7 +1594,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Stover",
@@ -1594,7 +1610,23 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 14
+          "rank": 15
+        },
+        {
+          "manager": "Tony",
+          "year": 2026,
+          "week": 12,
+          "value": 73.32,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Tom",
+            "points": 161.04,
+            "opponentPoints": 87.72,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "rank": 16
         },
         {
           "manager": "Birch",
@@ -1610,7 +1642,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 15
+          "rank": 17
         },
         {
           "manager": "Schermerhorn",
@@ -1626,7 +1658,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 16
+          "rank": 18
         },
         {
           "manager": "Birch",
@@ -1642,7 +1674,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 17
+          "rank": 19
         },
         {
           "manager": "Stover",
@@ -1658,39 +1690,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 17
-        },
-        {
-          "manager": "Tom",
-          "year": 2024,
-          "week": 6,
-          "value": 72.24,
-          "evidence": {
-            "year": 2024,
-            "week": 6,
-            "opponent": "Tony",
-            "points": 152.02,
-            "opponentPoints": 79.78,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
           "rank": 19
-        },
-        {
-          "manager": "Tony",
-          "year": 2021,
-          "week": 12,
-          "value": 71.28,
-          "evidence": {
-            "year": 2021,
-            "week": 12,
-            "opponent": "Evans",
-            "points": 151.36,
-            "opponentPoints": 80.08,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
-          "rank": 20
         }
       ]
     },
@@ -1701,7 +1701,7 @@
       "description": "Smallest strictly positive winning margin.",
       "unit": "pts",
       "direction": "low",
-      "entries": 704,
+      "entries": 711,
       "qualifier": null,
       "leaders": [
         {
@@ -1719,6 +1719,22 @@
             "era": "ESPN"
           },
           "rank": 1
+        },
+        {
+          "manager": "JMid",
+          "year": 2026,
+          "week": 12,
+          "value": 0.24,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Stilly",
+            "points": 87.04,
+            "opponentPoints": 86.8,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "rank": 2
         },
         {
           "manager": "Tony",
@@ -1750,7 +1766,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Kuhl",
@@ -1766,7 +1782,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Stover",
@@ -1782,7 +1798,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 5
+          "rank": 6
         },
         {
           "manager": "Stew",
@@ -1798,7 +1814,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Birch",
@@ -1814,7 +1830,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 7
+          "rank": 8
         },
         {
           "manager": "Kuhl",
@@ -1830,7 +1846,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 8
+          "rank": 9
         },
         {
           "manager": "Stover",
@@ -1846,7 +1862,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Tony",
@@ -1862,7 +1878,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Evans",
@@ -1878,7 +1894,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Scott",
@@ -1894,7 +1910,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Stilly",
@@ -1910,7 +1926,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Evans",
@@ -1926,7 +1942,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 14
+          "rank": 15
         },
         {
           "manager": "Birch",
@@ -1942,7 +1958,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 15
+          "rank": 16
         },
         {
           "manager": "Tony",
@@ -1958,7 +1974,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 16
+          "rank": 17
         },
         {
           "manager": "Tony",
@@ -1974,7 +1990,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 17
+          "rank": 18
         },
         {
           "manager": "Stew",
@@ -1990,7 +2006,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 18
+          "rank": 19
         },
         {
           "manager": "Koble",
@@ -2006,23 +2022,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 19
-        },
-        {
-          "manager": "Kuhl",
-          "year": 2020,
-          "week": 10,
-          "value": 1.68,
-          "evidence": {
-            "year": 2020,
-            "week": 10,
-            "opponent": "Tom",
-            "points": 107.54,
-            "opponentPoints": 105.86,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
-          "rank": 19
+          "rank": 20
         }
       ]
     },
@@ -2033,7 +2033,7 @@
       "description": "Largest negative margin in a regular-season loss.",
       "unit": "pts",
       "direction": "high",
-      "entries": 704,
+      "entries": 711,
       "qualifier": null,
       "leaders": [
         {
@@ -2197,6 +2197,22 @@
           "rank": 10
         },
         {
+          "manager": "Kuhl",
+          "year": 2026,
+          "week": 12,
+          "value": 76.7,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Mitch",
+            "points": 43.84,
+            "opponentPoints": 120.54,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "rank": 11
+        },
+        {
           "manager": "Koble",
           "year": 2021,
           "week": 13,
@@ -2210,7 +2226,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Stover",
@@ -2226,7 +2242,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 12
+          "rank": 13
         },
         {
           "manager": "Tony",
@@ -2242,7 +2258,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Tom",
@@ -2258,7 +2274,23 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 14
+          "rank": 15
+        },
+        {
+          "manager": "Tom",
+          "year": 2026,
+          "week": 12,
+          "value": 73.32,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Tony",
+            "points": 87.72,
+            "opponentPoints": 161.04,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "rank": 16
         },
         {
           "manager": "Tony",
@@ -2274,7 +2306,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 15
+          "rank": 17
         },
         {
           "manager": "Stew",
@@ -2290,7 +2322,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 16
+          "rank": 18
         },
         {
           "manager": "Kuhl",
@@ -2306,7 +2338,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 17
+          "rank": 19
         },
         {
           "manager": "Stilly",
@@ -2322,39 +2354,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 17
-        },
-        {
-          "manager": "Tony",
-          "year": 2024,
-          "week": 6,
-          "value": 72.24,
-          "evidence": {
-            "year": 2024,
-            "week": 6,
-            "opponent": "Tom",
-            "points": 79.78,
-            "opponentPoints": 152.02,
-            "outcome": "L",
-            "era": "Sleeper"
-          },
           "rank": 19
-        },
-        {
-          "manager": "Evans",
-          "year": 2021,
-          "week": 12,
-          "value": 71.28,
-          "evidence": {
-            "year": 2021,
-            "week": 12,
-            "opponent": "Tony",
-            "points": 80.08,
-            "opponentPoints": 151.36,
-            "outcome": "L",
-            "era": "Sleeper"
-          },
-          "rank": 20
         }
       ]
     },
@@ -2365,7 +2365,7 @@
       "description": "Smallest strictly positive losing margin.",
       "unit": "pts",
       "direction": "low",
-      "entries": 704,
+      "entries": 711,
       "qualifier": null,
       "leaders": [
         {
@@ -2383,6 +2383,22 @@
             "era": "ESPN"
           },
           "rank": 1
+        },
+        {
+          "manager": "Stilly",
+          "year": 2026,
+          "week": 12,
+          "value": 0.24,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "JMid",
+            "points": 86.8,
+            "opponentPoints": 87.04,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "rank": 2
         },
         {
           "manager": "Stover",
@@ -2414,7 +2430,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Tom",
@@ -2430,7 +2446,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Mitch",
@@ -2446,7 +2462,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 5
+          "rank": 6
         },
         {
           "manager": "Tom",
@@ -2462,7 +2478,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Mitch",
@@ -2478,7 +2494,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 7
+          "rank": 8
         },
         {
           "manager": "Mitch",
@@ -2494,7 +2510,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 8
+          "rank": 9
         },
         {
           "manager": "Stover",
@@ -2510,7 +2526,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Tony",
@@ -2526,7 +2542,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Kuhl",
@@ -2542,7 +2558,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Stover",
@@ -2558,7 +2574,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Tony",
@@ -2574,7 +2590,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Tom",
@@ -2590,7 +2606,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 14
+          "rank": 15
         },
         {
           "manager": "Mitch",
@@ -2606,7 +2622,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 15
+          "rank": 16
         },
         {
           "manager": "Kuhl",
@@ -2622,7 +2638,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 16
+          "rank": 17
         },
         {
           "manager": "Stew",
@@ -2638,7 +2654,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 17
+          "rank": 18
         },
         {
           "manager": "Mitch",
@@ -2654,7 +2670,7 @@
             "outcome": "L",
             "era": "ESPN"
           },
-          "rank": 18
+          "rank": 19
         },
         {
           "manager": "Tom",
@@ -2670,23 +2686,7 @@
             "outcome": "L",
             "era": "Sleeper"
           },
-          "rank": 19
-        },
-        {
-          "manager": "Tony",
-          "year": 2019,
-          "week": 13,
-          "value": 1.68,
-          "evidence": {
-            "year": 2019,
-            "week": 13,
-            "opponent": "Koble",
-            "points": 116.02,
-            "opponentPoints": 117.7,
-            "outcome": "L",
-            "era": "ESPN"
-          },
-          "rank": 19
+          "rank": 20
         }
       ]
     },
@@ -2697,7 +2697,7 @@
       "description": "Highest points scored by an opponent in a game the manager still won.",
       "unit": "opponent pts",
       "direction": "high",
-      "entries": 704,
+      "entries": 711,
       "qualifier": null,
       "leaders": [
         {
@@ -2717,6 +2717,22 @@
           "rank": 1
         },
         {
+          "manager": "Birch",
+          "year": 2026,
+          "week": 10,
+          "value": 163.98,
+          "evidence": {
+            "year": 2026,
+            "week": 10,
+            "opponent": "Stover",
+            "points": 178.32,
+            "opponentPoints": 163.98,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "rank": 2
+        },
+        {
           "manager": "Mitch",
           "year": 2026,
           "week": 1,
@@ -2730,7 +2746,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 2
+          "rank": 3
         },
         {
           "manager": "Mitch",
@@ -2746,7 +2762,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Tom",
@@ -2762,7 +2778,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "manager": "Stew",
@@ -2778,7 +2794,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 5
+          "rank": 6
         },
         {
           "manager": "Kuhl",
@@ -2794,7 +2810,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Stew",
@@ -2810,7 +2826,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Birch",
@@ -2826,7 +2842,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 8
+          "rank": 9
         },
         {
           "manager": "Tony",
@@ -2842,7 +2858,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Birch",
@@ -2858,7 +2874,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 10
+          "rank": 11
         },
         {
           "manager": "Mitch",
@@ -2874,7 +2890,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Birch",
@@ -2890,7 +2906,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 12
+          "rank": 13
         },
         {
           "manager": "Birch",
@@ -2906,7 +2922,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Tony",
@@ -2922,7 +2938,7 @@
             "outcome": "W",
             "era": "ESPN"
           },
-          "rank": 14
+          "rank": 15
         },
         {
           "manager": "Mitch",
@@ -2935,22 +2951,6 @@
             "opponent": "Scott",
             "points": 180.86,
             "opponentPoints": 136.06,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
-          "rank": 15
-        },
-        {
-          "manager": "Evans",
-          "year": 2021,
-          "week": 14,
-          "value": 134.82,
-          "evidence": {
-            "year": 2021,
-            "week": 14,
-            "opponent": "Mitch",
-            "points": 162.04,
-            "opponentPoints": 134.82,
             "outcome": "W",
             "era": "Sleeper"
           },
@@ -2973,6 +2973,22 @@
           "rank": 17
         },
         {
+          "manager": "Stew",
+          "year": 2026,
+          "week": 10,
+          "value": 134.04,
+          "evidence": {
+            "year": 2026,
+            "week": 10,
+            "opponent": "Mitch",
+            "points": 161.4,
+            "opponentPoints": 134.04,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "rank": 18
+        },
+        {
           "manager": "Stover",
           "year": 2020,
           "week": 4,
@@ -2986,7 +3002,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 18
+          "rank": 19
         },
         {
           "manager": "Stew",
@@ -3002,23 +3018,7 @@
             "outcome": "W",
             "era": "Sleeper"
           },
-          "rank": 19
-        },
-        {
-          "manager": "Tony",
-          "year": 2022,
-          "week": 8,
-          "value": 132,
-          "evidence": {
-            "year": 2022,
-            "week": 8,
-            "opponent": "Stilly",
-            "points": 177.14,
-            "opponentPoints": 132,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
-          "rank": 19
+          "rank": 20
         }
       ]
     },
@@ -3036,87 +3036,87 @@
           "manager": "Stover",
           "value": 76,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
         {
           "manager": "Tony",
-          "value": 73,
+          "value": 76,
           "evidence": {
-            "games": 130
+            "games": 132
           },
-          "rank": 2
+          "rank": 1
         },
         {
           "manager": "Birch",
-          "value": 72,
+          "value": 74,
           "evidence": {
-            "games": 129
+            "games": 132
           },
           "rank": 3
         },
         {
           "manager": "Mitch",
-          "value": 71,
+          "value": 72,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 4
         },
         {
           "manager": "Stew",
-          "value": 68,
+          "value": 70,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 5
         },
         {
           "manager": "Stilly",
-          "value": 67,
+          "value": 68,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 6
         },
         {
           "manager": "Tom",
-          "value": 67,
+          "value": 66,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Evans",
-          "value": 52,
+          "value": 51,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 8
         },
         {
           "manager": "Kuhl",
-          "value": 51,
+          "value": 50,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 9
         },
         {
           "manager": "Koble",
-          "value": 49,
+          "value": 48,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 10
         },
         {
           "manager": "JMid",
-          "value": 17,
+          "value": 19,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
@@ -3124,9 +3124,9 @@
           "manager": "Scott",
           "value": 17,
           "evidence": {
-            "games": 37
+            "games": 40
           },
-          "rank": 11
+          "rank": 12
         },
         {
           "manager": "Halderman",
@@ -3150,7 +3150,7 @@
       "key": "most-games",
       "label": "Most recorded regular-season games",
       "group": "Career",
-      "description": "Count of recorded matchups; 2026 is through Week 9.",
+      "description": "Count of recorded regular-season matchups in the canonical ledger.",
       "unit": "games",
       "direction": "high",
       "entries": 14,
@@ -3158,97 +3158,97 @@
       "leaders": [
         {
           "manager": "Stew",
-          "value": 144,
+          "value": 145,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
         {
           "manager": "Stilly",
-          "value": 144,
+          "value": 145,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
         {
           "manager": "Stover",
-          "value": 144,
+          "value": 145,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
         {
           "manager": "Tom",
-          "value": 144,
+          "value": 145,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
         {
-          "manager": "Tony",
-          "value": 130,
+          "manager": "Birch",
+          "value": 132,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 5
         },
         {
-          "manager": "Birch",
-          "value": 129,
+          "manager": "Tony",
+          "value": 132,
           "evidence": {
-            "games": 129
+            "games": 132
           },
-          "rank": 6
+          "rank": 5
         },
         {
           "manager": "Kuhl",
-          "value": 119,
+          "value": 120,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 7
         },
         {
           "manager": "Mitch",
-          "value": 118,
+          "value": 120,
           "evidence": {
-            "games": 118
+            "games": 120
           },
-          "rank": 8
+          "rank": 7
         },
         {
           "manager": "Evans",
-          "value": 107,
+          "value": 105,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 9
         },
         {
           "manager": "Koble",
-          "value": 107,
+          "value": 105,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 9
         },
         {
           "manager": "JMid",
-          "value": 37,
+          "value": 40,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
         {
           "manager": "Scott",
-          "value": 37,
+          "value": 40,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
@@ -3282,90 +3282,90 @@
       "leaders": [
         {
           "manager": "Mitch",
-          "value": 60.17,
+          "value": 60,
           "evidence": {
-            "games": 118,
+            "games": 120,
             "minimum": 60
           },
           "rank": 1
         },
         {
           "manager": "Tony",
-          "value": 56.15,
+          "value": 57.58,
           "evidence": {
-            "games": 130,
+            "games": 132,
             "minimum": 60
           },
           "rank": 2
         },
         {
           "manager": "Birch",
-          "value": 55.81,
+          "value": 56.06,
           "evidence": {
-            "games": 129,
+            "games": 132,
             "minimum": 60
           },
           "rank": 3
         },
         {
           "manager": "Stover",
-          "value": 52.78,
+          "value": 52.41,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "minimum": 60
           },
           "rank": 4
         },
         {
           "manager": "Evans",
-          "value": 48.6,
+          "value": 48.57,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "minimum": 60
           },
           "rank": 5
         },
         {
           "manager": "Stew",
-          "value": 47.22,
+          "value": 48.28,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "minimum": 60
           },
           "rank": 6
         },
         {
-          "manager": "Tom",
-          "value": 46.88,
+          "manager": "Stilly",
+          "value": 46.9,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "minimum": 60
           },
           "rank": 7
         },
         {
-          "manager": "Stilly",
-          "value": 46.53,
+          "manager": "Tom",
+          "value": 45.86,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "minimum": 60
           },
           "rank": 8
         },
         {
           "manager": "Koble",
-          "value": 45.79,
+          "value": 45.71,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "minimum": 60
           },
           "rank": 9
         },
         {
           "manager": "Kuhl",
-          "value": 42.86,
+          "value": 41.67,
           "evidence": {
-            "games": 119,
+            "games": 120,
             "minimum": 60
           },
           "rank": 10
@@ -3383,98 +3383,98 @@
       "qualifier": null,
       "leaders": [
         {
-          "manager": "Stover",
-          "value": 15420.98,
+          "manager": "Stew",
+          "value": 15559.1,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
         {
-          "manager": "Stilly",
-          "value": 15315.16,
+          "manager": "Stover",
+          "value": 15558.68,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 2
         },
         {
-          "manager": "Stew",
-          "value": 15303.26,
+          "manager": "Stilly",
+          "value": 15404.32,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 3
         },
         {
           "manager": "Tom",
-          "value": 15301.44,
+          "value": 15325.18,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 4
         },
         {
           "manager": "Tony",
-          "value": 14544.32,
+          "value": 14811.62,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 5
         },
         {
           "manager": "Birch",
-          "value": 14168.38,
+          "value": 14589.42,
           "evidence": {
-            "games": 129
+            "games": 132
           },
           "rank": 6
         },
         {
           "manager": "Mitch",
-          "value": 14133.26,
+          "value": 14336.98,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 7
         },
         {
           "manager": "Kuhl",
-          "value": 12792.76,
+          "value": 12734.26,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 8
         },
         {
           "manager": "Evans",
-          "value": 11477.78,
+          "value": 11207.02,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 9
         },
         {
           "manager": "Koble",
-          "value": 11155.1,
+          "value": 10931.8,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 10
         },
         {
           "manager": "JMid",
-          "value": 4197.72,
+          "value": 4502.02,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
         {
           "manager": "Scott",
-          "value": 3978.84,
+          "value": 4286.42,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
@@ -3508,90 +3508,90 @@
       "leaders": [
         {
           "manager": "Mitch",
-          "value": 119.77,
+          "value": 119.47,
           "evidence": {
-            "games": 118,
+            "games": 120,
             "minimum": 60
           },
           "rank": 1
         },
         {
           "manager": "Tony",
-          "value": 111.88,
+          "value": 112.21,
           "evidence": {
-            "games": 130,
+            "games": 132,
             "minimum": 60
           },
           "rank": 2
         },
         {
           "manager": "Birch",
-          "value": 109.83,
+          "value": 110.53,
           "evidence": {
-            "games": 129,
+            "games": 132,
             "minimum": 60
           },
           "rank": 3
         },
         {
-          "manager": "Kuhl",
-          "value": 107.5,
+          "manager": "Stew",
+          "value": 107.3,
           "evidence": {
-            "games": 119,
+            "games": 145,
+            "minimum": 60
+          },
+          "rank": 4
+        },
+        {
+          "manager": "Stover",
+          "value": 107.3,
+          "evidence": {
+            "games": 145,
             "minimum": 60
           },
           "rank": 4
         },
         {
           "manager": "Evans",
-          "value": 107.27,
+          "value": 106.73,
           "evidence": {
-            "games": 107,
-            "minimum": 60
-          },
-          "rank": 5
-        },
-        {
-          "manager": "Stover",
-          "value": 107.09,
-          "evidence": {
-            "games": 144,
+            "games": 105,
             "minimum": 60
           },
           "rank": 6
         },
         {
           "manager": "Stilly",
-          "value": 106.36,
+          "value": 106.24,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "minimum": 60
           },
           "rank": 7
         },
         {
-          "manager": "Stew",
-          "value": 106.27,
+          "manager": "Kuhl",
+          "value": 106.12,
           "evidence": {
-            "games": 144,
+            "games": 120,
             "minimum": 60
           },
           "rank": 8
         },
         {
           "manager": "Tom",
-          "value": 106.26,
+          "value": 105.69,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "minimum": 60
           },
           "rank": 9
         },
         {
           "manager": "Koble",
-          "value": 104.25,
+          "value": 104.11,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "minimum": 60
           },
           "rank": 10
@@ -3609,98 +3609,98 @@
       "qualifier": null,
       "leaders": [
         {
-          "manager": "Stilly",
-          "value": 15755.52,
+          "manager": "Tom",
+          "value": 15839.82,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
         {
-          "manager": "Tom",
-          "value": 15725.52,
+          "manager": "Stilly",
+          "value": 15806.26,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 2
         },
         {
           "manager": "Stover",
-          "value": 15457.4,
+          "value": 15619.58,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 3
         },
         {
           "manager": "Stew",
-          "value": 15454.2,
+          "value": 15577.04,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 4
         },
         {
           "manager": "Tony",
-          "value": 13972.98,
+          "value": 14057.06,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 5
         },
         {
           "manager": "Birch",
-          "value": 13571.24,
+          "value": 13980.32,
           "evidence": {
-            "games": 129
+            "games": 132
           },
           "rank": 6
         },
         {
           "manager": "Kuhl",
-          "value": 13359.32,
+          "value": 13437.82,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 7
         },
         {
           "manager": "Mitch",
-          "value": 13136.34,
+          "value": 13306.6,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 8
         },
         {
           "manager": "Koble",
-          "value": 11612.24,
+          "value": 11384.58,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 9
         },
         {
           "manager": "Evans",
-          "value": 11421.38,
+          "value": 11175.72,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 10
         },
         {
           "manager": "Scott",
-          "value": 4305.9,
+          "value": 4708.68,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
         {
           "manager": "JMid",
-          "value": 4171.96,
+          "value": 4508.34,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
@@ -3734,9 +3734,9 @@
       "leaders": [
         {
           "manager": "Mitch",
-          "value": 92,
+          "value": 93,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 1
         },
@@ -3744,7 +3744,7 @@
           "manager": "Stover",
           "value": 91,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 2
         },
@@ -3752,79 +3752,79 @@
           "manager": "Stilly",
           "value": 89,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 3
         },
         {
-          "manager": "Tom",
-          "value": 86,
-          "evidence": {
-            "games": 144
-          },
-          "rank": 4
-        },
-        {
           "manager": "Tony",
-          "value": 86,
+          "value": 87,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 4
         },
         {
-          "manager": "Stew",
-          "value": 79,
+          "manager": "Tom",
+          "value": 85,
           "evidence": {
-            "games": 144
+            "games": 145
+          },
+          "rank": 5
+        },
+        {
+          "manager": "Birch",
+          "value": 81,
+          "evidence": {
+            "games": 132
           },
           "rank": 6
         },
         {
-          "manager": "Birch",
-          "value": 78,
+          "manager": "Stew",
+          "value": 81,
           "evidence": {
-            "games": 129
+            "games": 145
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Kuhl",
-          "value": 78,
+          "value": 76,
           "evidence": {
-            "games": 119
+            "games": 120
           },
-          "rank": 7
+          "rank": 8
         },
         {
           "manager": "Evans",
-          "value": 64,
+          "value": 62,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 9
         },
         {
           "manager": "Koble",
-          "value": 61,
+          "value": 60,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 10
         },
         {
           "manager": "JMid",
-          "value": 28,
+          "value": 29,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
         {
           "manager": "Scott",
-          "value": 23,
+          "value": 24,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
@@ -3858,65 +3858,65 @@
       "leaders": [
         {
           "manager": "Mitch",
-          "value": 55,
+          "value": 56,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 1
         },
         {
           "manager": "Tony",
-          "value": 49,
+          "value": 50,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 2
         },
         {
-          "manager": "Stover",
-          "value": 42,
+          "manager": "Birch",
+          "value": 43,
           "evidence": {
-            "games": 144
+            "games": 132
           },
           "rank": 3
         },
         {
-          "manager": "Birch",
-          "value": 41,
+          "manager": "Stew",
+          "value": 43,
           "evidence": {
-            "games": 129
+            "games": 145
           },
-          "rank": 4
+          "rank": 3
+        },
+        {
+          "manager": "Stover",
+          "value": 43,
+          "evidence": {
+            "games": 145
+          },
+          "rank": 3
         },
         {
           "manager": "Tom",
-          "value": 41,
-          "evidence": {
-            "games": 144
-          },
-          "rank": 4
-        },
-        {
-          "manager": "Stew",
           "value": 40,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 6
         },
         {
           "manager": "Stilly",
-          "value": 38,
+          "value": 39,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 7
         },
         {
           "manager": "Evans",
-          "value": 34,
+          "value": 33,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 8
         },
@@ -3924,15 +3924,15 @@
           "manager": "Kuhl",
           "value": 31,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 9
         },
         {
           "manager": "Koble",
-          "value": 25,
+          "value": 24,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 10
         },
@@ -3940,15 +3940,15 @@
           "manager": "JMid",
           "value": 14,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
         {
           "manager": "Scott",
-          "value": 10,
+          "value": 11,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
@@ -3984,47 +3984,39 @@
           "manager": "Mitch",
           "value": 23,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 1
         },
         {
           "manager": "Birch",
-          "value": 18,
+          "value": 19,
           "evidence": {
-            "games": 129
+            "games": 132
           },
           "rank": 2
         },
         {
           "manager": "Tony",
-          "value": 14,
+          "value": 16,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 3
         },
         {
-          "manager": "Tom",
-          "value": 13,
+          "manager": "Stew",
+          "value": 14,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 4
         },
         {
-          "manager": "Evans",
-          "value": 11,
+          "manager": "Tom",
+          "value": 12,
           "evidence": {
-            "games": 107
-          },
-          "rank": 5
-        },
-        {
-          "manager": "Stew",
-          "value": 11,
-          "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 5
         },
@@ -4032,15 +4024,23 @@
           "manager": "Stilly",
           "value": 11,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 5
+          "rank": 6
+        },
+        {
+          "manager": "Evans",
+          "value": 10,
+          "evidence": {
+            "games": 105
+          },
+          "rank": 7
         },
         {
           "manager": "Stover",
           "value": 9,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 8
         },
@@ -4048,7 +4048,7 @@
           "manager": "Kuhl",
           "value": 8,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 9
         },
@@ -4056,23 +4056,23 @@
           "manager": "JMid",
           "value": 6,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 10
         },
         {
           "manager": "Koble",
-          "value": 6,
+          "value": 5,
           "evidence": {
-            "games": 107
+            "games": 105
           },
-          "rank": 10
+          "rank": 11
         },
         {
           "manager": "Scott",
           "value": 3,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
@@ -4108,57 +4108,57 @@
           "manager": "Mitch",
           "value": 13,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 1
         },
         {
-          "manager": "Birch",
-          "value": 4,
+          "manager": "Stew",
+          "value": 6,
           "evidence": {
-            "games": 129
+            "games": 145
           },
           "rank": 2
         },
         {
-          "manager": "Stew",
-          "value": 4,
+          "manager": "Birch",
+          "value": 5,
           "evidence": {
-            "games": 144
+            "games": 132
           },
-          "rank": 2
+          "rank": 3
         },
         {
           "manager": "Tony",
-          "value": 4,
+          "value": 5,
           "evidence": {
-            "games": 130
+            "games": 132
           },
-          "rank": 2
+          "rank": 3
         },
         {
           "manager": "Stilly",
           "value": 3,
           "evidence": {
-            "games": 144
+            "games": 145
+          },
+          "rank": 5
+        },
+        {
+          "manager": "Stover",
+          "value": 3,
+          "evidence": {
+            "games": 145
           },
           "rank": 5
         },
         {
           "manager": "Evans",
-          "value": 2,
+          "value": 1,
           "evidence": {
-            "games": 107
+            "games": 105
           },
-          "rank": 6
-        },
-        {
-          "manager": "Stover",
-          "value": 2,
-          "evidence": {
-            "games": 144
-          },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Halderman",
@@ -4166,37 +4166,37 @@
           "evidence": {
             "games": 25
           },
-          "rank": 8
+          "rank": 7
         },
         {
           "manager": "JMid",
           "value": 1,
           "evidence": {
-            "games": 37
+            "games": 40
           },
-          "rank": 8
+          "rank": 7
         },
         {
           "manager": "Kuhl",
           "value": 1,
           "evidence": {
-            "games": 119
+            "games": 120
           },
-          "rank": 8
+          "rank": 7
         },
         {
           "manager": "Tom",
           "value": 1,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 8
+          "rank": 7
         },
         {
           "manager": "Koble",
           "value": 0,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 12
         },
@@ -4212,7 +4212,7 @@
           "manager": "Scott",
           "value": 0,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         }
@@ -4229,68 +4229,68 @@
       "qualifier": null,
       "leaders": [
         {
-          "manager": "Mitch",
+          "manager": "Birch",
           "value": 5,
           "evidence": {
-            "games": 118
+            "games": 132
           },
           "rank": 1
         },
         {
-          "manager": "Birch",
+          "manager": "Mitch",
+          "value": 5,
+          "evidence": {
+            "games": 120
+          },
+          "rank": 1
+        },
+        {
+          "manager": "Stew",
           "value": 4,
           "evidence": {
-            "games": 129
+            "games": 145
           },
-          "rank": 2
+          "rank": 3
         },
         {
           "manager": "Tony",
           "value": 4,
           "evidence": {
-            "games": 130
+            "games": 132
           },
-          "rank": 2
-        },
-        {
-          "manager": "Stew",
-          "value": 3,
-          "evidence": {
-            "games": 144
-          },
-          "rank": 4
-        },
-        {
-          "manager": "Evans",
-          "value": 2,
-          "evidence": {
-            "games": 107
-          },
-          "rank": 5
+          "rank": 3
         },
         {
           "manager": "Tom",
           "value": 2,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 5
+        },
+        {
+          "manager": "Evans",
+          "value": 1,
+          "evidence": {
+            "games": 105
+          },
+          "rank": 6
         },
         {
           "manager": "Kuhl",
           "value": 1,
           "evidence": {
-            "games": 119
+            "games": 120
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Stover",
           "value": 1,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Halderman",
@@ -4304,7 +4304,7 @@
           "manager": "JMid",
           "value": 0,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 9
         },
@@ -4312,7 +4312,7 @@
           "manager": "Koble",
           "value": 0,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 9
         },
@@ -4328,7 +4328,7 @@
           "manager": "Scott",
           "value": 0,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 9
         },
@@ -4336,7 +4336,7 @@
           "manager": "Stilly",
           "value": 0,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 9
         }
@@ -4356,7 +4356,7 @@
           "manager": "Tom",
           "value": 14,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
@@ -4364,7 +4364,15 @@
           "manager": "Stew",
           "value": 13,
           "evidence": {
-            "games": 144
+            "games": 145
+          },
+          "rank": 2
+        },
+        {
+          "manager": "Stover",
+          "value": 13,
+          "evidence": {
+            "games": 145
           },
           "rank": 2
         },
@@ -4372,39 +4380,31 @@
           "manager": "Stilly",
           "value": 12,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 3
+          "rank": 4
         },
         {
-          "manager": "Stover",
+          "manager": "Tony",
           "value": 12,
           "evidence": {
-            "games": 144
+            "games": 132
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Evans",
           "value": 11,
           "evidence": {
-            "games": 107
+            "games": 105
           },
-          "rank": 5
-        },
-        {
-          "manager": "Tony",
-          "value": 11,
-          "evidence": {
-            "games": 130
-          },
-          "rank": 5
+          "rank": 6
         },
         {
           "manager": "Koble",
           "value": 8,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 7
         },
@@ -4412,7 +4412,7 @@
           "manager": "Birch",
           "value": 7,
           "evidence": {
-            "games": 129
+            "games": 132
           },
           "rank": 8
         },
@@ -4420,7 +4420,7 @@
           "manager": "Mitch",
           "value": 5,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 9
         },
@@ -4444,25 +4444,25 @@
           "manager": "Kuhl",
           "value": 4,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 11
+        },
+        {
+          "manager": "JMid",
+          "value": 1,
+          "evidence": {
+            "games": 40
+          },
+          "rank": 13
         },
         {
           "manager": "Scott",
           "value": 1,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 13
-        },
-        {
-          "manager": "JMid",
-          "value": 0,
-          "evidence": {
-            "games": 37
-          },
-          "rank": 14
         }
       ]
     },
@@ -4480,7 +4480,7 @@
           "manager": "Stilly",
           "value": 10,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
@@ -4488,7 +4488,7 @@
           "manager": "Tom",
           "value": 10,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 1
         },
@@ -4496,7 +4496,7 @@
           "manager": "Mitch",
           "value": 9,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 3
         },
@@ -4504,7 +4504,7 @@
           "manager": "Kuhl",
           "value": 8,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 4
         },
@@ -4512,23 +4512,23 @@
           "manager": "Stew",
           "value": 8,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 4
         },
         {
           "manager": "Tony",
-          "value": 8,
+          "value": 7,
           "evidence": {
-            "games": 130
+            "games": 132
           },
-          "rank": 4
+          "rank": 6
         },
         {
           "manager": "Stover",
-          "value": 5,
+          "value": 6,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 7
         },
@@ -4536,7 +4536,15 @@
           "manager": "Koble",
           "value": 3,
           "evidence": {
-            "games": 107
+            "games": 105
+          },
+          "rank": 8
+        },
+        {
+          "manager": "Scott",
+          "value": 3,
+          "evidence": {
+            "games": 40
           },
           "rank": 8
         },
@@ -4544,31 +4552,23 @@
           "manager": "Birch",
           "value": 2,
           "evidence": {
-            "games": 129
+            "games": 132
           },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "Evans",
           "value": 2,
           "evidence": {
-            "games": 107
+            "games": 105
           },
-          "rank": 9
-        },
-        {
-          "manager": "Scott",
-          "value": 2,
-          "evidence": {
-            "games": 37
-          },
-          "rank": 9
+          "rank": 10
         },
         {
           "manager": "JMid",
           "value": 1,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
@@ -4604,7 +4604,7 @@
           "manager": "Birch",
           "value": 5,
           "evidence": {
-            "games": 129
+            "games": 132
           },
           "rank": 1
         },
@@ -4612,7 +4612,7 @@
           "manager": "Kuhl",
           "value": 5,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 1
         },
@@ -4620,7 +4620,7 @@
           "manager": "Tony",
           "value": 5,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 1
         },
@@ -4628,7 +4628,7 @@
           "manager": "Evans",
           "value": 4,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 4
         },
@@ -4636,15 +4636,7 @@
           "manager": "Mitch",
           "value": 4,
           "evidence": {
-            "games": 118
-          },
-          "rank": 4
-        },
-        {
-          "manager": "Stew",
-          "value": 4,
-          "evidence": {
-            "games": 144
+            "games": 120
           },
           "rank": 4
         },
@@ -4652,31 +4644,39 @@
           "manager": "Stilly",
           "value": 4,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 4
         },
         {
-          "manager": "Stover",
-          "value": 4,
+          "manager": "Stew",
+          "value": 3,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 4
+          "rank": 7
+        },
+        {
+          "manager": "Stover",
+          "value": 3,
+          "evidence": {
+            "games": 145
+          },
+          "rank": 7
         },
         {
           "manager": "Tom",
           "value": 3,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 9
+          "rank": 7
         },
         {
           "manager": "Koble",
           "value": 2,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 10
         },
@@ -4689,10 +4689,18 @@
           "rank": 10
         },
         {
+          "manager": "JMid",
+          "value": 1,
+          "evidence": {
+            "games": 40
+          },
+          "rank": 12
+        },
+        {
           "manager": "Scott",
           "value": 1,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
@@ -4702,15 +4710,7 @@
           "evidence": {
             "games": 25
           },
-          "rank": 13
-        },
-        {
-          "manager": "JMid",
-          "value": 0,
-          "evidence": {
-            "games": 37
-          },
-          "rank": 13
+          "rank": 14
         }
       ]
     },
@@ -4728,7 +4728,7 @@
           "manager": "Mitch",
           "value": 11,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 1
         },
@@ -4736,31 +4736,15 @@
           "manager": "Tony",
           "value": 10,
           "evidence": {
-            "games": 130
+            "games": 132
           },
           "rank": 2
-        },
-        {
-          "manager": "Stew",
-          "value": 9,
-          "evidence": {
-            "games": 144
-          },
-          "rank": 3
-        },
-        {
-          "manager": "Stover",
-          "value": 9,
-          "evidence": {
-            "games": 144
-          },
-          "rank": 3
         },
         {
           "manager": "Tom",
           "value": 9,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 3
         },
@@ -4768,39 +4752,55 @@
           "manager": "Birch",
           "value": 8,
           "evidence": {
-            "games": 129
+            "games": 132
           },
-          "rank": 6
+          "rank": 4
+        },
+        {
+          "manager": "Stew",
+          "value": 8,
+          "evidence": {
+            "games": 145
+          },
+          "rank": 4
+        },
+        {
+          "manager": "Stover",
+          "value": 8,
+          "evidence": {
+            "games": 145
+          },
+          "rank": 4
         },
         {
           "manager": "Evans",
-          "value": 8,
+          "value": 7,
           "evidence": {
-            "games": 107
+            "games": 105
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Kuhl",
           "value": 7,
           "evidence": {
-            "games": 119
+            "games": 120
           },
-          "rank": 8
+          "rank": 7
         },
         {
           "manager": "Stilly",
           "value": 7,
           "evidence": {
-            "games": 144
+            "games": 145
           },
-          "rank": 8
+          "rank": 7
         },
         {
           "manager": "Koble",
           "value": 3,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 10
         },
@@ -4824,15 +4824,15 @@
           "manager": "Scott",
           "value": 2,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 12
         },
         {
           "manager": "JMid",
-          "value": 0,
+          "value": 1,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 14
         }
@@ -4850,57 +4850,57 @@
       "leaders": [
         {
           "manager": "Birch",
-          "value": 29,
+          "value": 30,
           "evidence": {
-            "games": 129
+            "games": 132
           },
           "rank": 1
         },
         {
           "manager": "Mitch",
-          "value": 29,
+          "value": 30,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "rank": 1
         },
         {
-          "manager": "Stover",
-          "value": 27,
+          "manager": "Tony",
+          "value": 30,
           "evidence": {
-            "games": 144
+            "games": 132
           },
-          "rank": 3
+          "rank": 1
         },
         {
-          "manager": "Tony",
-          "value": 27,
+          "manager": "Stew",
+          "value": 26,
           "evidence": {
-            "games": 130
+            "games": 145
           },
-          "rank": 3
+          "rank": 4
+        },
+        {
+          "manager": "Stover",
+          "value": 26,
+          "evidence": {
+            "games": 145
+          },
+          "rank": 4
         },
         {
           "manager": "Tom",
           "value": 25,
           "evidence": {
-            "games": 144
-          },
-          "rank": 5
-        },
-        {
-          "manager": "Stew",
-          "value": 24,
-          "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 6
         },
         {
           "manager": "Stilly",
-          "value": 22,
+          "value": 23,
           "evidence": {
-            "games": 144
+            "games": 145
           },
           "rank": 7
         },
@@ -4908,23 +4908,23 @@
           "manager": "Evans",
           "value": 19,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 8
         },
         {
           "manager": "Koble",
-          "value": 17,
+          "value": 16,
           "evidence": {
-            "games": 107
+            "games": 105
           },
           "rank": 9
         },
         {
           "manager": "Kuhl",
-          "value": 14,
+          "value": 13,
           "evidence": {
-            "games": 119
+            "games": 120
           },
           "rank": 10
         },
@@ -4932,7 +4932,7 @@
           "manager": "JMid",
           "value": 9,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 11
         },
@@ -4956,7 +4956,7 @@
           "manager": "Scott",
           "value": 2,
           "evidence": {
-            "games": 37
+            "games": 40
           },
           "rank": 14
         }
@@ -4976,7 +4976,7 @@
           "manager": "Mitch",
           "value": 20,
           "evidence": {
-            "games": 118,
+            "games": 120,
             "endingYear": 2026,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -4984,10 +4984,32 @@
           "rank": 1
         },
         {
-          "manager": "Stover",
-          "value": 9,
+          "manager": "Birch",
+          "value": 8,
           "evidence": {
-            "games": 144,
+            "games": 132,
+            "endingYear": 2022,
+            "endingWeek": 1,
+            "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
+          },
+          "rank": 2
+        },
+        {
+          "manager": "Stew",
+          "value": 8,
+          "evidence": {
+            "games": 145,
+            "endingYear": 2026,
+            "endingWeek": 12,
+            "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
+          },
+          "rank": 2
+        },
+        {
+          "manager": "Stover",
+          "value": 8,
+          "evidence": {
+            "games": 145,
             "endingYear": 2021,
             "endingWeek": 7,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -4995,43 +5017,21 @@
           "rank": 2
         },
         {
-          "manager": "Birch",
-          "value": 8,
-          "evidence": {
-            "games": 129,
-            "endingYear": 2022,
-            "endingWeek": 1,
-            "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
-          },
-          "rank": 3
-        },
-        {
-          "manager": "Stew",
-          "value": 7,
-          "evidence": {
-            "games": 144,
-            "endingYear": 2022,
-            "endingWeek": 5,
-            "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
-          },
-          "rank": 4
-        },
-        {
           "manager": "Tony",
           "value": 7,
           "evidence": {
-            "games": 130,
+            "games": 132,
             "endingYear": 2023,
             "endingWeek": 7,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "manager": "Tom",
           "value": 6,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2024,
             "endingWeek": 6,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5042,7 +5042,7 @@
           "manager": "Evans",
           "value": 5,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "endingYear": 2016,
             "endingWeek": 11,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5053,7 +5053,7 @@
           "manager": "Koble",
           "value": 5,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "endingYear": 2023,
             "endingWeek": 1,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5064,7 +5064,7 @@
           "manager": "Kuhl",
           "value": 5,
           "evidence": {
-            "games": 119,
+            "games": 120,
             "endingYear": 2019,
             "endingWeek": 10,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5083,26 +5083,26 @@
           "rank": 10
         },
         {
-          "manager": "Stilly",
+          "manager": "JMid",
           "value": 4,
           "evidence": {
-            "games": 144,
-            "endingYear": 2023,
-            "endingWeek": 14,
+            "games": 40,
+            "endingYear": 2026,
+            "endingWeek": 10,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
           "rank": 10
         },
         {
-          "manager": "JMid",
-          "value": 3,
+          "manager": "Stilly",
+          "value": 4,
           "evidence": {
-            "games": 37,
-            "endingYear": 2024,
-            "endingWeek": 7,
+            "games": 145,
+            "endingYear": 2023,
+            "endingWeek": 14,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 12
+          "rank": 10
         },
         {
           "manager": "Schermerhorn",
@@ -5113,18 +5113,18 @@
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 12
+          "rank": 13
         },
         {
           "manager": "Scott",
           "value": 3,
           "evidence": {
-            "games": 37,
+            "games": 40,
             "endingYear": 2024,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 12
+          "rank": 13
         }
       ]
     },
@@ -5142,7 +5142,7 @@
           "manager": "Mitch",
           "value": 15,
           "evidence": {
-            "games": 118,
+            "games": 120,
             "endingYear": 2021,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5153,7 +5153,7 @@
           "manager": "JMid",
           "value": 13,
           "evidence": {
-            "games": 37,
+            "games": 40,
             "endingYear": 2024,
             "endingWeek": 14,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5164,19 +5164,8 @@
           "manager": "Birch",
           "value": 11,
           "evidence": {
-            "games": 129,
+            "games": 132,
             "endingYear": 2020,
-            "endingWeek": 5,
-            "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
-          },
-          "rank": 3
-        },
-        {
-          "manager": "Stover",
-          "value": 11,
-          "evidence": {
-            "games": 144,
-            "endingYear": 2022,
             "endingWeek": 5,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
@@ -5186,29 +5175,29 @@
           "manager": "Koble",
           "value": 10,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "endingYear": 2020,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 5
+          "rank": 4
         },
         {
-          "manager": "Kuhl",
-          "value": 9,
+          "manager": "Stover",
+          "value": 10,
           "evidence": {
-            "games": 119,
-            "endingYear": 2021,
-            "endingWeek": 6,
+            "games": 145,
+            "endingYear": 2022,
+            "endingWeek": 5,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 6
+          "rank": 4
         },
         {
           "manager": "Stew",
           "value": 9,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2026,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5219,7 +5208,7 @@
           "manager": "Tom",
           "value": 9,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2024,
             "endingWeek": 9,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5230,7 +5219,7 @@
           "manager": "Tony",
           "value": 9,
           "evidence": {
-            "games": 130,
+            "games": 132,
             "endingYear": 2025,
             "endingWeek": 5,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5241,29 +5230,40 @@
           "manager": "Evans",
           "value": 8,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "endingYear": 2023,
             "endingWeek": 13,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 10
+          "rank": 9
+        },
+        {
+          "manager": "Kuhl",
+          "value": 8,
+          "evidence": {
+            "games": 120,
+            "endingYear": 2021,
+            "endingWeek": 6,
+            "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
+          },
+          "rank": 9
         },
         {
           "manager": "Stilly",
           "value": 8,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2025,
             "endingWeek": 9,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "rank": 10
+          "rank": 9
         },
         {
           "manager": "Scott",
           "value": 5,
           "evidence": {
-            "games": 37,
+            "games": 40,
             "endingYear": 2024,
             "endingWeek": 10,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5308,7 +5308,7 @@
           "manager": "Tony",
           "value": 7,
           "evidence": {
-            "games": 130,
+            "games": 132,
             "endingYear": 2023,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5319,7 +5319,7 @@
           "manager": "Kuhl",
           "value": 4,
           "evidence": {
-            "games": 119,
+            "games": 120,
             "endingYear": 2020,
             "endingWeek": 4,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5330,7 +5330,7 @@
           "manager": "Mitch",
           "value": 4,
           "evidence": {
-            "games": 118,
+            "games": 120,
             "endingYear": 2021,
             "endingWeek": 3,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5341,7 +5341,7 @@
           "manager": "Stew",
           "value": 4,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2024,
             "endingWeek": 5,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5352,7 +5352,7 @@
           "manager": "Birch",
           "value": 3,
           "evidence": {
-            "games": 129,
+            "games": 132,
             "endingYear": 2019,
             "endingWeek": 3,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5363,7 +5363,7 @@
           "manager": "Evans",
           "value": 3,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "endingYear": 2020,
             "endingWeek": 7,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5374,7 +5374,7 @@
           "manager": "JMid",
           "value": 3,
           "evidence": {
-            "games": 37,
+            "games": 40,
             "endingYear": 2025,
             "endingWeek": 5,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5385,7 +5385,7 @@
           "manager": "Koble",
           "value": 3,
           "evidence": {
-            "games": 107,
+            "games": 105,
             "endingYear": 2023,
             "endingWeek": 12,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5396,7 +5396,7 @@
           "manager": "Scott",
           "value": 3,
           "evidence": {
-            "games": 37,
+            "games": 40,
             "endingYear": 2025,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5407,7 +5407,7 @@
           "manager": "Stilly",
           "value": 3,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2019,
             "endingWeek": 4,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5418,7 +5418,7 @@
           "manager": "Stover",
           "value": 3,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2020,
             "endingWeek": 4,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5429,7 +5429,7 @@
           "manager": "Tom",
           "value": 3,
           "evidence": {
-            "games": 144,
+            "games": 145,
             "endingYear": 2023,
             "endingWeek": 5,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -5468,7 +5468,7 @@
       "unit": "pts",
       "direction": "high",
       "entries": 98,
-      "qualifier": "Completed seasons 2016–2025; ≥12 recorded games",
+      "qualifier": "Verified completed seasons; ≥12 recorded games",
       "leaders": [
         {
           "manager": "Mitch",
@@ -5485,20 +5485,6 @@
           "rank": 1
         },
         {
-          "manager": "Stover",
-          "year": 2021,
-          "value": 1770.9,
-          "evidence": {
-            "year": 2021,
-            "games": 14,
-            "wins": 11,
-            "losses": 3,
-            "points": 1770.9,
-            "against": 1445.32
-          },
-          "rank": 2
-        },
-        {
           "manager": "JMid",
           "year": 2024,
           "value": 1730.22,
@@ -5510,7 +5496,7 @@
             "points": 1730.22,
             "against": 1568.9
           },
-          "rank": 3
+          "rank": 2
         },
         {
           "manager": "Stew",
@@ -5524,7 +5510,7 @@
             "points": 1727.34,
             "against": 1507.4
           },
-          "rank": 4
+          "rank": 3
         },
         {
           "manager": "Stover",
@@ -5538,21 +5524,7 @@
             "points": 1726.24,
             "against": 1500.58
           },
-          "rank": 5
-        },
-        {
-          "manager": "Mitch",
-          "year": 2021,
-          "value": 1716,
-          "evidence": {
-            "year": 2021,
-            "games": 14,
-            "wins": 8,
-            "losses": 6,
-            "points": 1716,
-            "against": 1615.2
-          },
-          "rank": 6
+          "rank": 4
         },
         {
           "manager": "Tony",
@@ -5566,7 +5538,7 @@
             "points": 1708.6,
             "against": 1433.12
           },
-          "rank": 7
+          "rank": 5
         },
         {
           "manager": "Evans",
@@ -5580,7 +5552,7 @@
             "points": 1698.96,
             "against": 1588.18
           },
-          "rank": 8
+          "rank": 6
         },
         {
           "manager": "Stover",
@@ -5594,21 +5566,7 @@
             "points": 1663.3,
             "against": 1536.92
           },
-          "rank": 9
-        },
-        {
-          "manager": "Evans",
-          "year": 2020,
-          "value": 1658.26,
-          "evidence": {
-            "year": 2020,
-            "games": 14,
-            "wins": 7,
-            "losses": 7,
-            "points": 1658.26,
-            "against": 1549.6
-          },
-          "rank": 10
+          "rank": 7
         },
         {
           "manager": "Scott",
@@ -5622,7 +5580,7 @@
             "points": 1653.36,
             "against": 1597.74
           },
-          "rank": 11
+          "rank": 8
         },
         {
           "manager": "Mitch",
@@ -5636,7 +5594,7 @@
             "points": 1650.42,
             "against": 1510.82
           },
-          "rank": 12
+          "rank": 9
         },
         {
           "manager": "Stilly",
@@ -5650,7 +5608,7 @@
             "points": 1645.6,
             "against": 1436.02
           },
-          "rank": 13
+          "rank": 10
         },
         {
           "manager": "Tony",
@@ -5664,21 +5622,21 @@
             "points": 1640.12,
             "against": 1533.52
           },
-          "rank": 14
+          "rank": 11
         },
         {
-          "manager": "Tom",
-          "year": 2020,
-          "value": 1627.14,
+          "manager": "Stover",
+          "year": 2021,
+          "value": 1626.1,
           "evidence": {
-            "year": 2020,
-            "games": 14,
-            "wins": 5,
-            "losses": 9,
-            "points": 1627.14,
-            "against": 1724.4
+            "year": 2021,
+            "games": 13,
+            "wins": 10,
+            "losses": 3,
+            "points": 1626.1,
+            "against": 1340.78
           },
-          "rank": 15
+          "rank": 12
         },
         {
           "manager": "Birch",
@@ -5692,7 +5650,7 @@
             "points": 1624.54,
             "against": 1279.42
           },
-          "rank": 16
+          "rank": 13
         },
         {
           "manager": "Stew",
@@ -5706,7 +5664,7 @@
             "points": 1618.32,
             "against": 1338.98
           },
-          "rank": 17
+          "rank": 14
         },
         {
           "manager": "Koble",
@@ -5720,7 +5678,7 @@
             "points": 1615.88,
             "against": 1452.16
           },
-          "rank": 18
+          "rank": 15
         },
         {
           "manager": "Mitch",
@@ -5734,7 +5692,7 @@
             "points": 1608.18,
             "against": 1581.88
           },
-          "rank": 19
+          "rank": 16
         },
         {
           "manager": "Tony",
@@ -5748,6 +5706,48 @@
             "points": 1604.2,
             "against": 1673.82
           },
+          "rank": 17
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2022,
+          "value": 1603.76,
+          "evidence": {
+            "year": 2022,
+            "games": 14,
+            "wins": 8,
+            "losses": 6,
+            "points": 1603.76,
+            "against": 1467.44
+          },
+          "rank": 18
+        },
+        {
+          "manager": "Birch",
+          "year": 2020,
+          "value": 1593.54,
+          "evidence": {
+            "year": 2020,
+            "games": 13,
+            "wins": 9,
+            "losses": 4,
+            "points": 1593.54,
+            "against": 1373.44
+          },
+          "rank": 19
+        },
+        {
+          "manager": "Stew",
+          "year": 2025,
+          "value": 1582,
+          "evidence": {
+            "year": 2025,
+            "games": 14,
+            "wins": 6,
+            "losses": 8,
+            "points": 1582,
+            "against": 1593.5
+          },
           "rank": 20
         }
       ]
@@ -5760,7 +5760,7 @@
       "unit": "ppg",
       "direction": "high",
       "entries": 98,
-      "qualifier": "Completed seasons 2016–2025; ≥12 recorded games",
+      "qualifier": "Verified completed seasons; ≥12 recorded games",
       "leaders": [
         {
           "manager": "Mitch",
@@ -5807,14 +5807,14 @@
         {
           "manager": "Stover",
           "year": 2021,
-          "value": 126.49,
+          "value": 125.08,
           "evidence": {
             "year": 2021,
-            "games": 14,
-            "wins": 11,
+            "games": 13,
+            "wins": 10,
             "losses": 3,
-            "points": 1770.9,
-            "against": 1445.32
+            "points": 1626.1,
+            "against": 1340.78
           },
           "rank": 4
         },
@@ -5905,14 +5905,14 @@
         {
           "manager": "Mitch",
           "year": 2021,
-          "value": 122.57,
+          "value": 121.63,
           "evidence": {
             "year": 2021,
-            "games": 14,
+            "games": 13,
             "wins": 8,
-            "losses": 6,
-            "points": 1716,
-            "against": 1615.2
+            "losses": 5,
+            "points": 1581.18,
+            "against": 1453.16
           },
           "rank": 11
         },
@@ -5931,6 +5931,20 @@
           "rank": 12
         },
         {
+          "manager": "Evans",
+          "year": 2020,
+          "value": 119.2,
+          "evidence": {
+            "year": 2020,
+            "games": 13,
+            "wins": 7,
+            "losses": 6,
+            "points": 1549.54,
+            "against": 1438.76
+          },
+          "rank": 13
+        },
+        {
           "manager": "Mitch",
           "year": 2019,
           "value": 119.08,
@@ -5942,7 +5956,7 @@
             "points": 1548,
             "against": 1351.66
           },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Stover",
@@ -5955,20 +5969,6 @@
             "losses": 5,
             "points": 1663.3,
             "against": 1536.92
-          },
-          "rank": 14
-        },
-        {
-          "manager": "Evans",
-          "year": 2020,
-          "value": 118.45,
-          "evidence": {
-            "year": 2020,
-            "games": 14,
-            "wins": 7,
-            "losses": 7,
-            "points": 1658.26,
-            "against": 1549.6
           },
           "rank": 15
         },
@@ -6111,20 +6111,6 @@
           "rank": 2
         },
         {
-          "manager": "Stover",
-          "year": 2021,
-          "value": 11,
-          "evidence": {
-            "year": 2021,
-            "games": 14,
-            "wins": 11,
-            "losses": 3,
-            "points": 1770.9,
-            "against": 1445.32
-          },
-          "rank": 2
-        },
-        {
           "manager": "Koble",
           "year": 2023,
           "value": 10,
@@ -6136,7 +6122,21 @@
             "points": 1615.88,
             "against": 1452.16
           },
-          "rank": 6
+          "rank": 5
+        },
+        {
+          "manager": "Stover",
+          "year": 2021,
+          "value": 10,
+          "evidence": {
+            "year": 2021,
+            "games": 13,
+            "wins": 10,
+            "losses": 3,
+            "points": 1626.1,
+            "against": 1340.78
+          },
+          "rank": 5
         },
         {
           "manager": "Stover",
@@ -6150,7 +6150,7 @@
             "points": 1726.24,
             "against": 1500.58
           },
-          "rank": 6
+          "rank": 5
         },
         {
           "manager": "Tony",
@@ -6164,7 +6164,7 @@
             "points": 1708.6,
             "against": 1433.12
           },
-          "rank": 6
+          "rank": 5
         },
         {
           "manager": "Tony",
@@ -6178,7 +6178,7 @@
             "points": 1640.12,
             "against": 1533.52
           },
-          "rank": 6
+          "rank": 5
         },
         {
           "manager": "Birch",
@@ -6214,11 +6214,11 @@
           "value": 9,
           "evidence": {
             "year": 2020,
-            "games": 14,
+            "games": 13,
             "wins": 9,
-            "losses": 5,
-            "points": 1533.72,
-            "against": 1523.1
+            "losses": 4,
+            "points": 1415.58,
+            "against": 1373.12
           },
           "rank": 10
         },
@@ -6405,16 +6405,16 @@
         {
           "manager": "Stover",
           "year": 2021,
-          "value": 78.57,
+          "value": 76.92,
           "evidence": {
             "year": 2021,
-            "games": 14,
-            "wins": 11,
+            "games": 13,
+            "wins": 10,
             "losses": 3,
-            "points": 1770.9,
-            "against": 1445.32
+            "points": 1626.1,
+            "against": 1340.78
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "manager": "Tony",
@@ -6428,7 +6428,7 @@
             "points": 1708.6,
             "against": 1433.12
           },
-          "rank": 6
+          "rank": 5
         },
         {
           "manager": "Koble",
@@ -6487,6 +6487,20 @@
           "rank": 10
         },
         {
+          "manager": "Kuhl",
+          "year": 2020,
+          "value": 69.23,
+          "evidence": {
+            "year": 2020,
+            "games": 13,
+            "wins": 9,
+            "losses": 4,
+            "points": 1415.58,
+            "against": 1373.12
+          },
+          "rank": 10
+        },
+        {
           "manager": "Mitch",
           "year": 2019,
           "value": 69.23,
@@ -6540,7 +6554,7 @@
             "points": 1169,
             "against": 1094
           },
-          "rank": 14
+          "rank": 15
         },
         {
           "manager": "Tom",
@@ -6554,7 +6568,21 @@
             "points": 1241,
             "against": 1092
           },
-          "rank": 14
+          "rank": 15
+        },
+        {
+          "manager": "Halderman",
+          "year": 2016,
+          "value": 65.38,
+          "evidence": {
+            "year": 2016,
+            "games": 13,
+            "wins": 8,
+            "losses": 4,
+            "points": 1472,
+            "against": 1216
+          },
+          "rank": 17
         },
         {
           "manager": "Evans",
@@ -6568,21 +6596,7 @@
             "points": 1698.96,
             "against": 1588.18
           },
-          "rank": 16
-        },
-        {
-          "manager": "Kuhl",
-          "year": 2020,
-          "value": 64.29,
-          "evidence": {
-            "year": 2020,
-            "games": 14,
-            "wins": 9,
-            "losses": 5,
-            "points": 1533.72,
-            "against": 1523.1
-          },
-          "rank": 16
+          "rank": 18
         },
         {
           "manager": "Stover",
@@ -6596,7 +6610,7 @@
             "points": 1663.3,
             "against": 1536.92
           },
-          "rank": 16
+          "rank": 18
         },
         {
           "manager": "Tom",
@@ -6610,21 +6624,7 @@
             "points": 1550.42,
             "against": 1368.6
           },
-          "rank": 16
-        },
-        {
-          "manager": "Evans",
-          "year": 2016,
-          "value": 61.54,
-          "evidence": {
-            "year": 2016,
-            "games": 13,
-            "wins": 8,
-            "losses": 5,
-            "points": 1386,
-            "against": 1276
-          },
-          "rank": 20
+          "rank": 18
         }
       ]
     },
@@ -6669,14 +6669,14 @@
         {
           "manager": "Stover",
           "year": 2021,
-          "value": 325.58,
+          "value": 285.32,
           "evidence": {
             "year": 2021,
-            "games": 14,
-            "wins": 11,
+            "games": 13,
+            "wins": 10,
             "losses": 3,
-            "points": 1770.9,
-            "against": 1445.32
+            "points": 1626.1,
+            "against": 1340.78
           },
           "rank": 3
         },
@@ -6905,16 +6905,16 @@
           "rank": 19
         },
         {
-          "manager": "Stover",
-          "year": 2022,
-          "value": 126.38,
+          "manager": "Mitch",
+          "year": 2021,
+          "value": 128.02,
           "evidence": {
-            "year": 2022,
-            "games": 14,
-            "wins": 9,
+            "year": 2021,
+            "games": 13,
+            "wins": 8,
             "losses": 5,
-            "points": 1663.3,
-            "against": 1536.92
+            "points": 1581.18,
+            "against": 1453.16
           },
           "rank": 20
         }
@@ -7001,20 +7001,6 @@
           "rank": 5
         },
         {
-          "manager": "Stover",
-          "year": 2021,
-          "value": 4,
-          "evidence": {
-            "year": 2021,
-            "games": 14,
-            "wins": 11,
-            "losses": 3,
-            "points": 1770.9,
-            "against": 1445.32
-          },
-          "rank": 5
-        },
-        {
           "manager": "Birch",
           "year": 2018,
           "value": 3,
@@ -7026,7 +7012,7 @@
             "points": 1464.32,
             "against": 1408.36
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Birch",
@@ -7040,7 +7026,7 @@
             "points": 1593.54,
             "against": 1373.44
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "JMid",
@@ -7054,7 +7040,7 @@
             "points": 1730.22,
             "against": 1568.9
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Koble",
@@ -7068,7 +7054,7 @@
             "points": 1493.9,
             "against": 1617.68
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Kuhl",
@@ -7082,7 +7068,7 @@
             "points": 1518.92,
             "against": 1500.36
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Mitch",
@@ -7096,7 +7082,7 @@
             "points": 1548,
             "against": 1351.66
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Mitch",
@@ -7104,13 +7090,13 @@
           "value": 3,
           "evidence": {
             "year": 2021,
-            "games": 14,
+            "games": 13,
             "wins": 8,
-            "losses": 6,
-            "points": 1716,
-            "against": 1615.2
+            "losses": 5,
+            "points": 1581.18,
+            "against": 1453.16
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Scott",
@@ -7124,7 +7110,7 @@
             "points": 1653.36,
             "against": 1597.74
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Stew",
@@ -7138,7 +7124,7 @@
             "points": 1618.32,
             "against": 1338.98
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Stew",
@@ -7152,7 +7138,7 @@
             "points": 1727.34,
             "against": 1507.4
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Stilly",
@@ -7166,7 +7152,21 @@
             "points": 1540,
             "against": 1578.32
           },
-          "rank": 7
+          "rank": 6
+        },
+        {
+          "manager": "Stover",
+          "year": 2021,
+          "value": 3,
+          "evidence": {
+            "year": 2021,
+            "games": 13,
+            "wins": 10,
+            "losses": 3,
+            "points": 1626.1,
+            "against": 1340.78
+          },
+          "rank": 6
         },
         {
           "manager": "Tom",
@@ -7174,13 +7174,13 @@
           "value": 3,
           "evidence": {
             "year": 2021,
-            "games": 14,
+            "games": 13,
             "wins": 5,
-            "losses": 9,
-            "points": 1561.34,
-            "against": 1766
+            "losses": 8,
+            "points": 1456.8,
+            "against": 1621.2
           },
-          "rank": 7
+          "rank": 6
         },
         {
           "manager": "Birch",
@@ -7223,6 +7223,28 @@
       "qualifier": "At least five head-to-head meetings",
       "leaders": [
         {
+          "manager": "Stilly",
+          "value": 12,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 12,
+            "losses": 4
+          },
+          "rank": 1
+        },
+        {
+          "manager": "Birch",
+          "value": 11,
+          "evidence": {
+            "opponent": "Stover",
+            "meetings": 14,
+            "wins": 11,
+            "losses": 3
+          },
+          "rank": 2
+        },
+        {
           "manager": "Mitch",
           "value": 11,
           "evidence": {
@@ -7231,18 +7253,7 @@
             "wins": 11,
             "losses": 4
           },
-          "rank": 1
-        },
-        {
-          "manager": "Stilly",
-          "value": 11,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 15,
-            "wins": 11,
-            "losses": 4
-          },
-          "rank": 1
+          "rank": 2
         },
         {
           "manager": "Stover",
@@ -7253,40 +7264,18 @@
             "wins": 11,
             "losses": 5
           },
-          "rank": 1
+          "rank": 2
         },
         {
-          "manager": "Stover",
+          "manager": "Tony",
           "value": 11,
           "evidence": {
-            "opponent": "Tom",
-            "meetings": 16,
-            "wins": 11,
-            "losses": 5
-          },
-          "rank": 1
-        },
-        {
-          "manager": "Birch",
-          "value": 10,
-          "evidence": {
-            "opponent": "Stover",
+            "opponent": "Kuhl",
             "meetings": 13,
-            "wins": 10,
-            "losses": 3
+            "wins": 11,
+            "losses": 2
           },
-          "rank": 5
-        },
-        {
-          "manager": "Birch",
-          "value": 10,
-          "evidence": {
-            "opponent": "Tony",
-            "meetings": 16,
-            "wins": 10,
-            "losses": 6
-          },
-          "rank": 5
+          "rank": 2
         },
         {
           "manager": "Birch",
@@ -7297,95 +7286,128 @@
             "wins": 10,
             "losses": 6
           },
-          "rank": 5
+          "rank": 6
+        },
+        {
+          "manager": "Birch",
+          "value": 10,
+          "evidence": {
+            "opponent": "Tony",
+            "meetings": 16,
+            "wins": 10,
+            "losses": 6
+          },
+          "rank": 6
         },
         {
           "manager": "Mitch",
           "value": 10,
           "evidence": {
             "opponent": "Stew",
+            "meetings": 17,
+            "wins": 10,
+            "losses": 7
+          },
+          "rank": 6
+        },
+        {
+          "manager": "Stover",
+          "value": 10,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 15,
+            "wins": 10,
+            "losses": 5
+          },
+          "rank": 6
+        },
+        {
+          "manager": "Tom",
+          "value": 10,
+          "evidence": {
+            "opponent": "Kuhl",
+            "meetings": 14,
+            "wins": 10,
+            "losses": 4
+          },
+          "rank": 6
+        },
+        {
+          "manager": "Tony",
+          "value": 10,
+          "evidence": {
+            "opponent": "Stilly",
+            "meetings": 15,
+            "wins": 10,
+            "losses": 5
+          },
+          "rank": 6
+        },
+        {
+          "manager": "Tony",
+          "value": 10,
+          "evidence": {
+            "opponent": "Tom",
             "meetings": 16,
             "wins": 10,
             "losses": 6
           },
-          "rank": 5
+          "rank": 6
+        },
+        {
+          "manager": "Birch",
+          "value": 9,
+          "evidence": {
+            "opponent": "Mitch",
+            "meetings": 15,
+            "wins": 9,
+            "losses": 6
+          },
+          "rank": 13
+        },
+        {
+          "manager": "Birch",
+          "value": 9,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 15,
+            "wins": 9,
+            "losses": 6
+          },
+          "rank": 13
+        },
+        {
+          "manager": "Mitch",
+          "value": 9,
+          "evidence": {
+            "opponent": "Tony",
+            "meetings": 13,
+            "wins": 9,
+            "losses": 4
+          },
+          "rank": 13
         },
         {
           "manager": "Stew",
-          "value": 10,
+          "value": 9,
           "evidence": {
             "opponent": "Stilly",
-            "meetings": 20,
-            "wins": 10,
-            "losses": 10
+            "meetings": 18,
+            "wins": 9,
+            "losses": 9
           },
-          "rank": 5
+          "rank": 13
         },
         {
           "manager": "Stilly",
-          "value": 10,
+          "value": 9,
           "evidence": {
             "opponent": "Stew",
-            "meetings": 20,
-            "wins": 10,
-            "losses": 10
-          },
-          "rank": 5
-        },
-        {
-          "manager": "Tom",
-          "value": 10,
-          "evidence": {
-            "opponent": "Kuhl",
-            "meetings": 14,
-            "wins": 10,
-            "losses": 4
-          },
-          "rank": 5
-        },
-        {
-          "manager": "Tony",
-          "value": 10,
-          "evidence": {
-            "opponent": "Stilly",
-            "meetings": 15,
-            "wins": 10,
-            "losses": 5
-          },
-          "rank": 5
-        },
-        {
-          "manager": "Tony",
-          "value": 10,
-          "evidence": {
-            "opponent": "Kuhl",
-            "meetings": 12,
-            "wins": 10,
-            "losses": 2
-          },
-          "rank": 5
-        },
-        {
-          "manager": "Birch",
-          "value": 9,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 15,
+            "meetings": 18,
             "wins": 9,
-            "losses": 6
+            "losses": 9
           },
-          "rank": 14
-        },
-        {
-          "manager": "Mitch",
-          "value": 9,
-          "evidence": {
-            "opponent": "Tony",
-            "meetings": 13,
-            "wins": 9,
-            "losses": 4
-          },
-          "rank": 14
+          "rank": 13
         },
         {
           "manager": "Stover",
@@ -7396,7 +7418,7 @@
             "wins": 9,
             "losses": 8
           },
-          "rank": 14
+          "rank": 13
         },
         {
           "manager": "Tom",
@@ -7407,29 +7429,7 @@
             "wins": 9,
             "losses": 8
           },
-          "rank": 14
-        },
-        {
-          "manager": "Tony",
-          "value": 9,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 16,
-            "wins": 9,
-            "losses": 7
-          },
-          "rank": 14
-        },
-        {
-          "manager": "Birch",
-          "value": 8,
-          "evidence": {
-            "opponent": "Mitch",
-            "meetings": 14,
-            "wins": 8,
-            "losses": 6
-          },
-          "rank": 19
+          "rank": 13
         },
         {
           "manager": "Mitch",
@@ -7440,7 +7440,7 @@
             "wins": 8,
             "losses": 5
           },
-          "rank": 19
+          "rank": 20
         }
       ]
     },
@@ -7456,25 +7456,47 @@
       "leaders": [
         {
           "manager": "Stew",
-          "value": 20,
+          "value": 18,
           "evidence": {
             "opponent": "Stilly",
-            "meetings": 20,
-            "wins": 10,
-            "losses": 10
+            "meetings": 18,
+            "wins": 9,
+            "losses": 9
           },
           "rank": 1
         },
         {
           "manager": "Stilly",
-          "value": 20,
+          "value": 18,
           "evidence": {
             "opponent": "Stew",
-            "meetings": 20,
-            "wins": 10,
-            "losses": 10
+            "meetings": 18,
+            "wins": 9,
+            "losses": 9
           },
           "rank": 1
+        },
+        {
+          "manager": "Mitch",
+          "value": 17,
+          "evidence": {
+            "opponent": "Stew",
+            "meetings": 17,
+            "wins": 10,
+            "losses": 7
+          },
+          "rank": 3
+        },
+        {
+          "manager": "Stew",
+          "value": 17,
+          "evidence": {
+            "opponent": "Mitch",
+            "meetings": 17,
+            "wins": 7,
+            "losses": 10
+          },
+          "rank": 3
         },
         {
           "manager": "Stew",
@@ -7519,17 +7541,6 @@
             "losses": 8
           },
           "rank": 3
-        },
-        {
-          "manager": "Birch",
-          "value": 16,
-          "evidence": {
-            "opponent": "Tony",
-            "meetings": 16,
-            "wins": 10,
-            "losses": 6
-          },
-          "rank": 7
         },
         {
           "manager": "Birch",
@@ -7540,7 +7551,18 @@
             "wins": 10,
             "losses": 6
           },
-          "rank": 7
+          "rank": 9
+        },
+        {
+          "manager": "Birch",
+          "value": 16,
+          "evidence": {
+            "opponent": "Tony",
+            "meetings": 16,
+            "wins": 10,
+            "losses": 6
+          },
+          "rank": 9
         },
         {
           "manager": "Kuhl",
@@ -7551,29 +7573,7 @@
             "wins": 6,
             "losses": 10
           },
-          "rank": 7
-        },
-        {
-          "manager": "Mitch",
-          "value": 16,
-          "evidence": {
-            "opponent": "Stew",
-            "meetings": 16,
-            "wins": 10,
-            "losses": 6
-          },
-          "rank": 7
-        },
-        {
-          "manager": "Stew",
-          "value": 16,
-          "evidence": {
-            "opponent": "Mitch",
-            "meetings": 16,
-            "wins": 6,
-            "losses": 10
-          },
-          "rank": 7
+          "rank": 9
         },
         {
           "manager": "Stilly",
@@ -7584,7 +7584,18 @@
             "wins": 5,
             "losses": 11
           },
-          "rank": 7
+          "rank": 9
+        },
+        {
+          "manager": "Stilly",
+          "value": 16,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 12,
+            "losses": 4
+          },
+          "rank": 9
         },
         {
           "manager": "Stover",
@@ -7595,29 +7606,18 @@
             "wins": 11,
             "losses": 5
           },
-          "rank": 7
-        },
-        {
-          "manager": "Stover",
-          "value": 16,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 16,
-            "wins": 11,
-            "losses": 5
-          },
-          "rank": 7
+          "rank": 9
         },
         {
           "manager": "Tom",
           "value": 16,
           "evidence": {
-            "opponent": "Stover",
+            "opponent": "Stilly",
             "meetings": 16,
-            "wins": 5,
-            "losses": 11
+            "wins": 4,
+            "losses": 12
           },
-          "rank": 7
+          "rank": 9
         },
         {
           "manager": "Tom",
@@ -7625,21 +7625,10 @@
           "evidence": {
             "opponent": "Tony",
             "meetings": 16,
-            "wins": 7,
-            "losses": 9
+            "wins": 6,
+            "losses": 10
           },
-          "rank": 7
-        },
-        {
-          "manager": "Tony",
-          "value": 16,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 16,
-            "wins": 9,
-            "losses": 7
-          },
-          "rank": 7
+          "rank": 9
         },
         {
           "manager": "Tony",
@@ -7650,7 +7639,29 @@
             "wins": 6,
             "losses": 10
           },
-          "rank": 7
+          "rank": 9
+        },
+        {
+          "manager": "Tony",
+          "value": 16,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 10,
+            "losses": 6
+          },
+          "rank": 9
+        },
+        {
+          "manager": "Birch",
+          "value": 15,
+          "evidence": {
+            "opponent": "Mitch",
+            "meetings": 15,
+            "wins": 9,
+            "losses": 6
+          },
+          "rank": 19
         },
         {
           "manager": "Birch",
@@ -7660,17 +7671,6 @@
             "meetings": 15,
             "wins": 9,
             "losses": 6
-          },
-          "rank": 19
-        },
-        {
-          "manager": "Mitch",
-          "value": 15,
-          "evidence": {
-            "opponent": "Stilly",
-            "meetings": 15,
-            "wins": 11,
-            "losses": 4
           },
           "rank": 19
         }
@@ -7683,30 +7683,41 @@
       "description": "Most wins as a percentage of games against a single opponent.",
       "unit": "%",
       "direction": "high",
-      "entries": 90,
+      "entries": 96,
       "qualifier": "At least six head-to-head meetings",
       "leaders": [
         {
           "manager": "Tony",
-          "value": 83.33,
+          "value": 84.62,
           "evidence": {
             "opponent": "Kuhl",
-            "meetings": 12,
-            "wins": 10,
+            "meetings": 13,
+            "wins": 11,
             "losses": 2
           },
           "rank": 1
         },
         {
           "manager": "Birch",
-          "value": 76.92,
+          "value": 78.57,
           "evidence": {
             "opponent": "Stover",
-            "meetings": 13,
-            "wins": 10,
+            "meetings": 14,
+            "wins": 11,
             "losses": 3
           },
           "rank": 2
+        },
+        {
+          "manager": "Stilly",
+          "value": 75,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 12,
+            "losses": 4
+          },
+          "rank": 3
         },
         {
           "manager": "Mitch",
@@ -7717,18 +7728,7 @@
             "wins": 11,
             "losses": 4
           },
-          "rank": 3
-        },
-        {
-          "manager": "Stilly",
-          "value": 73.33,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 15,
-            "wins": 11,
-            "losses": 4
-          },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Tony",
@@ -7775,15 +7775,26 @@
           "rank": 8
         },
         {
+          "manager": "Stilly",
+          "value": 66.67,
+          "evidence": {
+            "opponent": "Scott",
+            "meetings": 6,
+            "wins": 4,
+            "losses": 2
+          },
+          "rank": 9
+        },
+        {
           "manager": "Stover",
-          "value": 68.75,
+          "value": 66.67,
           "evidence": {
             "opponent": "Tom",
-            "meetings": 16,
-            "wins": 11,
+            "meetings": 15,
+            "wins": 10,
             "losses": 5
           },
-          "rank": 8
+          "rank": 9
         },
         {
           "manager": "Tony",
@@ -7794,7 +7805,7 @@
             "wins": 10,
             "losses": 5
           },
-          "rank": 10
+          "rank": 9
         },
         {
           "manager": "Mitch",
@@ -7804,17 +7815,6 @@
             "meetings": 11,
             "wins": 7,
             "losses": 4
-          },
-          "rank": 11
-        },
-        {
-          "manager": "Birch",
-          "value": 62.5,
-          "evidence": {
-            "opponent": "Tony",
-            "meetings": 16,
-            "wins": 10,
-            "losses": 6
           },
           "rank": 12
         },
@@ -7827,7 +7827,18 @@
             "wins": 10,
             "losses": 6
           },
-          "rank": 12
+          "rank": 13
+        },
+        {
+          "manager": "Birch",
+          "value": 62.5,
+          "evidence": {
+            "opponent": "Tony",
+            "meetings": 16,
+            "wins": 10,
+            "losses": 6
+          },
+          "rank": 13
         },
         {
           "manager": "Kuhl",
@@ -7838,18 +7849,7 @@
             "wins": 5,
             "losses": 3
           },
-          "rank": 12
-        },
-        {
-          "manager": "Mitch",
-          "value": 62.5,
-          "evidence": {
-            "opponent": "Stew",
-            "meetings": 16,
-            "wins": 10,
-            "losses": 6
-          },
-          "rank": 12
+          "rank": 13
         },
         {
           "manager": "Mitch",
@@ -7860,7 +7860,18 @@
             "wins": 5,
             "losses": 3
           },
-          "rank": 12
+          "rank": 13
+        },
+        {
+          "manager": "Tony",
+          "value": 62.5,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 10,
+            "losses": 6
+          },
+          "rank": 13
         },
         {
           "manager": "Mitch",
@@ -7871,40 +7882,29 @@
             "wins": 8,
             "losses": 5
           },
-          "rank": 17
+          "rank": 18
+        },
+        {
+          "manager": "Stew",
+          "value": 61.54,
+          "evidence": {
+            "opponent": "Birch",
+            "meetings": 13,
+            "wins": 8,
+            "losses": 5
+          },
+          "rank": 18
         },
         {
           "manager": "Birch",
           "value": 60,
           "evidence": {
-            "opponent": "Tom",
+            "opponent": "Mitch",
             "meetings": 15,
             "wins": 9,
             "losses": 6
           },
-          "rank": 18
-        },
-        {
-          "manager": "Evans",
-          "value": 58.33,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 12,
-            "wins": 7,
-            "losses": 5
-          },
-          "rank": 19
-        },
-        {
-          "manager": "Kuhl",
-          "value": 58.33,
-          "evidence": {
-            "opponent": "Koble",
-            "meetings": 12,
-            "wins": 7,
-            "losses": 5
-          },
-          "rank": 19
+          "rank": 20
         }
       ]
     },
@@ -7930,6 +7930,17 @@
           "rank": 1
         },
         {
+          "manager": "Stilly",
+          "value": 246.76,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 12,
+            "losses": 4
+          },
+          "rank": 2
+        },
+        {
           "manager": "Birch",
           "value": 245.92,
           "evidence": {
@@ -7938,18 +7949,18 @@
             "wins": 7,
             "losses": 6
           },
-          "rank": 2
+          "rank": 3
         },
         {
-          "manager": "Stilly",
-          "value": 227.16,
+          "manager": "Tony",
+          "value": 224.64,
           "evidence": {
-            "opponent": "Tom",
-            "meetings": 15,
+            "opponent": "Kuhl",
+            "meetings": 13,
             "wins": 11,
-            "losses": 4
+            "losses": 2
           },
-          "rank": 3
+          "rank": 4
         },
         {
           "manager": "Mitch",
@@ -7960,7 +7971,7 @@
             "wins": 9,
             "losses": 4
           },
-          "rank": 4
+          "rank": 5
         },
         {
           "manager": "Tony",
@@ -7971,7 +7982,7 @@
             "wins": 8,
             "losses": 3
           },
-          "rank": 5
+          "rank": 6
         },
         {
           "manager": "Tom",
@@ -7982,7 +7993,7 @@
             "wins": 10,
             "losses": 4
           },
-          "rank": 6
+          "rank": 7
         },
         {
           "manager": "Mitch",
@@ -7993,18 +8004,29 @@
             "wins": 11,
             "losses": 4
           },
-          "rank": 7
+          "rank": 8
         },
         {
-          "manager": "Tony",
-          "value": 184.04,
+          "manager": "Mitch",
+          "value": 189.92,
           "evidence": {
             "opponent": "Kuhl",
             "meetings": 12,
-            "wins": 10,
-            "losses": 2
+            "wins": 6,
+            "losses": 6
           },
-          "rank": 8
+          "rank": 9
+        },
+        {
+          "manager": "Birch",
+          "value": 186.28,
+          "evidence": {
+            "opponent": "Stover",
+            "meetings": 14,
+            "wins": 11,
+            "losses": 3
+          },
+          "rank": 10
         },
         {
           "manager": "Tony",
@@ -8013,28 +8035,6 @@
             "opponent": "Koble",
             "meetings": 11,
             "wins": 6,
-            "losses": 5
-          },
-          "rank": 9
-        },
-        {
-          "manager": "Birch",
-          "value": 171.94,
-          "evidence": {
-            "opponent": "Stover",
-            "meetings": 13,
-            "wins": 10,
-            "losses": 3
-          },
-          "rank": 10
-        },
-        {
-          "manager": "Stover",
-          "value": 166.76,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 16,
-            "wins": 11,
             "losses": 5
           },
           "rank": 11
@@ -8051,6 +8051,17 @@
           "rank": 12
         },
         {
+          "manager": "Tony",
+          "value": 131.06,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 10,
+            "losses": 6
+          },
+          "rank": 13
+        },
+        {
           "manager": "Evans",
           "value": 126.64,
           "evidence": {
@@ -8059,7 +8070,29 @@
             "wins": 7,
             "losses": 6
           },
-          "rank": 13
+          "rank": 14
+        },
+        {
+          "manager": "Stover",
+          "value": 126.5,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 15,
+            "wins": 10,
+            "losses": 5
+          },
+          "rank": 15
+        },
+        {
+          "manager": "Evans",
+          "value": 126.16,
+          "evidence": {
+            "opponent": "Stover",
+            "meetings": 13,
+            "wins": 6,
+            "losses": 7
+          },
+          "rank": 16
         },
         {
           "manager": "Mitch",
@@ -8070,18 +8103,7 @@
             "wins": 8,
             "losses": 5
           },
-          "rank": 14
-        },
-        {
-          "manager": "Evans",
-          "value": 124.04,
-          "evidence": {
-            "opponent": "Stover",
-            "meetings": 14,
-            "wins": 6,
-            "losses": 8
-          },
-          "rank": 15
+          "rank": 16
         },
         {
           "manager": "Birch",
@@ -8092,38 +8114,16 @@
             "wins": 10,
             "losses": 6
           },
-          "rank": 16
-        },
-        {
-          "manager": "Kuhl",
-          "value": 118.28,
-          "evidence": {
-            "opponent": "Koble",
-            "meetings": 12,
-            "wins": 7,
-            "losses": 5
-          },
-          "rank": 17
-        },
-        {
-          "manager": "Mitch",
-          "value": 113.22,
-          "evidence": {
-            "opponent": "Kuhl",
-            "meetings": 11,
-            "wins": 5,
-            "losses": 6
-          },
           "rank": 18
         },
         {
-          "manager": "Mitch",
-          "value": 106.78,
+          "manager": "Kuhl",
+          "value": 113.92,
           "evidence": {
-            "opponent": "Birch",
-            "meetings": 14,
+            "opponent": "Koble",
+            "meetings": 10,
             "wins": 6,
-            "losses": 8
+            "losses": 4
           },
           "rank": 19
         },
@@ -8184,17 +8184,6 @@
           "rank": 3
         },
         {
-          "manager": "Tony",
-          "value": 123.34,
-          "evidence": {
-            "opponent": "Kuhl",
-            "meetings": 12,
-            "wins": 10,
-            "losses": 2
-          },
-          "rank": 4
-        },
-        {
           "manager": "Mitch",
           "value": 122.46,
           "evidence": {
@@ -8203,7 +8192,7 @@
             "wins": 11,
             "losses": 4
           },
-          "rank": 5
+          "rank": 4
         },
         {
           "manager": "Tony",
@@ -8214,51 +8203,73 @@
             "wins": 10,
             "losses": 5
           },
+          "rank": 5
+        },
+        {
+          "manager": "Stover",
+          "value": 121.21,
+          "evidence": {
+            "opponent": "Scott",
+            "meetings": 6,
+            "wins": 3,
+            "losses": 3
+          },
           "rank": 6
         },
         {
           "manager": "Mitch",
-          "value": 121.15,
+          "value": 121.1,
           "evidence": {
             "opponent": "Kuhl",
-            "meetings": 11,
-            "wins": 5,
+            "meetings": 12,
+            "wins": 6,
             "losses": 6
           },
           "rank": 7
         },
         {
-          "manager": "Mitch",
-          "value": 120.89,
+          "manager": "Tony",
+          "value": 120.73,
           "evidence": {
-            "opponent": "Evans",
-            "meetings": 9,
-            "wins": 4,
-            "losses": 5
+            "opponent": "Kuhl",
+            "meetings": 13,
+            "wins": 11,
+            "losses": 2
           },
           "rank": 8
         },
         {
-          "manager": "Evans",
-          "value": 118.56,
+          "manager": "Mitch",
+          "value": 119.15,
           "evidence": {
-            "opponent": "Mitch",
-            "meetings": 9,
-            "wins": 5,
+            "opponent": "Evans",
+            "meetings": 8,
+            "wins": 4,
             "losses": 4
           },
           "rank": 9
         },
         {
-          "manager": "Stover",
-          "value": 117.92,
+          "manager": "Stew",
+          "value": 118.38,
           "evidence": {
-            "opponent": "Scott",
-            "meetings": 5,
-            "wins": 2,
-            "losses": 3
+            "opponent": "Mitch",
+            "meetings": 17,
+            "wins": 7,
+            "losses": 10
           },
           "rank": 10
+        },
+        {
+          "manager": "Mitch",
+          "value": 117.65,
+          "evidence": {
+            "opponent": "Stew",
+            "meetings": 17,
+            "wins": 10,
+            "losses": 7
+          },
+          "rank": 11
         },
         {
           "manager": "Stover",
@@ -8269,7 +8280,18 @@
             "wins": 11,
             "losses": 5
           },
-          "rank": 11
+          "rank": 12
+        },
+        {
+          "manager": "Stilly",
+          "value": 117.13,
+          "evidence": {
+            "opponent": "Scott",
+            "meetings": 6,
+            "wins": 4,
+            "losses": 2
+          },
+          "rank": 13
         },
         {
           "manager": "JMid",
@@ -8280,18 +8302,7 @@
             "wins": 3,
             "losses": 2
           },
-          "rank": 12
-        },
-        {
-          "manager": "Mitch",
-          "value": 116.63,
-          "evidence": {
-            "opponent": "Stew",
-            "meetings": 16,
-            "wins": 10,
-            "losses": 6
-          },
-          "rank": 13
+          "rank": 14
         },
         {
           "manager": "Tony",
@@ -8302,7 +8313,7 @@
             "wins": 6,
             "losses": 5
           },
-          "rank": 14
+          "rank": 15
         },
         {
           "manager": "Tony",
@@ -8313,18 +8324,29 @@
             "wins": 8,
             "losses": 3
           },
-          "rank": 15
+          "rank": 16
         },
         {
-          "manager": "Stilly",
-          "value": 115.98,
+          "manager": "Birch",
+          "value": 116.13,
           "evidence": {
-            "opponent": "Scott",
-            "meetings": 5,
-            "wins": 3,
-            "losses": 2
+            "opponent": "Stover",
+            "meetings": 14,
+            "wins": 11,
+            "losses": 3
           },
-          "rank": 16
+          "rank": 17
+        },
+        {
+          "manager": "Stew",
+          "value": 115.87,
+          "evidence": {
+            "opponent": "JMid",
+            "meetings": 6,
+            "wins": 3,
+            "losses": 3
+          },
+          "rank": 18
         },
         {
           "manager": "Kuhl",
@@ -8333,28 +8355,6 @@
             "opponent": "Stew",
             "meetings": 12,
             "wins": 7,
-            "losses": 5
-          },
-          "rank": 17
-        },
-        {
-          "manager": "Stew",
-          "value": 115.69,
-          "evidence": {
-            "opponent": "Mitch",
-            "meetings": 16,
-            "wins": 6,
-            "losses": 10
-          },
-          "rank": 18
-        },
-        {
-          "manager": "Stover",
-          "value": 115.49,
-          "evidence": {
-            "opponent": "Tom",
-            "meetings": 16,
-            "wins": 11,
             "losses": 5
           },
           "rank": 19
@@ -9578,8 +9578,21 @@
   "signatures": {
     "Stilly": {
       "manager": "Stilly",
-      "leagueTopThree": 13,
+      "leagueTopThree": 14,
       "highlights": [
+        {
+          "key": "high-score-losses",
+          "label": "120+ point losses",
+          "group": "Career",
+          "value": 10,
+          "unit": "losses",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
         {
           "key": "lowest-score-win",
           "label": "Fewest points in a win",
@@ -9603,35 +9616,54 @@
           "key": "most-games",
           "label": "Most recorded regular-season games",
           "group": "Career",
-          "value": 143,
+          "value": 145,
           "unit": "games",
           "leagueRank": 1,
           "evidence": {
-            "games": 143
+            "games": 145
           },
           "season": null,
           "scope": "League top-three"
         },
         {
-          "key": "points-against",
-          "label": "Most points faced",
-          "group": "Career",
-          "value": 15677.98,
-          "unit": "pts",
+          "key": "rival-games",
+          "label": "Most meetings against one rival",
+          "group": "Rivalries",
+          "value": 18,
+          "unit": "games",
           "leagueRank": 1,
           "evidence": {
-            "games": 143
+            "opponent": "Stew",
+            "meetings": 18,
+            "wins": 9,
+            "losses": 9
           },
           "season": null,
           "scope": "League top-three"
         },
         {
-          "key": "top-three-finishes",
-          "label": "Most top-three finishes",
+          "key": "rival-wins",
+          "label": "Most wins against one rival",
+          "group": "Rivalries",
+          "value": 12,
+          "unit": "wins",
+          "leagueRank": 1,
+          "evidence": {
+            "opponent": "Tom",
+            "meetings": 16,
+            "wins": 12,
+            "losses": 4
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "seasons-played",
+          "label": "Most completed seasons",
           "group": "Final standings",
-          "value": 3,
-          "unit": "finishes",
-          "leagueRank": 4,
+          "value": 10,
+          "unit": "seasons",
+          "leagueRank": 1,
           "evidence": {
             "years": [
               2016,
@@ -9647,81 +9679,66 @@
             ]
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "rival-wins",
-          "label": "Most wins against one rival",
-          "group": "Rivalries",
-          "value": 10,
-          "unit": "wins",
-          "leagueRank": 5,
-          "evidence": {
-            "opponent": "Stew",
-            "meetings": 20,
-            "wins": 10,
-            "losses": 10
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "career-points",
-          "label": "Most regular-season points scored",
-          "group": "Career",
-          "value": 15198.5,
-          "unit": "pts",
-          "leagueRank": 4,
-          "evidence": {
-            "games": 143
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "season-140-club",
-          "label": "Most 140-point games in one season",
-          "group": "Season",
-          "value": 3,
-          "unit": "games",
-          "leagueRank": 7,
-          "evidence": {
-            "year": 2024,
-            "games": 14,
-            "wins": 7,
-            "losses": 7,
-            "points": 1540,
-            "against": 1578.32
-          },
-          "season": 2024,
-          "scope": "Personal best"
-        },
-        {
-          "key": "highest-score",
-          "label": "Highest regular-season score",
+          "key": "biggest-win",
+          "label": "Largest regular-season victory",
           "group": "Single-game",
-          "value": 173.86,
+          "value": 100.34,
           "unit": "pts",
-          "leagueRank": 5,
+          "leagueRank": 2,
           "evidence": {
-            "year": 2023,
-            "week": 12,
-            "opponent": "Tony",
-            "points": 173.86,
-            "opponentPoints": 99.58,
+            "year": 2026,
+            "week": 2,
+            "opponent": "Tom",
+            "points": 163.34,
+            "opponentPoints": 63,
             "outcome": "W",
             "era": "Sleeper"
           },
-          "season": 2023,
-          "scope": "Personal best"
+          "season": 2026,
+          "scope": "League top-three"
+        },
+        {
+          "key": "narrowest-defeat",
+          "label": "Closest regular-season defeat",
+          "group": "Single-game",
+          "value": 0.24,
+          "unit": "pts",
+          "leagueRank": 2,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "JMid",
+            "points": 86.8,
+            "opponentPoints": 87.04,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "season": 2026,
+          "scope": "League top-three"
         }
       ],
       "categoriesWithEvidence": 44
     },
     "Stew": {
       "manager": "Stew",
-      "leagueTopThree": 13,
+      "leagueTopThree": 14,
       "highlights": [
+        {
+          "key": "career-points",
+          "label": "Most regular-season points scored",
+          "group": "Career",
+          "value": 15559.1,
+          "unit": "pts",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
         {
           "key": "highest-score-loss",
           "label": "Most points in a loss",
@@ -9739,6 +9756,19 @@
             "era": "Sleeper"
           },
           "season": 2025,
+          "scope": "League top-three"
+        },
+        {
+          "key": "most-games",
+          "label": "Most recorded regular-season games",
+          "group": "Career",
+          "value": 145,
+          "unit": "games",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
           "scope": "League top-three"
         },
         {
@@ -9761,101 +9791,73 @@
           "scope": "League top-three"
         },
         {
-          "key": "most-games",
-          "label": "Most recorded regular-season games",
-          "group": "Career",
-          "value": 143,
+          "key": "rival-games",
+          "label": "Most meetings against one rival",
+          "group": "Rivalries",
+          "value": 18,
           "unit": "games",
           "leagueRank": 1,
           "evidence": {
-            "games": 143
+            "opponent": "Stilly",
+            "meetings": 18,
+            "wins": 9,
+            "losses": 9
           },
           "season": null,
           "scope": "League top-three"
         },
         {
-          "key": "bounceback",
-          "label": "Biggest year-over-year finish rebound",
+          "key": "seasons-played",
+          "label": "Most completed seasons",
           "group": "Final standings",
-          "value": 66.67,
-          "unit": "points",
-          "leagueRank": 4,
-          "evidence": {
-            "fromYear": 2021,
-            "toYear": 2022,
-            "fromRank": 8,
-            "toRank": 2,
-            "fromTeams": 10,
-            "toTeams": 10
-          },
-          "season": 2022,
-          "scope": "Personal best"
-        },
-        {
-          "key": "rival-wins",
-          "label": "Most wins against one rival",
-          "group": "Rivalries",
           "value": 10,
-          "unit": "wins",
-          "leagueRank": 5,
+          "unit": "seasons",
+          "leagueRank": 1,
           "evidence": {
-            "opponent": "Stilly",
-            "meetings": 20,
-            "wins": 10,
-            "losses": 10
+            "years": [
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ]
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "wins-vs-130",
-          "label": "Wins despite opponent scoring 130+",
+          "key": "one-sixty-club",
+          "label": "Most 160-point games",
           "group": "Career",
-          "value": 3,
-          "unit": "wins",
-          "leagueRank": 4,
+          "value": 6,
+          "unit": "games",
+          "leagueRank": 2,
           "evidence": {
-            "games": 143
+            "games": 145
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "season-points",
-          "label": "Most points in a season",
-          "group": "Season",
-          "value": 1727.34,
-          "unit": "pts",
-          "leagueRank": 4,
+          "key": "scoring-streak-120",
+          "label": "Longest consecutive 120-point run",
+          "group": "Career",
+          "value": 4,
+          "unit": "games",
+          "leagueRank": 2,
           "evidence": {
-            "year": 2022,
-            "games": 14,
-            "wins": 11,
-            "losses": 3,
-            "points": 1727.34,
-            "against": 1507.4
+            "games": 145,
+            "endingYear": 2024,
+            "endingWeek": 5,
+            "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
           },
-          "season": 2022,
-          "scope": "Personal best"
-        },
-        {
-          "key": "giant-slayer-win",
-          "label": "Highest opponent score overcome",
-          "group": "Single-game",
-          "value": 141.6,
-          "unit": "opponent pts",
-          "leagueRank": 5,
-          "evidence": {
-            "year": 2022,
-            "week": 8,
-            "opponent": "Koble",
-            "points": 146.6,
-            "opponentPoints": 141.6,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
-          "season": 2022,
-          "scope": "Personal best"
+          "season": null,
+          "scope": "League top-three"
         }
       ],
       "categoriesWithEvidence": 44
@@ -9864,6 +9866,57 @@
       "manager": "Tom",
       "leagueTopThree": 13,
       "highlights": [
+        {
+          "key": "average-finish",
+          "label": "Best average normalized finish",
+          "group": "Final standings",
+          "value": 66.67,
+          "unit": "score / 100",
+          "leagueRank": 1,
+          "evidence": {
+            "years": [
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "seasons": 10
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "high-score-losses",
+          "label": "120+ point losses",
+          "group": "Career",
+          "value": 10,
+          "unit": "losses",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "most-games",
+          "label": "Most recorded regular-season games",
+          "group": "Career",
+          "value": 145,
+          "unit": "games",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
         {
           "key": "narrowest-win",
           "label": "Closest regular-season victory",
@@ -9884,168 +9937,25 @@
           "scope": "League top-three"
         },
         {
-          "key": "most-games",
-          "label": "Most recorded regular-season games",
+          "key": "points-against",
+          "label": "Most points faced",
           "group": "Career",
-          "value": 143,
-          "unit": "games",
-          "leagueRank": 1,
-          "evidence": {
-            "games": 143
-          },
-          "season": null,
-          "scope": "League top-three"
-        },
-        {
-          "key": "wins-below-100",
-          "label": "Wins while scoring below 100",
-          "group": "Career",
-          "value": 14,
-          "unit": "wins",
-          "leagueRank": 1,
-          "evidence": {
-            "games": 143
-          },
-          "season": null,
-          "scope": "League top-three"
-        },
-        {
-          "key": "bounceback",
-          "label": "Biggest year-over-year finish rebound",
-          "group": "Final standings",
-          "value": 66.67,
-          "unit": "points",
-          "leagueRank": 4,
-          "evidence": {
-            "fromYear": 2023,
-            "toYear": 2024,
-            "fromRank": 7,
-            "toRank": 1,
-            "fromTeams": 10,
-            "toTeams": 10
-          },
-          "season": 2024,
-          "scope": "Personal best"
-        },
-        {
-          "key": "rival-wins",
-          "label": "Most wins against one rival",
-          "group": "Rivalries",
-          "value": 10,
-          "unit": "wins",
-          "leagueRank": 5,
-          "evidence": {
-            "opponent": "Kuhl",
-            "meetings": 14,
-            "wins": 10,
-            "losses": 4
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "hundred-club",
-          "label": "Most 100-point games",
-          "group": "Career",
-          "value": 86,
-          "unit": "games",
-          "leagueRank": 4,
-          "evidence": {
-            "games": 143
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "season-140-club",
-          "label": "Most 140-point games in one season",
-          "group": "Season",
-          "value": 3,
-          "unit": "games",
-          "leagueRank": 7,
-          "evidence": {
-            "year": 2021,
-            "games": 14,
-            "wins": 5,
-            "losses": 9,
-            "points": 1561.34,
-            "against": 1766
-          },
-          "season": 2021,
-          "scope": "Personal best"
-        },
-        {
-          "key": "giant-slayer-win",
-          "label": "Highest opponent score overcome",
-          "group": "Single-game",
-          "value": 142.76,
-          "unit": "opponent pts",
-          "leagueRank": 4,
-          "evidence": {
-            "year": 2018,
-            "week": 7,
-            "opponent": "Stew",
-            "points": 142.92,
-            "opponentPoints": 142.76,
-            "outcome": "W",
-            "era": "ESPN"
-          },
-          "season": 2018,
-          "scope": "Personal best"
-        }
-      ],
-      "categoriesWithEvidence": 44
-    },
-    "Stover": {
-      "manager": "Stover",
-      "leagueTopThree": 20,
-      "highlights": [
-        {
-          "key": "most-wins",
-          "label": "Career regular-season wins",
-          "group": "Career",
-          "value": 75,
-          "unit": "wins",
-          "leagueRank": 1,
-          "evidence": {
-            "games": 143
-          },
-          "season": null,
-          "scope": "League top-three"
-        },
-        {
-          "key": "most-games",
-          "label": "Most recorded regular-season games",
-          "group": "Career",
-          "value": 143,
-          "unit": "games",
-          "leagueRank": 1,
-          "evidence": {
-            "games": 143
-          },
-          "season": null,
-          "scope": "League top-three"
-        },
-        {
-          "key": "career-points",
-          "label": "Most regular-season points scored",
-          "group": "Career",
-          "value": 15318.4,
+          "value": 15839.82,
           "unit": "pts",
           "leagueRank": 1,
           "evidence": {
-            "games": 143
+            "games": 145
           },
           "season": null,
           "scope": "League top-three"
         },
         {
-          "key": "top-three-finishes",
-          "label": "Most top-three finishes",
+          "key": "seasons-played",
+          "label": "Most completed seasons",
           "group": "Final standings",
-          "value": 2,
-          "unit": "finishes",
-          "leagueRank": 5,
+          "value": 10,
+          "unit": "seasons",
+          "leagueRank": 1,
           "evidence": {
             "years": [
               2016,
@@ -10061,81 +9971,202 @@
             ]
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "rival-games",
-          "label": "Most meetings against one rival",
-          "group": "Rivalries",
-          "value": 16,
-          "unit": "games",
-          "leagueRank": 5,
+          "key": "top-half-finishes",
+          "label": "Most top-half finishes",
+          "group": "Final standings",
+          "value": 6,
+          "unit": "finishes",
+          "leagueRank": 1,
           "evidence": {
-            "opponent": "Stilly",
-            "meetings": 16,
-            "wins": 11,
-            "losses": 5
+            "years": [
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ]
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "win-rate",
-          "label": "Best career winning percentage",
+          "key": "top-three-finishes",
+          "label": "Most top-three finishes",
+          "group": "Final standings",
+          "value": 5,
+          "unit": "finishes",
+          "leagueRank": 1,
+          "evidence": {
+            "years": [
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ]
+          },
+          "season": null,
+          "scope": "League top-three"
+        }
+      ],
+      "categoriesWithEvidence": 44
+    },
+    "Stover": {
+      "manager": "Stover",
+      "leagueTopThree": 15,
+      "highlights": [
+        {
+          "key": "most-games",
+          "label": "Most recorded regular-season games",
           "group": "Career",
-          "value": 52.45,
-          "unit": "%",
-          "leagueRank": 4,
+          "value": 145,
+          "unit": "games",
+          "leagueRank": 1,
           "evidence": {
-            "games": 143,
-            "minimum": 60
+            "games": 145
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "season-average",
-          "label": "Highest season scoring average",
-          "group": "Season",
-          "value": 126.49,
-          "unit": "ppg",
-          "leagueRank": 4,
+          "key": "most-wins",
+          "label": "Career regular-season wins",
+          "group": "Career",
+          "value": 76,
+          "unit": "wins",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "seasons-played",
+          "label": "Most completed seasons",
+          "group": "Final standings",
+          "value": 10,
+          "unit": "seasons",
+          "leagueRank": 1,
+          "evidence": {
+            "years": [
+              2016,
+              2017,
+              2018,
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ]
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "career-points",
+          "label": "Most regular-season points scored",
+          "group": "Career",
+          "value": 15558.68,
+          "unit": "pts",
+          "leagueRank": 2,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "highest-score",
+          "label": "Highest regular-season score",
+          "group": "Single-game",
+          "value": 178.82,
+          "unit": "pts",
+          "leagueRank": 2,
           "evidence": {
             "year": 2021,
-            "games": 14,
-            "wins": 11,
-            "losses": 3,
-            "points": 1770.9,
-            "against": 1445.32
+            "week": 5,
+            "opponent": "Tom",
+            "points": 178.82,
+            "opponentPoints": 105.28,
+            "outcome": "W",
+            "era": "Sleeper"
           },
           "season": 2021,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "lowest-score-win",
-          "label": "Fewest points in a win",
+          "key": "highest-score-loss",
+          "label": "Most points in a loss",
           "group": "Single-game",
-          "value": 73,
+          "value": 163.98,
           "unit": "pts",
-          "leagueRank": 4,
+          "leagueRank": 2,
           "evidence": {
-            "year": 2017,
-            "week": 4,
-            "opponent": "Halderman",
-            "points": 73,
-            "opponentPoints": 53,
-            "outcome": "W",
-            "era": "ESPN"
+            "year": 2026,
+            "week": 10,
+            "opponent": "Birch",
+            "points": 163.98,
+            "opponentPoints": 178.32,
+            "outcome": "L",
+            "era": "Sleeper"
           },
-          "season": 2017,
-          "scope": "Personal best"
+          "season": 2026,
+          "scope": "League top-three"
+        },
+        {
+          "key": "hundred-club",
+          "label": "Most 100-point games",
+          "group": "Career",
+          "value": 91,
+          "unit": "games",
+          "leagueRank": 2,
+          "evidence": {
+            "games": 145
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "narrowest-defeat",
+          "label": "Closest regular-season defeat",
+          "group": "Single-game",
+          "value": 0.24,
+          "unit": "pts",
+          "leagueRank": 2,
+          "evidence": {
+            "year": 2024,
+            "week": 11,
+            "opponent": "Tony",
+            "points": 131.44,
+            "opponentPoints": 131.68,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "season": 2024,
+          "scope": "League top-three"
         }
       ],
       "categoriesWithEvidence": 44
     },
     "Birch": {
       "manager": "Birch",
-      "leagueTopThree": 23,
+      "leagueTopThree": 25,
       "highlights": [
         {
           "key": "nailbiters",
@@ -10145,22 +10176,27 @@
           "unit": "wins",
           "leagueRank": 1,
           "evidence": {
-            "games": 128
+            "games": 132
           },
           "season": null,
           "scope": "League top-three"
         },
         {
-          "key": "thirty-plus-wins",
-          "label": "Blowout wins by 30+",
-          "group": "Career",
-          "value": 29,
-          "unit": "wins",
+          "key": "season-140-club",
+          "label": "Most 140-point games in one season",
+          "group": "Season",
+          "value": 5,
+          "unit": "games",
           "leagueRank": 1,
           "evidence": {
-            "games": 128
+            "year": 2019,
+            "games": 13,
+            "wins": 11,
+            "losses": 2,
+            "points": 1624.54,
+            "against": 1279.42
           },
-          "season": null,
+          "season": 2019,
           "scope": "League top-three"
         },
         {
@@ -10182,12 +10218,25 @@
           "scope": "League top-three"
         },
         {
-          "key": "seasons-played",
-          "label": "Most completed seasons",
+          "key": "thirty-plus-wins",
+          "label": "Blowout wins by 30+",
+          "group": "Career",
+          "value": 30,
+          "unit": "wins",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 132
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "top-half-finishes",
+          "label": "Most top-half finishes",
           "group": "Final standings",
-          "value": 9,
-          "unit": "seasons",
-          "leagueRank": 5,
+          "value": 6,
+          "unit": "finishes",
+          "leagueRank": 1,
           "evidence": {
             "years": [
               2017,
@@ -10202,73 +10251,57 @@
             ]
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "rival-wins",
-          "label": "Most wins against one rival",
-          "group": "Rivalries",
-          "value": 10,
-          "unit": "wins",
-          "leagueRank": 5,
-          "evidence": {
-            "opponent": "Stover",
-            "meetings": 13,
-            "wins": 10,
-            "losses": 3
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "one-twenty-club",
-          "label": "Most 120-point games",
+          "key": "wins-vs-130",
+          "label": "Wins despite opponent scoring 130+",
           "group": "Career",
-          "value": 41,
-          "unit": "games",
-          "leagueRank": 4,
+          "value": 5,
+          "unit": "wins",
+          "leagueRank": 1,
           "evidence": {
-            "games": 128
+            "games": 132
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "season-average",
-          "label": "Highest season scoring average",
-          "group": "Season",
-          "value": 124.96,
-          "unit": "ppg",
-          "leagueRank": 5,
+          "key": "bounceback",
+          "label": "Biggest year-over-year finish rebound",
+          "group": "Final standings",
+          "value": 88.89,
+          "unit": "points",
+          "leagueRank": 2,
           "evidence": {
-            "year": 2019,
-            "games": 13,
-            "wins": 11,
-            "losses": 2,
-            "points": 1624.54,
-            "against": 1279.42
+            "fromYear": 2017,
+            "toYear": 2018,
+            "fromRank": 10,
+            "toRank": 2,
+            "fromTeams": 10,
+            "toTeams": 10
           },
-          "season": 2019,
-          "scope": "Personal best"
+          "season": 2018,
+          "scope": "League top-three"
         },
         {
-          "key": "biggest-win",
-          "label": "Largest regular-season victory",
+          "key": "giant-slayer-win",
+          "label": "Highest opponent score overcome",
           "group": "Single-game",
-          "value": 89.46,
-          "unit": "pts",
-          "leagueRank": 4,
+          "value": 163.98,
+          "unit": "opponent pts",
+          "leagueRank": 2,
           "evidence": {
             "year": 2026,
-            "week": 1,
+            "week": 10,
             "opponent": "Stover",
-            "points": 160.26,
-            "opponentPoints": 70.8,
+            "points": 178.32,
+            "opponentPoints": 163.98,
             "outcome": "W",
             "era": "Sleeper"
           },
           "season": 2026,
-          "scope": "Personal best"
+          "scope": "League top-three"
         }
       ],
       "categoriesWithEvidence": 44
@@ -10278,22 +10311,34 @@
       "leagueTopThree": 20,
       "highlights": [
         {
-          "key": "lowest-score",
-          "label": "Lowest regular-season score",
-          "group": "Single-game",
-          "value": 44,
-          "unit": "pts",
+          "key": "bounceback",
+          "label": "Biggest year-over-year finish rebound",
+          "group": "Final standings",
+          "value": 100,
+          "unit": "points",
           "leagueRank": 1,
           "evidence": {
-            "year": 2017,
-            "week": 1,
-            "opponent": "Tom",
-            "points": 44,
-            "opponentPoints": 75,
-            "outcome": "L",
-            "era": "ESPN"
+            "fromYear": 2020,
+            "toYear": 2021,
+            "fromRank": 10,
+            "toRank": 1,
+            "fromTeams": 10,
+            "toTeams": 10
           },
-          "season": 2017,
+          "season": 2021,
+          "scope": "League top-three"
+        },
+        {
+          "key": "most-wins",
+          "label": "Career regular-season wins",
+          "group": "Career",
+          "value": 76,
+          "unit": "wins",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 132
+          },
+          "season": null,
           "scope": "League top-three"
         },
         {
@@ -10304,7 +10349,39 @@
           "unit": "wins",
           "leagueRank": 1,
           "evidence": {
-            "games": 129
+            "games": 132
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "rival-margin",
+          "label": "Largest cumulative margin versus one rival",
+          "group": "Rivalries",
+          "value": 270.78,
+          "unit": "pts",
+          "leagueRank": 1,
+          "evidence": {
+            "opponent": "Stilly",
+            "meetings": 15,
+            "wins": 10,
+            "losses": 5
+          },
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "rival-percentage",
+          "label": "Highest rivalry win rate",
+          "group": "Rivalries",
+          "value": 84.62,
+          "unit": "%",
+          "leagueRank": 1,
+          "evidence": {
+            "opponent": "Kuhl",
+            "meetings": 13,
+            "wins": 11,
+            "losses": 2
           },
           "season": null,
           "scope": "League top-three"
@@ -10317,7 +10394,7 @@
           "unit": "games",
           "leagueRank": 1,
           "evidence": {
-            "games": 129,
+            "games": 132,
             "endingYear": 2023,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -10326,65 +10403,12 @@
           "scope": "League top-three"
         },
         {
-          "key": "average-finish",
-          "label": "Best average normalized finish",
-          "group": "Final standings",
-          "value": 49.38,
-          "unit": "score / 100",
-          "leagueRank": 4,
-          "evidence": {
-            "years": [
-              2017,
-              2018,
-              2019,
-              2020,
-              2021,
-              2022,
-              2023,
-              2024,
-              2025
-            ],
-            "seasons": 9
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "rival-scoring",
-          "label": "Highest average score against one rival",
-          "group": "Rivalries",
-          "value": 123.33,
-          "unit": "ppg",
-          "leagueRank": 4,
-          "evidence": {
-            "opponent": "Kuhl",
-            "meetings": 12,
-            "wins": 10,
-            "losses": 2
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "high-score-losses",
-          "label": "120+ point losses",
-          "group": "Career",
-          "value": 8,
-          "unit": "losses",
-          "leagueRank": 4,
-          "evidence": {
-            "games": 129
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "season-point-diff",
-          "label": "Best season point differential",
+          "key": "season-140-club",
+          "label": "Most 140-point games in one season",
           "group": "Season",
-          "value": 275.48,
-          "unit": "pts",
-          "leagueRank": 5,
+          "value": 5,
+          "unit": "games",
+          "leagueRank": 1,
           "evidence": {
             "year": 2021,
             "games": 13,
@@ -10394,51 +10418,40 @@
             "against": 1433.12
           },
           "season": 2021,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "highest-score",
-          "label": "Highest regular-season score",
-          "group": "Single-game",
-          "value": 177.14,
-          "unit": "pts",
-          "leagueRank": 4,
+          "key": "thirty-plus-wins",
+          "label": "Blowout wins by 30+",
+          "group": "Career",
+          "value": 30,
+          "unit": "wins",
+          "leagueRank": 1,
           "evidence": {
-            "year": 2022,
-            "week": 8,
-            "opponent": "Stilly",
-            "points": 177.14,
-            "opponentPoints": 132,
-            "outcome": "W",
-            "era": "Sleeper"
+            "games": 132
           },
-          "season": 2022,
-          "scope": "Personal best"
+          "season": null,
+          "scope": "League top-three"
         }
       ],
       "categoriesWithEvidence": 44
     },
     "Mitch": {
       "manager": "Mitch",
-      "leagueTopThree": 33,
+      "leagueTopThree": 27,
       "highlights": [
         {
-          "key": "highest-score",
-          "label": "Highest regular-season score",
-          "group": "Single-game",
-          "value": 180.86,
-          "unit": "pts",
+          "key": "career-ppg",
+          "label": "Highest career points per game",
+          "group": "Career",
+          "value": 119.47,
+          "unit": "ppg",
           "leagueRank": 1,
           "evidence": {
-            "year": 2025,
-            "week": 7,
-            "opponent": "Scott",
-            "points": 180.86,
-            "opponentPoints": 136.06,
-            "outcome": "W",
-            "era": "Sleeper"
+            "games": 120,
+            "minimum": 60
           },
-          "season": 2025,
+          "season": null,
           "scope": "League top-three"
         },
         {
@@ -10461,102 +10474,88 @@
           "scope": "League top-three"
         },
         {
-          "key": "win-rate",
-          "label": "Best career winning percentage",
-          "group": "Career",
-          "value": 60.68,
-          "unit": "%",
+          "key": "highest-score",
+          "label": "Highest regular-season score",
+          "group": "Single-game",
+          "value": 180.86,
+          "unit": "pts",
           "leagueRank": 1,
           "evidence": {
-            "games": 117,
-            "minimum": 60
+            "year": 2025,
+            "week": 7,
+            "opponent": "Scott",
+            "points": 180.86,
+            "opponentPoints": 136.06,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "season": 2025,
+          "scope": "League top-three"
+        },
+        {
+          "key": "hundred-club",
+          "label": "Most 100-point games",
+          "group": "Career",
+          "value": 93,
+          "unit": "games",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 120
           },
           "season": null,
           "scope": "League top-three"
         },
         {
-          "key": "bounceback",
-          "label": "Biggest year-over-year finish rebound",
-          "group": "Final standings",
-          "value": 66.67,
-          "unit": "points",
-          "leagueRank": 4,
-          "evidence": {
-            "fromYear": 2024,
-            "toYear": 2025,
-            "fromRank": 9,
-            "toRank": 3,
-            "fromTeams": 10,
-            "toTeams": 10
-          },
-          "season": 2025,
-          "scope": "Personal best"
-        },
-        {
-          "key": "rival-margin",
-          "label": "Largest cumulative margin versus one rival",
-          "group": "Rivalries",
-          "value": 209.16,
-          "unit": "pts",
-          "leagueRank": 4,
-          "evidence": {
-            "opponent": "Tony",
-            "meetings": 13,
-            "wins": 9,
-            "losses": 4
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "most-wins",
-          "label": "Career regular-season wins",
+          "key": "one-forty-club",
+          "label": "Most 140-point games",
           "group": "Career",
-          "value": 71,
-          "unit": "wins",
-          "leagueRank": 4,
+          "value": 23,
+          "unit": "games",
+          "leagueRank": 1,
           "evidence": {
-            "games": 117
+            "games": 120
           },
           "season": null,
-          "scope": "Personal best"
+          "scope": "League top-three"
         },
         {
-          "key": "season-points",
-          "label": "Most points in a season",
-          "group": "Season",
-          "value": 1716,
-          "unit": "pts",
-          "leagueRank": 6,
+          "key": "one-score-drama",
+          "label": "Games decided by 3 points or fewer",
+          "group": "Career",
+          "value": 11,
+          "unit": "games",
+          "leagueRank": 1,
           "evidence": {
-            "year": 2021,
-            "games": 14,
-            "wins": 8,
-            "losses": 6,
-            "points": 1716,
-            "against": 1615.2
+            "games": 120
           },
-          "season": 2021,
-          "scope": "Personal best"
+          "season": null,
+          "scope": "League top-three"
         },
         {
-          "key": "narrowest-defeat",
-          "label": "Closest regular-season defeat",
-          "group": "Single-game",
-          "value": 0.66,
-          "unit": "pts",
-          "leagueRank": 5,
+          "key": "one-sixty-club",
+          "label": "Most 160-point games",
+          "group": "Career",
+          "value": 13,
+          "unit": "games",
+          "leagueRank": 1,
           "evidence": {
-            "year": 2018,
-            "week": 7,
-            "opponent": "Stover",
-            "points": 96.32,
-            "opponentPoints": 96.98,
-            "outcome": "L",
-            "era": "ESPN"
+            "games": 120
           },
-          "season": 2018,
-          "scope": "Personal best"
+          "season": null,
+          "scope": "League top-three"
+        },
+        {
+          "key": "one-twenty-club",
+          "label": "Most 120-point games",
+          "group": "Career",
+          "value": 56,
+          "unit": "games",
+          "leagueRank": 1,
+          "evidence": {
+            "games": 120
+          },
+          "season": null,
+          "scope": "League top-three"
         }
       ],
       "categoriesWithEvidence": 44
@@ -10566,6 +10565,25 @@
       "leagueTopThree": 4,
       "highlights": [
         {
+          "key": "lowest-score",
+          "label": "Lowest regular-season score",
+          "group": "Single-game",
+          "value": 43.84,
+          "unit": "pts",
+          "leagueRank": 1,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Mitch",
+            "points": 43.84,
+            "opponentPoints": 120.54,
+            "outcome": "L",
+            "era": "Sleeper"
+          },
+          "season": 2026,
+          "scope": "League top-three"
+        },
+        {
           "key": "nailbiters",
           "label": "Wins by 3 points or fewer",
           "group": "Career",
@@ -10573,7 +10591,7 @@
           "unit": "wins",
           "leagueRank": 1,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "season": null,
           "scope": "League top-three"
@@ -10605,7 +10623,7 @@
           "unit": "games",
           "leagueRank": 2,
           "evidence": {
-            "games": 118,
+            "games": 120,
             "endingYear": 2020,
             "endingWeek": 4,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -10614,54 +10632,35 @@
           "scope": "League top-three"
         },
         {
-          "key": "seasons-played",
-          "label": "Most completed seasons",
-          "group": "Final standings",
-          "value": 8,
-          "unit": "seasons",
-          "leagueRank": 7,
-          "evidence": {
-            "years": [
-              2018,
-              2019,
-              2020,
-              2021,
-              2022,
-              2023,
-              2024,
-              2025
-            ]
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "rival-games",
-          "label": "Most meetings against one rival",
-          "group": "Rivalries",
-          "value": 16,
-          "unit": "games",
-          "leagueRank": 5,
-          "evidence": {
-            "opponent": "Birch",
-            "meetings": 16,
-            "wins": 6,
-            "losses": 10
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "career-ppg",
-          "label": "Highest career points per game",
+          "key": "high-score-losses",
+          "label": "120+ point losses",
           "group": "Career",
-          "value": 107.76,
-          "unit": "ppg",
+          "value": 8,
+          "unit": "losses",
           "leagueRank": 4,
           "evidence": {
-            "games": 118
+            "games": 120
           },
           "season": null,
+          "scope": "Personal best"
+        },
+        {
+          "key": "narrowest-win",
+          "label": "Closest regular-season victory",
+          "group": "Single-game",
+          "value": 0.28,
+          "unit": "pts",
+          "leagueRank": 4,
+          "evidence": {
+            "year": 2020,
+            "week": 1,
+            "opponent": "Tom",
+            "points": 129.16,
+            "opponentPoints": 128.88,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "season": 2020,
           "scope": "Personal best"
         },
         {
@@ -10670,7 +10669,7 @@
           "group": "Season",
           "value": 3,
           "unit": "games",
-          "leagueRank": 7,
+          "leagueRank": 6,
           "evidence": {
             "year": 2019,
             "games": 13,
@@ -10683,22 +10682,16 @@
           "scope": "Personal best"
         },
         {
-          "key": "giant-slayer-win",
-          "label": "Highest opponent score overcome",
-          "group": "Single-game",
-          "value": 141.12,
-          "unit": "opponent pts",
+          "key": "wins-vs-130",
+          "label": "Wins despite opponent scoring 130+",
+          "group": "Career",
+          "value": 1,
+          "unit": "wins",
           "leagueRank": 6,
           "evidence": {
-            "year": 2023,
-            "week": 13,
-            "opponent": "Evans",
-            "points": 171.6,
-            "opponentPoints": 141.12,
-            "outcome": "W",
-            "era": "Sleeper"
+            "games": 120
           },
-          "season": 2023,
+          "season": null,
           "scope": "Personal best"
         }
       ],
@@ -10706,7 +10699,7 @@
     },
     "JMid": {
       "manager": "JMid",
-      "leagueTopThree": 3,
+      "leagueTopThree": 4,
       "highlights": [
         {
           "key": "biggest-defeat",
@@ -10728,6 +10721,25 @@
           "scope": "League top-three"
         },
         {
+          "key": "narrowest-win",
+          "label": "Closest regular-season victory",
+          "group": "Single-game",
+          "value": 0.24,
+          "unit": "pts",
+          "leagueRank": 2,
+          "evidence": {
+            "year": 2026,
+            "week": 12,
+            "opponent": "Stilly",
+            "points": 87.04,
+            "opponentPoints": 86.8,
+            "outcome": "W",
+            "era": "Sleeper"
+          },
+          "season": 2026,
+          "scope": "League top-three"
+        },
+        {
           "key": "scoring-streak-100",
           "label": "Longest consecutive 100-point run",
           "group": "Career",
@@ -10735,7 +10747,7 @@
           "unit": "games",
           "leagueRank": 2,
           "evidence": {
-            "games": 36,
+            "games": 40,
             "endingYear": 2024,
             "endingWeek": 14,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -10749,7 +10761,7 @@
           "group": "Season",
           "value": 1730.22,
           "unit": "pts",
-          "leagueRank": 3,
+          "leagueRank": 2,
           "evidence": {
             "year": 2024,
             "games": 14,
@@ -10762,38 +10774,6 @@
           "scope": "League top-three"
         },
         {
-          "key": "seasons-played",
-          "label": "Most completed seasons",
-          "group": "Final standings",
-          "value": 2,
-          "unit": "seasons",
-          "leagueRank": 11,
-          "evidence": {
-            "years": [
-              2024,
-              2025
-            ]
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
-          "key": "rival-scoring",
-          "label": "Highest average score against one rival",
-          "group": "Rivalries",
-          "value": 111.81,
-          "unit": "ppg",
-          "leagueRank": 33,
-          "evidence": {
-            "opponent": "Stew",
-            "meetings": 5,
-            "wins": 3,
-            "losses": 2
-          },
-          "season": null,
-          "scope": "Personal best"
-        },
-        {
           "key": "scoring-streak-120",
           "label": "Longest consecutive 120-point run",
           "group": "Career",
@@ -10801,10 +10781,41 @@
           "unit": "games",
           "leagueRank": 5,
           "evidence": {
-            "games": 36,
+            "games": 40,
             "endingYear": 2025,
             "endingWeek": 5,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
+          },
+          "season": null,
+          "scope": "Personal best"
+        },
+        {
+          "key": "season-140-club",
+          "label": "Most 140-point games in one season",
+          "group": "Season",
+          "value": 3,
+          "unit": "games",
+          "leagueRank": 6,
+          "evidence": {
+            "year": 2024,
+            "games": 14,
+            "wins": 8,
+            "losses": 6,
+            "points": 1730.22,
+            "against": 1568.9
+          },
+          "season": 2024,
+          "scope": "Personal best"
+        },
+        {
+          "key": "one-sixty-club",
+          "label": "Most 160-point games",
+          "group": "Career",
+          "value": 1,
+          "unit": "games",
+          "leagueRank": 7,
+          "evidence": {
+            "games": 40
           },
           "season": null,
           "scope": "Personal best"
@@ -10826,32 +10837,13 @@
           },
           "season": 2024,
           "scope": "Personal best"
-        },
-        {
-          "key": "biggest-win",
-          "label": "Largest regular-season victory",
-          "group": "Single-game",
-          "value": 74.94,
-          "unit": "pts",
-          "leagueRank": 12,
-          "evidence": {
-            "year": 2024,
-            "week": 10,
-            "opponent": "Stover",
-            "points": 165.02,
-            "opponentPoints": 90.08,
-            "outcome": "W",
-            "era": "Sleeper"
-          },
-          "season": 2024,
-          "scope": "Personal best"
         }
       ],
-      "categoriesWithEvidence": 40
+      "categoriesWithEvidence": 41
     },
     "Scott": {
       "manager": "Scott",
-      "leagueTopThree": 2,
+      "leagueTopThree": 1,
       "highlights": [
         {
           "key": "biggest-win",
@@ -10873,25 +10865,6 @@
           "scope": "League top-three"
         },
         {
-          "key": "lowest-score",
-          "label": "Lowest regular-season score",
-          "group": "Single-game",
-          "value": 46.38,
-          "unit": "pts",
-          "leagueRank": 3,
-          "evidence": {
-            "year": 2026,
-            "week": 2,
-            "opponent": "Tony",
-            "points": 46.38,
-            "opponentPoints": 84.32,
-            "outcome": "L",
-            "era": "Sleeper"
-          },
-          "season": 2026,
-          "scope": "League top-three"
-        },
-        {
           "key": "bounceback",
           "label": "Biggest year-over-year finish rebound",
           "group": "Final standings",
@@ -10910,19 +10883,22 @@
           "scope": "Personal best"
         },
         {
-          "key": "rival-scoring",
-          "label": "Highest average score against one rival",
-          "group": "Rivalries",
-          "value": 112.97,
-          "unit": "ppg",
-          "leagueRank": 31,
+          "key": "lowest-score",
+          "label": "Lowest regular-season score",
+          "group": "Single-game",
+          "value": 46.38,
+          "unit": "pts",
+          "leagueRank": 4,
           "evidence": {
-            "opponent": "Tom",
-            "meetings": 5,
-            "wins": 2,
-            "losses": 3
+            "year": 2026,
+            "week": 2,
+            "opponent": "Tony",
+            "points": 46.38,
+            "opponentPoints": 84.32,
+            "outcome": "L",
+            "era": "Sleeper"
           },
-          "season": null,
+          "season": 2026,
           "scope": "Personal best"
         },
         {
@@ -10933,7 +10909,7 @@
           "unit": "games",
           "leagueRank": 5,
           "evidence": {
-            "games": 36,
+            "games": 40,
             "endingYear": 2025,
             "endingWeek": 8,
             "note": "Consecutive documented regular-season appearances (not necessarily consecutive NFL weeks)."
@@ -10947,7 +10923,38 @@
           "group": "Season",
           "value": 3,
           "unit": "games",
-          "leagueRank": 7,
+          "leagueRank": 6,
+          "evidence": {
+            "year": 2025,
+            "games": 14,
+            "wins": 8,
+            "losses": 6,
+            "points": 1653.36,
+            "against": 1597.74
+          },
+          "season": 2025,
+          "scope": "Personal best"
+        },
+        {
+          "key": "high-score-losses",
+          "label": "120+ point losses",
+          "group": "Career",
+          "value": 3,
+          "unit": "losses",
+          "leagueRank": 8,
+          "evidence": {
+            "games": 40
+          },
+          "season": null,
+          "scope": "Personal best"
+        },
+        {
+          "key": "season-points",
+          "label": "Most points in a season",
+          "group": "Season",
+          "value": 1653.36,
+          "unit": "pts",
+          "leagueRank": 8,
           "evidence": {
             "year": 2025,
             "games": 14,
@@ -10977,22 +10984,9 @@
           },
           "season": 2026,
           "scope": "Personal best"
-        },
-        {
-          "key": "wins-vs-130",
-          "label": "Wins despite opponent scoring 130+",
-          "group": "Career",
-          "value": 0,
-          "unit": "wins",
-          "leagueRank": 9,
-          "evidence": {
-            "games": 36
-          },
-          "season": null,
-          "scope": "Personal best"
         }
       ],
-      "categoriesWithEvidence": 40
+      "categoriesWithEvidence": 41
     }
   }
 }

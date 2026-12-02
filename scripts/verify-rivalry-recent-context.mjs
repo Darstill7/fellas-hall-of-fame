@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const js=readFileSync(new URL('../assets/rivalry-archive-v3.js',import.meta.url),'utf8');
 const book=JSON.parse(readFileSync(new URL('../data/fellas-central-matchups-v1.json',import.meta.url),'utf8'));
-assert.ok(js.includes("const all=d.games.filter(g=>g.stage==='regular')"),'Rivalries must exclude playoff games');
+assert.ok(js.includes("const all=d.games.filter(g=>g.stage==='regular'&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)&&g.home!==g.away)"),'Rivalries must exclude playoff games, invalid scores and self-matchups');
 assert.ok(js.includes("const recent=games[0]"),'Recent meeting must use the sorted verified game list');
 assert.ok(js.includes("if(leaderOf(game)!==recentWinner)break;streak++"),'Series streak must end when winner changes or meeting ties');
 assert.ok(js.includes("Current head-to-head streak: unverified"),'Missing meetings must not imply a zero-length recorded streak');
@@ -86,3 +86,27 @@ assert.equal(pairCount,45);
 for(const m of playoffRows){const g=book.games.find(g=>g.id===m.matchupId);assert(g&&g.stage!=='regular');assert.equal(g.homeScore,g.home===m.home?m.homeScore:m.awayScore);assert.equal(g.awayScore,g.away===m.away?m.awayScore:m.homeScore);}
 assert.equal(playoffRows.length,46);
 console.log('PASS: all 45 reciprocal rivalry records and 46 linked playoff games');
+
+// Every public rivalry shell must remain data-neutral, even without JavaScript.
+const routeManagers=['stilly','jmid','tom','stew','scott','mitch','tony','stover','kuhl','birch'];
+let shells=0;
+for(let i=0;i<routeManagers.length;i++)for(let j=i+1;j<routeManagers.length;j++){
+ const a=routeManagers[i],b=routeManagers[j],path='../rivalries/'+a+'-vs-'+b+'.html';
+ const html=readFileSync(new URL(path,import.meta.url),'utf8');
+ const body=html.slice(html.indexOf('</head>'));
+ assert.ok(body.includes('Loading verified head-to-head results…'),path+' must use a neutral loading state');
+ assert.ok(body.includes('rivalry-archive-v3.js'),path+' must use shared canonical renderer');
+ assert.ok(body.includes('<noscript>'),path+' must explain unavailable results without JavaScript');
+ assert.ok(!/20[0-9]{2}\s*(?:·\s*)?(?:Week|W)\s*\d+|Series leader|<div class="metric">\d|Week \d+:/.test(body),path+' contains stale static statistics');
+ const pair=body.match(/data-rivalry-pair="([^"]+)"/)?.[1];
+ assert.equal(pair?.toLowerCase(),a+'|'+b,path+' must retain exact pair identity');
+ shells++;
+}
+assert.equal(shells,45);
+const war=readFileSync(new URL('../analytics/rivalry-war-room.html',import.meta.url),'utf8');
+assert.ok(war.includes('id="war-coverage"'),'War Room requires runtime coverage');
+assert.ok(war.includes("loadLeagueData('matchups')"),'War Room must consume the canonical ledger');
+assert.ok(!war.includes('is not included.'),'War Room must not contain fixed coverage');
+assert.ok(js.includes('const coverage=latest'),'Rivalry coverage must be derived from the latest canonical result');
+assert.ok(js.includes('Verified regular-season coverage unavailable.'),'Failed data requests must not display old coverage');
+console.log('PASS: all 45 rivalry shells have neutral loading states and canonical coverage safeguards');

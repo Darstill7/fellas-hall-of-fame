@@ -87,6 +87,7 @@ function renderManagerBook(data){
   host.innerHTML='<h2>Signature records · '+escapeHtml(name)+'</h2>'
    +'<p class="records-lab-caveat">Research snapshot: '+escapeHtml(data.scope||'archive coverage not specified')+'. The live career totals above are derived separately from the current canonical ledger.</p>'
    +'<p class="records-lab-intro">'+holders.length+' ranked top-three entries across '+new Set(holders.map(x=>x.category.key)).size+' distinct categories (of '+data.categoryCount+'), plus separately labeled personal milestones.</p>'
+   +'<p class="records-lab-caveat">Verified completed-season podiums: '+escapeHtml(verifiedFinishContext({manager:name})||'None recorded')+'</p>'
    +'<div class="records-lab-grid">'+signatureTiles(data,name,6)+'</div>'
    +'<a class="records-lab-action" href="../analytics/expanded-records.html?manager='+encodeURIComponent(name)+'">See every '+escapeHtml(name)+" record and ranking →</a>";
  };
