@@ -28,3 +28,19 @@ export function buildKeeperCandidates(rosters,drafts,acquisitions,selections,tra
  }
  return {season:year+1,rosterObservedAt:rosters.collectedAt,acquisitionThroughWeek:acquisitions.coverage.find(c=>c.year===year)?.throughWeek??null,scope:'Current roster assets only; partial movement archive; costs conditional, eligibility unconfirmed.',rows};
 }
+
+ // Pair checks deliberately distinguish conflicts from unresolved eligibility.
+export function keeperPairAssessment(candidates,manager,playerIds,rules){
+ const config=rules.confirmed;
+ const ids=playerIds.map(String);
+ if(ids.length>config.keepersPerTeam)return {status:'conflict',reason:'Keeper limit exceeded'};
+ if(new Set(ids).size!==ids.length)return {status:'conflict',reason:'Duplicate selection'};
+ const pool=new Map(candidates.rows.filter(r=>r.manager===manager).map(r=>[r.playerId,r]));
+ const selected=ids.map(id=>pool.get(id));
+ if(selected.some(r=>!r))return {status:'conflict',reason:'Asset not on current roster'};
+ if(selected.some(r=>r.recordedConsecutiveSelections!==null&&r.recordedConsecutiveSelections>=config.maxConsecutiveKeeperYears))return {status:'conflict',reason:'Recorded keeper tenure exhausted'};
+ if(selected.some(r=>r.conditionalRound===null))return {status:'unresolved',reason:'Keeper cost requires evidence or rule confirmation'};
+ const rounds=selected.map(r=>r.conditionalRound);
+ if(new Set(rounds).size!==rounds.length)return {status:'unresolved',reason:'Same-round draft-pick conflict; no automatic reassignment'};
+ return {status:'conditional',reason:'Distinct conditional draft costs; eligibility at lock not certified',rounds};
+}
