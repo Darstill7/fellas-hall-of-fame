@@ -129,6 +129,13 @@ export function loadTransactionReceiptEvidence(year,week){
 }
 
 export function loadLeagueData(key){
+ if(key==='keeperCandidates'){
+  if(!pending.has(key))pending.set(key,Promise.all(['currentRosters','draftReceipts','acquisitionReceipts','keeperSelections','trades','keeperRules'].map(loadLeagueData)).then(async args=>{
+   const m=await import('./keeper-candidate-evidence.mjs');
+   return m.buildKeeperCandidates(...args);
+  }).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='playoffRecordBounds'){
   if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('playoffRace'),loadLeagueData('homeProjection'),import('./playoff-record-bounds.mjs')]).then(([race,home,m])=>{
    if(race.verified_through_week!==home.throughWeek)throw Error('Playoff scenario coverage mismatch');
@@ -152,7 +159,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['matchups','expandedRecords','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['matchups','expandedRecords','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
