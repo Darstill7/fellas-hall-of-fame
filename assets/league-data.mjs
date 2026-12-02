@@ -129,6 +129,14 @@ export function loadTransactionReceiptEvidence(year,week){
 }
 
 export function loadLeagueData(key){
+ if(key==='playoffRecordBounds'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('playoffRace'),loadLeagueData('homeProjection'),import('./playoff-record-bounds.mjs')]).then(([race,home,m])=>{
+   if(race.verified_through_week!==home.throughWeek)throw Error('Playoff scenario coverage mismatch');
+   const config={endWeek:race.assumed_regular_season_end_week,playoffTeams:race.playoff_format.teams,byes:race.playoff_format.first_round_byes,includeTies:true};
+   return {...m.playoffBounds(race,config),conditional:true,assumptions:race.caution,method:'Exhaustive record-only bounds; all equal records conservatively allowed either tiebreak order. Not probabilities.'};
+  }).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='biographyEvidence'){
   if(!pending.has(key))pending.set(key,Promise.all(['careerCore','seasonGuide','playoffBrackets','managerBiographies'].map(loadLeagueData)).then(args=>buildBiographyEvidence(...args)).catch(e=>{pending.delete(key);throw e}));
   return pending.get(key);
