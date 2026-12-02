@@ -1,0 +1,30 @@
+// Candidate evidence only: current membership does not certify eligibility at lock.
+export function buildKeeperCandidates(rosters,drafts,acquisitions,selections,trades,rules){
+ const year=rosters.season,config=rules.confirmed;
+ const picks=drafts.rows.filter(r=>r.year===year&&r.provider==='sleeper');
+ const byPick=new Map(picks.map(r=>[String(r.playerId),r]));
+ if(!picks.length||byPick.size!==picks.length)throw Error('Missing or duplicate draft selections');
+ const adds=acquisitions.rows.filter(r=>r.year===year);
+ const seen=new Set(),rows=[];
+ for(const t of rosters.teams)for(const slot of ['starters','bench','reserve','taxi'])for(const p of t[slot]){
+  const id=String(p.id);if(id==='0')continue;
+  if(!p.name||seen.has(id))throw Error('Invalid current roster asset '+id);seen.add(id);
+  const pick=byPick.get(id);
+  const history=selections.rows.filter(r=>String(r.playerId)===id&&r.year<=year);
+  const keeper=history.find(r=>r.year===year);
+  const moves=[];
+  for(const a of adds)if(a.receipt.players.some(v=>String(v.id)===id))moves.push({kind:'acquisition',manager:a.manager,date:a.receipt.date,week:a.receipt.week,id:a.receipt.id});
+  for(const tr of trades.filter(r=>r.year===year))for(const s of tr.sides)if(s.incoming?.some(v=>String(v.id)===id))moves.push({kind:'trade',manager:s.manager,date:tr.date,week:tr.week,id:tr.id});
+  moves.sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.id).length-String(b.id).length||String(a.id).localeCompare(String(b.id)));
+  const last=moves.at(-1),same=last?.manager===t.manager;
+  let round=null,basis='unresolved',tenure=null;
+  if(same&&last.kind==='acquisition'&&!keeper){round=config.firstKeeperRoundForFreeAgentOrWaiverAcquisition;basis='conditional_acquisition_cost'}
+  else if(pick&&(!last&&pick.manager===t.manager||same&&last.kind==='trade'&&keeper&&!moves.some(m=>m.kind==='acquisition'))){
+   round=Math.max(config.minimumKeeperRound,pick.round+config.annualKeeperRoundEscalation);
+   basis=keeper?'conditional_inherited_keeper_cost':'conditional_draft_cost';
+   if(keeper){tenure=0;for(let y=year;y>=year-1;y--){if(!history.some(r=>r.year===y&&r.manager===t.manager))break;tenure++}}
+  }
+  rows.push({manager:t.manager,playerId:id,player:p.name,position:p.position,slot,originalDraftRound:pick?.round??null,originalDraftManager:pick?.manager??null,lastArchivedMovement:last??null,conditionalRound:round,costBasis:basis,recordedConsecutiveSelections:tenure,eligibleAtLock:null});
+ }
+ return {season:year+1,rosterObservedAt:rosters.collectedAt,acquisitionThroughWeek:acquisitions.coverage.find(c=>c.year===year)?.throughWeek??null,scope:'Current roster assets only; partial movement archive; costs conditional, eligibility unconfirmed.',rows};
+}
