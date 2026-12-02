@@ -68,6 +68,9 @@ document.head.append(navStyles);
 if(document.body.dataset.rivalryPair){
  const hero=document.querySelector('.rival-hero');
  if(hero){hero.textContent='Loading verified head-to-head results…';hero.setAttribute('role','status');}
+ for(const s of document.querySelectorAll('section.section'))if((s.textContent||'').includes('Series leader')&&(s.textContent||'').includes('Meetings'))s.remove();
+ const intro=document.querySelector('.rivalry-page .top p');if(intro)intro.textContent='Loading verified regular-season history from the canonical ledger…';
+ for(const n of document.querySelectorAll('.fellas-review-notice,#fellas-stage13-audit'))n.remove();
 }
 // Keep all 45 legacy rivalry files readable without rewriting their historical data.
 if(document.body.dataset.rivalryPair){
@@ -94,7 +97,13 @@ if(document.body.dataset.rivalryPair){
 }
 
 loadLeagueData('matchups').then(d=>{
- const all=d.games.filter(g=>g.stage==='regular');
+ const all=d.games.filter(g=>g.stage==='regular'&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)&&g.home!==g.away);
+ const latest=[...all].sort((a,b)=>b.year-a.year||b.week-a.week)[0];
+ if(!latest)throw Error('No verified regular-season games');
+ const coverage=latest.year+' Week '+latest.week;
+ const coverageNode=document.createElement('p');coverageNode.className='muted rivalry-live-coverage';coverageNode.textContent='Canonical results through '+coverage;coverageNode.setAttribute('role','status');
+ document.querySelector('.top')?.append(coverageNode);
+ for(const node of document.querySelectorAll('.live-chip,.page-kicker,.footer'))if(document.body.dataset.rivalryPair)node.hidden=true;
  const get=(a,b)=>all.filter(g=>(g.home===canonical(a)&&g.away===canonical(b))||(g.away===canonical(a)&&g.home===canonical(b))).sort((x,y)=>y.year-x.year||y.week-x.week);
  const win=(g,n)=>g.homeScore===g.awayScore?false:(g.homeScore>g.awayScore?g.home:g.away)===canonical(n);
  const margin=g=>Math.abs(g.homeScore-g.awayScore);
@@ -126,7 +135,7 @@ loadLeagueData('matchups').then(d=>{
     :'<p class="muted rivalry-no-results">No verified regular-season meetings found for '+E(a)+' and '+E(b)+'. This is missing evidence, not a 0–0 record.</p>';
   }
   const section=document.createElement('section');section.className='section';section.dataset.canonicalRivalry='true';
-  section.innerHTML='<h2>Regular-season matchup history</h2><p class="muted rivalry-key-facts">'+(games.length?games.length+' documented meetings · '+w+' '+E(a)+' wins · '+l+' '+E(b)+' wins'+(t?' · '+t+' ties':''):'No recovered regular-season meetings for this pair. This is missing evidence, not a 0–0 record or proof that the managers never played.')+'</p><div class="rivalry-recent-context" aria-label="Recent matchup context"><p>'+recentSummary+'</p><p>'+streakSummary+'</p></div><details class="rivalry-game-history"><summary>View all '+games.length+' games and biggest wins</summary><div class="rivalry-game-content"><p class="muted">Largest '+E(a)+' victory: '+E(desc(big(games,a)))+'</p><p class="muted">Largest '+E(b)+' victory: '+E(desc(big(games,b)))+'</p><div class="table-wrap"><table><thead><tr><th>Season</th><th>Week</th><th>'+E(a)+'</th><th>'+E(b)+'</th><th>Winner</th><th>Margin</th></tr></thead><tbody>'+games.map(g=>{const pa=g.home===canonical(a)?g.homeScore:g.awayScore,pb=g.home===canonical(b)?g.homeScore:g.awayScore,winner=g.homeScore===g.awayScore?'Tie':display(g.homeScore>g.awayScore?g.home:g.away);return '<tr><td>'+g.year+'</td><td>'+g.week+'</td><td>'+fmt(pa)+'</td><td>'+fmt(pb)+'</td><td>'+E(winner)+'</td><td>'+fmt(margin(g))+'</td></tr>'}).join('')+'</tbody></table></div><p class="muted">ESPN 2016–2019 and Sleeper 2020 onward, through the latest archived week. Regular season only; postseason excluded. Former owners remain separate.</p></div></details>';
+  section.innerHTML='<h2>Regular-season matchup history</h2><p class="muted rivalry-key-facts">'+(games.length?games.length+' documented meetings · '+w+' '+E(a)+' wins · '+l+' '+E(b)+' wins'+(t?' · '+t+' ties':''):'No recovered regular-season meetings for this pair. This is missing evidence, not a 0–0 record or proof that the managers never played.')+'</p><div class="rivalry-recent-context" aria-label="Recent matchup context"><p>'+recentSummary+'</p><p>'+streakSummary+'</p></div><details class="rivalry-game-history"><summary>View all '+games.length+' games and biggest wins</summary><div class="rivalry-game-content"><p class="muted">Largest '+E(a)+' victory: '+E(desc(big(games,a)))+'</p><p class="muted">Largest '+E(b)+' victory: '+E(desc(big(games,b)))+'</p><div class="table-wrap"><table><thead><tr><th>Season</th><th>Week</th><th>'+E(a)+'</th><th>'+E(b)+'</th><th>Winner</th><th>Margin</th></tr></thead><tbody>'+games.map(g=>{const pa=g.home===canonical(a)?g.homeScore:g.awayScore,pb=g.home===canonical(b)?g.homeScore:g.awayScore,winner=g.homeScore===g.awayScore?'Tie':display(g.homeScore>g.awayScore?g.home:g.away);return '<tr><td>'+g.year+'</td><td>'+g.week+'</td><td>'+fmt(pa)+'</td><td>'+fmt(pb)+'</td><td>'+E(winner)+'</td><td>'+fmt(margin(g))+'</td></tr>'}).join('')+'</tbody></table></div><p class="muted">ESPN 2016–2019 and Sleeper 2020 onward, through '+E(coverage)+'. Regular season only; postseason excluded. Former owners remain separate.</p></div></details>';
 
   hero?.closest('section')?.insertAdjacentElement('afterend',section);
   for(const s of document.querySelectorAll('section.section'))if(s!==section&&(s.textContent||'').includes('Series leader')&&(s.textContent||'').includes('Meetings'))s.remove();
@@ -188,6 +197,7 @@ loadLeagueData('matchups').then(d=>{
      }
     }
     matches.sort((x,y)=>y.year-x.year||y.week-x.week);
+    const completedThrough=Math.max(...d.seasons.map(s=>s.year));
     const intro=matches.length
      ?matches.length+' verified winners-bracket '+(matches.length===1?'meeting':'meetings')+' · separate from regular-season standings and streaks.'
      :'No verified winners-bracket meetings between these managers in the recovered 2016–2025 archive. This does not establish that no other postseason encounter occurred.';
