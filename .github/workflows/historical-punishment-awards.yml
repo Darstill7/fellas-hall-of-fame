@@ -19,3 +19,5 @@ jobs:
         run: node scripts/validate-punishment-awards.mjs
       - name: Validate mathematical playoff bounds
         run: node scripts/validate-playoff-record-bounds.mjs
+      - name: Validate keeper ownership and cost rules
+        run: node scripts/validate-keeper-candidates.mjs
