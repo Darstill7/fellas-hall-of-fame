@@ -1,10 +1,18 @@
 // Candidate evidence only: current membership does not certify eligibility at lock.
-export function buildKeeperCandidates(rosters,drafts,acquisitions,selections,trades,rules){
+export function buildKeeperCandidates(rosters,drafts,acquisitions,selections,trades,rules,supplement={rows:[]}){
  const year=rosters.season,config=rules.confirmed;
  const picks=drafts.rows.filter(r=>r.year===year&&r.provider==='sleeper');
  const byPick=new Map(picks.map(r=>[String(r.playerId),r]));
  if(!picks.length||byPick.size!==picks.length)throw Error('Missing or duplicate draft selections');
- const adds=acquisitions.rows.filter(r=>r.year===year);
+ const addMap=new Map(acquisitions.rows.filter(r=>r.year===year).map(r=>[r.receipt.id,r]));
+ for(const r of supplement.rows??[]){
+  if(r.year!==year)continue;
+  if(!r.receipt?.id||!['add','waiver'].includes(r.receipt.type)||!r.receipt.players?.length||r.receipt.teamIds?.length!==1||String(r.receipt.teamIds[0])!==String(r.roster))throw Error('Invalid supplemental acquisition receipt');
+  const old=addMap.get(r.receipt.id);
+  if(old){if(old.manager!==r.manager||String(old.roster)!==String(r.roster)||old.receipt.type!==r.receipt.type||JSON.stringify(old.receipt.players.map(p=>String(p.id)).sort())!==JSON.stringify(r.receipt.players.map(p=>String(p.id)).sort()))throw Error('Conflicting supplemental acquisition receipt '+r.receipt.id);continue}
+  addMap.set(r.receipt.id,r);
+ }
+ const adds=[...addMap.values()];
  const seen=new Set(),rows=[];
  for(const t of rosters.teams)for(const slot of ['starters','bench','reserve','taxi'])for(const p of t[slot]){
   const id=String(p.id);if(id==='0')continue;
@@ -26,7 +34,7 @@ export function buildKeeperCandidates(rosters,drafts,acquisitions,selections,tra
   }
   rows.push({manager:t.manager,playerId:id,player:p.name,position:p.position,slot,originalDraftRound:pick?.round??null,originalDraftManager:pick?.manager??null,lastArchivedMovement:last??null,conditionalRound:round,costBasis:basis,recordedConsecutiveSelections:tenure,eligibleAtLock:null});
  }
- return {season:year+1,rosterObservedAt:rosters.collectedAt,acquisitionThroughWeek:acquisitions.coverage.find(c=>c.year===year)?.throughWeek??null,scope:'Current roster assets only; partial movement archive; costs conditional, eligibility unconfirmed.',rows};
+ return {season:year+1,rosterObservedAt:rosters.collectedAt,acquisitionThroughWeek:acquisitions.coverage.find(c=>c.year===year)?.throughWeek??null,supplementObservedOn:supplement.observedOn??null,scope:'Current roster assets only; certified acquisition archive plus deduplicated supplemental ownership evidence; costs conditional, eligibility unconfirmed.',rows};
 }
 
  // Pair checks deliberately distinguish conflicts from unresolved eligibility.
