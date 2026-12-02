@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const js=readFileSync(new URL('../assets/rivalry-archive-v3.js',import.meta.url),'utf8');
 const book=JSON.parse(readFileSync(new URL('../data/fellas-central-matchups-v1.json',import.meta.url),'utf8'));
-assert.ok(js.includes("const all=d.games.filter(g=>g.stage==='regular')"),'Rivalries must exclude playoff games');
+assert.ok(js.includes("const all=d.games.filter(g=>g.stage==='regular'&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)&&g.home!==g.away)"),'Rivalries must exclude playoff games, invalid scores and self-matchups');
 assert.ok(js.includes("const recent=games[0]"),'Recent meeting must use the sorted verified game list');
 assert.ok(js.includes("if(leaderOf(game)!==recentWinner)break;streak++"),'Series streak must end when winner changes or meeting ties');
 assert.ok(js.includes("Current head-to-head streak: unverified"),'Missing meetings must not imply a zero-length recorded streak');
