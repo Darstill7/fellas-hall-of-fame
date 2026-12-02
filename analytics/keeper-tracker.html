@@ -21,13 +21,13 @@ h1{font:700 clamp(40px,7vw,67px)/1.06 Georgia,serif;letter-spacing:-.035em;margi
 .note{margin:24px 0 0;font-size:13px;color:var(--muted);max-width:85ch}footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:23px 15px;font-size:12px}
 @media(max-width:700px){.cards{grid-template-columns:1fr}main{padding-top:25px}}
 @media(max-width:355px){.card{padding:14px}.keeper{grid-template-columns:minmax(0,1fr) 64px 77px;gap:4px}.round strong{font-size:19px}.round small{font-size:10px}.navlinks a{padding:5px}}
-</style></head>
+.candidate-row{display:grid;grid-template-columns:minmax(0,1fr) 80px 92px;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.candidate-row small{display:block;color:var(--muted);font-size:12px}.candidate-row strong{overflow-wrap:anywhere}.candidate-row:first-child{border-top:0}@media(max-width:355px){.candidate-row{grid-template-columns:minmax(0,1fr) 64px 72px;gap:5px}}</style></head>
 <body><a class="skip" href="#main">Skip to keeper tracker</a>
 <header><nav aria-label="Site navigation"><a class="brand" href="../index.html">THE FELLAS</a><div class="navlinks"><a href="../hall/">Hall of Fame</a><a href="draft-legends.html">Draft Legends</a><a href="trade-museum.html">Trade Museum</a><a href="../managers/">Managers</a></div></nav></header>
 <main id="main"><div class="eyebrow">The Fellas · Keeper reference</div><h1>Keeper Tracker.</h1><p id="ownershipNotice" class="rules">Historical 2026 selections, not current rosters. Loading dated ownership evidence…</p>
 <p class="lede">Who was kept, what round it cost, and the round it would cost to keep that player again. Explore each player’s documented trade appearances without assuming current ownership.</p>
-<p class="rules"><strong>League rules:</strong> Two keepers per team. Each additional keeper year costs one round earlier, stopping at Round 1. Up to three consecutive years per manager. Waiver/free-agent pickups start at Round 9. A trade resets the new manager's three-year allowance, <strong>not</strong> the player's draft-round cost.</p>
-<div class="filters"><label for="manager">Manager</label><select id="manager"><option value="all">All managers</option></select></div>
+<p class="rules"><strong>League rules:</strong> Two keepers per team. Each additional keeper year costs one round earlier, stopping at Round 1. Up to three consecutive years per manager. Waiver/free-agent pickups and reacquisitions reset to Round 9; later trades preserve that cost. A trade resets the new manager's three-year allowance, <strong>not</strong> the player's draft-round cost.</p>
+<section aria-labelledby="current-keeper-title"><h2 id="current-keeper-title">2027 keeper round reference</h2><p class="summary" id="candidate-status" role="status">Loading current roster evidence…</p><div class="filters"><label for="candidate-manager">Current manager</label><select id="candidate-manager"></select></div><div class="card" id="candidate-list"></div><p class="note">Round costs are conditional on the archived movement history. Current roster membership is not final eligibility. No recommendations or value rankings are provided.</p></section><h2>Original 2026 selections</h2><div class="filters"><label for="manager">Manager</label><select id="manager"><option value="all">All managers</option></select></div>
 <p class="summary" id="summary"></p><div class="status" id="status" role="status" aria-live="polite">Loading keeper rounds…</div>
 <div class="cards" id="cards"></div>
 <p class="note"><strong>Historical 2026 keeper selections.</strong> The manager headings show original draft selections, not current owners. The next-round column is a conditional player cost reference, not a right held by the original manager. It does not mean the player has been selected for 2027. A Round 1 keeper remains a Round 1 keeper if eligible to be kept again. This page does not recommend who anyone should keep. Trade links show documented receiving-side appearances, not complete ownership or eligibility histories.</p>
@@ -63,4 +63,20 @@ Promise.all([
  }).catch(err=>{console.error(err);$('status').textContent='Keeper rounds are currently unavailable.'});
 loadLeagueData('keeperOwnership').then(d=>{if(d.schema!=='fellas-keeper-ownership-snapshot-v1'||d.rows?.length!==20||d.providerSnapshot?.rostersChecked!==10)throw Error('invalid snapshot');ownership=d;$('ownershipNotice').textContent='Historical selections below · roster ownership observed '+d.observedOn+' · not live ownership or confirmed 2027 eligibility.';render()}).catch(()=>{$('ownershipNotice').textContent='Historical selections only. Current ownership snapshot unavailable.'});
 $('manager').addEventListener('change',()=>{render();const q=$('manager').value==='all'?'':'?manager='+encodeURIComponent($('manager').value);history.replaceState(null,'',location.pathname+q)});
+</script><script type="module">
+import {loadLeagueData} from '../assets/league-data.mjs';
+const select=document.getElementById('candidate-manager'),host=document.getElementById('candidate-list'),status=document.getElementById('candidate-status');
+const el=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n};
+const basis={conditional_acquisition_cost:'Waiver / free agent',conditional_inherited_acquisition_cost:'Inherited acquisition cost',conditional_inherited_keeper_cost:'Inherited keeper cost',conditional_traded_draft_cost:'Traded draft selection',conditional_draft_cost:'Original draft selection',unresolved:'Cost unverified'};
+loadLeagueData('keeperCandidates').then(d=>{
+ const names=[...new Set(d.rows.map(r=>r.manager))].sort();
+ select.replaceChildren(...names.map(n=>{const o=el('option',n);o.value=n;return o}));
+ const choice=new URLSearchParams(location.search).get('manager');if(names.includes(choice))select.value=choice;
+ const draw=()=>{
+  const rows=d.rows.filter(r=>r.manager===select.value).sort((a,b)=>a.player.localeCompare(b.player));
+  status.textContent=d.season+' reference · Roster observed '+d.rosterObservedAt.slice(0,10)+' · '+rows.length+' assets · acquisition archive through Week '+d.acquisitionThroughWeek+' (may be partial).';
+  host.replaceChildren(...rows.map(r=>{const row=document.createElement('div');row.className='candidate-row';const name=document.createElement('div'),cost=document.createElement('div'),tenure=document.createElement('div');name.append(el('strong',r.player),el('small',r.position+' · '+(basis[r.costBasis]??'Unverified')));cost.className='round';cost.append(el('strong',r.conditionalRound===null?'—':'R'+r.conditionalRound),el('small','Conditional cost'));tenure.append(el('strong',r.recordedConsecutiveSelections===null?'—':String(r.recordedConsecutiveSelections)),el('small','Recorded tenure'));row.append(name,cost,tenure);return row}));
+ };
+ select.addEventListener('change',draw);draw();
+}).catch(e=>{status.textContent='Current keeper evidence unavailable. Historical selections remain below.';host.replaceChildren();console.warn(e)});
 </script></body></html>
