@@ -104,7 +104,22 @@ if(document.body.dataset.rivalryPair){
 loadLeagueData('matchups').then(d=>{
  const all=d.games.filter(g=>g.stage==='regular'&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)&&g.home!==g.away);
  const latest=[...all].sort((a,b)=>b.year-a.year||b.week-a.week)[0];
- if(!latest)throw Error('No verified regular-season games');
+ if(!latest){
+  const hero=document.querySelector('body[data-rivalry-pair] .rival-hero');
+  if(hero){
+   hero.textContent='No verified regular-season meetings found. This is missing evidence, not a 0–0 record.';
+   hero.setAttribute('role','status');
+   const section=document.createElement('section');
+   section.className='section';section.dataset.canonicalRivalry='true';
+   const facts=document.createElement('p');facts.className='muted rivalry-key-facts';
+   facts.textContent='The canonical ledger contains no verified regular-season games; this is missing evidence, not proof of a tied series.';
+   section.append(facts);hero.closest('section')?.after(section);
+   const intro=document.querySelector('.rivalry-page .top p');
+   if(intro)intro.textContent='Verified regular-season coverage unavailable.';
+   return;
+  }
+  throw Error('No verified regular-season games');
+ }
  const coverage=latest.year+' Week '+latest.week;
  const coverageNode=document.createElement('p');coverageNode.className='muted rivalry-live-coverage';coverageNode.textContent='Canonical results through '+coverage;coverageNode.setAttribute('role','status');
  document.querySelector('.top')?.append(coverageNode);

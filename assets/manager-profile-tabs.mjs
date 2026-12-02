@@ -1347,6 +1347,11 @@ if(main&&tabs){
  if(!initial&&!restoredPosition)document.body.classList.add('profile-landing');
  if(categories[initial]&&!restoredPosition){
   switcher.open=true;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>tabs.scrollIntoView({block:'start'})));
+  const revealDirectTab=()=>{
+   if(location.hash!=='#'+initial||document.body.classList.contains('profile-landing'))return;
+   tabs.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  requestAnimationFrame(()=>requestAnimationFrame(revealDirectTab));
+  if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(revealDirectTab),{once:true});
  }
 }
