@@ -1,14 +1,15 @@
 {
-  "version": 2,
-  "updated": "2026-11-05",
+  "version": 3,
+  "updated": "2026-12-01",
   "source": "User-uploaded Sleeper postseason bracket screenshots November 4, 2026 and archival matchup receipts",
   "coverage": "2020–2025: championship winners, labeled Toilet Bowl finals and placement games; Birch 2020 third-place score commissioner-confirmed as 110.14 (supersedes initial 110.10 correction).",
-  "rule": "Lower final score in the King (Last Place) / Toilet Bowl final determines Shitter of the Year. 8th-place games never determine Shitter of the Year.",
+  "rule": "Shitter of the Year is the lowest cumulative score among the four original losers-bracket entrants over both scheduled consolation rounds. toiletBowl and finalPlacements preserve official Sleeper outcomes independently. Commissioner confirmed 2026-12-01.",
   "identity": "Sleeper historical handles normalized to manager nicknames, retaining distinct former managers",
   "dataSources": [
     "data/playoff_matchups_2020_2025.json",
     "data/verified_sleeper_playoff_brackets_2020_2025.json",
-    "data/manager_identity_map_v1.json"
+    "data/manager_identity_map_v1.json",
+    "data/season_weekly_matchups_2016_2026_v1.json"
   ],
   "seasons": [
     {
@@ -154,7 +155,57 @@
           "scope": "authoritative canonical postseason score 110.14; original archived 110.24 and initial commissioner 110.10 correction retained as history",
           "initialCommissionerStatement": 110.1
         }
-      ]
+      ],
+      "shitterBowl": {
+        "weeks": [
+          14,
+          15
+        ],
+        "manager": "Stew",
+        "points": 215.7,
+        "standings": [
+          {
+            "manager": "Stew",
+            "weeklyScores": [
+              97.64,
+              118.06
+            ],
+            "total": 215.7,
+            "officialFinish": 9,
+            "rank": 1
+          },
+          {
+            "manager": "Tony",
+            "weeklyScores": [
+              125.56,
+              116.94
+            ],
+            "total": 242.5,
+            "officialFinish": 10,
+            "rank": 2
+          },
+          {
+            "manager": "Stilly",
+            "weeklyScores": [
+              115.72,
+              148.72
+            ],
+            "total": 264.44,
+            "officialFinish": 7,
+            "rank": 3
+          },
+          {
+            "manager": "Thommy",
+            "weeklyScores": [
+              151.32,
+              124.46
+            ],
+            "total": 275.78,
+            "officialFinish": 8,
+            "rank": 4
+          }
+        ]
+      }
     },
     {
       "year": 2021,
@@ -280,7 +331,57 @@
           "scoreVerified": true
         }
       ],
-      "placementsComplete": true
+      "placementsComplete": true,
+      "shitterBowl": {
+        "weeks": [
+          14,
+          15
+        ],
+        "manager": "Koble",
+        "points": 171.5,
+        "standings": [
+          {
+            "manager": "Koble",
+            "weeklyScores": [
+              73.32,
+              98.18
+            ],
+            "total": 171.5,
+            "officialFinish": 9,
+            "rank": 1
+          },
+          {
+            "manager": "Stew",
+            "weeklyScores": [
+              111.32,
+              62.76
+            ],
+            "total": 174.08,
+            "officialFinish": 8,
+            "rank": 2
+          },
+          {
+            "manager": "Stilly",
+            "weeklyScores": [
+              108.94,
+              88.68
+            ],
+            "total": 197.62,
+            "officialFinish": 10,
+            "rank": 3
+          },
+          {
+            "manager": "Kuhl",
+            "weeklyScores": [
+              109.52,
+              116.7
+            ],
+            "total": 226.22,
+            "officialFinish": 7,
+            "rank": 4
+          }
+        ]
+      }
     },
     {
       "year": 2022,
@@ -407,7 +508,57 @@
           "scoreVerified": true
         }
       ],
-      "placementsComplete": true
+      "placementsComplete": true,
+      "shitterBowl": {
+        "weeks": [
+          15,
+          16
+        ],
+        "manager": "Birch",
+        "points": 128.22,
+        "standings": [
+          {
+            "manager": "Birch",
+            "weeklyScores": [
+              53.52,
+              74.7
+            ],
+            "total": 128.22,
+            "officialFinish": 10,
+            "rank": 1
+          },
+          {
+            "manager": "Koble",
+            "weeklyScores": [
+              93.74,
+              104.18
+            ],
+            "total": 197.92,
+            "officialFinish": 8,
+            "rank": 2
+          },
+          {
+            "manager": "Tony",
+            "weeklyScores": [
+              121.32,
+              111.86
+            ],
+            "total": 233.18,
+            "officialFinish": 9,
+            "rank": 3
+          },
+          {
+            "manager": "Evans",
+            "weeklyScores": [
+              130.38,
+              125.66
+            ],
+            "total": 256.04,
+            "officialFinish": 7,
+            "rank": 4
+          }
+        ]
+      }
     },
     {
       "year": 2023,
@@ -533,7 +684,57 @@
           "scoreVerified": true
         }
       ],
-      "placementsComplete": true
+      "placementsComplete": true,
+      "shitterBowl": {
+        "weeks": [
+          15,
+          16
+        ],
+        "manager": "Stover",
+        "points": 182,
+        "standings": [
+          {
+            "manager": "Stover",
+            "weeklyScores": [
+              109.16,
+              72.84
+            ],
+            "total": 182,
+            "officialFinish": 8,
+            "rank": 1
+          },
+          {
+            "manager": "Stew",
+            "weeklyScores": [
+              72.14,
+              125.3
+            ],
+            "total": 197.44,
+            "officialFinish": 10,
+            "rank": 2
+          },
+          {
+            "manager": "Thommy",
+            "weeklyScores": [
+              128.42,
+              110.82
+            ],
+            "total": 239.24,
+            "officialFinish": 7,
+            "rank": 3
+          },
+          {
+            "manager": "Kuhl",
+            "weeklyScores": [
+              92.06,
+              148.16
+            ],
+            "total": 240.22,
+            "officialFinish": 9,
+            "rank": 4
+          }
+        ]
+      }
     },
     {
       "year": 2024,
@@ -659,7 +860,57 @@
           "scoreVerified": true
         }
       ],
-      "placementsComplete": true
+      "placementsComplete": true,
+      "shitterBowl": {
+        "weeks": [
+          15,
+          16
+        ],
+        "manager": "Scott",
+        "points": 202.1,
+        "standings": [
+          {
+            "manager": "Scott",
+            "weeklyScores": [
+              106.38,
+              95.72
+            ],
+            "total": 202.1,
+            "officialFinish": 7,
+            "rank": 1
+          },
+          {
+            "manager": "Stew",
+            "weeklyScores": [
+              123.3,
+              92.48
+            ],
+            "total": 215.78,
+            "officialFinish": 8,
+            "rank": 2
+          },
+          {
+            "manager": "Mitch",
+            "weeklyScores": [
+              87.98,
+              129.68
+            ],
+            "total": 217.66,
+            "officialFinish": 9,
+            "rank": 3
+          },
+          {
+            "manager": "Kuhl",
+            "weeklyScores": [
+              109.06,
+              112.1
+            ],
+            "total": 221.16,
+            "officialFinish": 10,
+            "rank": 4
+          }
+        ]
+      }
     },
     {
       "year": 2025,
@@ -785,7 +1036,57 @@
           "scoreVerified": true
         }
       ],
-      "placementsComplete": true
+      "placementsComplete": true,
+      "shitterBowl": {
+        "weeks": [
+          15,
+          16
+        ],
+        "manager": "Stover",
+        "points": 174.6,
+        "standings": [
+          {
+            "manager": "Stover",
+            "weeklyScores": [
+              89.1,
+              85.5
+            ],
+            "total": 174.6,
+            "officialFinish": 10,
+            "rank": 1
+          },
+          {
+            "manager": "JMid",
+            "weeklyScores": [
+              137.8,
+              100.46
+            ],
+            "total": 238.26,
+            "officialFinish": 8,
+            "rank": 2
+          },
+          {
+            "manager": "Kuhl",
+            "weeklyScores": [
+              122,
+              118.6
+            ],
+            "total": 240.6,
+            "officialFinish": 9,
+            "rank": 3
+          },
+          {
+            "manager": "Stilly",
+            "weeklyScores": [
+              122.12,
+              126.76
+            ],
+            "total": 248.88,
+            "officialFinish": 7,
+            "rank": 4
+          }
+        ]
+      }
     }
   ]
 }

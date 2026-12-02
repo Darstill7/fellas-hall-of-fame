@@ -58,10 +58,6 @@
         "ending": "10th place (last)",
         "note": "Verified Sleeper losers-bracket last-place finisher: lost the King (Last Place) / Toilet Bowl final to Koble.",
         "source": "Verified Sleeper consolation bracket receipts and final 2020–2025 placements",
-        "awards": [
-          "Shitter of the Year"
-        ],
-        "awardNote": "Finished 10th of 10 by losing the final King (Last Place) / Toilet Bowl matchup to Koble, 88.68–98.18 in Week 15. Verified Sleeper placement; award follows last-place finish, not lowest score across consolation games.",
         "finalRank": 10
       },
       {
@@ -143,7 +139,11 @@
         "ending": "9th place",
         "note": "Verified Sleeper final postseason placement: 9 of 10. This is the final league finish, not the regular-season seed.",
         "source": "Verified Sleeper bracket / data/fellas_final_placements_2016_2025_verified.json",
-        "finalRank": 9
+        "finalRank": 9,
+        "awards": [
+          "Shitter of the Year"
+        ],
+        "awardNote": "Lowest cumulative losers-bracket score: 215.70 points across Weeks 14–15; official Sleeper finish 9 is separate."
       },
       {
         "year": 2021,
@@ -167,10 +167,6 @@
         "ending": "10th place (last)",
         "note": "Verified Sleeper losers-bracket last-place finisher: lost the King (Last Place) / Toilet Bowl final to Kuhl.",
         "source": "Verified Sleeper consolation bracket receipts and final 2020–2025 placements",
-        "awards": [
-          "Shitter of the Year"
-        ],
-        "awardNote": "Finished 10th of 10 by losing the final King (Last Place) / Toilet Bowl matchup to Kuhl, 125.30–148.16 in Week 16. Verified Sleeper placement; award follows last-place finish, not lowest score across consolation games.",
         "finalRank": 10
       },
       {
@@ -349,7 +345,11 @@
         "ending": "8th place",
         "note": "Identity reconciled to Sleeper owner handle yogurtslinger15 Verified Sleeper final postseason placement: 8 of 10. This is the final league finish, not the regular-season seed.",
         "source": "Verified Sleeper bracket / data/fellas_final_placements_2016_2025_verified.json",
-        "finalRank": 8
+        "finalRank": 8,
+        "awards": [
+          "Shitter of the Year"
+        ],
+        "awardNote": "Lowest cumulative losers-bracket score: 182.00 points across Weeks 15–16; official Sleeper finish 8 is separate."
       },
       {
         "year": 2024,
@@ -365,11 +365,11 @@
         "ending": "10th place (last)",
         "note": "Verified Sleeper losers-bracket last-place finisher: lost the King (Last Place) / Toilet Bowl final to Kuhl.",
         "source": "Verified Sleeper consolation bracket receipts and final 2020–2025 placements",
+        "finalRank": 10,
         "awards": [
           "Shitter of the Year"
         ],
-        "awardNote": "Finished 10th of 10 by losing the final King (Last Place) / Toilet Bowl matchup to Kuhl, 85.50–118.60 in Week 16. Verified Sleeper placement; award follows last-place finish, not lowest score across consolation games.",
-        "finalRank": 10
+        "awardNote": "Lowest cumulative losers-bracket score: 174.60 points across Weeks 15–16; official Sleeper finish 10 is separate."
       },
       {
         "year": 2026,
@@ -430,11 +430,11 @@
         "ending": "10th place (last)",
         "note": "Verified Sleeper losers-bracket last-place finisher: lost the King (Last Place) / Toilet Bowl final to Tony.",
         "source": "Verified Sleeper consolation bracket receipts and final 2020–2025 placements",
+        "finalRank": 10,
         "awards": [
           "Shitter of the Year"
         ],
-        "awardNote": "Finished 10th of 10 by losing the final King (Last Place) / Toilet Bowl matchup to Tony, 74.70–111.86 in Week 16. Verified Sleeper placement; award follows last-place finish, not lowest score across consolation games.",
-        "finalRank": 10
+        "awardNote": "Lowest cumulative losers-bracket score: 128.22 points across Weeks 15–16; official Sleeper finish 10 is separate."
       },
       {
         "year": 2023,
@@ -499,10 +499,6 @@
         "ending": "10th place (last)",
         "note": "Verified Sleeper losers-bracket last-place finisher: lost the King (Last Place) / Toilet Bowl final to Stew.",
         "source": "Verified Sleeper consolation bracket receipts and final 2020–2025 placements",
-        "awards": [
-          "Shitter of the Year"
-        ],
-        "awardNote": "Finished 10th of 10 by losing the final King (Last Place) / Toilet Bowl matchup to Stew, 116.94–118.06 in Week 15. Verified Sleeper placement; award follows last-place finish, not lowest score across consolation games.",
         "finalRank": 10
       },
       {
@@ -681,10 +677,6 @@
         "ending": "10th place (last)",
         "note": "Verified Sleeper losers-bracket last-place finisher: lost the King (Last Place) / Toilet Bowl final to Mitch.",
         "source": "Verified Sleeper consolation bracket receipts and final 2020–2025 placements",
-        "awards": [
-          "Shitter of the Year"
-        ],
-        "awardNote": "Finished 10th of 10 by losing the final King (Last Place) / Toilet Bowl matchup to Mitch, 112.10–129.68 in Week 16. Verified Sleeper placement; award follows last-place finish, not lowest score across consolation games.",
         "finalRank": 10
       },
       {
@@ -735,7 +727,11 @@
         "ending": "7th place",
         "note": "Verified Sleeper final postseason placement: 7 of 10. This is the final league finish, not the regular-season seed.",
         "source": "Verified Sleeper bracket / data/fellas_final_placements_2016_2025_verified.json",
-        "finalRank": 7
+        "finalRank": 7,
+        "awards": [
+          "Shitter of the Year"
+        ],
+        "awardNote": "Lowest cumulative losers-bracket score: 202.10 points across Weeks 15–16; official Sleeper finish 7 is separate."
       },
       {
         "year": 2025,

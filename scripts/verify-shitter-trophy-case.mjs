@@ -15,7 +15,7 @@ for(const [year,d] of Object.entries(espn.seasons)){
 for(const d of sleeper.seasons){
   assert(d.toiletBowl.points<d.toiletBowl.opponentPoints,'Sleeper final losing score must be lower');
   assert(d.finalPlacements.some(x=>x.place===10&&x.manager===d.toiletBowl.manager),'Sleeper official last place mismatch '+d.year);
-  receipts.set(d.year,{winner:d.toiletBowl.manager,score:d.toiletBowl.points,opp:d.toiletBowl.opponentPoints});
+  receipts.set(d.year,{winner:d.shitterBowl.manager,score:d.shitterBowl.points,opp:d.shitterBowl.standings[1].total});
 }
 assert.equal(receipts.size,10,'Need all ten completed seasons');
 const cards=[...html.matchAll(/<article class="shitter-plaque[^"]*" data-shitter-year="(\d{4})" data-recipient="([^"]+)" data-score="([\d.]+)" data-opponent-score="([\d.]+)"/g)];
