@@ -68,6 +68,11 @@ document.head.append(navStyles);
 if(document.body.dataset.rivalryPair){
  const hero=document.querySelector('.rival-hero');
  if(hero){hero.textContent='Loading verified head-to-head results…';hero.setAttribute('role','status');}
+ // Remove legacy statistics before the request, including on network failure.
+ for(const s of document.querySelectorAll('section.section'))if((s.textContent||'').includes('Series leader')&&(s.textContent||'').includes('Meetings'))s.remove();
+ const loadingCoverageIntro=document.querySelector('.rivalry-page .top p');
+ if(loadingCoverageIntro)loadingCoverageIntro.textContent='Loading verified regular-season coverage…';
+ for(const stale of document.querySelectorAll('.rivalry-page .page-kicker,.rivalry-page .live-chip,.rivalry-page .footer,.fellas-review-notice,#fellas-stage13-audit'))stale.remove();
  for(const s of document.querySelectorAll('section.section'))if((s.textContent||'').includes('Series leader')&&(s.textContent||'').includes('Meetings'))s.remove();
  const intro=document.querySelector('.rivalry-page .top p');if(intro)intro.textContent='Loading verified regular-season history from the canonical ledger…';
  for(const n of document.querySelectorAll('.fellas-review-notice,#fellas-stage13-audit'))n.remove();
@@ -126,7 +131,7 @@ loadLeagueData('matchups').then(d=>{
    if(slug&&M.some(n=>n.toLowerCase()===slug))managerLink.href='../managers/'+slug+'/';
   }
   const introduction=document.querySelector('.rivalry-page .top p');
-  if(introduction)introduction.textContent='Head-to-head results from verified archived regular-season games. Historical franchise ownership is reconciled; postseason games are excluded.';
+  if(introduction)introduction.textContent='Head-to-head results from the verified regular-season ledger through '+coverage+'. Historical franchise ownership is reconciled; postseason games are excluded.';
   const hero=document.querySelector('.rival-hero');
   if(hero){
    hero.removeAttribute('role');
@@ -171,7 +176,7 @@ loadLeagueData('matchups').then(d=>{
   }
   }
  }
-}).catch(()=>{const root=document.getElementById('verified-rivalry-matrix');if(root)root.textContent='Rivalry history is temporarily unavailable. No records can be verified.';const picker=document.getElementById('rivalry-picker');if(picker){const status=picker.querySelector('#rivalry-picker-status');const go=picker.querySelector('#rivalry-go');if(status){status.textContent='Matchup records are unavailable. Please try again later.';status.setAttribute('role','alert')}if(go)go.disabled=true}const hero=document.querySelector('body[data-rivalry-pair] .rival-hero');if(hero){hero.textContent='Verified rivalry history is temporarily unavailable. No archived record can be confirmed.';hero.setAttribute('role','alert')}});
+}).catch(()=>{const failedCoverageIntro=document.querySelector('.rivalry-page .top p');if(failedCoverageIntro)failedCoverageIntro.textContent='Verified regular-season coverage unavailable.';const root=document.getElementById('verified-rivalry-matrix');if(root)root.textContent='Rivalry history is temporarily unavailable. No records can be verified.';const picker=document.getElementById('rivalry-picker');if(picker){const status=picker.querySelector('#rivalry-picker-status');const go=picker.querySelector('#rivalry-go');if(status){status.textContent='Matchup records are unavailable. Please try again later.';status.setAttribute('role','alert')}if(go)go.disabled=true}const hero=document.querySelector('body[data-rivalry-pair] .rival-hero');if(hero){hero.textContent='Verified rivalry history is temporarily unavailable. No archived record can be confirmed.';hero.setAttribute('role','alert')}});
 
  // Postseason is a separately verified winners-bracket archive, not part of
  // regular-season head-to-head W/L. Legacy two-week rounds are aggregate scores.
