@@ -144,7 +144,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['matchups','expandedRecords','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['matchups','expandedRecords','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
@@ -156,7 +156,33 @@ export function loadLeagueData(key){
   return r.json();
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
-  if(key==='careerCore'){if(data.schema!=='fellas-central-career-v1'||!data.core?.managers)throw Error('Invalid central career projection');return {...data.core,regularSeasonGames:data.regularSeasonGames};}
+  if(key==='archivedAnnualAwards'){
+   // Preserve original research cutoff and legacy schema, but never expose
+   // stale team leaders as current through the shared production loader.
+   return Promise.all([loadLeagueData('statisticalAwards'),loadLeagueData('seasonGuide'),import('./statistical-award-cards.mjs')]).then(([canonical,guide,m])=>{
+    const year=Math.max(...canonical.seasons.map(s=>s.year));
+    const current=canonical.seasons.find(s=>s.year===year), old=data.seasons?.[year];
+    if(!old||old.complete||current.status!=='provisional')return data;
+    const cards=m.awardCards(current), byLabel=new Map(cards.map(c=>[c.label,c]));
+    const aliases={'Scoring Explosion':'Single-Week Explosion','The Basement':'The Basement · regular season'};
+    const awards=old.awards.map(a=>{
+     if(a.status==='experimental'||a.label==='League Champion')return a;
+     if(a.label==='Current Regular-Season Leader'){
+      const rows=guide[year]?.standings;
+      if(!rows?.length||rows.some(r=>r.games!==current.throughWeek))throw Error('Current awards standings cutoff mismatch');
+      const [leader,next]=rows;
+      const record=r=>r.w+'–'+r.l+(r.t?'–'+r.t:'')+' · '+r.pf.toFixed(2)+' PF';
+      return {...a,recipient:leader.name,manager:leader.name,detail:record(leader)+' through Week '+current.throughWeek,status:'in_progress',runnerUp:next?{recipient:next.name,detail:record(next),status:'reconstructed'}:null,cutoff:'Week '+current.throughWeek};
+     }
+     const c=byLabel.get(aliases[a.label]??a.label);
+     if(!c)throw Error('Unmapped current statistical award '+a.label);
+     const {manager,runnerUp,...rest}=a;
+     return {...rest,recipient:c.recipient,detail:c.detail,status:c.status,cutoff:c.cutoff,evidenceHref:'../seasons/historical-awards.html',evidenceLabel:'Explore verified awards',source:'fellas-central-statistical-awards-v1',...(manager!==undefined?{manager:c.recipient.includes(' / ')?null:c.recipient}:{})};
+    });
+    return {...data,methodology:data.methodology+' Original archive retained; current team awards projected from canonical statistical awards through Week '+current.throughWeek+'. Experimental awards retain their original cutoff.',seasons:{...data.seasons,[year]:{...old,awards}}};
+   });
+  }
+ if(key==='careerCore'){if(data.schema!=='fellas-central-career-v1'||!data.core?.managers)throw Error('Invalid central career projection');return {...data.core,regularSeasonGames:data.regularSeasonGames};}
   if(key==='tradeGrades')return import('./trade-grade-release.mjs').then(m=>m.validateTradeGrades(data));
   if(key==='tradePARPreview'&&!Array.isArray(data.records))throw Error('Invalid archived trade PAR preview');
   if(key==='matchups'&&(data.schema!=='fellas-central-matchups-v1'||!Array.isArray(data.games)||new Set(data.games.map(g=>g.id)).size!==data.games.length))throw Error('Invalid central matchups');
