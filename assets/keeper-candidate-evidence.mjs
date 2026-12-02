@@ -19,9 +19,9 @@ export function buildKeeperCandidates(rosters,drafts,acquisitions,selections,tra
   const last=moves.at(-1),same=last?.manager===t.manager;
   let round=null,basis='unresolved',tenure=null;
   if(same&&last.kind==='acquisition'&&!keeper){round=config.firstKeeperRoundForFreeAgentOrWaiverAcquisition;basis='conditional_acquisition_cost'}
-  else if(pick&&(!last&&pick.manager===t.manager||same&&last.kind==='trade'&&keeper&&!moves.some(m=>m.kind==='acquisition'))){
+  else if(pick&&(!last&&pick.manager===t.manager||same&&last.kind==='trade'&&(keeper||config.tradedDraftedPlayerUsesPriorDraftRound===true))){
    round=Math.max(config.minimumKeeperRound,pick.round+config.annualKeeperRoundEscalation);
-   basis=keeper?'conditional_inherited_keeper_cost':'conditional_draft_cost';
+   basis=keeper?'conditional_inherited_keeper_cost':same&&last?.kind==='trade'?'conditional_traded_draft_cost':'conditional_draft_cost';
    if(keeper){tenure=0;for(let y=year;y>=year-1;y--){if(!history.some(r=>r.year===y&&r.manager===t.manager))break;tenure++}}
   }
   rows.push({manager:t.manager,playerId:id,player:p.name,position:p.position,slot,originalDraftRound:pick?.round??null,originalDraftManager:pick?.manager??null,lastArchivedMovement:last??null,conditionalRound:round,costBasis:basis,recordedConsecutiveSelections:tenure,eligibleAtLock:null});
