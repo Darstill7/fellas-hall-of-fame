@@ -1,27 +1,27 @@
 // Check source links and every published extra record before deployment.
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {buildExpandedRecords} from "../assets/expanded-records-engine.mjs";
 const read=file=>JSON.parse(fs.readFileSync(file,"utf8"));
 const data=read("data/expanded_records_verified_v1.json");
-const unified=read("data/unified_record_book_2016_2026.json");
+const unified=read("data/fellas-central-matchups-v1.json");
+const career=read("data/fellas-central-career-v1.json");
 const placements=read("data/fellas_final_placements_2016_2025_verified.json");
 const current=["Stilly","Stew","Tom","Stover","Birch","Tony","Mitch","Kuhl","JMid","Scott"];
 const norm=n=>n==="Thommy"?"Tom":n;
 const canonicalRegular=unified.games.filter(g=>g.stage==="regular"&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)&&g.home!==g.away);
-// This exhibit is a historical research SNAPSHOT, not a weekly projection.
-// Verify its exact declared scope instead of pretending its 44 independently
-// curated record categories were recalculated when canonical Week 10 landed.
-const archivedWeekMatch=String(data.scope||'').match(/2026 Week ([0-9]+)/);
-assert.ok(archivedWeekMatch,'Expanded Record Book must declare an exact 2026 archival cutoff');
-const archivedWeek=Number(archivedWeekMatch[1]);
-const currentWeek=Math.max(...canonicalRegular.filter(g=>g.year===2026).map(g=>g.week));
-assert.ok(Number.isInteger(archivedWeek)&&archivedWeek>=1&&archivedWeek<=currentWeek,'Invalid archived coverage week');
-const regular=canonicalRegular.filter(g=>g.year!==2026||g.week<=archivedWeek);
+// A live projection must match every canonical input, including corrections within a week.
+const regular=canonicalRegular;
+const latest=[...regular].sort((a,b)=>a.year-b.year||a.week-b.week).at(-1);
+assert.ok(latest,'Missing verified regular-season results');
+assert.deepEqual(data,buildExpandedRecords(data,unified,placements,career.asOf),'Expanded records stale or inconsistent; regenerate before deployment');
+assert.ok(data.scope.includes(latest.year+' Week '+latest.week),'Coverage must match latest canonical week');
+const completedYears=new Set(placements.seasons.map(s=>s.year));
 assert.equal(data.version,1);
-assert.equal(data.recoveredRegularGames,regular.length,'Archived research must reconcile against its stated Week '+archivedWeek+' source coverage');
-assert.equal(data.gameContributions,regular.length*2,'Archived game contributions must match stated scope');
+assert.equal(data.recoveredRegularGames,regular.length,'Live projection must reconcile against the current canonical regular-season ledger');
+assert.equal(data.gameContributions,regular.length*2,'Live game contributions must match canonical ledger');
 assert.equal(data.categoryCount,data.categories.length);
-assert.ok(data.categoryCount>=40,"At least 40 documented categories expected");
+assert.equal(data.categoryCount,44,"All 44 documented categories required");
 assert.deepEqual([...data.currentManagers].sort(),[...current].sort());
 assert.ok(data.rules.some(x=>x.includes("not necessarily consecutive NFL weeks")));
 assert.ok(data.rules.some(x=>x.includes("ESPN scoring")));
@@ -41,9 +41,9 @@ for(const category of data.categories){
   assert.ok(allNames.has(row.manager),"Manager identity must appear in recovered games: "+row.manager);
   assert.ok(Number.isFinite(row.value),"Record marks must be finite numbers");
   assert.ok(row.evidence&&typeof row.evidence==="object");
-  if(row.year)assert.ok(row.year>=2016&&row.year<=2026,"Year in archived scope");
+  if(row.year)assert.ok(row.year>=2016&&row.year<=latest.year,"Year in canonical scope");
   if(row.week)assert.ok(row.week>=1&&row.week<=18,"Week in NFL year");
-  if(category.group==="Season")assert.ok(row.year<=2025&&row.evidence.games>=12,"No partial-season record allowed");
+  if(category.group==="Season")assert.ok(completedYears.has(row.year)&&row.evidence.games>=12,"No partial-season record allowed");
  }
 }
 for(const name of current){
@@ -77,4 +77,4 @@ for(const name of current){
  assert.ok(page.includes('data-expanded-records-profile="'+name+'"'),"Manager profile missing sourced signature "+name);
  assert.ok(page.includes("expanded-records.mjs"),"Manager profile missing record renderer "+name);
 }
-console.log("EXPANDED RECORDS VERIFIED (ARCHIVED RESEARCH): "+data.categoryCount+" categories through 2026 Week "+archivedWeek+", "+regular.length+" historic regular-season matchups; canonical approved through Week "+currentWeek+". Separate live categories must be regenerated before claiming newer coverage.");
+console.log('EXPANDED RECORDS VERIFIED (LIVE): '+data.categoryCount+' categories through '+latest.year+' Week '+latest.week+'; '+regular.length+' canonical regular-season matchups. All rankings and signatures reproduce exactly.');
