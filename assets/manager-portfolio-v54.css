@@ -16,3 +16,43 @@ body.premium-franchise .portfolio54-hero .profile-career-snapshot{border-radius:
 
 /* Visible ownership summary is informational, not another competing CTA. */
 body.premium-franchise main>.portfolio54-hero .portfolio54-ownership-caption{font:650 13px/1.5 system-ui,sans-serif;color:#efd092;background:#102735;border:1px solid #536e7d;border-radius:9px;padding:10px 12px;margin:12px 0 4px;overflow-wrap:anywhere}
+
+/* Franchise v6: compact shared hierarchy; no data or topic routing changes. */
+body.franchise-v60 main>.portfolio54-hero{background:#142635!important;border-color:#304350!important;box-shadow:none!important}
+body.franchise-v60 main>.portfolio54-hero .profile-career-snapshot{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.franchise-v60 .profile-career-highlight{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px!important}
+body.franchise-v60 .profile-career-highlights{gap:4px!important}
+body.franchise-v60 .profile-owned-records{margin:8px 0!important;padding:9px 12px!important;border:1px solid #405766!important;border-radius:8px!important;background:#10232e!important;min-height:48px!important}
+body.franchise-v60 .profile-owned-records .profile-owned-record-count{flex:1 1 120px;font-size:12px}
+body.franchise-v60 .portfolio54-ownership-caption[hidden]{display:none!important}
+body.franchise-v60 .manager-home-hub{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.franchise-v60 .manager-home-hub-grid{gap:0!important;border-top:1px solid #304350}
+body.franchise-v60 .manager-home-hub-tile{background:none!important;border:0!important;border-bottom:1px solid #304350!important;border-radius:0!important;box-shadow:none!important;min-height:56px!important;padding:10px 6px!important}
+body.franchise-v60 .manager-home-hub-icon{font-size:19px!important}
+body.franchise-v60 .manager-home-hub-tile:hover{background:#ffffff09!important}
+body.franchise-v60 .manager-home-hub-tile:after{content:'›';color:#e3bd71;margin-left:auto;font-size:20px}
+body.franchise-v60 .manager-home-kicker{display:none}
+body.franchise-v60 .manager-home-trade-research{margin:4px 0 12px!important}
+body.franchise-v60 .hof-manager-switcher{background:none!important;border:0!important;padding:0!important}
+body.franchise-v60 .hof-manager-switcher-step{background:none!important;border:0!important}
+body.franchise-v60 .hof-career-exhibit{background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid #304350!important;border-radius:0!important;padding:16px 0!important}
+body.franchise-v60 .hof-career-kicker{display:none}
+body.franchise-v60 .profile-season-pulse{box-shadow:none!important;border-color:#304350!important;background:#142635!important}
+body.franchise-v60 .portfolio54-shortcuts a{background:none!important;border:0!important;border-bottom:1px solid #304350!important;border-radius:0!important}
+@media(max-width:650px){
+ body.franchise-v60 .manager-home-hub-grid{grid-template-columns:1fr!important}
+ body.franchise-v60 main>.portfolio54-hero{padding:14px!important}
+ body.franchise-v60 .profile-owned-records .profile-owned-record-count{flex-basis:100%}
+ body.franchise-v60 .manager-home-hub-note{font-size:12px!important}
+ body.franchise-v60 .portfolio54-avatar{float:left;margin:5px 10px 0 0}
+ body.franchise-v60 main>.portfolio54-hero h1{font-size:clamp(32px,9vw,46px)!important}
+}
+
+/* Release profile contract: outrank older premium landing tile rules. */
+@media(max-width:650px){
+ body.premium-franchise.franchise-v60.profile-landing .manager-home-hub-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ body.premium-franchise.franchise-v60.profile-landing .manager-home-hub-grid>.manager-home-hub-tile,
+ body.premium-franchise.franchise-v60.profile-landing .manager-home-hub-grid>.manager-home-hub-tile:nth-child(-n+2){grid-column:1!important;min-height:64px!important;padding:10px 6px!important;align-items:center!important;flex-direction:row!important;background:none!important;border:0!important;border-bottom:1px solid #304350!important;border-radius:0!important;box-shadow:none!important}
+}
+body.franchise-v60.profile-landing main>.manager-home-base{display:block!important}
+body.franchise-v60.profile-landing .manager-home-more[open]>#profile-features{display:block!important}

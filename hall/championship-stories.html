@@ -244,4 +244,4 @@ const storyParagraphs=text=>{
  window.addEventListener('popstate',()=>{const q=Number(new URLSearchParams(location.search).get('year'));active=years.includes(q)?q:2025;draw()});
 }catch(error){console.error(error);$('championship-feature').innerHTML='<div class="notice error" role="alert">The verified championship archive cannot be loaded. No unverified season story will be shown.</div>'}
 })();
-</script></body></html>
+</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>

@@ -97,7 +97,7 @@ if(!tabsSource.includes("profile-career-highlights")||
 for(const required of [
  "profile-snapshot-receipts","profile-snapshot-condensed",
  "evidence.append(summary,originalStats)","if(source)evidence.append(source)",
- "if(records)evidence.append(records)"
+ "if(records)profileSnapshot.append(records)"
 ]){
  if(!tabsSource.includes(required)&&!profileStyles.includes(required))
   throw Error('Manager profile source-preserving cleanup is missing: '+required);
@@ -148,7 +148,7 @@ if(!featureMenu.includes("import {findOwnedRecords,recordCategoryLabels} from '.
  throw Error('Every manager must expose a source-backed record ownership preview and honest zero state');
 
 const recordBook=fs.readFileSync('managers/record-books.html','utf8');
-if(!featureMenu.includes("heading.textContent='Records you own'")||!featureMenu.includes("link.href='../record-books.html?manager='+encodeURIComponent(normalized)+'#owned-records'"))
+if(!featureMenu.includes("heading.textContent='Records held'")||!featureMenu.includes("link.href='../record-books.html?manager='+encodeURIComponent(normalized)+'#owned-records'"))
  throw Error('Manager feature menu lost its personal record book deep link');
 if(!featureMenu.includes("items:[0,1,10]"))
  throw Error('Record books are no longer in the Career & Results feature group');
@@ -335,8 +335,12 @@ for(const item of bracketReceipts.seasons){
  const owner=item.toiletBowl.manager;
  const resume=buildPlayoffResume(playoffEspn,playoffSleeper,owner,bracketReceipts);
  const season=resume.timeline.find(r=>r.year===item.year);
- if(season?.finalPlace!==10||!season.finish.includes('Shitter of the Year'))
-  throw Error('Manager postseason résumé fails to record Shitter of the Year '+item.year+' '+owner);
+ if(season?.finalPlace!==10||!season.isLastPlace)throw Error('Manager résumé lost official final place '+item.year+' '+owner);
+ const awardOwner=item.shitterBowl.manager;
+ const award=buildPlayoffResume(playoffEspn,playoffSleeper,awardOwner,bracketReceipts).timeline.find(r=>r.year===item.year);
+ if(!award?.isShitter||!award.finish.includes('Shitter of the Year')||award.finalPlace!==item.finalPlacements.find(x=>x.manager===awardOwner)?.place)
+  throw Error('Manager résumé lost cumulative award or official rank '+item.year+' '+awardOwner);
+ if(season.isShitter!==(owner===awardOwner))throw Error('Official final place incorrectly treated as punishment '+item.year);
  if(resume.appearances!==expectedPlayoffs[owner][0])
   throw Error('Toilet Bowl result must not change positive playoff qualification counts');
  if(item.year===2022){
@@ -364,7 +368,7 @@ for(const yearData of bracketReceipts.seasons){
  if(uniqueManagers.size!==finished.length||uniquePlaces.size!==finished.length)
   throw Error('Season placement manager duplicated or ranks repeated in '+year);
  if(finished.find(x=>x.place===10)?.manager!==yearData.toiletBowl.manager)
-  throw Error('Final 10th-place manager must be Shitter of the Year in '+year);
+  throw Error('Final 10th-place manager must match official Toilet Bowl loser in '+year);
  if(finished.find(x=>x.place===1)?.manager!==yearData.championship.winner)
   throw Error('Final first-place manager must be season champion '+year);
  if(finished.some(x=>x.scoreVerified!==true))

@@ -21,18 +21,19 @@ export function buildPlayoffResume(espn,sleeper,name,placementArchive=null,allEr
   const archiveEntry=archiveSeason?.finalPlacements?.find(p=>p.manager===manager);
   const played=allEra?Boolean(official):placementArchive?Boolean(archiveEntry):true;
   const fieldSize=officialSeason?.teams??archiveSeason?.teams??(s.year>=2020?10:null);
-  const isShitter=played&&Number.isInteger(finalPlace)&&Number.isInteger(fieldSize)&&finalPlace===fieldSize;
+  const isLastPlace=played&&Number.isInteger(finalPlace)&&Number.isInteger(fieldSize)&&finalPlace===fieldSize;
+  const isShitter=played&&(s.year<=2019?isLastPlace:archiveSeason?.shitterBowl?.manager===manager);
   const champion=s.champion===manager;
   const bye=qualified&&Array.isArray(s.byes)&&s.byes.includes(manager);
   const status=!played?'absent':champion?'champion':finalPlace===2?'finalist':
    isShitter?'shitter':qualified?'playoffs':'regular';
   const finish=!played?'Not in league':
    champion?'Champion':finalPlace===2?'Runner-up':
-   isShitter?'Shitter of the Year':
+   isShitter?'Shitter of the Year · '+finalPlace+suffix(finalPlace)+' of '+fieldSize:
    finalPlace?finalPlace+suffix(finalPlace)+' of '+(officialSeason?.teams||10):
    !qualified?'Did not qualify':'Qualified';
   return {year:s.year,qualified,finalist,champion,finish,finalPlace,
-   status,isShitter,provider:s.year<=2019?'ESPN':'Sleeper',bye};
+   status,isShitter,isLastPlace,provider:s.year<=2019?'ESPN':'Sleeper',bye};
  });
  const allEraRow=allEra?.managers?.find(m=>m.manager===manager);
  const allEraSummary=allEraRow?{
@@ -122,21 +123,20 @@ export async function mountManagerPlayoffResume(){
    words.append(node('strong','profile-finish-name',season.finish));
    if(season.bye)words.append(node('small','profile-finish-subtitle','First-round bye'));
    else if(season.status==='playoffs')words.append(node('small','profile-finish-subtitle','Championship bracket qualifier'));
-   else if(season.isShitter&&season.provider==='ESPN')
-    words.append(node('small','profile-finish-subtitle','ESPN final standing / legacy format'));
+   else if(season.isShitter)words.append(node('small','profile-finish-subtitle',season.provider==='ESPN'?'ESPN final standing / legacy format':'Lowest cumulative consolation score · separate from official final place'));
    label.append(words);
    item.append(node('strong','profile-finish-year',String(season.year)),label);
    list.append(item);
   }
   const note=node('p','profile-playoff-note',
-   'All displayed seasons come from verified ESPN and Sleeper final positions. The Shitter of the Year label identifies the lowest final finisher; ESPN and Sleeper used different consolation formats. Missing participation years are hidden. Consolation teams are not playoff qualifiers.');
+   'All displayed seasons come from verified ESPN and Sleeper final positions. Shitter of the Year follows the verified ESPN legacy consolation outcome or the Sleeper cumulative losers-bracket award. Official finishing positions remain separate. Missing participation years are hidden. Consolation teams are not playoff qualifiers.');
   history.append(summary,legend);
   if(resume.allEraSummary){
    const era=resume.allEraSummary;
    history.append(node('p','profile-playoff-note profile-playoff-allera',
     '2016–2025 final places: '+era.seasons+' seasons · '+era.finishScore.toFixed(2)+
     '/100 field-adjusted finish score · '+era.topThree+' top-three finishes · '+
-    era.lastPlace+' Shitter of the Year finishes 💩. 2016 had eight teams.'));
+    era.lastPlace+' official last-place finishes · '+resume.timeline.filter(y=>y.isShitter).length+' Shitter of the Year awards 💩. 2016 had eight teams.'));
   }
   if(resume.finalPlaceSummary){
    const f=resume.finalPlaceSummary;

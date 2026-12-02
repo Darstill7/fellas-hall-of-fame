@@ -1,0 +1,33 @@
+/* Editorial experience v6 — retain each publication's identity and archival text. */
+.editorial-v60{--reading-width:730px}
+.editorial-v60 :is(h1,h2,h3)[id]{scroll-margin-top:20px}
+.editorial-v60 :is(a,button,summary):focus-visible{outline:3px solid #f1cf7c;outline-offset:3px}
+.editorial-v60 .edition-contents{max-width:var(--reading-width);margin:16px auto;border-block:1px solid var(--line,#424248);padding:0;background:none}
+.editorial-v60 .edition-contents>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:750 14px/1.4 system-ui;padding:8px 4px;list-style:none}
+.editorial-v60 .edition-contents>summary::-webkit-details-marker{display:none}
+.editorial-v60 .edition-contents>summary:after{content:'+';font-size:22px}
+.editorial-v60 .edition-contents[open]>summary:after{content:'−'}
+.editorial-v60 .edition-contents>nav{margin:0 auto 10px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;overflow:visible}
+.editorial-v60 .edition-contents>nav a{white-space:normal;min-height:44px;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:8px 4px;border:0;border-bottom:1px solid var(--line,#424248);border-radius:0;background:none;font:700 13px/1.4 system-ui}
+.editorial-v60 .edition-contents>nav a:after{content:'›';margin-left:auto;padding-left:8px}
+.editorial-v60 .publication-next{max-width:var(--reading-width);margin:22px auto;padding:12px 0;border-top:1px solid var(--line,#424248);display:flex;flex-wrap:wrap;gap:8px 20px;font:650 14px/1.5 system-ui}
+.editorial-v60 .publication-next a{min-height:44px;display:inline-flex;align-items:center}
+.hangover-v60 article .game,.hangover-v60 main>.game{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:16px 0;margin:14px 0}
+.hangover-v60 article .roast,.hangover-v60 main>.game .roast{background:none;padding:0 0 0 12px;border-radius:0;line-height:1.7}
+.hangover-v60.archive-v60 main h2{margin:8px 0;font-size:28px}
+.hangover-v60.archive-v60 .game:first-of-type{border-top:3px solid var(--amber)}
+.shitter-v60.archive-v60 .older{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:14px 0}
+@media(max-width:700px){
+ .editorial-v60 .edition-contents{margin-inline:16px}
+ .hangover-v60 .edition-contents{margin-inline:0}
+ .shitter-v60.archive-v60 .intro{padding:24px 0 18px}
+ .shitter-v60.archive-v60 .intro h1{font-size:40px;margin:8px 0 10px}
+ .shitter-v60.archive-v60 .story-info{padding:16px}
+ .shitter-v60.archive-v60 .art{min-height:0}
+ .hangover-v60.archive-v60 main>h1{font-size:34px;margin:8px 0 16px}
+ .hangover-v60 main .hero h1{font-size:clamp(35px,10vw,48px)}
+ .hangover-v60 main .hero{padding:14px 0;border-inline:0;border-bottom:0;background:none}
+ .shitter-v60:not(.archive-v60) .story{font-size:16px;line-height:1.7}
+ .shitter-v60:not(.archive-v60) .publication-next{margin-inline:20px}
+}
+@media(prefers-reduced-motion:reduce){html:has(body.editorial-v60){scroll-behavior:auto}}

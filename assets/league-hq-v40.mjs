@@ -31,7 +31,7 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.te
 export function renderHQBriefing(d,personal){
  const host=document.getElementById('hq40-briefing');if(!host)return;
  host.replaceChildren();
- const date=new Date(),calendar=hqCalendar(date);const title=document.querySelector('#hq40-now-title');if(title){const note=el('p',calendar.theme+' · Verified through Week '+d.week,'hq40-calendar-note');host.append(note)}
+ const date=new Date(),calendar=hqCalendar(date);const title=document.querySelector('#hq40-now-title');if(title&&!document.body.classList.contains('hq-v60')){const note=el('p',calendar.theme+' · Verified through Week '+d.week,'hq40-calendar-note');host.append(note)}
  for(const item of buildHQBriefing(d,personal,date)){
   const a=el('a',null,'hq40-briefing-item');a.href=item.href;a.dataset.briefingId=item.id;
   const copy=el('div');copy.append(el('small',item.kicker),el('strong',item.title),el('p',item.detail));a.append(copy,el('span','›','hq40-arrow'));host.append(a);
