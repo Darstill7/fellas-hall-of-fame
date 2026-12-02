@@ -505,7 +505,16 @@ try{
            if(await ranked.locator('li').count()!==expectedPlaces)
             findings.push(engine+' '+width+' '+key+' expected '+expectedPlaces+' verified final positions');
           }
-          const detail=proof.locator('details.placement-more:not(.placement-final-ranks)');
+          const detail=proof.locator('details.placement-more').filter({has:page.locator('summary',{hasText:'View verified placement games'})});
+          const cumulative=proof.locator('details.placement-more').filter({has:page.locator('summary',{hasText:'View cumulative Shitter Bowl standings'})});
+          const awardReceipt=placementReceipts.seasons.find(s=>s.year===year)?.shitterBowl;
+          if(!awardReceipt||await cumulative.count()!==1)findings.push(engine+' '+width+' '+key+' cumulative Shitter Bowl detail missing');
+          else{
+           await cumulative.locator('summary').click();
+           const rows=await cumulative.locator('li').allInnerTexts();
+           if(rows.length!==4||awardReceipt.standings.some((r,i)=>!rows[i]?.includes(r.manager)||!rows[i]?.includes(r.total.toFixed(2))))
+            findings.push(engine+' '+width+' '+key+' cumulative punishment standings differ from verified receipts');
+          }
           if(await detail.count()!==1)findings.push(engine+' '+width+' '+key+' placement detail missing');
           else{
            await detail.locator('summary').click();
