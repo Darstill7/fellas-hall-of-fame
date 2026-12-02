@@ -1,7 +1,7 @@
 import {loadLeagueData} from './league-data.mjs';
 // Verified Sleeper postseason placements, sourced from user screenshots and source match receipts.
 // Championship results and Toilet Bowl outcomes are different competitions.
-// "Shitter of the Year" = last-place loser of the King (Last Place) / Toilet Bowl final.
+// Shitter of the Year uses cumulative losers-bracket points; official placements remain separate.
 const make=(type,text,className)=>{
  const el=document.createElement(type);
  if(text!==undefined&&text!==null)el.textContent=text;
@@ -25,14 +25,14 @@ function renderSeason(root,s){
  }
  const toilet=make('article',null,'placement-card placement-toilet');
  toilet.append(make('small','💩 Shitter of the Year'));
- if(s.toiletBowl){
-  toilet.append(make('strong',s.toiletBowl.manager),make('span',s.toiletBowl.manager+' '+fmt(s.toiletBowl.points)+' – '+fmt(s.toiletBowl.opponentPoints)+' '+s.toiletBowl.opponent));
-  toilet.append(make('small','Week '+s.toiletBowl.week+' · Lower scorer in the final Toilet Bowl'));
- }else{
-  toilet.append(make('strong','Not yet verified'),make('span','The final Toilet Bowl screenshot for '+s.year+' has not been supplied.'));
- }
+ if(s.shitterBowl){
+  const b=s.shitterBowl;
+  toilet.append(make('strong',b.manager),make('span',fmt(b.points)+' cumulative points'),make('small','Weeks '+b.weeks.join('–')+' · Lowest cumulative score'));
+ }else{toilet.append(make('strong','Not yet verified'));}
  main.append(toilet);
  root.append(main);
+ if(s.shitterBowl){const b=s.shitterBowl,details=make('details',null,'placement-more'),list=make('ol',null,'placement-list');details.append(make('summary','View cumulative Shitter Bowl standings'));for(const r of b.standings){const li=make('li');li.append(make('strong','#'+r.rank+' '+r.manager),make('span',r.weeklyScores.map(fmt).join(' + ')+' = '+fmt(r.total)));list.append(li);}details.append(list);root.append(details);}
+ if(s.toiletBowl)root.append(make('p','Official Sleeper Toilet Bowl: '+s.toiletBowl.manager+' lost to '+s.toiletBowl.opponent+' '+fmt(s.toiletBowl.points)+'–'+fmt(s.toiletBowl.opponentPoints)+'. This is separate from the cumulative award.','placement-note'));
  const others=s.placementGames.filter(x=>x.label!=='Championship'&&x.label!=='King (Last Place)');
  if(others.length){
   const details=make('details',null,'placement-more');
@@ -61,23 +61,23 @@ function renderSeason(root,s){
   if(!s.placementsComplete)ranks.append(make('p','Some finishing positions remain unverified because those placement games were not shown in the supplied screenshots.','placement-note'));
   root.append(ranks);
  }
- root.append(make('p','These are final postseason placements, not regular-season standings. The 8th-place game does not decide Shitter of the Year. The 2026 season is still underway.','placement-note'));
+ root.append(make('p','These are final postseason placements, not regular-season standings. Shitter Bowl standings use both consolation rounds across all four entrants. The 2026 season is still underway.','placement-note'));
 }
 function renderHistory(root,data){
  const heading=make('h2','Hall of Shame · Shitter of the Year');
- const intro=make('p','The manager who finishes last in the losers bracket by losing the final Toilet Bowl. These results are not counted as positive league records.','placement-intro');
+ const intro=make('p','The lowest cumulative scorer across both scheduled losers-bracket rounds. These results are not counted as positive league records.','placement-intro');
  root.append(heading,intro);
  const list=make('div',null,'placement-shame-list');
  for(const s of [...data.seasons].sort((a,b)=>b.year-a.year)){
   const link=make('a',null,'placement-shame-row');
   link.href='../seasons/'+s.year+'.html#verified-placements';
   const left=make('span',String(s.year),'placement-year');
-  const center=make('strong',s.toiletBowl?.manager||'Not yet verified');
-  const right=make('span',s.toiletBowl?fmt(s.toiletBowl.points)+' vs '+fmt(s.toiletBowl.opponentPoints)+' ('+s.toiletBowl.opponent+')':'Final screenshot needed','placement-score');
+  const center=make('strong',s.shitterBowl?.manager||'Not yet verified');
+  const right=make('span',s.shitterBowl?fmt(s.shitterBowl.points)+' cumulative points':'Scores unavailable','placement-score');
   link.append(left,center,right);list.append(link);
  }
  root.append(list);
- root.append(make('p','All six seasons, 2020–2025, are verified from the labeled final Toilet Bowl screenshots. Six different managers have finished last; no repeat winner so far.','placement-note'));
+ root.append(make('p','Six completed Sleeper seasons; Stover holds two cumulative Shitter Bowl awards. Official Sleeper final placements are separate.','placement-note'));
 }
 function addCSS(){
  if(document.getElementById('fellas-placement-style'))return;

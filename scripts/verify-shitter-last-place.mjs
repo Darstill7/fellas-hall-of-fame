@@ -1,6 +1,4 @@
-// Every completed-season Shitter recipient is the LAST losers-bracket
-// finisher, not the lowest point total across all final consolation matches.
-// Verify independent ESPN, Sleeper and all-era placement source agreement.
+// Preserve legacy ESPN receipts; verify cumulative Sleeper Shitter Bowl separately from placements.
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const fail=[];
@@ -11,7 +9,7 @@ const sleeper=read('data/sleeper_postseason_placement_receipts_2020_2025.json');
 const final=read('data/fellas_final_placements_2016_2025_verified.json');
 const endings=read('data/manager_verified_season_endings_v1.json');
 const expected={2016:'Schermerhorn',2017:'Birch',2018:'Stilly',2019:'Evans',
- 2020:'Tony',2021:'Stilly',2022:'Birch',2023:'Stew',2024:'Kuhl',2025:'Stover'};
+ 2020:'Stew',2021:'Koble',2022:'Birch',2023:'Stover',2024:'Scott',2025:'Stover'};
 const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<0.011;
 check(awards.userConfirmedDefinition.includes('last in the losers bracket'),
  'Award definition must use the clarified losers-bracket last-place rule');
@@ -20,7 +18,7 @@ check(final.seasons.length===10&&sleeper.seasons.length===6,'Completed season co
 for(const [yearText,winner] of Object.entries(expected)){
  const year=Number(yearText);
  const finish=final.seasons.find(s=>s.year===year);
- check(finish?.lastPlace===winner&&finish?.finishes?.at(-1)?.manager===winner,
+ if(year<=2019)check(finish?.lastPlace===winner&&finish?.finishes?.at(-1)?.manager===winner,
   year+' all-era last place differs from verified recipient');
  if(year<=2019){
   const season=espn.seasons.find(s=>s.year===year);
@@ -45,20 +43,25 @@ for(const [yearText,winner] of Object.entries(expected)){
  }else{
   const season=sleeper.seasons.find(s=>s.year===year);
   const last=season?.finalPlacements?.find(p=>p.place===10);
-  check(last?.manager===winner&&season?.toiletBowl?.manager===winner&&
-    season?.toiletBowl?.points<season?.toiletBowl?.opponentPoints,
-    year+' Sleeper final Toilet Bowl recipient differs from last-place placement');
+  check(last?.manager===season?.toiletBowl?.manager&&finish?.lastPlace===last?.manager,year+' official placement mismatch');
+  const b=season.shitterBowl, ledger=read('data/season_weekly_matchups_2016_2026_v1.json').bySeason[year];
+  check(b.manager===winner&&b.standings.length===4&&b.standings[0].manager===winner,year+' cumulative winner mismatch');
+  check(JSON.stringify(b.weeks)===JSON.stringify(year<=2021?[14,15]:[15,16]),year+' wrong consolation weeks');
+  check(JSON.stringify(b.standings.map(r=>r.manager).sort())===JSON.stringify(season.finalPlacements.filter(r=>r.place>=7).map(r=>r.manager).sort()),year+' wrong entrants');
+  for(const [i,r] of b.standings.entries()){
+   const scores=b.weeks.map(w=>{const g=ledger.games.filter(g=>g.week===w&&(g.home===r.manager||g.away===r.manager));return g.length===1?(g[0].home===r.manager?g[0].homeScore:g[0].awayScore):NaN});
+   check(r.rank===i+1&&scores.every((x,j)=>near(x,r.weeklyScores[j]))&&near(r.total,scores.reduce((a,b)=>a+b,0))&&(i===0||r.total>=b.standings[i-1].total),year+' score/rank mismatch '+r.manager);
+  }
+  check(near(b.points,b.standings[0].total),year+' award score mismatch');
  }
  const actual=Object.entries(endings.managers).flatMap(([manager,rows])=>
   rows.filter(r=>r.year===year&&r.awards?.includes('Shitter of the Year')).map(()=>manager));
  const expectedVisible=Object.hasOwn(endings.managers,winner)?[winner]:[];
  check(JSON.stringify(actual)===JSON.stringify(expectedVisible),
   year+' active-manager award badges mismatch '+JSON.stringify(actual));
- if(year>=2020){
+ if(year>=2020&&Object.hasOwn(endings.managers,winner)){
   const row=endings.managers[winner]?.find(r=>r.year===year);
-  check(row?.ending==='10th place (last)'&&row?.finalRank===10&&
-    row?.awardNote?.includes('last-place finish'),
-    year+' active-manager season history does not show verified last-place ending');
+  check(row?.awardNote?.includes('Lowest cumulative'),year+' profile cumulative award note missing');
  }
 }
 check(Object.values(endings.managers).flat().every(x=>x.year!==2026||!x.awards?.includes('Shitter of the Year')),
@@ -75,8 +78,8 @@ for(const path of ['seasons/historical-awards.html','analytics/awards-show.html'
 }
 for(const path of ['seasons/historical-awards.html','analytics/awards-show.html']){
  const html=fs.readFileSync(path,'utf8');
- check(html.includes("loadLeagueData('placementReceipts')")&&hub.includes("placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json'")&&html.includes('toiletBowl'),
+ check(html.includes("loadLeagueData('placementReceipts')")&&hub.includes("placementReceipts:'sleeper_postseason_placement_receipts_2020_2025.json'")&&html.includes('shitterBowl'),
   path+' missing full Sleeper last-place history');
 }
 if(fail.length){console.error('Shitter last-place verification FAILED:\n'+fail.join('\n'));process.exit(1)}
-console.log('PASS: 10 last-place Shitter recipients (2016–2025); ESPN matchup losers, Sleeper Toilet Bowls, official finishing records, profile badges and award displays agree.');
+console.log('PASS: legacy ESPN awards and six cumulative Sleeper Shitter Bowl standings; official placements preserved.');
