@@ -41,7 +41,7 @@
     {
       "year": 2026,
       "throughWeek": 13,
-      "count": 205,
+      "count": 211,
       "scope": "Archived additions and successful waivers; Week 13 in progress, observed December 2; not full transaction or drop history"
     }
   ],
@@ -37955,6 +37955,144 @@
             "name": "Makai Lemon",
             "position": "WR",
             "team": "PHI"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Stover",
+      "roster": "8",
+      "bid": 13,
+      "receipt": {
+        "id": "1425864555912790016",
+        "date": "2026-11-11",
+        "week": 9,
+        "type": "waiver",
+        "teamIds": [
+          "8"
+        ],
+        "players": [
+          {
+            "id": "5947",
+            "name": "Jakobi Meyers",
+            "position": "WR",
+            "team": "JAX"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Stover",
+      "roster": "8",
+      "bid": 11,
+      "receipt": {
+        "id": "1425864479043751936",
+        "date": "2026-11-11",
+        "week": 9,
+        "type": "waiver",
+        "teamIds": [
+          "8"
+        ],
+        "players": [
+          {
+            "id": "LAR",
+            "name": "Los Angeles Rams",
+            "position": "DEF",
+            "team": "LAR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Mitch",
+      "roster": "6",
+      "bid": 0,
+      "receipt": {
+        "id": "1425732596922343424",
+        "date": "2026-11-11",
+        "week": 9,
+        "type": "waiver",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "4663",
+            "name": "Austin Ekeler",
+            "position": "RB",
+            "team": "WAS"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Stover",
+      "roster": "8",
+      "bid": 5,
+      "receipt": {
+        "id": "1433688721143664640",
+        "date": "2026-12-02",
+        "week": 12,
+        "type": "waiver",
+        "teamIds": [
+          "8"
+        ],
+        "players": [
+          {
+            "id": "BUF",
+            "name": "Buffalo Bills",
+            "position": "DEF",
+            "team": "BUF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "JMid",
+      "roster": "2",
+      "bid": 2,
+      "receipt": {
+        "id": "1433483615546667008",
+        "date": "2026-12-02",
+        "week": 12,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "13285",
+            "name": "Malachi Fields",
+            "position": "WR",
+            "team": "NYG"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Mitch",
+      "roster": "6",
+      "bid": 3,
+      "receipt": {
+        "id": "1433338892471267328",
+        "date": "2026-12-02",
+        "week": 12,
+        "type": "waiver",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "SF",
+            "name": "San Francisco 49ers",
+            "position": "DEF",
+            "team": "SF"
           }
         ]
       }
