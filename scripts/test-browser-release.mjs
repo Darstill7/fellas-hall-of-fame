@@ -531,7 +531,7 @@ try{
       const season=finishData.seasons.find(x=>x.year===year);
       const rank=season?.finishes.find(f=>f.manager===manager)?.rank;
       const expectedStatus=rank===1?'champion':rank===2?'finalist':
-        rank===season?.teams?'shitter':(await item.getAttribute('class')).includes('profile-playoff-qualified')?'playoffs':'regular';
+        expectedPunishments.some(a=>Number(a.year)===year&&a.manager===manager)?'shitter':(await item.getAttribute('class')).includes('profile-playoff-qualified')?'playoffs':'regular';
       if(!(await item.getAttribute('class')).includes('profile-finish-'+expectedStatus))
        errors.push(width+' '+route+' finish achievement styling mismatch for '+year);
       if(expectedStatus==='champion'&&!label.includes('🏆')||expectedStatus==='shitter'&&(!label.includes('💩')||!label.includes('Shitter of the Year')))
