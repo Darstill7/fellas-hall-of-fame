@@ -6,6 +6,15 @@ export function classifySide(r,review){
 }
 export function validateTradeGrades(d){
  if(d?.schema!=='fellas-central-trade-grades-v1'||d.status!=='QUALIFIED_MODEL_GRADES'||!Array.isArray(d.rows)||!Array.isArray(d.bangers)||new Set(d.rows.map(r=>r.id+':'+r.manager)).size!==d.rows.length||new Set(d.bangers.map(b=>b.id)).size!==d.bangers.length||d.rows.some(r=>r.classification!==classifySide(r,d.review.rows.find(v=>v.id===r.id&&v.manager===r.manager))||r.officialGrade!==null))throw Error('Invalid qualified trade grades');
+ const key=r=>r.id+':'+r.manager;
+ const reviews=d.review?.rows;
+ if(!Array.isArray(reviews)||new Set(reviews.map(key)).size!==reviews.length)throw Error('Duplicate or missing trade review records');
+ const bySide=new Map(d.rows.map(r=>[key(r),r]));
+ const byReview=new Map(reviews.map(r=>[key(r),r]));
+ if(reviews.some(r=>!bySide.get(key(r))?.candidate)||d.rows.some(r=>r.candidate&&!byReview.has(key(r))))throw Error('Trade review coverage mismatch');
+ const candidates=d.rows.filter(r=>r.candidate);
+ if(d.summary?.sides!==d.rows.length||d.summary.candidates!==candidates.length||d.summary.withheld!==d.rows.length-candidates.length||d.summary.official!==0)throw Error('Trade release summary mismatch');
+ if(d.rows.some(r=>!Number.isFinite(r.keeperBonus)||r.keeperBonus<0||!Array.isArray(r.blockers)))throw Error('Invalid keeper bonus or blocker metadata');
  return d;
 }
 export function joinTradeGrades(receipts,grades,canonicalManager){
