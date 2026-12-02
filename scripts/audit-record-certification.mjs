@@ -61,7 +61,9 @@ assert.equal(incumbentRankCoverage.length,63);
 // This establishes reproducibility, not corrected-stage or current-week certification.
 const cutoff=Number(String(expanded.scope).match(/2026 Week (\d+)/)?.[1]);
 assert(Number.isInteger(cutoff)&&cutoff<=week);
-const archivedGames=ledger.games.filter(g=>g.stage==='regular'&&(g.year!==2026||g.week<=cutoff));
+const canonicalLedger=JSON.parse(fs.readFileSync('data/fellas-central-matchups-v1.json','utf8'));
+const archivedGames=canonicalLedger.games.filter(g=>g.stage==='regular'&&(g.year!==2026||g.week<=cutoff));
+const legacyArchivedGames=ledger.games.filter(g=>g.stage==='regular'&&(g.year!==2026||g.week<=cutoff));
 assert.equal(archivedGames.length,expanded.recoveredRegularGames);
 const canonicalName=n=>n==='Tom'?'Thommy':n;
 const cent=n=>{assert(Number.isFinite(n));return Math.round(n*100);};
@@ -86,7 +88,7 @@ const rebuiltSingleGame=Object.entries(singleGameDefinitions).map(([id,[eligible
   if(best.rank===r.rank)best.marks.push(r);
  }
  assert(Object.values(personalBests).every(b=>b.marks.length&&b.rank>=1&&b.rank<=ranked.length));
- return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,personalBests,status:'archived-scope-reconstructed-not-recertified',stageBasis:'legacy regular-labeled ledger with eight known postseason mislabels'};
+ return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,personalBests,status:'archived-scope-reconstructed-not-recertified',stageBasis:'corrected central regular-season ledger'};
 });
 assert.equal(rebuiltSingleGame.length,9);
 const careerGroups=new Map();
@@ -122,7 +124,7 @@ const rebuiltCareer=Object.entries(careerDefinitions).map(([id,value])=>{
  let prev=null,rank=0;
  const ranked=full.map((r,i)=>{if(r.value!==prev){rank=i+1;prev=r.value;}return {...r,rank};});
  for(const l of cat.leaders)assert(ranked.some(r=>r.manager===canonicalName(l.manager)&&r.value===l.value&&r.rank===l.rank),id+' archive mark mismatch');
- return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,status:'archived-scope-reconstructed-not-recertified',stageBasis:'legacy regular-labeled ledger with eight known postseason mislabels'};
+ return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,status:'archived-scope-reconstructed-not-recertified',stageBasis:'corrected central regular-season ledger'};
 });
 assert.equal(rebuiltCareer.length,16);
 // Reproduce the incumbent consecutive documented appearance rule exactly.
@@ -157,7 +159,7 @@ const rebuiltStreaks=Object.entries(streakDefinitions).map(([id,eligible])=>{
   assert(r&&r.value===l.value&&r.rank===l.rank&&r.games===l.evidence.games,id+' archive mark mismatch');
   assert(r.runs[0]?.at(-1)?.year===l.evidence.endingYear&&r.runs[0]?.at(-1)?.week===l.evidence.endingWeek,id+' archive endpoint mismatch');
  }
- return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,status:'archived-scope-reconstructed-not-recertified',stageBasis:'legacy regular-labeled ledger with eight known postseason mislabels',continuity:'consecutive documented regular-season appearances, not necessarily consecutive NFL weeks'};
+ return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,status:'archived-scope-reconstructed-not-recertified',stageBasis:'corrected central regular-season ledger',continuity:'consecutive documented regular-season appearances, not necessarily consecutive NFL weeks'};
 });
 assert.equal(rebuiltStreaks.length,3);
 // Completed season archive reconstruction preserves its original win-rate rule.
@@ -195,7 +197,7 @@ const rebuiltSeasons=Object.entries(seasonDefinitions).map(([id,value])=>{
  const personalBests=Object.create(null);
  for(const r of ranked){const b=personalBests[r.manager]??={rank:r.rank,value:r.value,marks:[]};if(b.rank===r.rank)b.marks.push(r);}
  const alternate=id==='season-win-rate'?rankSeasonRows(ranked.map(r=>({...r,value:round2(100*(r.evidence.wins+r.evidence.ties/2)/r.evidence.games)}))):null;
- return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,personalBests,alternateTieInclusiveRanks:alternate,status:'archived-scope-reconstructed-not-recertified',stageBasis:'legacy regular-labeled ledger with eight known postseason mislabels',ratePolicy:id==='season-win-rate'?'archived wins / games; alternate tie-half methodology awaiting review':null,pointsBasis:'summed matchup scores, not official season PF'};
+ return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,personalBests,alternateTieInclusiveRanks:alternate,status:'archived-scope-reconstructed-not-recertified',stageBasis:'corrected central regular-season ledger',ratePolicy:id==='season-win-rate'?'archived wins / games; alternate tie-half methodology awaiting review':null,pointsBasis:'summed matchup scores, not official season PF'};
 });
 assert.equal(rebuiltSeasons.length,6);
 const mitchInterruption=ledger.games.find(g=>g.year===2025&&g.week===16&&g.stage!=='regular'&&((g.home==='Mitch'&&g.homeScore<g.awayScore)||(g.away==='Mitch'&&g.awayScore<g.homeScore)));
@@ -237,7 +239,7 @@ const rebuiltRivalries=Object.entries(rivalryDefinitions).map(([id,value])=>{
  for(const l of cat.leaders)assert(ranked.some(r=>r.manager===canonicalName(l.manager)&&r.opponent===canonicalName(l.evidence.opponent)&&r.value===l.value&&r.rank===l.rank&&r.evidence.meetings===l.evidence.meetings&&r.evidence.wins===l.evidence.wins&&r.evidence.losses===l.evidence.losses),id+' archive mark mismatch');
  const personalBests=Object.create(null);
  for(const r of ranked){const b=personalBests[r.manager]??={rank:r.rank,value:r.value,marks:[]};if(b.rank===r.rank)b.marks.push(r);}
- return {id,cutoff,population:ranked.length,minimumMeetings:minimum,archivedEntriesMatched:cat.leaders.length,ranked,personalBests,status:'archived-scope-reconstructed-not-recertified',stageBasis:'legacy regular-labeled ledger with eight known postseason mislabels',ratePolicy:id==='rival-percentage'?'archived wins / meetings; tie-half treatment not certified':null};
+ return {id,cutoff,population:ranked.length,minimumMeetings:minimum,archivedEntriesMatched:cat.leaders.length,ranked,personalBests,status:'archived-scope-reconstructed-not-recertified',stageBasis:'corrected central regular-season ledger',ratePolicy:id==='rival-percentage'?'archived wins / meetings; tie-half treatment not certified':null};
 });
 assert.equal(rebuiltRivalries.length,5);
 // Rebuild final-standing categories from the verified placement receipts,
@@ -347,15 +349,17 @@ const stageAudit=JSON.parse(fs.readFileSync('data/week14_2020_2021_stage_classif
 const gameKey=(year,week,a,b)=>JSON.stringify([year,week,...[canonicalName(a),canonicalName(b)].sort()]);
 const exclusion=new Map(stageAudit.years.flatMap(y=>y.week14Games.map(g=>[gameKey(y.year,g.week,g.home,g.away),g])));
 assert.equal(exclusion.size,8);
-const removedGames=archivedGames.filter(g=>exclusion.has(gameKey(g.year,g.week,g.home,g.away)));
+const removedGames=legacyArchivedGames.filter(g=>exclusion.has(gameKey(g.year,g.week,g.home,g.away)));
 assert.equal(removedGames.length,8);
 for(const g of removedGames){
  const e=exclusion.get(gameKey(g.year,g.week,g.home,g.away));
  assert.equal(canonicalName(g.home),canonicalName(e.home));assert.equal(canonicalName(g.away),canonicalName(e.away));
  assert.equal(g.homeScore,e.homeScore);assert.equal(g.awayScore,e.awayScore);
 }
-const correctedAppearances=appearances.filter(r=>!exclusion.has(gameKey(r.year,r.week,r.manager,r.opponent)));
-assert.equal(appearances.length-correctedAppearances.length,16);
+const legacyAppearances=legacyArchivedGames.flatMap(g=>[[g.home,g.away,g.homeScore,g.awayScore],[g.away,g.home,g.awayScore,g.homeScore]].map(([manager,opponent,p,q])=>({manager:canonicalName(manager),opponent:canonicalName(opponent),year:g.year,week:g.week,p:cent(p),q:cent(q),era:g.era,source:g.source})));
+const correctedAppearances=legacyAppearances.filter(r=>!exclusion.has(gameKey(r.year,r.week,r.manager,r.opponent)));
+assert.equal(legacyAppearances.length-correctedAppearances.length,16);
+assert.equal(correctedAppearances.length,appearances.length);
 const groupRows=(items,key)=>{
  const out=new Map();
  for(const r of items){const k=key(r);if(!out.has(k))out.set(k,[]);out.get(k).push(r);}
@@ -382,16 +386,16 @@ function projectExpanded(items){
  for(const [id,value] of Object.entries(rivalryDefinitions))add(id,[...rivals].filter(([,a])=>a.length>=(id==='rival-percentage'?6:5)).map(([k,a])=>{const [manager,opponent]=JSON.parse(k),v=rivalryTotals(a);return {manager,opponent,value:value({...v,pointDifferential:(v.pf-v.pa)/100})};}));
  return result;
 }
-const archivedProjection=projectExpanded(appearances),correctedProjection=projectExpanded(correctedAppearances);
+const archivedProjection=projectExpanded(appearances),legacyProjection=projectExpanded(legacyAppearances),correctedProjection=projectExpanded(correctedAppearances);
 assert.equal(archivedProjection.size,39);assert.equal(correctedProjection.size,39);
 const markSignature=r=>JSON.stringify([r.manager,r.year??null,r.week??null,r.opponent??null,r.value,r.rank]);
 const holderSignature=c=>c.holders.map(markSignature).sort().join('|');
-const correctedStageRankings=[...archivedProjection].map(([id,old])=>{
+const correctedStageRankings=[...legacyProjection].map(([id,old])=>{
  const next=correctedProjection.get(id),cat=expanded.categories.find(c=>c.key===id);
- assert.equal(old.population,cat.entries);
+ assert.equal(archivedProjection.get(id).population,cat.entries);
  // All archived leader values and ranks must be reproduced by the shared baseline.
  for(const l of cat.leaders){
-  const b=old.personalBests[canonicalName(l.manager)];
+  const b=archivedProjection.get(id).personalBests[canonicalName(l.manager)];
   assert(b&&b.rank<=l.rank,id+' personal rank baseline mismatch');
  }
  const names=[...new Set([...Object.keys(old.personalBests),...Object.keys(next.personalBests)])];
@@ -400,7 +404,7 @@ const correctedStageRankings=[...archivedProjection].map(([id,old])=>{
  }).map(manager=>({manager,before:old.personalBests[manager]??null,after:next.personalBests[manager]??null}));
  return {id,beforePopulation:old.population,afterPopulation:next.population,holderChange:holderSignature(old)!==holderSignature(next),beforeHolders:old.holders,afterHolders:next.holders,changedManagers};
 });
-const stageProjectionCoverage={status:'same-cutoff research projection not certified',cutoff,regularBefore:archivedGames.length,regularAfter:archivedGames.length-removedGames.length,allGamesUnchanged:ledger.games.length,expandedRecomputed:correctedStageRankings.length,placementCategoriesUnaffected:rebuiltFinishes.map(c=>c.id),legendaryFullCorrectedRerank:'pending',weeklyAwards:'separate approved eligibility; not recalculated here',pointBasis:'summed weekly scores not official PF/PA',unresolved:'four non-winners exact postseason labels and six official PF discrepancies'};
+const stageProjectionCoverage={status:'same-cutoff research projection not certified',cutoff,regularBefore:legacyArchivedGames.length,regularAfter:archivedGames.length,allGamesUnchanged:ledger.games.length,expandedRecomputed:correctedStageRankings.length,placementCategoriesUnaffected:rebuiltFinishes.map(c=>c.id),legendaryFullCorrectedRerank:'pending',weeklyAwards:'separate approved eligibility; not recalculated here',pointBasis:'summed weekly scores not official PF/PA',unresolved:'four non-winners exact postseason labels and six official PF discrepancies'};
 const correctedLegendary=JSON.parse(execFileSync(process.execPath,['scripts/verify-legendary-records.mjs','--corrected-research-json'],{encoding:'utf8',maxBuffer:32*1024*1024}));
 assert.equal(correctedLegendary.categories.length,19);
 const correctedLegendaryRankings=legendaryReconstruction.categories.map(old=>{
@@ -430,7 +434,7 @@ stageProjectionCoverage.weeklyAwards='separate eligibility projection with invar
 const latestGames=ledger.games.filter(g=>g.stage==='regular');
 const latestAppearances=latestGames.flatMap(g=>[[g.home,g.away,g.homeScore,g.awayScore],[g.away,g.home,g.awayScore,g.homeScore]].map(([manager,opponent,p,q])=>({manager:canonicalName(manager),opponent:canonicalName(opponent),year:g.year,week:g.week,p:cent(p),q:cent(q),era:g.era,source:g.source})));
 const latestCorrected=latestAppearances.filter(r=>!exclusion.has(gameKey(r.year,r.week,r.manager,r.opponent)));
-assert.equal(latestGames.length-archivedGames.length,5*(week-cutoff));
+assert.equal(latestGames.length-legacyArchivedGames.length,5*(week-cutoff));
 assert.equal(latestAppearances.length-latestCorrected.length,16);
 const liveLegacy=projectExpanded(latestAppearances),liveCorrected=projectExpanded(latestCorrected);
 const refreshedWeek11=[...archivedProjection].map(([id,old])=>{
@@ -441,7 +445,7 @@ const refreshedWeek11=[...archivedProjection].map(([id,old])=>{
  return {id,archivePopulation:old.population,latestPopulation:both.population,archiveHolders:old.holders,stageOnlyHolders:stageOnly.holders,freshOnlyHolders:freshOnly.holders,combinedHolders:both.holders,performanceHolderChange:holderSignature(stageOnly)!==holderSignature(both),personalRankChanges:changes,latestCorrectedPersonalBests:both.personalBests};
 });
 assert.equal(refreshedWeek11.length,39);
-const refreshCoverage={status:'research-only-not-certified',fromWeek:cutoff,throughWeek:week,newMatchups:latestGames.length-archivedGames.length,legacyMatchups:latestGames.length,correctedMatchups:latestCorrected.length/2,expandedMatchupCategories:39,completedSeasonPlacementCategories:5,legendaryCompletedSeasonCategories:19,phase2Categories:23,policy:'Completed-season-only categories exclude 2026; historical correction and weekly advancement compared separately'};
+const refreshCoverage={status:'research-only-not-certified',fromWeek:cutoff,throughWeek:week,newMatchups:latestGames.length-legacyArchivedGames.length,legacyMatchups:latestGames.length,correctedMatchups:latestCorrected.length/2,expandedMatchupCategories:39,completedSeasonPlacementCategories:5,legendaryCompletedSeasonCategories:19,phase2Categories:23,policy:'Completed-season-only categories exclude 2026; historical correction and weekly advancement compared separately'};
 // One canonical category per manager, with separate source variants. A
 // research candidate never overwrites an incumbent or becomes certified.
 const categoryById=new Map(taxonomy.categories.map(c=>[c.id,c]));
@@ -462,7 +466,7 @@ function attachVariant(manager,id,variant,best,population,scope,source){
 function addCategory(c,variant,scope,source){
  for(const [manager,best] of Object.entries(c.personalBests))attachVariant(manager,c.id,variant,best,c.population,scope,source);
 }
-for(const [id,c] of archivedProjection)addCategory(c,'incumbentArchive','2016–2026 Week '+cutoff+' legacy regular-labeled; completed-season categories exclude 2026','expanded');
+for(const [id,c] of archivedProjection)addCategory(c,'incumbentArchive','2016–2026 Week '+cutoff+' corrected central regular-season ledger; completed-season categories exclude 2026','expanded');
 for(const [id,c] of liveCorrected)addCategory(c,'correctedLatest','2016–2026 Week '+week+' corrected regular-season projection; completed-season categories exclude 2026','expanded');
 for(const c of rebuiltFinishes)addCategory(c,'incumbentArchive','Official final placements 2016–2025','expanded');
 for(const c of rebuiltFinishes)addCategory(c,'correctedLatest','Official final placements 2016–2025; stage correction does not change placements','expanded');
