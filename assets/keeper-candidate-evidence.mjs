@@ -18,7 +18,7 @@ export function buildKeeperCandidates(rosters,drafts,acquisitions,selections,tra
   moves.sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.id).length-String(b.id).length||String(a.id).localeCompare(String(b.id)));
   const last=moves.at(-1),same=last?.manager===t.manager;
   let round=null,basis='unresolved',tenure=null;
-  if(same&&last.kind==='acquisition'&&!keeper){round=config.firstKeeperRoundForFreeAgentOrWaiverAcquisition;basis='conditional_acquisition_cost'}
+  if(same&&((last.kind==='acquisition'&&(!keeper||config.waiverReacquisitionResetsCost))||(last.kind==='trade'&&config.waiverCostFollowsTrade&&moves.some(m=>m.kind==='acquisition')))){round=config.firstKeeperRoundForFreeAgentOrWaiverAcquisition;basis=last.kind==='trade'?'conditional_inherited_acquisition_cost':'conditional_acquisition_cost';tenure=0}
   else if(pick&&(!last&&pick.manager===t.manager||same&&last.kind==='trade'&&(keeper||config.tradedDraftedPlayerUsesPriorDraftRound===true))){
    round=Math.max(config.minimumKeeperRound,pick.round+config.annualKeeperRoundEscalation);
    basis=keeper?'conditional_inherited_keeper_cost':same&&last?.kind==='trade'?'conditional_traded_draft_cost':'conditional_draft_cost';
