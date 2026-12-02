@@ -17,3 +17,5 @@ jobs:
           node-version: '22'
       - name: Validate cumulative consolation awards
         run: node scripts/validate-punishment-awards.mjs
+      - name: Validate mathematical playoff bounds
+        run: node scripts/validate-playoff-record-bounds.mjs
