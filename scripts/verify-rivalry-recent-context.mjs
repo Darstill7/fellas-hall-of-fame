@@ -97,7 +97,7 @@ for(let i=0;i<routeManagers.length;i++)for(let j=i+1;j<routeManagers.length;j++)
  assert.ok(body.includes('Loading verified head-to-head results…'),path+' must use a neutral loading state');
  assert.ok(body.includes('rivalry-archive-v3.js'),path+' must use shared canonical renderer');
  assert.ok(body.includes('<noscript>'),path+' must explain unavailable results without JavaScript');
- assert.ok(!/2026\\s*(?:·\\s*)?(?:Week|W)\\s*\\d+|Series leader|<div class="metric">\\d|Week \\d+:/.test(body),path+' contains stale static statistics');
+ assert.ok(!/20[0-9]{2}\s*(?:·\s*)?(?:Week|W)\s*\d+|Series leader|<div class="metric">\d|Week \d+:/.test(body),path+' contains stale static statistics');
  const pair=body.match(/data-rivalry-pair="([^"]+)"/)?.[1];
  assert.equal(pair?.toLowerCase(),a+'|'+b,path+' must retain exact pair identity');
  shells++;
@@ -106,7 +106,7 @@ assert.equal(shells,45);
 const war=readFileSync(new URL('../analytics/rivalry-war-room.html',import.meta.url),'utf8');
 assert.ok(war.includes('id="war-coverage"'),'War Room requires runtime coverage');
 assert.ok(war.includes("loadLeagueData('matchups')"),'War Room must consume the canonical ledger');
-assert.ok(!/2026 Week \\d+<\\/strong>; Week \\d+ is not included/.test(war),'War Room must not contain fixed coverage');
+assert.ok(!war.includes('is not included.'),'War Room must not contain fixed coverage');
 assert.ok(js.includes('const coverage=latest'),'Rivalry coverage must be derived from the latest canonical result');
 assert.ok(js.includes('Verified regular-season coverage unavailable.'),'Failed data requests must not display old coverage');
 console.log('PASS: all 45 rivalry shells have neutral loading states and canonical coverage safeguards');
