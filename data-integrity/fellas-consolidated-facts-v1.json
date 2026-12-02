@@ -16147,10 +16147,12 @@
       "keeperDraftRoundCostContinuesAcrossTrade": true,
       "minimumKeeperRound": 1,
       "roundOneKeeperCostRemainsRoundOne": true,
-      "currentRosterMembershipRequiredForKeeperEligibility": true
+      "currentRosterMembershipRequiredForKeeperEligibility": true,
+      "tradedDraftedPlayerUsesPriorDraftRound": true,
+      "waiverReacquisitionResetsCost": true,
+      "waiverCostFollowsTrade": true
     },
     "unresolved": {
-      "firstKeeperCostOfTradeAcquisitionWithoutInheritedKeeperCost": null,
       "simultaneousKeepersWithSameRoundCost": null,
       "keeperDeadline2026": null,
       "exactEligibleRosterAtLock": null
@@ -16160,6 +16162,16 @@
       "confirmedOn": "2026-11-29",
       "provenance": "Commissioner: Only players on rosters currently can be kept",
       "interpretation": "A manager may consider only players currently on that manager's roster. Unrostered players and former players are excluded from that manager's candidate pool. Roster membership is necessary, not sufficient: tenure, cost, other league rules and roster membership at the eventual selection deadline still need verification."
+    },
+    "tradedDraftCostConfirmation": {
+      "confirmedOn": "2026-12-02",
+      "provenance": "Commissioner: always -1 round based on where they were drafted the year before",
+      "interpretation": "A drafted player acquired by trade uses the original prior-year draft round minus one, minimum Round 1, whether or not previously selected as a keeper. Undrafted acquisitions remain governed by the waiver/free-agent rule; ambiguous reacquisition sequences are not automatically resolved."
+    },
+    "waiverCostConfirmation": {
+      "confirmedOn": "2026-12-02",
+      "provenance": "Commissioner confirmed undrafted traded players and dropped/reacquired Rome Odunze cost Round 9.",
+      "interpretation": "Latest completed waiver or free-agent acquisition resets the next keeper cost to Round 9 even for previously drafted or kept players. Subsequent trades preserve that cost until another waiver/free-agent acquisition."
     }
   },
   "corrections": [
@@ -16266,6 +16278,6 @@
     "data/postseason_winners_bracket_record_receipts_2016_2025_v1.json": "c4d67671e87cdbad6b277ec42bf38d466a2b28c6",
     "data-integrity/trade-grading-v2/2020-2021-week14-opening-round-receipts.json": "5d4e0a010515f66daf3e6832a57bb4e49a14d5e8",
     "data/keeper_tracker_2026_v1.json": "d555eda7c0c4541d199d8b004f7271cf5c0c0f7b",
-    "data/keeper_rules_commissioner_confirmed_2026_v1.json": "4647c28e4301393b9da4f5feccf464638731912b"
+    "data/keeper_rules_commissioner_confirmed_2026_v1.json": "7ba0c718bf80ecea946462d98a52b86d29b85043"
   }
 }
