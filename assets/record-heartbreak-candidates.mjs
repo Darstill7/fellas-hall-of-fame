@@ -10,7 +10,14 @@ export function buildHeartbreakRecordCandidates(ledger,allPlay,playoffs){
   losses.push({manager:h<a?g.home:g.away,opponent:h<a?g.away:g.home,year:g.year,week:g.week,matchupId:g.id,points:Math.min(h,a)/100,margin:Math.abs(h-a)/100});
  }
  const count=(predicate)=>{const groups=new Map();for(const r of losses.filter(predicate)){if(!groups.has(r.manager))groups.set(r.manager,[]);groups.get(r.manager).push(r)}return [...groups].map(([manager,evidence])=>({manager,value:evidence.length,evidence}));};
- const luck=allPlay.managerSeasons.filter(s=>completed.has(s.year)).map(s=>({manager:s.manager,year:s.year,value:s.actualWinCredits-s.expectedWins,evidence:s.weeklyReceipts,pairedWeeks:s.pairedWeeks}));
+ // Use integer units of 1/126 win for exact all-play ties across eight- and ten-team fields.
+ const luck=allPlay.managerSeasons.filter(s=>completed.has(s.year)).map(s=>{
+  const denominator=s.leagueSize-1;
+  if(![7,9].includes(denominator)||s.weeklyReceipts.length!==s.pairedWeeks)throw Error('Invalid all-play coverage '+s.manager+' '+s.year);
+  const units=s.weeklyReceipts.reduce((sum,w)=>sum+Math.round(w.actualWinCredits*126)-(2*w.allPlayWins+w.allPlayTies)*(63/denominator),0);
+  if(!Number.isSafeInteger(units)||Math.abs(units/126-(s.actualWinCredits-s.expectedWins))>0.001)throw Error('All-play receipts mismatch '+s.manager+' '+s.year);
+  return {manager:s.manager,year:s.year,value:units/126,evidence:s.weeklyReceipts,pairedWeeks:s.pairedWeeks};
+ });
  const defs=[
  ['heartbreak-one-point-losses','Most defeats by one point or less','shame','games',count(r=>cents(r.margin)<=100)],
  ['heartbreak-five-point-losses','Most defeats by five points or less','shame','games',count(r=>cents(r.margin)<=500)],
