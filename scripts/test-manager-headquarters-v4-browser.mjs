@@ -30,13 +30,13 @@ try{
     await page.route('**/data/fellas-central-career-v1.json',r=>r.fulfill({json:{...careerProjection,core:{...careerProjection.core,completedThrough:cutoff}}}));
     const slug=name==='Thommy'?'tom':name.toLowerCase();
     await page.goto(base+'managers/'+slug+'/',{waitUntil:'domcontentloaded'});
-    const topic=page.locator('#gm47-front-office');await topic.locator(':scope > summary').waitFor({timeout:15000});assert.equal(await topic.evaluate(e=>e.open),false,'Front office should be deferred');await topic.locator(':scope > summary').click();const panel=page.locator('#gm4-headquarters');await panel.locator('.gm4-metrics').waitFor({timeout:15000});
+    const topic=page.locator('#gm47-front-office');const fold=page.locator('.franchise-v70-research');await fold.locator(':scope > summary').waitFor();assert.equal(await fold.evaluate(e=>e.open),false);await fold.locator(':scope > summary').click();await topic.locator(':scope > summary').waitFor({timeout:15000});assert.equal(await topic.evaluate(e=>e.open),false,'Front office should be deferred');await topic.locator(':scope > summary').click();const panel=page.locator('#gm4-headquarters');await panel.locator('.gm4-metrics').waitFor({timeout:15000});
     assert.match(await panel.innerText(),/1,234\.56 PF/);
-    const frontOffice=page.getByRole('button',{name:/Drafts & trades The roster-building résumé/});
+    const frontOffice=page.getByRole('button',{name:/Front office/});
     assert.equal(await frontOffice.count(),1,'Primary roster-building shortcut missing');
     await topic.locator(':scope > summary').click();
     assert.equal(await topic.evaluate(e=>e.open),false,'Front office should close before shortcut test');
-    await frontOffice.click();
+    await fold.locator(':scope > summary').click();assert.equal(await fold.evaluate(e=>e.open),false);await frontOffice.click();assert.equal(await fold.evaluate(e=>e.open),true);
     assert.equal(await topic.evaluate(e=>e.open),true,'Primary shortcut must reopen verified front office');
     assert.equal(await page.evaluate(()=>document.activeElement?.closest('details')?.id),'gm47-front-office');
     for(const summary of await panel.locator('summary').all()){await summary.click();assert(await summary.evaluate(e=>e.parentElement.open))}
@@ -44,7 +44,7 @@ try{
     if(width===390||width===1280)await panel.screenshot({path:out+'/'+engine+'-'+width+'-'+slug+'.png'});
     await page.unrouteAll({behavior:'wait'});
     await page.route('**/data/front-office/managers.json',r=>r.fulfill({json:{...fixture,status:'RESEARCH_ONLY_NOT_DEPLOYABLE'}}));
-    await page.reload({waitUntil:'domcontentloaded'});await topic.locator(':scope > summary').click();await panel.getByText(/Verified front office release not available/).waitFor({timeout:15000});
+    await page.reload({waitUntil:'domcontentloaded'});await fold.locator(':scope > summary').click();await topic.locator(':scope > summary').click();await panel.getByText(/Verified front office release not available/).waitFor({timeout:15000});
     assert.equal(await panel.locator('.gm4-metrics').count(),0);
     results.push(meta);console.log('HQ PASS',engine,width,name);
    }catch(e){failures.push({...meta,error:String(e)});console.error('HQ FAIL',engine,width,name,String(e))}finally{await page.unrouteAll({behavior:'wait'});await fs.writeFile(out+'/report.json',JSON.stringify({fixtureOnly:true,results,failures},null,2))}}
