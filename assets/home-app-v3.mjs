@@ -4,7 +4,7 @@ import {fellasLeague,normalizeManager,managerSlug} from './league-config.mjs';
 import {selectRecordWatch,renderRecordWatchFeed} from './certified-record-watch-feed.mjs';
 import {mountLeagueComparison} from './league-intelligence-v51.mjs';
 import {mountRoster} from './current-roster-v51.mjs';
-import {renderHQBriefing,enhanceHQFranchise} from './league-hq-v40.mjs';
+import {applyHomepageEditorialPlan,renderHQBriefing,enhanceHQFranchise} from './league-hq-v40.mjs';
 import {mountCompetitiveIntelligence} from './league-hq-competitive-v40.mjs';
 import {mountHistoricalDiscovery} from './league-hq-history-v40.mjs';
 const names=fellasLeague.managers;
@@ -139,4 +139,4 @@ export async function refreshEditorialFeed(doc=document, fetcher=fetch){
   }
  }));
 }
-if(typeof document!=='undefined')void refreshEditorialFeed();
+if(typeof document!=='undefined'){applyHomepageEditorialPlan();void refreshEditorialFeed();}
