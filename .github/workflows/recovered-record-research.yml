@@ -6,6 +6,10 @@ on:
       - 'assets/record-*-candidates.mjs'
       - 'assets/expanded-record*.mjs'
       - 'assets/unified-record-research.mjs'
+      - 'assets/record-postseason-achievements.mjs'
+      - 'assets/record-reconciliation-policy.mjs'
+      - 'assets/record-registry-preview.mjs'
+      - 'scripts/test-record-registry-preview.mjs'
       - 'scripts/regenerate-expanded-records.mjs'
       - 'scripts/test-unified-record-research.mjs'
       - 'scripts/verify-unified-record-rebuild.mjs'
@@ -32,3 +36,4 @@ jobs:
       - run: node scripts/test-unified-record-research.mjs
       - run: node scripts/verify-unified-record-rebuild.mjs
       - run: node scripts/test-real-weekly-evidence-replay.mjs
+      - run: node scripts/test-record-registry-preview.mjs
