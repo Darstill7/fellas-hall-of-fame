@@ -23,12 +23,12 @@ Snapshot: 2026-12-03. Production baseline e9c1259511aaa5bdc550fd109b9bdcca523b4d
 | [#329](https://github.com/Darstill7/fellas-hall-of-fame/pull/329) | Fix mobile archive journey for League HQ navigation | Ancestry assessed; file-level review pending |
 | [#328](https://github.com/Darstill7/fellas-hall-of-fame/pull/328) | Phase 5.3.3–4: independent historical baseline and CI guard | Ancestry assessed; file-level review pending |
 | [#327](https://github.com/Darstill7/fellas-hall-of-fame/pull/327) | Fellas editorial standard and championship journalism refinement | Ancestry assessed; file-level review pending |
-| [#326](https://github.com/Darstill7/fellas-hall-of-fame/pull/326) | Plain-language UX audit: HQ, Franchise, League Center and Record Book | Unreviewed |
-| [#318](https://github.com/Darstill7/fellas-hall-of-fame/pull/318) | Version 5.2 — Unified record ownership | Unreviewed |
-| [#315](https://github.com/Darstill7/fellas-hall-of-fame/pull/315) | Homepage 4.5 — compact data layer and zero-cost performance | Unreviewed |
-| [#310](https://github.com/Darstill7/fellas-hall-of-fame/pull/310) | Reusable publication evidence gate — phase 1 | Unreviewed |
-| [#304](https://github.com/Darstill7/fellas-hall-of-fame/pull/304) | Rehearse commissioner-approved Week 11 canonical import in read-only CI | Unreviewed |
-| [#303](https://github.com/Darstill7/fellas-hall-of-fame/pull/303) | Review next Sleeper week before canonical ratings refresh | Unreviewed |
+| [#326](https://github.com/Darstill7/fellas-hall-of-fame/pull/326) | Plain-language UX audit: HQ, Franchise, League Center and Record Book | Ancestry assessed; file-level review pending |
+| [#318](https://github.com/Darstill7/fellas-hall-of-fame/pull/318) | Version 5.2 — Unified record ownership | Ancestry assessed; file-level review pending |
+| [#315](https://github.com/Darstill7/fellas-hall-of-fame/pull/315) | Homepage 4.5 — compact data layer and zero-cost performance | Ancestry assessed; file-level review pending |
+| [#310](https://github.com/Darstill7/fellas-hall-of-fame/pull/310) | Reusable publication evidence gate — phase 1 | Ancestry assessed; file-level review pending |
+| [#304](https://github.com/Darstill7/fellas-hall-of-fame/pull/304) | Rehearse commissioner-approved Week 11 canonical import in read-only CI | Ancestry assessed; file-level review pending |
+| [#303](https://github.com/Darstill7/fellas-hall-of-fame/pull/303) | Review next Sleeper week before canonical ratings refresh | Ancestry assessed; file-level review pending |
 | [#300](https://github.com/Darstill7/fellas-hall-of-fame/pull/300) | Weekly Shitter Editorial Intelligence — verified research and commissioner notebook | Unreviewed |
 | [#299](https://github.com/Darstill7/fellas-hall-of-fame/pull/299) | Manager Profiles 4.7 — mobile usability and performance | Unreviewed |
 | [#298](https://github.com/Darstill7/fellas-hall-of-fame/pull/298) | Manager Profiles 4.6 — Franchise Legends and anthology | Unreviewed |
@@ -167,3 +167,138 @@ No changed paths reported.
 - `data/manager_biographies_awards.json`
 - `docs/EDITORIAL_STANDARD.md`
 - `scripts/verify-championship-journalism.mjs`
+
+## Batch 2 — UX, record ownership, performance and weekly publication
+
+| PR | Head | Ahead | Behind | Changed files | Disposition |
+|---|---|---:|---:|---:|---|
+| #326 | 361131a9ce897f3205c193ae8f6d3aab0690d1ee | 42 | 524 | 38 | Diverged; inspect unique content |
+| #318 | 4ded58f77a9e060ae7227a826caa4f3e0df1abcf | 54 | 689 | 62 | Diverged; inspect unique content |
+| #315 | 3254be6e4a458855ff827b5886b33e0e08025b0d | 0 | 784 | 0 | Ancestor candidate; verify retained behavior |
+| #310 | e11798fa5449fe582b2badd116d18843c95db4d6 | 1 | 835 | 4 | Diverged; inspect unique content |
+| #304 | 2260609ef6ad527091505b3ce8fab45ed63931f4 | 6 | 839 | 4 | Diverged; inspect unique content |
+| #303 | 0cdd8843511d724b39eb47f3d1112522b22ed4a6 | 1 | 839 | 3 | Diverged; inspect unique content |
+
+### #326
+- `analytics/draft-intelligence.html`
+- `analytics/draft-value-lab.html`
+- `analytics/keeper-tracker.html`
+- `analytics/manager-draft-report-cards.html`
+- `analytics/manager-madden-cards.html`
+- `analytics/manager-report-cards.html`
+- `analytics/playoff-race.html`
+- `analytics/rivalry-war-room.html`
+- `analytics/search.html`
+- `analytics/trade-museum.html`
+- `assets/home-app-v3.mjs`
+- `assets/league-hq-competitive-v40.mjs`
+- `assets/league-hq-v40.mjs`
+- `assets/league-intelligence-v51.mjs`
+- `assets/manager-profile-madden.mjs`
+- `assets/record-book-v30.mjs`
+- `hall/index.html`
+- `hall/players.html`
+- `hall/shame.html`
+- `index.html`
+- `managers/birch/index.html`
+- `managers/jmid/index.html`
+- `managers/kuhl/index.html`
+- `managers/mitch/index.html`
+- `managers/scott/index.html`
+- `managers/stew/index.html`
+- `managers/stilly/index.html`
+- `managers/stover/index.html`
+- `managers/tom/index.html`
+- `managers/tony/index.html`
+- `scripts/test-browser-trade-museum-week10.mjs`
+- `scripts/test-manager-profile-launch-copy.mjs`
+- `scripts/test-record-book-v30-browser.mjs`
+- `scripts/verify-core-user-journeys.mjs`
+- `scripts/verify-player-plaque-receipts.mjs`
+- `scripts/visual-quality-gate.mjs`
+- `seasons/2026.html`
+- `seasons/index.html`
+
+### #318
+- `.github/workflows/editorial-research.yml`
+- `.github/workflows/home-app-v3.yml`
+- `.github/workflows/prepare-approved-weekly-release.yml`
+- `.github/workflows/production-homepage-rehearsal.yml`
+- `.github/workflows/record-holder-search.yml`
+- `.github/workflows/record-unification-v52.yml`
+- `AGENTS.md`
+- `PROJECT_STATUS.md`
+- `README.md`
+- `ROADMAP.md`
+- `analytics/expanded-records.html`
+- `analytics/player-directory-preview.html`
+- `analytics/record-holders.html`
+- `analytics/records.html`
+- `assets/expanded-records.mjs`
+- `assets/home-app-v3.css`
+- `assets/home-app-v3.mjs`
+- `assets/manager-personal-records-v45.mjs`
+- `assets/manager-profile-tabs.mjs`
+- `assets/manager-record-ownership.mjs`
+- `assets/player-directory-preview.mjs`
+- `assets/record-holders-page.mjs`
+- `assets/weekly-record-watch.mjs`
+- `data/expanded_records_verified_v1.json`
+- `data/weekly-record-ownership-v57.json`
+- `docs/record-unification-v52.md`
+- `docs/version-5-7-release-readiness.md`
+- `index.html`
+- `managers/record-books.html`
+- `scripts/build-canonical-record-completed-v52.mjs`
+- `scripts/build-canonical-record-core-v52.mjs`
+- `scripts/build-champion-position-records-v53.mjs`
+- `scripts/build-championship-acquisition-records-v54.mjs`
+- `scripts/build-front-office-records-v54.mjs`
+- `scripts/build-keeper-records-v54.mjs`
+- `scripts/build-lineup-records-v55.mjs`
+- `scripts/build-player-championship-records-v56.mjs`
+- `scripts/build-player-directory-v56.mjs`
+- `scripts/build-player-hall-of-fame-v56.mjs`
+- `scripts/build-player-transaction-history-v56.mjs`
+- `scripts/build-positional-record-pilot-v53.mjs`
+- `scripts/build-record-inventory-v52.mjs`
+- `scripts/build-schedule-luck-records-v55.mjs`
+- `scripts/build-team-scoring-records-v53.mjs`
+- `scripts/build-transaction-records-v54.mjs`
+- `scripts/build-unified-record-registry-v57.mjs`
+- `scripts/build-waiver-records-v54.mjs`
+- `scripts/build-weekly-editorial-packet.mjs`
+- `scripts/build-weekly-record-ownership.mjs`
+- `scripts/legacy-record-definitions-v57.mjs`
+- `scripts/record-deduplication-v57.mjs`
+- `scripts/record-ownership-review-v57.mjs`
+- `scripts/record-publication-review-v57.mjs`
+- `scripts/test-browser-release.mjs`
+- `scripts/test-home-app-v3.mjs`
+- `scripts/test-manager-profile-launch-copy.mjs`
+- `scripts/test-production-homepage-browser.mjs`
+- `scripts/test-record-holder-search-browser.mjs`
+- `scripts/test-record-holder-search.mjs`
+- `scripts/test-unified-record-registry-v57.mjs`
+- `scripts/test-weekly-record-ownership.mjs`
+- `scripts/weekly-record-ownership.mjs`
+
+### #315
+No changed paths reported.
+
+### #310
+- `.github/workflows/publication-evidence.yml`
+- `data/weekly-recaps/publication-evidence/2026-week-11.json`
+- `scripts/derive-publication-facts.mjs`
+- `scripts/verify-publication-evidence.mjs`
+
+### #304
+- `.github/workflows/rehearse-approved-week11.yml`
+- `data-integrity/sleeper-sync-candidates/2026-week11.json`
+- `scripts/sync-weekly-manager-fallbacks.mjs`
+- `scripts/sync-weekly-manager-portfolios.mjs`
+
+### #303
+- `data-integrity/sleeper-sync-candidates/2026-trade-review-through-week11.json`
+- `data-integrity/sleeper-sync-candidates/2026-trades-through-week11.json`
+- `data-integrity/sleeper-sync-candidates/2026-week11.json`
