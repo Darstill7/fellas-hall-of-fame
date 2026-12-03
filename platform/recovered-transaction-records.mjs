@@ -1,16 +1,18 @@
 // Transaction activity from certified completed inventory and separately scoped observations.
 import assert from 'node:assert/strict';
 const norm=n=>n==='Tom'?'Thommy':n;
-export function buildRecoveredTransactionRecords(identity,transactions,coverage,completedYears){
- const eligible=new Set(coverage.filter(c=>completedYears.has(c.year)&&c.kind==='archived_all_completed'&&Array.isArray(c.weeks)&&c.weeks.length>=18&&c.weeks.every((w,i)=>w.week===i+1&&w.success===true)).map(c=>c.year));
- const scope='Only completed seasons with full archived completed transaction inventory; provider windows 1–18; excludes incomplete or observation-only seasons; not all-time coverage.';
+export function buildRecoveredTransactionRecords(identity,transactions,coverage,playoffs){
+ const finalWeeks=new Map(playoffs.filter(g=>g.round==='final').map(g=>[g.year,Math.max(g.week,...(g.weeksCovered??[]))]));
+ const eligible=new Set(coverage.filter(c=>finalWeeks.has(c.year)&&c.kind==='archived_all_completed'&&Array.isArray(c.weeks)&&c.weeks.length>=finalWeeks.get(c.year)&&c.weeks.every((w,i)=>w.week===i+1&&w.success===true)).map(c=>c.year));
+ const windows=new Map(coverage.filter(c=>eligible.has(c.year)).map(c=>[c.year,c.weeks.length]));
+ const scope='Observed completed transaction inventories through at least the championship week: '+[...windows].sort((a,b)=>a[0]-b[0]).map(([y,w])=>y+' weeks 1–'+w).join('; ')+'. Unequal observation windows; excludes observation-only seasons; not all-time coverage.';
  const owners=new Map(identity.map(r=>[r.year+':'+r.roster,norm(r.manager)]));
  const seasons=[],weeks=[],categories=[];
  const make=(manager,year,week)=>({manager,year,...(week?{week}:{}),events:0,adds:0,drops:0,freeAgents:0,trades:0,distinctPlayers:new Set(),activeWeeks:new Set(),partners:new Set(),evidence:[]});
  const sm=new Map(),wm=new Map();
  for(const r of identity.filter(r=>eligible.has(r.year))){
   const manager=norm(r.manager),key=r.year+':'+r.roster;
-  sm.set(key,make(manager,r.year));for(let week=1;week<=18;week++)wm.set(key+':'+week,make(manager,r.year,week));
+  sm.set(key,make(manager,r.year));for(let week=1;week<=windows.get(r.year);week++)wm.set(key+':'+week,make(manager,r.year,week));
  }
  const seen=new Set();
  for(const t of [...transactions].sort((a,b)=>a.year-b.year||a.week-b.week||a.id.localeCompare(b.id))){
