@@ -9,7 +9,7 @@ export async function mountRecordHoldersPreview(){
  const [rosters,identity]=await Promise.all([loadLeagueData('currentRosters'),loadManagerIdentity()]);
  const display=n=>identity.label(n)??n;
  const names=view.leaderboard().map(r=>r.manager),active=new Set(rosters.teams.map(t=>display(t.manager)));
- const nameFor=n=>names.find(x=>display(x)===display(n));
+ const nameFor=n=>n?names.find(x=>display(x)===display(n)):undefined;
  const href=n=>previewManagerHref(display(n));
  const link=(n,text)=>{const a=el('a',text??display(n));a.href=href(n);return a};
  const notice=el('p','Development preview — not published. '+view.categoryCount+' proposed unique categories · '+view.asOf,'note');
@@ -18,6 +18,7 @@ export async function mountRecordHoldersPreview(){
  for(const selector of ['.legacy-record-disclosure','#new-verified-records','#opponent-scoring','#verified-streak-records','.scope-guide','.records-feature']){
   for(const n of document.querySelectorAll(selector))n.hidden=true;
  }
+ for(const a of document.querySelectorAll('a[href="#streaks-title"],a[href="#opponent-scoring"],a[href="#new-verified-records"],a[href="#verified-streak-records"]'))a.hidden=true;
  for(const n of document.querySelectorAll('.record-compare-lead,.record-compare-method'))n.textContent='Compare '+view.categoryCount+' proposed unique categories. Shared records count once for each holder; this is not a manager power ranking.';
  const searchLabel=document.querySelector('label[for="record-category-query"]');if(searchLabel)searchLabel.textContent='Search '+view.categoryCount+' proposed categories';
  const archiveLabel=document.querySelector('#complete-record-index summary small');if(archiveLabel)archiveLabel.textContent='DEVELOPMENT PREVIEW / '+view.categoryCount+' CATEGORIES';
@@ -79,4 +80,5 @@ export async function mountRecordHoldersPreview(){
  }
  nav.replaceChildren();for(const f of families){const b=el('button',f);b.type='button';b.dataset.family=f;b.onclick=()=>{family=f;drawCatalog()};nav.append(b)}
  query.oninput=drawCatalog;drawFinder();drawCompare();drawCatalog();
+ const anchor=location.hash.slice(1);if(anchor.startsWith('registry-')&&byId(anchor)){byId('complete-record-index').querySelector('details').open=true;byId(anchor).scrollIntoView({block:'start'})}
 }
