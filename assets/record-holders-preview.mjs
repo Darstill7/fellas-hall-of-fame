@@ -15,8 +15,25 @@ export async function mountRecordHoldersPreview(){
  const notice=el('p','Development preview — not published. '+view.categoryCount+' proposed unique categories · '+view.asOf,'note');
  byId('manager-record-finder').prepend(notice);
  // Hide legacy and specialty ownership sections in preview so overlapping totals cannot be mistaken for unified results.
- for(const selector of ['.legacy-record-disclosure','#new-verified-records','#opponent-scoring','#verified-streak-records','.scope-guide','.records-feature']){
+ for(const selector of ['.legacy-record-disclosure','#new-verified-records','#opponent-scoring','#verified-streak-records','.scope-guide']){
   for(const n of document.querySelectorAll(selector))n.hidden=true;
+ }
+ // A featured record is selected by definition, never by a frozen holder or score.
+ const feature=document.querySelector('.records-feature');
+ if(feature){
+  const c=view.category('career-weekly-highs');
+  if(c?.holders.length&&c.leaders[0]){
+   feature.querySelector('.records-feature-meta').replaceChildren(el('span','FEATURED RECORD'),el('span','SCORING / CAREER'));
+   feature.querySelector('.records-feature-number').textContent=value(c.leaders[0].value,c.unit);
+   feature.querySelector('h2').textContent=c.label;
+   const holder=feature.querySelector('.records-feature-holder');
+   const names=c.holders.map(display);
+   holder.replaceChildren(el('span',names.length===1?names[0][0]:'=', 'records-feature-monogram'),el('strong',names.join(' / ')));
+   const action=feature.querySelector('.records-feature-link');
+   action.href='#registry-'+c.id;action.textContent='Explore ranked evidence →';
+   action.onclick=()=>{family='All';query.value='';drawCatalog();byId('complete-record-index').querySelector('details').open=true};
+   feature.querySelector('.records-feature-foot').textContent='Proposed career record · '+view.asOf;
+  }else feature.hidden=true;
  }
  for(const a of document.querySelectorAll('a[href="#streaks-title"],a[href="#opponent-scoring"],a[href="#new-verified-records"],a[href="#verified-streak-records"]'))a.hidden=true;
  for(const n of document.querySelectorAll('.record-compare-lead,.record-compare-method'))n.textContent='Compare '+view.categoryCount+' proposed unique categories. Shared records count once for each holder; this is not a manager power ranking.';
