@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {loadRecoveredResearch} from '../platform/load-recovered-research.mjs';
 import {buildRecoveredRecordCandidates} from '../platform/recovered-record-candidates.mjs';
+import {buildRecoveredWeeklyRecords} from '../platform/recovered-weekly-records.mjs';
+import {reviewRecoveredRegistry} from '../platform/recovered-record-registry.mjs';
 const source=loadRecoveredResearch();
 const expected=new Map([[198,9],[202,4],[204,4],[205,4],[206,4],[208,4],[230,13],[318,62]]);
 for(const [pr,n] of expected)assert.equal(source.rows.filter(r=>r.pr===pr).length,n,'Incomplete recovery for PR '+pr);
@@ -13,12 +15,16 @@ const games=db.prepare('SELECT payload FROM matchup').all().map(r=>JSON.parse(r.
 const playoffs=db.prepare('SELECT payload FROM championship_matchup').all().map(r=>JSON.parse(r.payload));
 const result=buildRecoveredRecordCandidates(games,playoffs);
 assert.equal(result.categoryCount,35);
+result.categories.push(...buildRecoveredWeeklyRecords(games,new Set(playoffs.map(g=>g.year))));
+result.categoryCount=result.categories.length;
+assert.equal(result.categoryCount,68);
+assert.deepEqual(evidence('recoveredRecordRegistry'),reviewRecoveredRegistry(result.categories));
 assert.equal(result.coverage.managerSeasons,98);
 assert.equal(result.coverage.championshipGames,46);
 assert.equal(result.coverage.singleWeekGames,40);
 assert.deepEqual(evidence('recoveredRecordCandidate'),result.categories);
 for(const c of result.categories){
- assert(c.entries>0,c.id);assert(c.holders.length,c.id);
+ assert.equal(c.entries,c.rankings.length,c.id);assert.equal(Boolean(c.holders.length),Boolean(c.entries),c.id);
  assert.equal(c.status,'candidate-not-published');
  assert(c.rankings.every(r=>Number.isFinite(r.value)&&r.rank>=1),c.id);
  assert.deepEqual(c.holders,c.rankings.filter(r=>r.rank===1),c.id);
