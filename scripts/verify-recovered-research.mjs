@@ -8,7 +8,7 @@ import {reconcileChampionLineups,buildRecoveredChampionshipKeeper} from '../plat
 import fs from 'node:fs';
 import {buildRecoveredTransactionRecords} from '../platform/recovered-transaction-records.mjs';
 import {loadRecoveredTransactionWindows} from '../platform/recovered-transaction-windows.mjs';
-import {reviewRecoveredRegistry} from '../platform/recovered-record-registry.mjs';
+import {reviewRecoveredRegistry,buildRecoveredOwnership} from '../platform/recovered-record-registry.mjs';
 const source=loadRecoveredResearch();
 const expected=new Map([[198,9],[202,4],[204,4],[205,4],[206,4],[208,4],[230,13],[318,62]]);
 for(const [pr,n] of expected)assert.equal(source.rows.filter(r=>r.pr===pr).length,n,'Incomplete recovery for PR '+pr);
@@ -50,6 +50,11 @@ result.categoryCount=result.categories.length;
 assert.equal(result.categoryCount,244);
 for(const c of result.categories.filter(c=>c.id.startsWith('transaction-')))assert(c.entries>0,'No eligible transaction observations: '+c.id);
 assert.deepEqual(evidence('recoveredRecordRegistry'),reviewRecoveredRegistry(result.categories));
+const ownership=buildRecoveredOwnership(result.categories);
+assert.deepEqual(evidence('recoveredRecordOwnership'),ownership);
+const registry=new Map(reviewRecoveredRegistry(result.categories).map(r=>[r.id,r]));
+for(const c of result.categories){const def=registry.get(c.id);if(def.disposition==='alias-existing-definition'){assert(ownership.every(m=>m.records.every(r=>r.categoryId!==c.id)));continue;}const expected=[...new Set(c.holders.map(r=>r.manager==='Tom'?'Thommy':r.manager))].sort();const actual=ownership.filter(m=>m.records.some(r=>r.categoryId===c.id&&r.ownsCandidate)).map(m=>m.manager).sort();assert.deepEqual(actual,expected,c.id);}
+for(const m of ownership){assert.equal(m.candidateOwnedCount,m.records.filter(r=>r.ownsCandidate).length);assert(m.records.every(r=>r.publication==='held-pending-full-registry-certification'));}
 assert.equal(result.coverage.managerSeasons,98);
 assert.equal(result.coverage.championshipGames,46);
 assert.equal(result.coverage.singleWeekGames,40);
