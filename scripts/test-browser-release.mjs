@@ -308,9 +308,9 @@ try{
      errors.push(width+' '+route+' missing six-destination personal manager hub');
     else{
      const destinations=await hub.locator('.manager-home-hub-tile').allInnerTexts();
-     for(const label of ['Career story','My records','Every season','Rivalries','Report card','Drafts & trades'])
+     for(const label of ['Career','Records','Seasons','Rivalries','Report card','Front office'])
       if(!destinations.some(x=>x.includes(label)))errors.push(width+' '+route+' lacks hub destination '+label);
-     const recordHref=await hub.locator('a').filter({hasText:'My records'}).getAttribute('href');
+     const recordHref=await hub.locator('a').filter({hasText:'Records'}).getAttribute('href');
      if(!recordHref||!recordHref.includes('manager='))errors.push(width+' '+route+' personal Records link missing manager scope');
      // Test the real journey through the manager hub, including identity aliases.
      // The Record Book must hydrate the correct portfolio rather than defaulting to Stilly.
@@ -319,7 +319,7 @@ try{
       const visitor=await context.newPage();
       try{
        await visitor.goto(baseUrl+route,{waitUntil:'domcontentloaded',timeout:15000});
-       await visitor.locator('.manager-home-hub-tile').filter({hasText:'My records'}).click();
+       await visitor.locator('.manager-home-hub-tile').filter({hasText:'Records'}).click();
        const expectedManager=managerSlug==='tom'?'Thommy':'JMid';
        await visitor.waitForURL(url=>url.pathname.endsWith('/managers/record-books.html')&&
         url.searchParams.get('manager')===expectedManager,{timeout:15000});
@@ -383,7 +383,7 @@ try{
      try{
       await visitor.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
       await visitor.locator('.manager-home-hub').waitFor({state:'visible',timeout:10000});
-      await visitor.locator('.manager-home-hub button').filter({hasText:'Every season'}).click();
+      await visitor.locator('.manager-home-hub button').filter({hasText:'Seasons'}).click();
       if(!await visitor.locator('#season-history').isVisible()||
          await visitor.locator('body').evaluate(el=>el.classList.contains('profile-landing')))
        errors.push(width+' Stilly Every season hub destination failed to reveal archive');
