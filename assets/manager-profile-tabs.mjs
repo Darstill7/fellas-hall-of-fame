@@ -708,7 +708,7 @@ if(gm4Host&&profileName){
  await mount({name:profileName==='Tom'?'Thommy':profileName,host});
  }});topic.targets=targets;return topic});
  const tile=gm4Host.querySelector('button[data-profile-action="front-office"]');
- if(tile)tile.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();topics.find(t=>t.shell.id==='gm47-front-office').reveal();topics.find(t=>t.shell.id==='gm47-front-office').shell.scrollIntoView({block:'start',behavior:'auto'});topics.find(t=>t.shell.id==='gm47-front-office').shell.querySelector('summary').focus({preventScroll:true})},{capture:true});
+ if(tile)tile.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const fold=dir.closest('.franchise-v70-research');if(fold)fold.open=true;topics.find(t=>t.shell.id==='gm47-front-office').reveal();topics.find(t=>t.shell.id==='gm47-front-office').shell.scrollIntoView({block:'start',behavior:'auto'});topics.find(t=>t.shell.id==='gm47-front-office').shell.querySelector('summary').focus({preventScroll:true})},{capture:true});
  // A compact profile-specific navigation row leads directly to the existing
  // deferred chapters. No second router or duplicate data requests.
  const shortcuts=document.createElement('nav');shortcuts.className='portfolio54-shortcuts';shortcuts.setAttribute('aria-label','Personal portfolio shortcuts');
@@ -902,7 +902,7 @@ if(document.body.classList.contains('franchise-v60')){
   hero?.querySelector('.portfolio54-shortcuts')?.addEventListener('click',()=>{fold.open=true},{capture:true});
   hub.querySelector('[data-profile-action="front-office"]')?.addEventListener('click',()=>{fold.open=true},{capture:true});
   // Reveal the outer disclosure when a deferred topic is opened, without preventing manual collapse.
-  new MutationObserver(records=>{if(records.some(r=>r.target.open)&&!fold.open)fold.open=true}).observe(chapters,{subtree:true,attributes:true,attributeFilter:['open']});
+  // Explicit shortcut and hash controllers own disclosure state; avoid observing nested toggle mutations.
  }
 }
 // Gold trophy treatment is earned, never applied to a zero-championship card.
