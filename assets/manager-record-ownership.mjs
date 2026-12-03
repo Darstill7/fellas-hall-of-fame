@@ -146,18 +146,30 @@ export async function mountRecordOwnership(){
  const picker=document.getElementById('manager');
  if(!root||!picker)return;
  try{
-  const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(["careerRecords","seasonGuide","espnBrackets","sleeperBrackets","sleeperPlacements","placementReceipts","finalPlacements"].map(loadLeagueData));
-  const identity=await loadManagerIdentity();
-  const postseason={espn,sleeper,placements,placementReceipts,allEra,identity};
+  // Preview is explicit and fail-closed; never silently substitute legacy numbers.
+  const preview=new URLSearchParams(location.search).get('recordRegistryPreview')==='1';
+  let getOwned,categoryCount=recordCategoryLabels.length;
+  if(preview){
+   const {createRecordRegistryView}=await import('./record-registry-view.mjs');
+   const response=await fetch(new URL('../data-integrity/record-registry-preview.generated.json',import.meta.url),{cache:'no-store'});
+   if(!response.ok)throw Error('Record registry preview unavailable; generate it in this checkout first');
+   const view=createRecordRegistryView(await response.json(),{allowPreview:true});
+   getOwned=view.owned;categoryCount=view.categoryCount;
+  }else{
+   const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(["careerRecords","seasonGuide","espnBrackets","sleeperBrackets","sleeperPlacements","placementReceipts","finalPlacements"].map(loadLeagueData));
+   const identity=await loadManagerIdentity();
+   const postseason={espn,sleeper,placements,placementReceipts,allEra,identity};
+   getOwned=manager=>findOwnedRecords(archive,guide,manager,postseason);
+  }
   const draw=()=>{
    const manager=picker.value;
-   const owned=findOwnedRecords(archive,guide,manager,postseason);
+   const owned=getOwned(manager);
    root.replaceChildren();
    const heading=document.createElement('h2');heading.textContent='Records '+manager+' owns · '+owned.length;root.append(heading);
-   const intro=document.createElement('p');intro.className='muted';intro.textContent='First place in '+recordCategoryLabels.length+' verified categories. Shared records are labeled; personal bests appear below.';root.append(intro);
+   const intro=document.createElement('p');intro.className='muted';intro.textContent=(preview?'Development preview — not published. ':'')+'First place in '+categoryCount+' '+(preview?'proposed':'verified')+' categories. Shared records are labeled; personal bests appear below.';root.append(intro);
    if(!owned.length){
     const message=document.createElement('p');message.className='note';
-    message.textContent='No league-leading record in these '+recordCategoryLabels.length+' verified categories yet. See personal records below for this manager’s biggest performances.';
+    message.textContent='No league-leading record in these '+categoryCount+' categories yet. See personal records below for this manager’s biggest performances.';
     root.append(message);return;
    }
    const list=document.createElement('div');list.className='owned-record-grid';
@@ -167,7 +179,7 @@ export async function mountRecordOwnership(){
     const value=document.createElement('strong');value.textContent=String(r.value)+(r.unit==='pts'?' pts':r.unit==='%'?'%':' '+r.unit);
     const context=document.createElement('p');context.textContent=r.context;
     const scope=document.createElement('small');scope.textContent=(r.shared?'Shared league record · ':'League record · ')+r.scope;
-    card.append(label,value,context,scope);mountRecordShare(card,manager,r);list.append(card);
+    card.append(label,value,context,scope);if(!preview)mountRecordShare(card,manager,r);list.append(card);
    }
    root.append(list);
   };
