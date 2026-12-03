@@ -113,3 +113,20 @@ Port only unique evidence, calculations, safeguards or features to the appropria
 ## Closure gate
 
 Record original head SHA, changed paths, unique evidence status, replacement path/commit, and validation outcome before closure. Preserve any unintegrated artifact in a hash-verified evidence archive. Original branches remain until the replacement/archive is merged and verified. Research marked provisional remains provisional. This inventory does not approve publication of recovered records.
+
+## Historical research consolidation — certified handoff
+
+Central historical database validation run 47199553413 passed at 0f31b3008cb51e73f22a38a5928b170ef25e1dac. All 104 original research artifacts from the eight PRs below are preserved with original Git blob hashes in data-integrity/research-recovery/record-research-*.json, loaded into central evidence and independently verified. The original research drafts can be retired as redundant active work, with remaining implementation tracked here and in #347. Closing is not publication, production merge, or branch deletion.
+
+| Original PR | Certified handoff | Outstanding production requirement |
+|---|---|---|
+| #198 | Phase 1 source archive and recovered candidate engine | Review semantic duplicates and eligibility |
+| #202 | Shared weekly/rivalry candidate calculations | Publish only through common registry |
+| #204 | 14 turnaround definitions | Publication and overlap review |
+| #205 | 11 collapse definitions | Publication and overlap review |
+| #206 | 10 playoff definitions | Validate seed scope before publication |
+| #208 | Original registry source archive and candidate ownership index | Unified official/held registry and full portfolio projection |
+| #230 | Original full ranking and heartbreak research archive | Preserve complete incumbent rankings and candidate eligibility |
+| #318 | 62 original artifacts plus central candidate/player/ownership evidence | Final 12 acquisition definitions not yet integrated; retain schedule, player directory/Hall research and all preview features for explicit disposition |
+
+All eight original branches must be retained until the archive is merged and certified on main. #347 remains responsible for publishing only approved records, producing the central website projection and explicitly resolving outstanding research before final closure. No provisional results are official merely because a source PR is closed.
