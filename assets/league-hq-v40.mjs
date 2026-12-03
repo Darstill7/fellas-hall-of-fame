@@ -10,6 +10,34 @@ export function hqCalendar(date=new Date()){
  const [theme,...order]=themes[day]??themes.Fri;
  return {day,theme,order};
 }
+// Editorial emphasis changes with the league's calendar, not its data cutoff.
+export function homepageEditorialPlan(date=new Date()){
+ const {day}=hqCalendar(date);
+ const plans={
+ Mon:['Weekend storylines','hangover','The latest published recap'],
+ Tue:['The week in review','hangover','The Tuesday Hangover'],
+ Wed:['Front office Wednesday','hangover','The latest published recap'],
+ Thu:['The weekly roast','shitter','The Weekly Shitter'],
+ Fri:['Rivalry weekend','shitter','The latest published issue'],
+ Sat:['From the archives','shitter','The latest published issue'],
+ Sun:['What is at stake','shitter','The latest published issue']
+ };
+ const [theme,lead,caption]=plans[day]??plans.Mon;
+ return {day,theme,lead,caption};
+}
+export function applyHomepageEditorialPlan(doc=document,date=new Date()){
+ const host=doc.getElementById('news');if(!host)return;
+ const plan=homepageEditorialPlan(date);
+ const lead=host.querySelector('[data-news="'+plan.lead+'"]');
+ const secondary=host.querySelector('[data-news="'+(plan.lead==='hangover'?'shitter':'hangover')+'"]');
+ if(!lead||!secondary)return;
+ host.append(lead,secondary);
+ lead.classList.add('editorial-lead');secondary.classList.remove('editorial-lead');
+ lead.classList.remove('editorial-secondary');secondary.classList.add('editorial-secondary');
+ const heading=host.querySelector('#news-heading');if(heading)heading.textContent='The press box';
+ const context=host.querySelector('[data-editorial-theme]');if(context)context.textContent=plan.theme+' · Published editions';
+ host.dataset.editorialDay=plan.day;
+}
 export function buildHQBriefing(d,personal,date=new Date()){
  if(!d||!Number.isInteger(d.week)||d.week<1||d.week>fellasLeague.regularSeasonWeeks||d.standings?.length!==10)return [];
  const remaining=fellasLeague.regularSeasonWeeks-d.week,items=[];
