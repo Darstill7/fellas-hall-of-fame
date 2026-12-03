@@ -57,5 +57,32 @@ export function buildRecoveredChampionshipKeeper(games,playoffs,boxes,starts,dra
  }
  metric('keeper-late-round-points','Observed keeper points costing round 10 or later',observed.filter(p=>p.round>=10),'points','high','pts');
  for(const p of ['QB','RB','WR','TE'])metric('keeper-position-'+p.toLowerCase()+'-points','Observed keeper points at '+p,observed.filter(r=>r.position===p),'points','high','pts');
- assert.equal(categories.length,51);return categories;
+
+ // Compare observed original-roster starter production, not hypothetical draft choices.
+ const median=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2:null};
+ const knownPosition=p=>p.payload?.position??null;
+ const weekPosition=new Map();
+ for(const s of starts){
+  const k=[s.year,s.week,s.position].join(':');
+  if(!weekPosition.has(k))weekPosition.set(k,[]);
+  weekPosition.get(k).push(cents(s.points));
+ }
+ const pairEdges=pairs.map(pair=>{
+  const a=pair.evidence.flatMap(p=>p.evidence.starterRows.map(s=>{const peers=weekPosition.get([s.year,s.week,s.position].join(':'))??[];return {playerId:s.playerId,week:s.week,points:cents(s.points),median:median(peers),peerCount:peers.length}}));
+  if(a.some(r=>r.median===null||r.peerCount<2))return null;
+  return {...pair,edge:Math.round(a.reduce((n,r)=>n+r.points-r.median,0))/100,evidence:{keepers:pair.evidence,comparisons:a}};
+ }).filter(Boolean);
+ for(const [direction,suffix] of [['high','max'],['low','min']])metric('keeper-pair-median-edge-'+suffix,'Observed keeper-pair points versus weekly positional starter median',pairEdges,'edge',direction,'pts');
+ const nonkeepers=draft.filter(p=>p.provider==='sleeper'&&p.keeper===false&&completed.has(p.year)&&knownPosition(p)&&Number.isInteger(p.round)).map(p=>{
+  const rows=starts.filter(s=>s.year===p.year&&s.roster===p.roster&&s.playerId===p.playerId&&regular.has([s.year,s.week,norm(p.manager)].join(':'))).sort((a,b)=>a.week-b.week);
+  return {manager:norm(p.manager),year:p.year,playerId:p.playerId,round:p.round,position:knownPosition(p),points:rows.reduce((n,s)=>n+cents(s.points),0),evidence:{receiptKey:p.receiptKey,starterRows:rows}};
+ });
+ const peerRows=nonkeepers.flatMap(p=>{
+  const peers=nonkeepers.filter(q=>q.year===p.year&&q.round===p.round&&q.position===p.position&&q.playerId!==p.playerId);
+  if(!peers.length)return [];
+  const m=median(peers.map(q=>q.points));
+  return [{...p,edge:Math.round(p.points-m)/100,evidence:{pick:p,peerMedianCents:m,peerCount:peers.length,peerReceiptKeys:peers.map(q=>q.evidence.receiptKey)}}];
+ });
+ for(const [direction,suffix] of [['high','max'],['low','min']])add('draft-peer-return-'+suffix,'Observed round-position peer-adjusted draft return',peerRows.map(r=>({manager:r.manager,year:r.year,playerId:r.playerId,value:r.edge,evidence:r})),direction,'pts','Completed verified nonkeeper draft cohort; same-year same-round same-position peers excluding the selection itself; original-roster observed regular-season starter production; no causal decision grade.');
+ assert.equal(categories.length,55);return categories;
 }
