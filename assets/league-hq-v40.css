@@ -279,3 +279,10 @@
 .hq-v70.home-overview #conditional-record-watch{margin-top:12px}
 .hq-v70.home-overview .edition #cutoff{font-size:12px;line-height:1.4}
 @media(min-width:1100px){.hq-v70.home-overview main>#news{grid-row:2/4}.hq-v70.home-overview main>.hq40-league-link{grid-column:1/-1}}
+
+/* Editorial rhythm: lead publication changes without changing the publication boundary. */
+.hq-v70.home-overview #news .editorial-context{font-size:12px;line-height:1.5;color:#b7cad7;margin:-2px 0 10px}
+.hq-v70.home-overview #news .story.editorial-lead{background:#142635;border:1px solid #425361;border-left:3px solid var(--gold,#e3bd71);padding:18px}
+.hq-v70.home-overview #news .story.editorial-lead strong{font-size:clamp(22px,5vw,32px);line-height:1.2}
+.hq-v70.home-overview #news .story.editorial-secondary{background:transparent;border:0;border-bottom:1px solid #304350;padding:12px 0;box-shadow:none}
+.hq-v70.home-overview #news .story.editorial-secondary strong{font-size:17px;line-height:1.35}
