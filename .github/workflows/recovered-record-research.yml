@@ -4,6 +4,10 @@ on:
     branches: [maintenance/master-plan-reconciliation]
     paths:
       - 'assets/record-*-candidates.mjs'
+      - 'assets/expanded-record*.mjs'
+      - 'assets/unified-record-research.mjs'
+      - 'scripts/regenerate-expanded-records.mjs'
+      - 'scripts/test-unified-record-research.mjs'
       - 'scripts/test-record-scoring-candidates.mjs'
       - 'scripts/test-recovered-record-families.mjs'
       - 'data/fellas-central-*.json'
@@ -20,3 +24,5 @@ jobs:
           node-version: '22'
       - run: node scripts/test-record-scoring-candidates.mjs
       - run: node scripts/test-recovered-record-families.mjs
+      - run: node scripts/regenerate-expanded-records.mjs --check
+      - run: node scripts/test-unified-record-research.mjs
