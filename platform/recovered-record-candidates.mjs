@@ -27,7 +27,7 @@ export function buildRecoveredRecordCandidates(games,playoffs){
    const record=a=>({w:count(a,r=>r.outcome==='W'),l:count(a,r=>r.outcome==='L'),t:count(a,r=>r.outcome==='T')});
    const first=record(rows.filter(r=>r.week<=midpoint)),second=record(rows.filter(r=>r.week>midpoint)),total=record(rows),last4=record(rows.slice(-4));
    const playoff=qualifiers.has(manager),finalist=[norm(final[0].home),norm(final[0].away)].includes(manager),champion=norm(final[0].winner)===manager;
-   seasons.push({manager,year,first,second,total,last4,midpoint,playoff,finalist,champion,deficit:-low,peak,erosion:peak-net,swing:second.w-second.l-first.w+first.l,longestWin,longestLoss,remainingWins:count(rows.slice(lowIndex+1),r=>r.outcome==='W'),rows});
+   seasons.push({manager,year,first,second,total,last4,midpoint,playoff,finalist,champion,deficit:Math.max(0,-low),peak,erosion:peak-net,swing:second.w-second.l-first.w+first.l,longestWin,longestLoss,remainingWins:count(rows.slice(lowIndex+1),r=>r.outcome==='W'),rows});
   }
  }
  const season=(id,title,eligible,metric)=>add(id,title,seasons.filter(eligible).map(s=>({manager:s.manager,year:s.year,value:metric(s),evidence:s})).filter(r=>r.value>0));
@@ -55,7 +55,7 @@ export function buildRecoveredRecordCandidates(games,playoffs){
  season('collapse-last-four-losses-playoff','Most final-four losses by playoff qualifier',p,s=>s.last4.l);
  season('collapse-longest-loss-run-missed-playoffs','Longest losing streak missing playoffs',s=>!p(s),s=>s.longestLoss);
  season('collapse-strongest-season-no-final','Most wins by playoff qualifier missing final',s=>p(s)&&!f(s),s=>s.total.w);
- const pg=playoffs.map(g=>{const winnerHome=norm(g.winner)===norm(g.home);assert(winnerHome||norm(g.winner)===norm(g.away));return {...g,winnerSeed:winnerHome?g.homeSeed:g.awaySeed,loserSeed:winnerHome?g.awaySeed:g.homeSeed};});
+ const pg=[...playoffs].sort((a,b)=>a.year-b.year||a.week-b.week||a.matchupId.localeCompare(b.matchupId)).map(g=>{const winnerHome=norm(g.winner)===norm(g.home);assert(winnerHome||norm(g.winner)===norm(g.away));return {...g,winnerSeed:winnerHome?g.homeSeed:g.awaySeed,loserSeed:winnerHome?g.awaySeed:g.homeSeed};});
  const upset=pg.filter(g=>g.winnerSeed>g.loserSeed);
  const event=(id,title,rows,side,metric,direction='high',unit='games')=>add(id,title,rows.map(g=>({manager:norm(g[side]),year:g.year,week:g.week,value:metric(g),evidence:g})),direction,unit);
  const career=(id,title,rows,side)=>{const m=new Map();for(const g of rows){const k=norm(g[side]);if(!m.has(k))m.set(k,[]);m.get(k).push(g)}add(id,title,[...m].map(([manager,evidence])=>({manager,value:evidence.length,evidence})));};
