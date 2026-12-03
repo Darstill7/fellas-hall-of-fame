@@ -68,10 +68,10 @@ const championLineups=reconcileChampionLineups(JSON.parse(championBytes.toString
 assert.equal(championLineups.length,12);
 recoveredCandidates.categories.push(...buildRecoveredChampionshipKeeper(f.matchups,[...titleEvidence.values()],championLineups,p.starts,receipts.draft));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
-assert.equal(recoveredCandidates.categoryCount,224);
+assert.equal(recoveredCandidates.categoryCount,228);
 recoveredCandidates.categories.push(...buildRecoveredTransactionRecords(p.identity,t.transactions,t.coverage,[...titleEvidence.values()]));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
-assert.equal(recoveredCandidates.categoryCount,248);
+assert.equal(recoveredCandidates.categoryCount,252);
 const playerChampionship=buildRecoveredPlayerChampionship(championLineups,p.starts);
 assert.equal(recoveredCandidates.coverage.championshipGames,titleEvidence.size);
 fs.rmSync(tmp,{force:true});
