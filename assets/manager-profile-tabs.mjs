@@ -831,7 +831,9 @@ function mountManagerSeasonPulse(){
   if(!standing||!Number.isFinite(standing.w)||!Number.isFinite(standing.l))throw Error('Current-season record unavailable');
   const stats=pulse.querySelector('.profile-season-pulse-stats');
   const fmt=value=>Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const data=[['Record',standing.w+'–'+standing.l+(standing.t?'–'+standing.t:'')],['Points for',fmt(standing.pf)],['Points against',fmt(standing.pa)]];
+  const ordered=[...season.standings].sort((a,b)=>b.w-a.w||a.l-b.l||b.pf-a.pf);
+  const rank=ordered.findIndex(row=>row.name===name)+1;
+  const data=[['Record',standing.w+'–'+standing.l+(standing.t?'–'+standing.t:'')],['Standing','#'+rank],['Points / game',standing.games>0?fmt(standing.pf/standing.games):'—']];
   for(const [label,value] of data){
    const card=document.createElement('div');card.className='profile-season-pulse-stat';
    const number=document.createElement('strong');number.textContent=value;
@@ -873,6 +875,35 @@ function mountOptionalManagerAnalysis(){
 }
 mountManagerSeasonPulse();
 mountOptionalManagerAnalysis();
+// One franchise landing hierarchy: identity, season, destinations, then career research.
+// Preserve the original nodes and controllers so deep links and historical evidence still work.
+if(document.body.classList.contains('franchise-v60')){
+ document.body.classList.add('franchise-v70');
+ const hero=profileHero,hub=document.querySelector('.manager-home-hub'),pulse=document.getElementById('profile-season-pulse'),story=document.querySelector('.hof-career-exhibit'),quick=document.querySelector('.manager-home-base'),switcher=document.querySelector('.hof-manager-switcher');
+ if(hero&&pulse&&hub){
+  hero.after(pulse);pulse.after(hub);
+  if(story)hub.after(story);
+  if(switcher)(story||hub).after(switcher);
+  if(quick)(switcher||story||hub).after(quick);
+ }
+ const directoryHeading=hub?.querySelector('h2');if(directoryHeading)directoryHeading.textContent='Franchise';
+ const directoryNote=hub?.querySelector('.manager-home-hub-note');if(directoryNote)directoryNote.textContent='Career history, records and roster decisions.';
+ const labels=hub?.querySelectorAll('.manager-home-hub-tile .manager-home-hub-copy strong');
+ if(labels?.length===6){labels[0].textContent='Career';labels[1].textContent='Records';labels[2].textContent='Seasons';labels[5].textContent='Front office';}
+ // Keep the deferred research chapters intact but do not compete with the primary directory.
+ const chapters=hub?.querySelector('.gm47-directory');
+ if(chapters){
+  const fold=document.createElement('details');fold.className='franchise-v70-research';
+  const summary=document.createElement('summary');summary.textContent='More franchise insights';
+  chapters.before(fold);fold.append(summary,chapters);
+  const revealAncestors=()=>{if(/^#gm(?:4|45|46|47)/.test(location.hash))fold.open=true};
+  revealAncestors();window.addEventListener('hashchange',revealAncestors);
+  // Existing shortcut controllers may change the URL with replaceState, which emits no hashchange.
+  hero?.querySelector('.portfolio54-shortcuts')?.addEventListener('click',()=>{fold.open=true},{capture:true});
+  hub.querySelector('[data-profile-action="front-office"]')?.addEventListener('click',()=>{fold.open=true},{capture:true});
+  new MutationObserver(()=>{if(chapters.querySelector('details[open]'))fold.open=true}).observe(chapters,{subtree:true,attributes:true,attributeFilter:['open']});
+ }
+}
 // Gold trophy treatment is earned, never applied to a zero-championship card.
 const championshipHighlight=document.querySelector('main .profile-career-highlight:first-child');
 const championshipCount=championshipHighlight?.querySelector('strong');
