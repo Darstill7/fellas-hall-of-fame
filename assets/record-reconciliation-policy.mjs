@@ -46,8 +46,8 @@ export const candidatePolicy={
  'heartbreak-five-point-losses':'drilldown',
  'heartbreak-over-150-losses':'release-preview',
  'heartbreak-over-125-within-five':'drilldown',
- 'fortune-season-surplus':'review-specialty',
- 'heartbreak-season-shortfall':'review-specialty'
+ 'fortune-season-surplus':'release-preview',
+ 'heartbreak-season-shortfall':'release-preview'
 };
 export function reconcileRecordPolicy(research){
  const baseline=research.categories.filter(c=>c.status==='published-baseline');
