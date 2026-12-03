@@ -266,3 +266,16 @@
 .hq-v70.league-standings-view [data-league-panel="scores"],.hq-v70.league-scores-view [data-league-panel="standings"]{display:none!important}
 .hq-v70.league-view .league-local-nav a[aria-current=page]{box-shadow:inset 0 -2px var(--gold)}
 .hq-v70.more-view [data-hq60-records]{font-weight:700}
+
+/* v7 homepage: a team snapshot, editorial lead and compact league briefing. */
+.hq-v70.home-overview .hq70-franchise-link{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:12px;font-weight:700}
+.hq-v70.home-overview .personal-top{align-items:start}
+.hq-v70.home-overview #news .story.hangover{background:#142635;border:1px solid #425361;border-left:3px solid var(--gold);padding:18px}
+.hq-v70.home-overview #news .story.hangover strong{font-size:clamp(22px,5vw,32px);line-height:1.2}
+.hq-v70.home-overview #news .story.shitter{background:transparent;padding:10px 0;border-bottom:1px solid var(--line)}
+.hq-v70.home-overview .hq40-briefing-item{min-height:56px}
+.hq-v70.home-overview .hq40-arrow{color:var(--muted);font-size:20px}
+.hq-v70.home-overview .hq60-history-fold{margin-top:0}
+.hq-v70.home-overview #conditional-record-watch{margin-top:12px}
+.hq-v70.home-overview .edition #cutoff{font-size:12px;line-height:1.4}
+@media(min-width:1100px){.hq-v70.home-overview main>#news{grid-row:2/4}.hq-v70.home-overview main>.hq40-league-link{grid-column:1/-1}}
