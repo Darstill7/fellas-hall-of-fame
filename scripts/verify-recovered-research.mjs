@@ -8,6 +8,7 @@ import {reconcileChampionLineups,buildRecoveredChampionshipKeeper} from '../plat
 import fs from 'node:fs';
 import {buildRecoveredTransactionRecords} from '../platform/recovered-transaction-records.mjs';
 import {loadRecoveredTransactionWindows} from '../platform/recovered-transaction-windows.mjs';
+import {buildRecoveredPlayerChampionship} from '../platform/recovered-player-championship.mjs';
 import {reviewRecoveredRegistry,buildRecoveredOwnership} from '../platform/recovered-record-registry.mjs';
 const source=loadRecoveredResearch();
 const expected=new Map([[198,9],[202,4],[204,4],[205,4],[206,4],[208,4],[230,13],[318,62]]);
@@ -48,6 +49,12 @@ for(const r of recovered.facts)assert(!txIds.has(r.year+':'+r.id),'Uncertified r
 result.categories.push(...buildRecoveredTransactionRecords(identities,tx,evidence('transactionCoverage'),playoffs));
 result.categoryCount=result.categories.length;
 assert.equal(result.categoryCount,244);
+const playerChampionship=buildRecoveredPlayerChampionship(boxes,payloads('starter'));
+assert.equal(playerChampionship.categories.length,19);
+assert.equal(playerChampionship.coverage.observed,108);
+assert.deepEqual(evidence('recoveredPlayerRecord'),playerChampionship.categories);
+assert.deepEqual(evidence('recoveredPlayerCoverage'),[playerChampionship.coverage]);
+for(const c of playerChampionship.categories){assert.equal(c.ownerType,'player');assert(c.rankings.every(r=>r.playerId&&Number.isFinite(r.value)));assert.deepEqual(c.holders,c.rankings.filter(r=>r.rank===1));}
 for(const c of result.categories.filter(c=>c.id.startsWith('transaction-')))assert(c.entries>0,'No eligible transaction observations: '+c.id);
 assert.deepEqual(evidence('recoveredRecordRegistry'),reviewRecoveredRegistry(result.categories));
 const ownership=buildRecoveredOwnership(result.categories);
