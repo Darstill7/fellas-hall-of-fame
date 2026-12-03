@@ -98,7 +98,12 @@ try{
         await nav.locator('[data-app-tab="league"]').click();
         await page.locator('.standing:not(.head)').first().waitFor({state:'visible',timeout:15000});
         const leagueTitle=await page.locator('main h1').innerText();
+        if(await page.locator('.matchup').first().isVisible())findings.push(engine+' '+width+' '+key+' scores should not compete with standings');
+        await page.screenshot({path:path.join(output,engine+'-'+width+'-league-standings.png')});
+        await page.locator('[data-league-view=scores]').click();
         await page.locator('.matchup').first().waitFor({state:'visible',timeout:15000});
+        if(await page.locator('#standings').isVisible())findings.push(engine+' '+width+' '+key+' standings should be hidden in scores view');
+        await page.screenshot({path:path.join(output,engine+'-'+width+'-league-scores.png')});
         await nav.locator('[data-app-tab="team"]').click();
         await page.locator('#my-manager').waitFor({state:'visible'});
         const franchiseTitle=await page.locator('main h1').innerText();
