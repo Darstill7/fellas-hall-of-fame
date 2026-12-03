@@ -177,3 +177,23 @@ Delivery order: (1) complete repository reconciliation and evidence preservation
 ## Homepage, directory and entryway retirement
 
 #281 (2 artifacts), #283 (5 artifacts), #315 (23 artifacts): central historical database validation passed at ba785d2a0c61809747dc19f7210b448611e7a6b8, run 47209815133. Original source retained with blob hashes. #332/#347 own career comparison, sorting, identity-aware W-L-T/titles and fail-closed directory fallback (#283); #271/#332 own six-entryway semantic/duplicate ID/local link and asset regression checks (#281); #332/#271/#300 own compact projection parity, stale/missing fallback and performance measurements, commissioner health and editorial evidence reconciliation (#315). Main already contains compact projection generator and performance benchmark. Do not overwrite newer production modules or restore obsolete Week 11 snapshots. Closing these drafts transfers outstanding obligations; it is not production certification. Original branches retained.
+
+## Commissioner clarification: retain genuine projects, retire redundant PRs
+
+Phase 1 success is a clean, intentional active backlog, not an arbitrary zero count achieved by closing useful projects. The commissioner explicitly approves retaining legitimate unfinished website project PRs for later development, provided their statistics are migrated to the central repository hub. No new feature development in Phase 1. Audit each surviving PR's data dependencies, assign a single authoritative owner, document remaining requirements, and replace obsolete stacks only after safe handoff. Retain projects as draft until common-source integration is certified; do not merge an obsolete branch solely to close it.
+
+### Certified legacy UI handoffs
+
+All 27 original artifacts from #44, #80, #101, #103, #112, #227, #228 passed central historical database certification at c25e4df1861eec7e76b7339db9ce9e435feb9972 (run 47210799031). Retire those separate historical branches with the following obligations transferred:
+
+| PR | Retained requirement | Owner |
+|---|---|---|
+| #44 | Career Legacy OVR milestones, year-end changes and title/rank context, distinguish decision grades and source cutoffs | #332 / #347 |
+| #80 | Completed-season page checks from verified year, champion, standings and source coverage; no hardcoded champion fixture | #328 / #332 |
+| #101 | Simplified rivalry navigation, semantic main and removal of legacy mobile dock; HQ already superseded | #326 |
+| #103 | Trade counterparties, both recorded sides, dates, evidence gaps and qualified links | #276 / #346 |
+| #112 | Timeline received/sent assets, multi-team evidence and scoped comparable starter PF; never imply grades from points alone | #276 / #332 |
+| #227 | Premium responsive franchise timeline, manager deep links, title filter and accessible controls | #326 / #332 |
+| #228 | Per-season links to correct championship story, record portfolio, rivalry and current season | #326 / #332 |
+
+Use central projections for all numeric results; preserve original branches until durable consolidation merged and certified. Archived HTML is design evidence only. Close obsolete implementation PRs without treating transferred features as completed.
