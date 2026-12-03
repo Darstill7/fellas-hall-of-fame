@@ -34,7 +34,7 @@ export function buildScoringRecordCandidates(ledger,seasonGuide){
   included.push({year,week:week[0].week});
   for(const r of week){
    const highRank=1+week.filter(s=>s.points>r.points).length,lowRank=1+week.filter(s=>s.points<r.points).length;
-   rows.push({...r,highRank,lowRank});
+   rows.push({...r,highRank,lowRank,aboveMean:r.points*week.length>week.reduce((sum,x)=>sum+x.points,0)});
   }
  }
  const predicates=[r=>r.highRank===1,r=>r.lowRank===1,r=>r.highRank<=3,r=>r.lowRank<=3,r=>r.highRank<=3&&r.outcome==='L',r=>r.lowRank<=3&&r.outcome==='W'];
@@ -46,5 +46,5 @@ export function buildScoringRecordCandidates(ledger,seasonGuide){
   rankings.forEach((r,i)=>{r.rank=i&&r.value===rankings[i-1].value?rankings[i-1].rank:i+1});
   return {...d,unit:'weeks',direction:'high',rankings,holders:rankings.filter(r=>r.rank===1&&r.value>0).map(r=>r.manager)};
  });
- return {schema:'fellas-record-scoring-candidates-v1',status:'research-not-published',coverage:{regularMatchups:ids.size,included:included.sort(compare),excluded:excluded.sort(compare)},categories};
+ return {schema:'fellas-record-scoring-candidates-v1',status:'research-not-published',coverage:{regularMatchups:ids.size,included:included.sort(compare),excluded:excluded.sort(compare)},categories,weeklyRows:rows};
 }
