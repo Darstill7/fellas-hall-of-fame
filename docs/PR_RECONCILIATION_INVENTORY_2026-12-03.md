@@ -143,3 +143,12 @@ Original artifacts for #272 (5), #274 (6), #280 (12) are preserved as inert hash
 ## Historical trade audit recovery
 
 #290 (17 artifacts) and #291 (30 artifacts) archived with original source SHA and blob hashes. Independent replay and source/identity checks remain required before altering trade grades or historical scores. Preserve 2023 Evans/Koble roster identities, voided draft-pick rule and transaction-week boundary distinctions; use #346/#347 for final integration. Original branches remain open pending archive certification and handoff.
+
+## Record and trade research retirement handoff
+
+- #233: all 11 original artifacts certified at 24c758b901b11816e73b75e18e80df374fec0097, central DB run 47207344590. Preserve old PAR, positional sensitivity, original 44-trade reconstruction, passports and excluded-trade evidence as research only. #346/#347/#276 must reconcile methodology against locked receipts and current grading rules; no stale PAR result becomes official by closing this draft.
+- #170: both original files archived. Recover a dynamic scoring-streak view from verified weekly results, explicit regular/postseason scope and historical identity coverage. Strict greater-than thresholds, cross-season eligibility and schedule gaps require independent tests; do not publish the Week 8 snapshot.
+- #209: all six original files archived. #347 must recover full population rankings across original categories, tie-aware competition ranks, explicit noneligibility, manager identity and evidence links, never simply use truncated leaderboard entries.
+- #292: both original files archived. #347/#332 must preserve precise completed-week cutoff validation, duplicate-manager rejection, meaningful source-failure diagnostics and browser console reporting in the shared data architecture.
+
+#170/#209/#292 remain open until archive certification and explicit retirement. Original branches retained until central integration is merged. All archived code is inert evidence, not production input.
