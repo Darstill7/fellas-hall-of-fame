@@ -163,8 +163,8 @@ const rebuiltStreaks=Object.entries(streakDefinitions).map(([id,eligible])=>{
 });
 assert.equal(rebuiltStreaks.length,3);
 // Completed season archive reconstruction preserves its original win-rate rule.
-// Career rate counts ties as half wins; archived season rate counts actual wins only.
-// Keep alternate tie-inclusive ranks as research, never silently replace incumbents.
+// Career and canonical season rates count ties as half wins.
+// Keep the tie-inclusive cross-check for research compatibility.
 const seasonGroups=new Map();
 for(const row of appearances.filter(r=>r.year<2026)){
  const k=JSON.stringify([row.manager,row.year]);
@@ -175,7 +175,7 @@ const seasonDefinitions={
  'season-points':a=>a.reduce((s,x)=>s+x.p,0)/100,
  'season-average':a=>Math.round(a.reduce((s,x)=>s+x.p,0)/a.length)/100,
  'season-wins':a=>countWhere(a,x=>x.p>x.q),
- 'season-win-rate':a=>round2(100*countWhere(a,x=>x.p>x.q)/a.length),
+ 'season-win-rate':a=>round2(100*(countWhere(a,x=>x.p>x.q)+countWhere(a,x=>x.p===x.q)/2)/a.length),
  'season-point-diff':a=>a.reduce((s,x)=>s+x.p-x.q,0)/100,
  'season-140-club':a=>countWhere(a,x=>x.p>=14000)
 };
@@ -197,7 +197,7 @@ const rebuiltSeasons=Object.entries(seasonDefinitions).map(([id,value])=>{
  const personalBests=Object.create(null);
  for(const r of ranked){const b=personalBests[r.manager]??={rank:r.rank,value:r.value,marks:[]};if(b.rank===r.rank)b.marks.push(r);}
  const alternate=id==='season-win-rate'?rankSeasonRows(ranked.map(r=>({...r,value:round2(100*(r.evidence.wins+r.evidence.ties/2)/r.evidence.games)}))):null;
- return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,personalBests,alternateTieInclusiveRanks:alternate,status:'archived-scope-reconstructed-not-recertified',stageBasis:'corrected central regular-season ledger',ratePolicy:id==='season-win-rate'?'archived wins / games; alternate tie-half methodology awaiting review':null,pointsBasis:'summed matchup scores, not official season PF'};
+ return {id,cutoff,population:ranked.length,archivedEntriesMatched:cat.leaders.length,ranked,personalBests,alternateTieInclusiveRanks:alternate,status:'archived-scope-reconstructed-not-recertified',stageBasis:'corrected central regular-season ledger',ratePolicy:id==='season-win-rate'?'canonical win credits (wins plus half ties) / games':null,pointsBasis:'summed matchup scores, not official season PF'};
 });
 assert.equal(rebuiltSeasons.length,6);
 const mitchInterruption=ledger.games.find(g=>g.year===2025&&g.week===16&&g.stage!=='regular'&&((g.home==='Mitch'&&g.homeScore<g.awayScore)||(g.away==='Mitch'&&g.awayScore<g.homeScore)));
