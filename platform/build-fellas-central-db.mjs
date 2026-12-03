@@ -57,10 +57,10 @@ const recoveredCandidates=buildRecoveredRecordCandidates(f.matchups,[...titleEvi
 assert.equal(recoveredCandidates.categoryCount,35);
 recoveredCandidates.categories.push(...buildRecoveredWeeklyRecords(f.matchups,new Set([...titleEvidence.values()].map(g=>g.year))));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
-assert.equal(recoveredCandidates.categoryCount,68);
+assert.equal(recoveredCandidates.categoryCount,72);
 recoveredCandidates.categories.push(...buildRecoveredFrontOffice(f.matchups,[...titleEvidence.values()],p.starts,p.identity,receipts.claims,receipts.coverage));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
-assert.equal(recoveredCandidates.categoryCount,169);
+assert.equal(recoveredCandidates.categoryCount,173);
 const championPath='data/championship_player_boxscores_2020_2025_v1.json';
 const championBytes=fs.readFileSync(championPath);
 sources[championPath]=crypto.createHash('sha1').update('blob '+championBytes.length+'\0').update(championBytes).digest('hex');
@@ -68,10 +68,10 @@ const championLineups=reconcileChampionLineups(JSON.parse(championBytes.toString
 assert.equal(championLineups.length,12);
 recoveredCandidates.categories.push(...buildRecoveredChampionshipKeeper(f.matchups,[...titleEvidence.values()],championLineups,p.starts,receipts.draft));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
-assert.equal(recoveredCandidates.categoryCount,220);
+assert.equal(recoveredCandidates.categoryCount,224);
 recoveredCandidates.categories.push(...buildRecoveredTransactionRecords(p.identity,t.transactions,t.coverage,[...titleEvidence.values()]));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
-assert.equal(recoveredCandidates.categoryCount,244);
+assert.equal(recoveredCandidates.categoryCount,248);
 const playerChampionship=buildRecoveredPlayerChampionship(championLineups,p.starts);
 assert.equal(recoveredCandidates.coverage.championshipGames,titleEvidence.size);
 fs.rmSync(tmp,{force:true});
