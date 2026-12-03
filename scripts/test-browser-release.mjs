@@ -349,12 +349,12 @@ try{
       const cards=[...document.querySelectorAll('.manager-home-hub-tile')].map(el=>el.getBoundingClientRect());
       return {featureRight:feature?.getBoundingClientRect().right||0,featureWidth:feature?.getBoundingClientRect().width||0,
        cards:cards.map(c=>({left:c.left,right:c.right,height:c.height})),hubTop:hub?.getBoundingClientRect().top||0,
-       featureBottom:feature?.getBoundingClientRect().bottom||0};
+       featureTop:feature?.getBoundingClientRect().top||0,hubBottom:hub?.getBoundingClientRect().bottom||0};
      });
      if(layout.featureRight>width+2||layout.cards.some(c=>c.right>width+2||c.height<60)||
         layout.cards.some(c=>c.right-c.left<135)||
-        layout.hubTop<layout.featureBottom-2)
-      errors.push(width+' '+route+' story must precede six readable franchise destinations: '+JSON.stringify(layout));
+        layout.featureTop<layout.hubBottom-2)
+      errors.push(width+' '+route+' six readable franchise destinations must precede the career story: '+JSON.stringify(layout));
      const editorialOrder=await page.evaluate(()=>{
       const season=document.querySelector('#profile-season-pulse');
       const story=document.querySelector('.hof-career-exhibit');
