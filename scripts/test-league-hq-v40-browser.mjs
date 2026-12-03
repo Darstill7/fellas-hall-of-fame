@@ -29,8 +29,25 @@ try{
  const checkOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horizontal document overflow');
  // Capture real viewports independently of full-page screenshot stitching.
  const viewportEvidence=async(route)=>{
-   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-   await page.waitForFunction(()=>scrollY<2);
+   // Recompute the reachable scroll range while disclosure layout settles.
+   // WebKit can apply a deferred fragment/focus scroll after the first request.
+   const position=async(top,stage)=>{
+     let observed;
+     for(let attempt=0;attempt<5;attempt++){
+       observed=await page.evaluate(async requested=>{
+         const scroller=document.scrollingElement;
+         const target=Math.min(requested,Math.max(0,scroller.scrollHeight-scroller.clientHeight));
+         window.scrollTo({left:0,top:target,behavior:'instant'});
+         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+         return {target,actual:scrollY,max:Math.max(0,scroller.scrollHeight-scroller.clientHeight)};
+       },top);
+       if(Math.abs(observed.actual-observed.target)<3)break;
+     }
+     assert(Math.abs(observed.actual-observed.target)<3,route+' '+stage+' scroll position: '+JSON.stringify(observed));
+     if(top>0&&observed.max>=50)assert(observed.actual>=Math.min(top,observed.max)-3,route+' did not scroll');
+     console.log('SCROLL',engine,width,route,stage,JSON.stringify(observed));
+   };
+   await position(0,'top');
    const nav=page.locator('.fellas-app-nav');
    const verify=async()=>{
      const b=await nav.boundingBox();
@@ -44,12 +61,10 @@ try{
    };
    await verify();
    await page.screenshot({path:out+'/'+engine+'-'+width+'-'+route+'-viewport-top.png',animations:'disabled'});
-   await page.evaluate(()=>window.scrollTo({top:Math.min(650,Math.max(0,document.documentElement.scrollHeight-innerHeight)),behavior:'instant'}));
-   await page.waitForFunction(()=>Math.abs(scrollY-Math.max(0,Math.min(650,document.documentElement.scrollHeight-innerHeight)))<3);
+   await position(650,'scrolled');
    await verify();
    await page.screenshot({path:out+'/'+engine+'-'+width+'-'+route+'-viewport-scroll.png',animations:'disabled'});
-   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-   await page.waitForFunction(()=>scrollY<2);
+   await position(0,'reset');
  };
 
  await checkOverflow();
