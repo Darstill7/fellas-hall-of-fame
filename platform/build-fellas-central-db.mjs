@@ -12,6 +12,7 @@ import {buildRecoveredRecordCandidates} from './recovered-record-candidates.mjs'
 import {buildRecoveredWeeklyRecords} from './recovered-weekly-records.mjs';
 import {buildRecoveredFrontOffice} from './recovered-front-office-records.mjs';
 import {reconcileChampionLineups,buildRecoveredChampionshipKeeper} from './recovered-championship-keeper.mjs';
+import {loadRecoveredTransactionWindows} from './recovered-transaction-windows.mjs';
 import {reviewRecoveredRegistry} from './recovered-record-registry.mjs';
 const root=process.cwd();
 const dir=path.join(root,'data-integrity');
@@ -30,6 +31,8 @@ const receipts=loadHistoricalReceipts(p.identity);
 for(const [source,sha] of Object.entries(receipts.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const gradeSources=loadTradeGradeSources();
 for(const [source,sha] of Object.entries(gradeSources.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const recoveredTransactions=loadRecoveredTransactionWindows(p.identity,t.transactions);
+for(const [source,sha] of Object.entries(recoveredTransactions.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const recoveredResearch=loadRecoveredResearch(root);
 for(const [source,sha] of Object.entries(recoveredResearch.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const playoffPath='data/playoff_explorer_verified_2016_2025_v1.json';
@@ -107,13 +110,13 @@ try{
  insert('INSERT INTO identity VALUES (?,?,?,?)',p.identity.map(r=>[r.year,r.roster,r.manager,j(r)]));
  insert('INSERT INTO starter VALUES (?,?,?,?,?,?)',p.starts.map(r=>[r.year,r.week,r.roster,r.playerId,r.points,j(r)]));
  insert('INSERT INTO draft_pick VALUES (?,?,?,?,?)',p.picks.map(r=>[r.year,r.overall,r.roster,r.playerId,j(r)]));
- insert('INSERT INTO transaction_fact VALUES (?,?,?,?)',t.transactions.map(r=>[r.year,r.id,r.type,j(r)]));
+ insert('INSERT INTO transaction_fact VALUES (?,?,?,?)',[...t.transactions,...recoveredTransactions.facts].map(r=>[r.year,r.id,r.type,j(r)]));
  insert('INSERT INTO trade VALUES (?,?,?)',f.trades.map(r=>[r.year,r.id,j(r)]));
  insert('INSERT INTO trade_side VALUES (?,?,?,?)',f.trades.flatMap(r=>r.sides.map(s=>[r.year,r.id,s.rosterId,j(s)])));
  insert('INSERT INTO trade_acquisition VALUES (?,?,?,?,?)',f.trades.flatMap(r=>r.sides.flatMap(s=>s.incoming.map(a=>[r.year,r.id,s.rosterId,a.id,j(a)]))));
  insert('INSERT INTO trade_ownership VALUES (?,?,?,?,?)',t.ownership.map(r=>[r.year,r.tradeId,r.roster,r.playerId,j(r)]));
  insert('INSERT INTO roster_snapshot VALUES (?,?,?,?,?)',t.rosterSnapshot.map(r=>[r.year,r.observedOn,r.roster,r.playerId,j(r)]));
- for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,championLineup:championLineups,recoveredResearch:recoveredResearch.rows,recoveredRecordCandidate:recoveredCandidates.categories,recoveredRecordRegistry:reviewRecoveredRegistry(recoveredCandidates.categories),starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
+ for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,recoveredTransactionObservation:recoveredTransactions.observations,recoveredTransactionCoverage:recoveredTransactions.coverage,championLineup:championLineups,recoveredResearch:recoveredResearch.rows,recoveredRecordCandidate:recoveredCandidates.categories,recoveredRecordRegistry:reviewRecoveredRegistry(recoveredCandidates.categories),starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
  insert('INSERT INTO espn_draft_owner VALUES (?,?,?)',receipts.espnOwners.map(r=>[r.year,r.roster,r.manager]));
  insert('INSERT INTO draft_receipt VALUES (?,?,?,?,?,?,?,?,?,?,?)',receipts.draft.map(r=>[r.provider,r.year,r.receiptKey,r.roster,r.manager,r.playerId,r.overall,r.round,r.keeper===null?null:Number(r.keeper),Number(r.pickOrderVerified),j(r.payload)]));
  insert('INSERT INTO waiver_receipt VALUES (?,?,?,?,?,?,?)',receipts.claims.map(r=>[r.year,r.id,r.week,r.status,r.bid,j(r.managers),j(r.payload)]));
