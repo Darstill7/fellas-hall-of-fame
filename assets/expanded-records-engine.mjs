@@ -4,7 +4,7 @@ const round=n=>Math.round((n+Number.EPSILON)*100)/100;
 const sum=(a,f)=>round(a.reduce((n,x)=>n+f(x),0));
 const group=(rows,key)=>{const m=new Map();for(const r of rows){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return m};
 const cmp=(a,b)=>a.year-b.year||a.week-b.week;
-export function buildExpandedRecords(template,ledger,placements,asOf){
+export function buildExpandedRecords(template,ledger,placements,asOf,{onRankings}={}){
  const games=ledger.games.filter(g=>g.stage==='regular'&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore)&&g.home!==g.away);
  if(!games.length||new Set(games.map(g=>g.id)).size!==games.length)throw Error('Invalid regular-season ledger');
  const latest=[...games].sort(cmp).at(-1), completed=new Set(placements.seasons.map(s=>s.year));
@@ -53,6 +53,7 @@ export function buildExpandedRecords(template,ledger,placements,asOf){
   return {...c,description:c.key==='most-games'?'Count of recorded regular-season matchups in the canonical ledger.':c.description,qualifier:c.qualifier?.replace(/Completed seasons 2016–2025/,'Verified completed seasons')??null,entries:ranks.length,leaders:ranks.slice(0,20)};
  });
  if(categories.length!==pool.size)throw Error('Category definition coverage mismatch');
+ if(onRankings)onRankings(categories.map(c=>({key:c.key,label:c.label,group:c.group,unit:c.unit,direction:c.direction,description:c.description,qualifier:c.qualifier,rankings:ranked.get(c.key)})));
  const signatures=Object.fromEntries(template.currentManagers.map(manager=>{
   const best=categories.flatMap(c=>{const r=ranked.get(c.key).find(r=>r.manager===manager);return r?[{key:c.key,label:c.label,group:c.group,value:r.value,unit:c.unit,leagueRank:r.rank,evidence:r.evidence,season:r.year??null,scope:r.rank<=3?'League top-three':'Personal best'}]:[]});
   const ordered=[...best].sort((a,b)=>a.leagueRank-b.leagueRank||a.key.localeCompare(b.key));
