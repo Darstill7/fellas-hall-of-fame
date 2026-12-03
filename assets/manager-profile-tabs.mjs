@@ -901,7 +901,8 @@ if(document.body.classList.contains('franchise-v60')){
   // Existing shortcut controllers may change the URL with replaceState, which emits no hashchange.
   hero?.querySelector('.portfolio54-shortcuts')?.addEventListener('click',()=>{fold.open=true},{capture:true});
   hub.querySelector('[data-profile-action="front-office"]')?.addEventListener('click',()=>{fold.open=true},{capture:true});
-  new MutationObserver(()=>{if(chapters.querySelector('details[open]'))fold.open=true}).observe(chapters,{subtree:true,attributes:true,attributeFilter:['open']});
+  // Reveal the outer disclosure when a deferred topic is opened, without preventing manual collapse.
+  new MutationObserver(records=>{if(records.some(r=>r.target.open)&&!fold.open)fold.open=true}).observe(chapters,{subtree:true,attributes:true,attributeFilter:['open']});
  }
 }
 // Gold trophy treatment is earned, never applied to a zero-championship card.
