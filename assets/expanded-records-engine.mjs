@@ -50,7 +50,9 @@ export function buildExpandedRecords(template,ledger,placements,asOf,{onRankings
   const sorted=[...a].sort((x,y)=>(c.direction==='low'?1:-1)*(x.value-y.value)||x.manager.localeCompare(y.manager)||((x.year??0)-(y.year??0))||((x.week??0)-(y.week??0))||String(x.evidence.opponent??'').localeCompare(String(y.evidence.opponent??'')));
   const ranks=sorted.map((r,i)=>({...r,rank:i&&r.value===sorted[i-1].value?0:i+1}));for(let i=1;i<ranks.length;i++)if(!ranks[i].rank)ranks[i].rank=ranks[i-1].rank;
   ranked.set(c.key,ranks);
-  return {...c,description:c.key==='most-games'?'Count of recorded regular-season matchups in the canonical ledger.':c.description,qualifier:c.qualifier?.replace(/Completed seasons 2016–2025/,'Verified completed seasons')??null,entries:ranks.length,leaders:ranks.slice(0,20)};
+  // Keep the legacy serialization order independent of definition storage.
+  const {qualifier,entries,leaders,...definition}=c;
+  return {...definition,description:c.key==='most-games'?'Count of recorded regular-season matchups in the canonical ledger.':c.description,entries:ranks.length,qualifier:qualifier?.replace(/Completed seasons 2016–2025/,'Verified completed seasons')??null,leaders:ranks.slice(0,20)};
  });
  if(categories.length!==pool.size)throw Error('Category definition coverage mismatch');
  if(onRankings)onRankings(categories.map(c=>({key:c.key,label:c.label,group:c.group,unit:c.unit,direction:c.direction,description:c.description,qualifier:c.qualifier,rankings:ranked.get(c.key)})));
