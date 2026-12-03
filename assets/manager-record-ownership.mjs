@@ -150,10 +150,8 @@ export async function mountRecordOwnership(){
   const preview=new URLSearchParams(location.search).get('recordRegistryPreview')==='1';
   let getOwned,categoryCount=recordCategoryLabels.length;
   if(preview){
-   const {createRecordRegistryView}=await import('./record-registry-view.mjs');
-   const response=await fetch(new URL('../data-integrity/record-registry-preview.generated.json',import.meta.url),{cache:'no-store'});
-   if(!response.ok)throw Error('Record registry preview unavailable; generate it in this checkout first');
-   const view=createRecordRegistryView(await response.json(),{allowPreview:true});
+   const {loadRecordRegistryPreview}=await import('./record-registry-preview-loader.mjs');
+   const {view}=await loadRecordRegistryPreview();
    getOwned=view.owned;categoryCount=view.categoryCount;
   }else{
    const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(["careerRecords","seasonGuide","espnBrackets","sleeperBrackets","sleeperPlacements","placementReceipts","finalPlacements"].map(loadLeagueData));
