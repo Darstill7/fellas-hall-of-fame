@@ -2,13 +2,15 @@
 // Preview is deliberately not a public release authorization.
 import {buildUnifiedRecordResearch} from './unified-record-research.mjs';
 import {buildPostseasonAchievements} from './record-postseason-achievements.mjs';
+import {buildScoringSpecialties} from './record-scoring-specialties.mjs';
 import {reconcileRecordPolicy} from './record-reconciliation-policy.mjs';
 export function buildRecordRegistryPreview(inputs){
  const research=buildUnifiedRecordResearch(inputs);
  const policy=reconcileRecordPolicy(research);
  const postseason=buildPostseasonAchievements(inputs.playoffs,inputs.guide);
  const promoted=new Set(policy.candidates.filter(c=>c.eligibleForOfficialOwnership).map(c=>c.id));
- const official=[...research.categories.filter(c=>c.status==='published-baseline'),...postseason.categories,...research.categories.filter(c=>promoted.has(c.id))];
+ const specialties=buildScoringSpecialties(inputs.ledger,inputs.guide,inputs.playoffs);
+ const official=[...research.categories.filter(c=>c.status==='published-baseline'),...postseason.categories,...research.categories.filter(c=>promoted.has(c.id)),...specialties.categories];
  const ids=new Set(official.map(c=>c.id));
  if(ids.size!==official.length)throw Error('Duplicate official category');
  for(const p of policy.established.filter(p=>p.disposition==='distinct'))if(!ids.has(p.id))throw Error('Unmapped distinct achievement '+p.id);
@@ -25,8 +27,8 @@ export function buildRecordRegistryPreview(inputs){
   return [manager,{...groups,total:Object.values(groups).reduce((n,a)=>n+a.length,0)}];
  }));
  return {schema:'fellas-central-record-registry-v1',status:'preview-not-published',asOf:research.asOf,
-  coverage:{regularMatchups:research.publicProjection.recoveredRegularGames,regularScope:research.scope,completedBracketYears:postseason.coverage.years},
+  coverage:{regularMatchups:research.publicProjection.recoveredRegularGames,regularScope:research.scope,completedBracketYears:postseason.coverage.years,scoringSpecialties:specialties.coverage},
   categoryCount:categories.length,categories,ownership,
-  reconciliation:{established:policy.established,promotedCandidates:policy.candidates.filter(c=>c.eligibleForOfficialOwnership),withheldCandidates:policy.candidates.filter(c=>!c.eligibleForOfficialOwnership)}
+  reconciliation:{specialtyIds:specialties.categories.map(c=>c.id),established:policy.established,promotedCandidates:policy.candidates.filter(c=>c.eligibleForOfficialOwnership),withheldCandidates:policy.candidates.filter(c=>!c.eligibleForOfficialOwnership)}
  };
 }
