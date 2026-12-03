@@ -13,7 +13,7 @@ import {buildRecoveredWaiverProduction} from '../platform/recovered-waiver-produ
 import {loadLineupEvidence,buildRecoveredLineupRecords} from '../platform/recovered-lineup-records.mjs';
 import {reviewRecoveredRegistry,buildRecoveredOwnership,buildRecordPublicationAudit} from '../platform/recovered-record-registry.mjs';
 const source=loadRecoveredResearch();
-const expected=new Map([[198,9],[202,4],[204,4],[205,4],[206,4],[208,4],[230,13],[318,62],[236,1],[304,4],[201,4],[1,1],[285,7],[286,4],[287,4],[231,7],[270,5],[272,5],[274,6],[280,12]]);
+const expected=new Map([[198,9],[202,4],[204,4],[205,4],[206,4],[208,4],[230,13],[318,62],[236,1],[304,4],[201,4],[1,1],[285,7],[286,4],[287,4],[231,7],[270,5],[272,5],[274,6],[280,12],[290,17],[291,30]]);
 for(const [pr,n] of expected)assert.equal(source.rows.filter(r=>r.pr===pr).length,n,'Incomplete recovery for PR '+pr);
 const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
 const evidence=domain=>db.prepare('SELECT payload FROM evidence WHERE domain=? ORDER BY ordinal').all(domain).map(r=>JSON.parse(r.payload));
