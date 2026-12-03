@@ -1,0 +1,23 @@
+name: Historical punishment awards
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-punishment-awards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate cumulative consolation awards
+        run: node scripts/validate-punishment-awards.mjs
+      - name: Validate mathematical playoff bounds
+        run: node scripts/validate-playoff-record-bounds.mjs
+      - name: Validate keeper ownership and cost rules
+        run: node scripts/validate-keeper-candidates.mjs

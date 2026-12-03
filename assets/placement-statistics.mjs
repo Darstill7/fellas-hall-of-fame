@@ -14,6 +14,7 @@ export function auditPlacementStatistics(master,receipts){
   if(!Array.isArray(season.finishers)||season.finishers.length!==10||
      !Array.isArray(receipt.finalPlacements)||receipt.finalPlacements.length!==10)
    throw Error('A season must have exactly ten final places: '+year);
+  if(!receipt.shitterBowl||season.shitterOfTheYear!==receipt.shitterBowl.manager)throw Error('Cumulative Shitter Bowl award conflict '+year);
   const placed=[...season.finishers].sort((a,b)=>a.rank-b.rank);
   const source=[...receipt.finalPlacements].sort((a,b)=>a.place-b.place);
   if(new Set(placed.map(x=>x.manager)).size!==10)
@@ -27,7 +28,7 @@ export function auditPlacementStatistics(master,receipts){
     throw Error('Champion conflict '+year);
    if(row.rank===2&&row.manager!==receipt.championship.runnerUp)
     throw Error('Runner-up conflict '+year);
-   if(row.rank===10&&(row.manager!==season.shitterOfTheYear||row.manager!==receipt.toiletBowl.manager))
+   if(row.rank===10&&row.manager!==receipt.toiletBowl.manager)
     throw Error('Toilet Bowl final conflict '+year);
    if(row.scoreVerified===false)findings.push({year,place:row.rank,type:'score-reconciliation',
     message:'Placement verified; final game score differs between screenshot and archived matchup ledger'});
@@ -47,7 +48,8 @@ export function auditPlacementStatistics(master,receipts){
    championships:ranks.filter(n=>n===1).length,runnerUpFinishes:ranks.filter(n=>n===2).length,
    topThree:ranks.filter(n=>n<=3).length,topFive:ranks.filter(n=>n<=5).length,
    bottomThree:ranks.filter(n=>n>=8).length,
-   shitterOfTheYear:finishes.filter(f=>f.rank===10).map(f=>f.year)};
+   lastPlaceYears:finishes.filter(f=>f.rank===10).map(f=>f.year),
+   shitterOfTheYear:master.seasons.filter(s=>s.shitterOfTheYear===manager).map(s=>s.year)};
  }).sort((a,b)=>a.averageFinish-b.averageFinish||b.seasonsPlayed-a.seasonsPlayed||a.manager.localeCompare(b.manager));
  if(stats.reduce((sum,m)=>sum+m.seasonsPlayed,0)!==60)
   throw Error('Final placement coverage does not total sixty starts');
@@ -68,7 +70,7 @@ export function auditPlacementStatistics(master,receipts){
    stats.map(m=>({manager:m.manager,value:m.runnerUpFinishes})),'achievement'),
   leaders('most_bottom_three','Most bottom-three finishes (2020–2025)',
    stats.map(m=>({manager:m.manager,value:m.bottomThree})),'shame'),
-  leaders('most_shitter','Most Shitter of the Year finishes (2020–2025)',
+  leaders('most_shitter','Most Shitter of the Year awards (2020–2025)',
    stats.map(m=>({manager:m.manager,value:m.shitterOfTheYear.length})),'shame')
  ];
  return {version:1,scope:'Final postseason standings, Sleeper 2020–2025',

@@ -1,0 +1,307 @@
+{
+  "schema": "fellas-keeper-live-acquisition-evidence-v1",
+  "observedOn": "2026-12-02",
+  "source": "Completed Sleeper transactions recovered via Flaim, explicit provider weeks 9, 12 and 13",
+  "scope": "Supplemental ownership evidence only; not included in certified completed-week FAAB totals. Deduplicate against central acquisition receipts as weekly imports catch up.",
+  "rows": [
+    {
+      "year": 2026,
+      "manager": "Kuhl",
+      "roster": "9",
+      "bid": null,
+      "receipt": {
+        "id": "1433917710856630272",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "11577",
+            "name": "Will Shipley",
+            "position": "RB",
+            "team": "PHI"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Scott",
+      "roster": "5",
+      "bid": null,
+      "receipt": {
+        "id": "1433917674194219008",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "9756",
+            "name": "Jordan Addison",
+            "position": "WR",
+            "team": "MIN"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Scott",
+      "roster": "5",
+      "bid": null,
+      "receipt": {
+        "id": "1433917286711836672",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "13322",
+            "name": "Sam Roush",
+            "position": "TE",
+            "team": "CHI"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Thommy",
+      "roster": "3",
+      "bid": null,
+      "receipt": {
+        "id": "1433916078941028352",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "3"
+        ],
+        "players": [
+          {
+            "id": "PHI",
+            "name": "Philadelphia Eagles",
+            "position": "DEF",
+            "team": "PHI"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Scott",
+      "roster": "5",
+      "bid": 1,
+      "receipt": {
+        "id": "1433898178335211520",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "waiver",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "GB",
+            "name": "Green Bay Packers",
+            "position": "DEF",
+            "team": "GB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Scott",
+      "roster": "5",
+      "bid": 0,
+      "receipt": {
+        "id": "1433893910731575296",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "waiver",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "11557",
+            "name": "Joe Milton",
+            "position": "QB",
+            "team": "PHI"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "JMid",
+      "roster": "2",
+      "bid": 0,
+      "receipt": {
+        "id": "1433827847218147328",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "13294",
+            "name": "Makai Lemon",
+            "position": "WR",
+            "team": "PHI"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Stover",
+      "roster": "8",
+      "bid": 13,
+      "receipt": {
+        "id": "1425864555912790016",
+        "date": "2026-11-11",
+        "week": 9,
+        "type": "waiver",
+        "teamIds": [
+          "8"
+        ],
+        "players": [
+          {
+            "id": "5947",
+            "name": "Jakobi Meyers",
+            "position": "WR",
+            "team": "JAX"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Stover",
+      "roster": "8",
+      "bid": 11,
+      "receipt": {
+        "id": "1425864479043751936",
+        "date": "2026-11-11",
+        "week": 9,
+        "type": "waiver",
+        "teamIds": [
+          "8"
+        ],
+        "players": [
+          {
+            "id": "LAR",
+            "name": "Los Angeles Rams",
+            "position": "DEF",
+            "team": "LAR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Mitch",
+      "roster": "6",
+      "bid": 0,
+      "receipt": {
+        "id": "1425732596922343424",
+        "date": "2026-11-11",
+        "week": 9,
+        "type": "waiver",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "4663",
+            "name": "Austin Ekeler",
+            "position": "RB",
+            "team": "WAS"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Stover",
+      "roster": "8",
+      "bid": 5,
+      "receipt": {
+        "id": "1433688721143664640",
+        "date": "2026-12-02",
+        "week": 12,
+        "type": "waiver",
+        "teamIds": [
+          "8"
+        ],
+        "players": [
+          {
+            "id": "BUF",
+            "name": "Buffalo Bills",
+            "position": "DEF",
+            "team": "BUF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "JMid",
+      "roster": "2",
+      "bid": 2,
+      "receipt": {
+        "id": "1433483615546667008",
+        "date": "2026-12-02",
+        "week": 12,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "13285",
+            "name": "Malachi Fields",
+            "position": "WR",
+            "team": "NYG"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "manager": "Mitch",
+      "roster": "6",
+      "bid": 3,
+      "receipt": {
+        "id": "1433338892471267328",
+        "date": "2026-12-02",
+        "week": 12,
+        "type": "waiver",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "SF",
+            "name": "San Francisco 49ers",
+            "position": "DEF",
+            "team": "SF"
+          }
+        ]
+      }
+    }
+  ]
+}
