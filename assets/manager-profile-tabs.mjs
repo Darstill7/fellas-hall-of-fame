@@ -185,6 +185,14 @@ async function mountProfileRecordOwnership(){
  link.append(heading,result,arrow);
  snapshot.append(link);
  try{
+  if(new URLSearchParams(location.search).get('recordRegistryPreview')==='1'){
+   const {loadRecordRegistryPreview}=await import('./record-registry-preview-loader.mjs');
+   const {view}=await loadRecordRegistryPreview();
+   const owned=view.owned(normalized);
+   link.href='../record-books.html?manager='+encodeURIComponent(normalized)+'&recordRegistryPreview=1#owned-records';
+   result.textContent=owned.length+' of '+view.categoryCount+' proposed records · Development preview';
+   return;
+  }
   const [archive,guide,espn,sleeper,placements,placementReceipts,allEra]=await Promise.all([
    loadLeagueData('careerRecords'),
    loadLeagueData('seasonGuide'),
