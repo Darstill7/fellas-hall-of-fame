@@ -242,7 +242,7 @@
 .hq-v70 .league-local-nav,.hq-v70 .league-depth{display:none}
 .hq-v70.league-view .league-local-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);padding:0 0 5px;margin:0 0 4px}
 .hq-v70.league-view .league-local-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 3px;font-size:13px;font-weight:700;color:var(--muted);border-radius:7px}
-.hq-v70.league-view .league-local-nav a:first-child{color:var(--gold);background:#ffffff08}
+.hq-v70.league-view .league-local-nav a[aria-current=page]{color:var(--gold);background:#ffffff08}
 .hq-v70.league-view .league-local-nav a:hover{background:#ffffff0b;color:var(--text)}
 .hq-v70.league-view .league-depth{display:block;border-top:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
 .hq-v70 .league-depth>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 0;cursor:pointer;font-weight:700;list-style:none}
@@ -261,3 +261,8 @@
 .hq-v70.more-view .more-links a>span:last-child{color:var(--muted)}
 .hq-v70.home-overview #news .section-heading>a{font-weight:600}
 @media(max-width:360px){.hq-v70.league-view .league-local-nav a{font-size:11px}}
+
+/* Independent, URL-addressable league views; old anchors remain valid. */
+.hq-v70.league-standings-view [data-league-panel="scores"],.hq-v70.league-scores-view [data-league-panel="standings"]{display:none!important}
+.hq-v70.league-view .league-local-nav a[aria-current=page]{box-shadow:inset 0 -2px var(--gold)}
+.hq-v70.more-view [data-hq60-records]{font-weight:700}
