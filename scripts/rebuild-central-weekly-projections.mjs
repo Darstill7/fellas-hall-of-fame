@@ -18,6 +18,8 @@ try{
  run('scripts/rebuild-trade-grade-projection.mjs',['--db-ready',...(check?['--check']:[])]);
  if(!check)run('scripts/regenerate-expanded-records.mjs');
  run('scripts/regenerate-expanded-records.mjs',['--check']);
+ // Recompute provisional record research inside the existing rollback boundary.
+ run('scripts/verify-unified-record-rebuild.mjs');
  // Validate all written projections again before returning a successful rebuild.
  if(!check){
   for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',['--check']);
