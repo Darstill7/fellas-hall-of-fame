@@ -33,8 +33,11 @@ The Fellas is the league's official sports-media, competitive intelligence and h
 | P1 | P1 (time-sensitive) | Postseason | Pending | Verify Week 13/14 clinches, seed/tiebreak assumptions, playoff and Shitter Bowl brackets, records, cumulative punishment, final awards and 2026 archive with source-backed tests. |
 | E1 | P1 | Calendar-aware editorial homepage | Pending | Merge only verified unique changes from experience/editorial-rhythm-v1 onto current main; test each weekday and Eastern time boundaries; preserve published links and clean UX. |
 | T1 | P2 | Trade Museum completeness | Evidence-limited | Resolve receipt/grade coverage, scoring lineage, voided picks and historical evidence gaps; publish grades only when warranted; compare grade summaries against canonical receipts. |
-| R2 | P2 | Record ownership and expansion | Pending | Unify record ownership and coverage, eliminate stale week references, add evidence-backed categories with certified fixtures and record-watch behavior. |
+| R2 | P1 | Record ownership and expansion | In progress (research recovered) | Unify record ownership and coverage, eliminate stale week references, add evidence-backed categories with certified fixtures and record-watch behavior. |
 | G1 | P3 | Generic Sleeper league product | Deferred | Not until Fellas is complete; design separate schema and tenancy after commissioner approval. |
+
+## Unfinished research recovery (commissioner priority)
+Recover completed research and unfinished features as part of reconciliation, not just branch cleanup. Record expansion beyond 44 is the first concrete case. See [record research recovery](docs/record-research-recovery.md). Recover definitions, algorithms, evidence and tests; generate results from current central facts, never publish old research snapshots as current records. Apply this rule to other workstreams as well.
 
 ## Reconciliation workflow
 1. Snapshot all open PRs and branches against current main; include exact head SHAs and comparison date.
