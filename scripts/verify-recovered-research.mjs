@@ -36,7 +36,7 @@ assert.deepEqual(boxes,reconcileChampionLineups(JSON.parse(fs.readFileSync('data
 const draft=db.prepare('SELECT * FROM draft_receipt ORDER BY rowid').all().map(r=>({provider:r.provider,year:r.year,receiptKey:r.receipt_key,roster:r.roster,manager:r.manager,playerId:r.player_id,overall:r.overall,round:r.round,keeper:r.keeper===null?null:Boolean(r.keeper),pickOrderVerified:Boolean(r.pick_order_verified),payload:JSON.parse(r.payload)}));
 result.categories.push(...buildRecoveredChampionshipKeeper(games,playoffs,boxes,payloads('starter'),draft));
 result.categoryCount=result.categories.length;
-assert.equal(result.categoryCount,224);
+assert.equal(result.categoryCount,228);
 const tx=payloads('transaction_fact'), identities=payloads('identity');
 const recovered=loadRecoveredTransactionWindows(identities,tx);
 assert.equal(recovered.coverage.length,54);
@@ -48,7 +48,7 @@ const txIds=new Set(tx.map(r=>r.year+':'+r.id));
 for(const r of recovered.facts)assert(!txIds.has(r.year+':'+r.id),'Uncertified recovered transaction leaked into certified facts');
 result.categories.push(...buildRecoveredTransactionRecords(identities,tx,evidence('transactionCoverage'),playoffs));
 result.categoryCount=result.categories.length;
-assert.equal(result.categoryCount,248);
+assert.equal(result.categoryCount,252);
 const playerChampionship=buildRecoveredPlayerChampionship(boxes,payloads('starter'));
 assert.equal(playerChampionship.categories.length,19);
 assert.equal(playerChampionship.coverage.observed,108);
