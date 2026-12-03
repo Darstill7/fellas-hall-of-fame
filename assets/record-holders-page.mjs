@@ -308,4 +308,6 @@ async function start(){
   console.error('Record holder leaderboard unavailable',error);
  }
 }
-start();
+if(new URLSearchParams(location.search).get('recordRegistryPreview')==='1'){
+ import('./record-holders-preview.mjs').then(m=>m.mountRecordHoldersPreview()).catch(error=>{document.getElementById('record-count-summary').textContent='Record registry preview unavailable.';console.error(error)});
+}else start();
