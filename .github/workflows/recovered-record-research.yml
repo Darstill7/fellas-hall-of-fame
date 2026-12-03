@@ -8,6 +8,10 @@ on:
       - 'assets/unified-record-research.mjs'
       - 'scripts/regenerate-expanded-records.mjs'
       - 'scripts/test-unified-record-research.mjs'
+      - 'scripts/verify-unified-record-rebuild.mjs'
+      - 'scripts/rebuild-central-weekly-projections.mjs'
+      - 'scripts/test-real-weekly-evidence-replay.mjs'
+      - 'scripts/copy-weekly-fixture.mjs'
       - 'scripts/test-record-scoring-candidates.mjs'
       - 'scripts/test-recovered-record-families.mjs'
       - 'data/fellas-central-*.json'
@@ -26,3 +30,5 @@ jobs:
       - run: node scripts/test-recovered-record-families.mjs
       - run: node scripts/regenerate-expanded-records.mjs --check
       - run: node scripts/test-unified-record-research.mjs
+      - run: node scripts/verify-unified-record-rebuild.mjs
+      - run: node scripts/test-real-weekly-evidence-replay.mjs
