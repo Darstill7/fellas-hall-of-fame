@@ -1,0 +1,115 @@
+# Open PR reconciliation inventory — 2026-12-03
+
+This is a preliminary disposition of all 71 open pull requests, not authorization to discard evidence. No PR is considered closed until the closure is confirmed. Original baseline: 96 open; 26 closed; one new reconciliation PR. Main baseline e9c1259511aaa5bdc550fd109b9bdcca523b4de7. Every candidate needs file-level comparison, preservation of unique data, and validation of surviving functionality. Do not delete branches before provenance is durably preserved on main. No historical statistics may be hardcoded in production.
+
+## Close after redundancy verification (14)
+
+Confirm current main implements or supersedes original behavior; preserve any unique evidence.
+
+| PR | Title | State |
+|---|---|---|
+| [#124](https://github.com/Darstill7/fellas-hall-of-fame/pull/124) | Release: unified Hall of Fame manager profiles on current championship + Recordholders main | Proposed |
+| [#121](https://github.com/Darstill7/fellas-hall-of-fame/pull/121) | Homepage launch polish: destinations first on desktop, manager finder first on mobile | Proposed |
+| [#101](https://github.com/Darstill7/fellas-hall-of-fame/pull/101) | Simplify first-visit navigation on Home and Rivalries | Proposed |
+| [#100](https://github.com/Darstill7/fellas-hall-of-fame/pull/100) | Add 44 verified league records and signature portfolios for all ten managers | Proposed |
+| [#99](https://github.com/Darstill7/fellas-hall-of-fame/pull/99) | Add verified postseason records across Record Book and every manager profile | Proposed |
+| [#87](https://github.com/Darstill7/fellas-hall-of-fame/pull/87) | Make manager record books easy to navigate on mobile | Proposed |
+| [#86](https://github.com/Darstill7/fellas-hall-of-fame/pull/86) | Restore mobile report-card navigation and source-backed career record links | Proposed |
+| [#82](https://github.com/Darstill7/fellas-hall-of-fame/pull/82) | Polish flagship Records and Report Card mobile experience | Proposed |
+| [#80](https://github.com/Darstill7/fellas-hall-of-fame/pull/80) | Completed-season launch polish: 2020–2025 (reconciled) | Proposed |
+| [#44](https://github.com/Darstill7/fellas-hall-of-fame/pull/44) | Add source-backed career Legacy OVR to report cards and clarify 2026 cutoffs | Proposed |
+| [#191](https://github.com/Darstill7/fellas-hall-of-fame/pull/191) | Refresh Advanced Metrics from current canonical week and preserve Week 6 as archive | Proposed |
+| [#227](https://github.com/Darstill7/fellas-hall-of-fame/pull/227) | Release premium Franchise Timeline Phase 2 on verified Week 9 base | Proposed |
+| [#228](https://github.com/Darstill7/fellas-hall-of-fame/pull/228) | Connect franchise season chapters to verified championship and record archives | Proposed |
+| [#282](https://github.com/Darstill7/fellas-hall-of-fame/pull/282) | Manager profiles 2.1: canonical career pulse and historical rivalry quick-read | Proposed |
+
+## Archive and close (10)
+
+Preserve unique receipts, scripts, review notes and provenance; verify current canonical parity where relevant; do not deploy obsolete snapshots.
+
+| PR | Title | State |
+|---|---|---|
+| [#1](https://github.com/Darstill7/fellas-hall-of-fame/pull/1) | CI validation: run complete canonical history and browser gate | Proposed |
+| [#41](https://github.com/Darstill7/fellas-hall-of-fame/pull/41) | Review Week 8 verified matchups and recap before canonical import | Proposed |
+| [#236](https://github.com/Darstill7/fellas-hall-of-fame/pull/236) | Review Sleeper 2026 Week 10: five final matchups (staging only) | Proposed |
+| [#304](https://github.com/Darstill7/fellas-hall-of-fame/pull/304) | Rehearse commissioner-approved Week 11 canonical import in read-only CI | Proposed |
+| [#201](https://github.com/Darstill7/fellas-hall-of-fame/pull/201) | Add verified Week 9 rivalry receipts for all 45 current-manager pairings | Proposed |
+| [#231](https://github.com/Darstill7/fellas-hall-of-fame/pull/231) | Record Book 2.0 — mobile-first manager portfolio and searchable museum preview | Proposed |
+| [#233](https://github.com/Darstill7/fellas-hall-of-fame/pull/233) | Research: Greatest Trade Architects historic PAR and 2026 audit | Proposed |
+| [#315](https://github.com/Darstill7/fellas-hall-of-fame/pull/315) | Homepage 4.5 — compact data layer and zero-cost performance | Proposed |
+| [#287](https://github.com/Darstill7/fellas-hall-of-fame/pull/287) | Refresh existing 2026 Trade Museum starter production through finalized Week 10 | Proposed |
+| [#285](https://github.com/Darstill7/fellas-hall-of-fame/pull/285) | Recover missing 2026 trades: source-backed six-ID commissioner review queue | Proposed |
+
+## Retain as active (11)
+
+Consolidated workstream owner or active review/staging gate; review dependencies before merge.
+
+| PR | Title | State |
+|---|---|---|
+| [#347](https://github.com/Darstill7/fellas-hall-of-fame/pull/347) | Repository reconciliation: preserve historical record research before central integration | Proposed |
+| [#346](https://github.com/Darstill7/fellas-hall-of-fame/pull/346) | Review independent Sleeper transactions and waiver receipts | Proposed |
+| [#332](https://github.com/Darstill7/fellas-hall-of-fame/pull/332) | Central database P0 integration: shared access, achievements and trade research gates | Proposed |
+| [#328](https://github.com/Darstill7/fellas-hall-of-fame/pull/328) | Phase 5.3.3–4: independent historical baseline and CI guard | Proposed |
+| [#327](https://github.com/Darstill7/fellas-hall-of-fame/pull/327) | Fellas editorial standard and championship journalism refinement | Proposed |
+| [#310](https://github.com/Darstill7/fellas-hall-of-fame/pull/310) | Reusable publication evidence gate — phase 1 | Proposed |
+| [#300](https://github.com/Darstill7/fellas-hall-of-fame/pull/300) | Weekly Shitter Editorial Intelligence — verified research and commissioner notebook | Proposed |
+| [#276](https://github.com/Darstill7/fellas-hall-of-fame/pull/276) | Trade Museum 2.0: mobile editorial entryway, manager filters and shareable receipts | Proposed |
+| [#273](https://github.com/Darstill7/fellas-hall-of-fame/pull/273) | Website freshness registry and fail-closed weekly publication gate | Proposed |
+| [#271](https://github.com/Darstill7/fellas-hall-of-fame/pull/271) | Tuesday-to-live: commissioner-approved weekly release with end-to-end rehearsal and Pages parity | Proposed |
+| [#303](https://github.com/Darstill7/fellas-hall-of-fame/pull/303) | Review next Sleeper week before canonical ratings refresh | Proposed |
+
+## Consolidate and close (36)
+
+Port only unique evidence, calculations, safeguards or features to the appropriate active owner; certify and close original.
+
+| PR | Title | State |
+|---|---|---|
+| [#331](https://github.com/Darstill7/fellas-hall-of-fame/pull/331) | Central data hub: derive manager rivalry coverage from ledger | Proposed |
+| [#329](https://github.com/Darstill7/fellas-hall-of-fame/pull/329) | Fix mobile archive journey for League HQ navigation | Proposed |
+| [#326](https://github.com/Darstill7/fellas-hall-of-fame/pull/326) | Plain-language UX audit: HQ, Franchise, League Center and Record Book | Proposed |
+| [#318](https://github.com/Darstill7/fellas-hall-of-fame/pull/318) | Version 5.2 — Unified record ownership | Proposed |
+| [#299](https://github.com/Darstill7/fellas-hall-of-fame/pull/299) | Manager Profiles 4.7 — mobile usability and performance | Proposed |
+| [#298](https://github.com/Darstill7/fellas-hall-of-fame/pull/298) | Manager Profiles 4.6 — Franchise Legends and anthology | Proposed |
+| [#297](https://github.com/Darstill7/fellas-hall-of-fame/pull/297) | Manager Profiles 4.5 — records, achievements and Record Watch | Proposed |
+| [#296](https://github.com/Darstill7/fellas-hall-of-fame/pull/296) | Manager Profiles 4.4 — rivalry intelligence | Proposed |
+| [#295](https://github.com/Darstill7/fellas-hall-of-fame/pull/295) | Manager Profiles 4.3 — interactive franchise timeline | Proposed |
+| [#294](https://github.com/Darstill7/fellas-hall-of-fame/pull/294) | Manager Profiles 4.2 — personalized season intelligence | Proposed |
+| [#293](https://github.com/Darstill7/fellas-hall-of-fame/pull/293) | Manager Profiles 4.1 — verified Front Office headquarters | Proposed |
+| [#292](https://github.com/Darstill7/fellas-hall-of-fame/pull/292) | Verify Record Book compatibility with certified historical projections | Proposed |
+| [#291](https://github.com/Darstill7/fellas-hall-of-fame/pull/291) | Research: reconcile 2023 trade PF with Evans and Koble historical ownership | Proposed |
+| [#290](https://github.com/Darstill7/fellas-hall-of-fame/pull/290) | Research: audit 2024 receiving-player trade PF including postseason starts | Proposed |
+| [#289](https://github.com/Darstill7/fellas-hall-of-fame/pull/289) | Research: independently audit 2025 traded-player starter PF and original draft attribution | Proposed |
+| [#286](https://github.com/Darstill7/fellas-hall-of-fame/pull/286) | Commissioner review: six 2026 trade receipts and raw Sleeper evidence through Week 11 | Proposed |
+| [#284](https://github.com/Darstill7/fellas-hall-of-fame/pull/284) | Trade source safety: certify every received player ID against Sleeper directions | Proposed |
+| [#283](https://github.com/Darstill7/fellas-hall-of-fame/pull/283) | Manager Directory 2.0: verified career comparisons and sorting | Proposed |
+| [#281](https://github.com/Darstill7/fellas-hall-of-fame/pull/281) | Mobile entryway integrity: source-backed links and accessible page landmarks | Proposed |
+| [#280](https://github.com/Darstill7/fellas-hall-of-fame/pull/280) | Integration rehearsal: pin approved staging SHA across weekly and Trade Museum releases | Proposed |
+| [#274](https://github.com/Darstill7/fellas-hall-of-fame/pull/274) | Unified release-health report: source coverage, GitHub PR checks, staging and Pages status | Proposed |
+| [#272](https://github.com/Darstill7/fellas-hall-of-fame/pull/272) | Weekly commissioner review: five scores, standings changes, record holders and release checklist | Proposed |
+| [#270](https://github.com/Darstill7/fellas-hall-of-fame/pull/270) | Record Book 2.0: compare manager record portfolios side by side | Proposed |
+| [#234](https://github.com/Darstill7/fellas-hall-of-fame/pull/234) | Editorial wayfinding overhaul: manager chapters, Record Book guide, Trade Explorer orientation | Proposed |
+| [#230](https://github.com/Darstill7/fellas-hall-of-fame/pull/230) | Record Book 2.0: reconstruct all statistical manager rankings and validate historical records | Proposed |
+| [#229](https://github.com/Darstill7/fellas-hall-of-fame/pull/229) | Audit: guarded 2020–2021 Week 14 canonical record migration | Proposed |
+| [#209](https://github.com/Darstill7/fellas-hall-of-fame/pull/209) | Complete all 10 manager Record Book portfolios with full 44-category historical rankings | Proposed |
+| [#208](https://github.com/Darstill7/fellas-hall-of-fame/pull/208) | Build one source-backed results registry for Record Book and manager portfolios | Proposed |
+| [#206](https://github.com/Darstill7/fellas-hall-of-fame/pull/206) | Research: seeded playoff upsets and elimination records across all ten Fellas title brackets | Proposed |
+| [#205](https://github.com/Darstill7/fellas-hall-of-fame/pull/205) | Research: historic collapses, late-season slides and playoff disappointment records | Proposed |
+| [#204](https://github.com/Darstill7/fellas-hall-of-fame/pull/204) | Research: 14 season-turnaround and playoff-resilience records with weekly receipts | Proposed |
+| [#202](https://github.com/Darstill7/fellas-hall-of-fame/pull/202) | Research: shared Record Book and manager-profile registry with 11 candidate categories | Proposed |
+| [#198](https://github.com/Darstill7/fellas-hall-of-fame/pull/198) | Research: Phase 1 expansion of Fellas record book | Proposed |
+| [#170](https://github.com/Darstill7/fellas-hall-of-fame/pull/170) | Add verified Scoring Streaks record book | Proposed |
+| [#112](https://github.com/Darstill7/fellas-hall-of-fame/pull/112) | Make Franchise Timeline useful: trade sides, contextual +/−, and clean weekly results | Proposed |
+| [#103](https://github.com/Darstill7/fellas-hall-of-fame/pull/103) | Make manager trades understandable: counterparties, assets and evidence gaps | Proposed |
+
+## Consolidation owners
+
+- #347: record research #198, #202, #204–206, #208, #209, #230, #318, #270, #292 and #170; preserve preview #231.
+- #332: manager HQ #293–299, rivalry #331, directory #283, UX #326/#234, historical timeline #112; use existing main when already implemented.
+- #346 and #276: trade source review #284–291, #103; retain raw receipts and research qualifications.
+- #271/#273: release checks #272, #274, #280, #281, #329; retain exact reviewed SHA and Pages parity.
+- #328: independent baseline #229; verify source and tests.
+- #327/#310/#300: editorial accuracy and production research integration.
+
+## Closure gate
+
+Record original head SHA, changed paths, unique evidence status, replacement path/commit, and validation outcome before closure. Preserve any unintegrated artifact in a hash-verified evidence archive. Original branches remain until the replacement/archive is merged and verified. Research marked provisional remains provisional. This inventory does not approve publication of recovered records.
