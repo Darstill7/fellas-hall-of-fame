@@ -36,7 +36,13 @@ try{
    assert(new URL(page.url()).searchParams.get('recordRegistryPreview')==='1');
    await page.goto(base+'analytics/record-holders.html?recordRegistryPreview=1#registry-career-weekly-highs');
    await page.locator('#registry-career-weekly-highs').waitFor({state:'visible'});
-   console.log('PASS '+name+': registry ownership, comparison, filters, navigation and deep link');
+   for(const [slug,manager] of [['stilly','Stilly'],['tom','Thommy']]){
+    await page.goto(base+'managers/'+slug+'/?recordRegistryPreview=1');
+    const card=page.locator('[data-profile-owned-records]');
+    await card.filter({hasText:view.owned(manager).length+' of '+view.categoryCount+' proposed records'}).waitFor();
+    assert((await card.getAttribute('href')).includes('recordRegistryPreview=1'));
+   }
+   console.log('PASS '+name+': registry ownership, comparison, filters, navigation, deep link and franchise snapshots');
   }finally{await browser.close()}
  }
 }finally{server.kill()}
