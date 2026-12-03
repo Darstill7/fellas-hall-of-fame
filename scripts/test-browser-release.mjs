@@ -361,8 +361,8 @@ try{
       const hub=document.querySelector('.manager-home-hub');
       const grid=hub?.querySelector('.manager-home-hub-grid');
       return {validOrder:!!season&&!!story&&!!hub&&
-        !!(season.compareDocumentPosition(story)&Node.DOCUMENT_POSITION_FOLLOWING)&&
-        !!(story.compareDocumentPosition(hub)&Node.DOCUMENT_POSITION_FOLLOWING),
+        !!(season.compareDocumentPosition(hub)&Node.DOCUMENT_POSITION_FOLLOWING)&&
+        !!(hub.compareDocumentPosition(story)&Node.DOCUMENT_POSITION_FOLLOWING),
         labels:[season?.querySelector('.profile-pulse-eyebrow')?.textContent?.trim(),
           story?.querySelector('.hof-career-kicker')?.textContent?.trim(),
           hub?.querySelector('.manager-home-kicker')?.textContent?.trim()],
@@ -372,8 +372,8 @@ try{
      });
      if(!editorialOrder.validOrder||!editorialOrder.labels[0].startsWith('01 /')||
         !editorialOrder.labels[1].startsWith('02 /')||!editorialOrder.labels[2].startsWith('03 /')||
-        editorialOrder.columns!==1||editorialOrder.guideLabels!==1||
-        !editorialOrder.guideDescription.includes('The remaining paths lead to seasons'))
+        editorialOrder.columns!==2||editorialOrder.guideLabels!==1||
+        !editorialOrder.guideDescription.includes('Career history, records and roster decisions.'))
       errors.push(width+' '+route+' season/story/guide hierarchy or mobile columns incorrect: '+JSON.stringify(editorialOrder));
     }
     // Real first-visit journeys: curated destinations must show their content,
@@ -383,7 +383,7 @@ try{
      try{
       await visitor.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
       await visitor.locator('.manager-home-hub').waitFor({state:'visible',timeout:10000});
-      await visitor.locator('.manager-home-hub button').filter({hasText:'Seasons'}).click();
+      await visitor.locator('.manager-home-hub-grid button[data-profile-jump="seasons"]').click();
       if(!await visitor.locator('#season-history').isVisible()||
          await visitor.locator('body').evaluate(el=>el.classList.contains('profile-landing')))
        errors.push(width+' Stilly Every season hub destination failed to reveal archive');
