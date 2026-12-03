@@ -4,6 +4,8 @@ on:
     branches: [maintenance/master-plan-reconciliation]
     paths:
       - 'assets/record-*-candidates.mjs'
+      - 'assets/record-scoring-specialties.mjs'
+      - 'scripts/test-record-scoring-specialties.mjs'
       - 'assets/expanded-record*.mjs'
       - 'assets/unified-record-research.mjs'
       - 'assets/record-postseason-achievements.mjs'
@@ -39,6 +41,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-record-scoring-candidates.mjs
+      - run: node scripts/test-record-scoring-specialties.mjs
       - run: node scripts/test-recovered-record-families.mjs
       - run: node scripts/regenerate-expanded-records.mjs --check
       - run: node scripts/test-unified-record-research.mjs
