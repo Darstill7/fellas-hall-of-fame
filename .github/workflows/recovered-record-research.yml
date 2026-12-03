@@ -1,0 +1,22 @@
+name: Recovered record research
+on:
+  push:
+    branches: [maintenance/master-plan-reconciliation]
+    paths:
+      - 'assets/record-*-candidates.mjs'
+      - 'scripts/test-record-scoring-candidates.mjs'
+      - 'scripts/test-recovered-record-families.mjs'
+      - 'data/fellas-central-*.json'
+      - '.github/workflows/recovered-record-research.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-record-scoring-candidates.mjs
+      - run: node scripts/test-recovered-record-families.mjs
