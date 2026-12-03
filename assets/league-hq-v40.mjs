@@ -53,7 +53,9 @@ export function buildHQBriefing(d,personal,date=new Date()){
  const best=Number(runs[0]?.streak.slice(1));
  if(best>=3){const leaders=runs.filter(r=>Number(r.streak.slice(1))===best);if(!(leaders.length===1&&leaders[0].name===personal?.team?.name&&items.some(i=>i.id==='personal')))add('run','LEAGUE TALKING POINT',leaders.map(r=>r.name).join(' & ')+' · '+best+' straight wins','Current regular-season streak through Week '+d.week+'. Not an all-game streak.',leaders.length===1?'managers/'+managerSlug(leaders[0].name)+'/':'#league')}
  if(d.leaders?.length&&Number.isFinite(d.leaders[0].latest))add('score','WEEK '+d.week+' SCORING LEAD',d.leaders.map(r=>r.name).join(' & ')+' · '+format(d.leaders[0].latest),'Completed matchup scoring leader'+(d.leaders.length>1?'s':'')+'.','analytics/sportscenter.html');
- const order=hqCalendar(date).order;return items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)).slice(0,3);
+ // Prefer franchise and historical context over raw scoring unless it is the only useful evidence.
+ const order=hqCalendar(date).order.filter(id=>id!=='score').concat('score');
+ return items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)).slice(0,3);
 }
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 export function renderHQBriefing(d,personal){
