@@ -9,6 +9,13 @@ on:
       - 'assets/record-postseason-achievements.mjs'
       - 'assets/record-reconciliation-policy.mjs'
       - 'assets/record-registry-preview.mjs'
+      - 'assets/record-registry-view.mjs'
+      - 'assets/record-registry-preview-loader.mjs'
+      - 'assets/record-holders-preview.mjs'
+      - 'assets/record-holders-page.mjs'
+      - 'assets/manager-record-ownership.mjs'
+      - 'analytics/record-holders.html'
+      - 'scripts/test-record-registry-view.mjs'
       - 'scripts/test-record-registry-preview.mjs'
       - 'scripts/export-record-registry-preview.mjs'
       - 'scripts/regenerate-expanded-records.mjs'
@@ -49,6 +56,7 @@ jobs:
           grep -q 'Stale record registry preview' /tmp/registry-stale.log
           node scripts/export-record-registry-preview.mjs
           node scripts/export-record-registry-preview.mjs --check
+      - run: node scripts/test-record-registry-view.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: record-registry-preview
