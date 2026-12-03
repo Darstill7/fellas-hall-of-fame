@@ -6,6 +6,8 @@ import {buildRecoveredWeeklyRecords} from '../platform/recovered-weekly-records.
 import {buildRecoveredFrontOffice} from '../platform/recovered-front-office-records.mjs';
 import {reconcileChampionLineups,buildRecoveredChampionshipKeeper} from '../platform/recovered-championship-keeper.mjs';
 import fs from 'node:fs';
+import {buildRecoveredTransactionRecords} from '../platform/recovered-transaction-records.mjs';
+import {loadRecoveredTransactionWindows} from '../platform/recovered-transaction-windows.mjs';
 import {reviewRecoveredRegistry} from '../platform/recovered-record-registry.mjs';
 const source=loadRecoveredResearch();
 const expected=new Map([[198,9],[202,4],[204,4],[205,4],[206,4],[208,4],[230,13],[318,62]]);
@@ -34,6 +36,19 @@ const draft=db.prepare('SELECT * FROM draft_receipt ORDER BY rowid').all().map(r
 result.categories.push(...buildRecoveredChampionshipKeeper(games,playoffs,boxes,payloads('starter'),draft));
 result.categoryCount=result.categories.length;
 assert.equal(result.categoryCount,155);
+const tx=payloads('transaction_fact'), identities=payloads('identity');
+const recovered=loadRecoveredTransactionWindows(identities,tx);
+assert.equal(recovered.coverage.length,54);
+assert.deepEqual(evidence('recoveredTransactionCoverage'),recovered.coverage);
+assert.deepEqual(evidence('recoveredTransactionObservation'),recovered.observations);
+assert.deepEqual(evidence('recoveredTransactionCandidate'),recovered.facts);
+for(const [path,sha] of Object.entries(recovered.sources))assert.equal(db.prepare('SELECT blob_sha FROM source_registry WHERE path=?').get(path)?.blob_sha,sha,path);
+const txIds=new Set(tx.map(r=>r.year+':'+r.id));
+for(const r of recovered.facts)assert(!txIds.has(r.year+':'+r.id),'Uncertified recovered transaction leaked into certified facts');
+result.categories.push(...buildRecoveredTransactionRecords(identities,tx,evidence('transactionCoverage'),new Set(playoffs.map(g=>g.year))));
+result.categoryCount=result.categories.length;
+assert.equal(result.categoryCount,179);
+for(const c of result.categories.filter(c=>c.id.startsWith('transaction-')))assert(c.entries>0,'No eligible transaction observations: '+c.id);
 assert.deepEqual(evidence('recoveredRecordRegistry'),reviewRecoveredRegistry(result.categories));
 assert.equal(result.coverage.managerSeasons,98);
 assert.equal(result.coverage.championshipGames,46);
