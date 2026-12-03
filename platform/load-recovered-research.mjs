@@ -8,7 +8,7 @@ export function loadRecoveredResearch(root=process.cwd()){
  const relative='data-integrity/research-recovery';
  const dir=path.join(root,relative);
  const sources={},rows=[],seen=new Set();
- for(const name of fs.readdirSync(dir).filter(n=>/^record-research-.*\.json$/.test(n)).sort()){
+ for(const name of fs.readdirSync(dir).filter(n=>/^(record-research-|obsolete-staging-).*\.json$/.test(n)).sort()){
   const file=relative+'/'+name,bytes=fs.readFileSync(path.join(root,file));
   const doc=JSON.parse(bytes.toString('utf8'));
   assert.equal(doc.schema,'fellas-recovered-research-source-archive-v1',file);
