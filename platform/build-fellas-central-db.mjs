@@ -7,6 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {DatabaseSync} from 'node:sqlite';
 import {loadHistoricalReceipts} from './historical-receipts.mjs';
 import {loadTradeGradeSources} from './trade-grade-sources.mjs';
+import {loadRecoveredResearch} from './load-recovered-research.mjs';
 const root=process.cwd();
 const dir=path.join(root,'data-integrity');
 const target=path.join(dir,'fellas-central-v1.sqlite');
@@ -24,6 +25,8 @@ const receipts=loadHistoricalReceipts(p.identity);
 for(const [source,sha] of Object.entries(receipts.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const gradeSources=loadTradeGradeSources();
 for(const [source,sha] of Object.entries(gradeSources.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const recoveredResearch=loadRecoveredResearch(root);
+for(const [source,sha] of Object.entries(recoveredResearch.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const playoffPath='data/playoff_explorer_verified_2016_2025_v1.json';
 const playoffBytes=fs.readFileSync(playoffPath);
 sources[playoffPath]=crypto.createHash('sha1').update('blob '+playoffBytes.length+'\0').update(playoffBytes).digest('hex');
@@ -88,7 +91,7 @@ try{
  insert('INSERT INTO trade_acquisition VALUES (?,?,?,?,?)',f.trades.flatMap(r=>r.sides.flatMap(s=>s.incoming.map(a=>[r.year,r.id,s.rosterId,a.id,j(a)]))));
  insert('INSERT INTO trade_ownership VALUES (?,?,?,?,?)',t.ownership.map(r=>[r.year,r.tradeId,r.roster,r.playerId,j(r)]));
  insert('INSERT INTO roster_snapshot VALUES (?,?,?,?,?)',t.rosterSnapshot.map(r=>[r.year,r.observedOn,r.roster,r.playerId,j(r)]));
- for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
+ for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,recoveredResearch:recoveredResearch.rows,starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
  insert('INSERT INTO espn_draft_owner VALUES (?,?,?)',receipts.espnOwners.map(r=>[r.year,r.roster,r.manager]));
  insert('INSERT INTO draft_receipt VALUES (?,?,?,?,?,?,?,?,?,?,?)',receipts.draft.map(r=>[r.provider,r.year,r.receiptKey,r.roster,r.manager,r.playerId,r.overall,r.round,r.keeper===null?null:Number(r.keeper),Number(r.pickOrderVerified),j(r.payload)]));
  insert('INSERT INTO waiver_receipt VALUES (?,?,?,?,?,?,?)',receipts.claims.map(r=>[r.year,r.id,r.week,r.status,r.bid,j(r.managers),j(r.payload)]));
@@ -110,6 +113,7 @@ try{
  for(const r of receipts.acquisitionCoverage)assert.equal(db.prepare('SELECT count(*) AS n FROM acquisition_receipt WHERE year=?').get(r.year).n,r.count);
  assert.equal(db.prepare("SELECT count(*) AS n FROM acquisition_transaction_links WHERE type='waiver' AND matched_waiver_id IS NULL").get().n,0);
  assert.equal(db.prepare("SELECT count(*) AS n FROM acquisition_receipt WHERE year=2023 AND roster='2' AND manager<>'Evans'").get().n,0);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM evidence WHERE domain='recoveredResearch'").get().n,recoveredResearch.rows.length);
  const counts={};
  for(const name of ['matchup','championship_matchup','identity','starter','draft_pick','transaction_fact','trade','trade_side','trade_acquisition','trade_ownership','roster_snapshot','espn_draft_owner','draft_receipt','waiver_receipt','waiver_receipt_coverage','acquisition_receipt','acquisition_receipt_coverage'])counts[name]=Number(db.prepare('SELECT count(*) AS n FROM '+name).get().n);
  assert.equal(counts.matchup,f.matchups.length);
