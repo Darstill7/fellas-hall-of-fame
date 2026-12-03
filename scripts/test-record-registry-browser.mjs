@@ -16,6 +16,10 @@ try{
    await page.goto(base+'analytics/record-holders.html?recordRegistryPreview=1&manager=Stilly');
    await page.locator('#record-manager-selected').filter({hasText:'Stilly · '+view.owned('Stilly').length+' proposed records'}).waitFor();
    assert.equal(await page.locator('#record-manager-results .record-finder-result').count(),view.owned('Stilly').length);
+   const feature=view.category('career-weekly-highs');
+   assert.equal(await page.locator('.records-feature h2').textContent(),feature.label);
+   assert((await page.locator('.records-feature-number').textContent()).includes(String(feature.leaders[0].value)));
+   for(const holder of feature.holders)assert((await page.locator('.records-feature-holder').textContent()).includes(holder));
    assert.equal(await page.locator('#record-leaders .leader-card,#record-other .leader-card').count(),Object.keys(registry.ownership).length);
    await page.selectOption('#record-compare-left','Stilly');
    await page.selectOption('#record-compare-right','Thommy');
