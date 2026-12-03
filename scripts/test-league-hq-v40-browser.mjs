@@ -17,7 +17,7 @@ try{
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));const meta={engine,width};
  try{
  await page.goto(url,{waitUntil:'domcontentloaded'});
- await page.locator('.hq40-briefing-item').first().waitFor({timeout:20000});
+ await page.locator('.hq40-briefing-item:visible').first().waitFor({timeout:20000});
  assert.deepEqual(await page.locator('.fellas-app-nav a span').allTextContents(),['Home','My Team','League','Legacy','More']);
  const picker=page.locator('#my-manager');
  for(const name of fellasLeague.managers){await picker.selectOption(name);await page.locator('.hq40-legacy-glance').waitFor({state:'attached',timeout:15000});assert.match(await page.locator('.personal-top').innerText(),new RegExp(name));assert.equal(new URL(await page.locator('[data-app-tab=records]').getAttribute('href')).searchParams.get('manager'),name)}
@@ -29,7 +29,7 @@ try{
  const checkOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Horizontal document overflow');
  // Capture real viewports independently of full-page screenshot stitching.
  const viewportEvidence=async(route)=>{
-   await page.evaluate(()=>window.scrollTo(0,0));
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    await page.waitForFunction(()=>scrollY<2);
    const nav=page.locator('.fellas-app-nav');
    const verify=async()=>{
@@ -44,11 +44,11 @@ try{
    };
    await verify();
    await page.screenshot({path:out+'/'+engine+'-'+width+'-'+route+'-viewport-top.png',animations:'disabled'});
-   await page.evaluate(()=>window.scrollTo(0,Math.min(650,document.documentElement.scrollHeight-innerHeight)));
+   await page.evaluate(()=>window.scrollTo({top:Math.min(650,Math.max(0,document.documentElement.scrollHeight-innerHeight)),behavior:'instant'}));
    await page.waitForFunction(()=>Math.abs(scrollY-Math.max(0,Math.min(650,document.documentElement.scrollHeight-innerHeight)))<3);
    await verify();
    await page.screenshot({path:out+'/'+engine+'-'+width+'-'+route+'-viewport-scroll.png',animations:'disabled'});
-   await page.evaluate(()=>window.scrollTo(0,0));
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    await page.waitForFunction(()=>scrollY<2);
  };
 
@@ -58,7 +58,7 @@ try{
  await page.locator('[data-app-tab=league]').click();assert.equal(await page.locator('.league-depth').evaluate(e=>e.open),false);await page.locator('.league-depth > summary').click();await page.locator('#hq40-competition').waitFor();assert.equal(await page.locator('.hq40-seed').count(),10);assert.equal(await page.locator('.hq40-competition-row').count(),10);assert(await page.locator('#my-team-section').isHidden());await page.locator('#hq40-compare-sort').selectOption('allplay');await page.locator('.hq40-competition-row summary').first().click();assert(await page.locator('.hq40-competition-row[open]').count());await checkOverflow();await viewportEvidence('league');await page.screenshot({path:out+'/'+engine+'-'+width+'-league.png',fullPage:true});
  await page.locator('[data-app-tab=more]').click();assert(await page.locator('.more-groups').isVisible());assert(await page.locator('#hq40-competition').isHidden());await checkOverflow();
  await page.locator('[data-app-tab=records]').click();await page.locator('#rb30-manager').waitFor();assert.equal(await page.locator('#rb30-manager').inputValue(),'Stilly');assert.equal(await page.locator('[data-app-tab=records]').getAttribute('aria-current'),'page');
- await page.locator('[data-app-tab=home]').click();await page.locator('.hq40-briefing-item').first().waitFor();assert.equal(await page.locator('#my-manager').inputValue(),'Stilly');
+ await page.locator('[data-app-tab=home]').click();await page.locator('body.home-overview').waitFor();await page.locator('#hq40-briefing .hq40-briefing-item:visible').first().waitFor();assert.equal(await page.locator('#my-manager').inputValue(),'Stilly');assert.equal(await page.locator('[data-app-tab=home]').getAttribute('aria-current'),'page');assert(await page.locator('.hq60-has-team .hq40-briefing-item[data-briefing-id=rivalry]').count()===0||await page.locator('.hq60-has-team .hq40-briefing-item[data-briefing-id=rivalry]').isHidden(),'Duplicate rivalry teaser should remain hidden');
  assert.deepEqual(errors,[]);results.push({...meta,mode:'normal',managerSelections:10});
  }catch(e){failures.push({...meta,mode:'normal',error:String(e)});await page.screenshot({path:out+'/'+engine+'-'+width+'-failure.png',fullPage:true}).catch(()=>{})}
  await ctx.close();
