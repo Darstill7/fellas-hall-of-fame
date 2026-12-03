@@ -45,3 +45,28 @@ export function buildRecoveredOwnership(categories,registry=reviewRecoveredRegis
   return {manager,status:'candidate-index-not-published',candidateCategoryCount:records.length,candidateOwnedCount:records.filter(r=>r.ownsCandidate).length,records};
  });
 }
+
+ // Publication inventory is intentionally fail-closed. Existing record
+ // definitions remain authoritative until a semantic and coverage review.
+ export function buildRecordPublicationAudit(managerCategories,playerCategories,existing){
+  const registry=reviewRecoveredRegistry(managerCategories);
+  const known=new Map(existing.map(r=>[r.id,r]));
+  assert.equal(known.size,existing.length,'Existing definition ID collision');
+  const definitions=new Map(registry.map(r=>[r.id,r]));
+  const seen=new Set();
+  return [...managerCategories,...playerCategories].map(c=>{
+   assert(!seen.has(c.id),'Recovered definition ID collision '+c.id);seen.add(c.id);
+   const ownerType=c.ownerType??'manager',def=definitions.get(c.id);
+   const alias=def?.disposition==='alias-existing-definition';
+   const collision=known.has(c.id);
+   const reasons=[];
+   if(alias)reasons.push('existing-semantic-alias');
+   if(collision)reasons.push('existing-id-collision');
+   if(!c.entries)reasons.push('no-eligible-observations');
+   if(!c.scope)reasons.push('scope-description-required');
+   if(c.entries&&!c.holders.length)reasons.push('missing-holder');
+   if(!alias&&!collision)reasons.push('semantic-and-coverage-review-required');
+   if(alias)assert(known.has(def.canonicalId),'Missing alias target '+def.canonicalId);
+   return {id:c.id,title:c.title,ownerType,canonicalId:alias?def.canonicalId:c.id,entries:c.entries,holderCount:new Set(c.holders.map(r=>ownerType==='player'?r.playerId:r.manager==='Tom'?'Thommy':r.manager)).size,scope:c.scope??null,publication:'held',reasons};
+  }).sort((a,b)=>a.id.localeCompare(b.id));
+ }
