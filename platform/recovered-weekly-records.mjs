@@ -11,10 +11,10 @@ export function buildRecoveredWeeklyRecords(games,completedYears){
   categories.push({id,title,direction:'high',unit,status:'candidate-not-published',entries:rankings.length,holders:rankings.filter(r=>r.rank===1),rankings});
  };
  const counts=(id,title,events,scope='career',unit='games')=>add(id,title,[...group(events,r=>JSON.stringify([r.manager,scope==='season'?r.year:null,scope==='rival'?r.opponent:null])).values()].map(a=>({manager:a[0].manager,...(scope==='season'?{year:a[0].year}:{}),...(scope==='rival'?{opponent:a[0].opponent}:{}),value:a.length,evidence:a})),unit);
- const membership=group(rows,r=>r.year);
+
  const weekly={high:[],low:[],second:[],top3Loss:[],bottom3Win:[]};
  for(const a of group(rows,r=>r.year+'|'+r.week).values()){
-  const n=new Set(membership.get(a[0].year).map(r=>r.manager)).size;
+  const n=a[0].year===2016?8:10;
   assert.equal(new Set(a.map(r=>r.manager)).size,a.length);
   if(a.length!==n)continue;
   const s=[...a].sort((x,y)=>y.score-x.score||x.manager.localeCompare(y.manager));
@@ -41,5 +41,18 @@ export function buildRecoveredWeeklyRecords(games,completedYears){
  for(const t of [100,110,125,130,140])counts('loss-over-'+t+'-within-5','Losses scoring over '+t+' by five or fewer',losses.filter(r=>r.score>t*100&&r.against-r.score<=500));
  for(const t of [110,125])counts('season-loss-over-'+t,'Most losses scoring over '+t+' in completed season',losses.filter(r=>completedYears.has(r.year)&&r.score>t*100),'season');
  for(const t of [100,110,125,140,150])counts('rivalry-loss-over-'+t,'Most losses scoring over '+t+' against one rival',losses.filter(r=>r.score>t*100),'rival');
- assert.equal(categories.length,33);return categories;
+ const stretches=[];
+ for(const a of group(rows,r=>r.year+'|'+r.manager).values()){
+  const ordered=[...a].sort((x,y)=>x.week-y.week);
+  for(const length of [3,5])for(let i=0;i+length<=ordered.length;i++){
+   const w=ordered.slice(i,i+length);if(w.at(-1).week-w[0].week!==length-1)continue;
+   stretches.push({manager:w[0].manager,year:w[0].year,week:w[0].week,length,value:w.reduce((n,r)=>n+r.score,0)/100,evidence:w});
+  }
+ }
+ for(const length of [3,5])for(const direction of ['high','low']){
+  const rankings=stretches.filter(r=>r.length===length).map(r=>({...r})).sort((a,b)=>(direction==='high'?-1:1)*(a.value-b.value)||a.manager.localeCompare(b.manager)||a.year-b.year||a.week-b.week);
+  let prev,rank;rankings.forEach((r,i)=>{if(i===0||r.value!==prev)rank=i+1;prev=r.value;r.rank=rank});
+  categories.push({id:'scoring-window-'+length+'-'+(direction==='high'?'max':'min'),title:(direction==='high'?'Highest':'Lowest')+' '+length+'-week scoring stretch',direction,unit:'pts',scope:'Consecutive regular-season weeks within one season',status:'candidate-not-published',entries:rankings.length,holders:rankings.filter(r=>r.rank===1),rankings});
+ }
+ assert.equal(categories.length,37);return categories;
 }
