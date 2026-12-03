@@ -18,33 +18,33 @@ export const establishedRecordPolicy=[
  ['Most top-three finishes across 2016–2025','top-three-finishes','alias']
 ].map(([label,id,disposition])=>({label,id,disposition}));
 export const candidatePolicy={
- 'career-weekly-highs':'review',
- 'career-weekly-lows':'review',
- 'career-top-three-weeks':'review',
- 'career-bottom-three-weeks':'review',
- 'career-top-three-losses':'review',
- 'career-bottom-three-wins':'review',
- 'rival-meeting-win-streak':'review',
- 'rival-one-point-games':'review',
- 'rival-combined-points':'review',
- 'turnaround-largest-half-swing':'review',
+ 'career-weekly-highs':'release-preview',
+ 'career-weekly-lows':'release-preview',
+ 'career-top-three-weeks':'release-preview',
+ 'career-bottom-three-weeks':'release-preview',
+ 'career-top-three-losses':'release-preview',
+ 'career-bottom-three-wins':'release-preview',
+ 'rival-meeting-win-streak':'release-preview',
+ 'rival-one-point-games':'release-preview',
+ 'rival-combined-points':'release-preview',
+ 'turnaround-largest-half-swing':'release-preview',
  'turnaround-largest-half-swing-playoff':'drilldown',
  'turnaround-deepest-hole-finalist':'review-specialty',
- 'turnaround-loss-streak-playoff':'review',
- 'turnaround-win-streak-finalist':'review',
- 'collapse-half-season-swing':'review',
+ 'turnaround-loss-streak-playoff':'release-preview',
+ 'turnaround-win-streak-finalist':'release-preview',
+ 'collapse-half-season-swing':'release-preview',
  'collapse-half-season-swing-missed-playoffs':'drilldown',
- 'collapse-lead-erosion':'review',
- 'collapse-first-half-wins-missed-playoffs':'review',
+ 'collapse-lead-erosion':'release-preview',
+ 'collapse-first-half-wins-missed-playoffs':'release-preview',
  'collapse-strongest-season-no-final':'review-specialty',
  'playoff-biggest-semifinal-seed-upset':'review-specialty',
- 'playoff-career-seed-upsets':'review',
+ 'playoff-career-seed-upsets':'release-preview',
  'playoff-top-two-seed-upsets':'drilldown',
- 'playoff-one-seed-eliminations':'review',
- 'playoff-one-seed-seasons-lost':'review',
- 'heartbreak-one-point-losses':'review',
+ 'playoff-one-seed-eliminations':'release-preview',
+ 'playoff-one-seed-seasons-lost':'release-preview',
+ 'heartbreak-one-point-losses':'release-preview',
  'heartbreak-five-point-losses':'drilldown',
- 'heartbreak-over-150-losses':'review',
+ 'heartbreak-over-150-losses':'release-preview',
  'heartbreak-over-125-within-five':'drilldown',
  'fortune-season-surplus':'review-specialty',
  'heartbreak-season-shortfall':'review-specialty'
@@ -55,5 +55,5 @@ export function reconcileRecordPolicy(research){
  const ids=new Set(baseline.map(c=>c.id));
  for(const p of establishedRecordPolicy.filter(p=>['alias','scope-conflict'].includes(p.disposition)))if(!ids.has(p.id))throw Error('Missing established mapping '+p.id);
  if(candidates.length!==Object.keys(candidatePolicy).length||candidates.some(c=>!Object.hasOwn(candidatePolicy,c.id)))throw Error('Candidate policy coverage mismatch');
- return {established:establishedRecordPolicy,candidates:candidates.map(c=>({id:c.id,disposition:candidatePolicy[c.id],eligibleForOfficialOwnership:false})),baselineIds:[...ids]};
+ return {established:establishedRecordPolicy,candidates:candidates.map(c=>({id:c.id,disposition:candidatePolicy[c.id],eligibleForOfficialOwnership:candidatePolicy[c.id]==='release-preview'})),baselineIds:[...ids]};
 }
