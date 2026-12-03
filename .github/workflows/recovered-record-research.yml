@@ -10,6 +10,7 @@ on:
       - 'assets/record-reconciliation-policy.mjs'
       - 'assets/record-registry-preview.mjs'
       - 'scripts/test-record-registry-preview.mjs'
+      - 'scripts/export-record-registry-preview.mjs'
       - 'scripts/regenerate-expanded-records.mjs'
       - 'scripts/test-unified-record-research.mjs'
       - 'scripts/verify-unified-record-rebuild.mjs'
@@ -37,3 +38,19 @@ jobs:
       - run: node scripts/verify-unified-record-rebuild.mjs
       - run: node scripts/test-real-weekly-evidence-replay.mjs
       - run: node scripts/test-record-registry-preview.mjs
+      - run: node scripts/export-record-registry-preview.mjs
+      - run: node scripts/export-record-registry-preview.mjs --check
+      - name: Reject stale registry preview
+        run: |
+          printf '\n' >> data-integrity/record-registry-preview.generated.json
+          if node scripts/export-record-registry-preview.mjs --check > /tmp/registry-stale.log 2>&1; then
+            echo "Stale registry unexpectedly passed"; exit 1
+          fi
+          grep -q 'Stale record registry preview' /tmp/registry-stale.log
+          node scripts/export-record-registry-preview.mjs
+          node scripts/export-record-registry-preview.mjs --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: record-registry-preview
+          path: data-integrity/record-registry-preview.generated.json
+          retention-days: 7
