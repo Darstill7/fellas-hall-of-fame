@@ -9,6 +9,7 @@ import {loadHistoricalReceipts} from './historical-receipts.mjs';
 import {loadTradeGradeSources} from './trade-grade-sources.mjs';
 import {loadRecoveredResearch} from './load-recovered-research.mjs';
 import {buildRecoveredRecordCandidates} from './recovered-record-candidates.mjs';
+import {buildRecoveredWeeklyRecords} from './recovered-weekly-records.mjs';
 import {reviewRecoveredRegistry} from './recovered-record-registry.mjs';
 const root=process.cwd();
 const dir=path.join(root,'data-integrity');
@@ -47,6 +48,9 @@ for(const season of playoff.seasons)for(const m of season.matches){
 assert.equal(titleEvidence.size,46);
 const recoveredCandidates=buildRecoveredRecordCandidates(f.matchups,[...titleEvidence.values()]);
 assert.equal(recoveredCandidates.categoryCount,35);
+recoveredCandidates.categories.push(...buildRecoveredWeeklyRecords(f.matchups,new Set([...titleEvidence.values()].map(g=>g.year))));
+recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
+assert.equal(recoveredCandidates.categoryCount,68);
 assert.equal(recoveredCandidates.coverage.championshipGames,titleEvidence.size);
 fs.rmSync(tmp,{force:true});
 const db=new DatabaseSync(tmp);
