@@ -79,7 +79,7 @@ recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
 assert.equal(recoveredCandidates.categoryCount,257);
 const playerChampionship=buildRecoveredPlayerChampionship(championLineups,p.starts);
 // Only definition metadata enters the audit; published result snapshots are not statistical inputs.
-const existingRecordDefinitions=['data/expanded_records_verified_v1.json','data/legendary_records_2016_2025_v1.json'].flatMap(file=>JSON.parse(fs.readFileSync(file,'utf8')).categories.map(c=>({id:c.id,title:c.title,source:file})));
+const existingRecordDefinitions=['data/expanded_records_verified_v1.json','data/legendary_records_2016_2025_v1.json'].flatMap(file=>JSON.parse(fs.readFileSync(file,'utf8')).categories.map(c=>({id:c.id??c.key,title:c.title??c.label,source:file})));
 const publicationAudit=buildRecordPublicationAudit(recoveredCandidates.categories,playerChampionship.categories,existingRecordDefinitions);
 assert.equal(recoveredCandidates.coverage.championshipGames,titleEvidence.size);
 fs.rmSync(tmp,{force:true});
