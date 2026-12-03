@@ -28,7 +28,7 @@ try{
       const meta={engine,width,surface,mode};try{
        current=data;const before=requests;
        await page.goto(base+url,{waitUntil:'domcontentloaded'});
-       if(surface==='manager'){const summary=page.locator('#gm47-achievements > summary');await summary.waitFor({timeout:25000});await summary.click();}
+       if(surface==='manager'){const fold=page.locator('.franchise-v70-research');await fold.locator(':scope > summary').waitFor();if(!await fold.evaluate(e=>e.open))await fold.locator(':scope > summary').click();const summary=page.locator('#gm47-achievements > summary');await summary.waitFor({timeout:25000});await summary.click();}
        const host=page.locator(selector);await host.waitFor({state:'attached',timeout:25000});
        await page.waitForFunction(()=>document.readyState==='complete');
        await page.waitForLoadState('networkidle');

@@ -9,7 +9,7 @@ export function validateRosterSnapshot(data){
   const t=data.teams.find(x=>x.manager===name);
   if(!t||t.rosterId!==i+1||typeof t.teamName!=='string'||!t.teamName.trim()||!Number.isInteger(t.startersWeek)||t.startersWeek<1||t.startersWeek>18||!['starters','bench','reserve','taxi'].every(k=>Array.isArray(t[k]))||t.starters.length!==data.slots.length)throw Error('Invalid franchise roster: '+name);
   const players=[...t.starters,...t.bench,...t.reserve,...t.taxi];const ids=new Set();
-  for(const p of players){if(!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!p.name||ids.has(p.id))throw Error('Invalid or duplicate player: '+name);ids.add(p.id)}
+  for(const p of players){if(p?.id==='0'&&t.starters.includes(p))continue;if(!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!p.name||ids.has(p.id))throw Error('Invalid or duplicate player: '+name);ids.add(p.id)}
  }
  return data;
 }
@@ -24,7 +24,7 @@ export function mountRoster(host,name){
  for(const [label,players] of [['Starters',team.starters],['Bench',team.bench],['IR / reserve',team.reserve],['Taxi',team.taxi]]){
   const section=el('section',null,'roster-group');section.append(el('h4',label+' · '+players.length));
   if(!players.length){section.append(el('p','None in snapshot','source-note'));body.append(section);continue}
-  for(const [i,p] of players.entries()){const row=el('div',null,'roster-row');row.append(el('span',label==='Starters'?data.slots[i]:(p.position||'—'),'roster-slot'),el('strong',p.name),el('small',[p.team,p.status].filter(Boolean).join(' · ')));section.append(row)}body.append(section)
+  for(const [i,p] of players.entries()){const row=el('div',null,'roster-row');row.append(el('span',label==='Starters'?data.slots[i]:(p.position||'—'),'roster-slot'),el('strong',p.id==='0'?'Empty slot':p.name),el('small',[p.team,p.status].filter(Boolean).join(' · ')));section.append(row)}body.append(section)
  }
  }catch{if(panel.isConnected){loaded=false;body.replaceChildren(el('p','Roster snapshot unavailable. Close and reopen to retry.','source-note'))}}});
  return panel;

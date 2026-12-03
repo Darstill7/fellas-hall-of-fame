@@ -308,9 +308,9 @@ try{
      errors.push(width+' '+route+' missing six-destination personal manager hub');
     else{
      const destinations=await hub.locator('.manager-home-hub-tile').allInnerTexts();
-     for(const label of ['Career story','My records','Every season','Rivalries','Report card','Drafts & trades'])
+     for(const label of ['Career','Records','Seasons','Rivalries','Report card','Front office'])
       if(!destinations.some(x=>x.includes(label)))errors.push(width+' '+route+' lacks hub destination '+label);
-     const recordHref=await hub.locator('a').filter({hasText:'My records'}).getAttribute('href');
+     const recordHref=await hub.locator('a').filter({hasText:'Records'}).getAttribute('href');
      if(!recordHref||!recordHref.includes('manager='))errors.push(width+' '+route+' personal Records link missing manager scope');
      // Test the real journey through the manager hub, including identity aliases.
      // The Record Book must hydrate the correct portfolio rather than defaulting to Stilly.
@@ -319,7 +319,7 @@ try{
       const visitor=await context.newPage();
       try{
        await visitor.goto(baseUrl+route,{waitUntil:'domcontentloaded',timeout:15000});
-       await visitor.locator('.manager-home-hub-tile').filter({hasText:'My records'}).click();
+       await visitor.locator('.manager-home-hub-tile').filter({hasText:'Records'}).click();
        const expectedManager=managerSlug==='tom'?'Thommy':'JMid';
        await visitor.waitForURL(url=>url.pathname.endsWith('/managers/record-books.html')&&
         url.searchParams.get('manager')===expectedManager,{timeout:15000});
@@ -349,20 +349,20 @@ try{
       const cards=[...document.querySelectorAll('.manager-home-hub-tile')].map(el=>el.getBoundingClientRect());
       return {featureRight:feature?.getBoundingClientRect().right||0,featureWidth:feature?.getBoundingClientRect().width||0,
        cards:cards.map(c=>({left:c.left,right:c.right,height:c.height})),hubTop:hub?.getBoundingClientRect().top||0,
-       featureBottom:feature?.getBoundingClientRect().bottom||0};
+       featureTop:feature?.getBoundingClientRect().top||0,hubBottom:hub?.getBoundingClientRect().bottom||0};
      });
      if(layout.featureRight>width+2||layout.cards.some(c=>c.right>width+2||c.height<60)||
         layout.cards.some(c=>c.right-c.left<135)||
-        layout.hubTop<layout.featureBottom-2)
-      errors.push(width+' '+route+' story must precede six readable franchise destinations: '+JSON.stringify(layout));
+        layout.featureTop<layout.hubBottom-2)
+      errors.push(width+' '+route+' six readable franchise destinations must precede the career story: '+JSON.stringify(layout));
      const editorialOrder=await page.evaluate(()=>{
       const season=document.querySelector('#profile-season-pulse');
       const story=document.querySelector('.hof-career-exhibit');
       const hub=document.querySelector('.manager-home-hub');
       const grid=hub?.querySelector('.manager-home-hub-grid');
       return {validOrder:!!season&&!!story&&!!hub&&
-        !!(season.compareDocumentPosition(story)&Node.DOCUMENT_POSITION_FOLLOWING)&&
-        !!(story.compareDocumentPosition(hub)&Node.DOCUMENT_POSITION_FOLLOWING),
+        !!(season.compareDocumentPosition(hub)&Node.DOCUMENT_POSITION_FOLLOWING)&&
+        !!(hub.compareDocumentPosition(story)&Node.DOCUMENT_POSITION_FOLLOWING),
         labels:[season?.querySelector('.profile-pulse-eyebrow')?.textContent?.trim(),
           story?.querySelector('.hof-career-kicker')?.textContent?.trim(),
           hub?.querySelector('.manager-home-kicker')?.textContent?.trim()],
@@ -372,8 +372,8 @@ try{
      });
      if(!editorialOrder.validOrder||!editorialOrder.labels[0].startsWith('01 /')||
         !editorialOrder.labels[1].startsWith('02 /')||!editorialOrder.labels[2].startsWith('03 /')||
-        editorialOrder.columns!==1||editorialOrder.guideLabels!==1||
-        !editorialOrder.guideDescription.includes('The remaining paths lead to seasons'))
+        editorialOrder.columns!==2||editorialOrder.guideLabels!==1||
+        !editorialOrder.guideDescription.includes('Career history, records and roster decisions.'))
       errors.push(width+' '+route+' season/story/guide hierarchy or mobile columns incorrect: '+JSON.stringify(editorialOrder));
     }
     // Real first-visit journeys: curated destinations must show their content,
@@ -383,7 +383,7 @@ try{
      try{
       await visitor.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
       await visitor.locator('.manager-home-hub').waitFor({state:'visible',timeout:10000});
-      await visitor.locator('.manager-home-hub button').filter({hasText:'Every season'}).click();
+      await visitor.locator('.manager-home-hub-grid button[data-profile-jump="seasons"]').click();
       if(!await visitor.locator('#season-history').isVisible()||
          await visitor.locator('body').evaluate(el=>el.classList.contains('profile-landing')))
        errors.push(width+' Stilly Every season hub destination failed to reveal archive');
@@ -1266,7 +1266,7 @@ try{
     if(!(await page.locator('.personal-card').innerText()).includes('Stilly'))errors.push(width+' production personalization failed');
     await page.locator('.fellas-app-nav a[data-app-tab="league"]').click();
     await page.locator('.standing:not(.head)').first().waitFor({timeout:15000});
-    if(!await page.locator('#hq40-competition').isVisible())errors.push(width+' League Center competitive intelligence missing');
+    if(await page.locator('#hq40-competition').isVisible())errors.push(width+' League intelligence should begin collapsed');await page.locator('.league-depth > summary').click();if(!await page.locator('#hq40-competition').isVisible())errors.push(width+' League Center competitive intelligence missing after disclosure');
     await page.locator('.fellas-app-nav a[data-app-tab="more"]').click();
     await page.waitForURL(u=>u.hash==='#more');
     await page.locator('body.more-view').waitFor({timeout:15000});

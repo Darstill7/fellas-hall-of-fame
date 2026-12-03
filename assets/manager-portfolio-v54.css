@@ -56,3 +56,23 @@ body.franchise-v60 .portfolio54-shortcuts a{background:none!important;border:0!i
 }
 body.franchise-v60.profile-landing main>.manager-home-base{display:block!important}
 body.franchise-v60.profile-landing .manager-home-more[open]>#profile-features{display:block!important}
+
+/* Franchise v7: compact overview and one primary directory. */
+body.franchise-v70.profile-landing .manager-home-hub-note{display:none!important}
+body.premium-franchise.franchise-v70.profile-landing .manager-home-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 18px!important}
+body.premium-franchise.franchise-v70.profile-landing .manager-home-hub-grid>.manager-home-hub-tile{grid-column:auto!important;min-height:64px!important;padding:10px 4px!important;flex-direction:row!important;align-items:center!important}
+body.franchise-v70.profile-landing .manager-home-hub-copy small{display:none!important}
+body.franchise-v70.profile-landing .manager-home-hub-icon{font-size:17px!important}
+body.franchise-v70.profile-landing .manager-home-hub-tile:after{color:#a9bdcb;font-size:17px}
+body.franchise-v70 .franchise-v70-research{margin:8px 0 0;border-top:1px solid #304350;border-bottom:1px solid #304350}
+body.franchise-v70 .franchise-v70-research>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:10px 4px;cursor:pointer;font-weight:700;list-style:none;color:#cbd9e0}
+body.franchise-v70 .franchise-v70-research>summary::-webkit-details-marker{display:none}
+body.franchise-v70 .franchise-v70-research>summary:after{content:'+';font-size:20px;color:#a9bdcb}
+body.franchise-v70 .franchise-v70-research[open]>summary:after{content:'−'}
+body.franchise-v70.profile-landing .hof-career-exhibit h2{font-size:clamp(20px,4vw,28px)!important}
+body.franchise-v70.profile-landing .hof-career-intro{font-size:15px!important;line-height:1.6!important}
+body.franchise-v70.profile-landing .profile-season-pulse{margin:12px auto!important}
+body.franchise-v70.profile-landing .profile-pulse-eyebrow{display:none}
+@media(max-width:355px){body.premium-franchise.franchise-v70.profile-landing .manager-home-hub-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+@media(max-width:650px){body.premium-franchise.franchise-v70.profile-landing .manager-home-hub-grid>.manager-home-hub-tile:nth-child(-n+2){grid-column:auto!important}}

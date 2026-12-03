@@ -44,3 +44,12 @@
 @media(prefers-reduced-motion:reduce){
  .fellas-universal-shell .fellas-app-nav a{transition:none}
 }
+
+/* Shared modern navigation rhythm: quiet inactive tabs, clear selected state. */
+.fellas-universal-shell .fellas-app-nav a{border-radius:8px;min-height:48px;letter-spacing:.005em}
+.fellas-universal-shell .fellas-app-nav a[aria-current=page]{background:#243543}
+.fellas-universal-shell .fellas-app-nav a:hover{background:#ffffff09}
+.fellas-universal-shell .fellas-app-nav a[aria-current=page]:hover{background:#243543}
+.fellas-universal-shell .fellas-app-nav a svg{stroke-width:1.8}
+.fellas-universal-shell main summary{touch-action:manipulation}
+@media(max-width:759px){.fellas-universal-shell .fellas-app-nav{gap:3px;padding-inline:7px}.fellas-universal-shell .fellas-app-nav a{font-size:11px}}
