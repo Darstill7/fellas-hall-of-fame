@@ -1266,7 +1266,7 @@ try{
     if(!(await page.locator('.personal-card').innerText()).includes('Stilly'))errors.push(width+' production personalization failed');
     await page.locator('.fellas-app-nav a[data-app-tab="league"]').click();
     await page.locator('.standing:not(.head)').first().waitFor({timeout:15000});
-    if(!await page.locator('#hq40-competition').isVisible())errors.push(width+' League Center competitive intelligence missing');
+    if(await page.locator('#hq40-competition').isVisible())errors.push(width+' League intelligence should begin collapsed');await page.locator('.league-depth > summary').click();if(!await page.locator('#hq40-competition').isVisible())errors.push(width+' League Center competitive intelligence missing after disclosure');
     await page.locator('.fellas-app-nav a[data-app-tab="more"]').click();
     await page.waitForURL(u=>u.hash==='#more');
     await page.locator('body.more-view').waitFor({timeout:15000});
