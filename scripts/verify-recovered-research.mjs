@@ -45,7 +45,7 @@ assert.deepEqual(evidence('recoveredTransactionCandidate'),recovered.facts);
 for(const [path,sha] of Object.entries(recovered.sources))assert.equal(db.prepare('SELECT blob_sha FROM source_registry WHERE path=?').get(path)?.blob_sha,sha,path);
 const txIds=new Set(tx.map(r=>r.year+':'+r.id));
 for(const r of recovered.facts)assert(!txIds.has(r.year+':'+r.id),'Uncertified recovered transaction leaked into certified facts');
-result.categories.push(...buildRecoveredTransactionRecords(identities,tx,evidence('transactionCoverage'),new Set(playoffs.map(g=>g.year))));
+result.categories.push(...buildRecoveredTransactionRecords(identities,tx,evidence('transactionCoverage'),playoffs));
 result.categoryCount=result.categories.length;
 assert.equal(result.categoryCount,179);
 for(const c of result.categories.filter(c=>c.id.startsWith('transaction-')))assert(c.entries>0,'No eligible transaction observations: '+c.id);
