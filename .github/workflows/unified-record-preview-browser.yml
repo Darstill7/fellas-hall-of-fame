@@ -1,0 +1,37 @@
+name: Unified record preview browser certification
+on:
+  push:
+    branches: [reconciliation/positional-record-coverage]
+    paths:
+      - '.github/workflows/unified-record-preview-browser.yml'
+      - 'scripts/test-unified-record-explorer-browser.mjs'
+      - 'scripts/build-unified-record-book-preview.mjs'
+      - 'assets/unified-record-explorer-preview.*'
+      - 'analytics/unified-record-book-preview.html'
+      - 'managers/record-books.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: unified-record-preview-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node platform/build-fellas-central-db.mjs
+      - run: node scripts/build-unified-record-book-preview.mjs
+      - run: npm install --no-save playwright@1.56.1
+      - run: node scripts/test-unified-record-explorer-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-record-preview-browser-evidence
+          path: data-integrity/unified-record-browser/
+          if-no-files-found: warn
