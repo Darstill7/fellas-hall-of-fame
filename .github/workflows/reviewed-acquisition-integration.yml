@@ -5,6 +5,11 @@ on:
     paths:
       - '.github/workflows/reviewed-acquisition-integration.yml'
       - 'platform/build-fellas-central-db.mjs'
+      - 'platform/incumbent-*.mjs'
+      - 'platform/consolidated-record-taxonomy.mjs'
+      - 'platform/unified-record-ownership.mjs'
+      - 'assets/expanded-records-engine.mjs'
+      - 'scripts/verify-unified-record-ownership.mjs'
       - 'platform/recovered-front-office-records.mjs'
       - 'scripts/verify-recovered-front-office-leaders.mjs'
       - 'scripts/verify-recovered-championship-draft-player.mjs'
@@ -62,3 +67,7 @@ jobs:
       - name: Independently verify lineup optima and record leaders
         if: success() || failure()
         run: node scripts/verify-recovered-lineup-leaders.mjs
+
+      - name: Verify consolidated record inventory and ownership
+        if: success() || failure()
+        run: node scripts/verify-unified-record-ownership.mjs
