@@ -217,7 +217,7 @@ mountProfileRecordOwnership();
  // Explicit opt-in until the unified record release is certified. All ten profiles share this mount.
  if(new URLSearchParams(location.search).get('recordPreview')==='1'&&profileHero&&profileName){
   const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('./manager-milestone-watch-preview.css',import.meta.url).href;document.head.append(style);
-  void import('./manager-milestone-watch-preview.mjs').then(({mountMilestoneWatch})=>mountMilestoneWatch({name:profileName,host:profileHero,loadCareer:()=>loadLeagueData('careerCore')})).catch(error=>console.warn('Optional milestone preview unavailable',error));
+  void import('./manager-milestone-watch-preview.mjs').then(({mountMilestoneWatch})=>mountMilestoneWatch({name:profileName,host:profileHero,loadCareer:async()=>{const ledger=await loadLeagueData('matchups');const games=ledger.games.filter(g=>g.stage==='regular');const year=Math.max(...games.map(g=>g.year)),week=Math.max(...games.filter(g=>g.year===year).map(g=>g.week));return {completedThrough:{year,week}}}})).catch(error=>console.warn('Optional milestone preview unavailable',error));
  }
 
 // Consolidate the duplicate record tiles during profile initialization, not
