@@ -4,7 +4,7 @@ const norm=n=>n==='Tom'?'Thommy':n;
 const cents=n=>Math.round(n*100);
 export function buildRecoveredWaiverProduction(games,playoffs,starts,identity,claims,transactions,coverage){
  const finalWeeks=new Map(playoffs.filter(g=>g.round==='final').map(g=>[g.year,g.week]));
- const eligible=new Set(coverage.filter(c=>c.kind==='archived_all_completed'&&finalWeeks.has(c.year)&&Array.isArray(c.weeks)&&c.weeks.length>=finalWeeks.get(c.year)&&c.weeks.every((w,i)=>w.week===i+1&&w.success===true)).map(c=>c.year));
+ const eligible=new Set(coverage.filter(c=>['archived_all_completed','cross_receipt_reviewed_observations'].includes(c.kind)&&finalWeeks.has(c.year)&&Array.isArray(c.weeks)&&c.weeks.length>=finalWeeks.get(c.year)&&c.weeks.every((w,i)=>w.week===i+1&&w.success===true)).map(c=>c.year));
  const owners=new Map(identity.map(r=>[r.year+':'+r.roster,norm(r.manager)]));
  const regular=new Set(games.filter(g=>g.stage==='regular').flatMap(g=>[[g.year,g.week,norm(g.home)].join(':'),[g.year,g.week,norm(g.away)].join(':')]));
  const tx=transactions.filter(t=>eligible.has(t.year)).sort((a,b)=>a.year-b.year||a.timestamp-b.timestamp||a.id.localeCompare(b.id));
@@ -27,7 +27,7 @@ export function buildRecoveredWaiverProduction(games,playoffs,starts,identity,cl
    production.push({manager,year:t.year,week:t.week,playerId,bid:c.bid,points:rows.reduce((n,s)=>n+cents(s.points),0)/100,starts:rows.length,evidence:{transactionId:c.id,exitId:exit?.id??null,exitWeek:exit?.week??null,starterRows:rows}});
   }
  }
- const scope='Observed regular-season postclaim starter production in complete archived transaction inventory seasons '+[...eligible].sort().join(', ')+'. Excludes acquisition and exit weeks, stops at next observed ownership event, excludes unverified claims; not full-career acquisition value.';
+ const scope='Observed regular-season postclaim starter production in archived and cross-receipt reviewed transaction inventory seasons '+[...eligible].sort().join(', ')+'. Excludes acquisition and exit weeks, stops at next observed ownership event, excludes unverified claims; 2023–2025 provider completeness unverified; not full-career acquisition value.';
  const categories=[];
  const add=(id,title,rows,field,unit)=>{
   const rankings=rows.map(r=>({manager:r.manager,year:r.year,...(r.week?{week:r.week}:{}),...(r.playerId?{playerId:r.playerId}:{}),value:r[field],evidence:r.evidence})).sort((a,b)=>b.value-a.value||a.manager.localeCompare(b.manager)||a.year-b.year||(a.week??0)-(b.week??0)||String(a.playerId??'').localeCompare(String(b.playerId??'')));
