@@ -1,0 +1,532 @@
+{
+  "schema": "fellas-championship-draft-player-verification-v1",
+  "run": 47359752120,
+  "head": "47701069d74b9be5bd7bc54120a6a39f0d279298",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "player-champion-championship-score-max",
+      "value": 38.4,
+      "holders": [
+        "[\"9509\"]"
+      ]
+    },
+    {
+      "id": "player-champion-championship-score-min",
+      "value": 0.3,
+      "holders": [
+        "[\"6130\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-qb-individual-starter-max",
+      "value": 36.92,
+      "holders": [
+        "[\"Scott\",2025,17,null,\"Brock Purdy\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-qb-position-group-max",
+      "value": 36.92,
+      "holders": [
+        "[\"Scott\",2025,17,null,null]"
+      ]
+    },
+    {
+      "id": "champion-championship-qb-individual-starter-min",
+      "value": 5.68,
+      "holders": [
+        "[\"Tony\",2021,16,null,\"Matthew Stafford\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-qb-position-group-min",
+      "value": 5.68,
+      "holders": [
+        "[\"Tony\",2021,16,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-championship-qb-max",
+      "value": 36.92,
+      "holders": [
+        "[\"8183\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-rb-individual-starter-max",
+      "value": 38.4,
+      "holders": [
+        "[\"Scott\",2025,17,null,\"Bijan Robinson\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-rb-position-group-max",
+      "value": 67.9,
+      "holders": [
+        "[\"Koble\",2020,16,null,null]"
+      ]
+    },
+    {
+      "id": "champion-championship-rb-individual-starter-min",
+      "value": 0.3,
+      "holders": [
+        "[\"Stover\",2022,17,null,\"Devin Singletary\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-rb-position-group-min",
+      "value": 6.6,
+      "holders": [
+        "[\"Stover\",2022,17,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-championship-rb-max",
+      "value": 38.4,
+      "holders": [
+        "[\"9509\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-wr-individual-starter-max",
+      "value": 34.6,
+      "holders": [
+        "[\"Thommy\",2024,17,null,\"Tee Higgins\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-wr-position-group-max",
+      "value": 111.1,
+      "holders": [
+        "[\"Thommy\",2024,17,null,null]"
+      ]
+    },
+    {
+      "id": "champion-championship-wr-individual-starter-min",
+      "value": 1,
+      "holders": [
+        "[\"Scott\",2025,17,null,\"Tetairoa McMillan\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-wr-position-group-min",
+      "value": 15.6,
+      "holders": [
+        "[\"Stilly\",2023,17,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-championship-wr-max",
+      "value": 34.6,
+      "holders": [
+        "[\"6801\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-te-individual-starter-max",
+      "value": 18.6,
+      "holders": [
+        "[\"Scott\",2025,17,null,\"Trey McBride\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-te-position-group-max",
+      "value": 18.6,
+      "holders": [
+        "[\"Scott\",2025,17,null,null]"
+      ]
+    },
+    {
+      "id": "champion-championship-te-individual-starter-min",
+      "value": 2.2,
+      "holders": [
+        "[\"Koble\",2020,16,null,\"Robert Tonyan\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-te-position-group-min",
+      "value": 2.2,
+      "holders": [
+        "[\"Koble\",2020,16,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-championship-te-max",
+      "value": 18.6,
+      "holders": [
+        "[\"8130\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-def-individual-starter-max",
+      "value": 20,
+      "holders": [
+        "[\"Scott\",2025,17,null,\"New York Giants\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-def-position-group-max",
+      "value": 20,
+      "holders": [
+        "[\"Scott\",2025,17,null,null]"
+      ]
+    },
+    {
+      "id": "champion-championship-def-individual-starter-min",
+      "value": 12,
+      "holders": [
+        "[\"Koble\",2020,16,null,\"Baltimore Ravens\"]"
+      ]
+    },
+    {
+      "id": "champion-championship-def-position-group-min",
+      "value": 12,
+      "holders": [
+        "[\"Koble\",2020,16,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-championship-def-max",
+      "value": 20,
+      "holders": [
+        "[\"NYG\"]"
+      ]
+    },
+    {
+      "id": "player-champion-semifinal-score-max",
+      "value": 37.02,
+      "holders": [
+        "[\"1049\"]"
+      ]
+    },
+    {
+      "id": "player-champion-semifinal-score-min",
+      "value": 1,
+      "holders": [
+        "[\"TB\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-qb-individual-starter-max",
+      "value": 37.02,
+      "holders": [
+        "[\"Koble\",2020,15,null,\"Ryan Tannehill\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-qb-position-group-max",
+      "value": 37.02,
+      "holders": [
+        "[\"Koble\",2020,15,null,null]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-qb-individual-starter-min",
+      "value": 11.48,
+      "holders": [
+        "[\"Thommy\",2024,16,null,\"Jordan Love\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-qb-position-group-min",
+      "value": 11.48,
+      "holders": [
+        "[\"Thommy\",2024,16,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-semifinal-qb-max",
+      "value": 37.02,
+      "holders": [
+        "[\"1049\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-rb-individual-starter-max",
+      "value": 27.3,
+      "holders": [
+        "[\"Scott\",2025,16,null,\"Bijan Robinson\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-rb-position-group-max",
+      "value": 65.48,
+      "holders": [
+        "[\"Stilly\",2023,16,null,null]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-rb-individual-starter-min",
+      "value": 3.3,
+      "holders": [
+        "[\"Tony\",2021,15,null,\"Cordarrelle Patterson\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-rb-position-group-min",
+      "value": 38.1,
+      "holders": [
+        "[\"Stover\",2022,16,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-semifinal-rb-max",
+      "value": 27.3,
+      "holders": [
+        "[\"9509\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-wr-individual-starter-max",
+      "value": 24.5,
+      "holders": [
+        "[\"Thommy\",2024,16,null,\"Jameson Williams\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-wr-position-group-max",
+      "value": 61.2,
+      "holders": [
+        "[\"Thommy\",2024,16,null,null]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-wr-individual-starter-min",
+      "value": 1.6,
+      "holders": [
+        "[\"Stover\",2022,16,null,\"Zay Jones\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-wr-position-group-min",
+      "value": 18.7,
+      "holders": [
+        "[\"Koble\",2020,15,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-semifinal-wr-max",
+      "value": 24.5,
+      "holders": [
+        "[\"8148\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-te-individual-starter-max",
+      "value": 15.3,
+      "holders": [
+        "[\"Stover\",2022,16,null,\"Travis Kelce\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-te-position-group-max",
+      "value": 15.3,
+      "holders": [
+        "[\"Stover\",2022,16,null,null]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-te-individual-starter-min",
+      "value": 4.7,
+      "holders": [
+        "[\"Scott\",2025,16,null,\"Trey McBride\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-te-position-group-min",
+      "value": 4.7,
+      "holders": [
+        "[\"Scott\",2025,16,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-semifinal-te-max",
+      "value": 15.3,
+      "holders": [
+        "[\"1466\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-def-individual-starter-max",
+      "value": 14,
+      "holders": [
+        "[\"Scott\",2025,16,null,\"Minnesota Vikings\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-def-position-group-max",
+      "value": 14,
+      "holders": [
+        "[\"Scott\",2025,16,null,null]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-def-individual-starter-min",
+      "value": 1,
+      "holders": [
+        "[\"Thommy\",2024,16,null,\"Tampa Bay Buccaneers\"]"
+      ]
+    },
+    {
+      "id": "champion-semifinal-def-position-group-min",
+      "value": 1,
+      "holders": [
+        "[\"Thommy\",2024,16,null,null]"
+      ]
+    },
+    {
+      "id": "player-champion-semifinal-def-max",
+      "value": 14,
+      "holders": [
+        "[\"MIN\"]"
+      ]
+    },
+    {
+      "id": "player-champion-run-career-points",
+      "value": 122.08,
+      "holders": [
+        "[\"3198\"]"
+      ]
+    },
+    {
+      "id": "player-champion-run-career-starts",
+      "value": 7,
+      "holders": [
+        "[\"3198\"]"
+      ]
+    },
+    {
+      "id": "player-champion-title-starts",
+      "value": 3,
+      "holders": [
+        "[\"3198\"]"
+      ]
+    },
+    {
+      "id": "player-champion-single-run-points",
+      "value": 65.7,
+      "holders": [
+        "[\"9509\"]"
+      ]
+    },
+    {
+      "id": "player-champion-close-final-max",
+      "value": 29.5,
+      "holders": [
+        "[\"4018\"]"
+      ]
+    },
+    {
+      "id": "keeper-single-points-max",
+      "value": 248.9,
+      "holders": [
+        "[\"Mitch\",2025,null,\"9488\",null]"
+      ]
+    },
+    {
+      "id": "keeper-pair-points-max",
+      "value": 336.7,
+      "holders": [
+        "[\"Mitch\",2025,null,null,null]"
+      ]
+    },
+    {
+      "id": "keeper-pair-starts-max",
+      "value": 23,
+      "holders": [
+        "[\"Scott\",2025,null,null,null]"
+      ]
+    },
+    {
+      "id": "keeper-pair-median-edge-max",
+      "value": 145.5,
+      "holders": [
+        "[\"Mitch\",2025,null,null,null]"
+      ]
+    },
+    {
+      "id": "keeper-single-points-min",
+      "value": 0,
+      "holders": [
+        "[\"Birch\",2025,null,\"8154\",null]"
+      ]
+    },
+    {
+      "id": "keeper-pair-points-min",
+      "value": 25,
+      "holders": [
+        "[\"Birch\",2025,null,null,null]"
+      ]
+    },
+    {
+      "id": "keeper-pair-starts-min",
+      "value": 4,
+      "holders": [
+        "[\"Birch\",2025,null,null,null]"
+      ]
+    },
+    {
+      "id": "keeper-pair-median-edge-min",
+      "value": -25.38,
+      "holders": [
+        "[\"Scott\",2025,null,null,null]"
+      ]
+    },
+    {
+      "id": "keeper-late-round-points",
+      "value": 164.7,
+      "holders": [
+        "[\"Scott\",2025,null,\"11563\",null]"
+      ]
+    },
+    {
+      "id": "keeper-position-qb-points",
+      "value": 164.7,
+      "holders": [
+        "[\"Scott\",2025,null,\"11563\",null]"
+      ]
+    },
+    {
+      "id": "keeper-position-rb-points",
+      "value": 173.6,
+      "holders": [
+        "[\"Stover\",2025,null,\"4866\",null]"
+      ]
+    },
+    {
+      "id": "keeper-position-wr-points",
+      "value": 248.9,
+      "holders": [
+        "[\"Mitch\",2025,null,\"9488\",null]"
+      ]
+    },
+    {
+      "id": "keeper-position-te-points",
+      "value": 126.6,
+      "holders": [
+        "[\"Tony\",2025,null,\"11604\",null]"
+      ]
+    },
+    {
+      "id": "draft-peer-return-max",
+      "value": 195.28,
+      "holders": [
+        "[\"Kuhl\",2025,null,\"11564\",null]"
+      ]
+    },
+    {
+      "id": "draft-peer-return-min",
+      "value": -198.4,
+      "holders": [
+        "[\"Stew\",2025,null,\"9224\",null]"
+      ]
+    }
+  ],
+  "failures": [],
+  "boxscores": 12,
+  "playerLinks": 108,
+  "keepers": 20,
+  "nonkeepers": 130,
+  "peerEligible": 119
+}
