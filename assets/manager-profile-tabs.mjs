@@ -214,6 +214,12 @@ async function mountProfileRecordOwnership(){
  }
 }
 mountProfileRecordOwnership();
+ // Explicit opt-in until the unified record release is certified. All ten profiles share this mount.
+ if(new URLSearchParams(location.search).get('recordPreview')==='1'&&profileHero&&profileName){
+  const style=document.createElement('link');style.rel='stylesheet';style.href=new URL('./manager-milestone-watch-preview.css',import.meta.url).href;document.head.append(style);
+  void import('./manager-milestone-watch-preview.mjs').then(({mountMilestoneWatch})=>mountMilestoneWatch({name:profileName,host:profileHero,loadCareer:()=>loadLeagueData('careerCore')})).catch(error=>console.warn('Optional milestone preview unavailable',error));
+ }
+
 // Consolidate the duplicate record tiles during profile initialization, not
 // in the asynchronous rating loader. All ten managers retain the exact
 // source-backed values and the individual record-book link.
