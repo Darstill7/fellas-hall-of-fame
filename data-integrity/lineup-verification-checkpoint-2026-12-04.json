@@ -1,0 +1,126 @@
+{
+  "schema": "fellas-independent-record-verification-v1",
+  "run": 47361683244,
+  "head": "e6e2c49608a553c00af5f8df50c1a8db81e81258",
+  "status": "PASS",
+  "observations": 830,
+  "accepted": 820,
+  "excluded": 10,
+  "checks": [
+    {
+      "id": "lineup-week-gap-max",
+      "value": 66.4,
+      "holders": [
+        "[\"Stew\",2023,3]"
+      ]
+    },
+    {
+      "id": "lineup-week-efficiency-min",
+      "value": 58.73,
+      "holders": [
+        "[\"Koble\",2020,10]"
+      ]
+    },
+    {
+      "id": "lineup-week-optimum-max",
+      "value": 211.08,
+      "holders": [
+        "[\"Birch\",2021,5]"
+      ]
+    },
+    {
+      "id": "lineup-loss-gap-max",
+      "value": 58.9,
+      "holders": [
+        "[\"Stilly\",2020,2]"
+      ]
+    },
+    {
+      "id": "lineup-season-mean-gap-max",
+      "value": 22.36,
+      "holders": [
+        "[\"Birch\",2021,null]"
+      ]
+    },
+    {
+      "id": "lineup-season-efficiency-max",
+      "value": 93.26,
+      "holders": [
+        "[\"Koble\",2023,null]"
+      ]
+    },
+    {
+      "id": "lineup-season-mean-gap-min",
+      "value": 8.63,
+      "holders": [
+        "[\"Koble\",2023,null]"
+      ]
+    },
+    {
+      "id": "lineup-season-efficiency-min",
+      "value": 81.4,
+      "holders": [
+        "[\"Stover\",2023,null]"
+      ]
+    },
+    {
+      "id": "lineup-season-optimal-count-max",
+      "value": 3,
+      "holders": [
+        "[\"Birch\",2025,null]",
+        "[\"Koble\",2022,null]"
+      ]
+    },
+    {
+      "id": "lineup-season-correctable-loss-count-max",
+      "value": 6,
+      "holders": [
+        "[\"Kuhl\",2025,null]",
+        "[\"Stew\",2025,null]"
+      ]
+    },
+    {
+      "id": "lineup-career-mean-gap-max",
+      "value": 17.09,
+      "holders": [
+        "[\"Kuhl\",null,null]"
+      ]
+    },
+    {
+      "id": "lineup-career-efficiency-max",
+      "value": 90.61,
+      "holders": [
+        "[\"Mitch\",null,null]"
+      ]
+    },
+    {
+      "id": "lineup-career-mean-gap-min",
+      "value": 12.22,
+      "holders": [
+        "[\"Koble\",null,null]"
+      ]
+    },
+    {
+      "id": "lineup-career-efficiency-min",
+      "value": 86.66,
+      "holders": [
+        "[\"Kuhl\",null,null]"
+      ]
+    },
+    {
+      "id": "lineup-career-optimal-count-max",
+      "value": 7,
+      "holders": [
+        "[\"Koble\",null,null]"
+      ]
+    },
+    {
+      "id": "lineup-career-correctable-loss-count-max",
+      "value": 23,
+      "holders": [
+        "[\"Stew\",null,null]"
+      ]
+    }
+  ],
+  "failures": []
+}
