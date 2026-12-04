@@ -5,6 +5,7 @@ on:
       - 'platform/recovered-record-candidates.mjs'
       - 'platform/recovered-weekly-records.mjs'
       - 'platform/matchup-record-review.mjs'
+      - 'platform/certified-matchup-publication-preview.mjs'
       - 'scripts/verify-recovered-matchup-leaders.mjs'
       - 'platform/build-fellas-central-db.mjs'
       - '.github/workflows/recovered-matchup-record-review.yml'
