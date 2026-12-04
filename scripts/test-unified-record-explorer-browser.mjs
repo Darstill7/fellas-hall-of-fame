@@ -83,6 +83,41 @@ try{
      results.push({...meta,mode:'manager-navigation'});
     }catch(e){failures.push({...meta,mode:'manager-navigation',error:String(e),stack:e.stack})}
     try{
+     const slug=n=>n==='Thommy'?'tom':n.toLowerCase();
+     // Exercise all ten identities at mobile width; representative profiles at other widths.
+     const names=width===390?data.milestoneWatch.managers.map(r=>r.manager):['Stilly','Thommy'];
+     for(const name of names){
+      await page.goto(base+'managers/'+slug(name)+'/?recordPreview=1',{waitUntil:'domcontentloaded'});
+      const panel=page.locator('[data-manager-milestone-watch]');
+      await panel.waitFor({state:'visible',timeout:20000});
+      assert.equal(await panel.getAttribute('data-manager-milestone-watch'),name);
+      assert.equal(await panel.locator('progress').count(),3);
+      assert.match(await panel.innerText(),new RegExp('Through '+data.latest.year+' W'+data.latest.week));
+      const row=data.milestoneWatch.managers.find(r=>r.manager===name);
+      for(const [i,m] of row.upcoming.entries()){
+       const p=panel.locator('progress').nth(i);
+       assert.equal(Number(await p.getAttribute('max')),m.target);
+       assert.equal(Number(await p.getAttribute('value')),Math.max(0,m.value));
+      }
+      assert.equal(await panel.locator('.mw-chase').count(),row.chase.length);
+      assert.equal(await panel.locator('.mw-achieved').count(),row.achieved.length);
+      assert.equal(new URL(await panel.locator('.mw-link').evaluate(e=>e.href)).searchParams.get('owner'),name);
+      assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Milestone panel overflow');
+      if((width===390||width===1280)&&name==='Stilly')await panel.screenshot({path:out+'/'+engine+'-'+width+'-milestones.png'});
+     }
+     await page.goto(base+'managers/stilly/',{waitUntil:'domcontentloaded'});
+     await page.waitForLoadState('load');
+     assert.equal(await page.locator('[data-manager-milestone-watch]').count(),0);
+     const staleRoute='**/data-integrity/unified-record-book-preview-v1.json';
+     await page.route(staleRoute,route=>route.fulfill({json:{...data,milestoneWatch:{...data.milestoneWatch,week:data.latest.week-1}}}));
+     const fetched=page.waitForResponse(res=>res.url().endsWith('unified-record-book-preview-v1.json'));
+     await page.goto(base+'managers/stilly/?recordPreview=1',{waitUntil:'domcontentloaded'});
+     await fetched;
+     await page.waitForFunction(()=>!document.querySelector('[data-manager-milestone-watch]'),{},{timeout:10000});
+     await page.unroute(staleRoute);
+     results.push({...meta,mode:'milestone-profiles'});
+    }catch(e){failures.push({...meta,mode:'milestone-profiles',error:String(e),stack:e.stack})}
+    try{
      await page.route('**/data-integrity/unified-record-book-preview-v1.json',route=>route.fulfill({status:503,body:'Unavailable'}));
      await page.goto(url,{waitUntil:'domcontentloaded'});
      await page.getByRole('alert').filter({hasText:'Research preview unavailable'}).waitFor({timeout:15000});
@@ -94,5 +129,5 @@ try{
   }finally{await browser.close()}
  }
 }finally{await new Promise(r=>server.close(r));await fs.writeFile(out+'/report.json',JSON.stringify({results,failures},null,2))}
-assert.deepEqual(failures,[]);assert.equal(results.length,24);
+assert.deepEqual(failures,[]);assert.equal(results.length,32);
 console.log(JSON.stringify({status:'PASS',scenarios:results.length,engines:2,widths:[320,390,430,1280]}));
