@@ -10,6 +10,7 @@ on:
       - 'platform/unified-record-ownership.mjs'
       - 'assets/expanded-records-engine.mjs'
       - 'scripts/verify-unified-record-ownership.mjs'
+      - 'scripts/build-unified-record-book-preview.mjs'
       - 'platform/recovered-front-office-records.mjs'
       - 'scripts/verify-recovered-front-office-leaders.mjs'
       - 'scripts/verify-recovered-championship-draft-player.mjs'
@@ -71,3 +72,6 @@ jobs:
       - name: Verify consolidated record inventory and ownership
         if: success() || failure()
         run: node scripts/verify-unified-record-ownership.mjs
+
+      - name: Generate unified research-only website data projection
+        run: node scripts/build-unified-record-book-preview.mjs
