@@ -7,6 +7,17 @@ import {execFileSync} from 'node:child_process';
 import {DatabaseSync} from 'node:sqlite';
 import {loadHistoricalReceipts} from './historical-receipts.mjs';
 import {loadTradeGradeSources} from './trade-grade-sources.mjs';
+import {loadRecoveredResearch} from './load-recovered-research.mjs';
+import {buildRecoveredRecordCandidates} from './recovered-record-candidates.mjs';
+import {buildRecoveredWeeklyRecords} from './recovered-weekly-records.mjs';
+import {buildRecoveredFrontOffice} from './recovered-front-office-records.mjs';
+import {reconcileChampionLineups,buildRecoveredChampionshipKeeper} from './recovered-championship-keeper.mjs';
+import {loadRecoveredTransactionWindows} from './recovered-transaction-windows.mjs';
+import {buildRecoveredTransactionRecords} from './recovered-transaction-records.mjs';
+import {buildRecoveredPlayerChampionship} from './recovered-player-championship.mjs';
+import {buildRecoveredWaiverProduction} from './recovered-waiver-production.mjs';
+import {loadLineupEvidence,buildRecoveredLineupRecords} from './recovered-lineup-records.mjs';
+import {reviewRecoveredRegistry,buildRecoveredOwnership,buildRecordPublicationAudit} from './recovered-record-registry.mjs';
 const root=process.cwd();
 const dir=path.join(root,'data-integrity');
 const target=path.join(dir,'fellas-central-v1.sqlite');
@@ -24,6 +35,10 @@ const receipts=loadHistoricalReceipts(p.identity);
 for(const [source,sha] of Object.entries(receipts.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const gradeSources=loadTradeGradeSources();
 for(const [source,sha] of Object.entries(gradeSources.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const recoveredTransactions=loadRecoveredTransactionWindows(p.identity,t.transactions);
+for(const [source,sha] of Object.entries(recoveredTransactions.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const recoveredResearch=loadRecoveredResearch(root);
+for(const [source,sha] of Object.entries(recoveredResearch.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const playoffPath='data/playoff_explorer_verified_2016_2025_v1.json';
 const playoffBytes=fs.readFileSync(playoffPath);
 sources[playoffPath]=crypto.createHash('sha1').update('blob '+playoffBytes.length+'\0').update(playoffBytes).digest('hex');
@@ -40,6 +55,40 @@ for(const season of playoff.seasons)for(const m of season.matches){
  titleEvidence.set(id,{...m,year:season.year,matchupId:id});
 }
 assert.equal(titleEvidence.size,46);
+const recoveredCandidates=buildRecoveredRecordCandidates(f.matchups,[...titleEvidence.values()]);
+assert.equal(recoveredCandidates.categoryCount,35);
+recoveredCandidates.categories.push(...buildRecoveredWeeklyRecords(f.matchups,new Set([...titleEvidence.values()].map(g=>g.year))));
+recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
+assert.equal(recoveredCandidates.categoryCount,72);
+recoveredCandidates.categories.push(...buildRecoveredFrontOffice(f.matchups,[...titleEvidence.values()],p.starts,p.identity,receipts.claims,receipts.coverage));
+recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
+assert.equal(recoveredCandidates.categoryCount,173);
+const championPath='data/championship_player_boxscores_2020_2025_v1.json';
+const championBytes=fs.readFileSync(championPath);
+sources[championPath]=crypto.createHash('sha1').update('blob '+championBytes.length+'\0').update(championBytes).digest('hex');
+const championLineups=reconcileChampionLineups(JSON.parse(championBytes.toString('utf8')).games,[...titleEvidence.values()]);
+assert.equal(championLineups.length,12);
+recoveredCandidates.categories.push(...buildRecoveredChampionshipKeeper(f.matchups,[...titleEvidence.values()],championLineups,p.starts,receipts.draft));
+recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
+assert.equal(recoveredCandidates.categoryCount,228);
+recoveredCandidates.categories.push(...buildRecoveredTransactionRecords(p.identity,t.transactions,t.coverage,[...titleEvidence.values()]));
+recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
+assert.equal(recoveredCandidates.categoryCount,252);
+const waiverProduction=buildRecoveredWaiverProduction(f.matchups,[...titleEvidence.values()],p.starts,p.identity,receipts.claims,t.transactions,t.coverage);
+recoveredCandidates.categories.push(...waiverProduction.categories);
+recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
+assert.equal(recoveredCandidates.categoryCount,257);
+const lineupSource=loadLineupEvidence();
+for(const [source,sha] of Object.entries(lineupSource.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const lineupRecords=buildRecoveredLineupRecords(f.matchups,lineupSource.rows);
+recoveredCandidates.categories.push(...lineupRecords.categories);
+recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
+assert.equal(recoveredCandidates.categoryCount,273);
+const playerChampionship=buildRecoveredPlayerChampionship(championLineups,p.starts);
+// Only definition metadata enters the audit; published result snapshots are not statistical inputs.
+const existingRecordDefinitions=['data/expanded_records_verified_v1.json','data/legendary_records_2016_2025_v1.json'].flatMap(file=>JSON.parse(fs.readFileSync(file,'utf8')).categories.map(c=>({id:c.id??c.key,title:c.title??c.label,source:file})));
+const publicationAudit=buildRecordPublicationAudit(recoveredCandidates.categories,playerChampionship.categories,existingRecordDefinitions);
+assert.equal(recoveredCandidates.coverage.championshipGames,titleEvidence.size);
 fs.rmSync(tmp,{force:true});
 const db=new DatabaseSync(tmp);
 try{
@@ -88,7 +137,7 @@ try{
  insert('INSERT INTO trade_acquisition VALUES (?,?,?,?,?)',f.trades.flatMap(r=>r.sides.flatMap(s=>s.incoming.map(a=>[r.year,r.id,s.rosterId,a.id,j(a)]))));
  insert('INSERT INTO trade_ownership VALUES (?,?,?,?,?)',t.ownership.map(r=>[r.year,r.tradeId,r.roster,r.playerId,j(r)]));
  insert('INSERT INTO roster_snapshot VALUES (?,?,?,?,?)',t.rosterSnapshot.map(r=>[r.year,r.observedOn,r.roster,r.playerId,j(r)]));
- for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
+ for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,recoveredTransactionCandidate:recoveredTransactions.facts,recoveredTransactionObservation:recoveredTransactions.observations,recoveredTransactionCoverage:recoveredTransactions.coverage,championLineup:championLineups,recoveredPlayerRecord:playerChampionship.categories,recoveredPlayerCoverage:[playerChampionship.coverage],recoveredWaiverProductionCoverage:[waiverProduction.coverage],recoveredLineupObservation:lineupSource.rows,recoveredLineupCoverage:[lineupRecords.coverage],recoveredResearch:recoveredResearch.rows,recoveredRecordCandidate:recoveredCandidates.categories,recordExistingDefinitions:existingRecordDefinitions,recoveredRecordPublicationAudit:publicationAudit,recoveredRecordRegistry:reviewRecoveredRegistry(recoveredCandidates.categories),recoveredRecordOwnership:buildRecoveredOwnership(recoveredCandidates.categories),starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
  insert('INSERT INTO espn_draft_owner VALUES (?,?,?)',receipts.espnOwners.map(r=>[r.year,r.roster,r.manager]));
  insert('INSERT INTO draft_receipt VALUES (?,?,?,?,?,?,?,?,?,?,?)',receipts.draft.map(r=>[r.provider,r.year,r.receiptKey,r.roster,r.manager,r.playerId,r.overall,r.round,r.keeper===null?null:Number(r.keeper),Number(r.pickOrderVerified),j(r.payload)]));
  insert('INSERT INTO waiver_receipt VALUES (?,?,?,?,?,?,?)',receipts.claims.map(r=>[r.year,r.id,r.week,r.status,r.bid,j(r.managers),j(r.payload)]));
@@ -110,6 +159,8 @@ try{
  for(const r of receipts.acquisitionCoverage)assert.equal(db.prepare('SELECT count(*) AS n FROM acquisition_receipt WHERE year=?').get(r.year).n,r.count);
  assert.equal(db.prepare("SELECT count(*) AS n FROM acquisition_transaction_links WHERE type='waiver' AND matched_waiver_id IS NULL").get().n,0);
  assert.equal(db.prepare("SELECT count(*) AS n FROM acquisition_receipt WHERE year=2023 AND roster='2' AND manager<>'Evans'").get().n,0);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM evidence WHERE domain='recoveredResearch'").get().n,recoveredResearch.rows.length);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM evidence WHERE domain='recoveredRecordCandidate'").get().n,recoveredCandidates.categoryCount);
  const counts={};
  for(const name of ['matchup','championship_matchup','identity','starter','draft_pick','transaction_fact','trade','trade_side','trade_acquisition','trade_ownership','roster_snapshot','espn_draft_owner','draft_receipt','waiver_receipt','waiver_receipt_coverage','acquisition_receipt','acquisition_receipt_coverage'])counts[name]=Number(db.prepare('SELECT count(*) AS n FROM '+name).get().n);
  assert.equal(counts.matchup,f.matchups.length);

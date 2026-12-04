@@ -1,0 +1,13 @@
+{
+  "schema": "fellas-recovered-research-source-archive-v1",
+  "status": "archived-provisional-not-published",
+  "files": [
+    {
+      "pr": 236,
+      "ref": "71e302cf938f08a309a21331f47257c098273415",
+      "path": "data-integrity/sleeper-sync-candidates/2026-week10.json",
+      "blobSha": "5d7e431a4edfacece5290bda28714fde71bb127e",
+      "content": "{\n  \"status\": \"REVIEW_REQUIRED\",\n  \"league\": \"1340027406009761792\",\n  \"year\": 2026,\n  \"week\": 10,\n  \"source\": \"Sleeper connected league final scores (2026-11-17); all five paired and owner handles matched canonical roster map\",\n  \"matchupCount\": 5,\n  \"reason\": \"Source-verified candidate only; human approval, all downstream generators, complete cross-page freshness and full CI required before canonical import or publication\",\n  \"games\": [\n    {\n      \"year\": 2026,\n      \"week\": 10,\n      \"home\": \"JMid\",\n      \"away\": \"Thommy\",\n      \"homeScore\": 119.46,\n      \"awayScore\": 107.32,\n      \"winner\": \"HOME\",\n      \"margin\": 12.14,\n      \"stage\": \"regular\",\n      \"era\": \"Sleeper\",\n      \"source\": \"sleeper_api_staged_week_10\"\n    },\n    {\n      \"year\": 2026,\n      \"week\": 10,\n      \"home\": \"Stew\",\n      \"away\": \"Mitch\",\n      \"homeScore\": 161.4,\n      \"awayScore\": 134.04,\n      \"winner\": \"HOME\",\n      \"margin\": 27.36,\n      \"stage\": \"regular\",\n      \"era\": \"Sleeper\",\n      \"source\": \"sleeper_api_staged_week_10\"\n    },\n    {\n      \"year\": 2026,\n      \"week\": 10,\n      \"home\": \"Stilly\",\n      \"away\": \"Scott\",\n      \"homeScore\": 122.86,\n      \"awayScore\": 88.1,\n      \"winner\": \"HOME\",\n      \"margin\": 34.76,\n      \"stage\": \"regular\",\n      \"era\": \"Sleeper\",\n      \"source\": \"sleeper_api_staged_week_10\"\n    },\n    {\n      \"year\": 2026,\n      \"week\": 10,\n      \"home\": \"Stover\",\n      \"away\": \"Birch\",\n      \"homeScore\": 163.98,\n      \"awayScore\": 178.32,\n      \"winner\": \"AWAY\",\n      \"margin\": 14.34,\n      \"stage\": \"regular\",\n      \"era\": \"Sleeper\",\n      \"source\": \"sleeper_api_staged_week_10\"\n    },\n    {\n      \"year\": 2026,\n      \"week\": 10,\n      \"home\": \"Tony\",\n      \"away\": \"Kuhl\",\n      \"homeScore\": 89.52,\n      \"awayScore\": 48.92,\n      \"winner\": \"HOME\",\n      \"margin\": 40.6,\n      \"stage\": \"regular\",\n      \"era\": \"Sleeper\",\n      \"source\": \"sleeper_api_staged_week_10\"\n    }\n  ]\n}\n"
+    }
+  ]
+}

@@ -39,6 +39,7 @@ jobs:
       - run: node scripts/verify-faab-provider-receipts.mjs
       - run: node platform/build-fellas-facts.mjs --check
       - run: node platform/build-fellas-central-db.mjs
+      - run: node scripts/verify-recovered-research.mjs
       - run: node scripts/verify-domain-coverage.mjs
       - run: node platform/export-fellas-trade-museum.mjs --check
       - run: node platform/export-fellas-matchups.mjs --check
