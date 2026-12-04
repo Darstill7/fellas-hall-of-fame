@@ -32,9 +32,12 @@ try{
       await owned.check();assert.equal(await cards.count(),Math.min(person.owned,24));await owned.uncheck();
      }
      await owner.selectOption('');assert(await owned.isDisabled());
-     await search.fill('lowest regular-season score');assert.equal(await cards.count(),1);
-     await cards.first().locator('summary').focus();await page.keyboard.press('Enter');assert(await cards.first().evaluate(e=>e.open));
-     assert.match(await cards.first().innerText(),/43\.84/);
+     await search.fill('lowest regular-season score');
+     const lowest=data.records.find(r=>r.id==='lowest-score');
+     const exact=cards.filter({has:page.getByText(lowest.title,{exact:true})});
+     assert.equal(await exact.count(),1,'Search must surface the exact lowest-score category among related results');
+     await exact.locator('summary').focus();await page.keyboard.press('Enter');assert(await exact.evaluate(e=>e.open));
+     assert.match(await exact.innerText(),/43\.84/);
      await search.fill('nonexistent-record-987654321');assert.equal(await cards.count(),0);
      await search.fill('');assert.equal(await cards.count(),24);
      const group=data.records.find(r=>r.ownerType==='manager').family;
@@ -50,7 +53,7 @@ try{
      await owner.selectOption('Stilly');await owned.check();
      if(width===390||width===1280)await page.screenshot({path:out+'/'+engine+'-'+width+'-portfolio.png',fullPage:true});
      results.push({...meta,mode:'explorer'});
-    }catch(e){failures.push({...meta,mode:'explorer',error:String(e)})}
+    }catch(e){failures.push({...meta,mode:'explorer',error:String(e),stack:e.stack})}
     try{
      await page.goto(base+'managers/record-books.html?manager=Thommy&recordPreview=1',{waitUntil:'domcontentloaded'});
      const link=page.locator('#unified-record-portfolio-preview-link'),picker=page.locator('#manager');
@@ -59,14 +62,14 @@ try{
      await page.goto(base+'managers/record-books.html?manager=Stilly',{waitUntil:'domcontentloaded'});
      await picker.locator('option').first().waitFor({timeout:20000});assert.equal(await link.count(),0);
      results.push({...meta,mode:'manager-navigation'});
-    }catch(e){failures.push({...meta,mode:'manager-navigation',error:String(e)})}
+    }catch(e){failures.push({...meta,mode:'manager-navigation',error:String(e),stack:e.stack})}
     try{
      await page.route('**/data-integrity/unified-record-book-preview-v1.json',route=>route.fulfill({status:503,body:'Unavailable'}));
      await page.goto(url,{waitUntil:'domcontentloaded'});
      await page.getByRole('alert').filter({hasText:'Research preview unavailable'}).waitFor({timeout:15000});
      assert.equal(await page.locator('.ure-record').count(),0);
      results.push({...meta,mode:'unavailable'});
-    }catch(e){failures.push({...meta,mode:'unavailable',error:String(e)})}
+    }catch(e){failures.push({...meta,mode:'unavailable',error:String(e),stack:e.stack})}
     await context.close();
    }
   }finally{await browser.close()}
