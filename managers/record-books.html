@@ -114,12 +114,14 @@ window.addEventListener('fellas-personal-records-rendered',async event=>{
  }).join('')+'</div><p class="muted" style="font-size:12px">Eligible single-week matchups through the latest central archive. Raw ESPN and Sleeper scores are not era-adjusted.</p>';
 });
 })();</script><script type="module">
-// Explicit research preview opt-in; do not alter normal production navigation.
+// Explicit research preview opt-in; use a stable sibling outside the legacy re-render target.
 if(new URLSearchParams(location.search).get('recordPreview')==='1'){
  const picker=document.getElementById('manager'),host=document.getElementById('manager-destination');
  if(picker&&host){
+  const wrapper=document.createElement('p');wrapper.hidden=true;
   const link=document.createElement('a');link.id='unified-record-portfolio-preview-link';link.textContent='Explore unified record portfolio (research preview)';link.style.display='inline-block';link.style.padding='10px 0';
-  function update(){const manager=picker.value;if(!manager){link.remove();return}const target=new URL('../analytics/unified-record-book-preview.html',location.href);target.searchParams.set('owner',manager==='Tom'?'Thommy':manager);link.href=target.href;if(!host.contains(link))host.append(link)}
+  wrapper.append(link);host.after(wrapper);
+  function update(){const manager=picker.value;wrapper.hidden=!manager;if(!manager)return;const target=new URL('../analytics/unified-record-book-preview.html',location.href);target.searchParams.set('owner',manager==='Tom'?'Thommy':manager);link.href=target.href}
   picker.addEventListener('change',update);new MutationObserver(update).observe(picker,{childList:true,subtree:true});update();
  }
 }
