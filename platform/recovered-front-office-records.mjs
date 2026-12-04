@@ -24,7 +24,7 @@ export function buildRecoveredFrontOffice(games,playoffs,starts,identity,claims,
   const a=original.map(normalizeStarter);
   const {year,week,roster}=a[0],manager=owners.get(year+':'+roster);assert(manager,'Missing roster identity');
   const match=scoreMap.get([year,week,manager].join(':'));
-  if(!match||a.length<1||a.length>9||new Set(a.map(r=>r.playerId)).size!==9||a.some(r=>!pos.includes(r.position)||!Number.isFinite(r.points))||a.reduce((n,r)=>n+cents(r.points),0)!==match.score)continue;
+  if(!match||a.length<1||a.length>9||new Set(a.map(r=>r.playerId)).size!==a.length||a.some(r=>!pos.includes(r.position)||!Number.isFinite(r.points))||a.reduce((n,r)=>n+cents(r.points),0)!==match.score)continue;
   const counts=Object.fromEntries(pos.map(p=>[p,a.filter(r=>r.position===p).length]));
   // Actual scored starter receipts, not hypothetical lineup legality. Vacancies contribute zero to positional totals, never to individual player marks.
   if(counts.QB>1||counts.DEF>1)continue;
