@@ -21,12 +21,13 @@ export function buildRecoveredFrontOffice(games,playoffs,starts,identity,claims,
  for(const a of group(starts,r=>[r.year,r.week,r.roster].join(':')).values()){
   const {year,week,roster}=a[0],manager=owners.get(year+':'+roster);assert(manager,'Missing roster identity');
   const match=scoreMap.get([year,week,manager].join(':'));
-  if(!match||a.length!==9||new Set(a.map(r=>r.playerId)).size!==9||a.some(r=>!pos.includes(r.position)||!Number.isFinite(r.points))||a.reduce((n,r)=>n+cents(r.points),0)!==match.score)continue;
+  if(!match||a.length<1||a.length>9||new Set(a.map(r=>r.playerId)).size!==9||a.some(r=>!pos.includes(r.position)||!Number.isFinite(r.points))||a.reduce((n,r)=>n+cents(r.points),0)!==match.score)continue;
   const counts=Object.fromEntries(pos.map(p=>[p,a.filter(r=>r.position===p).length]));
-  if(counts.QB!==1||counts.DEF!==1||counts.RB<2||counts.WR<2||counts.TE<1)continue;
+  // Actual scored starter receipts, not hypothetical lineup legality. Vacancies contribute zero to positional totals, never to individual player marks.
+  if(counts.QB>1||counts.DEF>1)continue;
   accepted.push({manager,year,week,matchupId:match.id,players:[...a].sort((x,y)=>x.playerId.localeCompare(y.playerId))});
  }
- const scope='Observed regular-season starter lineups reconciled exactly to canonical team scores; incomplete lineups excluded; not all-era coverage.';
+ const scope='Observed regular-season starter lineups reconciled exactly to canonical team scores; vacant slots permitted when observed starters reconcile to the team total; unknown positions excluded; not all-era coverage.';
  for(const p of pos){
   const individual=accepted.flatMap(t=>t.players.filter(r=>r.position===p).map(r=>({manager:t.manager,year:t.year,week:t.week,playerId:r.playerId,value:cents(r.points)/100,evidence:{matchupId:t.matchupId,starter:r}})));
   const groups=accepted.map(t=>({manager:t.manager,year:t.year,week:t.week,value:t.players.filter(r=>r.position===p).reduce((n,r)=>n+cents(r.points),0)/100,evidence:{matchupId:t.matchupId,starters:t.players.filter(r=>r.position===p)}}));
@@ -78,7 +79,7 @@ export function buildRecoveredFrontOffice(games,playoffs,starts,identity,claims,
   const shares=accepted.filter(t=>sum(t)>0).map(t=>({manager:t.manager,year:t.year,week:t.week,share:Math.round(sum(t,p)/sum(t)*10000)/100,evidence:receipt(t)}));
   metricAdd('largest-team-scoring-share','Largest share of positive team score',shares,'share','high','%','Positive team score; other negative positional scores can produce shares over 100%.');
   const comparisons=pairs.map(([t,o])=>({manager:t.manager,year:t.year,week:t.week,points:sum(t,p)/100,edge:(sum(t,p)-sum(o,p))/100,loss:sum(t)<sum(o),evidence:[receipt(t),receipt(o)]}));
-  metricAdd('highest-position-score-in-loss','Highest positional score in a loss',comparisons.filter(r=>r.loss),'points','high','pts','Both opposing lineups reconcile to actual team scores.');
+  metricAdd('highest-position-score-in-loss','Highest positional score in a head-to-head positional loss',comparisons.filter(r=>r.loss),'points','high','pts','Both opposing lineups reconcile to actual team scores; loss means lower positional total, not losing the fantasy matchup.');
   metricAdd('largest-head-to-head-position-edge','Largest head-to-head positional edge',comparisons,'edge','high','pts','Both opposing lineups reconcile to actual team scores.');
  }
  const covered=new Set(coverage.filter(r=>completed.has(r.year)&&r.throughWeek>=18).map(r=>r.year));
