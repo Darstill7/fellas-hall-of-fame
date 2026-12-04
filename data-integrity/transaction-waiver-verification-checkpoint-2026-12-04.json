@@ -1,0 +1,258 @@
+{
+  "schema": "fellas-independent-record-verification-v1",
+  "run": 47361683244,
+  "head": "e6e2c49608a553c00af5f8df50c1a8db81e81258",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "transaction-season-events-max",
+      "value": 67,
+      "holders": [
+        "[\"Koble\",2021,null,null]",
+        "[\"Tony\",2022,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-events-min",
+      "value": 12,
+      "holders": [
+        "[\"Birch\",2023,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-adds-max",
+      "value": 62,
+      "holders": [
+        "[\"Koble\",2021,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-adds-min",
+      "value": 10,
+      "holders": [
+        "[\"Birch\",2023,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-drops-max",
+      "value": 63,
+      "holders": [
+        "[\"Koble\",2021,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-drops-min",
+      "value": 10,
+      "holders": [
+        "[\"Birch\",2023,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-freeAgents-max",
+      "value": 50,
+      "holders": [
+        "[\"Koble\",2021,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-freeAgents-min",
+      "value": 4,
+      "holders": [
+        "[\"Kuhl\",2022,null,null]",
+        "[\"Kuhl\",2024,null,null]",
+        "[\"Mitch\",2020,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-trades-max",
+      "value": 6,
+      "holders": [
+        "[\"Stew\",2023,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-trades-min",
+      "value": 0,
+      "holders": [
+        "[\"Birch\",2020,null,null]",
+        "[\"Birch\",2024,null,null]",
+        "[\"Koble\",2020,null,null]",
+        "[\"Koble\",2022,null,null]",
+        "[\"Koble\",2023,null,null]",
+        "[\"Kuhl\",2020,null,null]",
+        "[\"Kuhl\",2022,null,null]",
+        "[\"Mitch\",2020,null,null]",
+        "[\"Mitch\",2025,null,null]",
+        "[\"Scott\",2024,null,null]",
+        "[\"Scott\",2025,null,null]",
+        "[\"Stover\",2022,null,null]",
+        "[\"Stover\",2023,null,null]",
+        "[\"Tony\",2025,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-distinctPlayers-max",
+      "value": 45,
+      "holders": [
+        "[\"Evans\",2021,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-distinctPlayers-min",
+      "value": 10,
+      "holders": [
+        "[\"Birch\",2023,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-activeWeeks-max",
+      "value": 16,
+      "holders": [
+        "[\"Evans\",2021,null,null]",
+        "[\"Koble\",2021,null,null]",
+        "[\"Mitch\",2024,null,null]",
+        "[\"Stew\",2020,null,null]",
+        "[\"Stilly\",2022,null,null]",
+        "[\"Tony\",2022,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-activeWeeks-min",
+      "value": 7,
+      "holders": [
+        "[\"Birch\",2023,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-reacquisitions-max",
+      "value": 21,
+      "holders": [
+        "[\"Koble\",2021,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-reacquisitions-min",
+      "value": 0,
+      "holders": [
+        "[\"Birch\",2022,null,null]",
+        "[\"Birch\",2023,null,null]",
+        "[\"Birch\",2025,null,null]",
+        "[\"Evans\",2020,null,null]",
+        "[\"Kuhl\",2020,null,null]",
+        "[\"Kuhl\",2022,null,null]",
+        "[\"Kuhl\",2025,null,null]",
+        "[\"Mitch\",2020,null,null]",
+        "[\"Scott\",2024,null,null]",
+        "[\"Stew\",2023,null,null]",
+        "[\"Stilly\",2023,null,null]",
+        "[\"Stover\",2024,null,null]",
+        "[\"Tony\",2021,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-week-events-max",
+      "value": 10,
+      "holders": [
+        "[\"Stover\",2021,9,null]"
+      ]
+    },
+    {
+      "id": "transaction-week-adds-max",
+      "value": 9,
+      "holders": [
+        "[\"Koble\",2021,9,null]"
+      ]
+    },
+    {
+      "id": "transaction-week-drops-max",
+      "value": 9,
+      "holders": [
+        "[\"Koble\",2021,9,null]"
+      ]
+    },
+    {
+      "id": "transaction-season-partners-max",
+      "value": 7,
+      "holders": [
+        "[\"Stew\",2023,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-career-events-max",
+      "value": 255,
+      "holders": [
+        "[\"Stew\",null,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-career-adds-max",
+      "value": 189,
+      "holders": [
+        "[\"Stew\",null,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-career-drops-max",
+      "value": 185,
+      "holders": [
+        "[\"Stilly\",null,null,null]"
+      ]
+    },
+    {
+      "id": "transaction-career-trades-max",
+      "value": 21,
+      "holders": [
+        "[\"Stew\",null,null,null]"
+      ]
+    },
+    {
+      "id": "waiver-observed-points-high",
+      "value": 191.06,
+      "holders": [
+        "[\"Stew\",2025,1,\"6797\"]"
+      ]
+    },
+    {
+      "id": "waiver-observed-starts-high",
+      "value": 11,
+      "holders": [
+        "[\"Stew\",2025,1,\"6797\"]",
+        "[\"Stover\",2022,2,\"PHI\"]"
+      ]
+    },
+    {
+      "id": "waiver-zero-dollar-points-high",
+      "value": 146.72,
+      "holders": [
+        "[\"Stilly\",2022,5,\"1373\"]"
+      ]
+    },
+    {
+      "id": "waiver-observed-season-points-high",
+      "value": 365.26,
+      "holders": [
+        "[\"Mitch\",2020,null,null]"
+      ]
+    },
+    {
+      "id": "waiver-observed-season-starts-high",
+      "value": 27,
+      "holders": [
+        "[\"JMid\",2025,null,null]",
+        "[\"Thommy\",2023,null,null]"
+      ]
+    }
+  ],
+  "failures": [],
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "transactions": 1961,
+  "productiveClaims": 327,
+  "creditedStarts": 803
+}
