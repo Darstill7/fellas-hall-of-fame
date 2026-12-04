@@ -1,0 +1,166 @@
+{
+  "schema": "fellas-transaction-audit-checkpoint-v1",
+  "status": "REVIEW_REQUIRED",
+  "run": 47326027909,
+  "head": "01c76843f3a81120ed83e513b9574d34b05a1183",
+  "reviews": [
+    {
+      "year": 2023,
+      "windows": 18,
+      "observations": 353,
+      "completed": 290,
+      "waiverReview": {
+        "total": 179,
+        "missing": [],
+        "mismatch": []
+      },
+      "acquisitionReview": {
+        "total": 228,
+        "missing": [],
+        "mismatch": []
+      },
+      "tradeReview": {
+        "total": 8,
+        "missing": [],
+        "mismatch": []
+      },
+      "extraWaivers": [],
+      "extraAcquisitions": [
+        "1042825017970499584",
+        "1042466869313118208",
+        "1042149614914342912",
+        "1041771220875694080",
+        "1041770830222413824",
+        "1041501698411286528",
+        "1041079421597360128",
+        "1041427373800902656",
+        "1040803717471268864",
+        "1041163380305776640",
+        "1040728432876802048",
+        "1040721060058099712",
+        "1040705242897207296",
+        "1045427573297315840",
+        "1044131544463392768",
+        "1044066500388147200",
+        "1043406073106874368",
+        "1043262618099597312",
+        "1046593453376753664",
+        "1046559005885157376",
+        "1045872431442776064",
+        "1045799336874954752",
+        "1045762366203342848"
+      ],
+      "extraTrades": [],
+      "countMismatches": [],
+      "status": "REVIEW_REQUIRED",
+      "publication": "held"
+    },
+    {
+      "year": 2024,
+      "windows": 18,
+      "observations": 399,
+      "completed": 286,
+      "waiverReview": {
+        "total": 244,
+        "missing": [],
+        "mismatch": []
+      },
+      "acquisitionReview": {
+        "total": 226,
+        "missing": [],
+        "mismatch": []
+      },
+      "tradeReview": {
+        "total": 8,
+        "missing": [],
+        "mismatch": []
+      },
+      "extraWaivers": [],
+      "extraAcquisitions": [
+        "1174909008435613696",
+        "1174879194197479424",
+        "1174818223933407232",
+        "1173477730793394176",
+        "1173079644527128576",
+        "1173000683411324928",
+        "1172682774730358784",
+        "1172682672133488640",
+        "1172652436616495104",
+        "1172649761132888064",
+        "1172635921276059648",
+        "1177062859547164672",
+        "1177062518686519296",
+        "1177061039250345984",
+        "1177060994882064384",
+        "1175663679392530432",
+        "1175589005522456576",
+        "1175173296208297984",
+        "1178794612022910976",
+        "1178093492661198848"
+      ],
+      "extraTrades": [],
+      "countMismatches": [],
+      "status": "REVIEW_REQUIRED",
+      "publication": "held"
+    },
+    {
+      "year": 2025,
+      "windows": 18,
+      "observations": 387,
+      "completed": 277,
+      "waiverReview": {
+        "total": 229,
+        "missing": [],
+        "mismatch": []
+      },
+      "acquisitionReview": {
+        "total": 210,
+        "missing": [],
+        "mismatch": []
+      },
+      "tradeReview": {
+        "total": 8,
+        "missing": [],
+        "mismatch": []
+      },
+      "extraWaivers": [],
+      "extraAcquisitions": [
+        "1306845608069337088",
+        "1306781543397601280",
+        "1304903759662452736",
+        "1304902642220167168",
+        "1304866685039157248",
+        "1304638953730609152",
+        "1304551351899947008",
+        "1304549396649631744",
+        "1304541136827727872",
+        "1304540962860576768",
+        "1304470586864435200",
+        "1309319628542988288",
+        "1309249347048738816",
+        "1308560663794163712",
+        "1308526143640436736",
+        "1308524264080543744",
+        "1308296623977136128",
+        "1307498928375107584",
+        "1307458971673587712",
+        "1307107770713018368",
+        "1307107665440157696",
+        "1306961042521206784",
+        "1306930447892086784",
+        "1306930348298338304",
+        "1310715245282492416",
+        "1309648027119554560"
+      ],
+      "extraTrades": [],
+      "countMismatches": [],
+      "status": "REVIEW_REQUIRED",
+      "publication": "held"
+    }
+  ],
+  "limitations": [
+    "Aggregate trade player/roster parity only; directional allocations and compensation not checked.",
+    "Cross-receipt parity does not prove provider completeness.",
+    "Extra acquisitions not yet admitted to canonical statistics."
+  ]
+}
