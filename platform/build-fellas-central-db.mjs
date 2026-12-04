@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {DatabaseSync} from 'node:sqlite';
 import {loadHistoricalReceipts} from './historical-receipts.mjs';
+import {loadLiveTransactionEvidence} from './live-transaction-evidence.mjs';
 import {loadTradeGradeSources} from './trade-grade-sources.mjs';
 import {loadRecoveredResearch} from './load-recovered-research.mjs';
 import {buildRecoveredRecordCandidates} from './recovered-record-candidates.mjs';
@@ -33,6 +34,8 @@ for(const doc of [f,p,t])for(const [source,sha] of Object.entries(doc.sources)){
 }
 const receipts=loadHistoricalReceipts(p.identity);
 for(const [source,sha] of Object.entries(receipts.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const liveTransactions=loadLiveTransactionEvidence({identity:p.identity,matchups:f.matchups,transactions:t.transactions,claims:receipts.claims,acquisitions:receipts.acquisitions,root});
+for(const [source,sha] of Object.entries(liveTransactions.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const gradeSources=loadTradeGradeSources();
 for(const [source,sha] of Object.entries(gradeSources.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const recoveredTransactions=loadRecoveredTransactionWindows(p.identity,t.transactions);
@@ -137,7 +140,7 @@ try{
  insert('INSERT INTO trade_acquisition VALUES (?,?,?,?,?)',f.trades.flatMap(r=>r.sides.flatMap(s=>s.incoming.map(a=>[r.year,r.id,s.rosterId,a.id,j(a)]))));
  insert('INSERT INTO trade_ownership VALUES (?,?,?,?,?)',t.ownership.map(r=>[r.year,r.tradeId,r.roster,r.playerId,j(r)]));
  insert('INSERT INTO roster_snapshot VALUES (?,?,?,?,?)',t.rosterSnapshot.map(r=>[r.year,r.observedOn,r.roster,r.playerId,j(r)]));
- for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,recoveredTransactionCandidate:recoveredTransactions.facts,recoveredTransactionObservation:recoveredTransactions.observations,recoveredTransactionCoverage:recoveredTransactions.coverage,championLineup:championLineups,recoveredPlayerRecord:playerChampionship.categories,recoveredPlayerCoverage:[playerChampionship.coverage],recoveredWaiverProductionCoverage:[waiverProduction.coverage],recoveredLineupObservation:lineupSource.rows,recoveredLineupCoverage:[lineupRecords.coverage],recoveredResearch:recoveredResearch.rows,recoveredRecordCandidate:recoveredCandidates.categories,recordExistingDefinitions:existingRecordDefinitions,recoveredRecordPublicationAudit:publicationAudit,recoveredRecordRegistry:reviewRecoveredRegistry(recoveredCandidates.categories),recoveredRecordOwnership:buildRecoveredOwnership(recoveredCandidates.categories),starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
+ for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,recoveredTransactionCandidate:recoveredTransactions.facts,recoveredTransactionObservation:recoveredTransactions.observations,recoveredTransactionCoverage:recoveredTransactions.coverage,liveTransactionObservation:liveTransactions.observations,liveTransactionCandidate:liveTransactions.facts,liveTransactionReconciliation:[liveTransactions.report],championLineup:championLineups,recoveredPlayerRecord:playerChampionship.categories,recoveredPlayerCoverage:[playerChampionship.coverage],recoveredWaiverProductionCoverage:[waiverProduction.coverage],recoveredLineupObservation:lineupSource.rows,recoveredLineupCoverage:[lineupRecords.coverage],recoveredResearch:recoveredResearch.rows,recoveredRecordCandidate:recoveredCandidates.categories,recordExistingDefinitions:existingRecordDefinitions,recoveredRecordPublicationAudit:publicationAudit,recoveredRecordRegistry:reviewRecoveredRegistry(recoveredCandidates.categories),recoveredRecordOwnership:buildRecoveredOwnership(recoveredCandidates.categories),starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
  insert('INSERT INTO espn_draft_owner VALUES (?,?,?)',receipts.espnOwners.map(r=>[r.year,r.roster,r.manager]));
  insert('INSERT INTO draft_receipt VALUES (?,?,?,?,?,?,?,?,?,?,?)',receipts.draft.map(r=>[r.provider,r.year,r.receiptKey,r.roster,r.manager,r.playerId,r.overall,r.round,r.keeper===null?null:Number(r.keeper),Number(r.pickOrderVerified),j(r.payload)]));
  insert('INSERT INTO waiver_receipt VALUES (?,?,?,?,?,?,?)',receipts.claims.map(r=>[r.year,r.id,r.week,r.status,r.bid,j(r.managers),j(r.payload)]));
@@ -161,6 +164,9 @@ try{
  assert.equal(db.prepare("SELECT count(*) AS n FROM acquisition_receipt WHERE year=2023 AND roster='2' AND manager<>'Evans'").get().n,0);
  assert.equal(db.prepare("SELECT count(*) AS n FROM evidence WHERE domain='recoveredResearch'").get().n,recoveredResearch.rows.length);
  assert.equal(db.prepare("SELECT count(*) AS n FROM evidence WHERE domain='recoveredRecordCandidate'").get().n,recoveredCandidates.categoryCount);
+ for(const r of liveTransactions.report.newTransactions)assert(!db.prepare('SELECT id FROM transaction_fact WHERE year=2026 AND id=?').get(r.id),'Live candidate leaked into canonical transactions');
+ for(const r of liveTransactions.report.newWaivers)assert(!db.prepare('SELECT id FROM waiver_receipt WHERE year=2026 AND id=?').get(r.id),'Live candidate leaked into canonical waivers');
+ for(const r of liveTransactions.report.newAcquisitions)assert(!db.prepare('SELECT id FROM acquisition_receipt WHERE year=2026 AND id=?').get(r.id),'Live candidate leaked into canonical acquisitions');
  const counts={};
  for(const name of ['matchup','championship_matchup','identity','starter','draft_pick','transaction_fact','trade','trade_side','trade_acquisition','trade_ownership','roster_snapshot','espn_draft_owner','draft_receipt','waiver_receipt','waiver_receipt_coverage','acquisition_receipt','acquisition_receipt_coverage'])counts[name]=Number(db.prepare('SELECT count(*) AS n FROM '+name).get().n);
  assert.equal(counts.matchup,f.matchups.length);

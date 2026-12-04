@@ -1,0 +1,27 @@
+name: Verify central live transaction evidence
+on:
+  pull_request:
+    paths:
+      - 'platform/build-fellas-central-db.mjs'
+      - 'platform/live-transaction-evidence.mjs'
+      - 'scripts/verify-live-transaction-evidence.mjs'
+      - 'scripts/reconcile-live-transactions.mjs'
+      - 'data-integrity/reviewed-live-transaction-evidence/**'
+      - '.github/workflows/central-live-transaction-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-reconcile-live-transactions.mjs
+      - run: node platform/build-fellas-central-db.mjs
+      - run: node scripts/verify-live-transaction-evidence.mjs
+      - run: node scripts/verify-domain-coverage.mjs
+      - run: node platform/export-fellas-historical-receipts.mjs --check
+      - run: git diff --exit-code -- data
