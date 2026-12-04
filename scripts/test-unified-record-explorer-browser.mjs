@@ -60,7 +60,9 @@ try{
      await link.waitFor({timeout:20000});assert.equal(new URL(await link.getAttribute('href')).searchParams.get('owner'),'Thommy');
      await picker.selectOption('Stilly');assert.equal(new URL(await link.getAttribute('href')).searchParams.get('owner'),'Stilly');
      await page.goto(base+'managers/record-books.html?manager=Stilly',{waitUntil:'domcontentloaded'});
-     await picker.locator('option').first().waitFor({timeout:20000});assert.equal(await link.count(),0);
+     await picker.locator('option[value="Stilly"]').waitFor({state:'attached',timeout:20000});
+     await page.waitForFunction(()=>document.getElementById('manager')?.value==='Stilly');
+     assert(await picker.isVisible());assert.equal(await link.count(),0);
      results.push({...meta,mode:'manager-navigation'});
     }catch(e){failures.push({...meta,mode:'manager-navigation',error:String(e),stack:e.stack})}
     try{
