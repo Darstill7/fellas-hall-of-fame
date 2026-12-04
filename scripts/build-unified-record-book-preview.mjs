@@ -43,7 +43,10 @@ try{
   p.name=p.ownerType==='manager'?p.owner:(names.get(p.owner)??p.owner);p.records.sort((a,b)=>a.rank-b.rank||a.id.localeCompare(b.id));
  }
  const latest=db.prepare("SELECT year,week FROM matchup WHERE stage='regular' ORDER BY year DESC,week DESC LIMIT 1").get();
- const result={schema:'fellas-unified-record-book-preview-v1',status:'research-only-not-published',latest,counts:taxonomy.counts,records,ownership:ownership.map(o=>({...o,name:o.ownerType==='manager'?o.owner:(names.get(o.owner)??o.owner)})),profiles:[...profiles.values()]};
+ const [watchMeta]=ev('managerMilestoneWatchCoverage'),watchManagers=ev('managerMilestoneWatch');
+ assert.equal(watchMeta.year,latest.year);assert.equal(watchMeta.week,latest.week);assert.equal(watchManagers.length,10);
+ const milestoneWatch={...watchMeta,managers:watchManagers};
+ const result={schema:'fellas-unified-record-book-preview-v1',status:'research-only-not-published',latest,milestoneWatch,counts:taxonomy.counts,records,ownership:ownership.map(o=>({...o,name:o.ownerType==='manager'?o.owner:(names.get(o.owner)??o.owner)})),profiles:[...profiles.values()]};
  assert.equal(result.records.length,352);
  assert.equal(new Set(result.records.map(r=>r.id)).size,352);
  const target='data-integrity/unified-record-book-preview-v1.json';
