@@ -7,6 +7,7 @@ on:
       - 'platform/build-fellas-central-db.mjs'
       - 'platform/recovered-front-office-records.mjs'
       - 'scripts/verify-recovered-front-office-leaders.mjs'
+      - 'scripts/verify-recovered-championship-draft-player.mjs'
       - 'platform/reviewed-playoff-acquisitions.mjs'
       - 'data-integrity/reviewed-playoff-acquisitions-2023-2025.json'
 permissions:
@@ -46,3 +47,6 @@ jobs:
           JS
       - name: Independently verify positional and FAAB leaders
         run: node scripts/verify-recovered-front-office-leaders.mjs
+
+      - name: Independently verify championship draft keeper and player leaders
+        run: node scripts/verify-recovered-championship-draft-player.mjs
