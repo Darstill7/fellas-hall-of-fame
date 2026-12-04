@@ -11,8 +11,12 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-historical-receipts.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "acquisition_receipt",
+        "acquisition_receipt_coverage"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "producerEvidence": "SQL and exact output mapping inspected in platform/export-fellas-historical-receipts.mjs"
     },
     "acquisitionSeasons": {
       "path": "data/fellas-central-manager-acquisition-seasons-v1.json",
@@ -22,8 +26,13 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-historical-receipts.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "acquisition_receipt",
+        "acquisition_receipt_coverage",
+        "starter"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "producerEvidence": "SQL and exact output mapping inspected in platform/export-fellas-historical-receipts.mjs"
     },
     "archivedAnnualAwards": {
       "path": "data/fellas_awards_by_season.json",
@@ -215,8 +224,11 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-historical-receipts.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "draft_receipt"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "producerEvidence": "SQL and exact output mapping inspected in platform/export-fellas-historical-receipts.mjs"
     },
     "espn2019Activity": {
       "path": "data/espn_2019_draft_activity_verified.json",
@@ -248,8 +260,12 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-historical-receipts.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "draft_receipt",
+        "evidence"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "producerEvidence": "SQL and exact output mapping inspected in platform/export-fellas-historical-receipts.mjs"
     },
     "espnEarlyActivity": {
       "path": "data/espn_2016_2018_drafts_activity_verified.json",
@@ -662,8 +678,11 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-historical-receipts.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "recorded_keeper_selection"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "producerEvidence": "SQL and exact output mapping inspected in platform/export-fellas-historical-receipts.mjs"
     },
     "keeperTracker": {
       "path": "data/fellas-central-keeper-tracker-v1.json",
@@ -673,8 +692,12 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-historical-receipts.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "recorded_keeper_selection",
+        "evidence"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "producerEvidence": "SQL and exact output mapping inspected in platform/export-fellas-historical-receipts.mjs"
     },
     "legacyEditorial": {
       "path": "data/manager_legacy_resumes.json",
@@ -1112,8 +1135,12 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-historical-receipts.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "waiver_receipt",
+        "waiver_receipt_coverage"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "producerEvidence": "SQL and exact output mapping inspected in platform/export-fellas-historical-receipts.mjs"
     },
     "warBenchWeek1": {
       "path": "data/war_2025_w1_roster_replacement.json",
@@ -1225,7 +1252,8 @@
       "loader": "loadTransactionReceiptEvidence",
       "classification": "source-evidence",
       "ownerPr": 346,
-      "reviewStatus": "coverage-review-required"
+      "reviewStatus": "independent-observation-integration-required",
+      "integrationPolicy": "Keep live observed windows separate from approved finalized weekly coverage; deduplicate terminal IDs against canonical receipts, exclude pending and failed claims from spend, never advance scoring cutoff, reconcile again on approved weekly import."
     }
   }
 }
