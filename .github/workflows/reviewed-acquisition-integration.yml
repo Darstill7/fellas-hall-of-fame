@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/reviewed-acquisition-integration.yml'
       - 'platform/build-fellas-central-db.mjs'
+      - 'platform/recovered-front-office-records.mjs'
+      - 'scripts/verify-recovered-front-office-leaders.mjs'
       - 'platform/reviewed-playoff-acquisitions.mjs'
       - 'data-integrity/reviewed-playoff-acquisitions-2023-2025.json'
 permissions:
@@ -42,3 +44,5 @@ jobs:
           assert.deepEqual(q("PRAGMA foreign_key_check"),[]);
           console.log(JSON.stringify({extension,base,expanded,spend,lockedTrades:58,status:'PASS'},null,2));
           JS
+      - name: Independently verify positional and FAAB leaders
+        run: node scripts/verify-recovered-front-office-leaders.mjs
