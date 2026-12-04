@@ -1,0 +1,743 @@
+{
+  "schema": "fellas-front-office-verification-v1",
+  "run": 47347658553,
+  "head": "c8c87ff1117635d10b7b28267dc98352118b8c51",
+  "verificationScope": "Leading values and manager identities, exact occurrences pending",
+  "status": "RESEARCH_ONLY",
+  "lineups": 940,
+  "expected": 940,
+  "checks": [
+    {
+      "id": "qb-individual-starter-max",
+      "value": 51.88,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "qb-position-group-max",
+      "value": 51.88,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "qb-completed-season-average-max",
+      "value": 26.27,
+      "holders": [
+        "Evans"
+      ]
+    },
+    {
+      "id": "qb-observed-career-average-max",
+      "value": 22.2,
+      "holders": [
+        "Evans"
+      ]
+    },
+    {
+      "id": "qb-completed-season-total-max",
+      "value": 351.98,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "qb-individual-starter-min",
+      "value": -1.8,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "qb-position-group-min",
+      "value": -1.8,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "qb-completed-season-average-min",
+      "value": 14.15,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "qb-observed-career-average-min",
+      "value": 17.29,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "qb-completed-season-total-min",
+      "value": 183.92,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "qb-observed-career-total-max",
+      "value": 1914.7,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "qb-weekly-scoring-titles-max",
+      "value": 14,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "qb-season-weekly-titles-max",
+      "value": 5,
+      "holders": [
+        "Evans",
+        "Stilly"
+      ]
+    },
+    {
+      "id": "qb-consecutive-weekly-titles-max",
+      "value": 3,
+      "holders": [
+        "JMid",
+        "Stew"
+      ]
+    },
+    {
+      "id": "qb-largest-team-scoring-share-max",
+      "value": 40.39,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "qb-highest-position-score-in-loss-max",
+      "value": 31.24,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "qb-largest-head-to-head-position-edge-max",
+      "value": 37.6,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "rb-individual-starter-max",
+      "value": 53.1,
+      "holders": [
+        "Koble"
+      ]
+    },
+    {
+      "id": "rb-position-group-max",
+      "value": 115.9,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "rb-completed-season-average-max",
+      "value": 59.79,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "rb-observed-career-average-max",
+      "value": 43.52,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "rb-completed-season-total-max",
+      "value": 777.3,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "rb-individual-starter-min",
+      "value": -0.9,
+      "holders": [
+        "Stilly"
+      ]
+    },
+    {
+      "id": "rb-position-group-min",
+      "value": 4.4,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "rb-completed-season-average-min",
+      "value": 20.98,
+      "holders": [
+        "Stilly"
+      ]
+    },
+    {
+      "id": "rb-observed-career-average-min",
+      "value": 33.3,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "rb-completed-season-total-min",
+      "value": 272.8,
+      "holders": [
+        "Stilly"
+      ]
+    },
+    {
+      "id": "rb-observed-career-total-max",
+      "value": 4090.98,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "rb-weekly-scoring-titles-max",
+      "value": 19,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "rb-season-weekly-titles-max",
+      "value": 8,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "rb-consecutive-weekly-titles-max",
+      "value": 4,
+      "holders": [
+        "Birch",
+        "Stew"
+      ]
+    },
+    {
+      "id": "rb-largest-team-scoring-share-max",
+      "value": 83.8,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "rb-highest-position-score-in-loss-max",
+      "value": 69.6,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "rb-largest-head-to-head-position-edge-max",
+      "value": 98.4,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "wr-individual-starter-max",
+      "value": 53.4,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "wr-position-group-max",
+      "value": 100.7,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "wr-completed-season-average-max",
+      "value": 61.64,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "wr-observed-career-average-max",
+      "value": 45.3,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "wr-completed-season-total-max",
+      "value": 801.3,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "wr-individual-starter-min",
+      "value": -2.78,
+      "holders": [
+        "Stilly"
+      ]
+    },
+    {
+      "id": "wr-position-group-min",
+      "value": 4.6,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "wr-completed-season-average-min",
+      "value": 22.16,
+      "holders": [
+        "Koble"
+      ]
+    },
+    {
+      "id": "wr-observed-career-average-min",
+      "value": 32.84,
+      "holders": [
+        "Koble"
+      ]
+    },
+    {
+      "id": "wr-completed-season-total-min",
+      "value": 288.1,
+      "holders": [
+        "Koble"
+      ]
+    },
+    {
+      "id": "wr-observed-career-total-max",
+      "value": 4258.46,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "wr-weekly-scoring-titles-max",
+      "value": 15,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "wr-season-weekly-titles-max",
+      "value": 8,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "wr-consecutive-weekly-titles-max",
+      "value": 3,
+      "holders": [
+        "Birch",
+        "Mitch"
+      ]
+    },
+    {
+      "id": "wr-largest-team-scoring-share-max",
+      "value": 73.62,
+      "holders": [
+        "Stover"
+      ]
+    },
+    {
+      "id": "wr-highest-position-score-in-loss-max",
+      "value": 65,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "wr-largest-head-to-head-position-edge-max",
+      "value": 88.3,
+      "holders": [
+        "JMid"
+      ]
+    },
+    {
+      "id": "te-individual-starter-max",
+      "value": 38.5,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "te-position-group-max",
+      "value": 45.9,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "te-completed-season-average-max",
+      "value": 18.8,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "te-observed-career-average-max",
+      "value": 11.4,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "te-completed-season-total-max",
+      "value": 244.4,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "te-individual-starter-min",
+      "value": -1,
+      "holders": [
+        "Scott"
+      ]
+    },
+    {
+      "id": "te-position-group-min",
+      "value": -1,
+      "holders": [
+        "Scott"
+      ]
+    },
+    {
+      "id": "te-completed-season-average-min",
+      "value": 4.31,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "te-observed-career-average-min",
+      "value": 7.83,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "te-completed-season-total-min",
+      "value": 60.4,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "te-observed-career-total-max",
+      "value": 1071.3,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "te-weekly-scoring-titles-max",
+      "value": 14,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "te-season-weekly-titles-max",
+      "value": 6,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "te-consecutive-weekly-titles-max",
+      "value": 3,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "te-largest-team-scoring-share-max",
+      "value": 39.63,
+      "holders": [
+        "Kuhl"
+      ]
+    },
+    {
+      "id": "te-highest-position-score-in-loss-max",
+      "value": 21.5,
+      "holders": [
+        "JMid"
+      ]
+    },
+    {
+      "id": "te-largest-head-to-head-position-edge-max",
+      "value": 42.5,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "def-individual-starter-max",
+      "value": 40,
+      "holders": [
+        "Koble"
+      ]
+    },
+    {
+      "id": "def-position-group-max",
+      "value": 40,
+      "holders": [
+        "Koble"
+      ]
+    },
+    {
+      "id": "def-completed-season-average-max",
+      "value": 15.29,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "def-observed-career-average-max",
+      "value": 10.61,
+      "holders": [
+        "Koble"
+      ]
+    },
+    {
+      "id": "def-completed-season-total-max",
+      "value": 214,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "def-individual-starter-min",
+      "value": -6,
+      "holders": [
+        "Kuhl",
+        "Mitch",
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "id": "def-position-group-min",
+      "value": -6,
+      "holders": [
+        "Kuhl",
+        "Mitch",
+        "Stilly",
+        "Tony"
+      ]
+    },
+    {
+      "id": "def-completed-season-average-min",
+      "value": 5.07,
+      "holders": [
+        "Stover"
+      ]
+    },
+    {
+      "id": "def-observed-career-average-min",
+      "value": 7.68,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "def-completed-season-total-min",
+      "value": 68,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "def-observed-career-total-max",
+      "value": 877,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "def-weekly-scoring-titles-max",
+      "value": 15,
+      "holders": [
+        "Stilly"
+      ]
+    },
+    {
+      "id": "def-season-weekly-titles-max",
+      "value": 5,
+      "holders": [
+        "Koble",
+        "Tony"
+      ]
+    },
+    {
+      "id": "def-consecutive-weekly-titles-max",
+      "value": 2,
+      "holders": [
+        "Koble",
+        "Mitch",
+        "Stew",
+        "Stilly",
+        "Stover",
+        "Tony"
+      ]
+    },
+    {
+      "id": "def-largest-team-scoring-share-max",
+      "value": 29.54,
+      "holders": [
+        "Birch"
+      ]
+    },
+    {
+      "id": "def-highest-position-score-in-loss-max",
+      "value": 22,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "def-largest-head-to-head-position-edge-max",
+      "value": 34,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "faab-season-completedClaims-max",
+      "value": 28,
+      "holders": [
+        "Evans"
+      ]
+    },
+    {
+      "id": "faab-season-completedClaims-min",
+      "value": 2,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "faab-career-completedClaims-max",
+      "value": 101,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "faab-season-paidWins-max",
+      "value": 18,
+      "holders": [
+        "Evans"
+      ]
+    },
+    {
+      "id": "faab-season-paidWins-min",
+      "value": 1,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "faab-career-paidWins-max",
+      "value": 67,
+      "holders": [
+        "Mitch"
+      ]
+    },
+    {
+      "id": "faab-season-zeroDollarWins-max",
+      "value": 13,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "faab-season-zeroDollarWins-min",
+      "value": 0,
+      "holders": [
+        "Evans",
+        "Koble",
+        "Kuhl",
+        "Tony"
+      ]
+    },
+    {
+      "id": "faab-career-zeroDollarWins-max",
+      "value": 55,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "faab-season-failedClaims-max",
+      "value": 33,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "faab-season-failedClaims-min",
+      "value": 0,
+      "holders": [
+        "Birch",
+        "Tony"
+      ]
+    },
+    {
+      "id": "faab-career-failedClaims-max",
+      "value": 121,
+      "holders": [
+        "Stew"
+      ]
+    },
+    {
+      "id": "faab-season-completedBidSpend-max",
+      "value": 100,
+      "holders": [
+        "Birch",
+        "Evans",
+        "Koble",
+        "Stew",
+        "Thommy",
+        "Tony"
+      ]
+    },
+    {
+      "id": "faab-season-completedBidSpend-min",
+      "value": 3,
+      "holders": [
+        "Tony"
+      ]
+    },
+    {
+      "id": "faab-career-completedBidSpend-max",
+      "value": 516,
+      "holders": [
+        "Thommy"
+      ]
+    },
+    {
+      "id": "faab-largest-winning-bid",
+      "value": 95,
+      "holders": [
+        "Birch"
+      ]
+    }
+  ]
+}
