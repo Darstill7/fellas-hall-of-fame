@@ -21,6 +21,9 @@ try{
      await page.goto(url+'?owner=Tom',{waitUntil:'domcontentloaded'});
      const host=page.locator('#unified-record-explorer'),cards=host.locator('.ure-record'),owner=host.getByRole('combobox',{name:'Personal portfolio'}),type=host.getByRole('combobox',{name:'Record ownership type'}),family=host.getByRole('combobox',{name:'Record category'}),search=host.getByRole('searchbox'),owned=host.getByRole('checkbox'),more=host.getByRole('button',{name:'Show more records'});
      await cards.first().waitFor({timeout:20000});
+     const filterToggle=host.getByRole('button',{name:'Filters',exact:true});
+     if(width<=700){assert(await filterToggle.isVisible());assert(await owner.isHidden());await filterToggle.click();assert(await owner.isVisible());}
+     else assert(await owner.isVisible());
      assert.equal(await owner.inputValue(),'Thommy');
      const p=data.profiles.find(p=>p.ownerType==='manager'&&p.owner==='Thommy');
      assert.match(await host.locator('.ure-ranking').innerText(),new RegExp(p.owned+' owned records'));
@@ -32,6 +35,9 @@ try{
       await owned.check();assert.equal(await cards.count(),Math.min(person.owned,24));await owned.uncheck();
      }
      await owner.selectOption('');assert(await owned.isDisabled());
+     const leaders=host.locator('.ure-leaders li');assert.equal(await leaders.count(),3);
+     await host.getByRole('button',{name:/Show all .* record owners/}).click();assert.equal(await leaders.count(),data.ownership.filter(o=>o.ownerType==='manager').length);
+     await host.getByRole('button',{name:'Show fewer owners'}).click();assert.equal(await leaders.count(),3);
      await search.fill('lowest regular-season score');
      const lowest=data.records.find(r=>r.id==='lowest-score');
      const exact=cards.filter({has:page.getByText(lowest.title,{exact:true})});
@@ -44,13 +50,24 @@ try{
      await family.selectOption(group);assert.equal(await cards.count(),Math.min(24,data.records.filter(r=>r.ownerType==='manager'&&r.family===group).length));
      await family.selectOption('');
      await more.click();assert.equal(await cards.count(),48);
-     await type.selectOption('player');assert.equal(await cards.count(),19);
+     await host.getByRole('button',{name:'NFL players',exact:true}).click();assert.equal(await cards.count(),19);
      assert.equal(await owner.inputValue(),'');
-     await type.selectOption('manager');assert.equal(await cards.count(),24);
+     await host.getByRole('button',{name:'Managers',exact:true}).click();assert.equal(await cards.count(),24);
+     assert.equal(await host.getByRole('button',{name:'Managers',exact:true}).getAttribute('aria-pressed'),'true');
+     const chip=host.locator('.ure-chips').getByRole('button',{name:group,exact:true});await chip.click();assert.equal(await family.inputValue(),group);
+     await host.locator('.ure-chips').getByRole('button',{name:'All categories',exact:true}).click();assert.equal(await family.inputValue(),'');
+     if(width<=700)await filterToggle.click();
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Page overflow');
      assert(await host.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Explorer overflow');
      if(width===390||width===1280)await page.screenshot({path:out+'/'+engine+'-'+width+'-explorer.png',fullPage:true});
-     await owner.selectOption('Stilly');await owned.check();
+     if(width<=700)await filterToggle.click();
+     await owner.selectOption('Stilly');
+     if(width<=700)await filterToggle.click();
+     await host.getByRole('button',{name:'Owned records',exact:true}).click();
+     assert.equal(await host.locator('.ure-portfolio-metrics>div').count(),4);
+     assert.equal(await cards.count(),Math.min(24,data.profiles.find(p=>p.ownerType==='manager'&&p.owner==='Stilly').owned));
+     await host.getByRole('button',{name:'Personal bests',exact:true}).click();assert.equal(await cards.count(),24);
+     await host.getByRole('button',{name:'Owned records',exact:true}).click();
      if(width===390||width===1280)await page.screenshot({path:out+'/'+engine+'-'+width+'-portfolio.png',fullPage:true});
      results.push({...meta,mode:'explorer'});
     }catch(e){failures.push({...meta,mode:'explorer',error:String(e),stack:e.stack})}
