@@ -1,0 +1,33 @@
+name: Historical transaction receipt audit
+on:
+  push:
+    branches: [reconciliation/positional-record-coverage]
+    paths:
+      - '.github/workflows/historical-transaction-receipt-audit.yml'
+      - 'platform/audit-historical-transaction-season.mjs'
+      - 'platform/review-historical-transaction-windows.mjs'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2023, 2024, 2025]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute season audit
+        run: |
+          set -o pipefail
+          node platform/audit-historical-transaction-season.mjs ${{ matrix.year }} | tee audit-${{ matrix.year }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transaction-audit-${{ matrix.year }}
+          path: audit-${{ matrix.year }}.json
+          if-no-files-found: error
