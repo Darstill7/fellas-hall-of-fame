@@ -13,6 +13,7 @@ import {buildRecoveredWeeklyRecords} from './recovered-weekly-records.mjs';
 import {buildRecoveredFrontOffice} from './recovered-front-office-records.mjs';
 import {reconcileChampionLineups,buildRecoveredChampionshipKeeper} from './recovered-championship-keeper.mjs';
 import {loadRecoveredTransactionWindows} from './recovered-transaction-windows.mjs';
+import {loadReviewedPlayoffAcquisitions} from './reviewed-playoff-acquisitions.mjs';
 import {buildRecoveredTransactionRecords} from './recovered-transaction-records.mjs';
 import {buildRecoveredPlayerChampionship} from './recovered-player-championship.mjs';
 import {buildRecoveredWaiverProduction} from './recovered-waiver-production.mjs';
@@ -37,6 +38,8 @@ const gradeSources=loadTradeGradeSources();
 for(const [source,sha] of Object.entries(gradeSources.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const recoveredTransactions=loadRecoveredTransactionWindows(p.identity,t.transactions);
 for(const [source,sha] of Object.entries(recoveredTransactions.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const reviewedPlayoff=loadReviewedPlayoffAcquisitions({identity:p.identity,receipts,recoveredTransactions});
+for(const [source,sha] of Object.entries(reviewedPlayoff.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const recoveredResearch=loadRecoveredResearch(root);
 for(const [source,sha] of Object.entries(recoveredResearch.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const playoffPath='data/playoff_explorer_verified_2016_2025_v1.json';
@@ -113,6 +116,8 @@ try{
  CREATE VIEW winning_waiver_receipt AS SELECT * FROM waiver_receipt WHERE status='complete';
  CREATE TABLE waiver_receipt_coverage(year INTEGER PRIMARY KEY,through_week INTEGER NOT NULL,payload TEXT NOT NULL);
  CREATE TABLE acquisition_receipt(year INTEGER NOT NULL,id TEXT NOT NULL,week INTEGER NOT NULL,type TEXT NOT NULL CHECK(type IN ('add','waiver')),roster TEXT NOT NULL,manager TEXT NOT NULL,bid INTEGER,payload TEXT NOT NULL,PRIMARY KEY(year,id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
+ CREATE TABLE reviewed_playoff_acquisition(year INTEGER NOT NULL,id TEXT NOT NULL,week INTEGER NOT NULL,type TEXT NOT NULL CHECK(type IN ('add','waiver')),roster TEXT NOT NULL,manager TEXT NOT NULL,bid INTEGER,payload TEXT NOT NULL,PRIMARY KEY(year,id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
+ CREATE VIEW extended_acquisition_receipt AS SELECT year,id,week,type,roster,manager,bid,payload,'original_archive' AS scope FROM acquisition_receipt UNION ALL SELECT year,id,week,type,roster,manager,bid,payload,'reviewed_playoff_extension' AS scope FROM reviewed_playoff_acquisition;
  CREATE TABLE acquisition_receipt_coverage(year INTEGER PRIMARY KEY,through_week INTEGER NOT NULL,payload TEXT NOT NULL);
  CREATE VIEW acquisition_transaction_links AS SELECT a.*,t.id AS matched_transaction_id,w.id AS matched_waiver_id FROM acquisition_receipt a LEFT JOIN transaction_fact t ON t.year=a.year AND t.id=a.id LEFT JOIN winning_waiver_receipt w ON w.year=a.year AND w.id=a.id;
  CREATE TABLE evidence(domain TEXT NOT NULL,ordinal INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(domain,ordinal));
@@ -155,6 +160,10 @@ try{
  assert.deepEqual(tracked.map(key).sort(),observed.map(key).sort(),'2026 tracker must match original draft receipts');
  for(const r of receipts.coverage){const actual=db.prepare('SELECT count(*) AS n,coalesce(sum(bid),0) AS spend FROM winning_waiver_receipt WHERE year=?').get(r.year);assert.equal(actual.n,r.complete);assert.equal(actual.spend,r.spend);assert.equal(db.prepare("SELECT count(*) AS n FROM waiver_receipt WHERE year=? AND status='failed'").get(r.year).n,r.failed);}
  insert('INSERT INTO acquisition_receipt VALUES (?,?,?,?,?,?,?,?)',receipts.acquisitions.map(r=>[r.year,r.id,r.week,r.type,r.roster,r.manager,r.bid,j(r.payload)]));
+ insert('INSERT INTO reviewed_playoff_acquisition VALUES (?,?,?,?,?,?,?,?)',reviewedPlayoff.rows.map(r=>[r.year,r.id,r.week,r.type,r.roster,r.manager,r.bid,j(r)]));
+ assert.equal(db.prepare('SELECT count(*) AS n FROM extended_acquisition_receipt').get().n,receipts.acquisitions.length+reviewedPlayoff.rows.length);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM (SELECT year,id FROM extended_acquisition_receipt GROUP BY year,id HAVING count(*)>1)').get().n,0);
+ assert.equal(db.prepare("SELECT count(*) AS n FROM reviewed_playoff_acquisition a LEFT JOIN winning_waiver_receipt w ON a.year=w.year AND a.id=w.id AND a.bid=w.bid WHERE a.type='waiver' AND w.id IS NULL").get().n,0);
  insert('INSERT INTO acquisition_receipt_coverage VALUES (?,?,?)',receipts.acquisitionCoverage.map(r=>[r.year,r.throughWeek,j(r)]));
  for(const r of receipts.acquisitionCoverage)assert.equal(db.prepare('SELECT count(*) AS n FROM acquisition_receipt WHERE year=?').get(r.year).n,r.count);
  assert.equal(db.prepare("SELECT count(*) AS n FROM acquisition_transaction_links WHERE type='waiver' AND matched_waiver_id IS NULL").get().n,0);
