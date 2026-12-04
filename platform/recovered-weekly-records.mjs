@@ -8,7 +8,8 @@ export function buildRecoveredWeeklyRecords(games,completedYears){
  const add=(id,title,rankings,unit='games')=>{
   rankings.sort((a,b)=>b.value-a.value||a.manager.localeCompare(b.manager)||(a.year??0)-(b.year??0)||(a.week??0)-(b.week??0)||String(a.opponent??'').localeCompare(String(b.opponent??'')));
   let prior,rank;rankings.forEach((r,i)=>{if(i===0||r.value!==prior)rank=i+1;prior=r.value;r.rank=rank});
-  categories.push({id,title,direction:'high',unit,status:'candidate-not-published',entries:rankings.length,holders:rankings.filter(r=>r.rank===1),rankings});
+  const scope=id.includes('-season')||id.startsWith('season-')?'Completed regular seasons only; raw scores across scoring eras.':id.includes('rivalry')?'Recorded regular-season meetings against the same opponent; cross-season meetings allowed.':id.endsWith('-streak')?'Consecutive regular-season weeks within one season; incomplete league scoring weeks excluded.':id.startsWith('weekly-')||id.includes('three-scoring')?'Complete regular-season league scoring weeks; tied scores share competition ranks; raw scores across scoring eras.':'Recorded regular-season matchups; raw scores across scoring eras.';
+  categories.push({id,title,direction:'high',unit,scope,status:'candidate-not-published',entries:rankings.length,holders:rankings.filter(r=>r.rank===1),rankings});
  };
  const counts=(id,title,events,scope='career',unit='games')=>add(id,title,[...group(events,r=>JSON.stringify([r.manager,scope==='season'?r.year:null,scope==='rival'?r.opponent:null])).values()].map(a=>({manager:a[0].manager,...(scope==='season'?{year:a[0].year}:{}),...(scope==='rival'?{opponent:a[0].opponent}:{}),value:a.length,evidence:a})),unit);
 

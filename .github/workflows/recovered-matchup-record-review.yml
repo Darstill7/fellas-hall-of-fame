@@ -1,0 +1,30 @@
+name: Certify recovered matchup record review
+on:
+  pull_request:
+    paths:
+      - 'platform/recovered-record-candidates.mjs'
+      - 'platform/recovered-weekly-records.mjs'
+      - 'platform/matchup-record-review.mjs'
+      - 'scripts/verify-recovered-matchup-leaders.mjs'
+      - 'platform/build-fellas-central-db.mjs'
+      - '.github/workflows/recovered-matchup-record-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node platform/build-fellas-central-db.mjs
+      - run: node scripts/verify-recovered-research.mjs
+      - name: Independently verify 72 record leaders and semantic dispositions
+        run: node scripts/verify-recovered-matchup-leaders.mjs > "$RUNNER_TEMP/matchup-record-review.json"
+      - run: git diff --exit-code -- data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matchup-record-review
+          path: ${{ runner.temp }}/matchup-record-review.json

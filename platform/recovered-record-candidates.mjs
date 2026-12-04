@@ -1,15 +1,17 @@
 // Candidate calculations from canonical facts only; never publish without registry review.
 import assert from 'node:assert/strict';
 const count=(a,p)=>a.filter(p).length;
+const cents=n=>Math.round(n*100);
 const norm=n=>n==='Tom'?'Thommy':n;
 export function buildRecoveredRecordCandidates(games,playoffs){
  const categories=[],seasons=[];
  const add=(id,title,rows,direction='high',unit='games')=>{
   assert(!categories.some(c=>c.id===id),id);
+  const scope=id.startsWith('playoff-')?'Verified championship-bracket games in completed seasons; margin records restricted to single-week games, excluding aggregate rounds.':'Completed regular seasons with verified championship brackets; first half ends at floor(season length / 2); compare net wins minus losses, ties neutral.';
   const sorted=rows.filter(r=>Number.isFinite(r.value)).sort((a,b)=>(direction==='low'?1:-1)*(a.value-b.value)||a.manager.localeCompare(b.manager)||(a.year??0)-(b.year??0)||(a.week??0)-(b.week??0));
   let rank=0,prev;
   sorted.forEach((r,i)=>{if(i===0||r.value!==prev)rank=i+1;prev=r.value;r.rank=rank});
-  categories.push({id,title,direction,unit,status:'candidate-not-published',entries:sorted.length,holders:sorted.filter(r=>r.rank===1),rankings:sorted});
+  categories.push({id,title,direction,unit,scope,status:'candidate-not-published',entries:sorted.length,holders:sorted.filter(r=>r.rank===1),rankings:sorted});
  };
  const byYear=new Map();
  for(const g of playoffs){assert(g.matchupId&&g.winner&&g.loser);assert(g.homeSeed>0&&g.awaySeed>0);assert.notEqual(g.winner,g.loser);assert.equal(Math.round(g.margin*100),Math.abs(Math.round(g.homeScore*100)-Math.round(g.awayScore*100)));if(!byYear.has(g.year))byYear.set(g.year,[]);byYear.get(g.year).push(g);}
@@ -23,7 +25,7 @@ export function buildRecoveredRecordCandidates(games,playoffs){
    const rs=regular.filter(g=>[norm(g.home),norm(g.away)].includes(manager)).sort((a,b)=>a.week-b.week);
    assert(rs.length>=12);assert.equal(new Set(rs.map(g=>g.week)).size,rs.length);
    let net=0,low=0,lowIndex=-1,peak=0,winRun=0,lossRun=0,longestWin=0,longestLoss=0;
-   const rows=rs.map((g,i)=>{const home=norm(g.home)===manager,points=home?g.homeScore:g.awayScore,against=home?g.awayScore:g.homeScore;assert(Number.isFinite(points)&&Number.isFinite(against));const outcome=points>against?'W':points<against?'L':'T';net+=outcome==='W'?1:outcome==='L'?-1:0;if(net<low){low=net;lowIndex=i}peak=Math.max(peak,net);winRun=outcome==='W'?winRun+1:0;lossRun=outcome==='L'?lossRun+1:0;longestWin=Math.max(longestWin,winRun);longestLoss=Math.max(longestLoss,lossRun);return {matchupId:g.id,week:g.week,outcome,points,against,net};});
+   const rows=rs.map((g,i)=>{const home=norm(g.home)===manager,points=home?g.homeScore:g.awayScore,against=home?g.awayScore:g.homeScore;assert(Number.isFinite(points)&&Number.isFinite(against));const outcome=cents(points)>cents(against)?'W':cents(points)<cents(against)?'L':'T';net+=outcome==='W'?1:outcome==='L'?-1:0;if(net<low){low=net;lowIndex=i}peak=Math.max(peak,net);winRun=outcome==='W'?winRun+1:0;lossRun=outcome==='L'?lossRun+1:0;longestWin=Math.max(longestWin,winRun);longestLoss=Math.max(longestLoss,lossRun);return {matchupId:g.id,week:g.week,outcome,points,against,net};});
    const record=a=>({w:count(a,r=>r.outcome==='W'),l:count(a,r=>r.outcome==='L'),t:count(a,r=>r.outcome==='T')});
    const first=record(rows.filter(r=>r.week<=midpoint)),second=record(rows.filter(r=>r.week>midpoint)),total=record(rows),last4=record(rows.slice(-4));
    const playoff=qualifiers.has(manager),finalist=[norm(final[0].home),norm(final[0].away)].includes(manager),champion=norm(final[0].winner)===manager;
