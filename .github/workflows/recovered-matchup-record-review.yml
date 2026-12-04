@@ -6,6 +6,7 @@ on:
       - 'platform/recovered-weekly-records.mjs'
       - 'platform/matchup-record-review.mjs'
       - 'platform/certified-matchup-publication-preview.mjs'
+      - 'platform/export-fellas-certified-matchup-records.mjs'
       - 'scripts/verify-recovered-matchup-leaders.mjs'
       - 'platform/build-fellas-central-db.mjs'
       - '.github/workflows/recovered-matchup-record-review.yml'
@@ -24,7 +25,16 @@ jobs:
       - run: node scripts/verify-recovered-research.mjs
       - name: Independently verify 72 record leaders and semantic dispositions
         run: node scripts/verify-recovered-matchup-leaders.mjs > "$RUNNER_TEMP/matchup-record-review.json"
+      - name: Generate and verify deterministic central projection
+        run: |
+          node platform/export-fellas-certified-matchup-records.mjs --stdout > "$RUNNER_TEMP/certified-matchup-records.json"
+          node platform/export-fellas-certified-matchup-records.mjs --stdout > "$RUNNER_TEMP/certified-matchup-records-repeat.json"
+          cmp "$RUNNER_TEMP/certified-matchup-records.json" "$RUNNER_TEMP/certified-matchup-records-repeat.json"
       - run: git diff --exit-code -- data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-matchup-records
+          path: ${{ runner.temp }}/certified-matchup-records.json
       - uses: actions/upload-artifact@v4
         with:
           name: matchup-record-review
