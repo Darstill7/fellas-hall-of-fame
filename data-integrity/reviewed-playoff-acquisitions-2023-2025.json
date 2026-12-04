@@ -1,0 +1,1668 @@
+{
+  "schema": "fellas-reviewed-playoff-acquisition-evidence-v1",
+  "status": "reviewed-not-published",
+  "auditRun": 47326027909,
+  "auditCheckpointSha": "41fd04c2dcacaacc00857f527c4b07f727dccf33",
+  "scope": "Additional completed acquisitions outside original weeks 1–14 archives; existing waiver receipts linked, not new expenditure.",
+  "rows": [
+    {
+      "year": 2023,
+      "id": "1042825017970499584",
+      "week": 15,
+      "type": "waiver",
+      "roster": "6",
+      "players": [
+        {
+          "id": "9229",
+          "name": "Anthony Richardson Sr.",
+          "position": "QB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "8162",
+          "name": "Sam Howell",
+          "position": "QB"
+        }
+      ],
+      "bid": 1,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": "1042825017970499584"
+    },
+    {
+      "year": 2023,
+      "id": "1042466869313118208",
+      "week": 15,
+      "type": "waiver",
+      "roster": "6",
+      "players": [
+        {
+          "id": "7670",
+          "name": "Joshua Palmer",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "2078",
+          "name": "Odell Beckham Jr.",
+          "position": "WR"
+        }
+      ],
+      "bid": 4,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": "1042466869313118208"
+    },
+    {
+      "year": 2023,
+      "id": "1042149614914342912",
+      "week": 15,
+      "type": "add",
+      "roster": "2",
+      "players": [
+        {
+          "id": "2307",
+          "name": "Marcus Mariota",
+          "position": "QB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "2161",
+          "name": "Jerick McKinnon",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1041771220875694080",
+      "week": 15,
+      "type": "add",
+      "roster": "7",
+      "players": [
+        {
+          "id": "LAR",
+          "name": "Los Angeles Rams",
+          "position": "DEF"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1041770830222413824",
+      "week": 15,
+      "type": "add",
+      "roster": "7",
+      "players": [
+        {
+          "id": "6770",
+          "name": "Joe Burrow",
+          "position": "QB"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1041501698411286528",
+      "week": 15,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "2078",
+          "name": "Odell Beckham Jr.",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "8137",
+          "name": "George Pickens",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1041079421597360128",
+      "week": 15,
+      "type": "waiver",
+      "roster": "10",
+      "players": [
+        {
+          "id": "6130",
+          "name": "Devin Singletary",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "8129",
+          "name": "Dameon Pierce",
+          "position": "RB"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": "1041079421597360128"
+    },
+    {
+      "year": 2023,
+      "id": "1041427373800902656",
+      "week": 15,
+      "type": "add",
+      "roster": "10",
+      "players": [
+        {
+          "id": "8230",
+          "name": "Ty Chandler",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "3271",
+          "name": "Tyler Higbee",
+          "position": "TE"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1040803717471268864",
+      "week": 15,
+      "type": "waiver",
+      "roster": "5",
+      "players": [
+        {
+          "id": "JAX",
+          "name": "Jacksonville Jaguars",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": "1040803717471268864"
+    },
+    {
+      "year": 2023,
+      "id": "1041163380305776640",
+      "week": 15,
+      "type": "add",
+      "roster": "7",
+      "players": [
+        {
+          "id": "SEA",
+          "name": "Seattle Seahawks",
+          "position": "DEF"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1040728432876802048",
+      "week": 15,
+      "type": "add",
+      "roster": "5",
+      "players": [
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "4234",
+          "name": "Noah Brown",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1040721060058099712",
+      "week": 15,
+      "type": "waiver",
+      "roster": "10",
+      "players": [
+        {
+          "id": "LV",
+          "name": "Las Vegas Raiders",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "LAR",
+          "name": "Los Angeles Rams",
+          "position": "DEF"
+        }
+      ],
+      "bid": 95,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": "1040721060058099712"
+    },
+    {
+      "year": 2023,
+      "id": "1040705242897207296",
+      "week": 15,
+      "type": "waiver",
+      "roster": "5",
+      "players": [
+        {
+          "id": "CIN",
+          "name": "Cincinnati Bengals",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "HOU",
+          "name": "Houston Texans",
+          "position": "DEF"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2023-week15.json",
+      "sourceSha": "71016bae05bc3a15a416414c141f9c39d78504d6",
+      "waiverReceiptId": "1040705242897207296"
+    },
+    {
+      "year": 2023,
+      "id": "1045427573297315840",
+      "week": 16,
+      "type": "waiver",
+      "roster": "6",
+      "players": [
+        {
+          "id": "8210",
+          "name": "Chig Okonkwo",
+          "position": "TE"
+        }
+      ],
+      "drops": [
+        {
+          "id": "6011",
+          "name": "Gardner Minshew II",
+          "position": "QB"
+        }
+      ],
+      "bid": 5,
+      "source": "data-integrity/provider-recovered-transactions-2023-week16.json",
+      "sourceSha": "3a9fd0f9da5d1b36a85894f67fb65b79474df0f6",
+      "waiverReceiptId": "1045427573297315840"
+    },
+    {
+      "year": 2023,
+      "id": "1044131544463392768",
+      "week": 16,
+      "type": "add",
+      "roster": "5",
+      "players": [
+        {
+          "id": "CHI",
+          "name": "Chicago Bears",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "CIN",
+          "name": "Cincinnati Bengals",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week16.json",
+      "sourceSha": "3a9fd0f9da5d1b36a85894f67fb65b79474df0f6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1044066500388147200",
+      "week": 16,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "9484",
+          "name": "Tucker Kraft",
+          "position": "TE"
+        }
+      ],
+      "drops": [
+        {
+          "id": "8210",
+          "name": "Chig Okonkwo",
+          "position": "TE"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week16.json",
+      "sourceSha": "3a9fd0f9da5d1b36a85894f67fb65b79474df0f6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1043406073106874368",
+      "week": 16,
+      "type": "add",
+      "roster": "5",
+      "players": [
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "2197",
+          "name": "Brandin Cooks",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week16.json",
+      "sourceSha": "3a9fd0f9da5d1b36a85894f67fb65b79474df0f6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1043262618099597312",
+      "week": 16,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "6011",
+          "name": "Gardner Minshew II",
+          "position": "QB"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week16.json",
+      "sourceSha": "3a9fd0f9da5d1b36a85894f67fb65b79474df0f6",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1046593453376753664",
+      "week": 17,
+      "type": "add",
+      "roster": "1",
+      "players": [
+        {
+          "id": "8137",
+          "name": "George Pickens",
+          "position": "WR"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week17.json",
+      "sourceSha": "f29493ebdf62b3ec517a9ce53ffc588b4e0bef89",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1046559005885157376",
+      "week": 17,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "8676",
+          "name": "Rashid Shaheed",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "7670",
+          "name": "Joshua Palmer",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week17.json",
+      "sourceSha": "f29493ebdf62b3ec517a9ce53ffc588b4e0bef89",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1045872431442776064",
+      "week": 17,
+      "type": "add",
+      "roster": "1",
+      "players": [
+        {
+          "id": "167",
+          "name": "Tom Brady",
+          "position": "QB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "MIA",
+          "name": "Miami Dolphins",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week17.json",
+      "sourceSha": "f29493ebdf62b3ec517a9ce53ffc588b4e0bef89",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1045799336874954752",
+      "week": 17,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "8139",
+          "name": "Zamir White",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "6845",
+          "name": "Zack Moss",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2023-week17.json",
+      "sourceSha": "f29493ebdf62b3ec517a9ce53ffc588b4e0bef89",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2023,
+      "id": "1045762366203342848",
+      "week": 17,
+      "type": "waiver",
+      "roster": "8",
+      "players": [
+        {
+          "id": "HOU",
+          "name": "Houston Texans",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "NO",
+          "name": "New Orleans Saints",
+          "position": "DEF"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2023-week17.json",
+      "sourceSha": "f29493ebdf62b3ec517a9ce53ffc588b4e0bef89",
+      "waiverReceiptId": "1045762366203342848"
+    },
+    {
+      "year": 2024,
+      "id": "1174909008435613696",
+      "week": 15,
+      "type": "waiver",
+      "roster": "3",
+      "players": [
+        {
+          "id": "8121",
+          "name": "Romeo Doubs",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "8126",
+          "name": "Wan'Dale Robinson",
+          "position": "WR"
+        }
+      ],
+      "bid": 18,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": "1174909008435613696"
+    },
+    {
+      "year": 2024,
+      "id": "1174879194197479424",
+      "week": 15,
+      "type": "waiver",
+      "roster": "8",
+      "players": [
+        {
+          "id": "BUF",
+          "name": "Buffalo Bills",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "KC",
+          "name": "Kansas City Chiefs",
+          "position": "DEF"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": "1174879194197479424"
+    },
+    {
+      "year": 2024,
+      "id": "1174818223933407232",
+      "week": 15,
+      "type": "waiver",
+      "roster": "1",
+      "players": [
+        {
+          "id": "8143",
+          "name": "Jerome Ford",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "5892",
+          "name": "David Montgomery",
+          "position": "RB"
+        }
+      ],
+      "bid": 43,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": "1174818223933407232"
+    },
+    {
+      "year": 2024,
+      "id": "1173477730793394176",
+      "week": 15,
+      "type": "add",
+      "roster": "4",
+      "players": [
+        {
+          "id": "3214",
+          "name": "Hunter Henry",
+          "position": "TE"
+        }
+      ],
+      "drops": [
+        {
+          "id": "4066",
+          "name": "Evan Engram",
+          "position": "TE"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1173079644527128576",
+      "week": 15,
+      "type": "add",
+      "roster": "10",
+      "players": [
+        {
+          "id": "NYJ",
+          "name": "New York Jets",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "MIA",
+          "name": "Miami Dolphins",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1173000683411324928",
+      "week": 15,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "WAS",
+          "name": "Washington Commanders",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "11626",
+          "name": "Xavier Legette",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1172682774730358784",
+      "week": 15,
+      "type": "add",
+      "roster": "9",
+      "players": [
+        {
+          "id": "7588",
+          "name": "Javonte Williams",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "5022",
+          "name": "Dallas Goedert",
+          "position": "TE"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1172682672133488640",
+      "week": 15,
+      "type": "add",
+      "roster": "9",
+      "players": [
+        {
+          "id": "3163",
+          "name": "Jared Goff",
+          "position": "QB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "11583",
+          "name": "Jonathon Brooks",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1172652436616495104",
+      "week": 15,
+      "type": "add",
+      "roster": "7",
+      "players": [
+        {
+          "id": "8220",
+          "name": "Sincere McCormick",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "4098",
+          "name": "Kareem Hunt",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1172649761132888064",
+      "week": 15,
+      "type": "add",
+      "roster": "7",
+      "players": [
+        {
+          "id": "6963",
+          "name": "Patrick Taylor",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "LAC",
+          "name": "Los Angeles Chargers",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1172635921276059648",
+      "week": 15,
+      "type": "add",
+      "roster": "4",
+      "players": [
+        {
+          "id": "9757",
+          "name": "Kendre Miller",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "7596",
+          "name": "Elijah Moore",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week15.json",
+      "sourceSha": "dc554e28c7d58a15a9d87c8e79fafbd740f1fd0e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1177062859547164672",
+      "week": 16,
+      "type": "waiver",
+      "roster": "1",
+      "players": [
+        {
+          "id": "11618",
+          "name": "Jalen McMillan",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "ATL",
+          "name": "Atlanta Falcons",
+          "position": "DEF"
+        }
+      ],
+      "bid": 1,
+      "source": "data-integrity/provider-recovered-transactions-2024-week16.json",
+      "sourceSha": "96ef27374baf77498abfe0189a0e6e3af3709035",
+      "waiverReceiptId": "1177062859547164672"
+    },
+    {
+      "year": 2024,
+      "id": "1177062518686519296",
+      "week": 16,
+      "type": "waiver",
+      "roster": "1",
+      "players": [
+        {
+          "id": "LV",
+          "name": "Las Vegas Raiders",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "9484",
+          "name": "Tucker Kraft",
+          "position": "TE"
+        }
+      ],
+      "bid": 1,
+      "source": "data-integrity/provider-recovered-transactions-2024-week16.json",
+      "sourceSha": "96ef27374baf77498abfe0189a0e6e3af3709035",
+      "waiverReceiptId": "1177062518686519296"
+    },
+    {
+      "year": 2024,
+      "id": "1177061039250345984",
+      "week": 16,
+      "type": "waiver",
+      "roster": "1",
+      "players": [
+        {
+          "id": "LAC",
+          "name": "Los Angeles Chargers",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "9502",
+          "name": "Tank Dell",
+          "position": "WR"
+        }
+      ],
+      "bid": 1,
+      "source": "data-integrity/provider-recovered-transactions-2024-week16.json",
+      "sourceSha": "96ef27374baf77498abfe0189a0e6e3af3709035",
+      "waiverReceiptId": "1177061039250345984"
+    },
+    {
+      "year": 2024,
+      "id": "1177060994882064384",
+      "week": 16,
+      "type": "waiver",
+      "roster": "1",
+      "players": [
+        {
+          "id": "MIA",
+          "name": "Miami Dolphins",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "BAL",
+          "name": "Baltimore Ravens",
+          "position": "DEF"
+        }
+      ],
+      "bid": 1,
+      "source": "data-integrity/provider-recovered-transactions-2024-week16.json",
+      "sourceSha": "96ef27374baf77498abfe0189a0e6e3af3709035",
+      "waiverReceiptId": "1177060994882064384"
+    },
+    {
+      "year": 2024,
+      "id": "1175663679392530432",
+      "week": 16,
+      "type": "add",
+      "roster": "2",
+      "players": [
+        {
+          "id": "7600",
+          "name": "Pat Freiermuth",
+          "position": "TE"
+        }
+      ],
+      "drops": [
+        {
+          "id": "TEN",
+          "name": "Tennessee Titans",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week16.json",
+      "sourceSha": "96ef27374baf77498abfe0189a0e6e3af3709035",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1175589005522456576",
+      "week": 16,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "4098",
+          "name": "Kareem Hunt",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "WAS",
+          "name": "Washington Commanders",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week16.json",
+      "sourceSha": "96ef27374baf77498abfe0189a0e6e3af3709035",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1175173296208297984",
+      "week": 16,
+      "type": "add",
+      "roster": "9",
+      "players": [
+        {
+          "id": "11637",
+          "name": "Keon Coleman",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "4988",
+          "name": "Nick Chubb",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week16.json",
+      "sourceSha": "96ef27374baf77498abfe0189a0e6e3af3709035",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1178794612022910976",
+      "week": 17,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "8255",
+          "name": "Raheem Blackshear",
+          "position": "RB"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week17.json",
+      "sourceSha": "59ca2b231d27eea44a26acede92cffbeb922a122",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2024,
+      "id": "1178093492661198848",
+      "week": 17,
+      "type": "add",
+      "roster": "1",
+      "players": [
+        {
+          "id": "11647",
+          "name": "Kimani Vidal",
+          "position": "RB"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2024-week17.json",
+      "sourceSha": "59ca2b231d27eea44a26acede92cffbeb922a122",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1306845608069337088",
+      "week": 15,
+      "type": "waiver",
+      "roster": "2",
+      "players": [
+        {
+          "id": "BUF",
+          "name": "Buffalo Bills",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "CHI",
+          "name": "Chicago Bears",
+          "position": "DEF"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": "1306845608069337088"
+    },
+    {
+      "year": 2025,
+      "id": "1306781543397601280",
+      "week": 15,
+      "type": "waiver",
+      "roster": "3",
+      "players": [
+        {
+          "id": "6804",
+          "name": "Jordan Love",
+          "position": "QB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "4046",
+          "name": "Patrick Mahomes",
+          "position": "QB"
+        }
+      ],
+      "bid": 15,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": "1306781543397601280"
+    },
+    {
+      "year": 2025,
+      "id": "1304903759662452736",
+      "week": 15,
+      "type": "add",
+      "roster": "4",
+      "players": [
+        {
+          "id": "7523",
+          "name": "Trevor Lawrence",
+          "position": "QB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "6804",
+          "name": "Jordan Love",
+          "position": "QB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1304902642220167168",
+      "week": 15,
+      "type": "add",
+      "roster": "4",
+      "players": [
+        {
+          "id": "9504",
+          "name": "Kayshon Boutte",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "12519",
+          "name": "Luther Burden III",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1304866685039157248",
+      "week": 15,
+      "type": "add",
+      "roster": "2",
+      "players": [
+        {
+          "id": "CHI",
+          "name": "Chicago Bears",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "MIA",
+          "name": "Miami Dolphins",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1304638953730609152",
+      "week": 15,
+      "type": "add",
+      "roster": "7",
+      "players": [
+        {
+          "id": "11783",
+          "name": "Ryan Flournoy",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "10213",
+          "name": "Tre Tucker",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1304551351899947008",
+      "week": 15,
+      "type": "add",
+      "roster": "4",
+      "players": [
+        {
+          "id": "12519",
+          "name": "Luther Burden III",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "9484",
+          "name": "Tucker Kraft",
+          "position": "TE"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1304549396649631744",
+      "week": 15,
+      "type": "add",
+      "roster": "3",
+      "players": [
+        {
+          "id": "KC",
+          "name": "Kansas City Chiefs",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "8408",
+          "name": "Jordan Mason",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1304541136827727872",
+      "week": 15,
+      "type": "waiver",
+      "roster": "3",
+      "players": [
+        {
+          "id": "JAX",
+          "name": "Jacksonville Jaguars",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "WAS",
+          "name": "Washington Commanders",
+          "position": "DEF"
+        }
+      ],
+      "bid": 6,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": "1304541136827727872"
+    },
+    {
+      "year": 2025,
+      "id": "1304540962860576768",
+      "week": 15,
+      "type": "waiver",
+      "roster": "3",
+      "players": [
+        {
+          "id": "12484",
+          "name": "Jayden Higgins",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "11627",
+          "name": "Troy Franklin",
+          "position": "WR"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": "1304540962860576768"
+    },
+    {
+      "year": 2025,
+      "id": "1304470586864435200",
+      "week": 15,
+      "type": "waiver",
+      "roster": "7",
+      "players": [
+        {
+          "id": "7594",
+          "name": "Chuba Hubbard",
+          "position": "RB"
+        }
+      ],
+      "drops": [],
+      "bid": 21,
+      "source": "data-integrity/provider-recovered-transactions-2025-week15.json",
+      "sourceSha": "cd4e059a41cbf6d9f6e23e3852de252ea5d39937",
+      "waiverReceiptId": "1304470586864435200"
+    },
+    {
+      "year": 2025,
+      "id": "1309319628542988288",
+      "week": 16,
+      "type": "waiver",
+      "roster": "5",
+      "players": [
+        {
+          "id": "NYG",
+          "name": "New York Giants",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "MIN",
+          "name": "Minnesota Vikings",
+          "position": "DEF"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": "1309319628542988288"
+    },
+    {
+      "year": 2025,
+      "id": "1309249347048738816",
+      "week": 16,
+      "type": "waiver",
+      "roster": "3",
+      "players": [
+        {
+          "id": "DET",
+          "name": "Detroit Lions",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "KC",
+          "name": "Kansas City Chiefs",
+          "position": "DEF"
+        }
+      ],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": "1309249347048738816"
+    },
+    {
+      "year": 2025,
+      "id": "1308560663794163712",
+      "week": 16,
+      "type": "add",
+      "roster": "3",
+      "players": [
+        {
+          "id": "4988",
+          "name": "Nick Chubb",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "JAX",
+          "name": "Jacksonville Jaguars",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1308526143640436736",
+      "week": 16,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "CIN",
+          "name": "Cincinnati Bengals",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "SF",
+          "name": "San Francisco 49ers",
+          "position": "DEF"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1308524264080543744",
+      "week": 16,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "8408",
+          "name": "Jordan Mason",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "6130",
+          "name": "Devin Singletary",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1308296623977136128",
+      "week": 16,
+      "type": "add",
+      "roster": "1",
+      "players": [
+        {
+          "id": "TEN",
+          "name": "Tennessee Titans",
+          "position": "DEF"
+        }
+      ],
+      "drops": [
+        {
+          "id": "11834",
+          "name": "Devaughn Vele",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1307498928375107584",
+      "week": 16,
+      "type": "add",
+      "roster": "3",
+      "players": [
+        {
+          "id": "11579",
+          "name": "Audric Estime",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "12476",
+          "name": "Devin Neal",
+          "position": "RB"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1307458971673587712",
+      "week": 16,
+      "type": "add",
+      "roster": "3",
+      "players": [
+        {
+          "id": "11560",
+          "name": "Caleb Williams",
+          "position": "QB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "12484",
+          "name": "Jayden Higgins",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1307107770713018368",
+      "week": 16,
+      "type": "add",
+      "roster": "5",
+      "players": [
+        {
+          "id": "12533",
+          "name": "Jacory Croskey-Merritt",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "12535",
+          "name": "Isaac TeSlaa",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1307107665440157696",
+      "week": 16,
+      "type": "add",
+      "roster": "5",
+      "players": [
+        {
+          "id": "6865",
+          "name": "Colby Parkinson",
+          "position": "TE"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1306961042521206784",
+      "week": 16,
+      "type": "waiver",
+      "roster": "9",
+      "players": [
+        {
+          "id": "12530",
+          "name": "Travis Hunter",
+          "position": "DB"
+        }
+      ],
+      "drops": [],
+      "bid": 0,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": "1306961042521206784"
+    },
+    {
+      "year": 2025,
+      "id": "1306930447892086784",
+      "week": 16,
+      "type": "waiver",
+      "roster": "10",
+      "players": [
+        {
+          "id": "10222",
+          "name": "Jayden Reed",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "4943",
+          "name": "Sam Darnold",
+          "position": "QB"
+        }
+      ],
+      "bid": 10,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": "1306930447892086784"
+    },
+    {
+      "year": 2025,
+      "id": "1306930348298338304",
+      "week": 16,
+      "type": "waiver",
+      "roster": "10",
+      "players": [
+        {
+          "id": "7607",
+          "name": "Michael Carter",
+          "position": "RB"
+        }
+      ],
+      "drops": [
+        {
+          "id": "5870",
+          "name": "Daniel Jones",
+          "position": "QB"
+        }
+      ],
+      "bid": 23,
+      "source": "data-integrity/provider-recovered-transactions-2025-week16.json",
+      "sourceSha": "dc511fa2ca872c89df5327da5f22da3c78102a7f",
+      "waiverReceiptId": "1306930348298338304"
+    },
+    {
+      "year": 2025,
+      "id": "1310715245282492416",
+      "week": 17,
+      "type": "add",
+      "roster": "5",
+      "players": [
+        {
+          "id": "12519",
+          "name": "Luther Burden III",
+          "position": "WR"
+        }
+      ],
+      "drops": [
+        {
+          "id": "8147",
+          "name": "John Metchie III",
+          "position": "WR"
+        }
+      ],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week17.json",
+      "sourceSha": "305de968577f13d733b0669df70ec9248d6f558e",
+      "waiverReceiptId": null
+    },
+    {
+      "year": 2025,
+      "id": "1309648027119554560",
+      "week": 17,
+      "type": "add",
+      "roster": "6",
+      "players": [
+        {
+          "id": "9500",
+          "name": "Josh Downs",
+          "position": "WR"
+        }
+      ],
+      "drops": [],
+      "bid": null,
+      "source": "data-integrity/provider-recovered-transactions-2025-week17.json",
+      "sourceSha": "305de968577f13d733b0669df70ec9248d6f558e",
+      "waiverReceiptId": null
+    }
+  ]
+}
