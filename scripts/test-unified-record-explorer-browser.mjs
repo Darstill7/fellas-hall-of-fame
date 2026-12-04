@@ -1,0 +1,76 @@
+import {chromium,webkit} from 'playwright';
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.cwd(),prefix='/fellas-hall-of-fame/',out='data-integrity/unified-record-browser';
+await fs.mkdir(out,{recursive:true});
+const data=JSON.parse(await fs.readFile('data-integrity/unified-record-book-preview-v1.json','utf8'));
+const types={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
+const server=http.createServer(async(req,res)=>{try{let p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(!p.startsWith(prefix))throw Error('outside');p=p.slice(prefix.length);if(!p||p.endsWith('/'))p+='index.html';const f=path.resolve(root,p);if(!f.startsWith(root+path.sep))throw Error('outside');const bytes=await fs.readFile(f);res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream'});res.end(bytes)}catch{res.writeHead(404);res.end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port+prefix,url=base+'analytics/unified-record-book-preview.html';
+const results=[],failures=[];
+try{
+ for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){
+  const browser=await runner.launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
+  try{
+   for(const width of [320,390,430,1280]){
+    const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'}),page=await context.newPage(),meta={engine,width};
+    try{
+     await page.goto(url+'?owner=Tom',{waitUntil:'domcontentloaded'});
+     const host=page.locator('#unified-record-explorer'),cards=host.locator('.ure-record'),owner=host.getByRole('combobox',{name:'Personal portfolio'}),type=host.getByRole('combobox',{name:'Record ownership type'}),family=host.getByRole('combobox',{name:'Record category'}),search=host.getByRole('searchbox'),owned=host.getByRole('checkbox'),more=host.getByRole('button',{name:'Show more records'});
+     await cards.first().waitFor({timeout:20000});
+     assert.equal(await owner.inputValue(),'Thommy');
+     const p=data.profiles.find(p=>p.ownerType==='manager'&&p.owner==='Thommy');
+     assert.match(await host.locator('.ure-ranking').innerText(),new RegExp(p.owned+' owned records'));
+     await owned.check();assert.equal(await cards.count(),Math.min(p.owned,24));
+     await owned.uncheck();
+     for(const person of data.profiles.filter(p=>p.ownerType==='manager')){
+      await owner.selectOption(person.owner);
+      assert.match(await host.locator('.ure-ranking').innerText(),new RegExp(person.owned+' owned records'));
+      await owned.check();assert.equal(await cards.count(),Math.min(person.owned,24));await owned.uncheck();
+     }
+     await owner.selectOption('');assert(await owned.isDisabled());
+     await search.fill('lowest regular-season score');assert.equal(await cards.count(),1);
+     await cards.first().locator('summary').focus();await page.keyboard.press('Enter');assert(await cards.first().evaluate(e=>e.open));
+     assert.match(await cards.first().innerText(),/43\.84/);
+     await search.fill('nonexistent-record-987654321');assert.equal(await cards.count(),0);
+     await search.fill('');assert.equal(await cards.count(),24);
+     const group=data.records.find(r=>r.ownerType==='manager').family;
+     await family.selectOption(group);assert.equal(await cards.count(),Math.min(24,data.records.filter(r=>r.ownerType==='manager'&&r.family===group).length));
+     await family.selectOption('');
+     await more.click();assert.equal(await cards.count(),48);
+     await type.selectOption('player');assert.equal(await cards.count(),19);
+     assert.equal(await owner.inputValue(),'');
+     await type.selectOption('manager');assert.equal(await cards.count(),24);
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Page overflow');
+     assert(await host.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Explorer overflow');
+     if(width===390||width===1280)await page.screenshot({path:out+'/'+engine+'-'+width+'-explorer.png',fullPage:true});
+     await owner.selectOption('Stilly');await owned.check();
+     if(width===390||width===1280)await page.screenshot({path:out+'/'+engine+'-'+width+'-portfolio.png',fullPage:true});
+     results.push({...meta,mode:'explorer'});
+    }catch(e){failures.push({...meta,mode:'explorer',error:String(e)})}
+    try{
+     await page.goto(base+'managers/record-books.html?manager=Thommy&recordPreview=1',{waitUntil:'domcontentloaded'});
+     const link=page.locator('#unified-record-portfolio-preview-link'),picker=page.locator('#manager');
+     await link.waitFor({timeout:20000});assert.equal(new URL(await link.getAttribute('href')).searchParams.get('owner'),'Thommy');
+     await picker.selectOption('Stilly');assert.equal(new URL(await link.getAttribute('href')).searchParams.get('owner'),'Stilly');
+     await page.goto(base+'managers/record-books.html?manager=Stilly',{waitUntil:'domcontentloaded'});
+     await picker.locator('option').first().waitFor({timeout:20000});assert.equal(await link.count(),0);
+     results.push({...meta,mode:'manager-navigation'});
+    }catch(e){failures.push({...meta,mode:'manager-navigation',error:String(e)})}
+    try{
+     await page.route('**/data-integrity/unified-record-book-preview-v1.json',route=>route.fulfill({status:503,body:'Unavailable'}));
+     await page.goto(url,{waitUntil:'domcontentloaded'});
+     await page.getByRole('alert').filter({hasText:'Research preview unavailable'}).waitFor({timeout:15000});
+     assert.equal(await page.locator('.ure-record').count(),0);
+     results.push({...meta,mode:'unavailable'});
+    }catch(e){failures.push({...meta,mode:'unavailable',error:String(e)})}
+    await context.close();
+   }
+  }finally{await browser.close()}
+ }
+}finally{await new Promise(r=>server.close(r));await fs.writeFile(out+'/report.json',JSON.stringify({results,failures},null,2))}
+assert.deepEqual(failures,[]);assert.equal(results.length,24);
+console.log(JSON.stringify({status:'PASS',scenarios:results.length,engines:2,widths:[320,390,430,1280]}));
