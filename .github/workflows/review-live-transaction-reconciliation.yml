@@ -1,0 +1,40 @@
+name: Review independent transaction reconciliation
+on:
+  pull_request:
+    paths:
+      - 'scripts/reconcile-live-transactions.mjs'
+      - 'scripts/test-reconcile-live-transactions.mjs'
+      - 'scripts/review-live-transaction-reconciliation.mjs'
+      - 'scripts/transaction-window-evidence.mjs'
+      - 'data-integrity/keeper-2026-transaction-source-v1.json'
+      - 'data-integrity/faab-provider-receipts-2026.json'
+      - 'data/acquisitions_2026.json'
+      - '.github/workflows/review-live-transaction-reconciliation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test duplicate, conflict and cutoff guards
+        run: node scripts/test-reconcile-live-transactions.mjs
+      - name: Reconcile pinned original review observations
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin a46cd073c19c61aa4a002d42857e4f8eef60cff3
+          mkdir -p "$RUNNER_TEMP/fellas-observations"
+          for week in 12 13; do
+            git show "a46cd073c19c61aa4a002d42857e4f8eef60cff3:data-integrity/live-transaction-observations/2026-week${week}.json" > "$RUNNER_TEMP/fellas-observations/week${week}.json"
+          done
+          node scripts/review-live-transaction-reconciliation.mjs "$RUNNER_TEMP/fellas-observations/week12.json" "$RUNNER_TEMP/fellas-observations/week13.json" > "$RUNNER_TEMP/transaction-review.json"
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/transaction-review.json")); assert.equal(r.status,"REVIEW_ONLY_NOT_PUBLISHED"); assert.equal(r.matchedTransactions+r.newTransactions.length,25); assert.equal(r.matchedWaivers+r.newWaivers.length,11); assert.equal(r.matchedAcquisitions+r.newAcquisitions.length,23); assert.equal(r.windows.length,2); console.log(JSON.stringify({finalizedScoringThroughWeek:r.finalizedScoringThroughWeek,newTransactions:r.newTransactions.length,newWaivers:r.newWaivers.length,newAcquisitions:r.newAcquisitions.length,additionalCompletedSpend:r.additionalCompletedSpend},null,2));'
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transaction-reconciliation-review
+          path: ${{ runner.temp }}/transaction-review.json
