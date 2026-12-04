@@ -81,7 +81,7 @@ export function buildRecoveredFrontOffice(games,playoffs,starts,identity,claims,
   metricAdd('season-weekly-titles','Completed-season positional scoring titles',qualifiedTitleSeasons,'titles','high','titles','Every regular-season week must have ten reconciled lineups.');
   const shares=accepted.filter(t=>sum(t)>0).map(t=>({manager:t.manager,year:t.year,week:t.week,share:Math.round(sum(t,p)/sum(t)*10000)/100,evidence:receipt(t)}));
   metricAdd('largest-team-scoring-share','Largest share of positive team score',shares,'share','high','%','Positive team score; other negative positional scores can produce shares over 100%.');
-  const comparisons=pairs.map(([t,o])=>({manager:t.manager,year:t.year,week:t.week,points:sum(t,p)/100,edge:(sum(t,p)-sum(o,p))/100,loss:sum(t)<sum(o),evidence:[receipt(t),receipt(o)]}));
+  const comparisons=pairs.map(([t,o])=>({manager:t.manager,year:t.year,week:t.week,points:sum(t,p)/100,edge:(sum(t,p)-sum(o,p))/100,loss:sum(t,p)<sum(o,p),evidence:[receipt(t),receipt(o)]}));
   metricAdd('highest-position-score-in-loss','Highest positional score in a head-to-head positional loss',comparisons.filter(r=>r.loss),'points','high','pts','Both opposing lineups reconcile to actual team scores; loss means lower positional total, not losing the fantasy matchup.');
   metricAdd('largest-head-to-head-position-edge','Largest head-to-head positional edge',comparisons,'edge','high','pts','Both opposing lineups reconcile to actual team scores.');
  }
