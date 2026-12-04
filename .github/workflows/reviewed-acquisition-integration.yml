@@ -8,6 +8,12 @@ on:
       - 'platform/recovered-front-office-records.mjs'
       - 'scripts/verify-recovered-front-office-leaders.mjs'
       - 'scripts/verify-recovered-championship-draft-player.mjs'
+      - 'scripts/verify-recovered-transaction-waiver-leaders.mjs'
+      - 'scripts/verify-recovered-lineup-leaders.mjs'
+      - 'platform/reviewed-transaction-analysis.mjs'
+      - 'platform/recovered-lineup-records.mjs'
+      - 'platform/recovered-transaction-records.mjs'
+      - 'platform/recovered-waiver-production.mjs'
       - 'platform/reviewed-playoff-acquisitions.mjs'
       - 'data-integrity/reviewed-playoff-acquisitions-2023-2025.json'
 permissions:
@@ -50,3 +56,9 @@ jobs:
 
       - name: Independently verify championship draft keeper and player leaders
         run: node scripts/verify-recovered-championship-draft-player.mjs
+
+      - name: Independently verify transaction and waiver production leaders
+        run: node scripts/verify-recovered-transaction-waiver-leaders.mjs
+      - name: Independently verify lineup optima and record leaders
+        if: success() || failure()
+        run: node scripts/verify-recovered-lineup-leaders.mjs
