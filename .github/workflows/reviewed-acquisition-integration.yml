@@ -1,0 +1,44 @@
+name: Reviewed historical acquisition integration
+on:
+  push:
+    branches: [reconciliation/positional-record-coverage]
+    paths:
+      - '.github/workflows/reviewed-acquisition-integration.yml'
+      - 'platform/build-fellas-central-db.mjs'
+      - 'platform/reviewed-playoff-acquisitions.mjs'
+      - 'data-integrity/reviewed-playoff-acquisitions-2023-2025.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build central database and enforce integrity
+        run: node platform/build-fellas-central-db.mjs
+      - name: Verify extension and unchanged original totals
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {DatabaseSync} from 'node:sqlite';
+          const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
+          const q=s=>db.prepare(s).all().map(r=>({...r}));
+          const extension=q("SELECT year,count(*) n,sum(type='waiver') waivers,sum(coalesce(bid,0)) spend FROM reviewed_playoff_acquisition GROUP BY year ORDER BY year");
+          assert.deepEqual(extension,[{year:2023,n:23,waivers:8,spend:105},{year:2024,n:20,waivers:7,spend:65},{year:2025,n:26,waivers:10,spend:75}]);
+          const base=q("SELECT year,count(*) n FROM acquisition_receipt WHERE year BETWEEN 2023 AND 2025 GROUP BY year ORDER BY year");
+          assert.deepEqual(base,[{year:2023,n:228},{year:2024,n:226},{year:2025,n:210}]);
+          const expanded=q("SELECT year,count(*) n FROM extended_acquisition_receipt WHERE year BETWEEN 2023 AND 2025 GROUP BY year ORDER BY year");
+          assert.deepEqual(expanded,[{year:2023,n:251},{year:2024,n:246},{year:2025,n:236}]);
+          const spend=q("SELECT year,sum(bid) spend FROM winning_waiver_receipt WHERE year BETWEEN 2023 AND 2025 GROUP BY year ORDER BY year");
+          assert.deepEqual(spend,[{year:2023,spend:718},{year:2024,spend:672},{year:2025,spend:639}]);
+          assert.equal(q("SELECT count(*) n FROM trade")[0].n,58);
+          assert.equal(q("SELECT count(*) n FROM trade_side")[0].n,118);
+          assert.equal(q("SELECT count(*) n FROM trade_acquisition")[0].n,188);
+          assert.equal(q("SELECT count(*) n FROM (SELECT year,id FROM extended_acquisition_receipt GROUP BY year,id HAVING count(*)>1)")[0].n,0);
+          assert.deepEqual(q("PRAGMA foreign_key_check"),[]);
+          console.log(JSON.stringify({extension,base,expanded,spend,lockedTrades:58,status:'PASS'},null,2));
+          JS
