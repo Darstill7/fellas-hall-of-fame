@@ -6,6 +6,8 @@ on:
       - '.github/workflows/reviewed-acquisition-integration.yml'
       - 'platform/build-fellas-central-db.mjs'
       - 'platform/incumbent-*.mjs'
+      - 'platform/manager-milestone-watch.mjs'
+      - 'scripts/verify-manager-milestone-watch.mjs'
       - 'platform/consolidated-record-taxonomy.mjs'
       - 'platform/unified-record-ownership.mjs'
       - 'assets/expanded-records-engine.mjs'
@@ -81,3 +83,6 @@ jobs:
 
       - name: Verify unified explorer data contract and portfolio filters
         run: node scripts/test-unified-record-explorer-preview.mjs
+
+      - name: Independently verify manager milestone watch
+        run: node scripts/verify-manager-milestone-watch.mjs
