@@ -67,7 +67,7 @@ try{
  metric('keeper-late-round-points',keepers.filter(p=>p.round>=10),p=>p.score/100);
  for(const pos of ['QB','RB','WR','TE'])metric('keeper-position-'+pos.toLowerCase()+'-points',keepers.filter(p=>p.observedPosition===pos),p=>p.score/100);
  const non=draft.filter(p=>p.keeper===0&&p.position&&Number.isInteger(p.round));
- const peers=non.flatMap(p=>{const a=non.filter(t=>t.year===p.year&&t.round===p.round&&t.position===p.position&&t.playerId!==p.playerId);return a.length?[{...p,edge:Math.round(p.score/100-median(a.map(t=>t.score/100)))/100}]:[]});
+ const peers=non.flatMap(p=>{const a=non.filter(t=>t.year===p.year&&t.round===p.round&&t.position===p.position&&t.playerId!==p.playerId);return a.length?[{...p,edge:Math.round(p.score-median(a.map(t=>t.score)))/100}]:[]});
  for(const low of [false,true])metric('draft-peer-return-'+(low?'min':'max'),peers,p=>p.edge,low);
  assert.equal(checks.length,74);assert.equal(new Set(checks.map(c=>c.id)).size,74);
  console.log(JSON.stringify({status:failures.length?'FAIL':'PASS',checks,failures,boxscores:boxes.length,playerLinks:playerRows.length,keepers:keepers.length,nonkeepers:non.length,peerEligible:peers.length}));
