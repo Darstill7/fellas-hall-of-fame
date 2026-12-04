@@ -1,0 +1,691 @@
+{
+  "schema": "fellas-recalculated-record-checkpoint-v1",
+  "run": 47342862149,
+  "head": "4bd06c1d3d47fcb61a4b5f2918e71664eb13fbe3",
+  "status": "build-passed-independent-leader-verification-pending",
+  "transactionAnalysis": [
+    {
+      "year": 2023,
+      "observations": 353,
+      "admitted": 290,
+      "excludedCash": [],
+      "coverage": "cross_receipt_reviewed_observations",
+      "publication": "held"
+    },
+    {
+      "year": 2024,
+      "observations": 399,
+      "admitted": 286,
+      "excludedCash": [],
+      "coverage": "cross_receipt_reviewed_observations",
+      "publication": "held"
+    },
+    {
+      "year": 2025,
+      "observations": 387,
+      "admitted": 277,
+      "excludedCash": [],
+      "coverage": "cross_receipt_reviewed_observations",
+      "publication": "held"
+    }
+  ],
+  "waiverCoverage": {
+    "eligibleYears": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "matchedProductiveClaims": 327,
+    "creditedStarts": 803,
+    "excluded": 0
+  },
+  "lineupCoverage": {
+    "accepted": 820,
+    "excluded": 10
+  },
+  "recordLeaders": [
+    {
+      "id": "transaction-season-events-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "value": 67
+        },
+        {
+          "manager": "Tony",
+          "year": 2022,
+          "value": 67
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-events-min",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2023,
+          "value": 12
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-adds-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "value": 62
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-adds-min",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2023,
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-drops-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "value": 63
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-drops-min",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2023,
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-freeAgents-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "value": 50
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-freeAgents-min",
+      "holders": [
+        {
+          "manager": "Kuhl",
+          "year": 2022,
+          "value": 4
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2024,
+          "value": 4
+        },
+        {
+          "manager": "Mitch",
+          "year": 2020,
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-trades-max",
+      "holders": [
+        {
+          "manager": "Stew",
+          "year": 2023,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-trades-min",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2020,
+          "value": 0
+        },
+        {
+          "manager": "Birch",
+          "year": 2024,
+          "value": 0
+        },
+        {
+          "manager": "Koble",
+          "year": 2020,
+          "value": 0
+        },
+        {
+          "manager": "Koble",
+          "year": 2022,
+          "value": 0
+        },
+        {
+          "manager": "Koble",
+          "year": 2023,
+          "value": 0
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2020,
+          "value": 0
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2022,
+          "value": 0
+        },
+        {
+          "manager": "Mitch",
+          "year": 2020,
+          "value": 0
+        },
+        {
+          "manager": "Mitch",
+          "year": 2025,
+          "value": 0
+        },
+        {
+          "manager": "Scott",
+          "year": 2024,
+          "value": 0
+        },
+        {
+          "manager": "Scott",
+          "year": 2025,
+          "value": 0
+        },
+        {
+          "manager": "Stover",
+          "year": 2022,
+          "value": 0
+        },
+        {
+          "manager": "Stover",
+          "year": 2023,
+          "value": 0
+        },
+        {
+          "manager": "Tony",
+          "year": 2025,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-distinctPlayers-max",
+      "holders": [
+        {
+          "manager": "Evans",
+          "year": 2021,
+          "value": 45
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-distinctPlayers-min",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2023,
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-activeWeeks-max",
+      "holders": [
+        {
+          "manager": "Evans",
+          "year": 2021,
+          "value": 16
+        },
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "value": 16
+        },
+        {
+          "manager": "Mitch",
+          "year": 2024,
+          "value": 16
+        },
+        {
+          "manager": "Stew",
+          "year": 2020,
+          "value": 16
+        },
+        {
+          "manager": "Stilly",
+          "year": 2022,
+          "value": 16
+        },
+        {
+          "manager": "Tony",
+          "year": 2022,
+          "value": 16
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-activeWeeks-min",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2023,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-reacquisitions-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "value": 21
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-reacquisitions-min",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2022,
+          "value": 0
+        },
+        {
+          "manager": "Birch",
+          "year": 2023,
+          "value": 0
+        },
+        {
+          "manager": "Birch",
+          "year": 2025,
+          "value": 0
+        },
+        {
+          "manager": "Evans",
+          "year": 2020,
+          "value": 0
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2020,
+          "value": 0
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2022,
+          "value": 0
+        },
+        {
+          "manager": "Kuhl",
+          "year": 2025,
+          "value": 0
+        },
+        {
+          "manager": "Mitch",
+          "year": 2020,
+          "value": 0
+        },
+        {
+          "manager": "Scott",
+          "year": 2024,
+          "value": 0
+        },
+        {
+          "manager": "Stew",
+          "year": 2023,
+          "value": 0
+        },
+        {
+          "manager": "Stilly",
+          "year": 2023,
+          "value": 0
+        },
+        {
+          "manager": "Stover",
+          "year": 2024,
+          "value": 0
+        },
+        {
+          "manager": "Tony",
+          "year": 2021,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "transaction-week-events-max",
+      "holders": [
+        {
+          "manager": "Stover",
+          "year": 2021,
+          "week": 9,
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "transaction-week-adds-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "week": 9,
+          "value": 9
+        }
+      ]
+    },
+    {
+      "id": "transaction-week-drops-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2021,
+          "week": 9,
+          "value": 9
+        }
+      ]
+    },
+    {
+      "id": "transaction-season-partners-max",
+      "holders": [
+        {
+          "manager": "Stew",
+          "year": 2023,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "transaction-career-events-max",
+      "holders": [
+        {
+          "manager": "Stew",
+          "value": 255
+        }
+      ]
+    },
+    {
+      "id": "transaction-career-adds-max",
+      "holders": [
+        {
+          "manager": "Stew",
+          "value": 189
+        }
+      ]
+    },
+    {
+      "id": "transaction-career-drops-max",
+      "holders": [
+        {
+          "manager": "Stilly",
+          "value": 185
+        }
+      ]
+    },
+    {
+      "id": "transaction-career-trades-max",
+      "holders": [
+        {
+          "manager": "Stew",
+          "value": 21
+        }
+      ]
+    },
+    {
+      "id": "waiver-observed-points-high",
+      "holders": [
+        {
+          "manager": "Stew",
+          "year": 2025,
+          "week": 1,
+          "playerId": "6797",
+          "value": 191.06
+        }
+      ]
+    },
+    {
+      "id": "waiver-observed-starts-high",
+      "holders": [
+        {
+          "manager": "Stew",
+          "year": 2025,
+          "week": 1,
+          "playerId": "6797",
+          "value": 11
+        },
+        {
+          "manager": "Stover",
+          "year": 2022,
+          "week": 2,
+          "playerId": "PHI",
+          "value": 11
+        }
+      ]
+    },
+    {
+      "id": "waiver-zero-dollar-points-high",
+      "holders": [
+        {
+          "manager": "Stilly",
+          "year": 2022,
+          "week": 5,
+          "playerId": "1373",
+          "value": 146.72
+        }
+      ]
+    },
+    {
+      "id": "waiver-observed-season-points-high",
+      "holders": [
+        {
+          "manager": "Mitch",
+          "year": 2020,
+          "value": 365.26
+        }
+      ]
+    },
+    {
+      "id": "waiver-observed-season-starts-high",
+      "holders": [
+        {
+          "manager": "JMid",
+          "year": 2025,
+          "value": 27
+        },
+        {
+          "manager": "Thommy",
+          "year": 2023,
+          "value": 27
+        }
+      ]
+    },
+    {
+      "id": "lineup-week-gap-max",
+      "holders": [
+        {
+          "manager": "Stew",
+          "year": 2023,
+          "week": 3,
+          "value": 66.4
+        }
+      ]
+    },
+    {
+      "id": "lineup-week-efficiency-min",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2020,
+          "week": 10,
+          "value": 58.73
+        }
+      ]
+    },
+    {
+      "id": "lineup-week-optimum-max",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2021,
+          "week": 5,
+          "value": 211.08
+        }
+      ]
+    },
+    {
+      "id": "lineup-loss-gap-max",
+      "holders": [
+        {
+          "manager": "Stilly",
+          "year": 2020,
+          "week": 2,
+          "value": 58.9
+        }
+      ]
+    },
+    {
+      "id": "lineup-season-mean-gap-max",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2021,
+          "value": 22.36
+        }
+      ]
+    },
+    {
+      "id": "lineup-season-efficiency-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2023,
+          "value": 93.26
+        }
+      ]
+    },
+    {
+      "id": "lineup-season-mean-gap-min",
+      "holders": [
+        {
+          "manager": "Koble",
+          "year": 2023,
+          "value": 8.63
+        }
+      ]
+    },
+    {
+      "id": "lineup-season-efficiency-min",
+      "holders": [
+        {
+          "manager": "Stover",
+          "year": 2023,
+          "value": 81.4
+        }
+      ]
+    },
+    {
+      "id": "lineup-season-optimal-count-max",
+      "holders": [
+        {
+          "manager": "Birch",
+          "year": 2025,
+          "value": 3
+        },
+        {
+          "manager": "Koble",
+          "year": 2022,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "lineup-season-correctable-loss-count-max",
+      "holders": [
+        {
+          "manager": "Kuhl",
+          "year": 2025,
+          "value": 6
+        },
+        {
+          "manager": "Stew",
+          "year": 2025,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "id": "lineup-career-mean-gap-max",
+      "holders": [
+        {
+          "manager": "Kuhl",
+          "value": 17.09
+        }
+      ]
+    },
+    {
+      "id": "lineup-career-efficiency-max",
+      "holders": [
+        {
+          "manager": "Mitch",
+          "value": 90.61
+        }
+      ]
+    },
+    {
+      "id": "lineup-career-mean-gap-min",
+      "holders": [
+        {
+          "manager": "Koble",
+          "value": 12.22
+        }
+      ]
+    },
+    {
+      "id": "lineup-career-efficiency-min",
+      "holders": [
+        {
+          "manager": "Kuhl",
+          "value": 86.66
+        }
+      ]
+    },
+    {
+      "id": "lineup-career-optimal-count-max",
+      "holders": [
+        {
+          "manager": "Koble",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "lineup-career-correctable-loss-count-max",
+      "holders": [
+        {
+          "manager": "Stew",
+          "value": 23
+        }
+      ]
+    }
+  ]
+}
