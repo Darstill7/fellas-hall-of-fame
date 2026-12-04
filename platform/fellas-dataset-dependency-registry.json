@@ -397,13 +397,24 @@
     "expandedRecords": {
       "path": "data/expanded_records_verified_v1.json",
       "classification": "derived-review",
-      "ownerPr": 271,
+      "ownerPr": 347,
       "refreshPolicy": "approved-weekly",
       "verification": "verify existing producer and cutoff; migrate to central projections",
       "producer": "scripts/regenerate-expanded-records.mjs",
-      "coverage": null,
+      "coverage": {
+        "scope": "Current canonical ledger and verified completed-season placements; template defines categories",
+        "actualCutoff": null
+      },
       "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "reviewStatus": "producer-verified-coverage-not-certified",
+      "producerEvidence": "Output write target inspected at baseline commit",
+      "inputs": [
+        "data/fellas-central-matchups-v1.json",
+        "data/fellas-central-career-v1.json",
+        "data/fellas_final_placements_2016_2025_verified.json",
+        "data/expanded_records_verified_v1.json"
+      ],
+      "migration": "Unify definitions with recovered registry; separate definition template from output."
     },
     "expandedTradeRevenge": {
       "path": "data/expanded_playoff_trade_revenge_2020_2025_v1.json",
@@ -411,10 +422,23 @@
       "ownerPr": 276,
       "refreshPolicy": "reviewed-domain-refresh",
       "verification": "recompute from central receipts and eligible observations; do not infer certified grades",
-      "producer": null,
-      "coverage": null,
+      "producer": "scripts/build-expanded-playoff-trade-revenge.mjs",
+      "coverage": {
+        "scope": "2020–2025 winners bracket; observed starter evidence only",
+        "actualCutoff": null
+      },
       "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "reviewStatus": "producer-verified-coverage-not-certified",
+      "producerEvidence": "Output write target inspected at baseline commit",
+      "inputs": [
+        "data/playoff_explorer_verified_2016_2025_v1.json",
+        "data/trade_museum_stage66.json",
+        "data/championship_player_boxscores_2020_2025_v1.json",
+        "data/playoff_trade_revenge_2020_2025_v1.json",
+        "data/sleeper_2022_w15_mitch_stilly_trade_reunion_v1.json",
+        "data/recovered_winners_bracket_2020_2021_v1.json"
+      ],
+      "migration": "Use central trade, bracket and starter facts; replace name joins; preserve missing-box status."
     },
     "finalPlacements": {
       "path": "data/fellas_final_placements_2016_2025_verified.json",
@@ -521,10 +545,19 @@
       "ownerPr": 271,
       "refreshPolicy": "approved-weekly",
       "verification": "verify existing producer and cutoff; migrate to central projections",
-      "producer": null,
-      "coverage": null,
+      "producer": "scripts/build-home-current-season.mjs",
+      "coverage": {
+        "scope": "2026 regular games through latest approved week",
+        "actualCutoff": null
+      },
       "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "reviewStatus": "producer-verified-coverage-not-certified",
+      "producerEvidence": "Output write target inspected at baseline commit",
+      "inputs": [
+        "data/season_guide.json",
+        "data/unified_record_book_2016_2026.json"
+      ],
+      "migration": "Switch to central season guide and matchup projections; preserve compact/full parity."
     },
     "identities": {
       "path": "data/manager_identity_map_v1.json",
@@ -596,10 +629,19 @@
       "ownerPr": 276,
       "refreshPolicy": "reviewed-domain-refresh",
       "verification": "recompute from central receipts and eligible observations; do not infer certified grades",
-      "producer": null,
-      "coverage": null,
+      "producer": "scripts/build-keeper-2026-website-research.mjs",
+      "coverage": {
+        "scope": "Contiguous available regular-season roster snapshots; original manager starter observations only",
+        "actualCutoff": null
+      },
       "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "reviewStatus": "producer-verified-coverage-not-certified",
+      "producerEvidence": "Output write target inspected at baseline commit",
+      "inputs": [
+        "data/v9_draft_engine.json",
+        "data/sleeper_roster_snapshots_2026_week{week}.json"
+      ],
+      "migration": "Migrate name matching to stable provider player IDs and original draft receipts; do not infer keeper grades."
     },
     "keeperRules": {
       "path": "data/keeper_rules_commissioner_confirmed_2026_v1.json",
@@ -686,8 +728,14 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-all-play.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "matchup"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "inputs": [
+        "data-integrity/fellas-central-v1.sqlite"
+      ],
+      "producerEvidence": "SQL matchup query and exact output path inspected at baseline"
     },
     "managerBiographies": {
       "path": "data/manager_biographies_awards.json",
@@ -783,10 +831,19 @@
       "ownerPr": 271,
       "refreshPolicy": "approved-weekly",
       "verification": "verify existing producer and cutoff; migrate to central projections",
-      "producer": null,
-      "coverage": null,
+      "producer": "scripts/rebuild-playoff-race.mjs",
+      "coverage": {
+        "scope": "2026 regular games through approved week; forecast for remaining fixtures",
+        "actualCutoff": null
+      },
       "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "reviewStatus": "producer-verified-coverage-not-certified",
+      "producerEvidence": "Output write target inspected at baseline commit",
+      "inputs": [
+        "data/unified_record_book_2016_2026.json",
+        "data/playoff_race_v1.json"
+      ],
+      "migration": "Separate fixture and rule inputs from prior output; verify ties and schedule completeness."
     },
     "playoffRecordBounds": {
       "path": null,
@@ -846,10 +903,20 @@
       "ownerPr": 271,
       "refreshPolicy": "approved-weekly",
       "verification": "verify existing producer and cutoff; migrate to central projections",
-      "producer": null,
-      "coverage": null,
+      "producer": "scripts/refresh-certified-record-watch-feed.mjs",
+      "coverage": {
+        "scope": "2026 approved week; current generator deliberately withholds uncertified alerts",
+        "actualCutoff": null
+      },
       "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "reviewStatus": "producer-verified-coverage-not-certified",
+      "producerEvidence": "Output write target inspected at baseline commit",
+      "inputs": [
+        "scripts/build-certified-record-watch.mjs",
+        "data/unified_record_book_2016_2026.json",
+        "data/week14_2020_2021_stage_classification_audit_v1.json"
+      ],
+      "migration": "Keep record approval independent of matchup approval."
     },
     "scheduleIntelligence": {
       "path": null,
@@ -874,8 +941,14 @@
       "verification": "central database exporter; verify exact output parity",
       "producer": "platform/export-fellas-all-play.mjs",
       "coverage": null,
-      "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "centralTables": [
+        "matchup"
+      ],
+      "reviewStatus": "producer-and-table-verified-coverage-not-certified",
+      "inputs": [
+        "data-integrity/fellas-central-v1.sqlite"
+      ],
+      "producerEvidence": "SQL matchup query and exact output path inspected at baseline"
     },
     "seasonEndings": {
       "path": "data/manager_verified_season_endings_v1.json",
@@ -1125,10 +1198,20 @@
       "ownerPr": 271,
       "refreshPolicy": "approved-weekly",
       "verification": "verify existing producer and cutoff; migrate to central projections",
-      "producer": null,
-      "coverage": null,
+      "producer": "scripts/apply-reviewed-sleeper-week.mjs",
+      "coverage": {
+        "scope": "Historical mirror plus contiguous approved 2026 regular weeks",
+        "actualCutoff": null
+      },
       "centralTables": null,
-      "reviewStatus": "provenance-review-required"
+      "reviewStatus": "producer-verified-coverage-not-certified",
+      "producerEvidence": "Output write target inspected at baseline commit",
+      "inputs": [
+        "data/unified_record_book_2016_2026.json",
+        "data/season_weekly_matchups_2016_2026_v1.json",
+        "data-integrity/sleeper-sync-candidates/2026-week{week}.json"
+      ],
+      "migration": "Replace incremental mirror with deterministic central export preserving schema and historical scope."
     }
   },
   "dynamicEvidenceFamilies": {
