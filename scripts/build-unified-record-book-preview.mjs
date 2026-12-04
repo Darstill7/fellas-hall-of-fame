@@ -12,12 +12,19 @@ try{
  assert.equal(index.size,defs.length);
  const profiles=new Map();
  const names=new Map();
- const compact=(r,type)=>({owner:type==='player'?String(r.playerId):norm(r.manager),...(r.name?{name:r.name}:{}),...(r.year?{year:r.year}:{}),...(r.week?{week:r.week}:{}),...(r.opponent?{opponent:norm(r.opponent)}:{}),...(r.player?{player:r.player}:{}),...(r.playerId?{playerId:String(r.playerId)}:{}),value:r.value,rank:r.rank});
+ const compact=(r,type)=>{
+  // Preserve occurrence context without expanding career aggregates into individual records.
+  const evidence=Array.isArray(r.evidence)?r.evidence:(r.evidence?[r.evidence]:[]);
+  const single=evidence.length===1?evidence[0]:{};
+  const owner=type==='player'?String(r.playerId):norm(r.manager);
+  const year=r.year??single.year,week=r.week??single.week,opponent=r.opponent??single.opponent;
+  return {owner,...(type==='player'&&r.name?{name:r.name}:{}),...(year?{year}:{}),...(week?{week}:{}),...(opponent?{opponent:norm(opponent)}:{}),...(type==='manager'&&(r.player??r.playerName??(r.playerId?r.name:null))?{player:r.player??r.playerName??r.name}:{}),...(r.playerId?{playerId:String(r.playerId)}:{}),...(single.matchupId?{matchupId:single.matchupId}:{}),...(type==='player'&&single.manager?{manager:norm(single.manager)}:{}),value:r.value,rank:r.rank};
+ };
  const records=defs.map(d=>{
   const c=index.get(d.id);assert(c,d.id);
   const marks=c.rankings.map(r=>compact(r,d.ownerType)),holders=marks.filter(r=>r.rank===1),best=new Map();
   for(const r of marks){
-   if(r.name)names.set(r.owner,r.name);
+   if(d.ownerType==='player'&&r.name)names.set(r.owner,r.name);
    if(!best.has(r.owner))best.set(r.owner,[]);
    if(best.get(r.owner).length===0||best.get(r.owner)[0].rank===r.rank)best.get(r.owner).push(r);
   }
@@ -33,10 +40,10 @@ try{
   const o=ownership.find(x=>x.ownerType===p.ownerType&&x.owner===p.owner);
   p.owned=p.records.filter(r=>r.owned).length;
   assert.equal(p.owned,o?.owned??0,p.owner);
-  p.name=names.get(p.owner)??p.owner;p.records.sort((a,b)=>a.rank-b.rank||a.id.localeCompare(b.id));
+  p.name=p.ownerType==='manager'?p.owner:(names.get(p.owner)??p.owner);p.records.sort((a,b)=>a.rank-b.rank||a.id.localeCompare(b.id));
  }
  const latest=db.prepare("SELECT year,week FROM matchup WHERE stage='regular' ORDER BY year DESC,week DESC LIMIT 1").get();
- const result={schema:'fellas-unified-record-book-preview-v1',status:'research-only-not-published',latest,counts:taxonomy.counts,records,ownership:ownership.map(o=>({...o,name:names.get(o.owner)??o.owner})),profiles:[...profiles.values()]};
+ const result={schema:'fellas-unified-record-book-preview-v1',status:'research-only-not-published',latest,counts:taxonomy.counts,records,ownership:ownership.map(o=>({...o,name:o.ownerType==='manager'?o.owner:(names.get(o.owner)??o.owner)})),profiles:[...profiles.values()]};
  assert.equal(result.records.length,352);
  assert.equal(new Set(result.records.map(r=>r.id)).size,352);
  const target='data-integrity/unified-record-book-preview-v1.json';
