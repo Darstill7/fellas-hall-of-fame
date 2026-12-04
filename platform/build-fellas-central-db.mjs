@@ -81,9 +81,11 @@ const waiverProduction=buildRecoveredWaiverProduction(f.matchups,[...titleEviden
 recoveredCandidates.categories.push(...waiverProduction.categories);
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
 assert.equal(recoveredCandidates.categoryCount,257);
-const lineupSource=loadLineupEvidence();
+const lineupSource=loadLineupEvidence(p.identity);
 for(const [source,sha] of Object.entries(lineupSource.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const lineupRecords=buildRecoveredLineupRecords(f.matchups,lineupSource.rows);
+assert.equal(lineupRecords.coverage.accepted,820);
+assert(lineupRecords.coverage.excluded.every(x=>x.reason==='Outside canonical regular season'));
 recoveredCandidates.categories.push(...lineupRecords.categories);
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
 assert.equal(recoveredCandidates.categoryCount,273);
