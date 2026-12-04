@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 const norm=n=>n==='Tom'?'Thommy':n;
 export function buildRecoveredTransactionRecords(identity,transactions,coverage,playoffs){
  const finalWeeks=new Map(playoffs.filter(g=>g.round==='final').map(g=>[g.year,Math.max(g.week,...(g.weeksCovered??[]))]));
- const eligible=new Set(coverage.filter(c=>finalWeeks.has(c.year)&&c.kind==='archived_all_completed'&&Array.isArray(c.weeks)&&c.weeks.length>=finalWeeks.get(c.year)&&c.weeks.every((w,i)=>w.week===i+1&&w.success===true)).map(c=>c.year));
+ const eligible=new Set(coverage.filter(c=>finalWeeks.has(c.year)&&['archived_all_completed','cross_receipt_reviewed_observations'].includes(c.kind)&&Array.isArray(c.weeks)&&c.weeks.length>=finalWeeks.get(c.year)&&c.weeks.every((w,i)=>w.week===i+1&&w.success===true)).map(c=>c.year));
  const windows=new Map(coverage.filter(c=>eligible.has(c.year)).map(c=>[c.year,c.weeks.length]));
- const scope='Observed completed transaction inventories through at least the championship week: '+[...windows].sort((a,b)=>a[0]-b[0]).map(([y,w])=>y+' weeks 1–'+w).join('; ')+'. Unequal observation windows; excludes observation-only seasons; not all-time coverage.';
+ const scope='Observed completed transaction inventories through at least the championship week: '+[...windows].sort((a,b)=>a[0]-b[0]).map(([y,w])=>y+' weeks 1–'+w).join('; ')+'. Unequal observation windows; 2023–2025 cross-receipt reviewed observations, independent provider completeness unverified; excludes cash-only trades; not all-time coverage.';
  const owners=new Map(identity.map(r=>[r.year+':'+r.roster,norm(r.manager)]));
  const seasons=[],weeks=[],categories=[];
  const make=(manager,year,week)=>({manager,year,...(week?{week}:{}),events:0,adds:0,drops:0,freeAgents:0,trades:0,distinctPlayers:new Set(),activeWeeks:new Set(),partners:new Set(),evidence:[]});
@@ -16,7 +16,7 @@ export function buildRecoveredTransactionRecords(identity,transactions,coverage,
  }
  const seen=new Set();
  for(const t of [...transactions].sort((a,b)=>a.year-b.year||a.week-b.week||a.id.localeCompare(b.id))){
-  if(!eligible.has(t.year)||!['waiver','add','free_agent','trade'].includes(t.type))continue;
+  if(!eligible.has(t.year)||!['waiver','add','free_agent','drop','trade'].includes(t.type))continue;
   const k=t.year+':'+t.id;assert(!seen.has(k),k);seen.add(k);
   const teamIds=[...new Set(t.teamIds.map(String))],trade=t.type==='trade';
   if(!trade)assert.equal(teamIds.length,1,k);
@@ -26,7 +26,7 @@ export function buildRecoveredTransactionRecords(identity,transactions,coverage,
    for(const r of [s,w]){
     r.events++;r.activeWeeks.add(t.week);r.evidence.push({id:t.id,year:t.year,week:t.week,type:t.type});
     if(trade){r.trades++;for(const other of teamIds.filter(x=>x!==roster)){const name=owners.get(t.year+':'+other);assert(name,k);r.partners.add(name)}}
-    else{const adds=[...new Set(t.adds.map(String))],drops=[...new Set(t.drops.map(String))];r.adds+=adds.length;r.drops+=drops.length;if(t.type!=='waiver')r.freeAgents+=adds.length;for(const id of adds)r.distinctPlayers.add(id)}
+    else{const adds=[...new Set(t.adds.map(String))],drops=[...new Set(t.drops.map(String))];r.adds+=adds.length;r.drops+=drops.length;if(['add','free_agent'].includes(t.type))r.freeAgents+=adds.length;for(const id of adds)r.distinctPlayers.add(id)}
    }
   }
  }
