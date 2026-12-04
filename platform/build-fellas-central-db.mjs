@@ -14,6 +14,7 @@ import {buildRecoveredFrontOffice} from './recovered-front-office-records.mjs';
 import {reconcileChampionLineups,buildRecoveredChampionshipKeeper} from './recovered-championship-keeper.mjs';
 import {loadRecoveredTransactionWindows} from './recovered-transaction-windows.mjs';
 import {loadReviewedPlayoffAcquisitions} from './reviewed-playoff-acquisitions.mjs';
+import {buildReviewedTransactionAnalysis} from './reviewed-transaction-analysis.mjs';
 import {buildRecoveredTransactionRecords} from './recovered-transaction-records.mjs';
 import {buildRecoveredPlayerChampionship} from './recovered-player-championship.mjs';
 import {buildRecoveredWaiverProduction} from './recovered-waiver-production.mjs';
@@ -40,6 +41,8 @@ const recoveredTransactions=loadRecoveredTransactionWindows(p.identity,t.transac
 for(const [source,sha] of Object.entries(recoveredTransactions.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const reviewedPlayoff=loadReviewedPlayoffAcquisitions({identity:p.identity,receipts,recoveredTransactions});
 for(const [source,sha] of Object.entries(reviewedPlayoff.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
+const transactionAnalysis=buildReviewedTransactionAnalysis({identity:p.identity,transactions:t.transactions,coverage:t.coverage,recovered:recoveredTransactions,receipts,reviewedPlayoff});
+for(const [source,sha] of Object.entries(transactionAnalysis.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const recoveredResearch=loadRecoveredResearch(root);
 for(const [source,sha] of Object.entries(recoveredResearch.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const playoffPath='data/playoff_explorer_verified_2016_2025_v1.json';
@@ -74,10 +77,11 @@ assert.equal(championLineups.length,12);
 recoveredCandidates.categories.push(...buildRecoveredChampionshipKeeper(f.matchups,[...titleEvidence.values()],championLineups,p.starts,receipts.draft));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
 assert.equal(recoveredCandidates.categoryCount,228);
-recoveredCandidates.categories.push(...buildRecoveredTransactionRecords(p.identity,t.transactions,t.coverage,[...titleEvidence.values()]));
+recoveredCandidates.categories.push(...buildRecoveredTransactionRecords(p.identity,transactionAnalysis.transactions,transactionAnalysis.coverage,[...titleEvidence.values()]));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
 assert.equal(recoveredCandidates.categoryCount,252);
-const waiverProduction=buildRecoveredWaiverProduction(f.matchups,[...titleEvidence.values()],p.starts,p.identity,receipts.claims,t.transactions,t.coverage);
+const waiverProduction=buildRecoveredWaiverProduction(f.matchups,[...titleEvidence.values()],p.starts,p.identity,receipts.claims,transactionAnalysis.transactions,transactionAnalysis.coverage);
+assert.deepEqual(waiverProduction.coverage.eligibleYears,[2020,2021,2022,2023,2024,2025]);
 recoveredCandidates.categories.push(...waiverProduction.categories);
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
 assert.equal(recoveredCandidates.categoryCount,257);
@@ -87,6 +91,7 @@ const lineupRecords=buildRecoveredLineupRecords(f.matchups,lineupSource.rows);
 assert.equal(lineupRecords.coverage.accepted,820);
 assert(lineupRecords.coverage.excluded.every(x=>x.reason==='Outside canonical regular season'));
 recoveredCandidates.categories.push(...lineupRecords.categories);
+console.log(JSON.stringify({transactionAnalysis:transactionAnalysis.summaries,waiverCoverage:{...waiverProduction.coverage,excluded:waiverProduction.coverage.excluded.length},lineupCoverage:{accepted:lineupRecords.coverage.accepted,excluded:lineupRecords.coverage.excluded.length},recordLeaders:recoveredCandidates.categories.filter(c=>/^(transaction-|waiver-observed-|waiver-zero-dollar-|lineup-)/.test(c.id)).map(c=>({id:c.id,holders:c.holders.map(({manager,year,week,playerId,value})=>({manager,year,week,playerId,value}))}))}));
 recoveredCandidates.categoryCount=recoveredCandidates.categories.length;
 assert.equal(recoveredCandidates.categoryCount,273);
 const playerChampionship=buildRecoveredPlayerChampionship(championLineups,p.starts);
@@ -144,7 +149,7 @@ try{
  insert('INSERT INTO trade_acquisition VALUES (?,?,?,?,?)',f.trades.flatMap(r=>r.sides.flatMap(s=>s.incoming.map(a=>[r.year,r.id,s.rosterId,a.id,j(a)]))));
  insert('INSERT INTO trade_ownership VALUES (?,?,?,?,?)',t.ownership.map(r=>[r.year,r.tradeId,r.roster,r.playerId,j(r)]));
  insert('INSERT INTO roster_snapshot VALUES (?,?,?,?,?)',t.rosterSnapshot.map(r=>[r.year,r.observedOn,r.roster,r.playerId,j(r)]));
- for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,recoveredTransactionCandidate:recoveredTransactions.facts,recoveredTransactionObservation:recoveredTransactions.observations,recoveredTransactionCoverage:recoveredTransactions.coverage,championLineup:championLineups,recoveredPlayerRecord:playerChampionship.categories,recoveredPlayerCoverage:[playerChampionship.coverage],recoveredWaiverProductionCoverage:[waiverProduction.coverage],recoveredLineupObservation:lineupSource.rows,recoveredLineupCoverage:[lineupRecords.coverage],recoveredResearch:recoveredResearch.rows,recoveredRecordCandidate:recoveredCandidates.categories,recordExistingDefinitions:existingRecordDefinitions,recoveredRecordPublicationAudit:publicationAudit,recoveredRecordRegistry:reviewRecoveredRegistry(recoveredCandidates.categories),recoveredRecordOwnership:buildRecoveredOwnership(recoveredCandidates.categories),starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
+ for(const [domain,rows] of Object.entries({brackets:f.brackets,bracketScoreEvidence:f.bracketScoreEvidence,keeperSelections:f.keeperSelections,keeperRules:[f.keeperRules],espnDraftMetadata:[receipts.espnMetadata],espnDraftSeasonMetadata:[receipts.espnSeasonMetadata],corrections:f.corrections,tradeGradeSource:gradeSources.rows,reviewedTransactionAnalysis:transactionAnalysis.transactions,reviewedTransactionAnalysisCoverage:transactionAnalysis.coverage,reviewedTransactionAnalysisSummary:transactionAnalysis.summaries,recoveredTransactionCandidate:recoveredTransactions.facts,recoveredTransactionObservation:recoveredTransactions.observations,recoveredTransactionCoverage:recoveredTransactions.coverage,championLineup:championLineups,recoveredPlayerRecord:playerChampionship.categories,recoveredPlayerCoverage:[playerChampionship.coverage],recoveredWaiverProductionCoverage:[waiverProduction.coverage],recoveredLineupObservation:lineupSource.rows,recoveredLineupCoverage:[lineupRecords.coverage],recoveredResearch:recoveredResearch.rows,recoveredRecordCandidate:recoveredCandidates.categories,recordExistingDefinitions:existingRecordDefinitions,recoveredRecordPublicationAudit:publicationAudit,recoveredRecordRegistry:reviewRecoveredRegistry(recoveredCandidates.categories),recoveredRecordOwnership:buildRecoveredOwnership(recoveredCandidates.categories),starterCoverage:p.coverage,transactionCoverage:t.coverage,limitations:[...f.limitations,...p.limitations,...t.limitations]}))insert('INSERT INTO evidence VALUES (?,?,?)',rows.map((r,i)=>[domain,i,j(r)]));
  insert('INSERT INTO espn_draft_owner VALUES (?,?,?)',receipts.espnOwners.map(r=>[r.year,r.roster,r.manager]));
  insert('INSERT INTO draft_receipt VALUES (?,?,?,?,?,?,?,?,?,?,?)',receipts.draft.map(r=>[r.provider,r.year,r.receiptKey,r.roster,r.manager,r.playerId,r.overall,r.round,r.keeper===null?null:Number(r.keeper),Number(r.pickOrderVerified),j(r.payload)]));
  insert('INSERT INTO waiver_receipt VALUES (?,?,?,?,?,?,?)',receipts.claims.map(r=>[r.year,r.id,r.week,r.status,r.bid,j(r.managers),j(r.payload)]));
