@@ -1,0 +1,29 @@
+/* Research preview only; inherits Fellas visual foundation. */
+.ure-shell{max-width:1080px;margin:auto;padding:24px clamp(14px,4vw,36px) 60px;box-sizing:border-box}
+.ure-shell *{box-sizing:border-box}
+.ure-shell nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.ure-shell nav a{color:var(--fellas-gold);padding:8px 0}
+.ure-shell h1{font-size:clamp(32px,6vw,54px);margin:0 0 8px}
+.ure-shell h2{font-size:clamp(19px,3vw,25px);margin:0 0 12px}
+.ure-notice{border-left:3px solid var(--fellas-gold);padding:9px 12px;background:var(--fellas-card);color:var(--fellas-muted);font-size:13px}
+.ure-controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:20px 0}
+.ure-field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--fellas-muted);min-width:0}
+.ure-field input:not([type=checkbox]),.ure-field select,.ure-more,.ure-leaders button{border:1px solid var(--fellas-border);border-radius:9px;background:var(--fellas-card);color:var(--fellas-text);font:inherit;padding:10px 12px;min-width:0;width:100%}
+.ure-field:has(input[type=checkbox]){flex-direction:row;align-items:center;align-self:end;gap:10px;min-height:44px}
+.ure-field input[type=checkbox]{accent-color:var(--fellas-gold);width:18px;min-height:18px}
+.ure-ranking{border:1px solid var(--fellas-border);border-radius:14px;padding:16px;background:var(--fellas-card)}
+.ure-leaders{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.ure-leaders button{text-align:left;cursor:pointer;background:var(--fellas-bg)}
+.ure-summary{color:var(--fellas-muted);font-size:13px;margin:22px 0 10px}
+.ure-results{display:grid;gap:8px}
+.ure-record{border:1px solid var(--fellas-border);border-radius:10px;background:var(--fellas-card)}
+.ure-record summary{cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;align-items:center;list-style:none}
+.ure-record summary::-webkit-details-marker{display:none}
+.ure-record summary::after{content:'+';grid-column:2;grid-row:1 / span 3;color:var(--fellas-gold);font-size:22px}
+.ure-record[open] summary::after{content:'−'}
+.ure-record summary strong,.ure-family,.ure-mark{grid-column:1;overflow-wrap:anywhere}
+.ure-family{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--fellas-muted)}
+.ure-mark{font-size:14px;color:var(--fellas-gold);font-variant-numeric:tabular-nums}
+.ure-detail{padding:0 16px 16px;border-top:1px solid var(--fellas-border);font-size:14px;overflow-wrap:anywhere}
+.ure-detail ol{padding-left:22px}.ure-more{margin-top:14px;cursor:pointer}.ure-more[hidden]{display:none}
+@media(max-width:650px){.ure-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.ure-controls label:first-child{grid-column:1/-1}.ure-leaders{grid-template-columns:1fr}.ure-shell nav{gap:12px}.ure-record summary{padding:12px}.ure-detail{padding:0 12px 12px}}
