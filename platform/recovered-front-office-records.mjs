@@ -17,8 +17,11 @@ export function buildRecoveredFrontOffice(games,playoffs,starts,identity,claims,
   const k=[g.year,g.week,norm(manager)].join(':');assert(!scoreMap.has(k),k);scoreMap.set(k,{score:cents(score),id:g.id});
  }
  const pos=['QB','RB','WR','TE','DEF'];
+ // Preserve provider metadata; classify offensive fantasy starts of dual-position players.
+ const normalizeStarter=r=>r.playerId==='12530'&&r.year===2025&&r.position==='DB'?{...r,providerPosition:r.position,position:'WR',positionBasis:'Commissioner-confirmed WR/DB eligibility; offensive fantasy starting lineup'}:r;
  const accepted=[];
- for(const a of group(starts,r=>[r.year,r.week,r.roster].join(':')).values()){
+ for(const original of group(starts,r=>[r.year,r.week,r.roster].join(':')).values()){
+  const a=original.map(normalizeStarter);
   const {year,week,roster}=a[0],manager=owners.get(year+':'+roster);assert(manager,'Missing roster identity');
   const match=scoreMap.get([year,week,manager].join(':'));
   if(!match||a.length<1||a.length>9||new Set(a.map(r=>r.playerId)).size!==9||a.some(r=>!pos.includes(r.position)||!Number.isFinite(r.points))||a.reduce((n,r)=>n+cents(r.points),0)!==match.score)continue;
