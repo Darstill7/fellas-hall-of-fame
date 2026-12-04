@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {buildMatchupReview} from '../platform/matchup-record-review.mjs';
+import {readCertifiedMatchupPreview} from '../platform/certified-matchup-publication-preview.mjs';
 const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
 const norm=n=>n==='Tom'?'Thommy':n;
 const group=(rows,key)=>{const m=new Map();for(const r of rows){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return [...m.values()]};
@@ -116,5 +117,10 @@ try{
  const existing=db.prepare("SELECT payload FROM evidence WHERE domain='recordExistingDefinitions' ORDER BY ordinal").all().map(r=>JSON.parse(r.payload));
  const review=buildMatchupReview(checks.map(r=>candidates.get(r.id)),existing);
  assert.equal(review.distinctCandidates,70);assert(review.rows.every(r=>r.publication==='held'));
- console.log(JSON.stringify({status:'RESEARCH_ONLY',weeks:weeks.length,matchups:games.length,checks,review},null,2));
+ const preview=readCertifiedMatchupPreview(checks);
+ assert.equal(preview.categoryCount,70);
+ assert.equal(preview.excludedAliases.length,2);
+ assert(preview.ownership.every(r=>r.count===new Set(r.categoryIds).size));
+ assert.equal(preview.ownership.reduce((n,r)=>n+r.count,0),preview.categories.reduce((n,r)=>n+r.holders.length,0));
+ console.log(JSON.stringify({status:'RESEARCH_ONLY',weeks:weeks.length,matchups:games.length,checks,review,preview},null,2));
 }finally{db.close()}
