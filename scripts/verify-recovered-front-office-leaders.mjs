@@ -23,7 +23,7 @@ try{
  }
  const ix=new Map(rows.map(t=>[t.key,t]));assert.equal(ix.size,rows.length);assert.equal(rows.length,score.size,'Missing reconciled actual lineup');
  const candidates=new Map(db.prepare("SELECT payload FROM evidence WHERE domain='recoveredRecordCandidate'").all().map(x=>{const c=JSON.parse(x.payload);return[c.id,c]})),checks=[];
- const check=(id,a,low=false)=>{assert(a.length,id);const value=(low?Math.min:Math.max)(...a.map(x=>x.value)),holders=[...new Set(a.filter(x=>x.value===value).map(x=>x.manager))].sort(),c=candidates.get(id);assert(c,id);assert.equal(c.holders[0].value,value,id);assert.deepEqual([...new Set(c.holders.map(x=>norm(x.manager)))].sort(),holders,id);checks.push({id,value,holders})};
+ const check=(id,a,low=false)=>{assert(a.length,id);const value=(low?Math.min:Math.max)(...a.map(x=>x.value)),holders=[...new Set(a.filter(x=>x.value===value).map(x=>x.manager))].sort(),c=candidates.get(id);assert(c,id);if(c.holders[0].value!==value||JSON.stringify([...new Set(c.holders.map(x=>norm(x.manager)))].sort())!==JSON.stringify(holders))console.log(JSON.stringify({discrepancy:id,independent:a.filter(x=>x.value===value),candidate:c.holders}));assert.equal(c.holders[0].value,value,id);assert.deepEqual([...new Set(c.holders.map(x=>norm(x.manager)))].sort(),holders,id);checks.push({id,value,holders})};
  const sum=(t,p)=>t.p.filter(x=>x.pos===p).reduce((s,x)=>s+x.c,0);
  for(const p of positions){
   const pre=p.toLowerCase()+'-';
@@ -45,7 +45,7 @@ try{
   check(pre+'consecutive-weekly-titles-max',runs);
   check(pre+'largest-team-scoring-share-max',rows.filter(t=>t.score>0).map(t=>({manager:t.manager,value:Math.round(sum(t,p)/t.score*10000)/100})));
   const pairs=rows.map(t=>({...t,edge:sum(t,p)-sum(ix.get([t.year,t.week,t.opp].join(':')),p)}));
-  check(pre+'highest-position-score-in-loss-max',pairs.filter(t=>t.edge<0).map(t=>({manager:t.manager,value:sum(t,p)/100})));
+  check(pre+'highest-position-score-in-loss-max',pairs.filter(t=>t.edge<0).map(t=>({manager:t.manager,year:t.year,week:t.week,opponent:t.opp,opponentPoints:sum(ix.get([t.year,t.week,t.opp].join(':')),p)/100,value:sum(t,p)/100})));
   check(pre+'largest-head-to-head-position-edge-max',pairs.map(t=>({manager:t.manager,value:t.edge/100})));
  }
  assert.equal(checks.length,85);
