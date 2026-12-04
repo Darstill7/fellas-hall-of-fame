@@ -1,6 +1,7 @@
 // Independent rank-one audit against SQLite, never publishes records.
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
+import {buildMatchupReview} from '../platform/matchup-record-review.mjs';
 const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
 const norm=n=>n==='Tom'?'Thommy':n;
 const group=(rows,key)=>{const m=new Map();for(const r of rows){const k=key(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return [...m.values()]};
@@ -21,9 +22,8 @@ try{
  const completed=new Set(db.prepare('SELECT DISTINCT m.year FROM championship_matchup c JOIN matchup m ON m.id=c.matchup_id WHERE c.round=?').all('final').map(r=>r.year));
  for(const w of weeks){
   assert.equal(new Set(w.map(r=>r.manager)).size,w.length);
-  const expected=db.prepare('SELECT count(*) AS n FROM identity WHERE year=?').get(w[0].year).n;
-  // Historical ESPN identity coverage can differ from paired score coverage;
-  // fail visibly rather than accepting an incomplete week as a full league.
+  const expected=db.prepare('SELECT count(*) AS n FROM '+(w[0].year<2020?'espn_draft_owner':'identity')+' WHERE year=?').get(w[0].year).n;
+  // ESPN identities live in the separate original draft-owner table; Sleeper identities use roster IDs.
   assert.equal(w.length,expected,w[0].year+':'+w[0].week+' team coverage');
   const scores=w.map(r=>r.p).sort((a,b)=>b-a);
   for(const r of w){if(r.p===scores[0])events.high.push(r);if(r.p===scores.at(-1))events.low.push(r);if(scores[1]<scores[0]&&r.p===scores[1])events.second.push(r);if(r.p>=scores[2]&&r.p<r.a)events.topLoss.push(r);if(r.p<=scores.at(-3)&&r.p>r.a)events.bottomWin.push(r)}
@@ -113,5 +113,8 @@ try{
  event('playoff-elimination-biggest-margin',single,'loser',margin);
  event('playoff-elimination-top-seed-closest',single.filter(g=>g.ls===1),'loser',margin,true);
  assert.equal(checks.length,72);assert.equal(new Set(checks.map(r=>r.id)).size,72);
- console.log(JSON.stringify({status:'RESEARCH_ONLY',weeks:weeks.length,matchups:games.length,checks},null,2));
+ const existing=db.prepare("SELECT payload FROM evidence WHERE domain='recordExistingDefinitions' ORDER BY ordinal").all().map(r=>JSON.parse(r.payload));
+ const review=buildMatchupReview(checks.map(r=>candidates.get(r.id)),existing);
+ assert.equal(review.distinctCandidates,70);assert(review.rows.every(r=>r.publication==='held'));
+ console.log(JSON.stringify({status:'RESEARCH_ONLY',weeks:weeks.length,matchups:games.length,checks,review},null,2));
 }finally{db.close()}
