@@ -12,6 +12,7 @@ const server=http.createServer(async(req,res)=>{try{let p=decodeURIComponent(new
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+prefix+'analytics/records.html';
 const archive=JSON.parse(await fs.readFile('data/expanded_records_verified_v1.json','utf8'));
+const certified=JSON.parse(await fs.readFile('data/fellas-central-certified-matchup-records-v1.json','utf8'));
 const results=[],failures=[];
 try{
  for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){
@@ -61,6 +62,23 @@ try{
      assert(await host.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Discovery overflow');
      assert(await page.locator('#personal-record-entry').evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Ownership overflow');
      if(width===390||width===1280)await host.screenshot({path:out+'/'+engine+'-'+width+'-discovery.png'});
+     const recovered=page.locator('#certified-matchup-discovery'),recoveredCards=recovered.locator('[data-certified-record]');
+     await recoveredCards.first().waitFor({timeout:20000});
+     assert.equal(await recoveredCards.count(),9);
+     while(await recovered.getByRole('button',{name:/Show \d+ more records/}).isVisible())await recovered.getByRole('button',{name:/Show \d+ more records/}).click();
+     assert.equal(await recoveredCards.count(),certified.categoryCount);
+     assert.deepEqual((await recoveredCards.evaluateAll(es=>es.map(e=>e.dataset.certifiedRecord))).sort(),certified.categories.map(c=>c.id).sort());
+     const holder=certified.ownership.find(x=>x.count>0);
+     await recovered.locator('#certified-manager').selectOption(holder.manager);
+     assert.equal(await recoveredCards.count(),Math.min(9,holder.count));
+     await recovered.locator('#certified-manager').selectOption('');
+     await recovered.locator('#certified-search').fill('zzzznotarecord');
+     assert.equal(await recoveredCards.count(),0);
+     await recovered.locator('#certified-search').fill('');
+     await recoveredCards.first().locator('summary').click();
+     assert(await recoveredCards.first().locator('details').evaluate(e=>e.open));
+     assert(await recovered.evaluate(e=>e.scrollWidth<=e.clientWidth+2),'Certified discovery overflow');
+     if(width===390||width===1280)await recovered.screenshot({path:out+'/'+engine+'-'+width+'-certified.png'});
      results.push({...meta,mode:'normal'});
     }catch(e){failures.push({...meta,mode:'normal',error:String(e)})}
     try{
@@ -74,6 +92,11 @@ try{
      if(!await fold.evaluate(e=>e.open))await fold.locator('summary').click();
      await page.locator('#highest-scoring-matchups').waitFor({state:'visible'});
      assert(await fold.evaluate(e=>e.open));
+     await page.route('**/data/fellas-central-certified-matchup-records-v1.json',route=>route.fulfill({status:503,body:'Unavailable'}));
+     await page.reload({waitUntil:'domcontentloaded'});
+     await page.getByText('Certified records temporarily unavailable.',{exact:false}).waitFor({timeout:15000});
+     assert.equal(await page.locator('[data-certified-record]').count(),0);
+     assert(await page.locator('#personal-record-entry-link').isVisible());
      results.push({...meta,mode:'unavailable'});
     }catch(e){failures.push({...meta,mode:'unavailable',error:String(e)})}
     await ctx.close();
