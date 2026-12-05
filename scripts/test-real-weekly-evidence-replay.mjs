@@ -69,9 +69,10 @@ try{
  // domains and regenerates all central public projections from those inputs.
  for(const [p,d] of Object.entries(updates))fs.writeFileSync(path.join(tmp,p),JSON.stringify(d,null,2)+'\n');
  const outputs=fs.readdirSync('data').filter(p=>/^fellas-central-.*-v1\.json$/.test(p)).map(p=>'data/'+p).concat('assets/fellas-trade-museum-data.js');
- assert.equal(outputs.length,21);
+ assert.equal(outputs.length,22);
+ assert(outputs.includes('data/fellas-central-certified-matchup-records-v1.json'),'Certified records must participate in real weekly replay parity');
  assert(outputs.includes('data/fellas-central-trade-grades-v1.json'),'Trade grades must participate in real weekly replay parity');
  execFileSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},stdio:'inherit'});
  for(const p of outputs)assert(fs.readFileSync(path.join(tmp,p)).equals(fs.readFileSync(path.join(root,p))),'Week 11 replay projection mismatch '+p);
- console.log('PASS: real Week 11 supporting receipt replay, 21/21 published projections byte-identical');
+ console.log('PASS: real Week 11 supporting receipt replay, 22/22 published projections byte-identical');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
