@@ -31,6 +31,9 @@ jobs:
       - run: node scripts/verify-recovered-research.mjs
       - name: Independently verify 72 record leaders and semantic dispositions
         run: node scripts/verify-recovered-matchup-leaders.mjs > "$RUNNER_TEMP/matchup-record-review.json"
+      - name: Validate manager-only ranking artifact
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));assert.equal(r.managerRankings.length,70);for(const c of r.managerRankings){const p=r.preview.categories.find(x=>x.id===c.id);assert(p);assert(c.rankings.length);assert.equal(new Set(c.rankings.map(x=>x.manager)).size,c.rankings.length);assert.deepEqual(c.rankings.filter(x=>x.rank===1).map(x=>x.manager).sort(),p.holders);for(const x of c.rankings)assert.equal(x.gap,Math.round(Math.abs(p.value-x.value)*100)/100)};fs.writeFileSync(process.argv[2],JSON.stringify({schema:"fellas-certified-manager-rankings-preview-v1",categories:r.managerRankings})+"\n")' "$RUNNER_TEMP/matchup-record-review.json" "$RUNNER_TEMP/certified-manager-rankings.json"
       - name: Generate and verify deterministic central projection
         run: |
           node platform/export-fellas-certified-matchup-records.mjs --stdout > "$RUNNER_TEMP/certified-matchup-records.json"
@@ -44,6 +47,10 @@ jobs:
         with:
           name: certified-matchup-records
           path: ${{ runner.temp }}/certified-matchup-records.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: certified-manager-rankings
+          path: ${{ runner.temp }}/certified-manager-rankings.json
       - uses: actions/upload-artifact@v4
         with:
           name: matchup-record-review
