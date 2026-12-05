@@ -7,6 +7,8 @@ on:
       - 'platform/matchup-record-review.mjs'
       - 'platform/certified-matchup-publication-preview.mjs'
       - 'platform/export-fellas-certified-matchup-records.mjs'
+      - 'scripts/rebuild-central-weekly-projections.mjs'
+      - 'data/fellas-central-certified-matchup-records-v1.json'
       - 'scripts/verify-recovered-matchup-leaders.mjs'
       - 'platform/build-fellas-central-db.mjs'
       - '.github/workflows/recovered-matchup-record-review.yml'
@@ -30,6 +32,8 @@ jobs:
           node platform/export-fellas-certified-matchup-records.mjs --stdout > "$RUNNER_TEMP/certified-matchup-records.json"
           node platform/export-fellas-certified-matchup-records.mjs --stdout > "$RUNNER_TEMP/certified-matchup-records-repeat.json"
           cmp "$RUNNER_TEMP/certified-matchup-records.json" "$RUNNER_TEMP/certified-matchup-records-repeat.json"
+          if test -f data/fellas-central-certified-matchup-records-v1.json; then node platform/export-fellas-certified-matchup-records.mjs --check; fi
+          cat "$RUNNER_TEMP/certified-matchup-records.json"
       - run: git diff --exit-code -- data
       - uses: actions/upload-artifact@v4
         with:
