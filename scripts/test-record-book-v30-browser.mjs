@@ -65,7 +65,7 @@ try{
      const recovered=page.locator('#certified-matchup-discovery'),recoveredCards=recovered.locator('[data-certified-record]');
      await recoveredCards.first().waitFor({timeout:20000});
      assert.equal(await recoveredCards.count(),9);
-     while(await recovered.getByRole('button',{name:/Show \\d+ more records/}).isVisible())await recovered.getByRole('button',{name:/Show \\d+ more records/}).click();
+     while(await recovered.getByRole('button',{name:/Show \d+ more records/}).isVisible())await recovered.getByRole('button',{name:/Show \d+ more records/}).click();
      assert.equal(await recoveredCards.count(),certified.categoryCount);
      assert.deepEqual((await recoveredCards.evaluateAll(es=>es.map(e=>e.dataset.certifiedRecord))).sort(),certified.categories.map(c=>c.id).sort());
      const holder=certified.ownership.find(x=>x.count>0);
