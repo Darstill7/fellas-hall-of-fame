@@ -16,6 +16,28 @@ try{
   const expected=[...new Set(marks.filter(r=>r.value===best).map(r=>r.manager))].sort();
   const c=candidates.get(id);assert(c,id);assert.equal(c.holders[0].value,best,id+' mark');
   assert.deepEqual([...new Set(c.holders.map(r=>norm(r.manager)))].sort(),expected,id+' holders');
+  // Independent observations can contain streak prefixes; compare per-manager
+  // personal bests, not event multiplicity, until event-level audit is complete.
+  const personalBest=rs=>{
+   const byManager=new Map();
+   for(const r of rs){
+    const name=norm(r.manager),prior=byManager.get(name);
+    if(prior===undefined||(low?r.value<prior:r.value>prior))byManager.set(name,r.value);
+   }
+   return [...byManager].sort(([a],[b])=>a.localeCompare(b));
+  };
+  const observed=personalBest(marks.filter(r=>id!=='rivalry-consecutive-meeting-wins'||r.value>0));
+  const projected=personalBest(c.rankings);
+  assert.deepEqual(projected,observed,id+' independent personal bests');
+  const ordered=[...c.rankings].sort((a,b)=>(low?1:-1)*(a.value-b.value));
+  assert.equal(c.entries,c.rankings.length,id+' entry count');
+  let rank=0,prev;
+  for(const [i,r] of ordered.entries()){
+   assert(Number.isFinite(r.value),id+' nonfinite mark');
+   if(i===0||r.value!==prev)rank=i+1;
+   assert.equal(r.rank,rank,id+' competition rank');
+   prev=r.value;
+  }
   checks.push({id,value:best,holders:expected});
  }
  const weeks=group(rows,r=>r.year+':'+r.week);
