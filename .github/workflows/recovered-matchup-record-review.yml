@@ -39,8 +39,8 @@ jobs:
           node platform/export-fellas-certified-matchup-records.mjs --stdout > "$RUNNER_TEMP/certified-matchup-records.json"
           node platform/export-fellas-certified-matchup-records.mjs --stdout > "$RUNNER_TEMP/certified-matchup-records-repeat.json"
           cmp "$RUNNER_TEMP/certified-matchup-records.json" "$RUNNER_TEMP/certified-matchup-records-repeat.json"
-          if test -f data/fellas-central-certified-matchup-records-v1.json; then node platform/export-fellas-certified-matchup-records.mjs --check; fi
           cat "$RUNNER_TEMP/certified-matchup-records.json"
+          node platform/export-fellas-certified-matchup-records.mjs --check
       - run: node scripts/test-certified-matchup-discovery.mjs
       - run: git diff --exit-code -- data
       - uses: actions/upload-artifact@v4

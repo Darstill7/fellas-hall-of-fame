@@ -14,7 +14,16 @@ try{
  coverage={year:latest.year,throughWeek:latest.week,regularMatchups:report.matchups,completeScoringWeeks:report.weeks};
 }finally{db.close()}
 const {status,...rest}=preview;
-const output=JSON.stringify({...rest,schema:'fellas-central-certified-matchup-records-v1',status:'certified-projection-not-ui-integrated',coverage})+'\n';
+const rankingMap=new Map(report.managerRankings.map(c=>[c.id,c.rankings]));
+assert.equal(rankingMap.size,70);
+const categories=rest.categories.map(c=>{
+ const personalBests=rankingMap.get(c.id);
+ assert(personalBests?.length,c.id);
+ assert.equal(new Set(personalBests.map(r=>r.manager)).size,personalBests.length,c.id);
+ assert.deepEqual(personalBests.filter(r=>r.rank===1).map(r=>r.manager).sort(),c.holders,c.id);
+ return {...c,personalBests};
+});
+const output=JSON.stringify({...rest,categories,schema:'fellas-central-certified-matchup-records-v1',status:'certified-leaders-and-manager-bests',coverage})+'\n';
 const path='data/fellas-central-certified-matchup-records-v1.json';
 if(process.argv.includes('--check'))assert.equal(fs.readFileSync(path,'utf8'),output,'Certified record projection drift');
 else if(process.argv.includes('--stdout'))process.stdout.write(output);
