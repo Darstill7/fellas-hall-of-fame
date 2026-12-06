@@ -10,7 +10,7 @@ try{
  const games=db.prepare('SELECT * FROM regular_matchup ORDER BY year,week,id').all();
  const rows=games.flatMap(g=>[[g.home,g.away,g.home_score,g.away_score],[g.away,g.home,g.away_score,g.home_score]].map(([manager,opponent,p,a])=>({manager:norm(manager),opponent:norm(opponent),year:g.year,week:g.week,p:Math.round(p*100),a:Math.round(a*100)})));
  const candidates=new Map(db.prepare("SELECT payload FROM evidence WHERE domain='recoveredRecordCandidate'").all().map(r=>{const c=JSON.parse(r.payload);return [c.id,c]}));
- const checks=[];
+ const checks=[],managerRankings=new Map();
  function check(id,marks,low=false){
   assert(marks.length,id+' no observations');const best=(low?Math.min:Math.max)(...marks.map(r=>r.value));
   const expected=[...new Set(marks.filter(r=>r.value===best).map(r=>r.manager))].sort();
@@ -38,6 +38,16 @@ try{
    assert.equal(r.rank,rank,id+' competition rank');
    prev=r.value;
   }
+  const ranked=observed.map(([manager,value])=>({manager,value})).sort((a,b)=>(low?1:-1)*(a.value-b.value)||a.manager.localeCompare(b.manager));
+  let managerRank=0,priorValue;
+  for(const [i,r] of ranked.entries()){
+   if(i===0||r.value!==priorValue)managerRank=i+1;
+   r.rank=managerRank;
+   r.gap=Math.round(Math.abs(best-r.value)*100)/100;
+   priorValue=r.value;
+  }
+  assert.deepEqual(ranked.filter(r=>r.rank===1).map(r=>r.manager).sort(),expected,id+' manager rank-one parity');
+  managerRankings.set(id,ranked);
   checks.push({id,value:best,holders:expected});
  }
  const weeks=group(rows,r=>r.year+':'+r.week);
@@ -144,5 +154,5 @@ try{
  assert.equal(preview.excludedAliases.length,2);
  assert(preview.ownership.every(r=>r.count===new Set(r.categoryIds).size));
  assert.equal(preview.ownership.reduce((n,r)=>n+r.count,0),preview.categories.reduce((n,r)=>n+r.holders.length,0));
- console.log(JSON.stringify({status:'RESEARCH_ONLY',weeks:weeks.length,matchups:games.length,checks,review,preview},null,2));
+ console.log(JSON.stringify({status:'RESEARCH_ONLY',weeks:weeks.length,matchups:games.length,checks,review,preview,managerRankings:preview.categories.map(c=>({id:c.id,rankings:managerRankings.get(c.id)}))},null,2));
 }finally{db.close()}
