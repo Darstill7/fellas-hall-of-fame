@@ -139,3 +139,22 @@ assert.equal(entries,rows.reduce((n,c)=>n+c.personalBests.length,0));
 assert.deepEqual(certifiedPortfolio(data,'Tom'),certifiedPortfolio(data,'Thommy'));
 assert.equal(certifiedPortfolio(data,'Unknown manager').rows.length,0);
 console.log('PASS: all certified manager portfolios reconcile with central records and ownership');
+
+import {classifyOwnership,ownershipLeaderboard,ownershipClasses} from '../assets/record-ownership-classification.mjs';
+const classified=classifyOwnership(unified);
+assert.equal(Object.values(ownershipClasses).flat().length,154);
+for(const row of classified.rows)assert.equal(row.positive+row.infamous+row.neutral,row.total);
+for(const group of ['positive','infamous','neutral']){
+ assert.equal(classified.rows.reduce((n,r)=>n+r[group],0),classified.categories.filter(c=>c.classification===group).reduce((n,c)=>n+c.holders.length,0));
+}
+for(const mode of ['overall','positive','infamous','neutral','exclusive']){
+ const board=ownershipLeaderboard(classified,mode);
+ assert.equal(board.length,classified.rows.length);
+ for(const [i,row] of board.entries()){
+ assert.equal(row.rank,1+board.filter(r=>r.score>row.score).length);
+ if(i)assert(board[i-1].score>=row.score);
+ }
+ console.log('OWNERSHIP VIEW '+mode,JSON.stringify(board.map(({manager,rank,score})=>({manager,rank,score}))));
+}
+assert.throws(()=>classifyOwnership({...unified,categories:unified.categories.map((c,i)=>i?c:{...c,id:'unknown'})}),/Unclassified/);
+console.log('PASS: classification completeness, credit conservation and five leaderboard views');
