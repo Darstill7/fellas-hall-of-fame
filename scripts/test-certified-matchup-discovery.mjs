@@ -30,3 +30,18 @@ for(const c of rows){
  assert.deepEqual(c.personalBests.filter(r=>r.rank===1).map(r=>r.manager).sort(),[...c.holders].sort(),c.id);
 }
 console.log('PASS: personal-best ranking order, ties, identity uniqueness and record gap parity');
+
+import {buildCombinedOwnership} from '../assets/combined-record-ownership.mjs';
+const archive=JSON.parse(fs.readFileSync('data/expanded_records_verified_v1.json','utf8'));
+const combined=buildCombinedOwnership(archive,data,['No qualifying records']);
+assert.equal(combined.categoryCount,114);
+assert.equal(combined.rows.reduce((s,r)=>s+r.total,0),combined.categories.reduce((s,c)=>s+c.holders.length,0));
+for(const r of combined.rows){
+ assert.equal(r.total,r.archive+r.recovered);
+ assert.equal(r.total,r.sole+r.shared);
+ assert.equal(new Set(r.records.map(c=>c.id)).size,r.total);
+ assert.equal(r.recovered,data.ownership.find(o=>o.manager===r.manager)?.count??0);
+}
+assert.equal(combined.rows.find(r=>r.manager==='No qualifying records').total,0);
+assert.throws(()=>buildCombinedOwnership(archive,{...data,categories:data.categories.map((c,i)=>i?c:{...c,id:archive.categories[0].key})}),/Unreconciled/);
+console.log('PASS: scoped combined ownership and duplicate rejection');
