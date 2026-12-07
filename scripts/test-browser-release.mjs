@@ -2746,7 +2746,7 @@ try{
      if(tinyTargets.length)errors.push(width+' Manager Record Books links too small to tap: '+tinyTargets.join(', '));
     }
     const recordJump=page.locator('nav.record-jump-nav');
-    const targets=['#owned-records','#career-first','#notable-matchups','#expanded-manager-records','#postseason-manager-panel','#opponents','#seasons'];
+    const targets=['#owned-records','#career-first','#notable-matchups','#expanded-manager-records','#certified-manager-portfolio','#postseason-manager-panel','#opponents','#seasons'];
     // Personal record sections load from canonical JSON after the static nav
     // mounts. Let the target exist before judging a navigable anchor.
     await page.locator('#opponents').waitFor({state:'attached',timeout:7000}).catch(()=>{});
@@ -2756,7 +2756,7 @@ try{
     })));
     const jumpValid=await recordJump.count()===1&&jumpEntries.length===targets.length&&
       jumpEntries.every((link,i)=>link.href===targets[i]&&link.height>=44)&&
-      await page.locator('#opponents').count()===1&&await page.locator('#seasons').count()===1;
+      await page.locator('#opponents').count()===1&&await page.locator('#seasons').count()===1&&await page.locator('#certified-manager-portfolio').count()===1;
     if(!jumpValid)
      errors.push(width+' record-book section navigation or tap target invalid: '+JSON.stringify({
       links:jumpEntries,expected:targets,opponents:await page.locator('#opponents').count(),
