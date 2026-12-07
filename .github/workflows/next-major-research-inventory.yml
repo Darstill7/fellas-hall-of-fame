@@ -152,3 +152,39 @@ jobs:
           name: scoped-preview-${{ matrix.engine }}
           path: /tmp/fellas-scoped-preview/
           if-no-files-found: warn
+  install-draft-candidate:
+    # One-time, development-only handoff. Never writes main or a weekly release branch.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/development/fellas-next-major-release'
+    needs: [inventory, preview-browser]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: next-major-draft-install
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-record-review-inventory
+          path: /tmp/next-record-inventory
+      - name: Install verified generated asset on exact development head only
+        run: |
+          set -euo pipefail
+          branch=development/fellas-next-major-release
+          target=data/fellas-next-major-website-bundle-v1.json
+          if test -f "$target"; then
+            echo 'Initial bundle already installed; no automated overwrite.'
+            exit 0
+          fi
+          remote="$(git ls-remote origin "refs/heads/$branch" | cut -f1)"
+          test "$remote" = "$GITHUB_SHA"
+          cp /tmp/next-record-inventory/fellas-next-major-website-bundle-v1.json "$target"
+          git add -- "$target"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Install certified Phase 1 research bundle on draft release branch'
+          git push origin "HEAD:refs/heads/$branch"
+          echo 'Installed on draft branch only. Bot commits require a subsequent manual certification trigger.' >> "$GITHUB_STEP_SUMMARY"
