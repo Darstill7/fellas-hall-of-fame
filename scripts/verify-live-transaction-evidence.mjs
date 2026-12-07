@@ -1,5 +1,6 @@
 // Verify central evidence against source receipts and canonical tables, without writing anything.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {loadLiveTransactionEvidence} from '../platform/live-transaction-evidence.mjs';
 const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:true});
@@ -17,8 +18,11 @@ try {
  for(const [kind,table] of [['completed_transaction','transaction_fact'],['waiver_claim','waiver_receipt'],['acquisition','acquisition_receipt']]){
   for(const r of expected.facts.filter(x=>x.kind===kind))assert(!db.prepare('SELECT id FROM '+table+' WHERE year=? AND id=?').get(r.year,r.id),'Candidate leaked into canonical '+table);
  }
- assert.equal(expected.report.matchedTransactions+expected.report.newTransactions.length,25);
- assert.equal(expected.report.matchedWaivers+expected.report.newWaivers.length,11);
- assert.equal(expected.report.matchedAcquisitions+expected.report.newAcquisitions.length,23);
+ // Count coverage from the reviewed raw provider windows, not a frozen Week 12/13 total.
+ const raw=Object.keys(expected.sources).flatMap(path=>json(fs.readFileSync(path,'utf8')).rawTransactions);
+ assert.equal(new Set(raw.map(r=>String(r.transaction_id))).size,raw.length,'Duplicate raw transaction across reviewed windows');
+ assert.equal(expected.report.matchedTransactions+expected.report.newTransactions.length,raw.filter(r=>r.status==='complete').length);
+ assert.equal(expected.report.matchedWaivers+expected.report.newWaivers.length,raw.filter(r=>r.type==='waiver').length);
+ assert.equal(expected.report.matchedAcquisitions+expected.report.newAcquisitions.length,raw.filter(r=>r.status==='complete'&&['free_agent','waiver','add'].includes(r.type)&&Object.keys(r.adds??{}).length>0).length);
  console.log(JSON.stringify({status:'PASS',cutoff,windows:expected.observations.length,candidates:expected.facts.length,additionalSpend:expected.report.additionalCompletedSpend}));
 } finally {db.close()}

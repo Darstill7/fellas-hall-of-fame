@@ -3,17 +3,102 @@
   "league": "1340027406009761792",
   "year": 2026,
   "week": 13,
-  "observedAt": "2026-12-03T18:55:06.860Z",
+  "observedAt": "2026-12-06T19:46:01.595Z",
   "finalizedScoringThroughWeek": 12,
   "source": "Sleeper public API explicit transaction window",
-  "providerRowCount": 15,
+  "providerRowCount": 20,
   "pendingRowCount": 0,
   "transactionWindow": {
     "week": 13,
-    "count": 15,
+    "count": 20,
     "ok": true
   },
   "completedTransactions": [
+    {
+      "id": "1435084501326786560",
+      "type": "add",
+      "date": "2026-12-05",
+      "timestamp": 1796513316998,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "13346"
+      ],
+      "drops": [
+        "11603"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1435084163668529152",
+      "type": "add",
+      "date": "2026-12-05",
+      "timestamp": 1796513236495,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "11435"
+      ],
+      "drops": [
+        "13286"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434663425664909312",
+      "type": "add",
+      "date": "2026-12-04",
+      "timestamp": 1796412924737,
+      "week": 13,
+      "teamIds": [
+        "10"
+      ],
+      "adds": [
+        "6130"
+      ],
+      "drops": [
+        "11610"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434372279290068992",
+      "type": "add",
+      "date": "2026-12-04",
+      "timestamp": 1796343510033,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "11603"
+      ],
+      "drops": [
+        "3214"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434363076878024704",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796341316006,
+      "week": 13,
+      "teamIds": [
+        "3"
+      ],
+      "adds": [
+        "7553"
+      ],
+      "drops": [
+        "5022"
+      ],
+      "sides": null
+    },
     {
       "id": "1434287769261211648",
       "type": "add",
@@ -319,6 +404,86 @@
     "week": 13,
     "tx": [
       {
+        "id": "1435084501326786560",
+        "date": "2026-12-05",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "13346",
+            "name": "Denzel Boston",
+            "position": "WR"
+          }
+        ]
+      },
+      {
+        "id": "1435084163668529152",
+        "date": "2026-12-05",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "11435",
+            "name": "Emanuel Wilson",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1434663425664909312",
+        "date": "2026-12-04",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "10"
+        ],
+        "players": [
+          {
+            "id": "6130",
+            "name": "Devin Singletary",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1434372279290068992",
+        "date": "2026-12-04",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "11603",
+            "name": "AJ Barner",
+            "position": "TE"
+          }
+        ]
+      },
+      {
+        "id": "1434363076878024704",
+        "date": "2026-12-03",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "3"
+        ],
+        "players": [
+          {
+            "id": "7553",
+            "name": "Kyle Pitts Sr.",
+            "position": "TE"
+          }
+        ]
+      },
+      {
         "id": "1434287769261211648",
         "date": "2026-12-03",
         "week": 13,
@@ -529,6 +694,131 @@
     ]
   },
   "rawTransactions": [
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796513316998,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443958533935853568",
+      "transaction_id": "1435084501326786560",
+      "adds": {
+        "13346": 7
+      },
+      "drops": {
+        "11603": 7
+      },
+      "consenter_ids": [
+        7
+      ],
+      "roster_ids": [
+        7
+      ],
+      "status_updated": 1796513316998,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796513236495,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443958533935853568",
+      "transaction_id": "1435084163668529152",
+      "adds": {
+        "11435": 7
+      },
+      "drops": {
+        "13286": 7
+      },
+      "consenter_ids": [
+        7
+      ],
+      "roster_ids": [
+        7
+      ],
+      "status_updated": 1796513236495,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796412924737,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "440742568079126528",
+      "transaction_id": "1434663425664909312",
+      "adds": {
+        "6130": 10
+      },
+      "drops": {
+        "11610": 10
+      },
+      "consenter_ids": [
+        10
+      ],
+      "roster_ids": [
+        10
+      ],
+      "status_updated": 1796412924737,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796343510033,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443958533935853568",
+      "transaction_id": "1434372279290068992",
+      "adds": {
+        "11603": 7
+      },
+      "drops": {
+        "3214": 7
+      },
+      "consenter_ids": [
+        7
+      ],
+      "roster_ids": [
+        7
+      ],
+      "status_updated": 1796343510033,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796341316006,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "438498715502637056",
+      "transaction_id": "1434363076878024704",
+      "adds": {
+        "7553": 3
+      },
+      "drops": {
+        "5022": 3
+      },
+      "consenter_ids": [
+        3
+      ],
+      "roster_ids": [
+        3
+      ],
+      "status_updated": 1796341316006,
+      "waiver_budget": []
+    },
     {
       "status": "complete",
       "type": "free_agent",
