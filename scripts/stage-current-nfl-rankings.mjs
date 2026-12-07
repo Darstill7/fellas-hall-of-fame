@@ -15,7 +15,8 @@ const state=await get('https://api.sleeper.app/v1/state/nfl','state.raw.json');
 assert.equal(Number(state.raw.season),year);assert(Number(state.raw.week)>throughWeek,'Approved cutoff is not earlier than current NFL week');
 const totals=new Map(),sources=[],coverageErrors=[],defenseParity=[],zeroDefense=[];
  // Candidate default scoring formula; accept only if every explicit defense total agrees.
- const defenseScore=r=>(r.sack??0)+2*((r.int??0)+(r.fum_rec??0)+(r.def_st_fum_rec??0)+(r.safety??0)+(r.blk_kick??0))+6*((r.def_td??0)+(r.def_st_td??0)) + (r.pts_allow===0?10:r.pts_allow<=6?7:r.pts_allow<=13?4:r.pts_allow<=20?1:r.pts_allow<=27?0:r.pts_allow<=34?-1:-4);
+ const defenseWeights={sack:1,int:2,fum_rec:2,def_st_fum_rec:1,safe:2,blk_kick:2,def_td:6,def_st_td:6,ff:1,def_st_ff:1,pts_allow_0:10,pts_allow_1_6:7,pts_allow_7_13:4,pts_allow_14_20:1,pts_allow_28_34:-1,pts_allow_35p:-4};
+ const defenseScore=r=>Object.entries(defenseWeights).reduce((sum,[key,weight])=>sum+(r[key]??0)*weight,0);
  
 for(let week=1;week<=throughWeek;week++){
  const url='https://api.sleeper.app/v1/stats/nfl/regular/'+year+'/'+week;
