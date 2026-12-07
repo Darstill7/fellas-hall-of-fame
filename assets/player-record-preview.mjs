@@ -54,7 +54,7 @@ export function mountPlayerRecordPreview(host,data){
    const qualification=el('details');qualification.append(el('summary','Coverage and qualification'),el('p',c.scope),el('p',c.entries+' qualifying observations.'));
    const rankings=el('details');rankings.append(el('summary','Player rankings ('+c.rankings.length+')'));
    const list=el('ol',null,'rb30-ranking-list');
-   for(const r of c.rankings){const li=el('li'),detail=el('div');detail.append(el('strong',r.name),el('small',r.evidence.map(e=>e.year+' W'+e.week+' · '+e.manager).join(' / ')));li.append(el('span','#'+r.rank),detail,el('strong',fmt(r.value)));if(r.playerId===player.value)li.classList.add('rb30-ranking-selected');list.append(li)}
+   for(const r of c.rankings){const li=el('li'),detail=el('div');const link=el('a',r.name);link.href='player-directory-preview.html?player='+encodeURIComponent(r.playerId);detail.append(link,el('small',r.evidence.map(e=>e.year+' W'+e.week+' · '+e.manager).join(' / ')));li.append(el('span','#'+r.rank),detail,el('strong',fmt(r.value)));if(r.playerId===player.value)li.classList.add('rb30-ranking-selected');list.append(li)}
    rankings.append(list);card.append(el('h2',c.title,'scoped-record-title'),el('strong',fmt(c.value)+' '+c.unit),el('span',c.rankings.filter(r=>r.rank===1).map(r=>r.name).join(' · ')),qualification,rankings);results.append(card);
   }
   if(!rows.length)results.append(el('p','No matching player records.'));
