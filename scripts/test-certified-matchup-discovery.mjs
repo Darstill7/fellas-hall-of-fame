@@ -14,3 +14,19 @@ assert.equal(filterCertifiedRecords(rows,{query:'no such record zzz'}).length,0)
 assert.equal(filterCertifiedRecords(rows,{family:'no such family'}).length,0);
 assert.equal(filterCertifiedRecords(rows,{manager:'no such manager'}).length,0);
 console.log('PASS: certified record discovery filters and central ownership parity');
+
+for(const c of rows){
+ assert(c.personalBests.length,c.id);
+ assert.equal(new Set(c.personalBests.map(r=>r.manager)).size,c.personalBests.length,c.id);
+ let prior,rank=0;
+ for(const [i,r] of c.personalBests.entries()){
+  assert(Number.isFinite(r.value),c.id);
+  if(i)assert(c.direction==='low'?r.value>=prior:r.value<=prior,c.id+' order');
+  if(!i||r.value!==prior)rank=i+1;
+  assert.equal(r.rank,rank,c.id);
+  assert.equal(r.gap,Math.round(Math.abs(c.value-r.value)*100)/100,c.id);
+  prior=r.value;
+ }
+ assert.deepEqual(c.personalBests.filter(r=>r.rank===1).map(r=>r.manager).sort(),[...c.holders].sort(),c.id);
+}
+console.log('PASS: personal-best ranking order, ties, identity uniqueness and record gap parity');
