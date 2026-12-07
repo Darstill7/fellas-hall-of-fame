@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {buildUnifiedOwnershipPreview} from '../assets/combined-record-ownership.mjs';
 import {buildWeeklySpecialistCollections} from '../assets/weekly-specialist-records.mjs';
+import {buildNextRecordEligibility} from '../platform/next-record-publication-eligibility.mjs';
 import {reviewChampionshipKeeperDefinitions} from '../platform/championship-keeper-record-review.mjs';
 import {reviewFrontOfficeDefinitions} from '../platform/front-office-record-review.mjs';
 import {recordCategoryLabels} from '../assets/manager-record-ownership.mjs';
@@ -57,5 +58,6 @@ try{
  const frontOfficeReview=reviewFrontOfficeDefinitions(manager.slice(72,173));
  const championshipKeeperReview=reviewChampionshipKeeperDefinitions(manager.slice(173,228));
  const result={championshipKeeperReview,frontOfficeReview,schema:'fellas-next-record-review-inventory-v1',status:'research-only',publishedOwnershipCategories:published.size,coverage:certified.coverage,summary,rows};
+ result.eligibility=buildNextRecordEligibility(result);
  console.log(JSON.stringify(result,null,2));
 }finally{db.close()}
