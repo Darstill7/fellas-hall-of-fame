@@ -67,6 +67,7 @@ jobs:
       - name: Recalculate approved games, standings, playoff odds, luck and 2026 records
         env:
           FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+          FELLAS_APPROVE_NFL_WEEKLY_REFRESH: 'YES'
         run: |
           set -euo pipefail
           node scripts/apply-reviewed-sleeper-week.mjs "$CANDIDATE"
@@ -84,19 +85,6 @@ jobs:
           node scripts/audit-weekly-publication.mjs "--expected-week=$REVIEWED_WEEK"
           echo "Reviewed Week $REVIEWED_WEEK regenerated from staged commit $STAGING_COMMIT" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$CANDIDATE" # don't mix staging evidence into the publication PR
-      - name: Refresh installed NFL rankings at the approved completed-week cutoff
-        if: ${{ hashFiles('data-integrity/nfl-season-scoring/2026.json') != '' }}
-        env:
-          FELLAS_APPROVE_CURRENT_NFL_RANKINGS: 'YES'
-          FELLAS_APPROVE_RESEARCH_PUBLICATION: 'YES'
-        run: |
-          set -euo pipefail
-          node scripts/stage-current-nfl-rankings.mjs "$RUNNER_TEMP/approved-nfl-rankings"
-          node scripts/install-current-nfl-rankings.mjs "$RUNNER_TEMP/approved-nfl-rankings"
-          node platform/build-fellas-central-db.mjs
-          node scripts/install-next-major-publication.mjs
-          node scripts/install-next-major-publication.mjs --check
-          echo "NFL default half-PPR rankings refreshed through Week $REVIEWED_WEEK" >> "$GITHUB_STEP_SUMMARY"
       - name: Generate isolated next-major research preview (before initial publication)
         if: ${{ hashFiles('data/fellas-next-major-website-bundle-v1.json') == '' }}
         continue-on-error: true
