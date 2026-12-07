@@ -9,7 +9,7 @@ on:
       - 'scripts/normalize-nfl-season-scoring.mjs'
       - 'scripts/review-nfl-season-scoring.mjs'
 permissions:
-  contents: read
+  contents: write
 jobs:
   stage:
     runs-on: ubuntu-latest
@@ -22,6 +22,20 @@ jobs:
       - run: node scripts/stage-nfl-season-scoring.mjs "$RUNNER_TEMP/nfl-scoring"
       - run: node scripts/normalize-nfl-season-scoring.mjs "$RUNNER_TEMP/nfl-scoring"
       - run: node scripts/review-nfl-season-scoring.mjs "$RUNNER_TEMP/nfl-scoring"
+      - name: Install verified historical receipts on development branch
+        if: github.ref == 'refs/heads/development/fellas-next-major-release'
+        env:
+          FELLAS_APPROVE_NFL_PROVIDER_DEFAULT: 'YES'
+        run: |
+          node scripts/install-nfl-season-receipts.mjs "$RUNNER_TEMP/nfl-scoring"
+          node platform/build-fellas-central-db.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data-integrity/nfl-season-scoring/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Install verified 2019-2025 Sleeper default half-PPR scoring receipts'
+            git push origin HEAD:development/fellas-next-major-release
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
