@@ -1,3 +1,4 @@
+import {recordDisplayTitle,managerRecordContext} from './record-display-language.mjs';
 // Scoped Record Book preview; no official ownership mutation.
 export const familyLabel=c=>c.family==='transaction'?'Historical transactions':c.family==='waiver-production'?'Post-waiver production':c.family==='lineup'?'Lineup hindsight':c.id.startsWith('faab-')?'Waivers & FAAB':c.id.startsWith('keeper-')?'Keeper production':c.id.startsWith('draft-')?'Draft peer returns':c.family==='championship-keeper'?'Championship lineups':'Positional scoring';
 const norm=s=>String(s??'').trim().toLowerCase();
@@ -21,7 +22,7 @@ export function validateScopedPreview(data,certified,{historical=false}={}){
 }
 export function filterScopedRecords(categories,{query='',family='',manager='',mode='holders'}={}){
  const terms=norm(query).split(/\s+/).filter(Boolean);
- return categories.filter(c=>(!family||familyLabel(c)===family)&&(!manager||(mode==='portfolio'?c.personalBests.some(r=>r.manager===manager):c.holders.includes(manager)))&&terms.every(t=>norm([c.title,c.scope,c.id,familyLabel(c),...c.holders].join(' ')).includes(t)));
+ return categories.filter(c=>(!family||familyLabel(c)===family)&&(!manager||(mode==='portfolio'?c.personalBests.some(r=>r.manager===manager):c.holders.includes(manager)))&&terms.every(t=>norm([recordDisplayTitle(c),c.title,c.scope,c.id,familyLabel(c),...c.holders].join(' ')).includes(t)));
 }
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
@@ -56,9 +57,10 @@ export function mountScopedPreview(host,data){
    const list=el('ol',null,'rb30-ranking-list');
    for(const r of c.personalBests){const item=el('li'),copy=el('div');copy.append(el('strong',r.manager),el('small',r.rank===1?'Scoped record holder':fmt(Math.abs(c.value-r.value))+' '+c.unit+' from record'));item.append(el('span','#'+r.rank),copy,el('strong',fmt(r.value)));if(r.manager===manager.value)item.classList.add('rb30-ranking-selected');list.append(item)}
    ranking.append(list);
-   const title=el('h2',c.title);title.className='scoped-record-title';
+   const title=el('h2',recordDisplayTitle(c));title.className='scoped-record-title';
    const mark=el('div',null,'record-mark');mark.append(el('strong',fmt(c.value)),el('small',c.unit));
    const holder=el('div',null,'record-holder');holder.append(el('small',c.holders.length>1?'Shared record':'Record holder'),el('strong',c.holders.join(' · ')));
+   const context=managerRecordContext(c);if(context)holder.append(el('small',context,'record-context'));
    const head=el('div',null,'record-card-head');head.append(el('small',familyLabel(c),'record-kicker'),title);
    card.append(head,mark,holder,scope,ranking,recordLink(c.id));if(c.id===selected)ranking.open=true;
    if(manager.value&&mode.value==='portfolio'){const own=c.personalBests.find(r=>r.manager===manager.value);if(own)card.append(el('p',own.manager+': #'+own.rank+' · '+fmt(own.value)+' '+c.unit,'rb30-status'))}
