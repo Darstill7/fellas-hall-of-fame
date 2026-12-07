@@ -57,4 +57,5 @@ try{
  }
  assert.equal(checks.length,19);
  console.log('WEEKLY POSTSEASON AUDIT '+JSON.stringify({checked:checks.length,matched:checks.filter(c=>c.match).length,mismatches:checks.filter(c=>!c.match),checks}));
+ assert.deepEqual(checks.filter(c=>!c.match),[],'Independent ownership audit discrepancies must block publication');
 }finally{db.close()}
