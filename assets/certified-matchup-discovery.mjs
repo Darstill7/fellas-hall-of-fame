@@ -18,7 +18,7 @@ export async function mountCertifiedRecords(host){
   for(const name of [...new Set(data.categories.map(familyLabel))].sort())family.append(new Option(name,name));
   for(const name of [...new Set(data.categories.flatMap(c=>c.holders))].sort())manager.append(new Option(name,name));
   for(const [title,input] of [['Find a record',search],['Record family',family],['Held by',manager]]){const field=el('div');const label=el('label',title);label.htmlFor=input.id;field.append(label,input);controls.append(field)}
-  const coverage=el('p','Central matchup ledger · '+data.coverage.year+' through Week '+data.coverage.throughWeek+' · '+data.categoryCount+' additional definitions. Manager rankings use each qualifying manager's historical best; combined ownership is not included.','rb30-status');
+  const coverage=el('p','Central matchup ledger · '+data.coverage.year+' through Week '+data.coverage.throughWeek+' · '+data.categoryCount+' additional definitions. Manager rankings use each qualifying manager’s historical best; combined ownership is not included.','rb30-status');
   const results=el('div',null,'rb30-results');const more=el('button','Show more','rb30-more');more.type='button';let limit=9;
   function paint(){
    const rows=filterCertifiedRecords(data.categories,{query:search.value,family:family.value,manager:manager.value});
