@@ -1,5 +1,7 @@
 // Dynamic player profile model. All statistics remain scoped to observed evidence.
 import {buildPlayerMilestoneWatch} from './player-milestone-watch.mjs';
+import {recordDisplayTitle} from './record-display-language.mjs';
+import {fellasLeague,normalizeManager,managerSlug} from './league-config.mjs';
 import {playerRecordPortfolio} from './player-record-preview.mjs';
 export function buildPlayerProfile(career,records,rosters,playerId){
  const id=String(playerId),p=career.players.find(x=>x.playerId===id);
@@ -7,14 +9,22 @@ export function buildPlayerProfile(career,records,rosters,playerId){
  if(career.coverage.year!==records.coverage.ledgerYear||career.coverage.throughWeek!==records.coverage.ledgerWeek)throw Error('Player profile coverage mismatch');
  const achievements=playerRecordPortfolio(records,id);
  const milestones=buildPlayerMilestoneWatch(career,rosters).filter(x=>x.playerId===id);
- return {playerId:id,name:p.name,position:p.position,scope:career.scope,coverage:career.coverage,starts:p.starts,points:p.points,seasons:p.seasons,managerProduction:p.managerProduction,recent:p.recent,achievements,milestones};
+ const rosterValid=rosters?.season===career.coverage.year&&rosters.teams?.length===10&&rosters.teams.every(t=>t.startersWeek===career.coverage.throughWeek+1&&Array.isArray(t.starters)&&Array.isArray(t.bench));
+ const owners=rosterValid?rosters.teams.filter(t=>[...t.starters,...t.bench].some(x=>String(x.id)===id)):[];
+ const currentManager=owners.length===1?normalizeManager(owners[0].manager):null;
+ return {playerId:id,name:p.name,position:p.position,currentManager,rosterKnown:rosterValid&&owners.length<=1,scope:career.scope,coverage:career.coverage,starts:p.starts,points:p.points,seasons:p.seasons,managerProduction:p.managerProduction,recent:p.recent,achievements,milestones,recordCategories:records.categories};
 }
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 export function renderDynamicPlayerProfile(host,profile){
  host.replaceChildren();
  if(!profile){host.append(el('p','No qualifying observed regular-season starter history.'));return;}
- const hero=el('div',null,'player-profile-hero');hero.append(el('p','PLAYER PROFILE','player-kicker'),el('h2',profile.name+' · '+profile.position));const metrics=el('div',null,'player-metrics');for(const [value,label] of [[fmt(profile.points),'Starter points'],[fmt(profile.starts),'Starts'],[fmt(profile.points/profile.starts),'Points per start']]){const stat=el('div');stat.append(el('strong',value),el('small',label));metrics.append(stat)}hero.append(metrics);host.append(hero);
+ const hero=el('div',null,'player-profile-hero');hero.append(el('p','PLAYER PROFILE','player-kicker'),el('h2',profile.name+' · '+profile.position));const metrics=el('div',null,'player-metrics');for(const [value,label] of [[fmt(profile.points),'Starter points'],[fmt(profile.starts),'Starts'],[fmt(profile.points/profile.starts),'Points per start']]){const stat=el('div');stat.append(el('strong',value),el('small',label));metrics.append(stat)}if(profile.rosterKnown)hero.append(el('p',profile.currentManager?'Currently rostered by '+profile.currentManager:'Not on a current Fellas roster','player-roster-status'));
+ hero.append(metrics);host.append(hero);
+ const seasons=[...profile.seasons].sort((a,b)=>a.year-b.year);
+ if(seasons.length){const trend=el('section',null,'player-season-trend');trend.append(el('h3','Career scoring by season'),el('p','Observed regular-season starter points · partial seasons are not normalized.','player-context'));const bars=el('div',null,'player-season-bars');const scale=Math.max(1,...seasons.map(r=>Math.abs(r.points)));
+ for(const r of seasons){const row=el('div',null,'player-season-bar'),track=el('div',null,'player-season-track'),fill=el('span');fill.style.width=(Math.abs(r.points)/scale*100)+'%';if(r.points<0)fill.className='negative';track.setAttribute('aria-hidden','true');track.append(fill);row.append(el('span',String(r.year)),track,el('strong',fmt(r.points)));bars.append(row)}trend.append(bars);host.append(trend)}
+ if(profile.achievements?.records.some(r=>r.holder)){const a=el('section',null,'player-achievements');a.append(el('h3','Championship achievements'));for(const r of profile.achievements.records.filter(r=>r.holder)){const row=el('a',null,'player-achievement-row');row.href='player-record-preview.html?record='+encodeURIComponent(r.id);row.append(el('span',recordDisplayTitle(profile.recordCategories.find(c=>c.id===r.id)??r)),el('strong',fmt(r.value)+' '+r.unit));a.append(row)}host.append(a)}
  if(profile.milestones.length){
   const watch=el('section',null,'player-milestone-watch');watch.append(el('h3','Upcoming Milestone Watch'));
   for(const m of profile.milestones){
@@ -25,9 +35,9 @@ export function renderDynamicPlayerProfile(host,profile){
   }host.append(watch);
  }
  for(const [title,rows,key] of [['Season production',profile.seasons,'year'],['Production by manager',profile.managerProduction,'manager']]){
-  const section=el('section');section.append(el('h3',title));const table=el('table',null,'player-production-table'),head=el('thead'),tr=el('tr');for(const name of [key==='year'?'Season':'Manager','Points','Starts','Pts/start']){const th=el('th',name);th.scope='col';tr.append(th)}head.append(tr);table.append(head);const body=el('tbody');for(const r of rows){const row=el('tr');for(const value of [r[key],fmt(r.points),r.starts,fmt(r.points/r.starts)])row.append(el('td',String(value)));body.append(row)}table.append(body);section.append(table);host.append(section);
+  const section=el('section');section.append(el('h3',title));const table=el('table',null,'player-production-table'),head=el('thead'),tr=el('tr');for(const name of [key==='year'?'Season':'Manager','Points','Starts','Pts/start']){const th=el('th',name);th.scope='col';tr.append(th)}head.append(tr);table.append(head);const body=el('tbody');for(const r of rows){const row=el('tr');const first=el('td');const manager=normalizeManager(r[key]);if(key==='manager'&&fellasLeague.managers.includes(manager)){const link=el('a',manager);link.href='../managers/'+managerSlug(manager)+'/';first.append(link)}else first.textContent=String(r[key]);row.append(first);for(const value of [fmt(r.points),r.starts,fmt(r.points/r.starts)])row.append(el('td',String(value)));body.append(row)}table.append(body);section.append(table);host.append(section);
  }
- if(profile.achievements){const a=el('section');a.append(el('h3','Championship achievements'),el('p',profile.achievements.recordCount+' scoped player records held'));const list=el('ul');for(const r of profile.achievements.records.filter(r=>r.holder))list.append(el('li',r.title+' · '+fmt(r.value)+' '+r.unit));a.append(list);host.append(a)}
+ 
 }
 
 export function validatePlayerCareer(data,certified){
@@ -74,11 +84,11 @@ export function mountPlayerDirectory(host,career,records,rosters){
   const metric=p=>sort.value==='average'?p.points/p.starts:sort.value==='starts'?p.starts:p.points;
   const rows=career.players.filter(p=>(!position||p.position===position)&&terms.every(t=>(p.name+' '+p.position).toLowerCase().includes(t))).sort((a,b)=>sort.value==='name'?a.name.localeCompare(b.name):metric(b)-metric(a)||a.name.localeCompare(b.name));
   list.replaceChildren();status.textContent='Showing '+Math.min(limit,rows.length)+' of '+rows.length+' players';more.hidden=rows.length<=limit;
-  for(const [i,p] of rows.slice(0,limit).entries()){const b=el('button',null,'player-leader-row');b.type='button';b.dataset.playerId=p.playerId;const name=el('span',null,'player-leader-name');name.append(el('strong',p.name),el('small',fmt(p.starts)+' starts'));const value=el('span',null,'player-leader-value');value.append(el('strong',fmt(metric(p))),el('small',sort.value==='starts'?'starts':sort.value==='average'?'pts/start':'pts'));b.append(el('span',String(i+1).padStart(2,'0'),'player-leader-rank'),el('span',p.position,'player-position'),name,value,el('span','›','player-leader-chevron'));b.addEventListener('click',()=>open(p.playerId));list.append(b)}
+  for(const [i,p] of rows.slice(0,limit).entries()){const b=el('button',null,'player-leader-row');b.type='button';b.dataset.playerId=p.playerId;const name=el('span',null,'player-leader-name');name.append(el('strong',p.name),el('small',fmt(p.starts)+' starts'));const value=el('span',null,'player-leader-value');value.append(el('strong',fmt(metric(p))),el('small',sort.value==='starts'?'starts':sort.value==='average'?'pts/start':'pts'));b.append(el('span',sort.value==='name'?'':String(rows.findIndex(x=>metric(x)===metric(p))+1).padStart(2,'0'),'player-leader-rank'),el('span',p.position,'player-position'),name,value,el('span','›','player-leader-chevron'));b.addEventListener('click',()=>open(p.playerId));list.append(b)}
   if(!rows.length)list.append(el('p','No matching players. Change your search or position filter.'));
  }
  search.addEventListener('input',()=>{limit=20;paint();persist()});sort.addEventListener('change',()=>{limit=20;paint();persist()});more.addEventListener('click',()=>{limit+=20;paint()});back.addEventListener('click',()=>close());
- window.addEventListener('popstate',()=>{const p=state();search.value=p.get('q')??'';position=p.get('position')??'';sort.value=p.get('sort')??'points';const id=p.get('player');if(id)open(id,false);else close(false)});
+ window.addEventListener('popstate',()=>{const p=state();search.value=p.get('q')??'';position=p.get('position')??'';sort.value=p.get('sort')??'points';if(!sort.value)sort.value='points';if(!allPositions.includes(position))position='';const id=p.get('player');if(id)open(id,false);else close(false)});
  directory.append(toolbar,positions,status,list,more);host.append(directory,back,profile);back.hidden=true;profile.hidden=true;paint();
  const id=params.get('player');if(id)open(id,false);
 }
