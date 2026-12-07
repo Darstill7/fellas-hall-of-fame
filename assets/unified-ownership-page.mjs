@@ -1,13 +1,5 @@
-import {loadLeagueData} from './league-data.mjs';
-import {recordCategoryLabels} from './manager-record-ownership.mjs';
-import {buildWeeklySpecialistCollections} from './weekly-specialist-records.mjs';
-import {buildUnifiedOwnershipPreview} from './combined-record-ownership.mjs';
-import {classifyOwnership,ownershipLeaderboard} from './record-ownership-classification.mjs';
-let pending;
-export function loadUnifiedOwnership(){
- if(!pending)pending=Promise.all(['expandedRecords','certifiedMatchupRecords','legendaryRecords','postseasonRecords','matchups','scheduleLuck','championshipTradeAwards','tradeRevenge','careerRecords','seasonGuide','currentRosters'].map(key=>loadLeagueData(key))).then(([archive,certified,legendary,postseason,ledger,fortune,trade,revenge,career,guide,rosters])=>classifyOwnership(buildUnifiedOwnershipPreview({archive,certified,legendary,postseason,establishedLabels:recordCategoryLabels,weekly:buildWeeklySpecialistCollections(ledger),fortune,trade,revenge,names:career.managers.map(m=>m.manager),guide,currentMembers:rosters.teams.map(t=>t.manager)}))).catch(error=>{pending=undefined;throw error});
- return pending;
-}
+import {loadUnifiedOwnership} from './unified-ownership-source.mjs';
+import {ownershipLeaderboard} from './record-ownership-classification.mjs';
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const modes={overall:'Overall',positive:'Hall of Fame',infamous:'Hall of Shame',neutral:'Historical',exclusive:'Exclusive'};
 export async function mountUnifiedOwnership(root){
