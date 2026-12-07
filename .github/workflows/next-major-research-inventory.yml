@@ -22,6 +22,7 @@ on:
       - 'assets/league-data.mjs'
       - 'labs/scoped-record-preview.html'
       - 'labs/historical-research-preview.html'
+      - 'labs/record-book-release-preview.html'
       - 'scripts/test-scoped-record-preview-browser.mjs'
   workflow_dispatch:
 permissions:
