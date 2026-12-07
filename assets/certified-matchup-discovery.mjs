@@ -18,7 +18,7 @@ export async function mountCertifiedRecords(host){
   for(const name of [...new Set(data.categories.map(familyLabel))].sort())family.append(new Option(name,name));
   for(const name of [...new Set(data.categories.flatMap(c=>c.holders))].sort())manager.append(new Option(name,name));
   for(const [title,input] of [['Find a record',search],['Record family',family],['Held by',manager]]){const field=el('div');const label=el('label',title);label.htmlFor=input.id;field.append(label,input);controls.append(field)}
-  const coverage=el('p','Central matchup ledger · '+data.coverage.year+' through Week '+data.coverage.throughWeek+' · '+data.categoryCount+' additional definitions. First-place marks only; full rankings and combined ownership are not included.','rb30-status');
+  const coverage=el('p','Central matchup ledger · '+data.coverage.year+' through Week '+data.coverage.throughWeek+' · '+data.categoryCount+' additional definitions. Manager rankings use each qualifying manager’s historical best; combined ownership is not included.','rb30-status');
   const results=el('div',null,'rb30-results');const more=el('button','Show more','rb30-more');more.type='button';let limit=9;
   function paint(){
    const rows=filterCertifiedRecords(data.categories,{query:search.value,family:family.value,manager:manager.value});
@@ -27,7 +27,17 @@ export async function mountCertifiedRecords(host){
     const card=el('article',null,'rb30-result');card.dataset.certifiedRecord=c.id;
     const mark=Number(c.value).toLocaleString('en-US',{maximumFractionDigits:2})+' '+c.unit;
     const detail=el('details');detail.append(el('summary','Qualification'),el('p',c.scope,'rb30-status'));
-    card.append(el('small',familyLabel(c)),el('strong',c.title),el('strong',mark),el('span',c.holders.join(' · ')+(c.holders.length>1?' · Shared first place':'')),detail);results.append(card);
+    const ranking=el('details');ranking.append(el('summary','Manager rankings ('+c.personalBests.length+')'));
+    const list=el('ol',null,'rb30-ranking-list');
+    for(const r of c.personalBests){
+     const item=el('li'),copy=el('div');
+     copy.append(el('strong',r.manager),el('small',r.gap===0?'League record holder':r.gap.toLocaleString('en-US',{maximumFractionDigits:2})+' '+c.unit+' from record'));
+     item.append(el('span','#'+r.rank),copy,el('strong',r.value.toLocaleString('en-US',{maximumFractionDigits:2})));
+     if(r.manager===manager.value)item.classList.add('rb30-ranking-selected');
+     list.append(item);
+    }
+    ranking.append(list);
+    card.append(el('small',familyLabel(c)),el('strong',c.title),el('strong',mark),el('span',c.holders.join(' · ')+(c.holders.length>1?' · Shared first place':'')),detail,ranking);results.append(card);
    }
    if(!rows.length)results.append(el('p','No matching records. Try a different search or filter.'));
    more.hidden=rows.length<=limit;more.textContent='Show '+Math.min(9,Math.max(0,rows.length-limit))+' more records';
