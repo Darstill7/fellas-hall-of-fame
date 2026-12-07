@@ -6,6 +6,7 @@ on:
       - 'scripts/inventory-next-record-review.mjs'
       - 'scripts/audit-recovered-positional-records.mjs'
       - 'scripts/audit-recovered-faab-records.mjs'
+      - 'scripts/audit-recovered-championship-keeper.mjs'
       - '.github/workflows/next-major-research-inventory.yml'
       - 'platform/**'
       - 'assets/combined-record-ownership.mjs'
@@ -23,6 +24,7 @@ jobs:
       - run: node platform/build-fellas-central-db.mjs
       - run: node scripts/audit-recovered-positional-records.mjs
       - run: node scripts/audit-recovered-faab-records.mjs
+      - run: node scripts/audit-recovered-championship-keeper.mjs
       - name: Reconcile candidates against released ownership
         run: |
           node scripts/inventory-next-record-review.mjs > "$RUNNER_TEMP/next-record-inventory.json"
