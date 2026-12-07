@@ -2674,6 +2674,23 @@ try{
     if(!await page.locator('[data-canonical-manager-record]').count())errors.push(width+' '+route+' missing canonical career binding');
    }
    if(route==='analytics/record-holders.html'){
+    const ownership=page.locator('#unified-ownership-preview');
+    await ownership.locator('.ownership-row').first().waitFor({timeout:15000});
+    if(await ownership.locator('.ownership-row').count()!==6)errors.push(width+' ownership preview should show six managers');
+    for(const label of ['Hall of Fame','Hall of Shame','Historical','Exclusive','Overall']){
+     const button=ownership.getByRole('button',{name:label,exact:true});
+     await button.click();
+     if(await button.getAttribute('aria-pressed')!=='true')errors.push(width+' ownership selection '+label);
+     const scores=await ownership.locator('.ownership-score').allTextContents();
+     if(scores.some((v,i)=>i&&Number(v)>Number(scores[i-1])))errors.push(width+' ownership ranking order '+label);
+    }
+    await ownership.locator('.ownership-row summary').first().click();
+    if(!await ownership.locator('.ownership-row[open] .ownership-records li').count())errors.push(width+' ownership details missing');
+    await ownership.locator('.ownership-more').click();
+    if(await ownership.locator('.ownership-row').count()<10)errors.push(width+' full ownership leaderboard missing managers');
+    await ownership.locator('.ownership-more').click();
+    if(await ownership.locator('.ownership-row').count()!==6)errors.push(width+' ownership collapse failed');
+
     await page.locator('#record-leaders .leader-card').first().waitFor({timeout:10000});
     const cards=await page.locator('#record-leaders .leader-card').count();
     const remaining=await page.locator('#record-other .leader-card').count();
