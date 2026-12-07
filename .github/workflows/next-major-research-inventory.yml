@@ -12,6 +12,10 @@ on:
       - '.github/workflows/next-major-research-inventory.yml'
       - 'platform/**'
       - 'assets/combined-record-ownership.mjs'
+      - 'assets/scoped-record-preview.mjs'
+      - 'assets/league-data.mjs'
+      - 'labs/scoped-record-preview.html'
+      - 'scripts/test-scoped-record-preview-browser.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,3 +50,28 @@ jobs:
           path: |
             ${{ runner.temp }}/next-record-inventory.json
             ${{ runner.temp }}/scoped-record-preview.json
+  preview-browser:
+    needs: inventory
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-record-review-inventory
+          path: /tmp/next-record-inventory
+      - run: cp /tmp/next-record-inventory/scoped-record-preview.json data/fellas-central-scoped-record-preview-v1.json
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: node scripts/test-scoped-record-preview-browser.mjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-preview-${{ matrix.engine }}
+          path: /tmp/fellas-scoped-preview/
+          if-no-files-found: warn
