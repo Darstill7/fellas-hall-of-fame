@@ -110,5 +110,27 @@ try{
  const playerLink=card.locator('a[href*="player-directory-preview"]').first();const dest=await playerLink.getAttribute('href');assert(dest);await playerLink.click();
  assert.equal(new URL(linked.url()).searchParams.get('player'),new URL(dest,base+'labs/').searchParams.get('player'));
  await linked.locator('#dynamic-player-profile h2').waitFor();await linked.close();
+ for(const width of [390,1280]){
+  const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'labs/record-book-release-preview.html');
+  await page.locator('.collection').first().waitFor();assert.equal(await page.locator('.collection').count(),4);
+  assert((await page.locator('#release-summary').textContent()).includes('204 additional research categories'));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Release hub horizontal overflow');
+  await page.screenshot({path:'/tmp/fellas-scoped-preview/release-hub-'+engine+'-'+width+'.png',fullPage:true});
+  await page.getByRole('link',{name:/Historical research/}).click();
+  const cards=page.locator('[data-scoped-record]');await cards.first().waitFor();
+  assert.equal(await cards.count(),12);assert.equal(await page.locator('#scoped-preview [aria-live]').textContent(),'Showing 12 of 45 matching records');
+  assert.equal(await page.locator('.scoped-ownership-table').count(),0);
+  await page.locator('#scoped-family').selectOption('Historical transactions');
+  assert.equal(await page.locator('#scoped-preview [aria-live]').textContent(),'Showing 12 of 24 matching records');
+  await page.locator('#scoped-family').selectOption('Post-waiver production');assert.equal(await cards.count(),5);
+  await page.locator('#scoped-family').selectOption('Lineup hindsight');assert.equal(await page.locator('#scoped-preview [aria-live]').textContent(),'Showing 12 of 16 matching records');
+  await page.locator('#scoped-search').fill('zz-no-record-zz');assert.equal(await cards.count(),0);
+  await page.locator('#scoped-search').fill('');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Historical research horizontal overflow');
+  await page.screenshot({path:'/tmp/fellas-scoped-preview/historical-'+engine+'-'+width+'.png',fullPage:true});
+  await page.getByRole('link',{name:'Explore all research collections'}).click();
+  await page.locator('.collection').first().waitFor();assert.deepEqual(errors,[]);await page.close();
+ }
  console.log('PASS scoped record preview '+engine+' desktop/mobile, search, filters, rankings, portfolio, pagination, stale-data withholding');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
