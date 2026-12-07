@@ -19,6 +19,8 @@ for(let week=1;week<=throughWeek;week++){
  const {raw,sha256}=await get(url,'week-'+week+'.raw.json');
  assert(raw&&typeof raw==='object'&&!Array.isArray(raw));
  let defenses=0,eligible=0;
+ const defenseRows=Object.entries(raw).filter(([id])=>identity.raw[id]?.position==='DEF');
+ console.log('WEEK DEFENSE AUDIT '+JSON.stringify({week,rows:defenseRows.map(([id,r])=>({id,gp:r?.gp??null,half:r?.pts_half_ppr??null,standard:r?.pts_std??null,ppr:r?.pts_ppr??null,fields:Object.keys(r??{}).length})),missing:Object.keys(identity.raw).filter(id=>identity.raw[id]?.position==='DEF'&&!Object.hasOwn(raw,id))}));
  for(const [id,r] of Object.entries(raw)){
   if(id.startsWith('TEAM_')||!Number.isFinite(r?.pts_half_ppr))continue;
   const pos=identity.raw[id]?.position;assert(pos,'Unknown scoring identity '+id);
