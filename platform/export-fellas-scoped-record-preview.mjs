@@ -1,5 +1,6 @@
 // Deterministic scoped preview; no official ownership credits or production writes.
 import fs from 'node:fs';
+import {buildScopedOwnership} from '../assets/scoped-record-ownership.mjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {DatabaseSync} from 'node:sqlite';
@@ -29,5 +30,6 @@ try{
  const latest=db.prepare('SELECT year,week FROM regular_matchup ORDER BY year DESC,week DESC LIMIT 1').get();
  assert.equal(latest.year,inventory.coverage.year);assert.equal(latest.week,inventory.coverage.throughWeek);
  const output={schema:'fellas-central-scoped-record-preview-v1',status:'development-preview-not-published',coverage:inventory.coverage,categoryCount:categories.length,officialOwnershipCredits:0,categories};
+ output.ownership=buildScopedOwnership(output,inventory.officialOwnership);
  process.stdout.write(JSON.stringify(output,null,2)+'\n');
 }finally{db.close()}
