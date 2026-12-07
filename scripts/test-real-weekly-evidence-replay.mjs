@@ -74,5 +74,13 @@ try{
  assert(outputs.includes('data/fellas-central-trade-grades-v1.json'),'Trade grades must participate in real weekly replay parity');
  execFileSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},stdio:'inherit'});
  for(const p of outputs)assert(fs.readFileSync(path.join(tmp,p)).equals(fs.readFileSync(path.join(root,p))),'Week 11 replay projection mismatch '+p);
+ if(process.env.FELLAS_TEST_NEXT_MAJOR_PREVIEW==='YES'){
+  const reference=path.join(tmp,'next-major-reference'),replayed=path.join(tmp,'next-major-replayed');
+  execFileSync(process.execPath,['platform/build-fellas-central-db.mjs'],{cwd:root,stdio:'inherit'});
+  execFileSync(process.execPath,['platform/build-next-major-preview.mjs',reference],{cwd:root,stdio:'inherit'});
+  execFileSync(process.execPath,['platform/build-next-major-preview.mjs',replayed],{cwd:tmp,stdio:'inherit'});
+  for(const file of fs.readdirSync(reference))assert(fs.readFileSync(path.join(reference,file)).equals(fs.readFileSync(path.join(replayed,file))),'Research replay mismatch '+file);
+  console.log('PASS: real Week 11 receipt replay preserves all four next-major projections and manifest');
+ }
  console.log('PASS: real Week 11 supporting receipt replay, 22/22 published projections byte-identical');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
