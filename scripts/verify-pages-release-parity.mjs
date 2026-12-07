@@ -24,7 +24,7 @@ export const checkedPaths=[
 ];
 export const researchReleasePaths=[
  'data/fellas-next-major-website-bundle-v1.json',
- 'assets/next-major-release-bundle.mjs','assets/dynamic-player-profile.mjs','assets/player-record-preview.mjs','assets/player-milestone-watch.mjs','assets/scoped-record-preview.mjs',
+ 'assets/next-major-release-bundle.mjs','assets/nfl-ranking-context.mjs','assets/record-display-language.mjs','assets/record-discovery.css','analytics/draft-intelligence.html','analytics/trade-museum.html','assets/dynamic-player-profile.mjs','assets/player-record-preview.mjs','assets/player-milestone-watch.mjs','assets/scoped-record-preview.mjs',
  'labs/record-book-release-preview.html','labs/scoped-record-preview.html','labs/player-record-preview.html','labs/player-directory-preview.html','labs/historical-research-preview.html'
 ];
 export async function releasePaths(root){
