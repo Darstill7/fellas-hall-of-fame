@@ -21,6 +21,7 @@ const sources=Object.freeze({
  expandedRecords:'expanded_records_verified_v1.json',
  certifiedMatchupRecords:'fellas-central-certified-matchup-records-v1.json',
  scopedRecordPreview:'fellas-central-scoped-record-preview-v1.json',
+ playerRecordPreview:'fellas-central-player-record-preview-v1.json',
  espnBrackets:'verified_espn_playoff_brackets_2016_2019.json',
  sleeperBrackets:'verified_sleeper_playoff_brackets_2020_2025.json',
  sleeperPlacements:'fellas_final_placements_2020_2025.json',
@@ -163,7 +164,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','playerRecordPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
@@ -175,6 +176,7 @@ export function loadLeagueData(key){
   return r.json();
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
+  if(key==='playerRecordPreview')return Promise.all([loadLeagueData('certifiedMatchupRecords'),import('./player-record-preview.mjs')]).then(([certified,m])=>m.validatePlayerRecordPreview(data,certified));
   if(key==='scopedRecordPreview')return Promise.all([loadLeagueData('certifiedMatchupRecords'),import('./scoped-record-preview.mjs')]).then(([certified,m])=>m.validateScopedPreview(data,certified));
   if(key==='certifiedMatchupRecords'){
    if(data.schema!=='fellas-central-certified-matchup-records-v1'||data.categoryCount!==70||data.categories?.length!==70||new Set(data.categories.map(c=>c.id)).size!==70||!Number.isInteger(data.coverage?.throughWeek)||!Number.isInteger(data.coverage?.year))throw Error('Invalid certified matchup record projection');
