@@ -97,3 +97,9 @@ body.research-collection main{max-width:1240px}
 .research-collection .rb30-result .rb30-ranking-list li small{line-height:1.4}
 .research-collection .rb30-results[data-layout=compact] .record-context{font-size:11px}
 @media(max-width:600px){.research-collection .rb30-result{gap:8px}.research-collection .record-holder{padding-top:8px}.research-collection .rb30-result summary{padding-block:10px}.research-collection .rb30-results[data-layout=compact] .record-holder{padding:0}}
+
+/* Reserve a separate sticky strip for the return action. Keep the app dock clear. */
+.record-recovery-strip{position:sticky;top:0;z-index:100;display:flex;justify-content:flex-end;align-items:center;height:56px;margin-bottom:-56px;padding:4px 16px;pointer-events:none;box-sizing:border-box}
+.record-recovery-strip.is-visible{background:#10202d;margin-bottom:0;box-shadow:0 2px 8px #0004}
+.record-recovery-strip a.record-recovery{position:static;inset:auto!important;margin:0;min-height:44px;box-sizing:border-box;transform:none;transition:none}
+.record-recovery-strip a.record-recovery.is-visible{pointer-events:auto}
