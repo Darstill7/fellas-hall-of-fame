@@ -45,3 +45,14 @@ for(const r of combined.rows){
 assert.equal(combined.rows.find(r=>r.manager==='No qualifying records').total,0);
 assert.throws(()=>buildCombinedOwnership(archive,{...data,categories:data.categories.map((c,i)=>i?c:{...c,id:archive.categories[0].key})}),/Unreconciled/);
 console.log('PASS: scoped combined ownership and duplicate rejection');
+
+import {reviewLegendaryOwnership} from '../assets/combined-record-ownership.mjs';
+const legendary=JSON.parse(fs.readFileSync('data/legendary_records_2016_2025_v1.json','utf8'));
+const legendaryReview=reviewLegendaryOwnership(legendary,combined);
+assert.equal(legendaryReview.length,19);
+assert.equal(legendaryReview.filter(r=>r.disposition==='distinct').length,16);
+assert.equal(legendaryReview.filter(r=>r.disposition.startsWith('alias:')).length,1);
+assert.equal(legendaryReview.filter(r=>r.disposition.endsWith('-review')).length,2);
+assert.equal(legendaryReview.find(r=>r.id==='highest-score-in-loss').canonicalId,'highest-score-loss');
+for(const alias of data.excludedAliases)assert(legendaryReview.some(r=>r.id===alias.canonicalId&&r.disposition==='distinct'),alias.id);
+console.log('PASS: Legendary semantic inventory and recovered alias targets');
