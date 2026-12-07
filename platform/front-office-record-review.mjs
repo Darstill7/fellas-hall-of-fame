@@ -19,7 +19,7 @@ for(const p of positions){
  for(const kind of ['observed-career-total','weekly-scoring-titles','consecutive-weekly-titles','season-weekly-titles','largest-team-scoring-share','largest-head-to-head-position-edge']){
   add(p+'-'+kind+'-max','independent-audit-required','Distinct positional statistic; verify population, exact values, ties and source coverage before publication.');
  }
- add(p+'-highest-position-score-in-loss-max','definition-correction-required','Current calculation tests positional head-to-head loss, not team matchup loss. Rename explicitly or reconstruct using actual team result before certification.');
+ add(p+'-highest-position-score-in-loss-max','independent-audit-required','Positional head-to-head loss only, not team matchup loss; wording corrected, original metric retained.');
 }
 for(const metric of ['completedClaims','paidWins','zeroDollarWins','failedClaims','completedBidSpend']){
  for(const suffix of ['max','min'])add('faab-season-'+metric+'-'+suffix,'independent-audit-required','Completed seasons with verified waiver windows; descriptive volume or expenditure, not skill. Check zero-activity eligibility and cross-registry semantic overlaps.');
@@ -41,7 +41,7 @@ export function reviewFrontOfficeDefinitions(categories){
   return {...d,title:c.title,scope:c.scope,unit:c.unit,direction:c.direction,entries:c.entries,publication:'held'};
  });
  assert.equal(rows.filter(r=>r.action==='alias-no-extra-credit').length,4);
- assert.equal(rows.filter(r=>r.action==='definition-correction-required').length,5);
- assert.equal(rows.filter(r=>r.action==='independent-audit-required').length,92);
+ assert(rows.filter(r=>r.id.includes('highest-position-score-in-loss')).every(r=>r.title.includes('losing the positional battle')&&r.scope.includes('regardless of overall matchup result')));
+ assert.equal(rows.filter(r=>r.action==='independent-audit-required').length,97);
  return rows;
 }
