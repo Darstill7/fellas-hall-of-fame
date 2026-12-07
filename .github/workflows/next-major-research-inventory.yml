@@ -14,6 +14,7 @@ on:
       - 'assets/combined-record-ownership.mjs'
       - 'assets/scoped-record-preview.mjs'
       - 'assets/player-record-preview.mjs'
+      - 'assets/player-milestone-watch.mjs'
       - 'labs/player-record-preview.html'
       - 'assets/league-data.mjs'
       - 'labs/scoped-record-preview.html'
@@ -48,6 +49,9 @@ jobs:
           node platform/export-fellas-player-record-preview.mjs > "$RUNNER_TEMP/player-record-preview.json"
           node platform/export-fellas-player-record-preview.mjs > "$RUNNER_TEMP/player-record-repeat.json"
           cmp "$RUNNER_TEMP/player-record-preview.json" "$RUNNER_TEMP/player-record-repeat.json"
+          node platform/export-fellas-player-career-preview.mjs > "$RUNNER_TEMP/player-career-preview.json"
+          node platform/export-fellas-player-career-preview.mjs > "$RUNNER_TEMP/player-career-repeat.json"
+          cmp "$RUNNER_TEMP/player-career-preview.json" "$RUNNER_TEMP/player-career-repeat.json"
           git diff --exit-code -- data
       - uses: actions/upload-artifact@v4
         with:
@@ -56,6 +60,7 @@ jobs:
             ${{ runner.temp }}/next-record-inventory.json
             ${{ runner.temp }}/scoped-record-preview.json
             ${{ runner.temp }}/player-record-preview.json
+            ${{ runner.temp }}/player-career-preview.json
   preview-browser:
     needs: inventory
     runs-on: ubuntu-24.04
