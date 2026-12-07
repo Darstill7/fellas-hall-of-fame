@@ -43,6 +43,9 @@ jobs:
           node platform/export-fellas-scoped-record-preview.mjs > "$RUNNER_TEMP/scoped-record-preview.json"
           node platform/export-fellas-scoped-record-preview.mjs > "$RUNNER_TEMP/scoped-record-repeat.json"
           cmp "$RUNNER_TEMP/scoped-record-preview.json" "$RUNNER_TEMP/scoped-record-repeat.json"
+          node platform/export-fellas-player-record-preview.mjs > "$RUNNER_TEMP/player-record-preview.json"
+          node platform/export-fellas-player-record-preview.mjs > "$RUNNER_TEMP/player-record-repeat.json"
+          cmp "$RUNNER_TEMP/player-record-preview.json" "$RUNNER_TEMP/player-record-repeat.json"
           git diff --exit-code -- data
       - uses: actions/upload-artifact@v4
         with:
@@ -50,6 +53,7 @@ jobs:
           path: |
             ${{ runner.temp }}/next-record-inventory.json
             ${{ runner.temp }}/scoped-record-preview.json
+            ${{ runner.temp }}/player-record-preview.json
   preview-browser:
     needs: inventory
     runs-on: ubuntu-24.04
