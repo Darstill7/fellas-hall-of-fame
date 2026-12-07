@@ -61,4 +61,4 @@ Promise.all(['scopedRecordPreview','playerRecordPreview','playerCareerPreview','
  loadLeagueData('recordWatch').then(feed=>{const items=selectRecordWatch(feed,{year,week,surface:'recordBook'}).slice(0,3);if(!items.length)return;const watch=document.querySelector('#hub-watch');watch.append(el('h2','This week in the Record Book'));for(const item of items){const row=el('article',null,'hub-watch-row'),copy=el('div');copy.append(el('strong',item.owners.join(' & ')+' · '+item.id.replaceAll('-',' ')),el('small',item.type.replaceAll('-',' ')+(item.toTie>0?' · '+item.toTie+' to tie':'')));const link=el('a','Record Watch →');link.href='../analytics/records.html#certified-record-watch';row.append(copy,link);watch.append(row)}watch.hidden=false}).catch(()=>{});
  status.textContent=total+' additional research categories · Central ledger through '+year+' Week '+week;metrics.hidden=false;host.hidden=false;
 }).catch(error=>{console.error(error);status.textContent='Release preview unavailable or stale. Official records remain accessible.'});
-</script></body></html>
+</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>
