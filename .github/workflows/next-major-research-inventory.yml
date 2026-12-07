@@ -52,6 +52,14 @@ on:
       - 'assets/dynamic-player-profile.mjs'
       - 'labs/*preview.html'
       - 'scripts/*next-major*'
+      - 'scripts/test-real-weekly-evidence-replay.mjs'
+      - 'scripts/rebuild-central-weekly-projections.mjs'
+      - 'scripts/install-current-nfl-rankings.mjs'
+      - 'scripts/stage-current-nfl-rankings.mjs'
+      - '.github/workflows/prepare-approved-weekly-release.yml'
+      - '.github/workflows/pages-release-parity.yml'
+      - 'scripts/verify-pages-release-parity.mjs'
+      - 'data/fellas-central-certified-matchup-records-v1.json'
       - 'scripts/test-scoped-record-preview-browser.mjs'
       - 'data/fellas-next-major-website-bundle-v1.json'
       - '.github/workflows/next-major-research-inventory.yml'
@@ -146,10 +154,6 @@ jobs:
         with:
           name: next-record-review-inventory
           path: /tmp/next-record-inventory
-      - run: cp /tmp/next-record-inventory/scoped-record-preview.json data/fellas-central-scoped-record-preview-v1.json
-      - run: cp /tmp/next-record-inventory/player-record-preview.json data/fellas-central-player-record-preview-v1.json
-      - run: cp /tmp/next-record-inventory/player-career-preview.json data/fellas-central-player-career-preview-v1.json
-      - run: cp /tmp/next-record-inventory/historical-research-preview.json data/fellas-central-historical-research-preview-v1.json
       - name: Verify checked-in publication bundle matches certified artifact
         run: cmp data/fellas-next-major-website-bundle-v1.json /tmp/next-record-inventory/fellas-next-major-website-bundle-v1.json
       - run: npm install --no-save --no-package-lock playwright@1.56.1
