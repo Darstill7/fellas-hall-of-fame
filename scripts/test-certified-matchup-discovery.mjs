@@ -95,3 +95,13 @@ assert.equal(specialist.length,4);
 assert.equal(new Set(specialist.map(r=>r.id)).size,4);
 assert(specialist.every(r=>r.holders.length&&Number.isFinite(r.value)&&r.scope));
 console.log('PASS: nine ownership policy resolutions and four specialist categories');
+
+import {reviewWeeklySpecialistOwnership} from '../assets/combined-record-ownership.mjs';
+const weeklySource=fs.readFileSync('assets/verified-record-collections.mjs','utf8');
+const weeklyLabels=[...weeklySource.matchAll(/^\s*\['([^']+)','[^']*',(?:lifetimeTitle|seasonTitles|bestSeasonStreaks|lifetimeTop|seasonTop|topThreeStreaks|mostAboveAverage|lifetimeLow|lifetimeSecond|seasonClose|bestLuck|worstLuck),/gm)].map(m=>m[1]);
+const weeklyReview=reviewWeeklySpecialistOwnership(weeklyLabels,combined);
+assert.equal(weeklyReview.length,12);
+assert.equal(weeklyReview.filter(r=>r.action==='distinct').length,8);
+assert.equal(weeklyReview.filter(r=>r.action==='canonical-only').length,4);
+assert.equal(new Set(weeklyReview.map(r=>r.canonicalId)).size,12);
+console.log('PASS: complete-week specialist definition reconciliation');
