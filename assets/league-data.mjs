@@ -175,6 +175,20 @@ export function loadLeagueData(key){
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
   if(key==='certifiedMatchupRecords'){
    if(data.schema!=='fellas-central-certified-matchup-records-v1'||data.categoryCount!==70||data.categories?.length!==70||new Set(data.categories.map(c=>c.id)).size!==70||!Number.isInteger(data.coverage?.throughWeek)||!Number.isInteger(data.coverage?.year))throw Error('Invalid certified matchup record projection');
+   for(const c of data.categories){
+    if(!Array.isArray(c.personalBests)||!c.personalBests.length||!Array.isArray(c.holders)||!Number.isFinite(c.value)||!['high','low'].includes(c.direction))throw Error('Invalid manager rankings: '+c.id);
+    const names=new Set();let previous,rank=0;
+    for(const [i,r] of c.personalBests.entries()){
+     if(typeof r.manager!=='string'||!r.manager.trim()||names.has(r.manager)||!Number.isFinite(r.value)||!Number.isFinite(r.gap)||r.gap<0)throw Error('Invalid manager ranking entry: '+c.id);
+     names.add(r.manager);
+     if(i&&((c.direction==='low'&&r.value<previous)||(c.direction==='high'&&r.value>previous)))throw Error('Manager ranking order mismatch: '+c.id);
+     if(i===0||r.value!==previous)rank=i+1;
+     if(r.rank!==rank||r.gap!==Math.round(Math.abs(c.value-r.value)*100)/100||(c.direction==='low'?r.value<c.value:r.value>c.value))throw Error('Manager ranking mark mismatch: '+c.id);
+     previous=r.value;
+    }
+    const leaders=c.personalBests.filter(r=>r.rank===1);
+    if(leaders.some(r=>r.value!==c.value)||JSON.stringify(leaders.map(r=>r.manager).sort())!==JSON.stringify([...c.holders].sort()))throw Error('Manager ranking holder mismatch: '+c.id);
+   }
    return loadLeagueData('matchups').then(ledger=>{
     const games=ledger.games.filter(g=>g.stage==='regular');
     const year=Math.max(...games.map(g=>g.year)),week=Math.max(...games.filter(g=>g.year===year).map(g=>g.week));
