@@ -7,7 +7,7 @@ on:
       - '.github/workflows/stage-current-nfl-rankings.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   stage:
     runs-on: ubuntu-latest
@@ -18,6 +18,23 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/stage-current-nfl-rankings.mjs "$RUNNER_TEMP/current-rankings"
+      - name: Install provisional rankings and regenerate development bundle
+        if: github.ref == 'refs/heads/development/fellas-next-major-release'
+        env:
+          FELLAS_APPROVE_CURRENT_NFL_RANKINGS: 'YES'
+          FELLAS_APPROVE_RESEARCH_PUBLICATION: 'YES'
+        run: |
+          node scripts/install-current-nfl-rankings.mjs "$RUNNER_TEMP/current-rankings"
+          node platform/build-fellas-central-db.mjs
+          node scripts/install-next-major-publication.mjs
+          node scripts/install-next-major-publication.mjs --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data-integrity/nfl-season-scoring/2026.json data/fellas-next-major-website-bundle-v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Install reviewed 2026 provisional NFL rankings and regenerate player bundle'
+            git push origin HEAD:development/fellas-next-major-release
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
