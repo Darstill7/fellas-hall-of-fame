@@ -6,6 +6,7 @@ import {chromium,webkit} from 'playwright';
 import {validateScopedPreview,filterScopedRecords,familyLabel} from '../assets/scoped-record-preview.mjs';
 const engine=process.argv[2];assert(['chromium','webkit'].includes(engine));
 const file='data/fellas-central-scoped-record-preview-v1.json';
+const bundle=JSON.parse(fs.readFileSync('data/fellas-next-major-website-bundle-v1.json','utf8'));
 const data=JSON.parse(fs.readFileSync(file,'utf8')),certified=JSON.parse(fs.readFileSync('data/fellas-central-certified-matchup-records-v1.json','utf8'));
 validateScopedPreview(data,certified);
 assert.throws(()=>validateScopedPreview({...data,coverage:{...data.coverage,throughWeek:data.coverage.throughWeek-1}},certified),/coverage mismatch/);
@@ -58,7 +59,7 @@ try{
   await page.screenshot({path:'/tmp/fellas-scoped-preview/'+engine+'-'+width+'.png',fullPage:true});await page.close();
  }
  const page=await browser.newPage();
- await page.route('**/data/fellas-central-scoped-record-preview-v1.json',route=>route.fulfill({json:{...data,coverage:{...data.coverage,throughWeek:data.coverage.throughWeek-1}}}));
+ await page.route('**/data/fellas-next-major-website-bundle-v1.json',route=>route.fulfill({json:{...bundle,manifest:{...bundle.manifest,throughWeek:bundle.manifest.throughWeek-1}}}));
  await page.goto(base+'labs/scoped-record-preview.html');await page.getByText('Preview unavailable or stale.').waitFor();assert.equal(await page.locator('[data-scoped-record]').count(),0);await page.close();
  const playerData=JSON.parse(fs.readFileSync('data/fellas-central-player-record-preview-v1.json','utf8'));
  for(const width of [390,1280]){
@@ -81,7 +82,7 @@ try{
   await page.screenshot({path:'/tmp/fellas-scoped-preview/player-'+engine+'-'+width+'.png',fullPage:true});await page.close();
  }
  const stale=await browser.newPage();
- await stale.route('**/data/fellas-central-player-record-preview-v1.json',route=>route.fulfill({json:{...playerData,managerOwnershipCreditsAdded:1}}));
+ await stale.route('**/data/fellas-next-major-website-bundle-v1.json',route=>route.fulfill({json:{...bundle,projections:{...bundle.projections,'fellas-central-player-record-preview-v1.json':{...playerData,managerOwnershipCreditsAdded:1}}}}));
  await stale.goto(base+'labs/player-record-preview.html');await stale.getByText('Preview unavailable or stale.').waitFor();assert.equal(await stale.locator('[data-player-record]').count(),0);await stale.close();
  const careerData=JSON.parse(fs.readFileSync('data/fellas-central-player-career-preview-v1.json','utf8'));
  const known=careerData.players.find(p=>playerData.players.some(r=>r.playerId===p.playerId&&r.recordCount>0));assert(known);
@@ -132,5 +133,13 @@ try{
   await page.getByRole('link',{name:'Explore all research collections'}).click();
   await page.locator('.collection').first().waitFor();assert.deepEqual(errors,[]);await page.close();
  }
+ const incomplete=await browser.newPage();
+ const partial=structuredClone(bundle);delete partial.projections['fellas-central-historical-research-preview-v1.json'];
+ await incomplete.route('**/data/fellas-next-major-website-bundle-v1.json',route=>route.fulfill({json:partial}));
+ await incomplete.goto(base+'labs/record-book-release-preview.html');
+ await incomplete.getByText('Release preview unavailable or stale.').waitFor();assert.equal(await incomplete.locator('.collection').count(),0);await incomplete.close();
+ const missing=await browser.newPage();
+ await missing.route('**/data/fellas-next-major-website-bundle-v1.json',route=>route.fulfill({status:404,body:'Missing'}));
+ await missing.goto(base+'labs/scoped-record-preview.html');await missing.getByText('Preview unavailable or stale.').waitFor();assert.equal(await missing.locator('[data-scoped-record]').count(),0);await missing.close();
  console.log('PASS scoped record preview '+engine+' desktop/mobile, search, filters, rankings, portfolio, pagination, stale-data withholding');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
