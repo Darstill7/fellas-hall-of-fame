@@ -8,6 +8,7 @@ on:
       - 'scripts/audit-recovered-faab-records.mjs'
       - 'scripts/audit-recovered-championship-keeper.mjs'
       - 'scripts/audit-recovered-transaction-waiver-records.mjs'
+      - 'scripts/audit-recovered-lineup-player-records.mjs'
       - '.github/workflows/next-major-research-inventory.yml'
       - 'platform/**'
       - 'assets/combined-record-ownership.mjs'
@@ -27,6 +28,7 @@ jobs:
       - run: node scripts/audit-recovered-faab-records.mjs
       - run: node scripts/audit-recovered-championship-keeper.mjs
       - run: node scripts/audit-recovered-transaction-waiver-records.mjs
+      - run: node scripts/audit-recovered-lineup-player-records.mjs
       - name: Reconcile candidates against released ownership
         run: |
           node scripts/inventory-next-record-review.mjs > "$RUNNER_TEMP/next-record-inventory.json"
