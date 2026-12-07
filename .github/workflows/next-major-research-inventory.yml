@@ -1,0 +1,30 @@
+name: Next major release research inventory
+on:
+  push:
+    branches: ['development/fellas-next-major-release']
+    paths:
+      - 'scripts/inventory-next-record-review.mjs'
+      - '.github/workflows/next-major-research-inventory.yml'
+      - 'platform/**'
+      - 'assets/combined-record-ownership.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node platform/build-fellas-central-db.mjs
+      - name: Reconcile candidates against released ownership
+        run: |
+          node scripts/inventory-next-record-review.mjs > "$RUNNER_TEMP/next-record-inventory.json"
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/next-record-inventory.json")); console.log("NEXT RECORD INVENTORY "+JSON.stringify(r.summary)); console.log("HELD REVIEW "+JSON.stringify(r.rows.filter(x=>x.disposition.startsWith("held")).map(({id,title,family,entries,disposition,titleMatches})=>({id,title,family,entries,disposition,titleMatches}))));'
+          git diff --exit-code -- data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-record-review-inventory
+          path: ${{ runner.temp }}/next-record-inventory.json
