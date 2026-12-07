@@ -6,6 +6,7 @@ on:
       - 'scripts/inventory-next-record-review.mjs'
       - 'scripts/verify-next-major-preview-bundle.mjs'
       - 'scripts/test-next-major-bundle-rollback.mjs'
+      - 'scripts/test-real-weekly-evidence-replay.mjs'
       - '.github/workflows/prepare-approved-weekly-release.yml'
       - 'scripts/audit-recovered-positional-records.mjs'
       - 'scripts/audit-recovered-faab-records.mjs'
@@ -46,6 +47,10 @@ jobs:
       - run: node scripts/audit-recovered-championship-keeper.mjs
       - run: node scripts/audit-recovered-transaction-waiver-records.mjs
       - run: node scripts/audit-recovered-lineup-player-records.mjs
+      - name: Replay real archived weekly receipts with research projections
+        env:
+          FELLAS_TEST_NEXT_MAJOR_PREVIEW: 'YES'
+        run: node scripts/test-real-weekly-evidence-replay.mjs
       - name: Reconcile candidates against released ownership
         run: |
           node scripts/inventory-next-record-review.mjs > "$RUNNER_TEMP/next-record-inventory.json"
