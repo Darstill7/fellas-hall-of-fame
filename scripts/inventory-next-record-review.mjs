@@ -59,5 +59,6 @@ try{
  const championshipKeeperReview=reviewChampionshipKeeperDefinitions(manager.slice(173,228));
  const result={championshipKeeperReview,frontOfficeReview,schema:'fellas-next-record-review-inventory-v1',status:'research-only',publishedOwnershipCategories:published.size,coverage:certified.coverage,summary,rows};
  result.eligibility=buildNextRecordEligibility(result);
+ result.officialOwnership={coverage:unified.coverage,categories:unified.categories,rows:unified.rows};
  console.log(JSON.stringify(result,null,2));
 }finally{db.close()}
