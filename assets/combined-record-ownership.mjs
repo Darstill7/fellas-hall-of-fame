@@ -115,3 +115,39 @@ export function reviewPostseasonOwnership(postseason,combined,established){
   return {key,canonicalId,title,disposition,value,holders,scope:postseason.scope,qualification:metric==='count'?postseason.rules[0]:postseason.rules.slice(1,4).join(' ')};
  });
 }
+
+// Ownership policy decisions: retain scope variants in their original views,
+// but do not award additional all-time ownership credit for narrower snapshots.
+export const ownershipResolution=Object.freeze({
+ 'undefeated-six-week-champs':{action:'achievement-only',reason:'Fixed qualifying milestone, not a competitive maximum.'},
+ 'most-title-game-losses-without-ring':{action:'distinct',reason:'Conditional competitive record; recompute using current membership and completed championship results before publication.'},
+ 'Most points in a completed regular season':{action:'canonical-only',canonicalId:'season-points',reason:'Same competitive metric; prefer recovered ledger with explicit completeness qualification.'},
+ 'Highest career regular-season winning percentage (50+ games)':{action:'canonical-only',canonicalId:'win-rate',reason:'Use the expanded archive 60-game qualification; alternate threshold is not another ownership credit.'},
+ 'Most regular-season wins against a single opponent':{action:'canonical-only',canonicalId:'rival-wins',reason:'Same metric; five-meeting qualification cannot exclude a leader with five or more wins.'},
+ 'Best average final finish (all six Sleeper seasons)':{action:'scope-only',canonicalId:'average-finish',reason:'Era-specific raw average and eligibility; retain as a scoped statistic, not additional all-time credit.'},
+ 'Most top-three final finishes (2020–2025)':{action:'scope-only',canonicalId:'top-three-finishes',reason:'Sleeper-era subset of all-time podium finishes.'},
+ 'Most top-five final finishes (2020–2025)':{action:'scope-only',canonicalId:'top-half-finishes',reason:'Ten-team era subset of top-half finishes; retain original scope separately.'},
+ closestGames:{action:'distinct',canonicalId:'postseason-closest-victory',reason:'Credit winning manager for smallest strictly positive single-week postseason margin; not the elimination-only record.'}
+});
+export function resolveOwnershipReviews(legendary,established,postseason){
+ const pending=[...legendary.filter(r=>r.disposition.endsWith('-review')).map(r=>r.id),...established.filter(r=>r.disposition.endsWith('-review')).map(r=>r.label),...postseason.filter(r=>r.disposition==='ownership-review').map(r=>r.key)];
+ if(pending.length!==Object.keys(ownershipResolution).length||new Set(pending).size!==pending.length)throw Error('Ownership resolution inventory mismatch');
+ return pending.map(key=>{const resolution=ownershipResolution[key];if(!resolution)throw Error('Unresolved ownership policy '+key);return {key,...resolution}});
+}
+export function reviewSpecialistOwnership(fortune,trade,revenge){
+ const ranks=fortune?.careerScheduleSurplusNormalized;
+ if(!Array.isArray(ranks)||!ranks.length||ranks.some(r=>!Number.isFinite(r.winSurplus)||typeof r.manager!=='string'))throw Error('Invalid schedule luck evidence');
+ const best=Math.max(...ranks.map(r=>r.winSurplus));
+ const normalize=n=>n==='Tom'?'Thommy':n;
+ const result=[{id:'career-schedule-surplus',title:'Most favorable career schedule draw',value:best,holders:[...new Set(ranks.filter(r=>r.winSurplus===best).map(r=>normalize(r.manager)))],disposition:'distinct',scope:'Completed seasons, normalized expected wins against weekly opponents'}];
+ if(trade?.schema!=='fellas-championship-trade-awards-2020-2025-v1'||trade.status!=='scoped_verifiable_awards_no_counterfactual_winners'||revenge?.schema!=='fellas-playoff-trade-revenge-2020-2025-v1'||revenge.status!=='verified_matched_opponent_and_acquired_starter_scores_scoped')throw Error('Invalid trade record evidence');
+ for(const [id,title,r,value,scope] of [
+ ['championship-run-trade-starter-points','Most championship-run starter points from one trade',trade.officialScopedRecord,trade.officialScopedRecord?.value,trade.officialScopedRecord?.scope],
+ ['playoff-trade-revenge-points','Most former-player points against original manager',revenge.recordA,revenge.recordA?.points,'Verified 2020–2025 matched playoff opponents; multiple direct trades allowed'],
+ ['playoff-single-trade-revenge-points','Most former-player playoff points from one direct trade',revenge.recordB,revenge.recordB?.points,'Verified 2020–2025 matched playoff opponents; one direct trade']
+ ]){
+ if(!r?.holder||!Number.isFinite(value)||!scope||!Number.isInteger(r.year))throw Error('Invalid specialist holder '+id);
+ result.push({id,title,value,holders:[normalize(r.holder)],scope,disposition:'distinct'});
+ }
+ return result;
+}
