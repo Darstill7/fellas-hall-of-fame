@@ -56,3 +56,13 @@ assert.equal(legendaryReview.filter(r=>r.disposition.endsWith('-review')).length
 assert.equal(legendaryReview.find(r=>r.id==='highest-score-in-loss').canonicalId,'highest-score-loss');
 for(const alias of data.excludedAliases)assert(legendaryReview.some(r=>r.id===alias.canonicalId&&r.disposition==='distinct'),alias.id);
 console.log('PASS: Legendary semantic inventory and recovered alias targets');
+
+import {reviewEstablishedOwnership} from '../assets/combined-record-ownership.mjs';
+import {recordCategoryLabels} from '../assets/manager-record-ownership.mjs';
+const establishedReview=reviewEstablishedOwnership(recordCategoryLabels,combined);
+assert.equal(establishedReview.length,16);
+assert.equal(establishedReview.filter(r=>r.disposition==='alias').length,7);
+assert.equal(establishedReview.filter(r=>r.disposition==='distinct').length,3);
+assert.equal(establishedReview.filter(r=>r.disposition.endsWith('-review')).length,6);
+assert.throws(()=>reviewEstablishedOwnership([...recordCategoryLabels.slice(0,-1),'Unknown record'],combined),/Unreviewed/);
+console.log('PASS: established ownership definition inventory');
