@@ -2723,7 +2723,8 @@ try{
     else{
      // The legacy 16-category catalog is intentionally collapsed for readers.
      // Open its parent disclosure before testing a nested comparison control.
-     await page.locator('.legacy-record-disclosure').evaluate(element=>{element.open=true;});
+     await page.locator('details.legacy-record-disclosure').filter({has:page.locator('#record-categories')}).evaluate(element=>{element.open=true;});
+     if(await page.locator('#legacy-ownership-collections').count()!==1)errors.push(width+' original collection ownership disclosure missing');
      await disclosures.first().locator('summary').click();
      const detail=await disclosures.first().innerText();
      if(!detail.includes('Next-best different manager:')||!detail.includes('Gap to the record:'))
