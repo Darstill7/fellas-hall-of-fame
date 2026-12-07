@@ -38,7 +38,7 @@ export function buildWeeklySpecialistCollections(ledger){
     record.weeklyTitles+=Number(rank===1);
     if(rank===1){const titleKey=year+'|'+r.manager;const titleList=titleWeeks.get(titleKey)||[];titleList.push(r.week);titleWeeks.set(titleKey,titleList)}
     record.topThree+=Number(rank<=3);
-    if(rank<=3)record.topThreeWeeks.push(week);
+    if(rank<=3)record.topThreeWeeks.push(r.week);
     record.aboveAverage+=Number(r.points>scores.reduce((sum,p)=>sum+p,0)/scores.length);
     record.lowest+=Number(!scores.some(p=>p<r.points));
     record.secondHighLosses+=Number(rank===2&&r.points<r.against);
