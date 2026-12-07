@@ -85,3 +85,33 @@ export function reviewEstablishedOwnership(labels,combined){
   return {label,...r};
  });
 }
+
+// Postseason records have their own population and scoring-period rules.
+// Count-based bracket achievements are distinct from all-postseason scoring.
+const postseasonDefinitions=Object.freeze({
+ playoffBerths:['alias','career-playoff-appearances','Most playoff appearances','count','manager','max'],
+ finals:['alias','career-final-appearances','Most championship appearances','count','manager','max'],
+ championships:['alias','career-championships','Most championships','count','manager','max'],
+ semifinals:['distinct','career-semifinal-appearances','Most semifinal appearances','count','manager','max'],
+ byes:['distinct','career-playoff-byes','Most first-round byes','count','manager','max'],
+ topSeeds:['distinct','career-top-seeds','Most No. 1 seeds','count','manager','max'],
+ berthStreak:['distinct','career-playoff-berth-streak','Longest playoff appearance streak','count','manager','max'],
+ highestSingleWeek:['distinct','postseason-highest-single-week','Highest postseason weekly score','points','manager','max'],
+ lowestSingleWeek:['distinct','postseason-lowest-single-week','Lowest postseason weekly score','points','manager','min'],
+ biggestWins:['distinct','postseason-largest-victory','Largest postseason victory','margin','winner','max'],
+ closestGames:['ownership-review','postseason-closest-matchup','Closest postseason matchup','margin','winner','min']
+});
+export function reviewPostseasonOwnership(postseason,combined,established){
+ if(postseason?.version!==1||!postseason.scope||!postseason.rules?.length)throw Error('Invalid postseason inventory');
+ const sources={...postseason.leaders,...postseason.records};
+ if(Object.keys(sources).length!==Object.keys(postseasonDefinitions).length)throw Error('Postseason inventory mismatch');
+ const existing=new Set([...combined.categories.map(c=>c.id),...established.filter(r=>r.disposition==='distinct').map(r=>r.canonicalId)]);
+ return Object.entries(postseasonDefinitions).map(([key,[disposition,canonicalId,title,metric,owner,direction]])=>{
+  const rows=sources[key];
+  if(!Array.isArray(rows)||!rows.length||rows.some(r=>!Number.isFinite(r[metric])||typeof r[owner]!=='string'||!r[owner].trim()))throw Error('Invalid postseason category '+key);
+  if(disposition==='alias'?!existing.has(canonicalId):existing.has(canonicalId))throw Error('Postseason canonical ID mismatch '+key);
+  const value=Math[direction](...rows.map(r=>r[metric]));
+  const holders=[...new Set(rows.filter(r=>r[metric]===value).map(r=>r[owner]==='Tom'?'Thommy':r[owner]))].sort();
+  return {key,canonicalId,title,disposition,value,holders,scope:postseason.scope,qualification:metric==='count'?postseason.rules[0]:postseason.rules.slice(1,4).join(' ')};
+ });
+}
