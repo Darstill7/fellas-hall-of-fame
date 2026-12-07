@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/inventory-next-record-review.mjs'
       - 'scripts/verify-next-major-preview-bundle.mjs'
+      - 'scripts/test-next-major-bundle-rollback.mjs'
       - '.github/workflows/prepare-approved-weekly-release.yml'
       - 'scripts/audit-recovered-positional-records.mjs'
       - 'scripts/audit-recovered-faab-records.mjs'
@@ -71,6 +72,7 @@ jobs:
           read -r YEAR WEEK <<< "$(node -e 'const x=require("./data/fellas-central-certified-matchup-records-v1.json");console.log(x.coverage.year,x.coverage.throughWeek)')"
           node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-preview" "$YEAR" "$WEEK"
           node platform/package-next-major-preview.mjs "$RUNNER_TEMP/next-major-preview" "$RUNNER_TEMP/fellas-next-major-website-bundle-v1.json" "$YEAR" "$WEEK"
+          node scripts/test-next-major-bundle-rollback.mjs "$RUNNER_TEMP/fellas-next-major-website-bundle-v1.json"
           if node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-preview" "$YEAR" "$((WEEK==1?2:WEEK-1))"; then
             echo "::error::Stale week was accepted"; exit 1
           fi
