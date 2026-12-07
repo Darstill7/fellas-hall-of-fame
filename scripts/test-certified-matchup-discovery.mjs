@@ -97,8 +97,12 @@ assert(specialist.every(r=>r.holders.length&&Number.isFinite(r.value)&&r.scope))
 console.log('PASS: nine ownership policy resolutions and four specialist categories');
 
 import {reviewWeeklySpecialistOwnership} from '../assets/combined-record-ownership.mjs';
-const weeklySource=fs.readFileSync('assets/verified-record-collections.mjs','utf8');
-const weeklyLabels=[...weeklySource.matchAll(/^\s*\['([^']+)','[^']*',(?:lifetimeTitle|seasonTitles|bestSeasonStreaks|lifetimeTop|seasonTop|topThreeStreaks|mostAboveAverage|lifetimeLow|lifetimeSecond|seasonClose|bestLuck|worstLuck),/gm)].map(m=>m[1]);
+import {buildWeeklySpecialistCollections} from '../assets/weekly-specialist-records.mjs';
+const ledger=JSON.parse(fs.readFileSync('data/fellas-central-matchups-v1.json','utf8'));
+const weekly=buildWeeklySpecialistCollections(ledger);
+const weeklyLabels=weekly.families.flatMap(f=>f.items.map(item=>item[0]));
+assert.equal(weekly.eligibleWeeks,data.coverage.completeScoringWeeks);
+assert(weekly.families.every(f=>f.items.every(item=>item[2].length&&item[2][0].rank===1)));
 const weeklyReview=reviewWeeklySpecialistOwnership(weeklyLabels,combined);
 assert.equal(weeklyReview.length,12);
 assert.equal(weeklyReview.filter(r=>r.action==='distinct').length,8);
