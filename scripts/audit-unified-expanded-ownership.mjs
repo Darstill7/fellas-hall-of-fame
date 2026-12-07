@@ -39,4 +39,5 @@ try{
  check('bounceback',history.flatMap(m=>{const h=[...m.history].sort((a,b)=>a.year-b.year);return h.slice(1).flatMap((to,i)=>{const from=h[i];return to.year===from.year+1?[{manager:m.manager,value:round(100*((from.rank-1)/(from.teams-1)-(to.rank-1)/(to.teams-1)))}]:[]})}));
  assert.equal(checks.length,44);assert.equal(new Set(checks.map(c=>c.id)).size,44);
  console.log('EXPANDED CENTRAL AUDIT '+JSON.stringify({checked:checks.length,matched:checks.filter(c=>c.match).length,mismatches:checks.filter(c=>!c.match),checks}));
+ assert.deepEqual(checks.filter(c=>!c.match),[],'Independent ownership audit discrepancies must block publication');
 }finally{db.close()}
