@@ -34,6 +34,22 @@ on:
       - 'labs/historical-research-preview.html'
       - 'labs/record-book-release-preview.html'
       - 'scripts/test-scoped-record-preview-browser.mjs'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'platform/*next-major*'
+      - 'platform/*record-preview*'
+      - 'platform/*career-preview*'
+      - 'assets/next-major-release-bundle.mjs'
+      - 'assets/league-data.mjs'
+      - 'assets/*record-preview.mjs'
+      - 'assets/player-milestone-watch.mjs'
+      - 'assets/dynamic-player-profile.mjs'
+      - 'labs/*preview.html'
+      - 'scripts/*next-major*'
+      - 'scripts/test-scoped-record-preview-browser.mjs'
+      - 'data/fellas-next-major-website-bundle-v1.json'
+      - '.github/workflows/next-major-research-inventory.yml'
   workflow_dispatch:
 permissions:
   contents: read
