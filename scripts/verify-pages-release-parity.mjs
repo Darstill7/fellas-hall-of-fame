@@ -1,7 +1,7 @@
 // Exact GitHub Pages byte parity. This checks a successfully deployed commit,
 // never an undeployed pull-request checkout.
 // Usage: PAGES_DEPLOY_SHA=<Pages deployment SHA> node scripts/verify-pages-release-parity.mjs
-import {readFile} from 'node:fs/promises';
+import {readFile,access} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -22,6 +22,15 @@ export const checkedPaths=[
  'data/manager_biographies_awards.json',
  'assets/manager-encyclopedia.js'
 ];
+export const researchReleasePaths=[
+ 'data/fellas-next-major-website-bundle-v1.json',
+ 'assets/next-major-release-bundle.mjs','assets/dynamic-player-profile.mjs','assets/player-record-preview.mjs','assets/player-milestone-watch.mjs','assets/scoped-record-preview.mjs',
+ 'labs/record-book-release-preview.html','labs/scoped-record-preview.html','labs/player-record-preview.html','labs/player-directory-preview.html','labs/historical-research-preview.html'
+];
+export async function releasePaths(root){
+ try{await access(resolve(root,researchReleasePaths[0]));}catch(e){if(e.code==='ENOENT')return [...checkedPaths];throw e}
+ return [...checkedPaths,...researchReleasePaths];
+}
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
@@ -64,5 +73,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   throw Error('Refusing Pages parity check: checked-out SHA does not match the successful Pages deployment SHA');
  const url=process.env.PAGES_BASE_URL||'https://darstill7.github.io/fellas-hall-of-fame/';
  console.log('Checking deployed Pages at '+url+' against exact SHA '+expected);
- await verifyWithRetries({root:process.cwd(),baseUrl:url,nonce:expected.slice(0,12)});
+ await verifyWithRetries({root:process.cwd(),baseUrl:url,paths:await releasePaths(process.cwd()),nonce:expected.slice(0,12)});
 }
