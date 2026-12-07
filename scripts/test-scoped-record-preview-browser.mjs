@@ -141,6 +141,31 @@ try{
    assert.deepEqual(errors,[]);await page.close();
   }
  }
+ if(ranked.length){
+  for(const width of [390,1280]){
+   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base+'analytics/draft-intelligence.html');
+   const draft=page.locator('#steal-rows a[href*="player-directory-preview.html"]').first();await draft.waitFor();
+   const id=new URL(await draft.getAttribute('href'),page.url()).searchParams.get('player');
+   const rank=careerData.players.find(p=>p.playerId===id)?.seasonRankings?.find(r=>r.year===2025);assert(rank);
+   assert.equal(await draft.textContent(),rank.position+rank.positionRank+' · #'+rank.overallRank+' overall');
+   await draft.click();await page.locator('.player-season-finishes').waitFor();
+   await page.goto(base+'analytics/trade-museum.html');
+   const trades=page.locator('#results button[data-id]');await trades.first().waitFor();
+   let found=false;
+   for(let i=0;i<Math.min(await trades.count(),12);i++){
+    await trades.nth(i).click();
+    const section=page.locator('#receiptNflRankings');
+    try{await section.waitFor({state:'visible',timeout:2000});found=true;break}catch{await page.locator('#close').click()}
+   }
+   assert(found,'Expected verified traded player NFL ranking context');
+   const link=page.locator('#receiptNflRankings a').first();
+   const tradeId=new URL(await link.getAttribute('href'),page.url()).searchParams.get('player');
+   assert(careerData.players.some(p=>p.playerId===tradeId&&p.seasonRankings?.length));
+   await page.screenshot({path:'/tmp/fellas-scoped-preview/trade-nfl-'+engine+'-'+width+'.png',fullPage:true});
+   assert.deepEqual(errors,[]);await page.close();
+  }
+ }
  const linked=await browser.newPage();await linked.goto(base+'labs/player-record-preview.html');
  const card=linked.locator('[data-player-record]').first();await card.waitFor();await card.getByText(/Player rankings/).click();
  const playerLink=card.locator('a[href*="player-directory-preview"]').first();const dest=await playerLink.getAttribute('href');assert(dest);await playerLink.click();
