@@ -44,6 +44,7 @@
 <details class="methodology"><summary>Methodology, coverage &amp; sources</summary><p>All collection statistics are generated from the central Fellas historical database. The official archive and scoped research are separate: research and player-owned records do not award additional official manager ownership credits. Each record retains its qualifying evidence and scope. Missing historical observations are not treated as zero. Research collections are currently in development preview.</p><p><a href="../analytics/records.html">Official archive coverage and evidence</a></p></details>
 </main><footer class="footer"><div class="shell"><span>The Fellas · League history</span><a href="../index.html">Back to league home →</a></div></footer>
 <script type="module">
+import {recordDisplayTitle,managerRecordContext} from '../assets/record-display-language.mjs';
 import {loadLeagueData} from '../assets/league-data.mjs';
 import {loadUnifiedOwnership} from '../assets/unified-ownership-source.mjs';
 import {selectRecordWatch} from '../assets/certified-record-watch-feed.mjs';
@@ -57,7 +58,7 @@ Promise.all(['scopedRecordPreview','playerRecordPreview','playerCareerPreview','
  const norm=v=>String(v??'').toLowerCase().trim();
  const index=[];
  for(const [rows,kind,page] of [[manager.categories,'Manager record','scoped-record-preview.html'],[player.categories,'Player record','player-record-preview.html'],[historical.categories,'Historical record','historical-research-preview.html']]){
-  for(const r of rows){const holders=kind==='Player record'?r.rankings.filter(x=>x.rank===1).map(x=>x.name):r.holders;index.push({title:r.title,kind,detail:holders.join(' · '),keywords:[r.id,r.scope,...holders].join(' '),href:page+'?record='+encodeURIComponent(r.id)})}
+  for(const r of rows){const holders=kind==='Player record'?r.rankings.filter(x=>x.rank===1).map(x=>x.name):r.holders;index.push({title:recordDisplayTitle(r),kind,detail:holders.join(' · '),keywords:[r.title,r.id,r.scope,...holders].join(' '),href:page+'?record='+encodeURIComponent(r.id)})}
  }
  for(const p of career.players)index.push({title:p.name,kind:'Player profile',detail:p.position+' · '+p.points.toLocaleString('en-US',{maximumFractionDigits:2})+' starter points',keywords:p.position,href:'player-directory-preview.html?player='+encodeURIComponent(p.playerId)});
  let limit=8,officialReady=false;
@@ -70,7 +71,7 @@ Promise.all(['scopedRecordPreview','playerRecordPreview','playerCareerPreview','
  // Rotate deterministically by approved scoring week, not wall-clock time.
  const featurePool=manager.categories.filter(c=>c.direction==='high'&&c.family==='championship-keeper'&&c.id.includes('championship'));
  const pick=featurePool.length?featurePool[(week-1)%featurePool.length]:null;
- if(pick){const link=el('a','Explore record & rankings →');link.href='scoped-record-preview.html?record='+encodeURIComponent(pick.id);feature.append(el('p','From the archive','eyebrow'),el('h2',pick.title),el('div',pick.value.toLocaleString('en-US',{maximumFractionDigits:2})+' '+pick.unit,'hub-feature-mark'),el('div',pick.holders.join(' · '),'hub-feature-holder'),link)}
+ if(pick){const link=el('a','Explore record & rankings →');link.href='scoped-record-preview.html?record='+encodeURIComponent(pick.id);feature.append(el('p','From the archive','eyebrow'),el('h2',recordDisplayTitle(pick)),el('div',pick.value.toLocaleString('en-US',{maximumFractionDigits:2})+' '+pick.unit,'hub-feature-mark'),el('div',pick.holders.join(' · '),'hub-feature-holder'),el('p',managerRecordContext(pick),'release-status'),link)}
  else feature.hidden=true;
  const leaders=[...manager.ownership.rows].sort((a,b)=>a.officialRank-b.officialRank||a.manager.localeCompare(b.manager));
  board.append(el('h2','Record ownership leaders'));
