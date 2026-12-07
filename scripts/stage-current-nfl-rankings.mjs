@@ -13,11 +13,14 @@ async function get(url,name){const res=await fetch(url,{signal:AbortSignal.timeo
 const identity=await get('https://api.sleeper.app/v1/players/nfl','identity.raw.json');
 const state=await get('https://api.sleeper.app/v1/state/nfl','state.raw.json');
 assert.equal(Number(state.raw.season),year);assert(Number(state.raw.week)>throughWeek,'Approved cutoff is not earlier than current NFL week');
-const totals=new Map(),sources=[],coverageErrors=[],defenseParity=[],zeroDefense=[];
+const totals=new Map(),sources=[],coverageErrors=[],defenseParity=[],zeroDefense=[],offenseParity=[],zeroOffense=[],unresolvedOffense=[];
  // Candidate default scoring formula; accept only if every explicit defense total agrees.
  const defenseWeights={sack:1,int:2,fum_rec:2,def_st_fum_rec:1,safe:2,blk_kick:2,def_td:6,def_st_td:6,ff:1,def_st_ff:1,pts_allow_0:10,pts_allow_1_6:7,pts_allow_7_13:4,pts_allow_14_20:1,pts_allow_28_34:-1,pts_allow_35p:-4};
  const defenseScore=r=>Object.entries(defenseWeights).reduce((sum,[key,weight])=>sum+(r[key]??0)*weight,0);
  
+// Candidate offensive default scoring. Verify against every explicit score before accepting omissions.
+const offenseWeights={pass_yd:0.04,pass_td:4,pass_int:-1,pass_2pt:2,rush_yd:0.1,rush_td:6,rush_2pt:2,rec:0.5,rec_yd:0.1,rec_td:6,rec_2pt:2,fum_lost:-2,off_fum_ret_td:6,kr_td:6,pr_td:6};
+const offenseScore=r=>Math.round(Object.entries(offenseWeights).reduce((sum,[key,w])=>sum+(r[key]??0)*w,0)*100)/100;
 for(let week=1;week<=throughWeek;week++){
  const url='https://api.sleeper.app/v1/stats/nfl/regular/'+year+'/'+week;
  const {raw,sha256}=await get(url,'week-'+week+'.raw.json');
@@ -27,7 +30,7 @@ for(let week=1;week<=throughWeek;week++){
  console.log('WEEK DEFENSE AUDIT '+JSON.stringify({week,rows:defenseRows.map(([id,r])=>({id,gp:r?.gp??null,half:r?.pts_half_ppr??null,standard:r?.pts_std??null,ppr:r?.pts_ppr??null,fields:Object.keys(r??{}).length})),missing:Object.keys(identity.raw).filter(id=>identity.raw[id]?.position==='DEF'&&!Object.hasOwn(raw,id))}));
  for(const [id,r] of Object.entries(raw)){
   if(id.startsWith('TEAM_'))continue;
-  if(!Number.isFinite(r?.pts_half_ppr)&&!(identity.raw[id]?.position==='DEF'&&r?.gp===1))continue;
+  if(!Number.isFinite(r?.pts_half_ppr)&&!(positions.includes(identity.raw[id]?.position)&&r?.gp===1))continue;
   const pos=identity.raw[id]?.position;assert(pos,'Unknown scoring identity '+id);
   if(!positions.includes(pos))continue;
   assert.equal(r.gp,1,'Unexpected games played '+week+' '+id);
@@ -38,6 +41,11 @@ for(let week=1;week<=throughWeek;week++){
    else if(computed===0&&r.pos_rank_std===999&&r.pos_rank_ppr===999&&r.pos_rank_half_ppr===999&&!Object.hasOwn(r,'pts_std')&&!Object.hasOwn(r,'pts_ppr')){points=0;zeroDefense.push({week,id,computed});}
    else continue;
    defenses++;
+  }else{
+   const computed=offenseScore(r);
+   if(Number.isFinite(points))offenseParity.push({week,id,actual:points,computed});
+   else if(computed===0&&r.pos_rank_half_ppr===999&&!Object.hasOwn(r,'pts_half_ppr')){points=0;zeroOffense.push({week,id});}
+   else{unresolvedOffense.push({week,id,computed,stats:r});continue;}
   }
   eligible++;
   const p=totals.get(id)??{playerId:id,position:pos,cents:0,games:0};
@@ -52,6 +60,11 @@ for(let week=1;week<=throughWeek;week++){
  assert(eligible>=200,'Incomplete eligible population '+week);
  sources.push({week,url,sha256,eligible,defenses});
 }
+const offensiveMismatches=offenseParity.filter(r=>Math.round(r.actual*100)!==Math.round(r.computed*100));
+await fs.writeFile(path.join(dir,'offense-parity.json'),JSON.stringify({checked:offenseParity.length,mismatches:offensiveMismatches,zeroOffense,unresolvedOffense},null,2)+'\n');
+console.log('OFFENSE PARITY '+JSON.stringify({checked:offenseParity.length,mismatchCount:offensiveMismatches.length,sample:offensiveMismatches.slice(0,20),zeroCount:zeroOffense.length,unresolvedCount:unresolvedOffense.length,sampleUnresolved:unresolvedOffense.slice(0,5)}));
+assert.equal(offensiveMismatches.length,0,'Offense scoring formula must match provider');
+assert.equal(unresolvedOffense.length,0,'Unresolved offensive zero-point observations');
 const mismatches=defenseParity.filter(r=>r.actual!==r.computed);
  await fs.writeFile(path.join(dir,'defense-parity.json'),JSON.stringify({checked:defenseParity.length,mismatches,zeroDefense},null,2)+'\n');
  console.log('DEFENSE PARITY '+JSON.stringify({checked:defenseParity.length,mismatches,zeroDefense}));
