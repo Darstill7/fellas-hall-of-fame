@@ -2,9 +2,13 @@
 // Other collections remain excluded until their semantic mappings are reviewed.
 export function buildCombinedOwnership(archive,certified,names=[]){
  if(archive?.categoryCount!==44||archive.categories?.length!==44||certified?.categoryCount!==70||certified.categories?.length!==70)throw Error('Incomplete ownership collections');
+ const categories=[...archive.categories.map(c=>({id:c.key,title:c.label,source:'archive',holders:c.leaders.filter(r=>r.rank===1).map(r=>r.manager)})),...certified.categories.map(c=>({id:c.id,title:c.title,source:'recovered',holders:c.holders}))];
+ return aggregateOwnership(categories,certified.coverage,names,'expanded-and-certified-matchup-only');
+}
+export function aggregateOwnership(input,coverage,names=[],scope='reviewed-ownership-preview'){
  const normalize=n=>n==='Tom'?'Thommy':n;
  const seen=new Set(),owners=new Map(names.map(n=>[normalize(n),[]]));
- const categories=[...archive.categories.map(c=>({id:c.key,title:c.label,source:'archive',holders:c.leaders.filter(r=>r.rank===1).map(r=>r.manager)})),...certified.categories.map(c=>({id:c.id,title:c.title,source:'recovered',holders:c.holders}))];
+ const categories=input.map(c=>({...c,holders:[...c.holders]}));
  for(const c of categories){
   if(!c.id||seen.has(c.id)||!c.holders.length||c.holders.some(n=>typeof n!=='string'||!n.trim()))throw Error('Unreconciled ownership definition: '+c.id);
   seen.add(c.id);c.holders=[...new Set(c.holders.map(normalize))].sort();
@@ -16,7 +20,7 @@ export function buildCombinedOwnership(archive,certified,names=[]){
  const rows=[...owners].map(([manager,records])=>({manager,total:records.length,archive:records.filter(r=>r.source==='archive').length,recovered:records.filter(r=>r.source==='recovered').length,sole:records.filter(r=>!r.shared).length,shared:records.filter(r=>r.shared).length,records})).sort((a,b)=>b.total-a.total||a.manager.localeCompare(b.manager));
  let rank=0,prev;
  for(const [i,r] of rows.entries()){if(i===0||r.total!==prev)rank=i+1;r.rank=rank;prev=r.total}
- return {scope:'expanded-and-certified-matchup-only',categoryCount:categories.length,coverage:certified.coverage,categories,rows};
+ return {scope,categoryCount:categories.length,coverage,categories,rows};
 }
 
 // Explicit Legendary dispositions. Historical coverage is retained in the
@@ -176,4 +180,37 @@ export function reviewWeeklySpecialistOwnership(labels,combined){
  if(!r||(r.action==='distinct'?existing.has(r.canonicalId):!existing.has(r.canonicalId)))throw Error('Unreviewed weekly specialist '+label);
  return {label,...r};
  });
+}
+
+export function buildUnifiedOwnershipPreview({archive,certified,legendary,postseason,establishedLabels,weekly,fortune,trade,revenge,names,guide,currentMembers}){
+ const base=buildCombinedOwnership(archive,certified,names);
+ const legends=reviewLegendaryOwnership(legendary,base);
+ const established=reviewEstablishedOwnership(establishedLabels,base);
+ const post=reviewPostseasonOwnership(postseason,base,established);
+ const decisions=resolveOwnershipReviews(legends,established,post);
+ const normalize=n=>n==='Tom'?'Thommy':n;
+ const extras=legends.filter(r=>r.disposition==='distinct').map(r=>({id:r.canonicalId,title:r.title,holders:r.holders,source:'legendary'}));
+ // Use verified bracket career leaders once, not both established and postseason.
+ for(const r of post.filter(r=>r.disposition==='alias'||r.disposition==='distinct'))extras.push({id:r.canonicalId,title:r.title,holders:r.holders,source:r.disposition==='alias'?'established':'postseason',value:r.value,scope:r.scope});
+ const positive=postseason.records.closestGames.filter(r=>r.margin>0);
+ if(!positive.length)throw Error('No positive postseason margin');
+ const margin=Math.min(...positive.map(r=>r.margin));
+ extras.push({id:'postseason-closest-victory',title:'Closest postseason victory',holders:positive.filter(r=>r.margin===margin).map(r=>r.winner),source:'postseason',value:margin});
+ // Current-member no-title record must be recomputed rather than copied from a fixed snapshot.
+ const members=new Set(currentMembers.map(normalize));
+ const champions=new Set(Object.entries(guide).filter(([year,s])=>/^\d{4}$/.test(year)&&typeof s.champion==='string'&&s.champion.trim()).map(([,s])=>normalize(s.champion)));
+ const eligible=postseason.leaders.finals.filter(r=>members.has(normalize(r.manager))&&!champions.has(normalize(r.manager)));
+ const max=Math.max(...eligible.map(r=>r.count));
+ if(!Number.isFinite(max)||max<=0)throw Error('No eligible titleless finalist');
+ extras.push({id:'most-title-game-losses-without-ring',title:'Most championship-game losses without a title',holders:eligible.filter(r=>r.count===max).map(r=>r.manager),source:'legendary',value:max});
+ for(const r of reviewSpecialistOwnership(fortune,trade,revenge))extras.push({...r,source:'specialist'});
+ const items=weekly.families.flatMap(f=>f.items);
+ const review=reviewWeeklySpecialistOwnership(items.map(i=>i[0]),base);
+ for(const r of review.filter(r=>r.action==='distinct')){
+ const item=items.find(i=>i[0]===r.label);
+ extras.push({id:r.canonicalId,title:r.label,source:'weekly-specialist',holders:item[2].filter(x=>x.rank===1).map(x=>x.manager),scope:item[1]});
+ }
+ const result=aggregateOwnership([...base.categories,...extras],certified.coverage,names);
+ if(result.categoryCount!==154)throw Error('Unified ownership inventory mismatch');
+ return {...result,decisions,status:'preview-not-independently-certified'};
 }
