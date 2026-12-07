@@ -54,3 +54,34 @@ export function reviewLegendaryOwnership(legendary,combined){
   return {id:c.id,canonicalId,title:c.label,rule:c.rule,disposition,holders:[...new Set(c.holder.map(r=>r.manager==='Tom'?'Thommy':r.manager))].sort()};
  });
 }
+
+// Established catalog overlaps are keyed by the published definition label.
+// Coverage and eligibility differences are not silently treated as exact aliases.
+export const establishedOwnershipReview=Object.freeze({
+ 'Highest regular-season weekly score':{disposition:'alias',canonicalId:'highest-score'},
+ 'Largest regular-season victory':{disposition:'alias',canonicalId:'biggest-win'},
+ 'Most career regular-season wins':{disposition:'alias',canonicalId:'most-wins'},
+ 'Most wins in a completed regular season':{disposition:'alias',canonicalId:'season-wins'},
+ 'Most championships':{disposition:'distinct',canonicalId:'career-championships'},
+ 'Most points in a completed regular season':{disposition:'coverage-review',canonicalId:'season-points'},
+ 'Closest regular-season victory':{disposition:'alias',canonicalId:'narrowest-win'},
+ 'Highest career regular-season winning percentage (50+ games)':{disposition:'qualification-review',canonicalId:'win-rate'},
+ 'Most regular-season wins against a single opponent':{disposition:'qualification-review',canonicalId:'rival-wins'},
+ 'Most championship-bracket playoff appearances':{disposition:'distinct',canonicalId:'career-playoff-appearances'},
+ 'Most championship-game appearances':{disposition:'distinct',canonicalId:'career-final-appearances'},
+ 'Best average final finish (all six Sleeper seasons)':{disposition:'scope-review',canonicalId:'average-finish'},
+ 'Most top-three final finishes (2020–2025)':{disposition:'scope-review',canonicalId:'top-three-finishes'},
+ 'Most top-five final finishes (2020–2025)':{disposition:'scope-review',canonicalId:'top-half-finishes'},
+ 'Best normalized career final finish (6+ seasons, 2016–2025)':{disposition:'alias',canonicalId:'average-finish'},
+ 'Most top-three finishes across 2016–2025':{disposition:'alias',canonicalId:'top-three-finishes'}
+});
+export function reviewEstablishedOwnership(labels,combined){
+ const reviewed=Object.keys(establishedOwnershipReview);
+ if(labels.length!==reviewed.length||new Set(labels).size!==labels.length)throw Error('Established inventory mismatch');
+ const existing=new Set(combined.categories.map(c=>c.id));
+ return labels.map(label=>{
+  const r=establishedOwnershipReview[label];
+  if(!r||(r.disposition==='distinct'?existing.has(r.canonicalId):!existing.has(r.canonicalId)))throw Error('Unreviewed established record '+label);
+  return {label,...r};
+ });
+}
