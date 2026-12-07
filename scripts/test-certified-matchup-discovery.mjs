@@ -30,3 +30,20 @@ for(const c of rows){
  assert.deepEqual(c.personalBests.filter(r=>r.rank===1).map(r=>r.manager).sort(),[...c.holders].sort(),c.id);
 }
 console.log('PASS: personal-best ranking order, ties, identity uniqueness and record gap parity');
+
+import {certifiedPortfolio} from '../assets/manager-certified-record-portfolio.mjs';
+const managers=[...new Set(rows.flatMap(c=>c.personalBests.map(r=>r.manager)))];
+let entries=0;
+for(const manager of managers){
+ const p=certifiedPortfolio(data,manager);
+ entries+=p.rows.length;
+ assert.equal(p.rows.length,rows.filter(c=>c.personalBests.some(r=>r.manager===manager)).length);
+ assert.deepEqual(p.owned.map(r=>r.id).sort(),data.ownership.find(r=>r.manager===manager)?.categoryIds??[]);
+ assert(p.podium.every(r=>r.rank<=3));
+ assert.equal(p.podium.length,p.rows.filter(r=>r.rank<=3).length);
+ for(const r of p.rows)assert.deepEqual({manager:r.manager,value:r.value,rank:r.rank,gap:r.gap},rows.find(c=>c.id===r.id).personalBests.find(b=>b.manager===manager));
+}
+assert.equal(entries,rows.reduce((n,c)=>n+c.personalBests.length,0));
+assert.deepEqual(certifiedPortfolio(data,'Tom'),certifiedPortfolio(data,'Thommy'));
+assert.equal(certifiedPortfolio(data,'Unknown manager').rows.length,0);
+console.log('PASS: all certified manager portfolios reconcile with central records and ownership');
