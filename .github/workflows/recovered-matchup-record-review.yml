@@ -9,6 +9,14 @@ on:
       - 'platform/export-fellas-certified-matchup-records.mjs'
       - 'assets/certified-matchup-discovery.mjs'
       - 'scripts/test-certified-matchup-discovery.mjs'
+      - 'scripts/audit-unified-legendary-ownership.mjs'
+      - 'scripts/audit-unified-weekly-postseason.mjs'
+      - 'scripts/audit-unified-expanded-ownership.mjs'
+      - 'scripts/audit-unified-specialist-ownership.mjs'
+      - 'assets/combined-record-ownership.mjs'
+      - 'assets/record-ownership-classification.mjs'
+      - 'assets/weekly-specialist-records.mjs'
+      - 'assets/unified-ownership-source.mjs'
       - 'analytics/records.html'
       - 'assets/record-book-v30.css'
       - 'scripts/rebuild-central-weekly-projections.mjs'
@@ -42,6 +50,14 @@ jobs:
           cat "$RUNNER_TEMP/certified-matchup-records.json"
           node platform/export-fellas-certified-matchup-records.mjs --check
       - run: node scripts/test-certified-matchup-discovery.mjs
+      - name: Independently audit Legendary holders on corrected central evidence
+        run: node scripts/audit-unified-legendary-ownership.mjs
+      - name: Independently audit weekly and postseason ownership
+        run: node scripts/audit-unified-weekly-postseason.mjs
+      - name: Independently audit all expanded record marks and holders
+        run: node scripts/audit-unified-expanded-ownership.mjs
+      - name: Independently audit scoped trade and career schedule ownership
+        run: node scripts/audit-unified-specialist-ownership.mjs
       - run: git diff --exit-code -- data
       - uses: actions/upload-artifact@v4
         with:

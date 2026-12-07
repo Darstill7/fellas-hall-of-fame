@@ -30,6 +30,7 @@ const sources=Object.freeze({
  highestMatchups:'fellas-central-highest-matchups-v1.json',
  lowestMatchups:'fellas-central-lowest-matchups-v1.json',
  careerDetail:'fellas-central-career-v1.json',
+ legendaryRecords:'legendary_records_2016_2025_v1.json',
  postseasonRecords:'postseason_records_verified_v1.json',
  postseasonMomentReceipts:'postseason_winners_bracket_record_receipts_2016_2025_v1.json',
  luckPerformance:'fellas-central-luck-performance-v1.json',

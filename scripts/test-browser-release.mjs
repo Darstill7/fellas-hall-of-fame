@@ -2674,6 +2674,23 @@ try{
     if(!await page.locator('[data-canonical-manager-record]').count())errors.push(width+' '+route+' missing canonical career binding');
    }
    if(route==='analytics/record-holders.html'){
+    const ownership=page.locator('#unified-ownership-preview');
+    await ownership.locator('.ownership-row').first().waitFor({timeout:15000});
+    if(await ownership.locator('.ownership-row').count()!==6)errors.push(width+' ownership preview should show six managers');
+    for(const label of ['Hall of Fame','Hall of Shame','Historical','Exclusive','Overall']){
+     const button=ownership.getByRole('button',{name:label,exact:true});
+     await button.click();
+     if(await button.getAttribute('aria-pressed')!=='true')errors.push(width+' ownership selection '+label);
+     const scores=await ownership.locator('.ownership-score').allTextContents();
+     if(scores.some((v,i)=>i&&Number(v)>Number(scores[i-1])))errors.push(width+' ownership ranking order '+label);
+    }
+    await ownership.locator('.ownership-row summary').first().click();
+    if(!await ownership.locator('.ownership-row[open] .ownership-records li').count())errors.push(width+' ownership details missing');
+    await ownership.locator('.ownership-more').click();
+    if(await ownership.locator('.ownership-row').count()<10)errors.push(width+' full ownership leaderboard missing managers');
+    await ownership.locator('.ownership-more').click();
+    if(await ownership.locator('.ownership-row').count()!==6)errors.push(width+' ownership collapse failed');
+
     await page.locator('#record-leaders .leader-card').first().waitFor({timeout:10000});
     const cards=await page.locator('#record-leaders .leader-card').count();
     const remaining=await page.locator('#record-other .leader-card').count();
@@ -2706,7 +2723,8 @@ try{
     else{
      // The legacy 16-category catalog is intentionally collapsed for readers.
      // Open its parent disclosure before testing a nested comparison control.
-     await page.locator('.legacy-record-disclosure').evaluate(element=>{element.open=true;});
+     await page.locator('details.legacy-record-disclosure').filter({has:page.locator('#record-categories')}).evaluate(element=>{element.open=true;});
+     if(await page.locator('#legacy-ownership-collections').count()!==1)errors.push(width+' original collection ownership disclosure missing');
      await disclosures.first().locator('summary').click();
      const detail=await disclosures.first().innerText();
      if(!detail.includes('Next-best different manager:')||!detail.includes('Gap to the record:'))
@@ -2762,11 +2780,24 @@ try{
       links:jumpEntries,expected:targets,opponents:await page.locator('#opponents').count(),
       seasons:await page.locator('#seasons').count()
      }));
+    const ownershipPanel=page.locator('#unified-manager-ownership');
+    await ownershipPanel.locator('.cards').waitFor({timeout:15000});
+    const ownershipEvidence=await page.evaluate(async()=>{
+     const {loadUnifiedOwnership}=await import(new URL('../assets/unified-ownership-source.mjs',location.href).href);
+     const data=await loadUnifiedOwnership();
+     return data.rows.map(({manager,total,rank,sole,shared,positive,infamous,neutral,records})=>({manager,total,rank,sole,shared,positive,infamous,neutral,ids:records.map(r=>r.id).sort()}));
+    });
     const managerActionOptions=await page.locator('#manager option').evaluateAll(nodes=>nodes.map(x=>x.value));
     const currentRecordManagers={Stilly:'stilly',Stew:'stew',Thommy:'tom',Stover:'stover',Birch:'birch',Tony:'tony',Mitch:'mitch',Kuhl:'kuhl',JMid:'jmid',Scott:'scott'};
     for(const [name,slug] of Object.entries(currentRecordManagers)){
      if(!managerActionOptions.includes(name)){errors.push(width+' missing '+name+' record-book selector');continue;}
      await page.locator('#manager').selectOption(name);
+     const evidence=ownershipEvidence.find(r=>r.manager===name);
+     const displayed=await ownershipPanel.locator('.cards .card strong').allTextContents();
+     const expectedOwnership=evidence?[String('#'+evidence.rank),...['total','sole','shared','positive','infamous','neutral'].map(k=>String(evidence[k]))]:[];
+     if(JSON.stringify(displayed)!==JSON.stringify(expectedOwnership))errors.push(width+' '+name+' combined ownership summary mismatch');
+     const ids=await ownershipPanel.locator('[data-unified-ownership-record]').evaluateAll(nodes=>nodes.map(n=>n.dataset.unifiedOwnershipRecord).sort());
+     if(JSON.stringify(ids)!==JSON.stringify(evidence?.ids||[]))errors.push(width+' '+name+' combined ownership record IDs mismatch');
      const urls=await page.locator('#manager-destination a').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')));
      if(urls.length!==2||urls[0]!=='./'+slug+'/'||urls[1]!=='../analytics/manager-report-cards.html?manager='+encodeURIComponent(name))
       errors.push(width+' '+name+' missing correct profile/report-card record-book shortcuts');

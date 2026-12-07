@@ -18,6 +18,13 @@ try{
  run('scripts/rebuild-trade-grade-projection.mjs',['--db-ready',...(check?['--check']:[])]);
  if(!check)run('scripts/regenerate-expanded-records.mjs');
  run('scripts/regenerate-expanded-records.mjs',['--check']);
+ // Ownership is a derived view of these same projections. Validate after all
+ // exporters finish, inside the rollback boundary, before publication.
+ for(const audit of ['legendary','weekly-postseason','expanded','specialist']){
+  const file=audit==='legendary'?'scripts/audit-unified-legendary-ownership.mjs':audit==='weekly-postseason'?'scripts/audit-unified-weekly-postseason.mjs':'scripts/audit-unified-'+audit+'-ownership.mjs';
+  run(file);
+ }
+ run('scripts/test-certified-matchup-discovery.mjs');
  // Validate all written projections again before returning a successful rebuild.
  if(!check){
   for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',['--check']);

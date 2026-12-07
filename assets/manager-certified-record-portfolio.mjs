@@ -1,3 +1,4 @@
+import {loadUnifiedOwnership} from './unified-ownership-source.mjs';
 import {loadLeagueData} from './league-data.mjs';
 export function certifiedPortfolio(data,manager){
  const name=manager==='Tom'?'Thommy':manager;
@@ -37,3 +38,39 @@ export async function mountCertifiedPortfolio(){
  }catch(e){root.textContent='Additional record portfolio temporarily unavailable. Other manager records remain accessible.';console.error(e)}
 }
 if(typeof document!=='undefined')void mountCertifiedPortfolio();
+
+export function unifiedManagerOwnership(data,manager){
+ const name=manager==='Tom'?'Thommy':manager;
+ return data.rows.find(r=>r.manager===name)||null;
+}
+export async function mountUnifiedManagerOwnership(){
+ const root=document.getElementById('unified-manager-ownership'),picker=document.getElementById('manager');
+ if(!root||!picker)return;
+ try{
+ const data=await loadUnifiedOwnership();
+ const draw=()=>{
+ if(!picker.value)return;
+ const row=unifiedManagerOwnership(data,picker.value);
+ root.replaceChildren(el('h2',picker.value+' · league record ownership'),el('p',data.categoryCount+' reconciled categories · through '+data.coverage.year+' Week '+data.coverage.throughWeek+' · historical holder audit pending.','muted'));
+ if(!row){root.append(el('p','No manager entry in the combined ownership preview.','muted'));return}
+ const cards=el('div',null,'cards');
+ for(const [label,value] of [['Overall rank','#'+row.rank],['Records held',row.total],['Exclusive',row.sole],['Shared',row.shared],['Hall of Fame',row.positive],['Hall of Shame',row.infamous],['Historical',row.neutral]]){
+ const card=el('div',null,'card');card.append(el('small',label),el('strong',String(value)));cards.append(card);
+ }
+ root.append(cards);
+ const link=el('a','View league ownership standings');link.href='../analytics/record-holders.html#combined-ownership';root.append(link);
+ if(row.records.length){
+ const details=el('details');details.append(el('summary','Explore '+row.total+' owned records'));
+ const list=el('div',null,'owned-record-grid');
+ for(const r of [...row.records].sort((a,b)=>a.title.localeCompare(b.title))){
+ const card=el('article',null,'owned-record');card.dataset.unifiedOwnershipRecord=r.id;
+ card.append(el('strong',r.title),el('p',r.classification+' · '+(r.shared?'Shared record':'Exclusive record')));list.append(card);
+ }
+ details.append(list);root.append(details);
+ }
+ };
+ picker.addEventListener('change',draw);
+ if(picker.options.length)draw();else{const observer=new MutationObserver(()=>{if(picker.options.length){observer.disconnect();draw()}});observer.observe(picker,{childList:true})}
+ }catch(error){root.replaceChildren(el('p','Combined ownership preview unavailable. Individual certified records remain accessible.','muted'));console.error(error)}
+}
+if(typeof document!=='undefined')void mountUnifiedManagerOwnership();
