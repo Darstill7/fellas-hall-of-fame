@@ -151,3 +151,29 @@ export function reviewSpecialistOwnership(fortune,trade,revenge){
  }
  return result;
 }
+
+// Existing complete-week specialist collection. Prefer full-career certified
+// definitions over completed-season snapshots of the same career metric.
+export const weeklySpecialistOwnershipReview=Object.freeze({
+ 'Most career weekly scoring titles':{action:'canonical-only',canonicalId:'weekly-highs-career'},
+ 'Most weekly scoring titles in one season':{action:'canonical-only',canonicalId:'weekly-highs-season'},
+ 'Longest single-season weekly scoring-title streak':{action:'canonical-only',canonicalId:'weekly-high-streak'},
+ 'Most career top-three weekly scores':{action:'distinct',canonicalId:'career-top-three-weekly-scores'},
+ 'Most top-three weeks in one season':{action:'distinct',canonicalId:'season-top-three-weekly-scores'},
+ 'Longest top-three weekly scoring streak':{action:'distinct',canonicalId:'top-three-weekly-streak'},
+ 'Most weeks above league average in one season':{action:'distinct',canonicalId:'season-above-average-weeks'},
+ 'Most career weeks as lowest scorer':{action:'canonical-only',canonicalId:'weekly-lows-career'},
+ 'Most second-highest scores in losses':{action:'distinct',canonicalId:'career-second-highest-score-losses'},
+ 'Most narrow defeats in a season':{action:'distinct',canonicalId:'season-close-losses-three'},
+ 'Largest schedule advantage':{action:'distinct',canonicalId:'season-schedule-surplus-max'},
+ 'Largest schedule disadvantage':{action:'distinct',canonicalId:'season-schedule-surplus-min'}
+});
+export function reviewWeeklySpecialistOwnership(labels,combined){
+ if(labels.length!==Object.keys(weeklySpecialistOwnershipReview).length||new Set(labels).size!==labels.length)throw Error('Weekly specialist inventory mismatch');
+ const existing=new Set(combined.categories.map(c=>c.id));
+ return labels.map(label=>{
+ const r=weeklySpecialistOwnershipReview[label];
+ if(!r||(r.action==='distinct'?existing.has(r.canonicalId):!existing.has(r.canonicalId)))throw Error('Unreviewed weekly specialist '+label);
+ return {label,...r};
+ });
+}
