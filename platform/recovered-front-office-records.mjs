@@ -78,7 +78,7 @@ export function buildRecoveredFrontOffice(games,playoffs,starts,identity,claims,
   const shares=accepted.filter(t=>sum(t)>0).map(t=>({manager:t.manager,year:t.year,week:t.week,share:Math.round(sum(t,p)/sum(t)*10000)/100,evidence:receipt(t)}));
   metricAdd('largest-team-scoring-share','Largest share of positive team score',shares,'share','high','%','Positive team score; other negative positional scores can produce shares over 100%.');
   const comparisons=pairs.map(([t,o])=>({manager:t.manager,year:t.year,week:t.week,points:sum(t,p)/100,edge:(sum(t,p)-sum(o,p))/100,loss:sum(t)<sum(o),evidence:[receipt(t),receipt(o)]}));
-  metricAdd('highest-position-score-in-loss','Highest score while losing the positional battle',comparisons.filter(r=>r.loss),'points','high','pts','Both opposing lineups reconcile to actual team scores; positional points strictly below opponent at the same position, regardless of overall matchup result.');
+  metricAdd('highest-position-score-in-loss','Highest positional score in an overall matchup loss',comparisons.filter(r=>r.loss),'points','high','pts','Both opposing lineups reconcile to actual team scores; the manager lost the overall matchup, regardless of the positional result.');
   metricAdd('largest-head-to-head-position-edge','Largest head-to-head positional edge',comparisons,'edge','high','pts','Both opposing lineups reconcile to actual team scores.');
  }
  const covered=new Set(coverage.filter(r=>completed.has(r.year)&&r.throughWeek>=18).map(r=>r.year));
