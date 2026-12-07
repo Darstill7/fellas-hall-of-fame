@@ -8,6 +8,8 @@ export function buildPlayerMilestoneWatch(career,rosters){
   active.set(String(p.id),t.manager);
  }
  const watches=[];
+ const leaders={starts:Math.max(...career.players.map(p=>p.starts)),points:Math.max(...career.players.map(p=>Math.round(p.points*100)))};
+ const holders={starts:career.players.filter(p=>p.starts===leaders.starts),points:career.players.filter(p=>Math.round(p.points*100)===leaders.points)};
  for(const p of career.players){
   if(!active.has(p.playerId)||!p.recent.some(r=>r.week===c.throughWeek))continue;
   const recent=p.recent.filter(r=>r.week>=c.throughWeek-3);
@@ -20,6 +22,13 @@ export function buildPlayerMilestoneWatch(career,rosters){
   const common={playerId:p.playerId,name:p.name,manager:active.get(p.playerId),year:c.year,throughWeek:c.throughWeek,remaining,scope:career.scope};
   if(startsGap<=Math.min(2,remaining))watches.push({...common,id:p.playerId+':starts:'+nextStarts,metric:'starts',current:p.starts,target:nextStarts,gap:startsGap,unit:'starts',qualification:'Requires starts in remaining regular-season matchups.'});
   if(max>0&&pointsGap<=max*Math.min(2,remaining))watches.push({...common,id:p.playerId+':points:'+nextPoints,metric:'points',current:total/100,target:nextPoints/100,gap:pointsGap/100,unit:'pts',qualification:'Within two weeks of observed recent scoring ceiling; conditional, not a prediction.'});
+  for(const metric of ['starts','points']){
+   const current=metric==='starts'?p.starts:total,record=leaders[metric],gap=record-current;
+   const ceiling=metric==='starts'?Math.min(2,remaining):max*Math.min(2,remaining);
+   if(gap<0||ceiling<=0||gap+1>ceiling||holders[metric].some(h=>h.playerId===p.playerId))continue;
+   const scale=metric==='starts'?1:100;
+   watches.push({...common,id:p.playerId+':record:'+metric,metric,kind:'record-challenge',current:current/scale,target:record/scale,gap:gap/scale,breakGap:(gap+1)/scale,holders:holders[metric].map(h=>({playerId:h.playerId,name:h.name})),unit:metric==='starts'?'starts':'pts',qualification:'Observed regular-season career leader; conditional on remaining eligible starts, not an all-era record or prediction.'});
+  }
  }
  return watches.sort((a,b)=>a.playerId.localeCompare(b.playerId)||a.metric.localeCompare(b.metric));
 }
