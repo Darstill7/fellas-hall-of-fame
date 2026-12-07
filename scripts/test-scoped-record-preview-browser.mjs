@@ -83,5 +83,32 @@ try{
  const stale=await browser.newPage();
  await stale.route('**/data/fellas-central-player-record-preview-v1.json',route=>route.fulfill({json:{...playerData,managerOwnershipCreditsAdded:1}}));
  await stale.goto(base+'labs/player-record-preview.html');await stale.getByText('Preview unavailable or stale.').waitFor();assert.equal(await stale.locator('[data-player-record]').count(),0);await stale.close();
+ const careerData=JSON.parse(fs.readFileSync('data/fellas-central-player-career-preview-v1.json','utf8'));
+ const known=careerData.players.find(p=>playerData.players.some(r=>r.playerId===p.playerId&&r.recordCount>0));assert(known);
+ for(const width of [390,1280]){
+  const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'labs/player-directory-preview.html');
+  const search=page.locator('#player-directory-search');await search.waitFor();
+  assert.equal(await page.locator('[data-player-id]').count(),Math.min(20,careerData.players.length));
+  await search.fill(known.name);
+  await page.locator('[data-player-id]').filter({hasText:known.name}).first().waitFor();
+  const button=page.locator('[data-player-id='+JSON.stringify(known.playerId)+']');await button.click();
+  const profile=page.locator('#dynamic-player-profile');
+  assert((await profile.textContent()).includes(known.name));
+  assert(await profile.getByRole('heading',{name:'Season production'}).isVisible());
+  assert(await profile.getByRole('heading',{name:'Production by manager'}).isVisible());
+  assert(await profile.getByRole('heading',{name:'Championship achievements'}).isVisible());
+  assert.equal(new URL(page.url()).searchParams.get('player'),known.playerId);
+  await page.reload();await profile.getByRole('heading',{name:known.name+' · '+known.position}).waitFor();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Directory horizontal overflow');
+  await page.screenshot({path:'/tmp/fellas-scoped-preview/directory-'+engine+'-'+width+'.png',fullPage:true});
+  await search.fill('zz-no-player-zz');assert.equal(await page.locator('[data-player-id]').count(),0);
+  assert.deepEqual(errors,[]);await page.close();
+ }
+ const linked=await browser.newPage();await linked.goto(base+'labs/player-record-preview.html');
+ const card=linked.locator('[data-player-record]').first();await card.waitFor();await card.getByText(/Player rankings/).click();
+ const playerLink=card.locator('a[href*="player-directory-preview"]').first();const dest=await playerLink.getAttribute('href');assert(dest);await playerLink.click();
+ assert.equal(new URL(linked.url()).searchParams.get('player'),new URL(dest,base+'labs/').searchParams.get('player'));
+ await linked.locator('#dynamic-player-profile h2').waitFor();await linked.close();
  console.log('PASS scoped record preview '+engine+' desktop/mobile, search, filters, rankings, portfolio, pagination, stale-data withholding');
 }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
