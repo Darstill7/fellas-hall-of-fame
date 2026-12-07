@@ -8,6 +8,11 @@ on:
       - '_config.yml'
       - 'labs/*preview.html'
       - 'assets/next-major-release-bundle.mjs'
+      - 'assets/nfl-ranking-context.mjs'
+      - 'assets/record-display-language.mjs'
+      - 'assets/record-discovery.css'
+      - 'analytics/draft-intelligence.html'
+      - 'analytics/trade-museum.html'
       - 'data/fellas-next-major-website-bundle-v1.json'
       - 'data-integrity/trade-grading-v2/**'
   push:
@@ -59,7 +64,7 @@ jobs:
             cmp "$file" "_site/$file"
           done
           if test -f data/fellas-next-major-website-bundle-v1.json; then
-            for file in data/fellas-next-major-website-bundle-v1.json assets/next-major-release-bundle.mjs assets/dynamic-player-profile.mjs assets/player-record-preview.mjs assets/player-milestone-watch.mjs assets/scoped-record-preview.mjs labs/record-book-release-preview.html labs/scoped-record-preview.html labs/player-record-preview.html labs/player-directory-preview.html labs/historical-research-preview.html; do
+            for file in data/fellas-next-major-website-bundle-v1.json assets/next-major-release-bundle.mjs assets/nfl-ranking-context.mjs assets/record-display-language.mjs assets/record-discovery.css analytics/draft-intelligence.html analytics/trade-museum.html assets/dynamic-player-profile.mjs assets/player-record-preview.mjs assets/player-milestone-watch.mjs assets/scoped-record-preview.mjs labs/record-book-release-preview.html labs/scoped-record-preview.html labs/player-record-preview.html labs/player-directory-preview.html labs/historical-research-preview.html; do
               test -s "_site/$file"
               cmp "$file" "_site/$file"
             done
