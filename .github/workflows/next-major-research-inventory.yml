@@ -15,6 +15,7 @@ on:
       - 'assets/scoped-record-preview.mjs'
       - 'assets/player-record-preview.mjs'
       - 'assets/player-milestone-watch.mjs'
+      - 'scripts/test-player-milestone-watch.mjs'
       - 'labs/player-record-preview.html'
       - 'assets/league-data.mjs'
       - 'labs/scoped-record-preview.html'
@@ -30,6 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/test-player-milestone-watch.mjs
       - run: node platform/build-fellas-central-db.mjs
       - run: node scripts/audit-recovered-positional-records.mjs
       - run: node scripts/audit-recovered-faab-records.mjs
