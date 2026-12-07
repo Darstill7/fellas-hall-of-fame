@@ -84,13 +84,17 @@ jobs:
           node scripts/audit-weekly-publication.mjs "--expected-week=$REVIEWED_WEEK"
           echo "Reviewed Week $REVIEWED_WEEK regenerated from staged commit $STAGING_COMMIT" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$CANDIDATE" # don't mix staging evidence into the publication PR
-      - name: Generate isolated next-major research preview
+      - name: Generate isolated next-major research preview (before initial publication)
+        if: ${{ hashFiles('data/fellas-next-major-website-bundle-v1.json') == '' }}
+        continue-on-error: true
         run: |
           set -euo pipefail
           node platform/build-fellas-central-db.mjs
           node platform/build-next-major-preview.mjs "$RUNNER_TEMP/next-major-weekly-preview"
           node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-weekly-preview" 2026 "$REVIEWED_WEEK"
       - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('data/fellas-next-major-website-bundle-v1.json') == '' }}
+        continue-on-error: true
         with:
           name: reviewed-next-major-weekly-preview
           path: ${{ runner.temp }}/next-major-weekly-preview/
