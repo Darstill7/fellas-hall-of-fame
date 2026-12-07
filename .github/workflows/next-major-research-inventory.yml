@@ -4,6 +4,8 @@ on:
     branches: ['development/fellas-next-major-release']
     paths:
       - 'scripts/inventory-next-record-review.mjs'
+      - 'scripts/verify-next-major-preview-bundle.mjs'
+      - '.github/workflows/prepare-approved-weekly-release.yml'
       - 'scripts/audit-recovered-positional-records.mjs'
       - 'scripts/audit-recovered-faab-records.mjs'
       - 'scripts/audit-recovered-championship-keeper.mjs'
@@ -63,7 +65,18 @@ jobs:
           cmp "$RUNNER_TEMP/historical-research-preview.json" "$RUNNER_TEMP/historical-research-repeat.json"
           git diff --exit-code -- data
       - name: Certify coordinated release preview
-        run: node platform/build-next-major-preview.mjs "$RUNNER_TEMP/next-major-preview"
+        run: |
+          node platform/build-next-major-preview.mjs "$RUNNER_TEMP/next-major-preview"
+          read -r YEAR WEEK <<< "$(node -e 'const x=require("./data/fellas-central-certified-matchup-records-v1.json");console.log(x.coverage.year,x.coverage.throughWeek)')"
+          node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-preview" "$YEAR" "$WEEK"
+          if node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-preview" "$YEAR" "$((WEEK==1?2:WEEK-1))"; then
+            echo "::error::Stale week was accepted"; exit 1
+          fi
+          cp -a "$RUNNER_TEMP/next-major-preview" "$RUNNER_TEMP/next-major-tampered"
+          printf '\n' >> "$RUNNER_TEMP/next-major-tampered/fellas-central-player-record-preview-v1.json"
+          if node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-tampered" "$YEAR" "$WEEK"; then
+            echo "::error::Tampered bundle was accepted"; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: next-record-review-inventory
