@@ -82,3 +82,16 @@ for(const r of postseasonReview){
 }
 assert.throws(()=>reviewPostseasonOwnership({...postseason,records:{...postseason.records,unexpected:[]}},combined,establishedReview),/inventory mismatch/);
 console.log('PASS: postseason ownership definition inventory and tied holder derivation');
+
+import {resolveOwnershipReviews,reviewSpecialistOwnership} from '../assets/combined-record-ownership.mjs';
+const resolved=resolveOwnershipReviews(legendaryReview,establishedReview,postseasonReview);
+assert.equal(resolved.length,9);
+assert.equal(resolved.filter(r=>r.action==='distinct').length,2);
+assert.equal(resolved.filter(r=>r.action==='canonical-only').length,3);
+assert.equal(resolved.filter(r=>r.action==='scope-only').length,3);
+assert.equal(resolved.filter(r=>r.action==='achievement-only').length,1);
+const specialist=reviewSpecialistOwnership(...['fellas-central-fortune-v1.json','championship_trade_awards_2020_2025_v1.json','playoff_trade_revenge_2020_2025_v1.json'].map(file=>JSON.parse(fs.readFileSync('data/'+file,'utf8'))));
+assert.equal(specialist.length,4);
+assert.equal(new Set(specialist.map(r=>r.id)).size,4);
+assert(specialist.every(r=>r.holders.length&&Number.isFinite(r.value)&&r.scope));
+console.log('PASS: nine ownership policy resolutions and four specialist categories');
