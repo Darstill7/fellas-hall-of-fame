@@ -53,7 +53,7 @@ try{
   assert(await cards.first().locator('details').nth(1).evaluate(e=>e.open));
   assert(await cards.first().locator('.rb30-ranking-selected').isVisible());
   await page.locator('#scoped-search').fill('zz-no-record-zz');assert.equal(await cards.count(),0);assert(await page.getByText('No matching records.').isVisible());
-  await page.locator('#scoped-search').fill('');await page.locator('#scoped-manager').selectOption('');await page.locator('#scoped-family').selectOption('');
+  await page.locator('#scoped-search').fill('');await page.locator('#scoped-manager').selectOption('');await page.locator('#scoped-family').selectOption('');await page.locator('#scoped-layout').selectOption('compact');assert.equal(await page.locator('.rb30-results').getAttribute('data-layout'),'compact');await page.locator('#scoped-layout').selectOption('cards');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
   assert.deepEqual(errors,[]);
   await page.screenshot({path:'/tmp/fellas-scoped-preview/'+engine+'-'+width+'.png',fullPage:true});await page.close();
@@ -103,6 +103,14 @@ try{
   await page.reload();await profile.getByRole('heading',{name:known.name+' · '+known.position}).waitFor();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Directory horizontal overflow');
   await page.screenshot({path:'/tmp/fellas-scoped-preview/directory-'+engine+'-'+width+'.png',fullPage:true});
+  assert(!(await search.isVisible()),'Focused profile should hide directory');
+  await page.getByRole('button',{name:/Back to player database/}).click();
+  assert.equal(await search.inputValue(),known.name,'Search should survive profile return');
+  await search.fill('');await page.locator('#player-directory-sort').selectOption('starts');
+  const expected=[...careerData.players].sort((a,b)=>b.starts-a.starts||a.name.localeCompare(b.name))[0];
+  assert.equal(await page.locator('[data-player-id]').first().getAttribute('data-player-id'),expected.playerId);
+  await page.locator('.player-position-tabs button').filter({hasText:/^QB$/}).click();
+  assert(await page.locator('[data-player-id]').first().isVisible());
   await search.fill('zz-no-player-zz');assert.equal(await page.locator('[data-player-id]').count(),0);
   assert.deepEqual(errors,[]);await page.close();
  }
@@ -115,6 +123,11 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'labs/record-book-release-preview.html');
   await page.locator('.collection').first().waitFor();assert.equal(await page.locator('.collection').count(),4);
+  const hubSearch=page.locator('#hub-query');await hubSearch.fill(known.name);
+  const hit=page.locator('.hub-search-hit').filter({hasText:known.name}).filter({hasText:'Player profile'}).first();await hit.waitFor();assert((await hit.getAttribute('href')).includes('player='));
+  await hubSearch.fill('zz-no-record-zz');assert.equal(await page.locator('.hub-search-hit').count(),0);await hubSearch.fill('');
+  assert(await page.locator('#hub-board .hub-board-row').first().isVisible());
+  assert.equal(await page.locator('#release-metrics .data-stat').count(),3);
   assert((await page.locator('#release-summary').textContent()).includes('204 additional research categories'));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Release hub horizontal overflow');
   await page.screenshot({path:'/tmp/fellas-scoped-preview/release-hub-'+engine+'-'+width+'.png',fullPage:true});
