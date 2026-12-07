@@ -1,0 +1,64 @@
+// Player-owned championship research; separate from manager ownership.
+export function validatePlayerRecordPreview(data,certified){
+ if(data?.schema!=='fellas-central-player-record-preview-v1'||data.status!=='development-preview-not-published'||data.categoryCount!==19||data.categories?.length!==19||data.managerOwnershipCreditsAdded!==0||!Array.isArray(data.players))throw Error('Invalid player record preview');
+ const cov=data.coverage;
+ if(cov?.ledgerYear!==certified.coverage.year||cov?.ledgerWeek!==certified.coverage.throughWeek||!Number.isInteger(cov.observed)||cov.observed!==cov.linked+cov.unresolved)throw Error('Player record coverage mismatch');
+ const players=new Map(data.players.map(p=>[p.playerId,p]));if(players.size!==data.players.length)throw Error('Duplicate player identity');
+ const ids=new Set(),expected=new Map();
+ for(const c of data.categories){
+  if(!c.id||ids.has(c.id)||c.ownerType!=='player'||c.managerOwnershipEligible!==false||!c.scope||!['high','low'].includes(c.direction)||!c.rankings?.length||!c.holders?.length)throw Error('Invalid player category '+c.id);
+  ids.add(c.id);const seen=new Set();let previous,rank;
+  for(const [i,r] of c.rankings.entries()){
+   if(!players.has(r.playerId)||seen.has(r.playerId)||!Number.isFinite(r.value)||!r.evidence?.length||(i&&(c.direction==='high'?r.value>previous:r.value<previous)))throw Error('Invalid player ranking '+c.id);
+   seen.add(r.playerId);if(i===0||r.value!==previous)rank=i+1;if(r.rank!==rank)throw Error('Player rank mismatch');previous=r.value;
+   if(!expected.has(r.playerId))expected.set(r.playerId,[]);
+   expected.get(r.playerId).push(JSON.stringify([c.id,r.rank,r.value,c.unit,r.rank===1]));
+  }
+  if(c.value!==c.rankings[0].value||JSON.stringify([...c.holders].sort())!==JSON.stringify(c.rankings.filter(r=>r.rank===1).map(r=>r.playerId).sort()))throw Error('Player holder mismatch');
+ }
+ for(const p of data.players){
+  if(!p.name||!Array.isArray(p.records)||p.recordCount!==p.records.filter(r=>r.holder).length||JSON.stringify(p.records.map(r=>JSON.stringify([r.id,r.rank,r.value,r.unit,r.holder])).sort())!==JSON.stringify((expected.get(p.playerId)??[]).sort()))throw Error('Player portfolio mismatch '+p.playerId);
+ }
+ return data;
+}
+const norm=x=>String(x??'').trim().toLowerCase();
+export function filterPlayerRecords(data,{query='',playerId='',mode='holders'}={}){
+ const terms=norm(query).split(/\s+/).filter(Boolean);
+ return data.categories.filter(c=>(!playerId||(mode==='portfolio'?c.rankings.some(r=>r.playerId===playerId):c.holders.includes(playerId)))&&terms.every(t=>norm([c.title,c.scope,...c.rankings.filter(r=>r.rank===1).map(r=>r.name)].join(' ')).includes(t)));
+}
+export function playerRecordPortfolio(data,playerId){return data.players.find(p=>p.playerId===String(playerId))??null}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+export function renderPlayerRecordPortfolio(host,data,playerId){
+ host.replaceChildren();const p=playerRecordPortfolio(data,playerId);
+ host.append(el('h2','Championship record portfolio'));
+ if(!p){host.append(el('p','No qualifying linked championship starter observations.'));return;}
+ host.append(el('p',p.name+' · '+p.recordCount+' scoped records held · '+p.records.length+' qualifying categories'));
+ const list=el('ul');for(const r of p.records){const li=el('li',r.title+' — #'+r.rank+' · '+fmt(r.value)+' '+r.unit+(r.holder?' · Record holder':''));list.append(li)}host.append(list);
+}
+export function mountPlayerRecordPreview(host,data){
+ if(!host||host.dataset.mounted)return;host.dataset.mounted='yes';
+ const controls=el('div',null,'rb30-controls'),search=el('input'),player=el('select'),mode=el('select');
+ search.type='search';search.id='player-record-search';search.placeholder='Search records or holders';
+ player.id='player-record-player';player.append(new Option('All players',''));for(const p of [...data.players].sort((a,b)=>a.name.localeCompare(b.name)||a.playerId.localeCompare(b.playerId)))player.append(new Option(p.name,p.playerId));
+ mode.id='player-record-mode';mode.append(new Option('Records held','holders'),new Option('Player portfolio','portfolio'));
+ for(const [label,input] of [['Search',search],['Player',player],['View',mode]]){const field=el('div'),l=el('label',label);l.htmlFor=input.id;field.append(l,input);controls.append(field)}
+ const status=el('p');status.setAttribute('aria-live','polite');status.setAttribute('role','status');
+ const portfolio=el('section',null,'player-portfolio'),results=el('div',null,'rb30-results');
+ function paint(){
+  const rows=filterPlayerRecords(data,{query:search.value,playerId:player.value,mode:mode.value});
+  status.textContent=rows.length+' matching player records';results.replaceChildren();portfolio.hidden=!player.value||mode.value!=='portfolio';
+  if(!portfolio.hidden)renderPlayerRecordPortfolio(portfolio,data,player.value);else portfolio.replaceChildren();
+  for(const c of rows){
+   const card=el('article',null,'rb30-result');card.dataset.playerRecord=c.id;
+   const qualification=el('details');qualification.append(el('summary','Coverage and qualification'),el('p',c.scope),el('p',c.entries+' qualifying observations.'));
+   const rankings=el('details');rankings.append(el('summary','Player rankings ('+c.rankings.length+')'));
+   const list=el('ol',null,'rb30-ranking-list');
+   for(const r of c.rankings){const li=el('li'),detail=el('div');detail.append(el('strong',r.name),el('small',r.evidence.map(e=>e.year+' W'+e.week+' · '+e.manager).join(' / ')));li.append(el('span','#'+r.rank),detail,el('strong',fmt(r.value)));if(r.playerId===player.value)li.classList.add('rb30-ranking-selected');list.append(li)}
+   rankings.append(list);card.append(el('h2',c.title,'scoped-record-title'),el('strong',fmt(c.value)+' '+c.unit),el('span',c.rankings.filter(r=>r.rank===1).map(r=>r.name).join(' · ')),qualification,rankings);results.append(card);
+  }
+  if(!rows.length)results.append(el('p','No matching player records.'));
+ }
+ for(const input of [search,player,mode])input.addEventListener(input===search?'input':'change',paint);
+ host.append(el('p',data.coverage.years.join(', ')+' · '+data.coverage.linked+' linked starter observations · '+data.coverage.unresolved+' unresolved'),controls,status,portfolio,results);paint();
+}
