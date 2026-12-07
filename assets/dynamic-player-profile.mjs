@@ -14,7 +14,7 @@ const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 export function renderDynamicPlayerProfile(host,profile){
  host.replaceChildren();
  if(!profile){host.append(el('p','No qualifying observed regular-season starter history.'));return;}
- host.append(el('h2',profile.name+' · '+profile.position),el('p',fmt(profile.points)+' observed career starter points · '+profile.starts+' starts'),el('p',profile.scope));
+ const hero=el('div',null,'player-profile-hero');hero.append(el('p','PLAYER PROFILE','player-kicker'),el('h2',profile.name+' · '+profile.position));const metrics=el('div',null,'player-metrics');for(const [value,label] of [[fmt(profile.points),'Starter points'],[fmt(profile.starts),'Starts'],[fmt(profile.points/profile.starts),'Points per start']]){const stat=el('div');stat.append(el('strong',value),el('small',label));metrics.append(stat)}hero.append(metrics);host.append(hero);
  if(profile.milestones.length){
   const watch=el('section',null,'player-milestone-watch');watch.append(el('h3','Upcoming Milestone Watch'));
   for(const m of profile.milestones){
@@ -25,7 +25,7 @@ export function renderDynamicPlayerProfile(host,profile){
   }host.append(watch);
  }
  for(const [title,rows,key] of [['Season production',profile.seasons,'year'],['Production by manager',profile.managerProduction,'manager']]){
-  const section=el('section');section.append(el('h3',title));const list=el('ul');for(const r of rows)list.append(el('li',r[key]+' · '+fmt(r.points)+' pts · '+r.starts+' starts'));section.append(list);host.append(section);
+  const section=el('section');section.append(el('h3',title));const table=el('table',null,'player-production-table'),head=el('thead'),tr=el('tr');for(const name of [key==='year'?'Season':'Manager','Points','Starts','Pts/start']){const th=el('th',name);th.scope='col';tr.append(th)}head.append(tr);table.append(head);const body=el('tbody');for(const r of rows){const row=el('tr');for(const value of [r[key],fmt(r.points),r.starts,fmt(r.points/r.starts)])row.append(el('td',String(value)));body.append(row)}table.append(body);section.append(table);host.append(section);
  }
  if(profile.achievements){const a=el('section');a.append(el('h3','Championship achievements'),el('p',profile.achievements.recordCount+' scoped player records held'));const list=el('ul');for(const r of profile.achievements.records.filter(r=>r.holder))list.append(el('li',r.title+' · '+fmt(r.value)+' '+r.unit));a.append(list);host.append(a)}
 }
@@ -43,24 +43,42 @@ export function validatePlayerCareer(data,certified){
  return data;
 }
 export function mountPlayerDirectory(host,career,records,rosters){
- const search=el('input');search.type='search';search.id='player-directory-search';search.placeholder='Find a player by name';
+ const search=el('input');search.type='search';search.id='player-directory-search';search.placeholder='Search players by name';
  const label=el('label','Find a player');label.htmlFor=search.id;
- const status=el('p');status.setAttribute('role','status');
- const list=el('div',null,'player-directory-list'),profile=el('section',null,'dynamic-player-profile');profile.id='dynamic-player-profile';
- const more=el('button','Show more players');more.type='button';
- let limit=20;
- function open(id){
+ const status=el('p',null,'player-directory-status');status.setAttribute('role','status');
+ const directory=el('div',null,'player-directory-discovery'),list=el('div',null,'player-directory-list'),profile=el('section',null,'dynamic-player-profile');profile.id='dynamic-player-profile';
+ const more=el('button','Show more players','player-more');more.type='button';
+ const back=el('button','← Back to player database','player-back');back.type='button';
+ const positions=el('div',null,'player-position-tabs');positions.setAttribute('role','group');positions.setAttribute('aria-label','Filter by position');
+ const sort=el('select');sort.id='player-directory-sort';for(const [key,title] of [['points','Starter points'],['starts','Starts'],['average','Points per start'],['name','Player name']])sort.append(new Option(title,key));
+ const sortLabel=el('label','Sort by');sortLabel.htmlFor=sort.id;const sortField=el('div');sortField.append(sortLabel,sort);
+ const searchField=el('div');searchField.append(label,search);const toolbar=el('div',null,'player-directory-toolbar');toolbar.append(searchField,sortField);
+ let limit=20,position='',lastSelected=null;
+ function state(){const url=new URL(location.href);return url.searchParams}
+ const params=state();search.value=params.get('q')??'';position=params.get('position')??'';sort.value=params.get('sort')??'points';if(!sort.value)sort.value='points';
+ const allPositions=['',...new Set(career.players.map(p=>p.position))];if(!allPositions.includes(position))position='';
+ for(const pos of allPositions){const b=el('button',pos||'All');b.type='button';b.dataset.position=pos;b.addEventListener('click',()=>{position=pos;limit=20;paint();persist()});positions.append(b)}
+ function persist(id=null,push=false){const url=new URL(location.href);for(const [key,v] of [['q',search.value.trim()],['position',position],['sort',sort.value==='points'?'':sort.value],['player',id]]){if(v)url.searchParams.set(key,v);else url.searchParams.delete(key)}history[push?'pushState':'replaceState'](null,'',url)}
+ function open(id,push=true){
   const p=buildPlayerProfile(career,records,rosters,id);renderDynamicPlayerProfile(profile,p);
-  const url=new URL(location.href);url.searchParams.set('player',id);history.replaceState(null,'',url);
-  profile.tabIndex=-1;profile.focus();
+  directory.hidden=true;back.hidden=false;profile.hidden=false;lastSelected=id;if(push)persist(id,true);
+  profile.tabIndex=-1;profile.focus();profile.scrollIntoView({block:'start'});
+ }
+ function close(push=true){
+  directory.hidden=false;back.hidden=true;profile.hidden=true;if(push)persist(null,true);
+  paint();const button=[...list.children].find(b=>b.dataset.playerId===lastSelected);(button||search).focus();
  }
  function paint(){
+  for(const b of positions.children)b.setAttribute('aria-pressed',String(b.dataset.position===position));
   const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const rows=career.players.filter(p=>terms.every(t=>(p.name+' '+p.position).toLowerCase().includes(t))).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+  const metric=p=>sort.value==='average'?p.points/p.starts:sort.value==='starts'?p.starts:p.points;
+  const rows=career.players.filter(p=>(!position||p.position===position)&&terms.every(t=>(p.name+' '+p.position).toLowerCase().includes(t))).sort((a,b)=>sort.value==='name'?a.name.localeCompare(b.name):metric(b)-metric(a)||a.name.localeCompare(b.name));
   list.replaceChildren();status.textContent='Showing '+Math.min(limit,rows.length)+' of '+rows.length+' players';more.hidden=rows.length<=limit;
-  for(const p of rows.slice(0,limit)){const b=el('button',p.name+' · '+p.position+' · '+fmt(p.points)+' pts');b.type='button';b.dataset.playerId=p.playerId;b.addEventListener('click',()=>open(p.playerId));list.append(b)}
+  for(const [i,p] of rows.slice(0,limit).entries()){const b=el('button',null,'player-leader-row');b.type='button';b.dataset.playerId=p.playerId;const name=el('span',null,'player-leader-name');name.append(el('strong',p.name),el('small',fmt(p.starts)+' starts'));const value=el('span',null,'player-leader-value');value.append(el('strong',fmt(metric(p))),el('small',sort.value==='starts'?'starts':sort.value==='average'?'pts/start':'pts'));b.append(el('span',String(i+1).padStart(2,'0'),'player-leader-rank'),el('span',p.position,'player-position'),name,value,el('span','›','player-leader-chevron'));b.addEventListener('click',()=>open(p.playerId));list.append(b)}
+  if(!rows.length)list.append(el('p','No matching players. Change your search or position filter.'));
  }
- search.addEventListener('input',()=>{limit=20;paint()});more.addEventListener('click',()=>{limit+=20;paint()});
- host.append(label,search,status,list,more,profile);paint();
- const id=new URL(location.href).searchParams.get('player');if(id)open(id);
+ search.addEventListener('input',()=>{limit=20;paint();persist()});sort.addEventListener('change',()=>{limit=20;paint();persist()});more.addEventListener('click',()=>{limit+=20;paint()});back.addEventListener('click',()=>close());
+ window.addEventListener('popstate',()=>{const p=state();search.value=p.get('q')??'';position=p.get('position')??'';sort.value=p.get('sort')??'points';const id=p.get('player');if(id)open(id,false);else close(false)});
+ directory.append(toolbar,positions,status,list,more);host.append(directory,back,profile);back.hidden=true;profile.hidden=true;paint();
+ const id=params.get('player');if(id)open(id,false);
 }
