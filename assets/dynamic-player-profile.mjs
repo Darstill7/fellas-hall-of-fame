@@ -12,7 +12,7 @@ export function buildPlayerProfile(career,records,rosters,playerId){
  const rosterValid=rosters?.season===career.coverage.year&&rosters.teams?.length===10&&rosters.teams.every(t=>t.startersWeek===career.coverage.throughWeek+1&&Array.isArray(t.starters)&&Array.isArray(t.bench));
  const owners=rosterValid?rosters.teams.filter(t=>[...t.starters,...t.bench].some(x=>String(x.id)===id)):[];
  const currentManager=owners.length===1?normalizeManager(owners[0].manager):null;
- return {playerId:id,name:p.name,position:p.position,currentManager,rosterKnown:rosterValid&&owners.length<=1,scope:career.scope,coverage:career.coverage,starts:p.starts,points:p.points,seasons:p.seasons,managerProduction:p.managerProduction,recent:p.recent,achievements,milestones,recordCategories:records.categories};
+ return {playerId:id,name:p.name,position:p.position,currentManager,rosterKnown:rosterValid&&owners.length<=1,scope:career.scope,coverage:career.coverage,starts:p.starts,points:p.points,seasons:p.seasons,managerProduction:p.managerProduction,recent:p.recent,achievements,milestones,recordCategories:records.categories,seasonRankings:p.seasonRankings??[]};
 }
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
@@ -21,6 +21,14 @@ export function renderDynamicPlayerProfile(host,profile){
  if(!profile){host.append(el('p','No qualifying observed regular-season starter history.'));return;}
  const hero=el('div',null,'player-profile-hero');hero.append(el('p','PLAYER PROFILE','player-kicker'),el('h2',profile.name+' · '+profile.position));const metrics=el('div',null,'player-metrics');for(const [value,label] of [[fmt(profile.points),'Starter points'],[fmt(profile.starts),'Starts'],[fmt(profile.points/profile.starts),'Points per start']]){const stat=el('div');stat.append(el('strong',value),el('small',label));metrics.append(stat)}if(profile.rosterKnown)hero.append(el('p',profile.currentManager?'Currently rostered by '+profile.currentManager:'Not on a current Fellas roster','player-roster-status'));
  hero.append(metrics);host.append(hero);
+ const finishes=[...profile.seasonRankings].sort((a,b)=>b.year-a.year);
+ if(finishes.length){
+  const section=el('section',null,'player-season-finishes');section.append(el('h3','NFL fantasy season finishes'),el('p','Sleeper half-PPR · full NFL regular season · QB, RB, WR, TE and D/ST. Separate from Fellas starter production.','player-context'));
+  const complete=finishes.filter(r=>r.complete);
+  if(complete.length){const best=[...complete].sort((a,b)=>a.positionRank-b.positionRank||b.year-a.year)[0],summary=el('div',null,'player-metrics');for(const [value,label] of [[best.position+best.positionRank,'Best positional finish'],['#'+Math.min(...complete.map(r=>r.overallRank)),'Best overall finish'],[String(complete.filter(r=>r.positionRank<=10).length),'Top-10 position seasons']]){const stat=el('div');stat.append(el('strong',value),el('small',label));summary.append(stat)}section.append(summary)}
+  const table=el('table',null,'player-production-table'),head=el('thead'),tr=el('tr');for(const name of ['Year','Position','Overall','Points','PPG']){const th=el('th',name);th.scope='col';tr.append(th)}head.append(tr);table.append(head);const body=el('tbody');
+  for(const r of finishes){const row=el('tr');for(const v of [r.year+(r.complete?'':'*'),r.position+r.positionRank,'#'+r.overallRank,fmt(r.points),fmt(r.pointsPerGame)])row.append(el('td',String(v)));body.append(row)}table.append(body);section.append(table);if(finishes.some(r=>!r.complete))section.append(el('p','*Provisional through the verified scoring cutoff.','player-context'));host.append(section)
+ }
  const seasons=[...profile.seasons].sort((a,b)=>a.year-b.year);
  if(seasons.length){const trend=el('section',null,'player-season-trend');trend.append(el('h3','Career scoring by season'),el('p','Observed regular-season starter points · partial seasons are not normalized.','player-context'));const bars=el('div',null,'player-season-bars');const scale=Math.max(1,...seasons.map(r=>Math.abs(r.points)));
  for(const r of seasons){const row=el('div',null,'player-season-bar'),track=el('div',null,'player-season-track'),fill=el('span');fill.style.width=(Math.abs(r.points)/scale*100)+'%';if(r.points<0)fill.className='negative';track.setAttribute('aria-hidden','true');track.append(fill);row.append(el('span',String(r.year)),track,el('strong',fmt(r.points)));bars.append(row)}trend.append(bars);host.append(trend)}
