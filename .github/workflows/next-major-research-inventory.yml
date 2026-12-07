@@ -21,6 +21,7 @@ on:
       - 'labs/player-record-preview.html'
       - 'assets/league-data.mjs'
       - 'labs/scoped-record-preview.html'
+      - 'labs/historical-research-preview.html'
       - 'scripts/test-scoped-record-preview-browser.mjs'
   workflow_dispatch:
 permissions:
@@ -56,6 +57,9 @@ jobs:
           node platform/export-fellas-player-career-preview.mjs > "$RUNNER_TEMP/player-career-preview.json"
           node platform/export-fellas-player-career-preview.mjs > "$RUNNER_TEMP/player-career-repeat.json"
           cmp "$RUNNER_TEMP/player-career-preview.json" "$RUNNER_TEMP/player-career-repeat.json"
+          node platform/export-fellas-historical-research-preview.mjs > "$RUNNER_TEMP/historical-research-preview.json"
+          node platform/export-fellas-historical-research-preview.mjs > "$RUNNER_TEMP/historical-research-repeat.json"
+          cmp "$RUNNER_TEMP/historical-research-preview.json" "$RUNNER_TEMP/historical-research-repeat.json"
           git diff --exit-code -- data
       - uses: actions/upload-artifact@v4
         with:
@@ -65,6 +69,7 @@ jobs:
             ${{ runner.temp }}/scoped-record-preview.json
             ${{ runner.temp }}/player-record-preview.json
             ${{ runner.temp }}/player-career-preview.json
+            ${{ runner.temp }}/historical-research-preview.json
   preview-browser:
     needs: inventory
     runs-on: ubuntu-24.04
@@ -84,6 +89,7 @@ jobs:
       - run: cp /tmp/next-record-inventory/scoped-record-preview.json data/fellas-central-scoped-record-preview-v1.json
       - run: cp /tmp/next-record-inventory/player-record-preview.json data/fellas-central-player-record-preview-v1.json
       - run: cp /tmp/next-record-inventory/player-career-preview.json data/fellas-central-player-career-preview-v1.json
+      - run: cp /tmp/next-record-inventory/historical-research-preview.json data/fellas-central-historical-research-preview-v1.json
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: node scripts/test-scoped-record-preview-browser.mjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
