@@ -27,7 +27,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 export function mountScopedPreview(host,data){
  if(!host||host.dataset.mounted)return;host.dataset.mounted='yes';
- const coverage=el('p',data.categoryCount+' scoped definitions · Ledger through '+data.coverage.year+' Week '+data.coverage.throughWeek+' · Individual record coverage varies.','rb30-status');
+ const coverage=el('p',data.categoryCount+' records · Through '+data.coverage.year+' Week '+data.coverage.throughWeek,'rb30-status');
  const status=el('p',null,'rb30-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
  const controls=el('div',null,'rb30-controls');
  const search=el('input');search.type='search';search.id='scoped-search';search.placeholder='Search records, holders or rules';
@@ -36,25 +36,38 @@ export function mountScopedPreview(host,data){
  const mode=el('select');mode.id='scoped-mode';mode.append(new Option('Records held','holders'),new Option('Manager portfolio','portfolio'));
  for(const [label,input] of [['Search',search],['Record family',family],['Manager',manager],['Manager view',mode]]){const field=el('div'),l=el('label',label);l.htmlFor=input.id;field.append(l,input);controls.append(field)}
  const results=el('div',null,'rb30-results'),more=el('button','Show more','rb30-more');more.type='button';let limit=12;
+ const view=el('select');view.id='scoped-layout';view.append(new Option('Cards','cards'),new Option('Compact list','compact'));
+ const viewLabel=el('label','Layout');viewLabel.htmlFor=view.id;const viewField=el('div',null,'record-layout-field');viewField.append(viewLabel,view);
+ const bar=el('div',null,'record-results-bar');bar.append(status,viewField);
+ const params=new URL(location.href).searchParams;
+ for(const [key,input] of [['q',search],['family',family],['manager',manager],['mode',mode],['layout',view]]){if(params.has(key)){const v=params.get(key);if(input===search||[...input.options].some(o=>o.value===v))input.value=v;}}
+ const recordId=params.get('record');let selected=recordId;
+ if(selected&&data.categories.some(c=>c.id===selected)){search.value='';family.value='';manager.value='';mode.value='holders';limit=Math.max(12,data.categories.findIndex(c=>c.id===selected)+1)}
+ function persist(){const url=new URL(location.href);for(const [key,v] of [['q',search.value.trim()],['family',family.value],['manager',manager.value],['mode',mode.value==='holders'?'':mode.value],['layout',view.value==='cards'?'':view.value],['record',selected]]){if(v)url.searchParams.set(key,v);else url.searchParams.delete(key)}history.replaceState(null,'',url)}
+ function recordLink(id){const a=el('a','Link to record','record-share-link');const url=new URL(location.href);url.search='';url.searchParams.set('record',id);a.href=url.href;return a}
+ view.addEventListener('change',()=>{results.dataset.layout=view.value;persist()});
  function paint(){
   const rows=filterScopedRecords(data.categories,{query:search.value,family:family.value,manager:manager.value,mode:mode.value});
-  status.textContent='Showing '+Math.min(limit,rows.length)+' of '+rows.length+' matching records';results.replaceChildren();
+  status.textContent='Showing '+Math.min(limit,rows.length)+' of '+rows.length+' matching records';results.replaceChildren();results.dataset.layout=view.value;
   for(const c of rows.slice(0,limit)){
-   const card=el('article',null,'rb30-result');card.dataset.scopedRecord=c.id;
-   const scope=el('details');scope.append(el('summary','Coverage and qualification'),el('p',c.scope),el('p',c.entries+' qualifying observations.'));
+   const card=el('article',null,'rb30-result');card.dataset.scopedRecord=c.id;if(c.id===selected)card.classList.add('record-selected');
+   const scope=el('details',null,'record-qualification');scope.append(el('summary','Eligibility & sample'),el('p',c.scope),el('small',c.entries+' qualifying observations'));
    const ranking=el('details');ranking.append(el('summary','Manager rankings ('+c.personalBests.length+')'));
    const list=el('ol',null,'rb30-ranking-list');
    for(const r of c.personalBests){const item=el('li'),copy=el('div');copy.append(el('strong',r.manager),el('small',r.rank===1?'Scoped record holder':fmt(Math.abs(c.value-r.value))+' '+c.unit+' from record'));item.append(el('span','#'+r.rank),copy,el('strong',fmt(r.value)));if(r.manager===manager.value)item.classList.add('rb30-ranking-selected');list.append(item)}
    ranking.append(list);
    const title=el('h2',c.title);title.className='scoped-record-title';
-   card.append(el('small',familyLabel(c)),title,el('strong',fmt(c.value)+' '+c.unit),el('span',c.holders.join(' · ')+(c.holders.length>1?' · Shared first place':'')),scope,ranking);
+   const mark=el('div',null,'record-mark');mark.append(el('strong',fmt(c.value)),el('small',c.unit));
+   const holder=el('div',null,'record-holder');holder.append(el('small',c.holders.length>1?'Shared record':'Record holder'),el('strong',c.holders.join(' · ')));
+   const head=el('div',null,'record-card-head');head.append(el('small',familyLabel(c),'record-kicker'),title);
+   card.append(head,mark,holder,scope,ranking,recordLink(c.id));if(c.id===selected)ranking.open=true;
    if(manager.value&&mode.value==='portfolio'){const own=c.personalBests.find(r=>r.manager===manager.value);if(own)card.append(el('p',own.manager+': #'+own.rank+' · '+fmt(own.value)+' '+c.unit,'rb30-status'))}
    results.append(card);
   }
   if(!rows.length)results.append(el('p','No matching records. Try changing your filters.'));
   more.hidden=rows.length<=limit;more.textContent='Show '+Math.min(12,Math.max(0,rows.length-limit))+' more records';
  }
- for(const input of [search,family,manager,mode])input.addEventListener(input===search?'input':'change',()=>{limit=12;paint()});
+ for(const input of [search,family,manager,mode])input.addEventListener(input===search?'input':'change',()=>{limit=12;selected=null;paint();persist()});
  more.addEventListener('click',()=>{const old=limit;limit+=12;paint();const next=results.children[old];if(next){next.tabIndex=-1;next.focus()}});
  if(data.ownership){
  const board=el('details');board.append(el('summary','Compare official and scoped ownership standings'));
@@ -65,5 +78,5 @@ export function mountScopedPreview(host,data){
  board.append(el('p','Separate standings, not additive official credits. Tied holders each receive one scoped credit. Historical eligibility varies.'),table);
  host.append(coverage,board);
  }else host.append(coverage);
- host.append(controls,status,results,more);paint();
+ host.append(controls,bar,results,more);paint();if(selected){const card=[...results.children].find(c=>c.dataset.scopedRecord===selected);if(card){card.tabIndex=-1;card.focus();card.scrollIntoView({block:'start'})}}
 }
