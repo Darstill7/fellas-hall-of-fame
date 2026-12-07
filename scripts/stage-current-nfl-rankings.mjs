@@ -19,7 +19,7 @@ const totals=new Map(),sources=[],coverageErrors=[],defenseParity=[],zeroDefense
  const defenseScore=r=>Object.entries(defenseWeights).reduce((sum,[key,weight])=>sum+(r[key]??0)*weight,0);
  
 // Candidate offensive default scoring. Verify against every explicit score before accepting omissions.
-const offenseWeights={pass_yd:0.04,pass_td:4,pass_int:-1,pass_2pt:2,rush_yd:0.1,rush_td:6,rush_2pt:2,rec:0.5,rec_yd:0.1,rec_td:6,rec_2pt:2,fum_lost:-2,off_fum_ret_td:6,kr_td:6,pr_td:6};
+const offenseWeights={pass_yd:0.04,pass_td:4,pass_int:-1,pass_2pt:2,rush_yd:0.1,rush_td:6,rush_2pt:2,rec:0.5,rec_yd:0.1,rec_td:6,rec_2pt:2,fum_lost:-2,fum_rec_td:6,st_td:6,st_ff:1,st_fum_rec:1};
 const offenseScore=r=>Math.round(Object.entries(offenseWeights).reduce((sum,[key,w])=>sum+(r[key]??0)*w,0)*100)/100;
 for(let week=1;week<=throughWeek;week++){
  const url='https://api.sleeper.app/v1/stats/nfl/regular/'+year+'/'+week;
