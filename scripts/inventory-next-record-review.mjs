@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {buildUnifiedOwnershipPreview} from '../assets/combined-record-ownership.mjs';
 import {buildWeeklySpecialistCollections} from '../assets/weekly-specialist-records.mjs';
+import {reviewChampionshipKeeperDefinitions} from '../platform/championship-keeper-record-review.mjs';
 import {reviewFrontOfficeDefinitions} from '../platform/front-office-record-review.mjs';
 import {recordCategoryLabels} from '../assets/manager-record-ownership.mjs';
 const read=name=>JSON.parse(fs.readFileSync('data/'+name,'utf8'));
@@ -54,6 +55,7 @@ try{
  const summary={};
  for(const r of rows){const g=summary[r.family]??={total:0,dispositions:{}};g.total++;g.dispositions[r.disposition]=(g.dispositions[r.disposition]??0)+1;}
  const frontOfficeReview=reviewFrontOfficeDefinitions(manager.slice(72,173));
- const result={frontOfficeReview,schema:'fellas-next-record-review-inventory-v1',status:'research-only',publishedOwnershipCategories:published.size,coverage:certified.coverage,summary,rows};
+ const championshipKeeperReview=reviewChampionshipKeeperDefinitions(manager.slice(173,228));
+ const result={championshipKeeperReview,frontOfficeReview,schema:'fellas-next-record-review-inventory-v1',status:'research-only',publishedOwnershipCategories:published.size,coverage:certified.coverage,summary,rows};
  console.log(JSON.stringify(result,null,2));
 }finally{db.close()}
