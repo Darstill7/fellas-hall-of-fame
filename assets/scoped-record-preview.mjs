@@ -1,12 +1,13 @@
 // Scoped Record Book preview; no official ownership mutation.
-export const familyLabel=c=>c.id.startsWith('faab-')?'Waivers & FAAB':c.id.startsWith('keeper-')?'Keeper production':c.id.startsWith('draft-')?'Draft peer returns':c.family==='championship-keeper'?'Championship lineups':'Positional scoring';
+export const familyLabel=c=>c.family==='transaction'?'Historical transactions':c.family==='waiver-production'?'Post-waiver production':c.family==='lineup'?'Lineup hindsight':c.id.startsWith('faab-')?'Waivers & FAAB':c.id.startsWith('keeper-')?'Keeper production':c.id.startsWith('draft-')?'Draft peer returns':c.family==='championship-keeper'?'Championship lineups':'Positional scoring';
 const norm=s=>String(s??'').trim().toLowerCase();
-export function validateScopedPreview(data,certified){
- if(data?.schema!=='fellas-central-scoped-record-preview-v1'||data.status!=='development-preview-not-published'||data.officialOwnershipCredits!==0||data.categoryCount!==140||data.categories?.length!==140)throw Error('Invalid scoped preview');
+export function validateScopedPreview(data,certified,{historical=false}={}){
+ const count=historical?45:140,schema=historical?'fellas-central-historical-research-preview-v1':'fellas-central-scoped-record-preview-v1',publication=historical?'historical-research-preview':'scoped-preview';
+ if(data?.schema!==schema||data.status!=='development-preview-not-published'||data.officialOwnershipCredits!==0||data.categoryCount!==count||data.categories?.length!==count)throw Error('Invalid scoped preview');
  for(const k of ['year','throughWeek','regularMatchups','completeScoringWeeks'])if(!Number.isInteger(data.coverage?.[k])||data.coverage[k]!==certified?.coverage?.[k])throw Error('Scoped preview coverage mismatch');
  const ids=new Set();
  for(const c of data.categories){
-  if(!c.id||ids.has(c.id)||!c.title||!c.scope||!c.unit||!Number.isFinite(c.value)||!['high','low'].includes(c.direction)||c.ownershipEligible!==false||c.publication!=='scoped-preview'||!Number.isInteger(c.entries)||c.entries<1||!c.personalBests?.length||!c.holders?.length)throw Error('Invalid scoped category '+c.id);
+  if(!c.id||ids.has(c.id)||!c.title||!c.scope||!c.unit||!Number.isFinite(c.value)||!['high','low'].includes(c.direction)||c.ownershipEligible!==false||c.publication!==publication||!Number.isInteger(c.entries)||c.entries<1||!c.personalBests?.length||!c.holders?.length)throw Error('Invalid scoped category '+c.id);
   ids.add(c.id);const names=new Set();let rank=0,previous;
   for(const [i,r] of c.personalBests.entries()){
    if(!r.manager||names.has(r.manager)||!Number.isFinite(r.value)||(i&&(c.direction==='high'?r.value>previous:r.value<previous)))throw Error('Invalid scoped ranking '+c.id);
@@ -14,6 +15,7 @@ export function validateScopedPreview(data,certified){
   }
   if(c.value!==c.personalBests[0].value||JSON.stringify([...c.holders].sort())!==JSON.stringify(c.personalBests.filter(r=>r.rank===1).map(r=>r.manager).sort()))throw Error('Scoped holder mismatch '+c.id);
  }
+ if(historical){for(const [family,n] of Object.entries({'transaction':24,'waiver-production':5,'lineup':16}))if(data.familyCounts?.[family]!==n||data.categories.filter(c=>c.family===family).length!==n)throw Error('Historical research family mismatch');if(data.ownership)throw Error('Historical research cannot award ownership');return data;}
  const o=data.ownership;if(o?.schema!=='fellas-scoped-ownership-preview-v1'||o.officialOwnershipCreditsAdded!==0||o.officialCategoryCount!==154||o.scopedCategoryCount!==140||!Array.isArray(o.rows)||o.rows.reduce((n,r)=>n+r.scopedTotal,0)!==o.scopedCredits)throw Error('Invalid scoped ownership comparison');
  return data;
 }
@@ -54,11 +56,14 @@ export function mountScopedPreview(host,data){
  }
  for(const input of [search,family,manager,mode])input.addEventListener(input===search?'input':'change',()=>{limit=12;paint()});
  more.addEventListener('click',()=>{const old=limit;limit+=12;paint();const next=results.children[old];if(next){next.tabIndex=-1;next.focus()}});
+ if(data.ownership){
  const board=el('details');board.append(el('summary','Compare official and scoped ownership standings'));
  const table=el('table',null,'scoped-ownership-table'),head=el('thead'),hr=el('tr');
  for(const label of ['Manager','Official records','Scoped records','Scoped rank']){const th=el('th',label);th.scope='col';hr.append(th)}head.append(hr);table.append(head);
  const body=el('tbody');
  for(const r of data.ownership.rows){const tr=el('tr');for(const v of [r.manager,r.officialTotal,r.scopedTotal,r.scopedRank])tr.append(el('td',String(v)));body.append(tr)}table.append(body);
  board.append(el('p','Separate standings, not additive official credits. Tied holders each receive one scoped credit. Historical eligibility varies.'),table);
- host.append(coverage,board,controls,status,results,more);paint();
+ host.append(coverage,board);
+ }else host.append(coverage);
+ host.append(controls,status,results,more);paint();
 }
