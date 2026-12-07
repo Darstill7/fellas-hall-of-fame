@@ -29,6 +29,16 @@ try{
  assert.deepEqual(fs.readFileSync(target),valid);
  fs.writeFileSync(certPath,original);
  install(['--check']);
+ // Exercise the same canonical weekly rollback boundary used in production.
+ const weekly=()=>execFileSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,encoding:'utf8',env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'}});
+ const prior=fs.readFileSync(target);
+ weekly();assert.deepEqual(fs.readFileSync(target),prior,'Same-week regeneration changed the bundle');
+ const installer=path.join(tmp,'scripts/install-next-major-publication.mjs'),source=fs.readFileSync(installer);
+ try{
+  fs.writeFileSync(installer,`import fs from 'node:fs';fs.writeFileSync('data/fellas-next-major-website-bundle-v1.json','simulated incomplete replacement');throw Error('Injected research exporter failure');\n`);
+  assert.throws(weekly,/Injected research exporter failure/);
+  assert.deepEqual(fs.readFileSync(target),prior,'Weekly rollback did not restore research bundle');
+ }finally{fs.writeFileSync(installer,source);}
  assert(!fs.existsSync(target+'.tmp'));
  console.log('PASS explicit approval, deterministic install, stale rejection, restoration and unsupported-season isolation');
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
