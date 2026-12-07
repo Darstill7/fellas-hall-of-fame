@@ -20,6 +20,8 @@ on:
       - 'scripts/audit-recovered-lineup-player-records.mjs'
       - '.github/workflows/next-major-research-inventory.yml'
       - 'platform/**'
+      - 'data-integrity/nfl-season-scoring/**'
+      - 'scripts/test-nfl-season-rankings.mjs'
       - 'assets/combined-record-ownership.mjs'
       - 'assets/scoped-record-preview.mjs'
       - 'assets/next-major-release-bundle.mjs'
@@ -38,6 +40,9 @@ on:
     branches: [main]
     paths:
       - 'platform/*next-major*'
+      - 'platform/nfl-season-rankings.mjs'
+      - 'data-integrity/nfl-season-scoring/**'
+      - 'scripts/test-nfl-season-rankings.mjs'
       - 'platform/*record-preview*'
       - 'platform/*career-preview*'
       - 'assets/next-major-release-bundle.mjs'
@@ -61,6 +66,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/test-nfl-season-rankings.mjs
       - run: node scripts/test-player-milestone-watch.mjs
       - run: node platform/build-fellas-central-db.mjs
       - run: node scripts/audit-recovered-positional-records.mjs
