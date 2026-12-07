@@ -158,3 +158,12 @@ for(const mode of ['overall','positive','infamous','neutral','exclusive']){
 }
 assert.throws(()=>classifyOwnership({...unified,categories:unified.categories.map((c,i)=>i?c:{...c,id:'unknown'})}),/Unclassified/);
 console.log('PASS: classification completeness, credit conservation and five leaderboard views');
+
+import {unifiedManagerOwnership} from '../assets/manager-certified-record-portfolio.mjs';
+for(const r of classified.rows){
+ assert.deepEqual(unifiedManagerOwnership(classified,r.manager),r);
+ assert.equal(r.records.length,r.total);
+}
+assert.deepEqual(unifiedManagerOwnership(classified,'Tom'),unifiedManagerOwnership(classified,'Thommy'));
+assert.equal(unifiedManagerOwnership(classified,'Unknown manager'),null);
+console.log('PASS: manager ownership summaries match all league leaderboard rows');
