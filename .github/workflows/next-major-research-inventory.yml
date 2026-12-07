@@ -61,6 +61,8 @@ jobs:
           node platform/export-fellas-historical-research-preview.mjs > "$RUNNER_TEMP/historical-research-repeat.json"
           cmp "$RUNNER_TEMP/historical-research-preview.json" "$RUNNER_TEMP/historical-research-repeat.json"
           git diff --exit-code -- data
+      - name: Certify coordinated release preview
+        run: node platform/build-next-major-preview.mjs "$RUNNER_TEMP/next-major-preview"
       - uses: actions/upload-artifact@v4
         with:
           name: next-record-review-inventory
@@ -70,6 +72,10 @@ jobs:
             ${{ runner.temp }}/player-record-preview.json
             ${{ runner.temp }}/player-career-preview.json
             ${{ runner.temp }}/historical-research-preview.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-major-release-preview
+          path: ${{ runner.temp }}/next-major-preview/
   preview-browser:
     needs: inventory
     runs-on: ubuntu-24.04
