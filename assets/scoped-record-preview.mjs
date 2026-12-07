@@ -14,6 +14,7 @@ export function validateScopedPreview(data,certified){
   }
   if(c.value!==c.personalBests[0].value||JSON.stringify([...c.holders].sort())!==JSON.stringify(c.personalBests.filter(r=>r.rank===1).map(r=>r.manager).sort()))throw Error('Scoped holder mismatch '+c.id);
  }
+ const o=data.ownership;if(o?.schema!=='fellas-scoped-ownership-preview-v1'||o.officialOwnershipCreditsAdded!==0||o.officialCategoryCount!==154||o.scopedCategoryCount!==140||!Array.isArray(o.rows)||o.rows.reduce((n,r)=>n+r.scopedTotal,0)!==o.scopedCredits)throw Error('Invalid scoped ownership comparison');
  return data;
 }
 export function filterScopedRecords(categories,{query='',family='',manager='',mode='holders'}={}){
@@ -53,5 +54,11 @@ export function mountScopedPreview(host,data){
  }
  for(const input of [search,family,manager,mode])input.addEventListener(input===search?'input':'change',()=>{limit=12;paint()});
  more.addEventListener('click',()=>{const old=limit;limit+=12;paint();const next=results.children[old];if(next){next.tabIndex=-1;next.focus()}});
- host.append(coverage,controls,status,results,more);paint();
+ const board=el('details');board.append(el('summary','Compare official and scoped ownership standings'));
+ const table=el('table',null,'scoped-ownership-table'),head=el('thead'),hr=el('tr');
+ for(const label of ['Manager','Official records','Scoped records','Scoped rank']){const th=el('th',label);th.scope='col';hr.append(th)}head.append(hr);table.append(head);
+ const body=el('tbody');
+ for(const r of data.ownership.rows){const tr=el('tr');for(const v of [r.manager,r.officialTotal,r.scopedTotal,r.scopedRank])tr.append(el('td',String(v)));body.append(tr)}table.append(body);
+ board.append(el('p','Separate standings, not additive official credits. Tied holders each receive one scoped credit. Historical eligibility varies.'),table);
+ host.append(coverage,board,controls,status,results,more);paint();
 }
