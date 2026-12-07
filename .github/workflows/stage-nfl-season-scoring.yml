@@ -9,7 +9,7 @@ on:
       - 'scripts/normalize-nfl-season-scoring.mjs'
       - 'scripts/review-nfl-season-scoring.mjs'
 permissions:
-  contents: read
+  contents: write
 jobs:
   stage:
     runs-on: ubuntu-latest
@@ -22,6 +22,22 @@ jobs:
       - run: node scripts/stage-nfl-season-scoring.mjs "$RUNNER_TEMP/nfl-scoring"
       - run: node scripts/normalize-nfl-season-scoring.mjs "$RUNNER_TEMP/nfl-scoring"
       - run: node scripts/review-nfl-season-scoring.mjs "$RUNNER_TEMP/nfl-scoring"
+      - name: Regenerate development website bundle from installed evidence
+        if: github.ref == 'refs/heads/development/fellas-next-major-release'
+        env:
+          FELLAS_APPROVE_RESEARCH_PUBLICATION: 'YES'
+        run: |
+          node platform/build-fellas-central-db.mjs
+          node scripts/install-next-major-publication.mjs
+          node scripts/install-next-major-publication.mjs --check
+          node --input-type=module -e 'import {DatabaseSync} from "node:sqlite"; const db=new DatabaseSync("data-integrity/fellas-central-v1.sqlite",{readOnly:true}); const n=db.prepare("SELECT count(*) AS n FROM evidence WHERE domain=\x27nflSeasonRanking\x27").get().n; if(n!==4140)throw Error("Unexpected ranking evidence count "+n); console.log("PASS central NFL ranking evidence "+n);'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/fellas-next-major-website-bundle-v1.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Regenerate development website bundle with historical NFL rankings'
+            git push origin HEAD:development/fellas-next-major-release
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
