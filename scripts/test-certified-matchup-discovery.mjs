@@ -109,3 +109,16 @@ assert.equal(weeklyReview.filter(r=>r.action==='distinct').length,8);
 assert.equal(weeklyReview.filter(r=>r.action==='canonical-only').length,4);
 assert.equal(new Set(weeklyReview.map(r=>r.canonicalId)).size,12);
 console.log('PASS: complete-week specialist definition reconciliation');
+
+import {buildUnifiedOwnershipPreview} from '../assets/combined-record-ownership.mjs';
+const read=name=>JSON.parse(fs.readFileSync('data/'+name,'utf8'));
+const unified=buildUnifiedOwnershipPreview({archive,certified:data,legendary,postseason,establishedLabels:recordCategoryLabels,weekly,fortune:read('fellas-central-fortune-v1.json'),trade:read('championship_trade_awards_2020_2025_v1.json'),revenge:read('playoff_trade_revenge_2020_2025_v1.json'),names:read('fellas-central-career-v1.json').managers.map(m=>m.manager),guide:read('fellas-central-season-guide-v1.json'),currentMembers:read('current-rosters-v1.json').teams.map(t=>t.manager)});
+assert.equal(unified.categoryCount,154);
+assert.equal(unified.rows.reduce((n,r)=>n+r.total,0),unified.categories.reduce((n,c)=>n+c.holders.length,0));
+for(const row of unified.rows){assert.equal(row.total,row.sole+row.shared);assert.equal(row.total,new Set(row.records.map(r=>r.id)).size)}
+assert.equal(unified.categories.filter(c=>c.source==='weekly-specialist').length,8);
+assert.equal(unified.categories.filter(c=>c.source==='legendary').length,17);
+assert.equal(unified.categories.filter(c=>c.source==='established').length,3);
+assert.equal(unified.categories.filter(c=>c.source==='postseason').length,8);
+assert.equal(unified.categories.filter(c=>c.source==='specialist').length,4);
+console.log('UNIFIED OWNERSHIP PREVIEW',JSON.stringify(unified.rows.map(({manager,rank,total,sole,shared})=>({manager,rank,total,sole,shared}))));
