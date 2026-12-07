@@ -106,9 +106,7 @@ jobs:
           read -r YEAR WEEK <<< "$(node -e 'const x=require("./data/fellas-central-certified-matchup-records-v1.json");console.log(x.coverage.year,x.coverage.throughWeek)')"
           node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-preview" "$YEAR" "$WEEK"
           node platform/package-next-major-preview.mjs "$RUNNER_TEMP/next-major-preview" "$RUNNER_TEMP/fellas-next-major-website-bundle-v1.json" "$YEAR" "$WEEK"
-          if test -f data/fellas-next-major-website-bundle-v1.json; then
-            cmp data/fellas-next-major-website-bundle-v1.json "$RUNNER_TEMP/fellas-next-major-website-bundle-v1.json"
-          fi
+          cmp data/fellas-next-major-website-bundle-v1.json "$RUNNER_TEMP/fellas-next-major-website-bundle-v1.json"
           node scripts/test-next-major-bundle-rollback.mjs "$RUNNER_TEMP/fellas-next-major-website-bundle-v1.json"
           if node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-preview" "$YEAR" "$((WEEK==1?2:WEEK-1))"; then
             echo "::error::Stale week was accepted"; exit 1
@@ -152,7 +150,8 @@ jobs:
       - run: cp /tmp/next-record-inventory/player-record-preview.json data/fellas-central-player-record-preview-v1.json
       - run: cp /tmp/next-record-inventory/player-career-preview.json data/fellas-central-player-career-preview-v1.json
       - run: cp /tmp/next-record-inventory/historical-research-preview.json data/fellas-central-historical-research-preview-v1.json
-      - run: cp /tmp/next-record-inventory/fellas-next-major-website-bundle-v1.json data/fellas-next-major-website-bundle-v1.json
+      - name: Verify checked-in publication bundle matches certified artifact
+        run: cmp data/fellas-next-major-website-bundle-v1.json /tmp/next-record-inventory/fellas-next-major-website-bundle-v1.json
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: node scripts/test-scoped-record-preview-browser.mjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
