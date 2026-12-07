@@ -5,9 +5,8 @@ import path from 'node:path';
 import {chromium,webkit} from 'playwright';
 import {validateScopedPreview,filterScopedRecords,familyLabel} from '../assets/scoped-record-preview.mjs';
 const engine=process.argv[2];assert(['chromium','webkit'].includes(engine));
-const file='data/fellas-central-scoped-record-preview-v1.json';
 const bundle=JSON.parse(fs.readFileSync('data/fellas-next-major-website-bundle-v1.json','utf8'));
-const data=JSON.parse(fs.readFileSync(file,'utf8')),certified=JSON.parse(fs.readFileSync('data/fellas-central-certified-matchup-records-v1.json','utf8'));
+const data=bundle.projections['fellas-central-scoped-record-preview-v1.json'],certified=JSON.parse(fs.readFileSync('data/fellas-central-certified-matchup-records-v1.json','utf8'));
 validateScopedPreview(data,certified);
 assert.throws(()=>validateScopedPreview({...data,coverage:{...data.coverage,throughWeek:data.coverage.throughWeek-1}},certified),/coverage mismatch/);
 assert.throws(()=>validateScopedPreview({...data,officialOwnershipCredits:1},certified),/Invalid scoped preview/);
@@ -61,7 +60,7 @@ try{
  const page=await browser.newPage();
  await page.route('**/data/fellas-next-major-website-bundle-v1.json',route=>route.fulfill({json:{...bundle,manifest:{...bundle.manifest,throughWeek:bundle.manifest.throughWeek-1}}}));
  await page.goto(base+'labs/scoped-record-preview.html');await page.getByText('Preview unavailable or stale.').waitFor();assert.equal(await page.locator('[data-scoped-record]').count(),0);await page.close();
- const playerData=JSON.parse(fs.readFileSync('data/fellas-central-player-record-preview-v1.json','utf8'));
+ const playerData=bundle.projections['fellas-central-player-record-preview-v1.json'];
  for(const width of [390,1280]){
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -84,7 +83,7 @@ try{
  const stale=await browser.newPage();
  await stale.route('**/data/fellas-next-major-website-bundle-v1.json',route=>route.fulfill({json:{...bundle,projections:{...bundle.projections,'fellas-central-player-record-preview-v1.json':{...playerData,managerOwnershipCreditsAdded:1}}}}));
  await stale.goto(base+'labs/player-record-preview.html');await stale.getByText('Preview unavailable or stale.').waitFor();assert.equal(await stale.locator('[data-player-record]').count(),0);await stale.close();
- const careerData=JSON.parse(fs.readFileSync('data/fellas-central-player-career-preview-v1.json','utf8'));
+ const careerData=bundle.projections['fellas-central-player-career-preview-v1.json'];
  const known=careerData.players.find(p=>playerData.players.some(r=>r.playerId===p.playerId&&r.recordCount>0));assert(known);
  for(const width of [390,1280]){
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
