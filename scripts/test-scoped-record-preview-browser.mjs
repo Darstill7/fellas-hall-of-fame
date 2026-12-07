@@ -114,6 +114,33 @@ try{
   await search.fill('zz-no-player-zz');assert.equal(await page.locator('[data-player-id]').count(),0);
   assert.deepEqual(errors,[]);await page.close();
  }
+ const ranked=careerData.players.filter(p=>p.seasonRankings?.length);
+ const historicalReceipts=fs.existsSync('data-integrity/nfl-season-scoring/2025.json');
+ if(historicalReceipts)assert(ranked.length>100,'Installed ranking evidence must reach player profiles');
+ if(ranked.length){
+  const rankedPlayer=ranked.find(p=>p.name==="Josh Allen"&&p.position==="QB")??ranked[0];
+  for(const width of [390,1280]){
+   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto(base+'labs/player-directory-preview.html?player='+encodeURIComponent(rankedPlayer.playerId));
+   const section=page.locator('.player-season-finishes');await section.waitFor();
+   const finishes=[...rankedPlayer.seasonRankings].sort((a,b)=>b.year-a.year);
+   const rows=section.locator('tbody tr');assert.equal(await rows.count(),finishes.length);
+   for(const [i,r] of finishes.entries()){
+    const values=await rows.nth(i).locator('td').allTextContents();
+    assert.deepEqual(values,[String(r.year)+(r.complete?'':'*'),r.position+r.positionRank,'#'+r.overallRank,r.points.toLocaleString('en-US',{maximumFractionDigits:2}),r.pointsPerGame.toLocaleString('en-US',{maximumFractionDigits:2})]);
+   }
+   const complete=finishes.filter(r=>r.complete);
+   if(complete.length){
+    const best=[...complete].sort((a,b)=>a.positionRank-b.positionRank||b.year-a.year)[0];
+    assert.deepEqual(await section.locator('.player-metrics strong').allTextContents(),[best.position+best.positionRank,'#'+Math.min(...complete.map(r=>r.overallRank)),String(complete.filter(r=>r.positionRank<=10).length)]);
+   }
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'NFL ranking profile horizontal overflow');
+   await page.screenshot({path:'/tmp/fellas-scoped-preview/nfl-rankings-'+engine+'-'+width+'.png',fullPage:true});
+   const missing=careerData.players.find(p=>!p.seasonRankings?.length);
+   if(missing){await page.goto(base+'labs/player-directory-preview.html?player='+encodeURIComponent(missing.playerId));await page.locator('#dynamic-player-profile h2').waitFor();assert.equal(await page.locator('.player-season-finishes').count(),0)}
+   assert.deepEqual(errors,[]);await page.close();
+  }
+ }
  const linked=await browser.newPage();await linked.goto(base+'labs/player-record-preview.html');
  const card=linked.locator('[data-player-record]').first();await card.waitFor();await card.getByText(/Player rankings/).click();
  const playerLink=card.locator('a[href*="player-directory-preview"]').first();const dest=await playerLink.getAttribute('href');assert(dest);await playerLink.click();
