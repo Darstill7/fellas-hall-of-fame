@@ -69,7 +69,11 @@ try{
  // domains and regenerates all central public projections from those inputs.
  for(const [p,d] of Object.entries(updates))fs.writeFileSync(path.join(tmp,p),JSON.stringify(d,null,2)+'\n');
  const outputs=fs.readdirSync('data').filter(p=>/^fellas-central-.*-v1\.json$/.test(p)).map(p=>'data/'+p).concat('assets/fellas-trade-museum-data.js');
- assert.equal(outputs.length,22);
+ const installed='data/fellas-next-major-website-bundle-v1.json';
+ const hasResearch=fs.existsSync(path.join(root,installed));
+ if(hasResearch)outputs.push(installed);
+ assert.equal(outputs.length,hasResearch?23:22);
+ if(hasResearch)assert(fs.existsSync(path.join(tmp,installed)),'Installed bundle missing from replay fixture');
  assert(outputs.includes('data/fellas-central-certified-matchup-records-v1.json'),'Certified records must participate in real weekly replay parity');
  assert(outputs.includes('data/fellas-central-trade-grades-v1.json'),'Trade grades must participate in real weekly replay parity');
  execFileSync(process.execPath,['scripts/rebuild-central-weekly-projections.mjs'],{cwd:tmp,env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'},stdio:'inherit'});
@@ -82,5 +86,5 @@ try{
   for(const file of fs.readdirSync(reference))assert(fs.readFileSync(path.join(reference,file)).equals(fs.readFileSync(path.join(replayed,file))),'Research replay mismatch '+file);
   console.log('PASS: real Week 11 receipt replay preserves all four next-major projections and manifest');
  }
- console.log('PASS: real Week 11 supporting receipt replay, 22/22 published projections byte-identical');
+ console.log('PASS: real Week 11 supporting receipt replay, '+outputs.length+'/'+outputs.length+' published projections byte-identical');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
