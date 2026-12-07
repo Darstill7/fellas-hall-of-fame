@@ -66,3 +66,19 @@ assert.equal(establishedReview.filter(r=>r.disposition==='distinct').length,3);
 assert.equal(establishedReview.filter(r=>r.disposition.endsWith('-review')).length,6);
 assert.throws(()=>reviewEstablishedOwnership([...recordCategoryLabels.slice(0,-1),'Unknown record'],combined),/Unreviewed/);
 console.log('PASS: established ownership definition inventory');
+
+import {reviewPostseasonOwnership} from '../assets/combined-record-ownership.mjs';
+const postseason=JSON.parse(fs.readFileSync('data/postseason_records_verified_v1.json','utf8'));
+const postseasonReview=reviewPostseasonOwnership(postseason,combined,establishedReview);
+assert.equal(postseasonReview.length,11);
+assert.equal(postseasonReview.filter(r=>r.disposition==='distinct').length,7);
+assert.equal(postseasonReview.filter(r=>r.disposition==='alias').length,3);
+assert.equal(postseasonReview.filter(r=>r.disposition==='ownership-review').length,1);
+assert.equal(new Set(postseasonReview.map(r=>r.canonicalId)).size,11);
+for(const r of postseasonReview){
+ assert(r.holders.length&&Number.isFinite(r.value));
+ assert(!r.holders.includes('Tom'));
+ assert(r.qualification);
+}
+assert.throws(()=>reviewPostseasonOwnership({...postseason,records:{...postseason.records,unexpected:[]}},combined,establishedReview),/inventory mismatch/);
+console.log('PASS: postseason ownership definition inventory and tied holder derivation');
