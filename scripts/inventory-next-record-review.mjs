@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {buildUnifiedOwnershipPreview} from '../assets/combined-record-ownership.mjs';
 import {buildWeeklySpecialistCollections} from '../assets/weekly-specialist-records.mjs';
+import {reviewFrontOfficeDefinitions} from '../platform/front-office-record-review.mjs';
 import {recordCategoryLabels} from '../assets/manager-record-ownership.mjs';
 const read=name=>JSON.parse(fs.readFileSync('data/'+name,'utf8'));
 const certified=read('fellas-central-certified-matchup-records-v1.json');
@@ -52,6 +53,7 @@ try{
  assert(rows.filter(r=>r.ownerType==='player').every(r=>r.disposition.startsWith('held')));
  const summary={};
  for(const r of rows){const g=summary[r.family]??={total:0,dispositions:{}};g.total++;g.dispositions[r.disposition]=(g.dispositions[r.disposition]??0)+1;}
- const result={schema:'fellas-next-record-review-inventory-v1',status:'research-only',publishedOwnershipCategories:published.size,coverage:certified.coverage,summary,rows};
+ const frontOfficeReview=reviewFrontOfficeDefinitions(manager.slice(72,173));
+ const result={frontOfficeReview,schema:'fellas-next-record-review-inventory-v1',status:'research-only',publishedOwnershipCategories:published.size,coverage:certified.coverage,summary,rows};
  console.log(JSON.stringify(result,null,2));
 }finally{db.close()}
