@@ -20,10 +20,6 @@ const sources=Object.freeze({
  finalPlacements:'fellas_final_placements_2016_2025_verified.json',
  expandedRecords:'expanded_records_verified_v1.json',
  certifiedMatchupRecords:'fellas-central-certified-matchup-records-v1.json',
- scopedRecordPreview:'fellas-central-scoped-record-preview-v1.json',
- historicalResearchPreview:'fellas-central-historical-research-preview-v1.json',
- playerRecordPreview:'fellas-central-player-record-preview-v1.json',
- playerCareerPreview:'fellas-central-player-career-preview-v1.json',
  espnBrackets:'verified_espn_playoff_brackets_2016_2019.json',
  sleeperBrackets:'verified_sleeper_playoff_brackets_2020_2025.json',
  sleeperPlacements:'fellas_final_placements_2020_2025.json',
@@ -135,7 +131,16 @@ export function loadTransactionReceiptEvidence(year,week){
  return loadArchivedEvidence('transactionReceipt:'+year+':'+week,'data-integrity/provider-recovered-transactions-'+year+'-week'+week+'.json',doc=>Array.isArray(doc?.transactions));
 }
 
+const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadLeagueData(key){
+ if(previewKeys.has(key))return loadLeagueData('nextMajorResearchBundle').then(bundle=>bundle[key]);
+ if(key==='nextMajorResearchBundle'){
+  if(!pending.has(key))pending.set(key,Promise.all([
+   fetch(new URL('../data/fellas-next-major-website-bundle-v1.json',import.meta.url),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Research bundle unavailable');return r.json()}),
+   loadLeagueData('certifiedMatchupRecords'),import('./next-major-release-bundle.mjs')
+  ]).then(([bundle,certified,m])=>m.validateNextMajorBundle(bundle,certified)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='keeperCandidates'){
   if(!pending.has(key))pending.set(key,Promise.all(['currentRosters','draftReceipts','acquisitionReceipts','keeperSelections','trades','keeperRules','keeperLiveAcquisitions'].map(loadLeagueData)).then(async args=>{
    const m=await import('./keeper-candidate-evidence.mjs');
@@ -178,10 +183,6 @@ export function loadLeagueData(key){
   return r.json();
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
-  if(key==='playerCareerPreview')return Promise.all([loadLeagueData('certifiedMatchupRecords'),import('./dynamic-player-profile.mjs')]).then(([certified,m])=>m.validatePlayerCareer(data,certified));
-  if(key==='playerRecordPreview')return Promise.all([loadLeagueData('certifiedMatchupRecords'),import('./player-record-preview.mjs')]).then(([certified,m])=>m.validatePlayerRecordPreview(data,certified));
-  if(key==='historicalResearchPreview')return Promise.all([loadLeagueData('certifiedMatchupRecords'),import('./scoped-record-preview.mjs')]).then(([certified,m])=>m.validateScopedPreview(data,certified,{historical:true}));
-  if(key==='scopedRecordPreview')return Promise.all([loadLeagueData('certifiedMatchupRecords'),import('./scoped-record-preview.mjs')]).then(([certified,m])=>m.validateScopedPreview(data,certified));
   if(key==='certifiedMatchupRecords'){
    if(data.schema!=='fellas-central-certified-matchup-records-v1'||data.categoryCount!==70||data.categories?.length!==70||new Set(data.categories.map(c=>c.id)).size!==70||!Number.isInteger(data.coverage?.throughWeek)||!Number.isInteger(data.coverage?.year))throw Error('Invalid certified matchup record projection');
    for(const c of data.categories){
