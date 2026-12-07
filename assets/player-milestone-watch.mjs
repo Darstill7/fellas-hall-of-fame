@@ -18,10 +18,10 @@ export function buildPlayerMilestoneWatch(career,rosters){
   const total=Math.round(p.points*100);
   // Century milestones: career starts in increments of 25, points in increments of 500.
   const nextStarts=(Math.floor(p.starts/25)+1)*25,startsGap=nextStarts-p.starts;
-  const nextPoints=(Math.floor(total/50000)+1)*50000,pointsGap=nextPoints-total;
+  const nextPoints=(Math.floor(total/50000)+1)*500,pointsGap=nextPoints*100-total;
   const common={playerId:p.playerId,name:p.name,manager:active.get(p.playerId),year:c.year,throughWeek:c.throughWeek,remaining,scope:career.scope};
   if(startsGap<=Math.min(2,remaining))watches.push({...common,id:p.playerId+':starts:'+nextStarts,metric:'starts',current:p.starts,target:nextStarts,gap:startsGap,unit:'starts',qualification:'Requires starts in remaining regular-season matchups.'});
-  if(max>0&&pointsGap<=max*Math.min(2,remaining))watches.push({...common,id:p.playerId+':points:'+nextPoints,metric:'points',current:total/100,target:nextPoints/100,gap:pointsGap/100,unit:'pts',qualification:'Within two weeks of observed recent scoring ceiling; conditional, not a prediction.'});
+  if(max>0&&pointsGap<=max*Math.min(2,remaining))watches.push({...common,id:p.playerId+':points:'+nextPoints,metric:'points',current:total/100,target:nextPoints,gap:pointsGap/100,unit:'pts',qualification:'Within two weeks of observed recent scoring ceiling; conditional, not a prediction.'});
   for(const metric of ['starts','points']){
    const current=metric==='starts'?p.starts:total,record=leaders[metric],gap=record-current;
    const ceiling=metric==='starts'?Math.min(2,remaining):max*Math.min(2,remaining);
