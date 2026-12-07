@@ -1,3 +1,4 @@
+import {recordDisplayTitle,playerRecordContext} from './record-display-language.mjs';
 // Player-owned championship research; separate from manager ownership.
 export function validatePlayerRecordPreview(data,certified){
  if(data?.schema!=='fellas-central-player-record-preview-v1'||data.status!=='development-preview-not-published'||data.categoryCount!==19||data.categories?.length!==19||data.managerOwnershipCreditsAdded!==0||!Array.isArray(data.players))throw Error('Invalid player record preview');
@@ -24,7 +25,7 @@ export function validatePlayerRecordPreview(data,certified){
 const norm=x=>String(x??'').trim().toLowerCase();
 export function filterPlayerRecords(data,{query='',playerId='',mode='holders'}={}){
  const terms=norm(query).split(/\s+/).filter(Boolean);
- return data.categories.filter(c=>(!playerId||(mode==='portfolio'?c.rankings.some(r=>r.playerId===playerId):c.holders.includes(playerId)))&&terms.every(t=>norm([c.title,c.scope,...c.rankings.filter(r=>r.rank===1).map(r=>r.name)].join(' ')).includes(t)));
+ return data.categories.filter(c=>(!playerId||(mode==='portfolio'?c.rankings.some(r=>r.playerId===playerId):c.holders.includes(playerId)))&&terms.every(t=>norm([recordDisplayTitle(c),c.title,c.scope,...c.rankings.filter(r=>r.rank===1).map(r=>r.name)].join(' ')).includes(t)));
 }
 export function playerRecordPortfolio(data,playerId){return data.players.find(p=>p.playerId===String(playerId))??null}
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
@@ -34,7 +35,7 @@ export function renderPlayerRecordPortfolio(host,data,playerId){
  host.append(el('h2','Championship record portfolio'));
  if(!p){host.append(el('p','No qualifying linked championship starter observations.'));return;}
  host.append(el('p',p.name+' · '+p.recordCount+' scoped records held · '+p.records.length+' qualifying categories'));
- const list=el('ul');for(const r of p.records){const li=el('li',r.title+' — #'+r.rank+' · '+fmt(r.value)+' '+r.unit+(r.holder?' · Record holder':''));list.append(li)}host.append(list);
+ const list=el('ul');for(const r of p.records){const li=el('li',recordDisplayTitle(data.categories.find(c=>c.id===r.id)??r)+' — #'+r.rank+' · '+fmt(r.value)+' '+r.unit+(r.holder?' · Record holder':''));list.append(li)}host.append(list);
 }
 export function mountPlayerRecordPreview(host,data){
  if(!host||host.dataset.mounted)return;host.dataset.mounted='yes';
@@ -64,9 +65,9 @@ export function mountPlayerRecordPreview(host,data){
    const list=el('ol',null,'rb30-ranking-list');
    for(const r of c.rankings){const li=el('li'),detail=el('div');const link=el('a',r.name);link.href='player-directory-preview.html?player='+encodeURIComponent(r.playerId);detail.append(link,el('small',r.evidence.map(e=>e.year+' W'+e.week+' · '+e.manager).join(' / ')));li.append(el('span','#'+r.rank),detail,el('strong',fmt(r.value)));if(r.playerId===player.value)li.classList.add('rb30-ranking-selected');list.append(li)}
    rankings.append(list);
-   const head=el('div',null,'record-card-head');head.append(el('small','Championship performances','record-kicker'),el('h2',c.title,'scoped-record-title'));
+   const head=el('div',null,'record-card-head');head.append(el('small','Championship performances','record-kicker'),el('h2',recordDisplayTitle(c),'scoped-record-title'));
    const mark=el('div',null,'record-mark');mark.append(el('strong',fmt(c.value)),el('small',c.unit));
-   const holder=el('div',null,'record-holder');holder.append(el('small',c.holders.length>1?'Shared record':'Record holder'));const holders=el('strong');for(const [i,r] of c.rankings.filter(r=>r.rank===1).entries()){if(i)holders.append(document.createTextNode(' · '));const a=el('a',r.name);a.href='player-directory-preview.html?player='+encodeURIComponent(r.playerId);holders.append(a)}holder.append(holders);
+   const holder=el('div',null,'record-holder');holder.append(el('small',c.holders.length>1?'Shared record':'Record holder'));const holders=el('strong');for(const [i,r] of c.rankings.filter(r=>r.rank===1).entries()){if(i)holders.append(document.createTextNode(' · '));const a=el('a',r.name);a.href='player-directory-preview.html?player='+encodeURIComponent(r.playerId);holders.append(a)}holder.append(holders);const context=playerRecordContext(c);if(context)holder.append(el('small',context,'record-context'));
    const link=el('a','Link to record','record-share-link'),url=new URL(location.href);url.search='';url.searchParams.set('record',c.id);link.href=url.href;
    card.append(head,mark,holder,qualification,rankings,link);if(c.id===selected)rankings.open=true;results.append(card);
   }
