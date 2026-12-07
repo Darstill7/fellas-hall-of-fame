@@ -10,6 +10,7 @@ on:
       - 'assets/certified-matchup-discovery.mjs'
       - 'scripts/test-certified-matchup-discovery.mjs'
       - 'scripts/audit-unified-legendary-ownership.mjs'
+      - 'scripts/audit-unified-weekly-postseason.mjs'
       - 'assets/combined-record-ownership.mjs'
       - 'assets/record-ownership-classification.mjs'
       - 'assets/weekly-specialist-records.mjs'
@@ -49,6 +50,8 @@ jobs:
       - run: node scripts/test-certified-matchup-discovery.mjs
       - name: Independently audit Legendary holders on corrected central evidence
         run: node scripts/audit-unified-legendary-ownership.mjs
+      - name: Independently audit weekly and postseason ownership
+        run: node scripts/audit-unified-weekly-postseason.mjs
       - run: git diff --exit-code -- data
       - uses: actions/upload-artifact@v4
         with:
