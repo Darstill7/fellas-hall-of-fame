@@ -19,10 +19,18 @@ try{
   if(!players.has(r.player_id))players.set(r.player_id,{playerId:r.player_id,name:r.name,position:r.position,starts:[]});
   const p=players.get(r.player_id);p.name=r.name;p.position=r.position;p.starts.push({year:r.year,week:r.week,manager:norm(r.manager),points:Math.round(r.points*100)});
  }
+ const rankings=new Map();
+ for(const {payload} of db.prepare("SELECT payload FROM evidence WHERE domain='nflSeasonRanking' ORDER BY ordinal").all()){
+  const r=JSON.parse(payload);if(r.year>latest.year||(!r.complete&&(r.year!==latest.year||r.throughWeek!==latest.week)))continue;
+  const id=r.playerId==='OAK'?'LV':r.playerId;
+  if(!rankings.has(id))rankings.set(id,[]);
+  rankings.get(id).push(r);
+ }
  const out=[...players.values()].map(p=>{
   const seasons=new Map(),managers=new Map();
   for(const r of p.starts){for(const [map,key] of [[seasons,r.year],[managers,r.manager]]){if(!map.has(key))map.set(key,{starts:0,points:0});const x=map.get(key);x.starts++;x.points+=r.points}}
-  return {playerId:p.playerId,name:p.name,position:p.position,starts:p.starts.length,points:p.starts.reduce((n,r)=>n+r.points,0)/100,seasons:[...seasons].map(([year,x])=>({year,starts:x.starts,points:x.points/100})),managerProduction:[...managers].map(([manager,x])=>({manager,starts:x.starts,points:x.points/100})),recent:p.starts.filter(r=>r.year===latest.year).map(r=>({...r,points:r.points/100}))};
+  const seasonRankings=rankings.get(p.playerId==='OAK'?'LV':p.playerId)??[];
+  return {playerId:p.playerId,name:p.name,position:p.position,...(seasonRankings.length?{seasonRankings:[...seasonRankings].sort((a,b)=>a.year-b.year)}:{}),starts:p.starts.length,points:p.starts.reduce((n,r)=>n+r.points,0)/100,seasons:[...seasons].map(([year,x])=>({year,starts:x.starts,points:x.points/100})),managerProduction:[...managers].map(([manager,x])=>({manager,starts:x.starts,points:x.points/100})),recent:p.starts.filter(r=>r.year===latest.year).map(r=>({...r,points:r.points/100}))};
  }).sort((a,b)=>a.playerId.localeCompare(b.playerId));
  assert.equal(out.reduce((n,p)=>n+p.starts,0),accepted.length*9);
  const currentComplete=accepted.filter(([k])=>k.startsWith(latest.year+':'+latest.week+':')).length===10;
