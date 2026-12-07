@@ -72,7 +72,7 @@ try{
   verify(prefix+'season-weekly-titles-max',titles.filter(t=>completeTitleYears.has(t.year)).map(t=>({manager:t.manager,year:t.year,value:t.weeks.length})));
   verify(prefix+'largest-team-scoring-share-max',rows.filter(t=>t.total>0).map(t=>mark(t,Math.round(t.scores[p]/t.total*10000)/100)));
   const pairs=rows.filter(t=>accepted.has(opponents.get(t.key))).map(t=>[t,accepted.get(opponents.get(t.key))]);
-  verify(prefix+'highest-position-score-in-loss-max',pairs.filter(([t,o])=>t.scores[p]<o.scores[p]).map(([t])=>mark(t,t.scores[p]/100)));
+  verify(prefix+'highest-position-score-in-loss-max',pairs.filter(([t,o])=>official.get(t.key)<official.get(o.key)).map(([t])=>mark(t,t.scores[p]/100)));
   verify(prefix+'largest-head-to-head-position-edge-max',pairs.map(([t,o])=>mark(t,(t.scores[p]-o.scores[p])/100)));
  }
  assert.equal(checks.length,85);
