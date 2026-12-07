@@ -37,6 +37,24 @@ try{
   run('scripts/rebuild-trade-grade-projection.mjs',['--db-ready','--check']);
  }
 if(researchEnabled){
+ // During the reviewed release workflow only, refresh NFL scoring after the
+ // certified matchup projection advances, before building the research bundle.
+ const nflPath='data-integrity/nfl-season-scoring/2026.json';
+ if(fs.existsSync(nflPath)){
+  const nfl=JSON.parse(fs.readFileSync(nflPath)),cutoff=JSON.parse(fs.readFileSync('data/fellas-central-certified-matchup-records-v1.json')).coverage;
+  if(nfl.throughWeek!==cutoff.throughWeek){
+   assert(!check&&process.env.FELLAS_APPROVE_NFL_WEEKLY_REFRESH==='YES','Installed NFL rankings stale at approved cutoff');
+   assert.equal(nfl.throughWeek+1,cutoff.throughWeek,'NFL ranking refresh must advance exactly one week');
+   const os=await import('node:os'),path=await import('node:path');
+   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'fellas-approved-nfl-'));
+   previous.set(nflPath,fs.readFileSync(nflPath));
+   try{
+    run('scripts/stage-current-nfl-rankings.mjs',[dir]);
+    execFileSync(process.execPath,['scripts/install-current-nfl-rankings.mjs',dir],{stdio:'inherit',env:{...process.env,FELLAS_APPROVE_CURRENT_NFL_RANKINGS:'YES'}});
+    run('platform/build-fellas-central-db.mjs');
+   }finally{fs.rmSync(dir,{recursive:true,force:true});}
+  }
+ }
  if(!check){
   execFileSync(process.execPath,['scripts/install-next-major-publication.mjs'],{stdio:'inherit',env:{...process.env,FELLAS_APPROVE_RESEARCH_PUBLICATION:'YES'}});
  }
