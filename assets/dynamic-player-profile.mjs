@@ -29,3 +29,38 @@ export function renderDynamicPlayerProfile(host,profile){
  }
  if(profile.achievements){const a=el('section');a.append(el('h3','Championship achievements'),el('p',profile.achievements.recordCount+' scoped player records held'));const list=el('ul');for(const r of profile.achievements.records.filter(r=>r.holder))list.append(el('li',r.title+' · '+fmt(r.value)+' '+r.unit));a.append(list);host.append(a)}
 }
+
+export function validatePlayerCareer(data,certified){
+ const c=data?.coverage;
+ if(data?.schema!=='fellas-central-player-career-preview-v1'||data.status!=='development-preview-not-published'||!data.scope||!Array.isArray(data.players)||!data.players.length||c?.year!==certified.coverage.year||c.throughWeek!==certified.coverage.throughWeek||c.starterObservations!==9*c.acceptedLineups)throw Error('Invalid player career or coverage');
+ const ids=new Set();let starts=0;
+ for(const p of data.players){
+  if(!p.playerId||ids.has(p.playerId)||!p.name||!Number.isInteger(p.starts)||p.starts<1||!Number.isFinite(p.points)||!Array.isArray(p.seasons)||!Array.isArray(p.managerProduction)||!Array.isArray(p.recent))throw Error('Invalid player career entry');
+  ids.add(p.playerId);starts+=p.starts;
+  for(const rows of [p.seasons,p.managerProduction])if(rows.reduce((n,r)=>n+r.starts,0)!==p.starts||rows.reduce((n,r)=>n+Math.round(r.points*100),0)!==Math.round(p.points*100))throw Error('Player production reconciliation failure '+p.playerId);
+ }
+ if(starts!==c.starterObservations)throw Error('Player career total mismatch');
+ return data;
+}
+export function mountPlayerDirectory(host,career,records,rosters){
+ const search=el('input');search.type='search';search.id='player-directory-search';search.placeholder='Find a player by name';
+ const label=el('label','Find a player');label.htmlFor=search.id;
+ const status=el('p');status.setAttribute('role','status');
+ const list=el('div',null,'player-directory-list'),profile=el('section',null,'dynamic-player-profile');profile.id='dynamic-player-profile';
+ const more=el('button','Show more players');more.type='button';
+ let limit=20;
+ function open(id){
+  const p=buildPlayerProfile(career,records,rosters,id);renderDynamicPlayerProfile(profile,p);
+  const url=new URL(location.href);url.searchParams.set('player',id);history.replaceState(null,'',url);
+  profile.tabIndex=-1;profile.focus();
+ }
+ function paint(){
+  const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const rows=career.players.filter(p=>terms.every(t=>(p.name+' '+p.position).toLowerCase().includes(t))).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+  list.replaceChildren();status.textContent='Showing '+Math.min(limit,rows.length)+' of '+rows.length+' players';more.hidden=rows.length<=limit;
+  for(const p of rows.slice(0,limit)){const b=el('button',p.name+' · '+p.position+' · '+fmt(p.points)+' pts');b.type='button';b.dataset.playerId=p.playerId;b.addEventListener('click',()=>open(p.playerId));list.append(b)}
+ }
+ search.addEventListener('input',()=>{limit=20;paint()});more.addEventListener('click',()=>{limit+=20;paint()});
+ host.append(label,search,status,list,more,profile);paint();
+ const id=new URL(location.href).searchParams.get('player');if(id)open(id);
+}
