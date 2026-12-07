@@ -15,7 +15,7 @@ html{scroll-padding-top:90px}
 .records-pathfinder .pathfinder-bottom{display:flex;gap:9px;flex-wrap:wrap;border-top:1px solid #435a69;padding-top:17px;margin-top:20px}
 .records-pathfinder .pathfinder-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border:1px solid #557083;border-radius:9px;color:#f1d498;text-decoration:none;background:#1b3443;font-size:12px;font-weight:850}
 .records-pathfinder a:focus-visible{outline:3px solid #f6d58b;outline-offset:3px}
-.record-recovery{position:fixed;z-index:24;right:16px;bottom:17px;border:1px solid #f2d99c;background:#e7c57d;color:#10202c!important;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;padding:11px 15px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 6px 16px #0008}
+.record-recovery{position:fixed;z-index:60;right:16px;bottom:17px;border:1px solid #f2d99c;background:#e7c57d;color:#10202c!important;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;padding:11px 15px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 6px 16px #0008}
 .record-recovery:hover{background:#f4dfa5}
 .record-recovery{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
 .record-recovery.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
