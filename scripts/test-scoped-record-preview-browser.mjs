@@ -34,6 +34,11 @@ try{
   await page.goto(base+'labs/scoped-record-preview.html');
   const cards=page.locator('[data-scoped-record]');
   await cards.first().waitFor();assert.equal(await cards.count(),12);
+  await page.getByText('Compare official and scoped ownership standings').click();
+  assert.equal(await page.locator('.scoped-ownership-table tbody tr').count(),data.ownership.rows.length);
+  assert.equal(data.ownership.officialOwnershipCreditsAdded,0);
+  assert.equal(data.ownership.scopedCredits,data.ownership.rows.reduce((n,r)=>n+r.scopedTotal,0));
+  await page.getByText('Compare official and scoped ownership standings').click();
   assert.equal(await page.locator('#scoped-preview [aria-live]').textContent(),'Showing 12 of 140 matching records');
   await page.getByRole('button',{name:/Show 12 more/}).click();assert.equal(await cards.count(),24);
   await page.locator('#scoped-family').selectOption(family);
