@@ -66,4 +66,5 @@ try{
  check('playoff-single-trade-revenge-points',single,r=>r.cents/100,[revenge.recordB.holder],revenge.recordB.points);
  assert.equal(checks.length,5);
  console.log('SPECIALIST CENTRAL AUDIT '+JSON.stringify({checked:checks.length,matched:checks.filter(c=>c.match).length,mismatches:checks.filter(c=>!c.match),checks}));
+ assert.deepEqual(checks.filter(c=>!c.match),[],'Independent ownership audit discrepancies must block publication');
 }finally{db.close()}
