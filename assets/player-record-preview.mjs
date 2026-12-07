@@ -45,20 +45,33 @@ export function mountPlayerRecordPreview(host,data){
  for(const [label,input] of [['Search',search],['Player',player],['View',mode]]){const field=el('div'),l=el('label',label);l.htmlFor=input.id;field.append(l,input);controls.append(field)}
  const status=el('p');status.setAttribute('aria-live','polite');status.setAttribute('role','status');
  const portfolio=el('section',null,'player-portfolio'),results=el('div',null,'rb30-results');
+ const view=el('select');view.id='player-record-layout';view.append(new Option('Cards','cards'),new Option('Compact list','compact'));
+ const viewLabel=el('label','Layout');viewLabel.htmlFor=view.id;const field=el('div',null,'record-layout-field');field.append(viewLabel,view);
+ const bar=el('div',null,'record-results-bar');bar.append(status,field);
+ const params=new URL(location.href).searchParams;let selected=params.get('record');
+ for(const [key,input] of [['q',search],['player',player],['mode',mode],['layout',view]]){if(params.has(key)){const v=params.get(key);if(input===search||[...input.options].some(o=>o.value===v))input.value=v}}
+ if(selected&&data.categories.some(c=>c.id===selected)){search.value='';player.value='';mode.value='holders'}
+ function persist(){const url=new URL(location.href);for(const [key,v] of [['q',search.value.trim()],['player',player.value],['mode',mode.value==='holders'?'':mode.value],['layout',view.value==='cards'?'':view.value],['record',selected]]){if(v)url.searchParams.set(key,v);else url.searchParams.delete(key)}history.replaceState(null,'',url)}
+ view.addEventListener('change',()=>{results.dataset.layout=view.value;persist()});
  function paint(){
   const rows=filterPlayerRecords(data,{query:search.value,playerId:player.value,mode:mode.value});
-  status.textContent=rows.length+' matching player records';results.replaceChildren();portfolio.hidden=!player.value||mode.value!=='portfolio';
+  status.textContent=rows.length+' matching player records';results.replaceChildren();results.dataset.layout=view.value;portfolio.hidden=!player.value||mode.value!=='portfolio';
   if(!portfolio.hidden)renderPlayerRecordPortfolio(portfolio,data,player.value);else portfolio.replaceChildren();
   for(const c of rows){
-   const card=el('article',null,'rb30-result');card.dataset.playerRecord=c.id;
-   const qualification=el('details');qualification.append(el('summary','Coverage and qualification'),el('p',c.scope),el('p',c.entries+' qualifying observations.'));
+   const card=el('article',null,'rb30-result');card.dataset.playerRecord=c.id;if(c.id===selected)card.classList.add('record-selected');
+   const qualification=el('details',null,'record-qualification');qualification.append(el('summary','Eligibility & sample'),el('p',c.scope),el('small',c.entries+' qualifying observations'));
    const rankings=el('details');rankings.append(el('summary','Player rankings ('+c.rankings.length+')'));
    const list=el('ol',null,'rb30-ranking-list');
    for(const r of c.rankings){const li=el('li'),detail=el('div');const link=el('a',r.name);link.href='player-directory-preview.html?player='+encodeURIComponent(r.playerId);detail.append(link,el('small',r.evidence.map(e=>e.year+' W'+e.week+' · '+e.manager).join(' / ')));li.append(el('span','#'+r.rank),detail,el('strong',fmt(r.value)));if(r.playerId===player.value)li.classList.add('rb30-ranking-selected');list.append(li)}
-   rankings.append(list);card.append(el('h2',c.title,'scoped-record-title'),el('strong',fmt(c.value)+' '+c.unit),el('span',c.rankings.filter(r=>r.rank===1).map(r=>r.name).join(' · ')),qualification,rankings);results.append(card);
+   rankings.append(list);
+   const head=el('div',null,'record-card-head');head.append(el('small','Championship performances','record-kicker'),el('h2',c.title,'scoped-record-title'));
+   const mark=el('div',null,'record-mark');mark.append(el('strong',fmt(c.value)),el('small',c.unit));
+   const holder=el('div',null,'record-holder');holder.append(el('small',c.holders.length>1?'Shared record':'Record holder'));const holders=el('strong');for(const [i,r] of c.rankings.filter(r=>r.rank===1).entries()){if(i)holders.append(document.createTextNode(' · '));const a=el('a',r.name);a.href='player-directory-preview.html?player='+encodeURIComponent(r.playerId);holders.append(a)}holder.append(holders);
+   const link=el('a','Link to record','record-share-link'),url=new URL(location.href);url.search='';url.searchParams.set('record',c.id);link.href=url.href;
+   card.append(head,mark,holder,qualification,rankings,link);if(c.id===selected)rankings.open=true;results.append(card);
   }
   if(!rows.length)results.append(el('p','No matching player records.'));
  }
- for(const input of [search,player,mode])input.addEventListener(input===search?'input':'change',paint);
- host.append(el('p',data.coverage.years.join(', ')+' · '+data.coverage.linked+' linked starter observations · '+data.coverage.unresolved+' unresolved'),controls,status,portfolio,results);paint();
+ for(const input of [search,player,mode])input.addEventListener(input===search?'input':'change',()=>{selected=null;paint();persist()});
+ host.append(el('p',data.coverage.years.join(', ')+' · '+data.coverage.linked+' linked starter observations · '+data.coverage.unresolved+' unresolved'),controls,bar,portfolio,results);paint();if(selected){const card=[...results.children].find(c=>c.dataset.playerRecord===selected);if(card){card.tabIndex=-1;card.focus();card.scrollIntoView({block:'start'})}}
 }
