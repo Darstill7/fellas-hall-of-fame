@@ -34,7 +34,15 @@ jobs:
           node scripts/inventory-next-record-review.mjs > "$RUNNER_TEMP/next-record-inventory.json"
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/next-record-inventory.json")); console.log("NEXT RECORD INVENTORY "+JSON.stringify(r.summary)); console.log("HELD REVIEW "+JSON.stringify(r.rows.filter(x=>x.disposition.startsWith("held")).map(({id,title,family,entries,disposition,titleMatches})=>({id,title,family,entries,disposition,titleMatches}))));'
           git diff --exit-code -- data
+      - name: Verify deterministic scoped publication preview
+        run: |
+          node platform/export-fellas-scoped-record-preview.mjs > "$RUNNER_TEMP/scoped-record-preview.json"
+          node platform/export-fellas-scoped-record-preview.mjs > "$RUNNER_TEMP/scoped-record-repeat.json"
+          cmp "$RUNNER_TEMP/scoped-record-preview.json" "$RUNNER_TEMP/scoped-record-repeat.json"
+          git diff --exit-code -- data
       - uses: actions/upload-artifact@v4
         with:
           name: next-record-review-inventory
-          path: ${{ runner.temp }}/next-record-inventory.json
+          path: |
+            ${{ runner.temp }}/next-record-inventory.json
+            ${{ runner.temp }}/scoped-record-preview.json
