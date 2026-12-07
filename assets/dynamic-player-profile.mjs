@@ -23,11 +23,11 @@ export function renderDynamicPlayerProfile(host,profile){
  hero.append(metrics);host.append(hero);
  const finishes=[...profile.seasonRankings].sort((a,b)=>b.year-a.year);
  if(finishes.length){
-  const section=el('section',null,'player-season-finishes');section.append(el('h3','NFL fantasy season finishes'),el('p','Sleeper half-PPR · full NFL regular season · QB, RB, WR, TE and D/ST. Separate from Fellas starter production.','player-context'));
+  const section=el('section',null,'player-season-finishes');section.append(el('h3','NFL fantasy season finishes'),el('p','Sleeper default half-PPR · completed NFL seasons and approved current weeks · QB, RB, WR, TE and D/ST. Separate from Fellas starter production.','player-context'));
   const complete=finishes.filter(r=>r.complete);
   if(complete.length){const best=[...complete].sort((a,b)=>a.positionRank-b.positionRank||b.year-a.year)[0],summary=el('div',null,'player-metrics');for(const [value,label] of [[best.position+best.positionRank,'Best positional finish'],['#'+Math.min(...complete.map(r=>r.overallRank)),'Best overall finish'],[String(complete.filter(r=>r.positionRank<=10).length),'Top-10 position seasons']]){const stat=el('div');stat.append(el('strong',value),el('small',label));summary.append(stat)}section.append(summary)}
   const table=el('table',null,'player-production-table'),head=el('thead'),tr=el('tr');for(const name of ['Year','Position','Overall','Points','PPG']){const th=el('th',name);th.scope='col';tr.append(th)}head.append(tr);table.append(head);const body=el('tbody');
-  for(const r of finishes){const row=el('tr');for(const v of [r.year+(r.complete?'':'*'),r.position+r.positionRank,'#'+r.overallRank,fmt(r.points),fmt(r.pointsPerGame)])row.append(el('td',String(v)));body.append(row)}table.append(body);section.append(table);if(finishes.some(r=>!r.complete))section.append(el('p','*Provisional through the verified scoring cutoff.','player-context'));host.append(section)
+  for(const r of finishes){const row=el('tr');for(const v of [r.year+(r.complete?'':'*'),r.position+r.positionRank,'#'+r.overallRank,fmt(r.points),fmt(r.pointsPerGame)])row.append(el('td',String(v)));body.append(row)}table.append(body);section.append(table);if(finishes.some(r=>!r.complete))section.append(el('p','*Provisional through Week '+profile.coverage.throughWeek+'.','player-context'));host.append(section)
  }
  const seasons=[...profile.seasons].sort((a,b)=>a.year-b.year);
  if(seasons.length){const trend=el('section',null,'player-season-trend');trend.append(el('h3','Career scoring by season'),el('p','Observed regular-season starter points · partial seasons are not normalized.','player-context'));const bars=el('div',null,'player-season-bars');const scale=Math.max(1,...seasons.map(r=>Math.abs(r.points)));
@@ -54,6 +54,16 @@ export function validatePlayerCareer(data,certified){
  const ids=new Set();let starts=0;
  for(const p of data.players){
   if(!p.playerId||ids.has(p.playerId)||!p.name||!Number.isInteger(p.starts)||p.starts<1||!Number.isFinite(p.points)||!Array.isArray(p.seasons)||!Array.isArray(p.managerProduction)||!Array.isArray(p.recent))throw Error('Invalid player career entry');
+  if(p.seasonRankings!==undefined){
+   if(!Array.isArray(p.seasonRankings))throw Error('Invalid NFL ranking list');
+   const years=new Set();
+   for(const r of p.seasonRankings){
+    if(!Number.isInteger(r.year)||r.year<2019||r.year>c.year||years.has(r.year)||!['QB','RB','WR','TE','DEF'].includes(r.position)||r.scoring!=='half-ppr'||typeof r.complete!=='boolean'||!Number.isInteger(r.throughWeek)||r.throughWeek<1||r.throughWeek>(r.year<=2020?17:18)||!Number.isInteger(r.games)||r.games<1||r.games>r.throughWeek||!Number.isFinite(r.points)||!Number.isFinite(r.pointsPerGame)||Math.abs(r.pointsPerGame-Math.round(Math.round(r.points*100)/r.games)/100)>1e-8||!Number.isInteger(r.overallRank)||!Number.isInteger(r.positionRank)||r.positionRank<1||r.overallRank<r.positionRank)throw Error('Invalid NFL season ranking '+p.playerId);
+    if(r.complete?r.throughWeek!==(r.year<=2020?17:18):r.year!==c.year||r.throughWeek!==c.throughWeek)throw Error('Stale NFL season ranking '+p.playerId);
+    if((r.playerId==='OAK'?'LV':r.playerId)!==(p.playerId==='OAK'?'LV':p.playerId))throw Error('NFL ranking identity mismatch');
+    years.add(r.year);
+   }
+  }
   ids.add(p.playerId);starts+=p.starts;
   for(const rows of [p.seasons,p.managerProduction])if(rows.reduce((n,r)=>n+r.starts,0)!==p.starts||rows.reduce((n,r)=>n+Math.round(r.points*100),0)!==Math.round(p.points*100))throw Error('Player production reconciliation failure '+p.playerId);
  }
