@@ -84,6 +84,19 @@ jobs:
           node scripts/audit-weekly-publication.mjs "--expected-week=$REVIEWED_WEEK"
           echo "Reviewed Week $REVIEWED_WEEK regenerated from staged commit $STAGING_COMMIT" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$CANDIDATE" # don't mix staging evidence into the publication PR
+      - name: Refresh installed NFL rankings at the approved completed-week cutoff
+        if: ${{ hashFiles('data-integrity/nfl-season-scoring/2026.json') != '' }}
+        env:
+          FELLAS_APPROVE_CURRENT_NFL_RANKINGS: 'YES'
+          FELLAS_APPROVE_RESEARCH_PUBLICATION: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/stage-current-nfl-rankings.mjs "$RUNNER_TEMP/approved-nfl-rankings"
+          node scripts/install-current-nfl-rankings.mjs "$RUNNER_TEMP/approved-nfl-rankings"
+          node platform/build-fellas-central-db.mjs
+          node scripts/install-next-major-publication.mjs
+          node scripts/install-next-major-publication.mjs --check
+          echo "NFL default half-PPR rankings refreshed through Week $REVIEWED_WEEK" >> "$GITHUB_STEP_SUMMARY"
       - name: Generate isolated next-major research preview (before initial publication)
         if: ${{ hashFiles('data/fellas-next-major-website-bundle-v1.json') == '' }}
         continue-on-error: true
@@ -111,8 +124,10 @@ jobs:
             Canonical and consumer checks must pass before merging.
             Trade evidence and Record Watch certification remain separately reviewed; no automated publication.
             Weekly matchup approval never automatically certifies record claims.
+            Installed NFL rankings are refreshed only after scoring parity and cutoff checks; default half-PPR is not a claim of custom league scoring parity.
           add-paths: |
             data/*.json
+            data-integrity/nfl-season-scoring/2026.json
             data-integrity/sleeper-sync-candidates/2026-domain-evidence-week*.json
             data-integrity/faab-provider-receipts-2026.json
             data-integrity/faab-manager-spend-research-v1.json
