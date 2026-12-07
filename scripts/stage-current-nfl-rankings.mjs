@@ -43,7 +43,7 @@ for(let week=1;week<=throughWeek;week++){
    defenses++;
   }else{
    const computed=offenseScore(r);
-   if(Number.isFinite(points))offenseParity.push({week,id,actual:points,computed});
+   if(Number.isFinite(points))offenseParity.push({week,id,actual:points,computed,...(Math.round(points*100)!==Math.round(computed*100)?{stats:r}: {})});
    else if(computed===0&&r.pos_rank_half_ppr===999&&!Object.hasOwn(r,'pts_half_ppr')){points=0;zeroOffense.push({week,id});}
    else{unresolvedOffense.push({week,id,computed,stats:r});continue;}
   }
