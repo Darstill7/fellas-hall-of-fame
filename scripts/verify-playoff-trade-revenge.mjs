@@ -1,3 +1,4 @@
+import {readCentralMuseum} from './read-central-museum.mjs';
 // Verify only champion-playoff direct opponent reunions with independently matched trade receipts.
 // Competing rosters and replacement fantasy points are not inferred.
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ const read=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const archive=read('data/playoff_trade_revenge_2020_2025_v1.json');
 const games=read('data/championship_player_boxscores_2020_2025_v1.json').games;
 const seasons=read('data/season_weekly_matchups_2016_2026_v1.json').bySeason;
-const trades=read('data/trade_museum_stage66.json');
+const trades=readCentralMuseum();
 const norm=name=>name==='Tom'?'Thommy':name==='EvansBrandon'?'Evans':name;
 const round=num=>Number(num.toFixed(2));
 assert.equal(archive.schema,'fellas-playoff-trade-revenge-2020-2025-v1');
