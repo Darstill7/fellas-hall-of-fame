@@ -1,0 +1,23 @@
+name: Postseason editorial evidence
+on:
+  push:
+    branches: [development/editorial-automation-reconciled]
+    paths:
+      - 'scripts/*postseason-editorial*'
+      - '.github/workflows/postseason-editorial-evidence.yml'
+  pull_request:
+    paths:
+      - 'scripts/*postseason-editorial*'
+      - '.github/workflows/postseason-editorial-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/postseason-editorial-evidence.mjs
+      - run: node scripts/test-postseason-editorial-evidence.mjs
