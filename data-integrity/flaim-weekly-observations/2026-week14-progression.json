@@ -1,0 +1,741 @@
+{
+  "leagueId": "1340027406009761792",
+  "week": 14,
+  "matchups": [
+    {
+      "matchupId": 2,
+      "home": {
+        "rosterId": 1,
+        "ownerName": "Darstill",
+        "teamName": "Harry Woody",
+        "points": 0,
+        "starters": [
+          {
+            "id": "11566",
+            "name": "Jayden Daniels",
+            "position": "QB",
+            "team": "WAS",
+            "points": 0
+          },
+          {
+            "id": "12495",
+            "name": "Ollie Gordon II",
+            "position": "RB",
+            "team": "MIA",
+            "points": 0
+          },
+          {
+            "id": "8138",
+            "name": "James Cook III",
+            "position": "RB",
+            "team": "BUF",
+            "points": 0
+          },
+          {
+            "id": "12492",
+            "name": "Pat Bryant",
+            "position": "WR",
+            "team": "DEN",
+            "points": 0
+          },
+          {
+            "id": "7564",
+            "name": "Ja'Marr Chase",
+            "position": "WR",
+            "team": "CIN",
+            "points": 0
+          },
+          {
+            "id": "10859",
+            "name": "Sam LaPorta",
+            "position": "TE",
+            "team": "DET",
+            "points": 0
+          },
+          {
+            "id": "5850",
+            "name": "Josh Jacobs",
+            "position": "RB",
+            "team": "GB",
+            "points": 0
+          },
+          {
+            "id": "13281",
+            "name": "Jordyn Tyson",
+            "position": "WR",
+            "team": "NO",
+            "points": 0
+          },
+          {
+            "id": "HOU",
+            "name": "Houston Texans",
+            "position": "DEF",
+            "team": "HOU",
+            "points": 0
+          }
+        ]
+      },
+      "away": {
+        "rosterId": 7,
+        "ownerName": "tsteg",
+        "teamName": "Bowers Castle",
+        "points": 0,
+        "starters": [
+          {
+            "id": "11560",
+            "name": "Caleb Williams",
+            "position": "QB",
+            "team": "CHI",
+            "points": 0
+          },
+          {
+            "id": "7588",
+            "name": "Javonte Williams",
+            "position": "RB",
+            "team": "DAL",
+            "points": 0
+          },
+          {
+            "id": "12507",
+            "name": "Omarion Hampton",
+            "position": "RB",
+            "team": "LAC",
+            "points": 0
+          },
+          {
+            "id": "12526",
+            "name": "Tetairoa McMillan",
+            "position": "WR",
+            "team": "CAR",
+            "points": 0
+          },
+          {
+            "id": "8144",
+            "name": "Chris Olave",
+            "position": "WR",
+            "team": "NO",
+            "points": 0
+          },
+          {
+            "id": "4993",
+            "name": "Mike Gesicki",
+            "position": "TE",
+            "team": "CIN",
+            "points": 0
+          },
+          {
+            "id": "8148",
+            "name": "Jameson Williams",
+            "position": "WR",
+            "team": "DET",
+            "points": 0
+          },
+          {
+            "id": "2449",
+            "name": "Stefon Diggs",
+            "position": "WR",
+            "team": "WAS",
+            "points": 0
+          },
+          {
+            "id": "CIN",
+            "name": "Cincinnati Bengals",
+            "position": "DEF",
+            "team": "CIN",
+            "points": 0
+          }
+        ]
+      },
+      "status": "in_progress"
+    },
+    {
+      "matchupId": 4,
+      "home": {
+        "rosterId": 2,
+        "ownerName": "JMidd",
+        "teamName": "Tony Pollard Fan Club",
+        "points": 0,
+        "starters": [
+          {
+            "id": "8183",
+            "name": "Brock Purdy",
+            "position": "QB",
+            "team": "SF",
+            "points": 0
+          },
+          {
+            "id": "5967",
+            "name": "Tony Pollard",
+            "position": "RB",
+            "team": "TEN",
+            "points": 0
+          },
+          {
+            "id": "9753",
+            "name": "Zach Charbonnet",
+            "position": "RB",
+            "team": "SEA",
+            "points": 0
+          },
+          {
+            "id": "8167",
+            "name": "Christian Watson",
+            "position": "WR",
+            "team": "GB",
+            "points": 0
+          },
+          {
+            "id": "8146",
+            "name": "Garrett Wilson",
+            "position": "WR",
+            "team": "NYJ",
+            "points": 0
+          },
+          {
+            "id": "4217",
+            "name": "George Kittle",
+            "position": "TE",
+            "team": "SF",
+            "points": 0
+          },
+          {
+            "id": "8155",
+            "name": "Breece Hall",
+            "position": "RB",
+            "team": "NYJ",
+            "points": 0
+          },
+          {
+            "id": "12506",
+            "name": "Harold Fannin Jr.",
+            "position": "TE",
+            "team": "CLE",
+            "points": 0
+          },
+          {
+            "id": "TB",
+            "name": "Tampa Bay Buccaneers",
+            "position": "DEF",
+            "team": "TB",
+            "points": 0
+          }
+        ]
+      },
+      "away": {
+        "rosterId": 8,
+        "ownerName": "DillionPanthers15",
+        "teamName": "Gurt",
+        "points": 0,
+        "starters": [
+          {
+            "id": "7523",
+            "name": "Trevor Lawrence",
+            "position": "QB",
+            "team": "JAX",
+            "points": 0
+          },
+          {
+            "id": "4034",
+            "name": "Christian McCaffrey",
+            "position": "RB",
+            "team": "SF",
+            "points": 0
+          },
+          {
+            "id": "8150",
+            "name": "Kyren Williams",
+            "position": "RB",
+            "team": "LAR",
+            "points": 0
+          },
+          {
+            "id": "8137",
+            "name": "George Pickens",
+            "position": "WR",
+            "team": "DAL",
+            "points": 0
+          },
+          {
+            "id": "7525",
+            "name": "DeVonta Smith",
+            "position": "WR",
+            "team": "PHI",
+            "points": 0
+          },
+          {
+            "id": "5844",
+            "name": "T.J. Hockenson",
+            "position": "TE",
+            "team": "MIN",
+            "points": 0
+          },
+          {
+            "id": "11620",
+            "name": "Rome Odunze",
+            "position": "WR",
+            "team": "CHI",
+            "points": 0
+          },
+          {
+            "id": "13279",
+            "name": "Carnell Tate",
+            "position": "WR",
+            "team": "TEN",
+            "points": 0
+          },
+          {
+            "id": "BUF",
+            "name": "Buffalo Bills",
+            "position": "DEF",
+            "team": "BUF",
+            "points": 0
+          }
+        ]
+      },
+      "status": "in_progress"
+    },
+    {
+      "matchupId": 5,
+      "home": {
+        "rosterId": 3,
+        "ownerName": "thommy",
+        "teamName": "Green Bowl Packers",
+        "points": 0,
+        "starters": [
+          {
+            "id": "3163",
+            "name": "Jared Goff",
+            "position": "QB",
+            "team": "DET",
+            "points": 0
+          },
+          {
+            "id": "12512",
+            "name": "Quinshon Judkins",
+            "position": "RB",
+            "team": "CLE",
+            "points": 0
+          },
+          {
+            "id": "7611",
+            "name": "Rhamondre Stevenson",
+            "position": "RB",
+            "team": "NE",
+            "points": 0
+          },
+          {
+            "id": "11632",
+            "name": "Malik Nabers",
+            "position": "WR",
+            "team": "NYG",
+            "points": 0
+          },
+          {
+            "id": "7526",
+            "name": "Jaylen Waddle",
+            "position": "WR",
+            "team": "DEN",
+            "points": 0
+          },
+          {
+            "id": "7553",
+            "name": "Kyle Pitts Sr.",
+            "position": "TE",
+            "team": "ATL",
+            "points": 0
+          },
+          {
+            "id": "8408",
+            "name": "Jordan Mason",
+            "position": "RB",
+            "team": "MIN",
+            "points": 0
+          },
+          {
+            "id": "13298",
+            "name": "KC Concepcion Jr.",
+            "position": "WR",
+            "team": "CLE",
+            "points": 0
+          },
+          {
+            "id": "PHI",
+            "name": "Philadelphia Eagles",
+            "position": "DEF",
+            "team": "PHI",
+            "points": 0
+          }
+        ]
+      },
+      "away": {
+        "rosterId": 6,
+        "ownerName": "huppdawg80",
+        "teamName": "Suck My Njigba",
+        "points": 0,
+        "starters": [
+          {
+            "id": "4984",
+            "name": "Josh Allen",
+            "position": "QB",
+            "team": "BUF",
+            "points": 0
+          },
+          {
+            "id": "6790",
+            "name": "D'Andre Swift",
+            "position": "RB",
+            "team": "CHI",
+            "points": 0
+          },
+          {
+            "id": "11584",
+            "name": "Bucky Irving",
+            "position": "RB",
+            "team": "TB",
+            "points": 0
+          },
+          {
+            "id": "9488",
+            "name": "Jaxon Smith-Njigba",
+            "position": "WR",
+            "team": "SEA",
+            "points": 0
+          },
+          {
+            "id": "6794",
+            "name": "Justin Jefferson",
+            "position": "WR",
+            "team": "MIN",
+            "points": 0
+          },
+          {
+            "id": "8131",
+            "name": "Isaiah Likely",
+            "position": "TE",
+            "team": "NYG",
+            "points": 0
+          },
+          {
+            "id": "8112",
+            "name": "Drake London",
+            "position": "WR",
+            "team": "ATL",
+            "points": 0
+          },
+          {
+            "id": "9487",
+            "name": "Parker Washington",
+            "position": "WR",
+            "team": "JAX",
+            "points": 0
+          },
+          {
+            "id": "MIN",
+            "name": "Minnesota Vikings",
+            "position": "DEF",
+            "team": "MIN",
+            "points": 0
+          }
+        ]
+      },
+      "status": "in_progress"
+    },
+    {
+      "matchupId": 1,
+      "home": {
+        "rosterId": 4,
+        "ownerName": "Dsylvester9",
+        "teamName": "Worst Team on Paper!",
+        "points": 0,
+        "starters": [
+          {
+            "id": "6804",
+            "name": "Jordan Love",
+            "position": "QB",
+            "team": "GB",
+            "points": 0
+          },
+          {
+            "id": "8151",
+            "name": "Kenneth Walker III",
+            "position": "RB",
+            "team": "KC",
+            "points": 0
+          },
+          {
+            "id": "9221",
+            "name": "Jahmyr Gibbs",
+            "position": "RB",
+            "team": "DET",
+            "points": 0
+          },
+          {
+            "id": "7569",
+            "name": "Nico Collins",
+            "position": "WR",
+            "team": "HOU",
+            "points": 0
+          },
+          {
+            "id": "12501",
+            "name": "Matthew Golden",
+            "position": "WR",
+            "team": "GB",
+            "points": 0
+          },
+          {
+            "id": "9484",
+            "name": "Tucker Kraft",
+            "position": "TE",
+            "team": "GB",
+            "points": 0
+          },
+          {
+            "id": "13345",
+            "name": "Jonah Coleman",
+            "position": "RB",
+            "team": "DEN",
+            "points": 0
+          },
+          {
+            "id": "9997",
+            "name": "Zay Flowers",
+            "position": "WR",
+            "team": "BAL",
+            "points": 0
+          },
+          {
+            "id": "DET",
+            "name": "Detroit Lions",
+            "position": "DEF",
+            "team": "DET",
+            "points": 0
+          }
+        ]
+      },
+      "away": {
+        "rosterId": 9,
+        "ownerName": "ckuhl5",
+        "teamName": "Kirko Chains",
+        "points": 0,
+        "starters": [
+          {
+            "id": "1166",
+            "name": "Kirk Cousins",
+            "position": "QB",
+            "team": "MIN",
+            "points": 0
+          },
+          {
+            "id": "8228",
+            "name": "Jaylen Warren",
+            "position": "RB",
+            "team": "PIT",
+            "points": 0
+          },
+          {
+            "id": "7543",
+            "name": "Travis Etienne Jr.",
+            "position": "RB",
+            "team": "NO",
+            "points": 0
+          },
+          {
+            "id": "11635",
+            "name": "Ladd McConkey",
+            "position": "WR",
+            "team": "LAC",
+            "points": 0
+          },
+          {
+            "id": "12718",
+            "name": "Konata Mumpfield",
+            "position": "WR",
+            "team": "LAR",
+            "points": 0
+          },
+          {
+            "id": "2505",
+            "name": "Darren Waller",
+            "position": "TE",
+            "team": "CAR",
+            "points": 0
+          },
+          {
+            "id": "4866",
+            "name": "Saquon Barkley",
+            "position": "RB",
+            "team": "PHI",
+            "points": 0
+          },
+          {
+            "id": "9500",
+            "name": "Josh Downs",
+            "position": "WR",
+            "team": "KC",
+            "points": 0
+          },
+          {
+            "id": "DEN",
+            "name": "Denver Broncos",
+            "position": "DEF",
+            "team": "DEN",
+            "points": 0
+          }
+        ]
+      },
+      "status": "in_progress"
+    },
+    {
+      "matchupId": 3,
+      "home": {
+        "rosterId": 5,
+        "ownerName": "Sheffla",
+        "teamName": "Team Sheffla",
+        "points": 0,
+        "starters": [
+          {
+            "id": "11557",
+            "name": "Joe Milton",
+            "position": "QB",
+            "team": "PHI",
+            "points": 0
+          },
+          {
+            "id": "11586",
+            "name": "Blake Corum",
+            "position": "RB",
+            "team": "LAR",
+            "points": 0
+          },
+          {
+            "id": "9509",
+            "name": "Bijan Robinson",
+            "position": "RB",
+            "team": "ATL",
+            "points": 0
+          },
+          {
+            "id": "4983",
+            "name": "DJ Moore",
+            "position": "WR",
+            "team": "BUF",
+            "points": 0
+          },
+          {
+            "id": "12514",
+            "name": "Emeka Egbuka",
+            "position": "WR",
+            "team": "TB",
+            "points": 0
+          },
+          {
+            "id": "13322",
+            "name": "Sam Roush",
+            "position": "TE",
+            "team": "CHI",
+            "points": 0
+          },
+          {
+            "id": "12533",
+            "name": "Jacory Croskey-Merritt",
+            "position": "RB",
+            "team": "WAS",
+            "points": 0
+          },
+          {
+            "id": "12519",
+            "name": "Luther Burden III",
+            "position": "WR",
+            "team": "CHI",
+            "points": 0
+          },
+          {
+            "id": "GB",
+            "name": "Green Bay Packers",
+            "position": "DEF",
+            "team": "GB",
+            "points": 0
+          }
+        ]
+      },
+      "away": {
+        "rosterId": 10,
+        "ownerName": "birchhh",
+        "teamName": "Nacua Matata",
+        "points": 0,
+        "starters": [
+          {
+            "id": "4046",
+            "name": "Patrick Mahomes",
+            "position": "QB",
+            "team": "KC",
+            "points": 0
+          },
+          {
+            "id": "7594",
+            "name": "Chuba Hubbard",
+            "position": "RB",
+            "team": "CAR",
+            "points": 0
+          },
+          {
+            "id": "3198",
+            "name": "Derrick Henry",
+            "position": "RB",
+            "team": "BAL",
+            "points": 0
+          },
+          {
+            "id": "10229",
+            "name": "Rashee Rice",
+            "position": "WR",
+            "team": "KC",
+            "points": 0
+          },
+          {
+            "id": "7547",
+            "name": "Amon-Ra St. Brown",
+            "position": "WR",
+            "team": "DET",
+            "points": 0
+          },
+          {
+            "id": "1466",
+            "name": "Travis Kelce",
+            "position": "TE",
+            "team": "KC",
+            "points": 0
+          },
+          {
+            "id": "2216",
+            "name": "Mike Evans",
+            "position": "WR",
+            "team": "SF",
+            "points": 0
+          },
+          {
+            "id": "4199",
+            "name": "Aaron Jones Sr.",
+            "position": "RB",
+            "team": "MIN",
+            "points": 0
+          },
+          {
+            "id": "ARI",
+            "name": "Arizona Cardinals",
+            "position": "DEF",
+            "team": "ARI",
+            "points": 0
+          }
+        ]
+      },
+      "status": "in_progress"
+    }
+  ],
+  "scheduleShape": {
+    "status": "paired",
+    "h2hPairingsReturned": true,
+    "unpairedRosterCount": 0
+  }
+}
