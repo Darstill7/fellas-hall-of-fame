@@ -7,8 +7,9 @@ const [kind,input]=process.argv.slice(2);
 assert(['hangover','shitter'].includes(kind)&&input,'Specify publication and reviewed JSON');
 const d=JSON.parse(fs.readFileSync(input,'utf8'));
 assert.equal(d.year,2026);
-assert(Number.isInteger(d.week)&&d.week>=13&&d.week<=14);
-if(kind==='shitter'){assert.equal(d.issue,5);assert.equal(d.week,14)}
+assert(Number.isInteger(d.week)&&d.week>=13&&d.week<=17);
+if(kind==='shitter'){assert.equal(d.issue,d.week-9);assert(d.week>=14)}
+if(d.week>14)assert(/^[a-f0-9]{40}$/.test(d.evidenceCommit),'Immutable postseason evidence required');
 const dir=kind==='hangover'?'tuesday-hangover':'weekly-shitter';
 const slug=kind==='hangover'?d.year+'-week-'+d.week:'issue-'+String(d.issue).padStart(2,'0');
 const archive=dir+'/index.html',article=dir+'/'+slug+'.html',image=dir+'/assets/'+slug+'-social.jpg';

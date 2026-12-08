@@ -1,0 +1,46 @@
+name: Postseason editorial evidence
+on:
+  push:
+    branches: [development/editorial-automation-reconciled]
+    paths:
+      - 'scripts/*postseason-editorial*'
+      - 'scripts/test-editorial-preparation.mjs'
+      - 'scripts/verify-editorial-fixture-browser.mjs'
+      - 'scripts/generate-*'
+      - 'scripts/prepare-editorial-edition.mjs'
+      - 'scripts/verify-editorial-editions.mjs'
+      - '.github/workflows/postseason-editorial-evidence.yml'
+  pull_request:
+    paths:
+      - 'scripts/*postseason-editorial*'
+      - 'scripts/test-editorial-preparation.mjs'
+      - 'scripts/verify-editorial-fixture-browser.mjs'
+      - '.github/workflows/postseason-editorial-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/postseason-editorial-evidence.mjs
+      - run: node scripts/test-postseason-editorial-evidence.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: git fetch --no-tags origin e2d46f67f2c2d98db65b6525891fa54305679f09 dda47557aa7a7b012c6d16fd7f313b929ff76984
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/test-editorial-preparation.mjs --browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-editorial-browser-screenshots
+          path: data-integrity/editorial-fixture-browser/
+          if-no-files-found: ignore
