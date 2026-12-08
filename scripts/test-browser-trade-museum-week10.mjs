@@ -1,3 +1,4 @@
+import {readCentralMuseum} from './read-central-museum.mjs';
 // Targeted independent browser release gate for the Trade Museum score refresh.
 // Fails closed on missing 2026 cutoffs, inaccurate receipt text, or browser errors.
 import {chromium,webkit} from 'playwright';
@@ -7,7 +8,7 @@ import {readFileSync} from 'node:fs';
 import {resolve,extname,sep} from 'node:path';
 import assert from 'node:assert/strict';
 const root=process.cwd(),prefix='/fellas-hall-of-fame/';
-const museum=JSON.parse(readFileSync('data/trade_museum_stage66.json','utf8'));
+const museum=readCentralMuseum();
 
 const current=museum.filter(t=>t.year===2026);
 const week=Math.max(...current.map(t=>t.scoring_through_week));
@@ -49,14 +50,14 @@ try{
      await page.locator('#results .tm-card').first().waitFor({timeout:10000});
      assert.equal(await page.locator('#results .tm-card').count(),Math.min(12,current.length),'Approved 2026 receipts and pagination');
      const list=await page.locator('#results').innerText();
-     assert.match(list,new RegExp('starter pts verified through W'+week));
+     assert.match(list,new RegExp('attributed regular-season pts through W'+week));
      for(const trade of current){
       await page.locator('#q').fill(String(trade.id));
       assert.equal(await page.locator('#results .tm-card').count(),1,'Unique trade search '+trade.id);
       const text=await page.locator('#results .tm-card').first().innerText();
       for(const side of trade.sides){
        assert(text.includes(side.manager),'Receiving manager missing '+trade.id+'/'+side.manager);
-       assert(text.includes(Number(side.raw_starter_points).toFixed(1)+' starter pts verified through W'+week),
+       assert(text.includes(Number(side.attributed_starter_points).toFixed(1)+' attributed regular-season pts through W'+week),
         'Updated starter points not shown '+trade.id+'/'+side.manager);
       }
       await page.locator('#results .tm-card').first().click();
@@ -65,7 +66,7 @@ try{
       const detail=await dialog.innerText();
       assert.match(detail,new RegExp('Week '+week+'|W'+week),'Trade detail must show score cutoff');
       for(const side of trade.sides)
-       assert(detail.includes(Number(side.raw_starter_points).toFixed(2)),'Full-precision side score missing '+trade.id+'/'+side.manager);
+       assert(detail.includes(Number(side.attributed_starter_points).toFixed(2)),'Full-precision side score missing '+trade.id+'/'+side.manager);
       await page.locator('#close').click();
      }
      await page.locator('#q').fill('');
