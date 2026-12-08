@@ -11,31 +11,31 @@
       "winner": "Stew",
       "loser": "Stilly",
       "headline": "The Commissioner has lost control of the building",
-      "copy": "Stew won 122.56–101.40, his ninth straight. Jordan Love and Matthew Golden combined for 47.36. The Commissioner finally started Allgeier for 20.30, only to get 0.40 from Jayden Daniels. Apparently fixing last week's problem merely unlocked a new one. Stew, congratulations on your personal record. Please stop requesting press coverage; you've become the fucking press release."
+      "copy": "Stew won 122.56–101.40, his ninth straight. Love threw for 344 yards and three touchdowns against New Orleans, with Golden catching six for 136 and a score. Their stack delivered 47.36. The Commissioner finally started Allgeier (20.30), only for Daniels to sprain his ankle on Washington's opening possession, briefly return and be ruled out at halftime with 0.40. Stew, congratulations on your personal record. Please stop requesting press coverage; you've become the fucking press release."
     },
     {
       "winner": "JMid",
       "loser": "Tony",
       "headline": "A 59.56-point eviction notice",
-      "copy": "JMid won 126.12–66.56. Purdy and Charbonnet combined for 52.82. Tony got 42.06 from Caleb Williams and McMillan and 24.50 from everybody else. Nine wins apparently qualifies you for paid administrative leave. JMid now gets Gurt in a game with actual consequences."
+      "copy": "JMid won 126.12–66.56. Purdy threw four touchdowns against the Giants, then Charbonnet scored twice on Monday night in Seattle's demolition of Dallas. Together they delivered 52.82. Caleb Williams threw three touchdowns and Tony still scored 66.56. Nine wins apparently qualifies the rest of his roster for paid administrative leave."
     },
     {
       "winner": "Stover",
       "loser": "Thommy",
       "headline": "Gurt refuses to die",
-      "copy": "Stover won 124.56–95.42. Carnell Tate and Rome Odunze delivered 59.10. Thommy filled all nine starting positions this week, a stunning organizational advancement that still resulted in a sixth straight loss. The Gurt has won three straight and is 3.60 points ahead of the Commissioner."
+      "copy": "Stover won 124.56–95.42. In the same game that wrecked the Commissioner's quarterback, Carnell Tate amassed 174 receiving yards before halftime, matching a rookie benchmark set by Jerry Rice in 1985. Odunze added 129 yards and two scores against Jacksonville. Together they delivered 59.10. Thommy filled all nine starting positions and still lost a sixth straight. Gurt is now 3.60 points ahead of the Commissioner. Tennessee apparently has jurisdiction over the Fellas playoff race."
     },
     {
       "winner": "Mitch",
       "loser": "Scott",
       "headline": "The crown has been repossessed",
-      "copy": "Mitch won 125.58–74.10. Justin Jefferson put up 35.40. Scott got zero from Sam Roush and has lost five straight. The defending champion's farewell tour is now playing venues with folding chairs. Mitch is 10–3 and chasing a bye."
+      "copy": "Mitch won 125.58–74.10. Jefferson torched Carolina for 13 catches, 219 yards and a touchdown (35.40 fantasy points). Scott got zero from Sam Roush and has lost five straight. The defending champion's farewell tour is now playing venues with folding chairs. Mitch is 10–3 and chasing a bye."
     },
     {
       "winner": "Kuhl",
       "loser": "Birch",
       "headline": "Somebody check the fucking scoreboard",
-      "copy": "Kuhl won 122.28–85.70. Saquon Barkley scored 24.30 and Kirk Cousins 21.68. After twelve consecutive defeats, Kuhl finally won. Birch, you had one job: do not become the answer to a trivia question. Instead you are the franchise that ended the longest losing streak in the reconciled regular-season archive. Congratulations on your permanent exhibit."
+      "copy": "Kuhl won 122.28–85.70. Barkley's two-touchdown day against Arizona delivered 24.30 and Cousins added 21.68. After twelve consecutive defeats, Kuhl finally won. Birch, you had one job: do not become the answer to a trivia question. Instead you are the franchise that ended the longest losing streak in the reconciled regular-season archive. Congratulations on your permanent exhibit."
     }
   ],
   "awards": [
@@ -44,7 +44,7 @@
     "Weekly shitter: Tony, 66.56.",
     "Player of the week (starting lineups): Justin Jefferson, 35.40.",
     "Resurrection award: Kuhl, first win.",
-    "Starting-lineup warrant: Commissioner, Daniels 0.40; no bench counterfactual verified."
+    "Cruelest injury swing: Commissioner, Daniels 0.40 after an opening-drive ankle injury; no bench counterfactual verified."
   ],
   "records": [
     "Stew: nine consecutive regular-season wins, new personal best (previous eight).",
@@ -52,7 +52,7 @@
     "Additional record categories await certified Week 13 advancement."
   ],
   "commissioner": [
-    "The Commissioner started Allgeier this time. Twenty points. Wonderful. Then Daniels contributed 0.40, and the entire operation went back into receivership.",
+    "The Commissioner finally started Allgeier for 20.30. Then Daniels injured his ankle on Washington's opening drive, briefly returned and was ruled out. Meanwhile, Gurt's Carnell Tate was busy making rookie receiving history in the very same game. The Commissioner didn't just lose a quarterback. He watched the opposing sideline help repossess his playoff spot.",
     "The man built a website capable of documenting every historical humiliation and now sits seventh, 3.60 points behind Gurt. The FFIA appreciates the Commissioner making its work so easy. No immunity. No appeal."
   ],
   "standingsNote": "Four teams at 7–6 for three spots. Birch, JMid, Stover and Stilly each clinch with a win; JMid plays Stover, so their winner is guaranteed in. Losing teams depend on other results and points for. Stew and Mitch clinch byes with wins; Tony can enter the bye race with a win and a loss by either leader, subject to points for. Assumes decisive Week 14 games, six playoff berths and points-for tiebreaks.",
@@ -168,7 +168,8 @@
     "limitations": [
       "No historical bench receipts available from matchup response; no claimed optimal swaps.",
       "No canonical Week 13 commit yet; sourceCommit intentionally null to fail closed.",
-      "No published HTML or JPEG; existing editorial generator requires certified source."
+      "No published HTML or JPEG; existing editorial generator requires certified source.",
+      "NFL storyline audit uses contemporary reporting; exact play numbering differs across reports, so opening possession is used. No injury-free scoring counterfactual is asserted."
     ]
   }
 }
