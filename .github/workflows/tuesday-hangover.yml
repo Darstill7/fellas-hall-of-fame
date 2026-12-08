@@ -5,6 +5,11 @@ on:
       - 'tuesday-hangover/**'
       - 'weekly-shitter/**'
       - 'scripts/verify-editorial-editions.mjs'
+      - 'scripts/generate-*editorial*'
+      - 'scripts/generate-tuesday-hangover.mjs'
+      - 'scripts/generate-weekly-shitter.mjs'
+      - 'scripts/prepare-editorial-edition.mjs'
+      - 'scripts/test-editorial-preparation.mjs'
       - 'scripts/verify-tuesday-hangover*.mjs'
       - '.github/workflows/tuesday-hangover.yml'
   workflow_dispatch:
@@ -27,6 +32,21 @@ jobs:
       - run: git fetch --no-tags origin e2d46f67f2c2d98db65b6525891fa54305679f09
       - run: node scripts/verify-tuesday-hangover-week12.mjs
       - run: node --check tuesday-hangover/week-12.mjs
+  generation-rehearsal:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: git fetch --no-tags origin e2d46f67f2c2d98db65b6525891fa54305679f09
+      - run: node scripts/test-editorial-preparation.mjs
   iphone:
     runs-on: ubuntu-24.04
     steps:
