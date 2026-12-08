@@ -2,7 +2,12 @@ name: Official transaction central regeneration rehearsal
 on:
   push:
     branches: [development/autonomous-operations-v1]
-    paths: ['.github/workflows/official-transaction-central-shadow.yml']
+    paths:
+      - '.github/workflows/official-transaction-central-shadow.yml'
+      - 'scripts/build-official-transaction-shadow.mjs'
+      - 'platform/live-transaction-evidence.mjs'
+      - 'scripts/reconcile-live-transactions.mjs'
+      - 'platform/build-fellas-central-db.mjs'
   workflow_dispatch:
 permissions:
   contents: read
