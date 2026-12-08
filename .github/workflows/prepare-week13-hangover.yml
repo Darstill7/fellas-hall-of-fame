@@ -1,0 +1,43 @@
+name: Prepare verified Week 13 Hangover
+on:
+  push:
+    branches: [editorial/week-13-hangover-review]
+    paths: ['.github/workflows/prepare-week13-hangover.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Verify source and generate editorial assets
+        run: |
+          set -euo pipefail
+          git fetch origin evidence/week13-editorial-ledger
+          git fetch origin e2d46f67f2c2d98db65b6525891fa54305679f09
+          node scripts/prepare-editorial-edition.mjs hangover docs/editorial-drafts/2026-week-13-hangover.json
+          git diff --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week13-hangover
+          path: |
+            tuesday-hangover/2026-week-13.html
+            tuesday-hangover/assets/2026-week-13-social.jpg
+            tuesday-hangover/index.html
+      - name: Commit only reviewed editorial output to editorial branch
+        run: |
+          set -euo pipefail
+          git config user.name 'Fellas editorial preparation'
+          git config user.email 'actions@users.noreply.github.com'
+          git add tuesday-hangover/2026-week-13.html tuesday-hangover/assets/2026-week-13-social.jpg tuesday-hangover/index.html
+          git commit -m 'Prepare verified Week 13 Tuesday Hangover for editorial review'
+          git push origin HEAD:refs/heads/editorial/week-13-hangover-review
