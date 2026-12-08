@@ -146,6 +146,18 @@
         "returned_rows": 10
       },
       "limitations": null
+    },
+    {
+      "week": 13,
+      "count": 20,
+      "window": {
+        "mode": "explicit_week",
+        "weeks": [
+          13
+        ],
+        "returned_rows": 20
+      },
+      "limitations": null
     }
   ],
   "rows": [
@@ -4409,6 +4421,338 @@
       ],
       "drops": [
         "CHI"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1435084501326786560",
+      "type": "add",
+      "date": "2026-12-05",
+      "timestamp": 1796513316998,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "13346"
+      ],
+      "drops": [
+        "11603"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1435084163668529152",
+      "type": "add",
+      "date": "2026-12-05",
+      "timestamp": 1796513236495,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "11435"
+      ],
+      "drops": [
+        "13286"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434663425664909312",
+      "type": "add",
+      "date": "2026-12-04",
+      "timestamp": 1796412924737,
+      "week": 13,
+      "teamIds": [
+        "10"
+      ],
+      "adds": [
+        "6130"
+      ],
+      "drops": [
+        "11610"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434372279290068992",
+      "type": "add",
+      "date": "2026-12-04",
+      "timestamp": 1796343510033,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "11603"
+      ],
+      "drops": [
+        "3214"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434363076878024704",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796341316006,
+      "week": 13,
+      "teamIds": [
+        "3"
+      ],
+      "adds": [
+        "7553"
+      ],
+      "drops": [
+        "5022"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434287769261211648",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796323361272,
+      "week": 13,
+      "teamIds": [
+        "1"
+      ],
+      "adds": [
+        "8205"
+      ],
+      "drops": [
+        "6806"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434255697096232960",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796315714671,
+      "week": 13,
+      "teamIds": [
+        "10"
+      ],
+      "adds": [
+        "ARI"
+      ],
+      "drops": [
+        "CLE"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434066266196283392",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796270550825,
+      "week": 13,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [
+        "9506"
+      ],
+      "drops": [
+        "7021"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434064076962557952",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796270028871,
+      "week": 13,
+      "teamIds": [
+        "4"
+      ],
+      "adds": [
+        "DET"
+      ],
+      "drops": [
+        "11625"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433961941549735936",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796245677891,
+      "week": 13,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [
+        "7021"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1433961756614492160",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796245633799,
+      "week": 13,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [],
+      "drops": [
+        "10222"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433941648282222592",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796240839599,
+      "week": 13,
+      "teamIds": [
+        "1"
+      ],
+      "adds": [
+        "6806"
+      ],
+      "drops": [
+        "13301"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433917710856630272",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235132473,
+      "week": 13,
+      "teamIds": [
+        "9"
+      ],
+      "adds": [
+        "11577"
+      ],
+      "drops": [
+        "10213"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433917674194219008",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235123731,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "9756"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1433917286711836672",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235031348,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "13322"
+      ],
+      "drops": [
+        "13346"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433917273910816768",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235028296,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [],
+      "drops": [
+        "9482"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433916078941028352",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796234743393,
+      "week": 13,
+      "teamIds": [
+        "3"
+      ],
+      "adds": [
+        "PHI"
+      ],
+      "drops": [
+        "NYG"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433898178335211520",
+      "type": "waiver",
+      "date": "2026-12-02",
+      "timestamp": 1796234686378,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "GB"
+      ],
+      "drops": [
+        "WAS"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433893910731575296",
+      "type": "waiver",
+      "date": "2026-12-02",
+      "timestamp": 1796234686378,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "11557"
+      ],
+      "drops": [
+        "12545"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433827847218147328",
+      "type": "waiver",
+      "date": "2026-12-02",
+      "timestamp": 1796234686378,
+      "week": 13,
+      "teamIds": [
+        "2"
+      ],
+      "adds": [
+        "13294"
+      ],
+      "drops": [
+        "10218"
       ],
       "sides": null
     }

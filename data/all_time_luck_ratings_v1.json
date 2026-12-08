@@ -1,7 +1,7 @@
 {
   "version": 2,
   "source": "data/unified_record_book_2016_2026.json",
-  "scope": "2016-2026 Week12 regular-season recovered game logs (one league, both platforms)",
+  "scope": "2016-2026 Week13 regular-season recovered game logs (one league, both platforms)",
   "method": "Expected wins per week = fraction of all other playing teams outscored (ties worth half); luck = actual wins (ties half) minus all-play expected wins. Byes never become matchups; group comparisons use active teams that week.",
   "limitations": [
     "2020 and 2021 Week 14 each had two scored but unpaired rosters; no results or byes inferred.",
@@ -12,9 +12,9 @@
   "ranked": [
     {
       "manager": "Birch",
-      "games": 132,
+      "games": 133,
       "actualWins": 74,
-      "expectedWins": 67.55544444444445,
+      "expectedWins": 67.77766666666668,
       "bySeason": {
         "2017": {
           "games": 12,
@@ -62,19 +62,19 @@
           "expectedWins": 6.333333333333333
         },
         "2026": {
-          "games": 12,
+          "games": 13,
           "actualWins": 7,
-          "expectedWins": 6.888888888888888
+          "expectedWins": 7.111111111111111
         }
       },
-      "luckWins": 6.44,
-      "luckPer14": 0.68
+      "luckWins": 6.22,
+      "luckPer14": 0.65
     },
     {
       "manager": "Stover",
-      "games": 147,
-      "actualWins": 78,
-      "expectedWins": 75.05555555555554,
+      "games": 148,
+      "actualWins": 79,
+      "expectedWins": 75.83333333333331,
       "bySeason": {
         "2016": {
           "games": 13,
@@ -127,13 +127,13 @@
           "expectedWins": 4.888888888888889
         },
         "2026": {
-          "games": 12,
-          "actualWins": 6,
-          "expectedWins": 6.222222222222221
+          "games": 13,
+          "actualWins": 7,
+          "expectedWins": 6.999999999999999
         }
       },
-      "luckWins": 2.94,
-      "luckPer14": 0.28
+      "luckWins": 3.17,
+      "luckPer14": 0.3
     },
     {
       "manager": "Halderman",
@@ -157,9 +157,9 @@
     },
     {
       "manager": "Scott",
-      "games": 40,
+      "games": 41,
       "actualWins": 17,
-      "expectedWins": 18.667000000000005,
+      "expectedWins": 18.778111111111116,
       "bySeason": {
         "2024": {
           "games": 14,
@@ -172,19 +172,19 @@
           "expectedWins": 8.277777777777775
         },
         "2026": {
-          "games": 12,
+          "games": 13,
           "actualWins": 4,
-          "expectedWins": 4.888888888888889
+          "expectedWins": 5
         }
       },
-      "luckWins": -1.67,
-      "luckPer14": -0.58
+      "luckWins": -1.78,
+      "luckPer14": -0.61
     },
     {
       "manager": "Mitch",
-      "games": 121,
-      "actualWins": 72,
-      "expectedWins": 71.71477777777778,
+      "games": 122,
+      "actualWins": 73,
+      "expectedWins": 72.60366666666667,
       "bySeason": {
         "2018": {
           "games": 13,
@@ -227,19 +227,19 @@
           "expectedWins": 10.777777777777777
         },
         "2026": {
-          "games": 12,
-          "actualWins": 9,
-          "expectedWins": 7.777777777777778
+          "games": 13,
+          "actualWins": 10,
+          "expectedWins": 8.666666666666666
         }
       },
-      "luckWins": 0.29,
-      "luckPer14": 0.03
+      "luckWins": 0.4,
+      "luckPer14": 0.05
     },
     {
       "manager": "Stew",
-      "games": 147,
-      "actualWins": 71,
-      "expectedWins": 68.95199999999998,
+      "games": 148,
+      "actualWins": 72,
+      "expectedWins": 69.61866666666666,
       "bySeason": {
         "2016": {
           "games": 13,
@@ -292,17 +292,17 @@
           "expectedWins": 7.722222222222223
         },
         "2026": {
-          "games": 12,
-          "actualWins": 9,
-          "expectedWins": 8.222222222222221
+          "games": 13,
+          "actualWins": 10,
+          "expectedWins": 8.888888888888888
         }
       },
-      "luckWins": 2.05,
-      "luckPer14": 0.2
+      "luckWins": 2.38,
+      "luckPer14": 0.23
     },
     {
       "manager": "Tony",
-      "games": 133,
+      "games": 134,
       "actualWins": 76,
       "expectedWins": 75.38088888888889,
       "bySeason": {
@@ -352,19 +352,19 @@
           "expectedWins": 8.88888888888889
         },
         "2026": {
-          "games": 12,
+          "games": 13,
           "actualWins": 9,
           "expectedWins": 6.666666666666668
         }
       },
       "luckWins": 0.62,
-      "luckPer14": 0.07
+      "luckPer14": 0.06
     },
     {
       "manager": "Stilly",
-      "games": 147,
+      "games": 148,
       "actualWins": 69,
-      "expectedWins": 69.33322222222223,
+      "expectedWins": 69.77766666666668,
       "bySeason": {
         "2016": {
           "games": 13,
@@ -417,13 +417,13 @@
           "expectedWins": 5.777777777777778
         },
         "2026": {
-          "games": 12,
+          "games": 13,
           "actualWins": 7,
-          "expectedWins": 6.777777777777778
+          "expectedWins": 7.222222222222222
         }
       },
-      "luckWins": -0.33,
-      "luckPer14": -0.03
+      "luckWins": -0.78,
+      "luckPer14": -0.07
     },
     {
       "manager": "Koble",
@@ -477,9 +477,9 @@
     },
     {
       "manager": "Thommy",
-      "games": 147,
+      "games": 148,
       "actualWins": 67.5,
-      "expectedWins": 69.801,
+      "expectedWins": 70.13433333333333,
       "bySeason": {
         "2016": {
           "games": 13,
@@ -532,13 +532,13 @@
           "expectedWins": 7.111111111111112
         },
         "2026": {
-          "games": 12,
+          "games": 13,
           "actualWins": 3,
-          "expectedWins": 4.777777777777778
+          "expectedWins": 5.111111111111111
         }
       },
-      "luckWins": -2.3,
-      "luckPer14": -0.22
+      "luckWins": -2.63,
+      "luckPer14": -0.25
     },
     {
       "manager": "Evans",
@@ -592,9 +592,9 @@
     },
     {
       "manager": "Kuhl",
-      "games": 122,
-      "actualWins": 51,
-      "expectedWins": 53.778,
+      "games": 123,
+      "actualWins": 52,
+      "expectedWins": 54.333555555555556,
       "bySeason": {
         "2018": {
           "games": 13,
@@ -637,13 +637,13 @@
           "expectedWins": 4.888888888888888
         },
         "2026": {
-          "games": 12,
-          "actualWins": 0,
-          "expectedWins": 1.3333333333333335
+          "games": 13,
+          "actualWins": 1,
+          "expectedWins": 1.888888888888889
         }
       },
-      "luckWins": -2.78,
-      "luckPer14": -0.32
+      "luckWins": -2.33,
+      "luckPer14": -0.27
     },
     {
       "manager": "Schermerhorn",
@@ -667,9 +667,9 @@
     },
     {
       "manager": "JMid",
-      "games": 40,
-      "actualWins": 19,
-      "expectedWins": 20.389111111111106,
+      "games": 41,
+      "actualWins": 20,
+      "expectedWins": 21.389111111111106,
       "bySeason": {
         "2024": {
           "games": 14,
@@ -682,13 +682,13 @@
           "expectedWins": 5.333333333333334
         },
         "2026": {
-          "games": 12,
-          "actualWins": 6,
-          "expectedWins": 6.4444444444444455
+          "games": 13,
+          "actualWins": 7,
+          "expectedWins": 7.4444444444444455
         }
       },
       "luckWins": -1.39,
-      "luckPer14": -0.49
+      "luckPer14": -0.47
     }
   ]
 }

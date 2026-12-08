@@ -1,3 +1,4 @@
+import {readCentralMuseum} from './read-central-museum.mjs';
 // Research-only editorial packet. No article generation or publication.
 import fs from 'node:fs';
 import {selectRecordWatch} from '../assets/certified-record-watch-feed.mjs';
@@ -38,6 +39,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const week=Number(process.argv[2]);const notes=process.argv[3]?read(process.argv[3]):[];
  const optional=p=>{try{return read(p)}catch{return null}};
  const packet=buildEditorialPacket(ledger,guide,week,notes,optional('data/certified-record-watch-feed-v1.json'));
- packet.context=buildEditorialContext(packet,ledger,optional('data/playoff_race_v1.json'),optional('data/trade_museum_stage66.json'));
+ packet.context=buildEditorialContext(packet,ledger,optional('data/playoff_race_v1.json'),readCentralMuseum());
  console.log(JSON.stringify(packet,null,2));
 }

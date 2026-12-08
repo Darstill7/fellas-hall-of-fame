@@ -1,0 +1,89 @@
+name: Prepare reviewed Week 13 central production cutover
+on:
+  push:
+    branches: [release/week13-central-production]
+    paths: ['.github/workflows/prepare-week13-central-cutover.yml']
+permissions:
+  contents: write
+concurrency:
+  group: week13-central-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/week13-central-production
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b6190f97b508ee3c24eeb4ea7b5442fe41bd862
+          path: reviewed-evidence
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare commissioner-approved real Week 13 evidence
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/main)" = f3f2dbf195551c78a5c25e3e4b51e7bc9b3740c5
+          cp reviewed-evidence/scripts/review-flaim-weekly-evidence.mjs scripts/
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {adaptFlaim} from './scripts/review-flaim-weekly-evidence.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const root='reviewed-evidence/data-integrity/flaim-weekly-observations/';
+          const {candidate,domain}=adaptFlaim(read(root+'2026-week13.json'),read(root+'2026-week14-progression.json'),read('data-integrity/reviewed-live-transaction-evidence/2026-week13.json'));
+          assert.equal(candidate.games.length,5);
+          assert.equal(domain.starterWeek.teams.length,10);
+          assert.equal(domain.transactionWindow.count,20);
+          const dir='data-integrity/sleeper-sync-candidates/';
+          fs.mkdirSync(dir,{recursive:true});
+          fs.writeFileSync(dir+'2026-week13.json',JSON.stringify(candidate,null,2)+'\n');
+          fs.writeFileSync(dir+'2026-domain-evidence-week13.json',JSON.stringify(domain,null,2)+'\n');
+          NODE
+          rm scripts/review-flaim-weekly-evidence.mjs
+          rm -rf reviewed-evidence
+      - name: Regenerate all approved central projections and central-backed website fallbacks
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+          FELLAS_APPROVE_NFL_WEEKLY_REFRESH: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/apply-reviewed-sleeper-week.mjs data-integrity/sleeper-sync-candidates/2026-week13.json
+          node scripts/refresh-certified-record-watch-feed.mjs
+          node scripts/refresh-certified-record-watch-feed.mjs --check
+          node scripts/sync-franchise-timeline-current.mjs
+          node scripts/sync-weekly-manager-portfolios.mjs
+          node scripts/sync-weekly-manager-fallbacks.mjs
+          node scripts/sync-records-career-fallbacks.mjs
+          node scripts/verify-weekly-ledger-parity.mjs
+          node scripts/verify-current-week-website.mjs
+          node scripts/verify-core-consumers.mjs
+          node scripts/verify-franchise-timeline-freshness.mjs
+          node scripts/verify-canonical-history.mjs
+          node scripts/rebuild-central-weekly-projections.mjs --check
+          node scripts/audit-weekly-publication.mjs --expected-week=13
+          node scripts/test-primary-record-book.mjs
+          git diff --stat
+      - name: Commit generated release on review branch only
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = release/week13-central-production
+          git add -u
+          git add data-integrity/sleeper-sync-candidates/2026-week13.json data-integrity/sleeper-sync-candidates/2026-domain-evidence-week13.json
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in
+              data/*.json|data-integrity/*.json|assets/fellas-trade-museum-data.js|index.html|analytics/*.html|seasons/*.html|managers/*.html) ;;
+              *) echo "Unexpected generated path: $p"; exit 1;;
+            esac
+          done
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate approved Week 13 central data and website projections'
+          git push origin HEAD:release/week13-central-production
+          echo 'Generated review branch only; no merge or deployment.' >> "$GITHUB_STEP_SUMMARY"

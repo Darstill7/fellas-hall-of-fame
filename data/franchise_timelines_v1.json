@@ -1,6 +1,6 @@
 {
   "version": "9.10",
-  "coverage": "2016–2025 champions; 2020–2026 archived trades and draft boards; verified 2026 Weeks 1–12 regular-season matchups. Historical season-level records not included in this timeline snapshot.",
+  "coverage": "2016–2025 champions; 2020–2026 archived trades and draft boards; verified 2026 Weeks 1–13 regular-season matchups. Historical season-level records not included in this timeline snapshot.",
   "managers": [
     {
       "name": "Stilly",
@@ -464,10 +464,15 @@
               "week": 12,
               "headline": "Stilly 86.80 – JMid 87.04",
               "detail": "Loss · margin 0.24"
+            },
+            {
+              "week": 13,
+              "headline": "Stilly 101.40 – Stew 122.56",
+              "detail": "Loss · margin 21.16"
             }
           ],
-          "season_record": "7–5",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1357.72 PF · 1247.76 PA.",
+          "season_record": "7–6",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1459.12 PF · 1370.32 PA.",
           "draft_count": 15
         }
       ]
@@ -768,10 +773,15 @@
               "week": 12,
               "headline": "JMid 87.04 – Stilly 86.80",
               "detail": "Win · margin 0.24"
+            },
+            {
+              "week": 13,
+              "headline": "JMid 126.12 – Tony 66.56",
+              "detail": "Win · margin 59.56"
             }
           ],
-          "season_record": "6–6",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1343.10 PF · 1307.88 PA.",
+          "season_record": "7–6",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1469.22 PF · 1374.44 PA.",
           "draft_count": 15
         }
       ]
@@ -1250,10 +1260,15 @@
               "week": 12,
               "headline": "Thommy 87.72 – Tony 161.04",
               "detail": "Loss · margin 73.32"
+            },
+            {
+              "week": 13,
+              "headline": "Thommy 95.42 – Stover 124.56",
+              "detail": "Loss · margin 29.14"
             }
           ],
-          "season_record": "3–9",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1204.24 PF · 1396.48 PA.",
+          "season_record": "3–10",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1299.66 PF · 1521.04 PA.",
           "draft_count": 15
         }
       ]
@@ -1786,10 +1801,15 @@
               "week": 12,
               "headline": "Stew 161.14 – Birch 115.66",
               "detail": "Win · margin 45.48"
+            },
+            {
+              "week": 13,
+              "headline": "Stew 122.56 – Stilly 101.40",
+              "detail": "Win · margin 21.16"
             }
           ],
-          "season_record": "9–3",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1555.14 PF · 1297.44 PA.",
+          "season_record": "10–3",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1677.70 PF · 1398.84 PA.",
           "draft_count": 15
         }
       ]
@@ -2051,10 +2071,15 @@
               "week": 12,
               "headline": "Scott 120.72 – Stover 137.62",
               "detail": "Loss · margin 16.90"
+            },
+            {
+              "week": 13,
+              "headline": "Scott 74.10 – Mitch 125.58",
+              "detail": "Loss · margin 51.48"
             }
           ],
-          "season_record": "4–8",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1208.56 PF · 1404.96 PA.",
+          "season_record": "4–9",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1282.66 PF · 1530.54 PA.",
           "draft_count": 15
         }
       ]
@@ -2412,10 +2437,15 @@
               "week": 12,
               "headline": "Mitch 120.54 – Kuhl 43.84",
               "detail": "Win · margin 76.70"
+            },
+            {
+              "week": 13,
+              "headline": "Mitch 125.58 – Scott 74.10",
+              "detail": "Win · margin 51.48"
             }
           ],
-          "season_record": "9–3",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1495.66 PF · 1288.32 PA.",
+          "season_record": "10–3",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1621.24 PF · 1362.42 PA.",
           "draft_count": 15
         }
       ]
@@ -2838,10 +2868,15 @@
               "week": 12,
               "headline": "Tony 161.04 – Thommy 87.72",
               "detail": "Win · margin 73.32"
+            },
+            {
+              "week": 13,
+              "headline": "Tony 66.56 – JMid 126.12",
+              "detail": "Loss · margin 59.56"
             }
           ],
-          "season_record": "9–3",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1396.16 PF · 1142.70 PA.",
+          "season_record": "9–4",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1462.72 PF · 1268.82 PA.",
           "draft_count": 15
         }
       ]
@@ -3228,10 +3263,15 @@
               "week": 12,
               "headline": "Stover 137.62 – Scott 120.72",
               "detail": "Win · margin 16.90"
+            },
+            {
+              "week": 13,
+              "headline": "Stover 124.56 – Thommy 95.42",
+              "detail": "Win · margin 29.14"
             }
           ],
-          "season_record": "6–6",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1338.16 PF · 1376.54 PA.",
+          "season_record": "7–6",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1462.72 PF · 1471.96 PA.",
           "draft_count": 15
         }
       ]
@@ -3663,10 +3703,15 @@
               "week": 12,
               "headline": "Kuhl 43.84 – Mitch 120.54",
               "detail": "Loss · margin 76.70"
+            },
+            {
+              "week": 13,
+              "headline": "Kuhl 122.28 – Birch 85.70",
+              "detail": "Win · margin 36.58"
             }
           ],
-          "season_record": "0–12",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 936.02 PF · 1433.40 PA.",
+          "season_record": "1–12",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1058.30 PF · 1519.10 PA.",
           "draft_count": 15
         }
       ]
@@ -4044,10 +4089,15 @@
               "week": 12,
               "headline": "Birch 115.66 – Stew 161.14",
               "detail": "Loss · margin 45.48"
+            },
+            {
+              "week": 13,
+              "headline": "Birch 85.70 – Kuhl 122.28",
+              "detail": "Loss · margin 36.58"
             }
           ],
-          "season_record": "7–5",
-          "record_note": "Verified 2026 regular season through Week 12 · 12 games · 1418.94 PF · 1358.22 PA.",
+          "season_record": "7–6",
+          "record_note": "Verified 2026 regular season through Week 13 · 13 games · 1504.64 PF · 1480.50 PA.",
           "draft_count": 15
         }
       ]

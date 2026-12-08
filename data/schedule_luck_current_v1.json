@@ -7,7 +7,7 @@
   ],
   "completedSeasonsThrough": 2025,
   "currentSeason": 2026,
-  "currentThroughWeek": 12,
+  "currentThroughWeek": 13,
   "includedCurrentWeeks": [
     1,
     2,
@@ -20,7 +20,8 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
   "excludedCurrentWeeks": [],
   "record": {
@@ -160,83 +161,83 @@
   "currentSeasonProvisional": [
     {
       "manager": "Tony",
-      "pairedWeeks": 12,
+      "pairedWeeks": 13,
       "actualWinCredits": 9,
       "expectedWins": 6.667,
       "scheduleLuckWins": 2.333,
-      "scheduleLuckPerWeek": 0.1944
+      "scheduleLuckPerWeek": 0.1795
     },
     {
       "manager": "Mitch",
-      "pairedWeeks": 12,
-      "actualWinCredits": 9,
-      "expectedWins": 7.778,
-      "scheduleLuckWins": 1.222,
-      "scheduleLuckPerWeek": 0.1019
+      "pairedWeeks": 13,
+      "actualWinCredits": 10,
+      "expectedWins": 8.667,
+      "scheduleLuckWins": 1.333,
+      "scheduleLuckPerWeek": 0.1026
     },
     {
       "manager": "Stew",
-      "pairedWeeks": 12,
-      "actualWinCredits": 9,
-      "expectedWins": 8.222,
-      "scheduleLuckWins": 0.778,
-      "scheduleLuckPerWeek": 0.0648
-    },
-    {
-      "manager": "Stilly",
-      "pairedWeeks": 12,
-      "actualWinCredits": 7,
-      "expectedWins": 6.778,
-      "scheduleLuckWins": 0.222,
-      "scheduleLuckPerWeek": 0.0185
-    },
-    {
-      "manager": "Birch",
-      "pairedWeeks": 12,
-      "actualWinCredits": 7,
-      "expectedWins": 6.889,
-      "scheduleLuckWins": 0.111,
-      "scheduleLuckPerWeek": 0.0093
+      "pairedWeeks": 13,
+      "actualWinCredits": 10,
+      "expectedWins": 8.889,
+      "scheduleLuckWins": 1.111,
+      "scheduleLuckPerWeek": 0.0855
     },
     {
       "manager": "Stover",
-      "pairedWeeks": 12,
-      "actualWinCredits": 6,
-      "expectedWins": 6.222,
+      "pairedWeeks": 13,
+      "actualWinCredits": 7,
+      "expectedWins": 7,
+      "scheduleLuckWins": 0,
+      "scheduleLuckPerWeek": 0
+    },
+    {
+      "manager": "Birch",
+      "pairedWeeks": 13,
+      "actualWinCredits": 7,
+      "expectedWins": 7.111,
+      "scheduleLuckWins": -0.111,
+      "scheduleLuckPerWeek": -0.0085
+    },
+    {
+      "manager": "Stilly",
+      "pairedWeeks": 13,
+      "actualWinCredits": 7,
+      "expectedWins": 7.222,
       "scheduleLuckWins": -0.222,
-      "scheduleLuckPerWeek": -0.0185
+      "scheduleLuckPerWeek": -0.0171
     },
     {
       "manager": "JMid",
-      "pairedWeeks": 12,
-      "actualWinCredits": 6,
-      "expectedWins": 6.444,
+      "pairedWeeks": 13,
+      "actualWinCredits": 7,
+      "expectedWins": 7.444,
       "scheduleLuckWins": -0.444,
-      "scheduleLuckPerWeek": -0.037
-    },
-    {
-      "manager": "Scott",
-      "pairedWeeks": 12,
-      "actualWinCredits": 4,
-      "expectedWins": 4.889,
-      "scheduleLuckWins": -0.889,
-      "scheduleLuckPerWeek": -0.0741
+      "scheduleLuckPerWeek": -0.0342
     },
     {
       "manager": "Kuhl",
-      "pairedWeeks": 12,
-      "actualWinCredits": 0,
-      "expectedWins": 1.333,
-      "scheduleLuckWins": -1.333,
-      "scheduleLuckPerWeek": -0.1111
+      "pairedWeeks": 13,
+      "actualWinCredits": 1,
+      "expectedWins": 1.889,
+      "scheduleLuckWins": -0.889,
+      "scheduleLuckPerWeek": -0.0684
+    },
+    {
+      "manager": "Scott",
+      "pairedWeeks": 13,
+      "actualWinCredits": 4,
+      "expectedWins": 5,
+      "scheduleLuckWins": -1,
+      "scheduleLuckPerWeek": -0.0769
     },
     {
       "manager": "Thommy",
-      "pairedWeeks": 12,
+      "pairedWeeks": 13,
       "actualWinCredits": 3,
-      "expectedWins": 4.778,
-      "scheduleLuckWins": -1.778,
-      "scheduleLuckPerWeek": -0.1481
+      "expectedWins": 5.111,
+      "scheduleLuckWins": -2.111,
+      "scheduleLuckPerWeek": -0.1624
     }
   ],
   "careerPlusCurrentProvisional": [
@@ -245,18 +246,18 @@
       "completedSeasons": 9,
       "completedWeeks": 120,
       "completedScheduleLuckWins": 6.335,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": 0.111,
-      "combinedScheduleLuckWins": 6.446
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": -0.111,
+      "combinedScheduleLuckWins": 6.224
     },
     {
       "manager": "Stover",
       "completedSeasons": 10,
       "completedWeeks": 133,
       "completedScheduleLuckWins": 2.31,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": -0.222,
-      "combinedScheduleLuckWins": 2.088
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": 0,
+      "combinedScheduleLuckWins": 2.31
     },
     {
       "manager": "Halderman",
@@ -272,43 +273,43 @@
       "completedSeasons": 10,
       "completedWeeks": 133,
       "completedScheduleLuckWins": 0.841,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": 0.778,
-      "combinedScheduleLuckWins": 1.619
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": 1.111,
+      "combinedScheduleLuckWins": 1.952
     },
     {
       "manager": "Mitch",
       "completedSeasons": 8,
       "completedWeeks": 108,
       "completedScheduleLuckWins": -0.221,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": 1.222,
-      "combinedScheduleLuckWins": 1.001
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": 1.333,
+      "combinedScheduleLuckWins": 1.112
     },
     {
       "manager": "Thommy",
       "completedSeasons": 10,
       "completedWeeks": 133,
       "completedScheduleLuckWins": -0.381,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": -1.778,
-      "combinedScheduleLuckWins": -2.159
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": -2.111,
+      "combinedScheduleLuckWins": -2.492
     },
     {
       "manager": "Stilly",
       "completedSeasons": 10,
       "completedWeeks": 133,
       "completedScheduleLuckWins": -0.842,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": 0.222,
-      "combinedScheduleLuckWins": -0.62
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": -0.222,
+      "combinedScheduleLuckWins": -1.064
     },
     {
       "manager": "Tony",
       "completedSeasons": 9,
       "completedWeeks": 120,
       "completedScheduleLuckWins": -1.001,
-      "currentWeeks": 12,
+      "currentWeeks": 13,
       "currentScheduleLuckWins": 2.333,
       "combinedScheduleLuckWins": 1.332
     },
@@ -326,9 +327,9 @@
       "completedSeasons": 8,
       "completedWeeks": 108,
       "completedScheduleLuckWins": -1.446,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": -1.333,
-      "combinedScheduleLuckWins": -2.779
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": -0.889,
+      "combinedScheduleLuckWins": -2.335
     },
     {
       "manager": "Evans",
@@ -344,16 +345,16 @@
       "completedSeasons": 2,
       "completedWeeks": 28,
       "completedScheduleLuckWins": -0.778,
-      "currentWeeks": 12,
-      "currentScheduleLuckWins": -0.889,
-      "combinedScheduleLuckWins": -1.667
+      "currentWeeks": 13,
+      "currentScheduleLuckWins": -1,
+      "combinedScheduleLuckWins": -1.778
     },
     {
       "manager": "JMid",
       "completedSeasons": 2,
       "completedWeeks": 28,
       "completedScheduleLuckWins": -0.944,
-      "currentWeeks": 12,
+      "currentWeeks": 13,
       "currentScheduleLuckWins": -0.444,
       "combinedScheduleLuckWins": -1.388
     },

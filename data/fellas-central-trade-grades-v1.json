@@ -5181,15 +5181,15 @@
       "year": 2026,
       "manager": "Stilly",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 1,
       "provisional": true,
       "candidate": {
-        "production": 71.4,
+        "production": 71.46,
         "lineup": 73.21,
         "asset": 75,
-        "base": 72.16,
-        "score": 72.16,
+        "base": 72.2,
+        "score": 72.2,
         "grade": "C-"
       },
       "points": 11.3,
@@ -5206,19 +5206,19 @@
       "explanation": "Stilly received MarShawn Lloyd and sent Jonathon Brooks. Recorded 2 attributed regular-season starts for 11.30 points and -3.80 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: MarShawn Lloyd (11.30 points across 2 starts).  Relative to the other receiving package, this side recorded 3.80 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        72.16,
-        72.16
+        72.2,
+        72.2
       ],
       "postseasonSensitivity": [
-        72.16,
-        73.35
+        72.2,
+        73.38
       ],
       "inclusiveBoundaryScenario": {
-        "production": 71.4,
+        "production": 71.46,
         "lineup": 73.21,
         "asset": 75,
-        "base": 72.16,
-        "score": 72.16,
+        "base": 72.2,
+        "score": 72.2,
         "grade": "C-"
       },
       "officialGrade": null,
@@ -5229,15 +5229,15 @@
       "year": 2026,
       "manager": "Thommy",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 1,
       "provisional": true,
       "candidate": {
-        "production": 68.22,
+        "production": 68.19,
         "lineup": 67.5,
         "asset": 75,
-        "base": 68.35,
-        "score": 68.35,
+        "base": 68.33,
+        "score": 68.33,
         "grade": "D+"
       },
       "points": 0,
@@ -5254,19 +5254,19 @@
       "explanation": "Thommy received Jonathon Brooks and sent MarShawn Lloyd. Recorded 0 attributed regular-season starts for 0.00 points and 0.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Relative to the other receiving package, this side recorded 3.80 more positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        68.35,
-        68.35
+        68.33,
+        68.33
       ],
       "postseasonSensitivity": [
-        68.35,
-        69.54
+        68.33,
+        69.51
       ],
       "inclusiveBoundaryScenario": {
-        "production": 68.22,
+        "production": 68.19,
         "lineup": 67.5,
         "asset": 75,
-        "base": 68.35,
-        "score": 68.35,
+        "base": 68.33,
+        "score": 68.33,
         "grade": "D+"
       },
       "officialGrade": null,
@@ -5277,15 +5277,15 @@
       "year": 2026,
       "manager": "Stew",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 1,
       "provisional": true,
       "candidate": {
-        "production": 75.96,
+        "production": 75.74,
         "lineup": 85.75,
         "asset": 75,
-        "base": 79,
-        "score": 79,
+        "base": 78.86,
+        "score": 78.86,
         "grade": "C+"
       },
       "points": 30.3,
@@ -5299,22 +5299,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stew received Ladd McConkey and sent Emeka Egbuka. Recorded 3 attributed regular-season starts for 30.30 points and 13.90 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Ladd McConkey (30.30 points across 3 starts).  Relative to the other receiving package, this side recorded 19.80 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Stew received Ladd McConkey and sent Emeka Egbuka. Recorded 3 attributed regular-season starts for 30.30 points and 13.90 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Ladd McConkey (30.30 points across 3 starts).  Relative to the other receiving package, this side recorded 22.80 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        79,
-        79
+        78.86,
+        78.86
       ],
       "postseasonSensitivity": [
-        79,
-        80.18
+        78.86,
+        80.04
       ],
       "inclusiveBoundaryScenario": {
-        "production": 75.96,
+        "production": 75.74,
         "lineup": 85.75,
         "asset": 75,
-        "base": 79,
-        "score": 79,
+        "base": 78.86,
+        "score": 78.86,
         "grade": "C+"
       },
       "officialGrade": null,
@@ -5325,20 +5325,20 @@
       "year": 2026,
       "manager": "Scott",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 1,
       "provisional": true,
       "candidate": {
-        "production": 78.74,
-        "lineup": 87.05,
+        "production": 79.1,
+        "lineup": 87.11,
         "asset": 75,
-        "base": 81.17,
-        "score": 81.17,
+        "base": 81.42,
+        "score": 81.42,
         "grade": "B-"
       },
-      "points": 76.8,
-      "starts": 8,
-      "utility": 33.7,
+      "points": 84,
+      "starts": 9,
+      "utility": 36.7,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5347,22 +5347,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Scott received Emeka Egbuka and sent Ladd McConkey. Recorded 8 attributed regular-season starts for 76.80 points and 33.70 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Emeka Egbuka (76.80 points across 8 starts).  Relative to the other receiving package, this side recorded 19.80 more positional surplus points.  1 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
+      "explanation": "Scott received Emeka Egbuka and sent Ladd McConkey. Recorded 9 attributed regular-season starts for 84.00 points and 36.70 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Emeka Egbuka (84.00 points across 9 starts).  Relative to the other receiving package, this side recorded 22.80 more positional surplus points.  1 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        81.17,
-        81.17
+        81.42,
+        81.42
       ],
       "postseasonSensitivity": [
-        81.17,
-        82.35
+        81.42,
+        82.6
       ],
       "inclusiveBoundaryScenario": {
-        "production": 78.74,
-        "lineup": 87.05,
+        "production": 79.1,
+        "lineup": 87.11,
         "asset": 75,
-        "base": 81.17,
-        "score": 81.17,
+        "base": 81.42,
+        "score": 81.42,
         "grade": "B-"
       },
       "officialGrade": null,
@@ -5373,20 +5373,20 @@
       "year": 2026,
       "manager": "Thommy",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 2,
       "provisional": true,
       "candidate": {
-        "production": 75.82,
-        "lineup": 86.7,
+        "production": 75.98,
+        "lineup": 86.26,
         "asset": 75,
-        "base": 79.21,
-        "score": 79.21,
+        "base": 79.17,
+        "score": 79.17,
         "grade": "C+"
       },
-      "points": 90,
-      "starts": 8,
-      "utility": 36.6,
+      "points": 99.4,
+      "starts": 9,
+      "utility": 36.8,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5395,22 +5395,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Thommy received Quinshon Judkins and sent Trevor Lawrence. Recorded 8 attributed regular-season starts for 90.00 points and 36.60 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Quinshon Judkins (90.00 points across 8 starts).  Relative to the other receiving package, this side recorded 11.30 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Thommy received Quinshon Judkins and sent Trevor Lawrence. Recorded 9 attributed regular-season starts for 99.40 points and 36.80 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Quinshon Judkins (99.40 points across 9 starts).  Relative to the other receiving package, this side recorded 9.86 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        79.21,
-        79.21
+        79.17,
+        79.17
       ],
       "postseasonSensitivity": [
-        79.21,
-        80.4
+        79.17,
+        80.36
       ],
       "inclusiveBoundaryScenario": {
-        "production": 75.82,
-        "lineup": 86.7,
+        "production": 75.98,
+        "lineup": 86.26,
         "asset": 75,
-        "base": 79.21,
-        "score": 79.21,
+        "base": 79.17,
+        "score": 79.17,
         "grade": "C+"
       },
       "officialGrade": null,
@@ -5421,20 +5421,20 @@
       "year": 2026,
       "manager": "Stover",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 2,
       "provisional": true,
       "candidate": {
-        "production": 80.87,
-        "lineup": 88.89,
+        "production": 80.09,
+        "lineup": 86.84,
         "asset": 75,
-        "base": 83.1,
-        "score": 83.1,
-        "grade": "B"
+        "base": 81.96,
+        "score": 81.96,
+        "grade": "B-"
       },
-      "points": 145.68,
-      "starts": 9,
-      "utility": 47.9,
+      "points": 154.24,
+      "starts": 10,
+      "utility": 46.66,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5443,23 +5443,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stover received Trevor Lawrence and sent Quinshon Judkins. Recorded 9 attributed regular-season starts for 145.68 points and 47.90 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Trevor Lawrence (145.68 points across 9 starts).  Relative to the other receiving package, this side recorded 11.30 more positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
+      "explanation": "Stover received Trevor Lawrence and sent Quinshon Judkins. Recorded 10 attributed regular-season starts for 154.24 points and 46.66 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Trevor Lawrence (154.24 points across 10 starts).  Relative to the other receiving package, this side recorded 9.86 more positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        83.1,
-        83.1
+        81.96,
+        81.96
       ],
       "postseasonSensitivity": [
-        83.1,
-        84.28
+        81.96,
+        83.14
       ],
       "inclusiveBoundaryScenario": {
-        "production": 80.87,
-        "lineup": 88.89,
+        "production": 80.09,
+        "lineup": 86.84,
         "asset": 75,
-        "base": 83.1,
-        "score": 83.1,
-        "grade": "B"
+        "base": 81.96,
+        "score": 81.96,
+        "grade": "B-"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -5469,15 +5469,15 @@
       "year": 2026,
       "manager": "Stew",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 4,
       "provisional": true,
       "candidate": {
-        "production": 88.6,
-        "lineup": 93.75,
+        "production": 85.86,
+        "lineup": 93.5,
         "asset": 75,
-        "base": 89.51,
-        "score": 89.51,
+        "base": 87.7,
+        "score": 87.7,
         "grade": "B+"
       },
       "points": 106.62,
@@ -5491,22 +5491,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stew received Drake Maye, Christian Watson and sent Ladd McConkey, Jalen Hurts. Recorded 4 attributed regular-season starts for 106.62 points and 56.78 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Drake Maye (106.62 points across 4 starts).  Relative to the other receiving package, this side recorded 45.68 more positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
+      "explanation": "Stew received Drake Maye, Christian Watson and sent Ladd McConkey, Jalen Hurts. Recorded 4 attributed regular-season starts for 106.62 points and 56.78 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Drake Maye (106.62 points across 4 starts).  Relative to the other receiving package, this side recorded 35.68 more positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        89.51,
-        89.51
+        87.7,
+        87.7
       ],
       "postseasonSensitivity": [
-        89.51,
-        90.69
+        87.7,
+        88.89
       ],
       "inclusiveBoundaryScenario": {
-        "production": 88.6,
-        "lineup": 93.75,
+        "production": 85.86,
+        "lineup": 93.5,
         "asset": 75,
-        "base": 89.51,
-        "score": 89.51,
+        "base": 87.7,
+        "score": 87.7,
         "grade": "B+"
       },
       "officialGrade": null,
@@ -5517,20 +5517,20 @@
       "year": 2026,
       "manager": "Kuhl",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 4,
       "provisional": true,
       "candidate": {
-        "production": 66.34,
-        "lineup": 76.11,
+        "production": 69.86,
+        "lineup": 78.91,
         "asset": 75,
-        "base": 69.88,
-        "score": 69.88,
-        "grade": "D+"
+        "base": 72.99,
+        "score": 72.99,
+        "grade": "C-"
       },
-      "points": 57.12,
-      "starts": 7,
-      "utility": 11.1,
+      "points": 71.32,
+      "starts": 8,
+      "utility": 21.1,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5539,23 +5539,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Kuhl received Ladd McConkey, Jalen Hurts and sent Drake Maye, Christian Watson. Recorded 7 attributed regular-season starts for 57.12 points and 11.10 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Ladd McConkey (33.60 points across 5 starts).  Relative to the other receiving package, this side recorded 45.68 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Kuhl received Ladd McConkey, Jalen Hurts and sent Drake Maye, Christian Watson. Recorded 8 attributed regular-season starts for 71.32 points and 21.10 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Ladd McConkey (47.80 points across 6 starts).  Relative to the other receiving package, this side recorded 35.68 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        69.88,
-        69.88
+        72.99,
+        72.99
       ],
       "postseasonSensitivity": [
-        69.88,
-        71.06
+        72.99,
+        74.17
       ],
       "inclusiveBoundaryScenario": {
-        "production": 66.34,
-        "lineup": 76.11,
+        "production": 69.86,
+        "lineup": 78.91,
         "asset": 75,
-        "base": 69.88,
-        "score": 69.88,
-        "grade": "D+"
+        "base": 72.99,
+        "score": 72.99,
+        "grade": "C-"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -5565,20 +5565,20 @@
       "year": 2026,
       "manager": "JMid",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 4,
       "provisional": true,
       "candidate": {
-        "production": 93.44,
-        "lineup": 91.25,
+        "production": 94.43,
+        "lineup": 91.35,
         "asset": 75,
-        "base": 91.78,
-        "score": 91.78,
+        "base": 92.43,
+        "score": 92.43,
         "grade": "A-"
       },
-      "points": 124.8,
-      "starts": 10,
-      "utility": 74.2,
+      "points": 144.1,
+      "starts": 11,
+      "utility": 89.3,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5587,22 +5587,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "JMid received J.K. Dobbins, Christian Watson and sent Jeremiyah Love. Recorded 10 attributed regular-season starts for 124.80 points and 74.20 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Christian Watson (115.20 points across 8 starts).  Relative to the other receiving package, this side recorded 81.20 more positional surplus points.  1 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
+      "explanation": "JMid received J.K. Dobbins, Christian Watson and sent Jeremiyah Love. Recorded 11 attributed regular-season starts for 144.10 points and 89.30 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Christian Watson (134.50 points across 9 starts).  Relative to the other receiving package, this side recorded 96.30 more positional surplus points.  1 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        91.78,
-        91.78
+        92.43,
+        92.43
       ],
       "postseasonSensitivity": [
-        91.78,
-        92.96
+        92.43,
+        93.62
       ],
       "inclusiveBoundaryScenario": {
-        "production": 93.44,
-        "lineup": 91.25,
+        "production": 94.43,
+        "lineup": 91.35,
         "asset": 75,
-        "base": 91.78,
-        "score": 91.78,
+        "base": 92.43,
+        "score": 92.43,
         "grade": "A-"
       },
       "officialGrade": null,
@@ -5613,16 +5613,16 @@
       "year": 2026,
       "manager": "Stew",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 4,
       "provisional": true,
       "candidate": {
-        "production": 55.74,
+        "production": 54.68,
         "lineup": 66.27,
         "asset": 75,
-        "base": 60.08,
-        "score": 60.08,
-        "grade": "D-"
+        "base": 59.41,
+        "score": 59.41,
+        "grade": "F"
       },
       "points": 10.5,
       "starts": 3,
@@ -5635,23 +5635,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stew received Jeremiyah Love and sent J.K. Dobbins, Christian Watson. Recorded 3 attributed regular-season starts for 10.50 points and -7.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Jeremiyah Love (10.50 points across 3 starts).  Relative to the other receiving package, this side recorded 81.20 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Stew received Jeremiyah Love and sent J.K. Dobbins, Christian Watson. Recorded 3 attributed regular-season starts for 10.50 points and -7.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Jeremiyah Love (10.50 points across 3 starts).  Relative to the other receiving package, this side recorded 96.30 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        60.08,
-        60.08
+        59.41,
+        59.41
       ],
       "postseasonSensitivity": [
-        60.08,
-        61.26
+        59.41,
+        60.59
       ],
       "inclusiveBoundaryScenario": {
-        "production": 55.74,
+        "production": 54.68,
         "lineup": 66.27,
         "asset": 75,
-        "base": 60.08,
-        "score": 60.08,
-        "grade": "D-"
+        "base": 59.41,
+        "score": 59.41,
+        "grade": "F"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -5661,20 +5661,20 @@
       "year": 2026,
       "manager": "Stilly",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 5,
       "provisional": true,
       "candidate": {
-        "production": 88.21,
-        "lineup": 93.75,
+        "production": 89.44,
+        "lineup": 93.61,
         "asset": 75,
-        "base": 89.27,
-        "score": 89.27,
-        "grade": "B+"
+        "base": 90,
+        "score": 90,
+        "grade": "A-"
       },
-      "points": 128.4,
-      "starts": 8,
-      "utility": 90.4,
+      "points": 151.6,
+      "starts": 9,
+      "utility": 109.4,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5683,23 +5683,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stilly received Devaughn Vele, Ja'Marr Chase and sent Davante Adams, George Kittle, Breece Hall. Recorded 8 attributed regular-season starts for 128.40 points and 90.40 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Ja'Marr Chase (122.70 points across 7 starts).  Relative to the other receiving package, this side recorded 18.60 more positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
+      "explanation": "Stilly received Devaughn Vele, Ja'Marr Chase and sent Davante Adams, George Kittle, Breece Hall. Recorded 9 attributed regular-season starts for 151.60 points and 109.40 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Ja'Marr Chase (145.90 points across 8 starts).  Relative to the other receiving package, this side recorded 25.50 more positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        89.27,
-        89.27
+        90,
+        90
       ],
       "postseasonSensitivity": [
-        89.27,
-        90.45
+        90,
+        91.18
       ],
       "inclusiveBoundaryScenario": {
-        "production": 88.21,
-        "lineup": 93.75,
+        "production": 89.44,
+        "lineup": 93.61,
         "asset": 75,
-        "base": 89.27,
-        "score": 89.27,
-        "grade": "B+"
+        "base": 90,
+        "score": 90,
+        "grade": "A-"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -5709,20 +5709,20 @@
       "year": 2026,
       "manager": "JMid",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 5,
       "provisional": true,
       "candidate": {
-        "production": 76.24,
-        "lineup": 92.8,
+        "production": 75.66,
+        "lineup": 93.08,
         "asset": 75,
-        "base": 81.4,
-        "score": 81.4,
+        "base": 81.12,
+        "score": 81.12,
         "grade": "B-"
       },
-      "points": 134,
-      "starts": 12,
-      "utility": 71.8,
+      "points": 148.3,
+      "starts": 13,
+      "utility": 83.9,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5731,22 +5731,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "JMid received Davante Adams, George Kittle, Breece Hall and sent Devaughn Vele, Ja'Marr Chase. Recorded 12 attributed regular-season starts for 134.00 points and 71.80 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: George Kittle (66.20 points across 6 starts).  Relative to the other receiving package, this side recorded 18.60 fewer positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
+      "explanation": "JMid received Davante Adams, George Kittle, Breece Hall and sent Devaughn Vele, Ja'Marr Chase. Recorded 13 attributed regular-season starts for 148.30 points and 83.90 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: George Kittle (80.50 points across 7 starts).  Relative to the other receiving package, this side recorded 25.50 fewer positional surplus points.  2 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        81.4,
-        81.4
+        81.12,
+        81.12
       ],
       "postseasonSensitivity": [
-        81.4,
-        82.59
+        81.12,
+        82.31
       ],
       "inclusiveBoundaryScenario": {
-        "production": 76.24,
-        "lineup": 92.8,
+        "production": 75.66,
+        "lineup": 93.08,
         "asset": 75,
-        "base": 81.4,
-        "score": 81.4,
+        "base": 81.12,
+        "score": 81.12,
         "grade": "B-"
       },
       "officialGrade": null,
@@ -5757,15 +5757,15 @@
       "year": 2026,
       "manager": "Thommy",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 5,
       "provisional": true,
       "candidate": {
-        "production": 73.65,
+        "production": 72.95,
         "lineup": 92.5,
         "asset": 75,
-        "base": 79.68,
-        "score": 79.68,
+        "base": 79.23,
+        "score": 79.23,
         "grade": "C+"
       },
       "points": 31.6,
@@ -5782,19 +5782,19 @@
       "explanation": "Thommy received Deebo Samuel Sr. and sent Minnesota Vikings. Recorded 2 attributed regular-season starts for 31.60 points and 21.30 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Deebo Samuel Sr. (31.60 points across 2 starts).  Relative to the other receiving package, this side recorded 1.30 more positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        79.68,
-        79.68
+        79.23,
+        79.23
       ],
       "postseasonSensitivity": [
-        79.68,
-        80.86
+        79.23,
+        80.41
       ],
       "inclusiveBoundaryScenario": {
-        "production": 73.65,
+        "production": 72.95,
         "lineup": 92.5,
         "asset": 75,
-        "base": 79.68,
-        "score": 79.68,
+        "base": 79.23,
+        "score": 79.23,
         "grade": "C+"
       },
       "officialGrade": null,
@@ -5805,15 +5805,15 @@
       "year": 2026,
       "manager": "Birch",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 5,
       "provisional": true,
       "candidate": {
-        "production": 77.51,
+        "production": 77.33,
         "lineup": 92.5,
         "asset": 75,
-        "base": 82.11,
-        "score": 82.11,
+        "base": 81.99,
+        "score": 81.99,
         "grade": "B-"
       },
       "points": 32,
@@ -5830,19 +5830,19 @@
       "explanation": "Birch received Minnesota Vikings and sent Deebo Samuel Sr.. Recorded 3 attributed regular-season starts for 32.00 points and 20.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Minnesota Vikings (32.00 points across 3 starts).  Relative to the other receiving package, this side recorded 1.30 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        82.11,
-        82.11
+        81.99,
+        81.99
       ],
       "postseasonSensitivity": [
-        82.11,
-        83.29
+        81.99,
+        83.18
       ],
       "inclusiveBoundaryScenario": {
-        "production": 77.51,
+        "production": 77.33,
         "lineup": 92.5,
         "asset": 75,
-        "base": 82.11,
-        "score": 82.11,
+        "base": 81.99,
+        "score": 81.99,
         "grade": "B-"
       },
       "officialGrade": null,
@@ -5853,15 +5853,15 @@
       "year": 2026,
       "manager": "Stew",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 9,
       "provisional": true,
       "candidate": {
-        "production": 67.38,
+        "production": 68.05,
         "lineup": 65.2,
         "asset": 77,
-        "base": 67.19,
-        "score": 67.19,
+        "base": 67.62,
+        "score": 67.62,
         "grade": "D+"
       },
       "points": 4,
@@ -5878,19 +5878,19 @@
       "explanation": "Stew received Adonai Mitchell and sent Minnesota Vikings. Recorded 2 attributed regular-season starts for 4.00 points and -6.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Adonai Mitchell (4.00 points across 2 starts).  Relative to the other receiving package, this side recorded 6.00 fewer positional surplus points.  Net FAAB: +2.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        67.19,
-        67.19
+        67.62,
+        67.62
       ],
       "postseasonSensitivity": [
-        67.19,
-        68.38
+        67.62,
+        68.81
       ],
       "inclusiveBoundaryScenario": {
-        "production": 67.38,
+        "production": 68.05,
         "lineup": 65.2,
         "asset": 77,
-        "base": 67.19,
-        "score": 67.19,
+        "base": 67.62,
+        "score": 67.62,
         "grade": "D+"
       },
       "officialGrade": null,
@@ -5901,19 +5901,19 @@
       "year": 2026,
       "manager": "Mitch",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 9,
       "provisional": true,
       "candidate": {
-        "production": 70,
-        "lineup": 67.5,
+        "production": 71.43,
+        "lineup": 70,
         "asset": 73,
-        "base": 69.37,
-        "score": 69.37,
-        "grade": "D+"
+        "base": 71.06,
+        "score": 71.06,
+        "grade": "C-"
       },
-      "points": 0,
-      "starts": 0,
+      "points": 6,
+      "starts": 1,
       "utility": 0,
       "keeperBonus": 0,
       "postseason": null,
@@ -5923,23 +5923,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Mitch received Minnesota Vikings and sent Adonai Mitchell. Recorded 0 attributed regular-season starts for 0.00 points and 0.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Relative to the other receiving package, this side recorded 6.00 more positional surplus points.  Net FAAB: -2.  No causal win claim.",
+      "explanation": "Mitch received Minnesota Vikings and sent Adonai Mitchell. Recorded 1 attributed regular-season starts for 6.00 points and 0.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Minnesota Vikings (6.00 points across 1 starts).  Relative to the other receiving package, this side recorded 6.00 more positional surplus points.  Net FAAB: -2.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        69.37,
-        69.37
+        71.06,
+        71.06
       ],
       "postseasonSensitivity": [
-        69.37,
-        70.55
+        71.06,
+        72.24
       ],
       "inclusiveBoundaryScenario": {
-        "production": 70,
-        "lineup": 67.5,
+        "production": 71.43,
+        "lineup": 70,
         "asset": 73,
-        "base": 69.37,
-        "score": 69.37,
-        "grade": "D+"
+        "base": 71.06,
+        "score": 71.06,
+        "grade": "C-"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -5949,20 +5949,20 @@
       "year": 2026,
       "manager": "Stew",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 10,
       "provisional": true,
       "candidate": {
-        "production": 99.33,
-        "lineup": 92.5,
+        "production": 97.08,
+        "lineup": 89.38,
         "asset": 75,
-        "base": 95.89,
-        "score": 95.89,
+        "base": 93.49,
+        "score": 93.49,
         "grade": "A"
       },
-      "points": 47.4,
-      "starts": 3,
-      "utility": 32.3,
+      "points": 50.4,
+      "starts": 4,
+      "utility": 31.1,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -5971,22 +5971,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stew received Nico Collins and sent Drake Maye. Recorded 3 attributed regular-season starts for 47.40 points and 32.30 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Nico Collins (47.40 points across 3 starts).  Relative to the other receiving package, this side recorded 40.08 more positional surplus points.  No causal win claim.",
+      "explanation": "Stew received Nico Collins and sent Drake Maye. Recorded 4 attributed regular-season starts for 50.40 points and 31.10 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Nico Collins (50.40 points across 4 starts).  Relative to the other receiving package, this side recorded 38.88 more positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        95.89,
-        95.89
+        93.49,
+        93.49
       ],
       "postseasonSensitivity": [
-        95.89,
-        97.07
+        93.49,
+        94.67
       ],
       "inclusiveBoundaryScenario": {
-        "production": 99.33,
-        "lineup": 92.5,
+        "production": 97.08,
+        "lineup": 89.38,
         "asset": 75,
-        "base": 95.89,
-        "score": 95.89,
+        "base": 93.49,
+        "score": 93.49,
         "grade": "A"
       },
       "officialGrade": null,
@@ -5997,15 +5997,15 @@
       "year": 2026,
       "manager": "Kuhl",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 10,
       "provisional": true,
       "candidate": {
-        "production": 46.97,
+        "production": 52.61,
         "lineup": 57.55,
         "asset": 75,
-        "base": 51.79,
-        "score": 51.79,
+        "base": 55.35,
+        "score": 55.35,
         "grade": "F"
       },
       "points": 3.02,
@@ -6019,22 +6019,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Kuhl received Drake Maye and sent Nico Collins. Recorded 1 attributed regular-season starts for 3.02 points and -7.78 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Drake Maye (3.02 points across 1 starts).  Relative to the other receiving package, this side recorded 40.08 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Kuhl received Drake Maye and sent Nico Collins. Recorded 1 attributed regular-season starts for 3.02 points and -7.78 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Drake Maye (3.02 points across 1 starts).  Relative to the other receiving package, this side recorded 38.88 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        51.79,
-        51.79
+        55.35,
+        55.35
       ],
       "postseasonSensitivity": [
-        51.79,
-        52.97
+        55.35,
+        56.54
       ],
       "inclusiveBoundaryScenario": {
-        "production": 46.97,
+        "production": 52.61,
         "lineup": 57.55,
         "asset": 75,
-        "base": 51.79,
-        "score": 51.79,
+        "base": 55.35,
+        "score": 55.35,
         "grade": "F"
       },
       "officialGrade": null,
@@ -6045,20 +6045,20 @@
       "year": 2026,
       "manager": "JMid",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 100,
-        "lineup": 93.13,
+        "production": 90.27,
+        "lineup": 89.09,
         "asset": 75,
-        "base": 96.51,
-        "score": 96.51,
-        "grade": "A"
+        "base": 89.09,
+        "score": 89.09,
+        "grade": "B+"
       },
-      "points": 54.7,
-      "starts": 4,
-      "utility": 29.2,
+      "points": 59.2,
+      "starts": 5,
+      "utility": 24.5,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -6067,23 +6067,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "JMid received Emmett Johnson, Garrett Wilson and sent Kenneth Walker III. Recorded 4 attributed regular-season starts for 54.70 points and 29.20 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Emmett Johnson (39.90 points across 2 starts).  Relative to the other receiving package, this side recorded 29.20 more positional surplus points.  1 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
+      "explanation": "JMid received Emmett Johnson, Garrett Wilson and sent Kenneth Walker III. Recorded 5 attributed regular-season starts for 59.20 points and 24.50 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Emmett Johnson (44.40 points across 3 starts).  Relative to the other receiving package, this side recorded 16.20 more positional surplus points.  1 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        96.51,
-        96.51
+        89.09,
+        89.09
       ],
       "postseasonSensitivity": [
-        96.51,
-        97.7
+        89.09,
+        90.28
       ],
       "inclusiveBoundaryScenario": {
-        "production": 100,
-        "lineup": 93.13,
+        "production": 90.27,
+        "lineup": 89.09,
         "asset": 75,
-        "base": 96.51,
-        "score": 96.51,
-        "grade": "A"
+        "base": 89.09,
+        "score": 89.09,
+        "grade": "B+"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -6093,20 +6093,20 @@
       "year": 2026,
       "manager": "Stew",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 45.85,
-        "lineup": 67.5,
+        "production": 65.61,
+        "lineup": 92.5,
         "asset": 75,
-        "base": 54.22,
-        "score": 54.22,
-        "grade": "F"
+        "base": 74.59,
+        "score": 74.59,
+        "grade": "C"
       },
-      "points": 0,
-      "starts": 0,
-      "utility": 0,
+      "points": 17.5,
+      "starts": 1,
+      "utility": 8.3,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -6115,23 +6115,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stew received Kenneth Walker III and sent Emmett Johnson, Garrett Wilson. Recorded 0 attributed regular-season starts for 0.00 points and 0.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Relative to the other receiving package, this side recorded 29.20 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Stew received Kenneth Walker III and sent Emmett Johnson, Garrett Wilson. Recorded 1 attributed regular-season starts for 17.50 points and 8.30 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Kenneth Walker III (17.50 points across 1 starts).  Relative to the other receiving package, this side recorded 16.20 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        54.22,
-        54.22
+        74.59,
+        74.59
       ],
       "postseasonSensitivity": [
-        54.22,
-        55.41
+        74.59,
+        75.78
       ],
       "inclusiveBoundaryScenario": {
-        "production": 45.85,
-        "lineup": 67.5,
+        "production": 65.61,
+        "lineup": 92.5,
         "asset": 75,
-        "base": 54.22,
-        "score": 54.22,
-        "grade": "F"
+        "base": 74.59,
+        "score": 74.59,
+        "grade": "C"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -6141,20 +6141,20 @@
       "year": 2026,
       "manager": "Mitch",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 75.32,
-        "lineup": 91.62,
+        "production": 98.4,
+        "lineup": 92.5,
         "asset": 75,
-        "base": 80.45,
-        "score": 80.45,
-        "grade": "B-"
+        "base": 95.31,
+        "score": 95.31,
+        "grade": "A"
       },
-      "points": 21.6,
-      "starts": 2,
-      "utility": 11.4,
+      "points": 57,
+      "starts": 3,
+      "utility": 42.6,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -6163,23 +6163,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Mitch received Justin Jefferson and sent Jonathan Taylor. Recorded 2 attributed regular-season starts for 21.60 points and 11.40 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Justin Jefferson (21.60 points across 2 starts).  Relative to the other receiving package, this side recorded 9.40 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Mitch received Justin Jefferson and sent Jonathan Taylor. Recorded 3 attributed regular-season starts for 57.00 points and 42.60 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Justin Jefferson (57.00 points across 3 starts).  Relative to the other receiving package, this side recorded 21.80 more positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        80.45,
-        80.45
+        95.31,
+        95.31
       ],
       "postseasonSensitivity": [
-        80.45,
-        81.64
+        95.31,
+        96.49
       ],
       "inclusiveBoundaryScenario": {
-        "production": 75.32,
-        "lineup": 91.62,
+        "production": 98.4,
+        "lineup": 92.5,
         "asset": 75,
-        "base": 80.45,
-        "score": 80.45,
-        "grade": "B-"
+        "base": 95.31,
+        "score": 95.31,
+        "grade": "A"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -6189,16 +6189,16 @@
       "year": 2026,
       "manager": "Tony",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 93.6,
+        "production": 70.52,
         "lineup": 86.25,
         "asset": 75,
-        "base": 90.3,
-        "score": 90.3,
-        "grade": "A-"
+        "base": 75.72,
+        "score": 75.72,
+        "grade": "C"
       },
       "points": 36.1,
       "starts": 2,
@@ -6211,23 +6211,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Tony received Jonathan Taylor and sent Justin Jefferson. Recorded 2 attributed regular-season starts for 36.10 points and 20.80 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Jonathan Taylor (36.10 points across 2 starts).  Relative to the other receiving package, this side recorded 9.40 more positional surplus points.  No causal win claim.",
+      "explanation": "Tony received Jonathan Taylor and sent Justin Jefferson. Recorded 2 attributed regular-season starts for 36.10 points and 20.80 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Jonathan Taylor (36.10 points across 2 starts).  Relative to the other receiving package, this side recorded 21.80 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        90.3,
-        90.3
+        75.72,
+        75.72
       ],
       "postseasonSensitivity": [
-        90.3,
-        91.48
+        75.72,
+        76.91
       ],
       "inclusiveBoundaryScenario": {
-        "production": 93.6,
+        "production": 70.52,
         "lineup": 86.25,
         "asset": 75,
-        "base": 90.3,
-        "score": 90.3,
-        "grade": "A-"
+        "base": 75.72,
+        "score": 75.72,
+        "grade": "C"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -6237,20 +6237,20 @@
       "year": 2026,
       "manager": "Stilly",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 86.06,
+        "production": 84.25,
         "lineup": 92.5,
         "asset": 75,
-        "base": 87.51,
-        "score": 87.51,
-        "grade": "B+"
+        "base": 86.37,
+        "score": 86.37,
+        "grade": "B"
       },
-      "points": 35.2,
-      "starts": 2,
-      "utility": 19.9,
+      "points": 48.5,
+      "starts": 3,
+      "utility": 24,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -6259,23 +6259,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stilly received James Cook III and sent Amon-Ra St. Brown. Recorded 2 attributed regular-season starts for 35.20 points and 19.90 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: James Cook III (35.20 points across 2 starts).  Relative to the other receiving package, this side recorded 0.20 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Stilly received James Cook III and sent Amon-Ra St. Brown. Recorded 3 attributed regular-season starts for 48.50 points and 24.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: James Cook III (48.50 points across 3 starts).  Relative to the other receiving package, this side recorded 1.00 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        87.51,
-        87.51
+        86.37,
+        86.37
       ],
       "postseasonSensitivity": [
-        87.51,
-        88.7
+        86.37,
+        87.55
       ],
       "inclusiveBoundaryScenario": {
-        "production": 86.06,
+        "production": 84.25,
         "lineup": 92.5,
         "asset": 75,
-        "base": 87.51,
-        "score": 87.51,
-        "grade": "B+"
+        "base": 86.37,
+        "score": 86.37,
+        "grade": "B"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -6285,20 +6285,20 @@
       "year": 2026,
       "manager": "Birch",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 86.44,
+        "production": 85.5,
         "lineup": 92.5,
         "asset": 75,
-        "base": 87.75,
-        "score": 87.75,
+        "base": 87.16,
+        "score": 87.16,
         "grade": "B+"
       },
-      "points": 30.3,
-      "starts": 2,
-      "utility": 20.1,
+      "points": 39.4,
+      "starts": 3,
+      "utility": 25,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
@@ -6307,22 +6307,22 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Birch received Amon-Ra St. Brown and sent James Cook III. Recorded 2 attributed regular-season starts for 30.30 points and 20.10 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Amon-Ra St. Brown (30.30 points across 2 starts).  Relative to the other receiving package, this side recorded 0.20 more positional surplus points.  No causal win claim.",
+      "explanation": "Birch received Amon-Ra St. Brown and sent James Cook III. Recorded 3 attributed regular-season starts for 39.40 points and 25.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Amon-Ra St. Brown (39.40 points across 3 starts).  Relative to the other receiving package, this side recorded 1.00 more positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        87.75,
-        87.75
+        87.16,
+        87.16
       ],
       "postseasonSensitivity": [
-        87.75,
-        88.93
+        87.16,
+        88.34
       ],
       "inclusiveBoundaryScenario": {
-        "production": 86.44,
+        "production": 85.5,
         "lineup": 92.5,
         "asset": 75,
-        "base": 87.75,
-        "score": 87.75,
+        "base": 87.16,
+        "score": 87.16,
         "grade": "B+"
       },
       "officialGrade": null,
@@ -6333,45 +6333,45 @@
       "year": 2026,
       "manager": "Stew",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 75.23,
-        "lineup": 69.36,
+        "production": 93.02,
+        "lineup": 90,
         "asset": 75,
-        "base": 73.36,
-        "score": 73.36,
-        "grade": "C"
+        "base": 91.12,
+        "score": 91.12,
+        "grade": "A-"
       },
-      "points": 4.4,
-      "starts": 1,
-      "utility": -0.4,
+      "points": 28,
+      "starts": 2,
+      "utility": 19,
       "keeperBonus": 0,
       "postseason": null,
       "assetBasis": "KNOWN_RECEIPT_NEUTRAL_OR_2026_BUDGET",
-      "regularMarginSensitiveWeeks": 0,
+      "regularMarginSensitiveWeeks": 1,
       "blockers": [
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stew received Matthew Golden and sent Chase Brown. Recorded 1 attributed regular-season starts for 4.40 points and -0.40 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Matthew Golden (4.40 points across 1 starts).  Relative to the other receiving package, this side recorded 5.30 more positional surplus points.  No causal win claim.",
+      "explanation": "Stew received Matthew Golden and sent Chase Brown. Recorded 2 attributed regular-season starts for 28.00 points and 19.00 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Matthew Golden (28.00 points across 2 starts).  Relative to the other receiving package, this side recorded 24.70 more positional surplus points.  1 regular-season winning margins were no larger than acquired starter production.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        73.36,
-        73.36
+        91.12,
+        91.12
       ],
       "postseasonSensitivity": [
-        73.36,
-        74.55
+        91.12,
+        92.3
       ],
       "inclusiveBoundaryScenario": {
-        "production": 75.23,
-        "lineup": 69.36,
+        "production": 93.02,
+        "lineup": 90,
         "asset": 75,
-        "base": 73.36,
-        "score": 73.36,
-        "grade": "C"
+        "base": 91.12,
+        "score": 91.12,
+        "grade": "A-"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -6381,16 +6381,16 @@
       "year": 2026,
       "manager": "Stover",
       "kind": "player-trade",
-      "throughWeek": 12,
+      "throughWeek": 13,
       "transactionWeek": 11,
       "provisional": true,
       "candidate": {
-        "production": 67.71,
+        "production": 58.02,
         "lineup": 65.44,
         "asset": 75,
-        "base": 67.38,
-        "score": 67.38,
-        "grade": "D+"
+        "base": 61.26,
+        "score": 61.26,
+        "grade": "D-"
       },
       "points": 9.6,
       "starts": 2,
@@ -6403,23 +6403,23 @@
         "Season ongoing",
         "Postseason evidence incomplete"
       ],
-      "explanation": "Stover received Chase Brown and sent Matthew Golden. Recorded 2 attributed regular-season starts for 9.60 points and -5.70 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Chase Brown (9.60 points across 2 starts).  Relative to the other receiving package, this side recorded 5.30 fewer positional surplus points.  No causal win claim.",
+      "explanation": "Stover received Chase Brown and sent Matthew Golden. Recorded 2 attributed regular-season starts for 9.60 points and -5.70 points above the observed positional starter quartile. Limitations: Season ongoing; Postseason evidence incomplete. Leading acquired starter: Chase Brown (9.60 points across 2 starts).  Relative to the other receiving package, this side recorded 24.70 fewer positional surplus points.  No causal win claim.",
       "cashScenario": null,
       "assetSensitivity": [
-        67.38,
-        67.38
+        61.26,
+        61.26
       ],
       "postseasonSensitivity": [
-        67.38,
-        68.56
+        61.26,
+        62.44
       ],
       "inclusiveBoundaryScenario": {
-        "production": 67.71,
+        "production": 58.02,
         "lineup": 65.44,
         "asset": 75,
-        "base": 67.38,
-        "score": 67.38,
-        "grade": "D+"
+        "base": 61.26,
+        "score": 61.26,
+        "grade": "D-"
       },
       "officialGrade": null,
       "classification": "Provisional"
@@ -7293,7 +7293,7 @@
     {
       "manager": "Birch",
       "sides": 6,
-      "mean": 82.67,
+      "mean": 82.56,
       "provisionalSides": 2,
       "officialGrade": null
     },
@@ -7307,7 +7307,7 @@
     {
       "manager": "JMid",
       "sides": 6,
-      "mean": 83.7,
+      "mean": 82.52,
       "provisionalSides": 3,
       "officialGrade": null
     },
@@ -7321,56 +7321,56 @@
     {
       "manager": "Kuhl",
       "sides": 12,
-      "mean": 78.69,
+      "mean": 79.24,
       "provisionalSides": 2,
       "officialGrade": null
     },
     {
       "manager": "Mitch",
       "sides": 5,
-      "mean": 77.78,
+      "mean": 81.09,
       "provisionalSides": 2,
       "officialGrade": null
     },
     {
       "manager": "Scott",
       "sides": 1,
-      "mean": 81.17,
+      "mean": 81.42,
       "provisionalSides": 1,
       "officialGrade": null
     },
     {
       "manager": "Stew",
       "sides": 27,
-      "mean": 77.85,
+      "mean": 79.09,
       "provisionalSides": 7,
       "officialGrade": null
     },
     {
       "manager": "Stilly",
       "sides": 15,
-      "mean": 82.76,
+      "mean": 82.74,
       "provisionalSides": 3,
       "officialGrade": null
     },
     {
       "manager": "Stover",
       "sides": 7,
-      "mean": 79.3,
+      "mean": 78.27,
       "provisionalSides": 2,
       "officialGrade": null
     },
     {
       "manager": "Thommy",
       "sides": 17,
-      "mean": 80.02,
+      "mean": 79.99,
       "provisionalSides": 3,
       "officialGrade": null
     },
     {
       "manager": "Tony",
       "sides": 11,
-      "mean": 84.42,
+      "mean": 83.1,
       "provisionalSides": 1,
       "officialGrade": null
     }
@@ -7739,7 +7739,7 @@
     {
       "manager": "Birch",
       "sides": 2,
-      "mean": 84.93,
+      "mean": 84.57,
       "provisionalSides": 2,
       "officialGrade": null,
       "year": 2026
@@ -7747,7 +7747,7 @@
     {
       "manager": "JMid",
       "sides": 3,
-      "mean": 89.9,
+      "mean": 87.55,
       "provisionalSides": 3,
       "officialGrade": null,
       "year": 2026
@@ -7755,7 +7755,7 @@
     {
       "manager": "Kuhl",
       "sides": 2,
-      "mean": 60.83,
+      "mean": 64.17,
       "provisionalSides": 2,
       "officialGrade": null,
       "year": 2026
@@ -7763,7 +7763,7 @@
     {
       "manager": "Mitch",
       "sides": 2,
-      "mean": 74.91,
+      "mean": 83.19,
       "provisionalSides": 2,
       "officialGrade": null,
       "year": 2026
@@ -7771,7 +7771,7 @@
     {
       "manager": "Scott",
       "sides": 1,
-      "mean": 81.17,
+      "mean": 81.42,
       "provisionalSides": 1,
       "officialGrade": null,
       "year": 2026
@@ -7779,7 +7779,7 @@
     {
       "manager": "Stew",
       "sides": 7,
-      "mean": 74.18,
+      "mean": 78.97,
       "provisionalSides": 7,
       "officialGrade": null,
       "year": 2026
@@ -7787,7 +7787,7 @@
     {
       "manager": "Stilly",
       "sides": 3,
-      "mean": 82.98,
+      "mean": 82.86,
       "provisionalSides": 3,
       "officialGrade": null,
       "year": 2026
@@ -7795,7 +7795,7 @@
     {
       "manager": "Stover",
       "sides": 2,
-      "mean": 75.24,
+      "mean": 71.61,
       "provisionalSides": 2,
       "officialGrade": null,
       "year": 2026
@@ -7803,7 +7803,7 @@
     {
       "manager": "Thommy",
       "sides": 3,
-      "mean": 75.75,
+      "mean": 75.58,
       "provisionalSides": 3,
       "officialGrade": null,
       "year": 2026
@@ -7811,7 +7811,7 @@
     {
       "manager": "Tony",
       "sides": 1,
-      "mean": 90.3,
+      "mean": 75.72,
       "provisionalSides": 1,
       "officialGrade": null,
       "year": 2026
@@ -7859,15 +7859,15 @@
         {
           "id": "1428887570439245824",
           "year": 2026,
-          "score": 87.75,
-          "opponentScore": 87.51,
+          "score": 87.16,
+          "opponentScore": 86.37,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 1,
-      "mean": 87.75,
-      "opponentMean": 87.51,
+      "mean": 87.16,
+      "opponentMean": 86.37,
       "officialGrade": null
     },
     {
@@ -7885,15 +7885,15 @@
         {
           "id": "1414340723225976832",
           "year": 2026,
-          "score": 82.11,
-          "opponentScore": 79.68,
+          "score": 81.99,
+          "opponentScore": 79.23,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 88.26,
-      "opponentMean": 78.79,
+      "mean": 88.2,
+      "opponentMean": 78.57,
       "officialGrade": null
     },
     {
@@ -7997,23 +7997,23 @@
         {
           "id": "1411012593170010112",
           "year": 2026,
-          "score": 91.78,
-          "opponentScore": 60.08,
+          "score": 92.43,
+          "opponentScore": 59.41,
           "multiTeam": false,
           "provisional": true
         },
         {
           "id": "1428829144581406720",
           "year": 2026,
-          "score": 96.51,
-          "opponentScore": 54.22,
+          "score": 89.09,
+          "opponentScore": 74.59,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 4,
-      "mean": 86.35,
-      "opponentMean": 69.29,
+      "mean": 84.66,
+      "opponentMean": 74.21,
       "officialGrade": null
     },
     {
@@ -8031,15 +8031,15 @@
         {
           "id": "1413584172332654592",
           "year": 2026,
-          "score": 81.4,
-          "opponentScore": 89.27,
+          "score": 81.12,
+          "opponentScore": 90,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 78.38,
-      "opponentMean": 88.04,
+      "mean": 78.24,
+      "opponentMean": 88.41,
       "officialGrade": null
     },
     {
@@ -8161,23 +8161,23 @@
         {
           "id": "1411009536306733056",
           "year": 2026,
-          "score": 69.88,
-          "opponentScore": 89.51,
+          "score": 72.99,
+          "opponentScore": 87.7,
           "multiTeam": false,
           "provisional": true
         },
         {
           "id": "1427488044335788032",
           "year": 2026,
-          "score": 51.79,
-          "opponentScore": 95.89,
+          "score": 55.35,
+          "opponentScore": 93.49,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 6,
-      "mean": 77.1,
-      "opponentMean": 83.7,
+      "mean": 78.21,
+      "opponentMean": 82.99,
       "officialGrade": null
     },
     {
@@ -8267,15 +8267,15 @@
         {
           "id": "1424524291990450196",
           "year": 2026,
-          "score": 69.37,
-          "opponentScore": 67.19,
+          "score": 71.06,
+          "opponentScore": 67.62,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 74.91,
-      "opponentMean": 64.58,
+      "mean": 75.75,
+      "opponentMean": 64.8,
       "officialGrade": null
     },
     {
@@ -8303,15 +8303,15 @@
         {
           "id": "1428878310045151232",
           "year": 2026,
-          "score": 80.45,
-          "opponentScore": 90.3,
+          "score": 95.31,
+          "opponentScore": 75.72,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 1,
-      "mean": 80.45,
-      "opponentMean": 90.3,
+      "mean": 95.31,
+      "opponentMean": 75.72,
       "officialGrade": null
     },
     {
@@ -8321,15 +8321,15 @@
         {
           "id": "1400522174271340544",
           "year": 2026,
-          "score": 81.17,
-          "opponentScore": 79,
+          "score": 81.42,
+          "opponentScore": 78.86,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 1,
-      "mean": 81.17,
-      "opponentMean": 79,
+      "mean": 81.42,
+      "opponentMean": 78.86,
       "officialGrade": null
     },
     {
@@ -8423,23 +8423,23 @@
         {
           "id": "1411012593170010112",
           "year": 2026,
-          "score": 60.08,
-          "opponentScore": 91.78,
+          "score": 59.41,
+          "opponentScore": 92.43,
           "multiTeam": false,
           "provisional": true
         },
         {
           "id": "1428829144581406720",
           "year": 2026,
-          "score": 54.22,
-          "opponentScore": 96.51,
+          "score": 74.59,
+          "opponentScore": 89.09,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 4,
-      "mean": 69.29,
-      "opponentMean": 86.35,
+      "mean": 74.21,
+      "opponentMean": 84.66,
       "officialGrade": null
     },
     {
@@ -8481,23 +8481,23 @@
         {
           "id": "1411009536306733056",
           "year": 2026,
-          "score": 89.51,
-          "opponentScore": 69.88,
+          "score": 87.7,
+          "opponentScore": 72.99,
           "multiTeam": false,
           "provisional": true
         },
         {
           "id": "1427488044335788032",
           "year": 2026,
-          "score": 95.89,
-          "opponentScore": 51.79,
+          "score": 93.49,
+          "opponentScore": 55.35,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 6,
-      "mean": 83.7,
-      "opponentMean": 77.1,
+      "mean": 82.99,
+      "opponentMean": 78.21,
       "officialGrade": null
     },
     {
@@ -8515,15 +8515,15 @@
         {
           "id": "1424524291990450196",
           "year": 2026,
-          "score": 67.19,
-          "opponentScore": 69.37,
+          "score": 67.62,
+          "opponentScore": 71.06,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 64.58,
-      "opponentMean": 74.91,
+      "mean": 64.8,
+      "opponentMean": 75.75,
       "officialGrade": null
     },
     {
@@ -8533,15 +8533,15 @@
         {
           "id": "1400522174271340544",
           "year": 2026,
-          "score": 79,
-          "opponentScore": 81.17,
+          "score": 78.86,
+          "opponentScore": 81.42,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 1,
-      "mean": 79,
-      "opponentMean": 81.17,
+      "mean": 78.86,
+      "opponentMean": 81.42,
       "officialGrade": null
     },
     {
@@ -8593,15 +8593,15 @@
         {
           "id": "1428927046507069440",
           "year": 2026,
-          "score": 73.36,
-          "opponentScore": 67.38,
+          "score": 91.12,
+          "opponentScore": 61.26,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 3,
-      "mean": 79.87,
-      "opponentMean": 78.59,
+      "mean": 85.79,
+      "opponentMean": 76.55,
       "officialGrade": null
     },
     {
@@ -8663,15 +8663,15 @@
         {
           "id": "1428887570439245824",
           "year": 2026,
-          "score": 87.51,
-          "opponentScore": 87.75,
+          "score": 86.37,
+          "opponentScore": 87.16,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 1,
-      "mean": 87.51,
-      "opponentMean": 87.75,
+      "mean": 86.37,
+      "opponentMean": 87.16,
       "officialGrade": null
     },
     {
@@ -8689,15 +8689,15 @@
         {
           "id": "1413584172332654592",
           "year": 2026,
-          "score": 89.27,
-          "opponentScore": 81.4,
+          "score": 90,
+          "opponentScore": 81.12,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 88.04,
-      "opponentMean": 78.38,
+      "mean": 88.41,
+      "opponentMean": 78.24,
       "officialGrade": null
     },
     {
@@ -8817,8 +8817,8 @@
         {
           "id": "1399889389147979776",
           "year": 2026,
-          "score": 72.16,
-          "opponentScore": 68.35,
+          "score": 72.2,
+          "opponentScore": 68.33,
           "multiTeam": false,
           "provisional": true
         }
@@ -8903,15 +8903,15 @@
         {
           "id": "1428927046507069440",
           "year": 2026,
-          "score": 67.38,
-          "opponentScore": 73.36,
+          "score": 61.26,
+          "opponentScore": 91.12,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 3,
-      "mean": 78.59,
-      "opponentMean": 79.87,
+      "mean": 76.55,
+      "opponentMean": 85.79,
       "officialGrade": null
     },
     {
@@ -8947,15 +8947,15 @@
         {
           "id": "1405999320708268032",
           "year": 2026,
-          "score": 83.1,
-          "opponentScore": 79.21,
+          "score": 81.96,
+          "opponentScore": 79.17,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 73.81,
-      "opponentMean": 79.15,
+      "mean": 73.24,
+      "opponentMean": 79.13,
       "officialGrade": null
     },
     {
@@ -8973,15 +8973,15 @@
         {
           "id": "1414340723225976832",
           "year": 2026,
-          "score": 79.68,
-          "opponentScore": 82.11,
+          "score": 79.23,
+          "opponentScore": 81.99,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 78.79,
-      "opponentMean": 88.26,
+      "mean": 78.57,
+      "opponentMean": 88.2,
       "officialGrade": null
     },
     {
@@ -9109,8 +9109,8 @@
         {
           "id": "1399889389147979776",
           "year": 2026,
-          "score": 68.35,
-          "opponentScore": 72.16,
+          "score": 68.33,
+          "opponentScore": 72.2,
           "multiTeam": false,
           "provisional": true
         }
@@ -9135,15 +9135,15 @@
         {
           "id": "1405999320708268032",
           "year": 2026,
-          "score": 79.21,
-          "opponentScore": 83.1,
+          "score": 79.17,
+          "opponentScore": 81.96,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 2,
-      "mean": 79.15,
-      "opponentMean": 73.81,
+      "mean": 79.13,
+      "opponentMean": 73.24,
       "officialGrade": null
     },
     {
@@ -9241,15 +9241,15 @@
         {
           "id": "1428878310045151232",
           "year": 2026,
-          "score": 90.3,
-          "opponentScore": 80.45,
+          "score": 75.72,
+          "opponentScore": 95.31,
           "multiTeam": false,
           "provisional": true
         }
       ],
       "count": 1,
-      "mean": 90.3,
-      "opponentMean": 80.45,
+      "mean": 75.72,
+      "opponentMean": 95.31,
       "officialGrade": null
     },
     {
@@ -10427,7 +10427,7 @@
         "manager": "Stover",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": false,
+        "postseasonGradeChanged": true,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",
@@ -10441,7 +10441,7 @@
         "manager": "Stew",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": true,
+        "postseasonGradeChanged": false,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",
@@ -10469,7 +10469,7 @@
         "manager": "JMid",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": false,
+        "postseasonGradeChanged": true,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",
@@ -10483,7 +10483,7 @@
         "manager": "Stew",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": false,
+        "postseasonGradeChanged": true,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",
@@ -10497,7 +10497,7 @@
         "manager": "Stilly",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": true,
+        "postseasonGradeChanged": false,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",
@@ -10567,7 +10567,7 @@
         "manager": "Mitch",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": true,
+        "postseasonGradeChanged": false,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",
@@ -10581,7 +10581,7 @@
         "manager": "Stew",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": true,
+        "postseasonGradeChanged": false,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",
@@ -10665,7 +10665,7 @@
         "manager": "Stilly",
         "gradeChanged": false,
         "assetGradeChanged": false,
-        "postseasonGradeChanged": false,
+        "postseasonGradeChanged": true,
         "peerIssues": false,
         "blockers": [
           "Season ongoing",

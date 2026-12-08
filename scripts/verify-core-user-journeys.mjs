@@ -141,7 +141,15 @@ try{
  // 3. Rivalry series result, shareable pairing and progressive ledger.
  await go('analytics/rivalry-war-room.html?a=Stew&b=Stilly');
  await page.waitForFunction(()=>/series/i.test(document.querySelector('#verdict strong')?.textContent||''),null,{timeout:14000});
- assert.match(await page.locator('#verdict').innerText(),/9–9/,'Verified regular-season Stew–Stilly series must be tied at 9–9; 2020 and 2021 Week 14 consolation games excluded');
+ const source=JSON.parse(await fs.readFile('data/unified_record_book_2016_2026.json','utf8'));
+ const series=source.games.filter(g=>g.stage==='regular'&&!([2020,2021].includes(g.year)&&g.week===14)&&[g.home,g.away].includes('Stew')&&[g.home,g.away].includes('Stilly'));
+ const score=g=>g.home==='Stew'?g.homeScore-g.awayScore:g.awayScore-g.homeScore;
+ const wins=series.filter(g=>score(g)>0).length,losses=series.filter(g=>score(g)<0).length,ties=series.length-wins-losses;
+ assert(series.length>=18,'Historical regular-season rivalry evidence missing');
+ const expected=wins+'–'+losses+(ties?'–'+ties:'');
+ const verdict=await page.locator('#verdict').innerText();
+ assert(verdict.includes(expected+' from Stew’s perspective'),'Rivalry result differs from canonical regular-season ledger: '+expected+' / '+verdict);
+ assert(verdict.includes(series.length+' verified meetings'),'Rivalry meeting count differs from canonical ledger');
  assert.equal(await page.locator('#a').inputValue(),'Stew');
  assert.equal(await page.locator('#b').inputValue(),'Stilly');
  const count=Number((await page.locator('#total').innerText()).match(/\d+/)?.[0]);

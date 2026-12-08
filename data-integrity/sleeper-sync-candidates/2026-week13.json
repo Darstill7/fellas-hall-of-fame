@@ -1,0 +1,75 @@
+{
+  "year": 2026,
+  "week": 13,
+  "league": "1340027406009761792",
+  "status": "REVIEW_REQUIRED",
+  "matchupCount": 5,
+  "games": [
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Stilly",
+      "away": "Stew",
+      "homeScore": 101.4,
+      "awayScore": 122.56,
+      "winner": "AWAY",
+      "margin": 21.16
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "JMid",
+      "away": "Tony",
+      "homeScore": 126.12,
+      "awayScore": 66.56,
+      "winner": "HOME",
+      "margin": 59.56
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Thommy",
+      "away": "Stover",
+      "homeScore": 95.42,
+      "awayScore": 124.56,
+      "winner": "AWAY",
+      "margin": 29.14
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Scott",
+      "away": "Mitch",
+      "homeScore": 74.1,
+      "awayScore": 125.58,
+      "winner": "AWAY",
+      "margin": 51.48
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Kuhl",
+      "away": "Birch",
+      "homeScore": 122.28,
+      "awayScore": 85.7,
+      "winner": "HOME",
+      "margin": 36.58
+    }
+  ],
+  "source": "Flaim normalized Sleeper observations"
+}

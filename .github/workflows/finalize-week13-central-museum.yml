@@ -1,0 +1,50 @@
+name: Finalize central Museum Week 13 production candidate
+on:
+  push:
+    branches: [release/week13-central-production]
+    paths: ['.github/workflows/finalize-week13-central-museum.yml']
+permissions:
+  contents: write
+concurrency:
+  group: week13-central-production
+  cancel-in-progress: false
+jobs:
+  finalize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/week13-central-production
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regenerate unified trade projection and verify complete weekly release
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/rebuild-central-weekly-projections.mjs
+          node scripts/rebuild-central-weekly-projections.mjs --check
+          node scripts/verify-canonical-history.mjs
+          node scripts/test-primary-record-book.mjs
+          node scripts/verify-primary-journey-links.mjs
+          node scripts/verify-championship-trade-impact.mjs
+          node scripts/verify-playoff-trade-revenge.mjs
+          node scripts/verify-greatest-worst-trades.mjs
+          node scripts/audit-weekly-publication.mjs --expected-week=13 | tee "$RUNNER_TEMP/publication-audit.json"
+          node -e "const x=require(process.env.RUNNER_TEMP+'/publication-audit.json');if(!x.publicationReady||x.canonicalWeek!==13||x.tradeMuseum.scoringCutoffWeek2026!==13)process.exit(1)"
+          git diff --stat
+      - name: Commit only certified generated Museum asset
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = release/week13-central-production
+          git add assets/fellas-trade-museum-data.js
+          git diff --quiet
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish generated Week 13 central Trade Museum projection to review branch'
+            git push origin HEAD:release/week13-central-production
+          fi
