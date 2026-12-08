@@ -11,7 +11,7 @@
       "winner": "Stew",
       "loser": "Stilly",
       "headline": "The Commissioner has lost control of the building",
-      "copy": "Stew won 122.56–101.40, his ninth straight. Love and Golden combined for 47.36. The Commissioner finally started Allgeier and got 20.30, only for Daniels to suffer an opening-possession injury and finish with 0.40. That's rotten luck, not a bad start. The preceding twelve weeks, however, were an entire season of opportunities to avoid needing a congressional bailout in December. Stew, nine straight is magnificent. Unfortunately, the only thing more relentless than your winning streak is your campaign for press coverage. You've become your own fucking press secretary."
+      "copy": "Stew won 122.56–101.40, his ninth straight. Love and Golden combined for 47.36. The Commissioner finally started Allgeier and got 20.30, only for Daniels to suffer an opening-possession injury and finish with 0.40. That's rotten luck. Leaving Pat Bryant's 27.50 on the bench while Jordyn Tyson scored 4.80? That's a receipt. That one legal WR-for-WR swap turns 101.40 into 124.10 and a 21.16-point defeat into a 1.54-point win. Stew, nine straight is magnificent. Unfortunately, Gurt stole your career scoring crown by 1.58 points during the celebration. Please direct all complaints to your own fucking press secretary."
     },
     {
       "winner": "JMid",
@@ -23,13 +23,13 @@
       "winner": "Stover",
       "loser": "Thommy",
       "headline": "Gurt refuses to die",
-      "copy": "Stover won 124.56–95.42. Carnell Tate and Rome Odunze combined for 59.10, and Gurt has now won three straight. While the Commissioner was losing Daniels against Tennessee, Tate was helping Gurt climb past him in the playoff race. The Titans apparently have jurisdiction over Fellas elections. Thommy, meanwhile, filled all nine starting slots and lost a sixth straight. Congratulations on completing the login portion of fantasy football. The next module is scoring points."
+      "copy": "Stover won 124.56–95.42. Carnell Tate and Rome Odunze combined for 59.10, and Gurt has now won three straight. While the Commissioner was losing Daniels against Tennessee, Tate was helping Gurt climb past him in the playoff race. The Titans apparently have jurisdiction over Fellas elections. Thommy, meanwhile, filled all nine starting slots and lost a sixth straight. Congratulations on completing the login portion of fantasy football. The next module is scoring points. And while everyone was watching Kuhl's resurrection, Gurt quietly took sole possession of the career regular-season wins record (77) and scoring record (15,683.24), edging Stew by 1.58 points. The league's historical archives have been burglarized."
     },
     {
       "winner": "Mitch",
       "loser": "Scott",
       "headline": "The crown has been repossessed",
-      "copy": "Mitch won 125.58–74.10 behind Justin Jefferson's 35.40. Jefferson alone scored almost 48 percent of Scott's entire lineup. The defending champion has lost five straight, while Mitch sits at 10–3 and can secure a bye with a win. Stew may own the headlines, but Mitch is right there on the standings page. Scott's title defense, meanwhile, has gone from a championship parade to a liquidation sale. Everything must go. Apparently, including the points."
+      "copy": "Mitch won 125.58–74.10 behind Justin Jefferson's 35.40. Jefferson alone scored almost 48 percent of Scott's entire lineup. The defending champion has lost five straight, while Mitch sits at 10–3 and can secure a bye with a win. Stew may own the headlines, but Mitch is right there on the standings page. Scott's title defense, meanwhile, has gone from a championship parade to a liquidation sale. Everything must go. Apparently, including the points. That 51.48-point beating also gave Mitch his 31st career regular-season victory by 30 or more, breaking a three-way tie with Birch and Tony at 30. Both former co-holders got their asses kicked this week. Beautiful symmetry."
     },
     {
       "winner": "Kuhl",
@@ -44,21 +44,25 @@
     "Weekly shitter: Tony, 66.56.",
     "Player of the week (starting lineups): Justin Jefferson, 35.40.",
     "Resurrection award: Kuhl, first win.",
-    "Cruelest injury swing: Commissioner, Daniels 0.40 after an opening-drive ankle injury; no bench counterfactual verified.",
-    "Historical accomplice: Birch, first manager to lose to Kuhl in 2026."
+    "Cruelest injury swing: Commissioner, Daniels 0.40 after opening-possession injury.",
+    "Historical accomplice: Birch, first manager to lose to Kuhl in 2026.",
+    "Bench malpractice: Commissioner, Pat Bryant 27.50 versus Jordyn Tyson 4.80; legal swap would win by 1.54."
   ],
   "records": [
+    "Gurt: sole career regular-season wins leader, 77; Tony remains at 76. Previously tied at 76.",
+    "Gurt: career regular-season scoring leader, 15,683.24; Stew 15,681.66. New lead 1.58 points. Central classification excludes eight legacy Week 14 games in 2020–2021 from regular-season totals.",
+    "Mitch: sole career regular-season 30-plus-point victory leader, 31; Birch and Tony remain at 30.",
     "Stew: nine consecutive regular-season wins, new personal best (previous eight).",
-    "Kuhl: twelve consecutive regular-season losses ended; existing league record remains twelve, not a new Week 13 record.",
-    "Additional record categories await certified Week 13 advancement."
+    "Kuhl: twelve consecutive regular-season losses ended; not a new Week 13 record.",
+    "Research only: Birch replaces Kuhl as lowest observed career RB positional scoring average, 33.35; at least 50 reconciled paired weeks, incomplete historical lineup coverage. No official ownership credit."
   ],
   "commissioner": [
-    "The Commissioner finally corrected the Allgeier decision and got 20.30. Then Daniels went down early and finished with 0.40. No manager can legislate an injury out of existence. But the same Washington–Tennessee game helped Gurt move ahead of him, and now the man who maintains the league's historical archive is in danger of becoming its newest cautionary tale.",
+    "The Commissioner finally corrected the Allgeier decision and got 20.30. Then Daniels went down early and finished with 0.40. No manager can legislate an injury out of existence. But Pat Bryant scored 27.50 on the bench while Jordyn Tyson scored 4.80. Swap those two and the Commissioner wins 124.10–122.56. Last week it was Allgeier. This week it was Bryant. At this point the bench deserves its own fucking playoff seed.",
     "Seventh place. 3.60 points behind sixth. One game left against Tony. Win and get in, assuming decisive games and the established playoff rules. The Commissioner built an entire website to preserve everybody else's failures. It would be a shame if the next exhibit needed his own photograph. No immunity. No appeal."
   ],
   "standingsNote": "Four teams at 7–6 for three spots. Birch, JMid, Stover and Stilly each clinch with a win; JMid plays Stover, so their winner is guaranteed in. Losing teams depend on other results and points for. Stew and Mitch clinch byes with wins; Tony can enter the bye race with a win and a loss by either leader, subject to points for. Assumes decisive Week 14 games, six playoff berths and points-for tiebreaks.",
   "review": {
-    "status": "provider-final; canonical cutoff week 12; do not publish",
+    "status": "provider-final; isolated Week 13 replay passed; production canonical cutoff not advanced; do not publish",
     "provider": "https://api.sleeper.app/v1/league/1340027406009761792/matchups/13",
     "verifiedAt": "2026-12-08T10:33:35Z",
     "canonicalBlob": "39486004ce6b943da1205b1dc77d481b6c85f2ba",
@@ -167,11 +171,20 @@
       ]
     ],
     "limitations": [
-      "No historical bench receipts available from matchup response; no claimed optimal swaps.",
       "No canonical Week 13 commit yet; sourceCommit intentionally null to fail closed.",
       "No published HTML or JPEG; existing editorial generator requires certified source.",
       "NFL storyline audit uses contemporary reporting; exact play numbering differs across reports, so opening possession is used. No injury-free scoring counterfactual is asserted.",
-      "Final copy audit uses staged score and standings evidence; specific NFL statistical details not independently rechecked in this pass were omitted. Expanded records and deployment remain gated."
-    ]
+      "Commissioner historical bench verified through Flaim; other benches not fully audited.",
+      "Exact career record totals independently recomputed from central classified regular-season ledger plus reviewed Week 13 results; legacy ledger differs on eight 2020–2021 Week 14 classifications.",
+      "Isolated replay is not a production source commit; sourceCommit remains null until approved canonical advancement."
+    ],
+    "recordComparison": {
+      "workflowRun": 48057106646,
+      "officialCategories": 154,
+      "researchCategories": 204,
+      "officialOwnershipChanges": 3,
+      "researchCategoryUpdates": 12,
+      "individualResearchValueUpdates": 135
+    }
   }
 }
