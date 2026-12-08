@@ -1,0 +1,48 @@
+name: Autonomous operations shadow collection
+on:
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths:
+      - '.github/workflows/autonomous-operations-shadow.yml'
+      - 'platform/sleeper-autonomous-provider.mjs'
+      - 'scripts/observe-autonomous-week.mjs'
+      - 'scripts/test-sleeper-autonomous-provider.mjs'
+      - 'config/autonomous-league-policy.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autonomous-shadow-collection
+  cancel-in-progress: true
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test provider behavior with deterministic fixtures
+        run: |
+          node scripts/test-autonomous-weekly-certification.mjs
+          node scripts/test-sleeper-autonomous-provider.mjs
+      - name: Replay latest certified week using live provider
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/autonomous-replay
+        run: node scripts/observe-autonomous-week.mjs --replay-current
+      - name: Detect next finalized week without publishing
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/autonomous-next
+        run: node scripts/observe-autonomous-week.mjs
+      - name: Verify shadow collection never modified the repository
+        if: always()
+        run: test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autonomous-shadow-evidence
+          path: |
+            ${{ runner.temp }}/autonomous-replay/
+            ${{ runner.temp }}/autonomous-next/
+          if-no-files-found: warn
