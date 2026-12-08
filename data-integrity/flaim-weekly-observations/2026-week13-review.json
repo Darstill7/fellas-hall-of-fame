@@ -1,0 +1,369 @@
+{
+  "schema": "fellas-flaim-week13-review-v1",
+  "status": "REVIEW_ONLY",
+  "source": "Flaim normalized Sleeper observations",
+  "canonicalLedgerCutoff": 12,
+  "canonicalGameCount": 824,
+  "games": [
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Stilly",
+      "away": "Stew",
+      "homeScore": 101.4,
+      "awayScore": 122.56,
+      "winner": "AWAY",
+      "margin": 21.16
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "JMid",
+      "away": "Tony",
+      "homeScore": 126.12,
+      "awayScore": 66.56,
+      "winner": "HOME",
+      "margin": 59.56
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Thommy",
+      "away": "Stover",
+      "homeScore": 95.42,
+      "awayScore": 124.56,
+      "winner": "AWAY",
+      "margin": 29.14
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Scott",
+      "away": "Mitch",
+      "homeScore": 74.1,
+      "awayScore": 125.58,
+      "winner": "AWAY",
+      "margin": 51.48
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Kuhl",
+      "away": "Birch",
+      "homeScore": 122.28,
+      "awayScore": 85.7,
+      "winner": "HOME",
+      "margin": 36.58
+    }
+  ],
+  "summary": {
+    "parity": true,
+    "oldTransactionCount": 0,
+    "incomingCount": 20,
+    "missingOrChanged": [],
+    "standings": [
+      {
+        "manager": "Stilly",
+        "w": 7,
+        "l": 6,
+        "pf": 1459.12,
+        "pa": 1370.32
+      },
+      {
+        "manager": "JMid",
+        "w": 7,
+        "l": 6,
+        "pf": 1469.22,
+        "pa": 1374.44
+      },
+      {
+        "manager": "Thommy",
+        "w": 3,
+        "l": 10,
+        "pf": 1299.66,
+        "pa": 1521.04
+      },
+      {
+        "manager": "Stew",
+        "w": 10,
+        "l": 3,
+        "pf": 1677.7,
+        "pa": 1398.84
+      },
+      {
+        "manager": "Scott",
+        "w": 4,
+        "l": 9,
+        "pf": 1282.66,
+        "pa": 1530.54
+      },
+      {
+        "manager": "Mitch",
+        "w": 10,
+        "l": 3,
+        "pf": 1621.24,
+        "pa": 1362.42
+      },
+      {
+        "manager": "Tony",
+        "w": 9,
+        "l": 4,
+        "pf": 1462.72,
+        "pa": 1268.82
+      },
+      {
+        "manager": "Stover",
+        "w": 7,
+        "l": 6,
+        "pf": 1462.72,
+        "pa": 1471.96
+      },
+      {
+        "manager": "Kuhl",
+        "w": 1,
+        "l": 12,
+        "pf": 1058.3,
+        "pa": 1519.1
+      },
+      {
+        "manager": "Birch",
+        "w": 7,
+        "l": 6,
+        "pf": 1504.64,
+        "pa": 1480.5
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "manager": "Stilly",
+      "before": {
+        "games": 147,
+        "maxWinStreak": 4,
+        "maxLossStreak": 6,
+        "currentWinStreak": 0,
+        "currentLossStreak": 1,
+        "minScore": 46,
+        "maxWinMargin": 100.34
+      },
+      "after": {
+        "games": 148,
+        "maxWinStreak": 4,
+        "maxLossStreak": 6,
+        "currentWinStreak": 0,
+        "currentLossStreak": 2,
+        "minScore": 46,
+        "maxWinMargin": 100.34
+      }
+    },
+    {
+      "manager": "JMid",
+      "before": {
+        "games": 40,
+        "maxWinStreak": 4,
+        "maxLossStreak": 5,
+        "currentWinStreak": 1,
+        "currentLossStreak": 0,
+        "minScore": 53.72,
+        "maxWinMargin": 74.94
+      },
+      "after": {
+        "games": 41,
+        "maxWinStreak": 4,
+        "maxLossStreak": 5,
+        "currentWinStreak": 2,
+        "currentLossStreak": 0,
+        "minScore": 53.72,
+        "maxWinMargin": 74.94
+      }
+    },
+    {
+      "manager": "Thommy",
+      "before": {
+        "games": 147,
+        "maxWinStreak": 6,
+        "maxLossStreak": 9,
+        "currentWinStreak": 0,
+        "currentLossStreak": 5,
+        "minScore": 49.72,
+        "maxWinMargin": 85
+      },
+      "after": {
+        "games": 148,
+        "maxWinStreak": 6,
+        "maxLossStreak": 9,
+        "currentWinStreak": 0,
+        "currentLossStreak": 6,
+        "minScore": 49.72,
+        "maxWinMargin": 85
+      }
+    },
+    {
+      "manager": "Stew",
+      "before": {
+        "games": 147,
+        "maxWinStreak": 8,
+        "maxLossStreak": 11,
+        "currentWinStreak": 8,
+        "currentLossStreak": 0,
+        "minScore": 59,
+        "maxWinMargin": 83
+      },
+      "after": {
+        "games": 148,
+        "maxWinStreak": 9,
+        "maxLossStreak": 11,
+        "currentWinStreak": 9,
+        "currentLossStreak": 0,
+        "minScore": 59,
+        "maxWinMargin": 83
+      }
+    },
+    {
+      "manager": "Scott",
+      "before": {
+        "games": 40,
+        "maxWinStreak": 3,
+        "maxLossStreak": 6,
+        "currentWinStreak": 0,
+        "currentLossStreak": 4,
+        "minScore": 46.38,
+        "maxWinMargin": 101.38
+      },
+      "after": {
+        "games": 41,
+        "maxWinStreak": 3,
+        "maxLossStreak": 6,
+        "currentWinStreak": 0,
+        "currentLossStreak": 5,
+        "minScore": 46.38,
+        "maxWinMargin": 101.38
+      }
+    },
+    {
+      "manager": "Mitch",
+      "before": {
+        "games": 121,
+        "maxWinStreak": 20,
+        "maxLossStreak": 4,
+        "currentWinStreak": 1,
+        "currentLossStreak": 0,
+        "minScore": 50.04,
+        "maxWinMargin": 76.7
+      },
+      "after": {
+        "games": 122,
+        "maxWinStreak": 20,
+        "maxLossStreak": 4,
+        "currentWinStreak": 2,
+        "currentLossStreak": 0,
+        "minScore": 50.04,
+        "maxWinMargin": 76.7
+      }
+    },
+    {
+      "manager": "Tony",
+      "before": {
+        "games": 133,
+        "maxWinStreak": 7,
+        "maxLossStreak": 4,
+        "currentWinStreak": 4,
+        "currentLossStreak": 0,
+        "minScore": 44,
+        "maxWinMargin": 87.24
+      },
+      "after": {
+        "games": 134,
+        "maxWinStreak": 7,
+        "maxLossStreak": 4,
+        "currentWinStreak": 0,
+        "currentLossStreak": 1,
+        "minScore": 44,
+        "maxWinMargin": 87.24
+      }
+    },
+    {
+      "manager": "Stover",
+      "before": {
+        "games": 147,
+        "maxWinStreak": 9,
+        "maxLossStreak": 6,
+        "currentWinStreak": 2,
+        "currentLossStreak": 0,
+        "minScore": 51,
+        "maxWinMargin": 75.66
+      },
+      "after": {
+        "games": 148,
+        "maxWinStreak": 9,
+        "maxLossStreak": 6,
+        "currentWinStreak": 3,
+        "currentLossStreak": 0,
+        "minScore": 51,
+        "maxWinMargin": 75.66
+      }
+    },
+    {
+      "manager": "Kuhl",
+      "before": {
+        "games": 122,
+        "maxWinStreak": 5,
+        "maxLossStreak": 12,
+        "currentWinStreak": 0,
+        "currentLossStreak": 12,
+        "minScore": 43.84,
+        "maxWinMargin": 67.84
+      },
+      "after": {
+        "games": 123,
+        "maxWinStreak": 5,
+        "maxLossStreak": 12,
+        "currentWinStreak": 1,
+        "currentLossStreak": 0,
+        "minScore": 43.84,
+        "maxWinMargin": 67.84
+      }
+    },
+    {
+      "manager": "Birch",
+      "before": {
+        "games": 132,
+        "maxWinStreak": 8,
+        "maxLossStreak": 4,
+        "currentWinStreak": 0,
+        "currentLossStreak": 1,
+        "minScore": 52,
+        "maxWinMargin": 89.46
+      },
+      "after": {
+        "games": 133,
+        "maxWinStreak": 8,
+        "maxLossStreak": 4,
+        "currentWinStreak": 0,
+        "currentLossStreak": 2,
+        "minScore": 52,
+        "maxWinMargin": 89.46
+      }
+    }
+  ],
+  "limitations": [
+    "Regular-season ledger only; streaks run across season boundaries.",
+    "No expanded record registry execution; no canonical import.",
+    "Transaction parity only against previously observed rows, not proof of provider completeness."
+  ]
+}
