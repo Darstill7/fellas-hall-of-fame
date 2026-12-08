@@ -1,0 +1,49 @@
+name: PR 365 integrated release verification
+on:
+  push:
+    branches: [certification/pr365-integrated-release]
+    paths: ['.github/workflows/pr365-integrated-release.yml']
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 107852d50d6307d43fb2e6deece655e91d9919da
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Merge certified candidate in disposable checkout
+        run: |
+          git -c user.name=Certification -c user.email=certification@example.invalid merge --no-commit --no-ff 71ea4c666259418cda19888c06c23460974bc0a4
+          git diff --cached --stat
+      - name: Validate central data and installed research
+        run: |
+          node scripts/verify-canonical-history.mjs
+          node scripts/rebuild-central-weekly-projections.mjs --check
+          node scripts/test-next-major-publication.mjs
+          node scripts/test-primary-record-book.mjs
+          node scripts/test-player-milestone-watch.mjs
+          node scripts/test-pages-release-parity.mjs
+          node scripts/verify-core-consumers.mjs
+      - name: Verify editorial remains compatible
+        run: |
+          node scripts/test-editorial-preparation.mjs
+          node scripts/test-postseason-editorial-evidence.mjs
+      - name: Browser regression
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          node scripts/test-scoped-record-preview-browser.mjs chromium
+          node scripts/test-scoped-record-preview-browser.mjs webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-record-book-screenshots
+          path: /tmp/fellas-scoped-preview/
+          if-no-files-found: warn
