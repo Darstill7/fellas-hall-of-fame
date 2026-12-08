@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {readPostseasonEdition} from './read-postseason-editorial.mjs';
+import {postseasonSections} from './render-postseason-editorial.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
 const files=(dir,re)=>fs.readdirSync(dir).filter(n=>re.test(n)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
 const root='https://darstill7.github.io/fellas-hall-of-fame/';
@@ -23,6 +25,25 @@ function verifySocial(html,route){
  assert(fs.statSync(local).size<500000,local+' image size');
  return local;
 }
+function verifyPostseason(html,route,year,week,kind){
+ const sourceCommit=html.match(/github\.com\/Darstill7\/fellas-hall-of-fame\/blob\/([a-f0-9]{40})\/data\/unified_record_book_2016_2026\.json/)?.[1];
+ const evidenceCommit=html.match(/github\.com\/Darstill7\/fellas-hall-of-fame\/blob\/([a-f0-9]{40})\/data-integrity\/postseason-editorial\/2026-week\d+-(?:preview|final)\.json/)?.[1];
+ const post=readPostseasonEdition({year,week,sourceCommit,evidenceCommit},kind);
+ const rendered=postseasonSections(post.evidence,kind);
+ assert(html.includes(rendered.championshipHtml),route+' verified championship rendering');
+ assert(html.includes(rendered.consolationHtml),route+' verified cumulative consolation rendering');
+ const ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
+ for(const m of html.matchAll(/href="#([^"]+)"/g))assert(ids.has(m[1]),route+' broken section link');
+ if(kind==='hangover'){
+  assert(html.includes('Final regular-season standings')&&html.includes('Roast the Commissioner')&&html.includes('03 / BROKEN RECORDS'));
+  const table=html.match(/<tbody id="table">([\s\S]*?)<\/tbody>/)?.[1];assert(table);
+  const rows=[...table.matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map(m=>m.slice(1));
+  assert.equal(rows.length,10);
+  for(let i=0;i<10;i++){const r=post.rows[i];assert.equal(rows[i][0],r.name);assert.equal(rows[i][1],r.w+'–'+(14-r.w-r.t)+(r.t?'–'+r.t:''));assert.equal(rows[i][3],(r.pf/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}
+  assert.equal((html.match(/class="roast-label"/g)||[]).length,post.evidence.titleGames.length);
+ }
+ console.log('PASS postseason '+kind+' Week '+week+' — immutable evidence, bracket and consolation parity');
+}
 const images=[];
 for(const name of files('tuesday-hangover',/^\d{4}-week-\d+\.html$/)){
  const [,yearRaw,weekRaw]=name.match(/^(\d{4})-week-(\d+)\.html$/);
@@ -30,6 +51,7 @@ for(const name of files('tuesday-hangover',/^\d{4}-week-\d+\.html$/)){
  // The inaugural issue has a separate historical format and dedicated verifier.
  if(year===2026&&week===11)continue;
  const route='tuesday-hangover/'+name,html=read(route);
+ if(week>14){verifyPostseason(html,route,year,week,'hangover');images.push(verifySocial(html,route));assert(read('tuesday-hangover/index.html').includes('href="'+name+'"'));continue}
  const pin=html.match(/github\.com\/Darstill7\/fellas-hall-of-fame\/blob\/([a-f0-9]{40})\/data\/unified_record_book_2016_2026\.json/)?.[1];
  assert(pin,route+' immutable source ledger required');
  const ledger=JSON.parse(execFileSync('git',['show',pin+':data/unified_record_book_2016_2026.json'],{encoding:'utf8',maxBuffer:20*1024*1024}));
@@ -67,6 +89,7 @@ for(const name of issues){
  // Preserve legacy issues; enforce the current publishing contract from issue 04.
  if(issue<4)continue;
  const route='weekly-shitter/'+name,html=read(route);
+ if(issue>=6)verifyPostseason(html,route,2026,issue+9,'shitter');
  images.push(verifySocial(html,route));
  assert(read('weekly-shitter/index.html').includes('href="'+name+'"'),route+' archive link');
  for(const id of ['games','deadline','roast','records','playoffs','seating','lines','closing'])assert(html.includes('id="'+id+'"'),route+' missing '+id);
