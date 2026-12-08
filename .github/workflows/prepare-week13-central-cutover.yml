@@ -47,7 +47,7 @@ jobs:
           NODE
           rm scripts/review-flaim-weekly-evidence.mjs
           rm -rf reviewed-evidence
-      - name: Regenerate all approved central projections and website fallbacks
+      - name: Regenerate all approved central projections and central-backed website fallbacks
         env:
           FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
           FELLAS_APPROVE_NFL_WEEKLY_REFRESH: 'YES'
