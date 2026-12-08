@@ -58,8 +58,8 @@ jobs:
           node scripts/refresh-certified-record-watch-feed.mjs --check
           node scripts/sync-franchise-timeline-current.mjs
           node scripts/sync-weekly-manager-portfolios.mjs
-          node scripts/sync-records-career-fallbacks.mjs
           node scripts/sync-weekly-manager-fallbacks.mjs
+          node scripts/sync-records-career-fallbacks.mjs
           node scripts/verify-weekly-ledger-parity.mjs
           node scripts/verify-current-week-website.mjs
           node scripts/verify-core-consumers.mjs
