@@ -1,0 +1,47 @@
+name: Central Trade Museum cutover rehearsal
+on:
+  push:
+    branches: [development/weekly-production-reconciliation]
+  pull_request:
+    paths:
+      - 'platform/export-fellas-trade-museum.mjs'
+      - 'scripts/verify-central-museum-projection.mjs'
+      - 'scripts/audit-weekly-publication.mjs'
+      - '.github/workflows/central-trade-museum-cutover.yml'
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inventory remaining legacy scoring references
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/trade-cutover
+          git grep -n -E 'raw_starter_points|trade_museum_stage66\.json|LEGACY_MATCHING_PACKAGE_SNAPSHOT|verifyMuseumProjection\(' -- '*.mjs' '*.js' '*.html' '*.yml' ':!assets/fellas-trade-museum-data.js' > /tmp/trade-cutover/dependencies.txt || test "$?" = 1
+          cut -d: -f1 /tmp/trade-cutover/dependencies.txt | sort | uniq -c
+      - name: Rebuild and verify central Museum at existing approved cutoff
+        run: |
+          set -euo pipefail
+          node scripts/audit-trade-scoring-crosswalk.mjs > /tmp/trade-cutover/crosswalk.json
+          node platform/build-fellas-central-db.mjs
+          node scripts/rebuild-trade-grade-projection.mjs --db-ready
+          node platform/export-fellas-trade-museum.mjs
+          node platform/export-fellas-trade-museum.mjs --check
+          node --input-type=module -e "import {verifyMuseumProjection} from './scripts/verify-central-museum-projection.mjs'; console.log('Verified trades:',verifyMuseumProjection().length)"
+          node scripts/audit-weekly-publication.mjs | tee /tmp/trade-cutover/publication-audit.json
+          git diff --stat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: central-trade-cutover-rehearsal
+          path: /tmp/trade-cutover/
+          if-no-files-found: error
