@@ -4,12 +4,16 @@ on:
     paths:
       - 'platform/autonomous-weekly-certification.mjs'
       - 'scripts/test-autonomous-weekly-certification.mjs'
+      - 'platform/autonomous-release-policy.mjs'
+      - 'scripts/test-autonomous-release-policy.mjs'
       - '.github/workflows/autonomous-operations-certification.yml'
   push:
     branches: [development/autonomous-operations-v1]
     paths:
       - 'platform/autonomous-weekly-certification.mjs'
       - 'scripts/test-autonomous-weekly-certification.mjs'
+      - 'platform/autonomous-release-policy.mjs'
+      - 'scripts/test-autonomous-release-policy.mjs'
       - '.github/workflows/autonomous-operations-certification.yml'
   workflow_dispatch:
 permissions:
@@ -22,4 +26,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/test-autonomous-weekly-certification.mjs
+      - run: |
+          node scripts/test-autonomous-weekly-certification.mjs
+          node scripts/test-autonomous-release-policy.mjs
