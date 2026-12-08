@@ -1,0 +1,69 @@
+name: PR 365 reviewed Week 13 isolated replay
+on:
+  push:
+    branches: [certification/pr365-week13-replay]
+    paths: ['.github/workflows/pr365-week13-isolated-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 71ea4c666259418cda19888c06c23460974bc0a4
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 2b6190f97b508ee3c24eeb4ea7b5442fe41bd862
+          path: evidence
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate baseline and replay reviewed receipts through installed research bundle
+        working-directory: candidate
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+          FELLAS_APPROVE_NFL_WEEKLY_REFRESH: 'YES'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 71ea4c666259418cda19888c06c23460974bc0a4
+          node platform/build-fellas-central-db.mjs
+          node scripts/install-next-major-publication.mjs --check
+          cp ../evidence/scripts/review-flaim-weekly-evidence.mjs scripts/
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {adaptFlaim} from './scripts/review-flaim-weekly-evidence.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const root='../evidence/data-integrity/flaim-weekly-observations/';
+          const {candidate,domain}=adaptFlaim(read(root+'2026-week13.json'),read(root+'2026-week14-progression.json'),read('data-integrity/reviewed-live-transaction-evidence/2026-week13.json'));
+          assert.equal(candidate.games.length,5);
+          assert.equal(domain.starterWeek.teams.length,10);
+          assert.equal(domain.transactionWindow.count,20);
+          const dir='data-integrity/sleeper-sync-candidates/';
+          fs.mkdirSync(dir,{recursive:true});
+          fs.writeFileSync(dir+'2026-week13.json',JSON.stringify(candidate,null,2));
+          fs.writeFileSync(dir+'2026-domain-evidence-week13.json',JSON.stringify(domain,null,2));
+          NODE
+          node scripts/apply-reviewed-sleeper-week.mjs data-integrity/sleeper-sync-candidates/2026-week13.json
+          node scripts/rebuild-central-weekly-projections.mjs --check
+          node platform/build-next-major-preview.mjs "$RUNNER_TEMP/week13-preview"
+          node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/week13-preview" 2026 13
+          node platform/package-next-major-preview.mjs "$RUNNER_TEMP/week13-preview" "$RUNNER_TEMP/week13-bundle.json" 2026 13
+          cmp data/fellas-next-major-website-bundle-v1.json "$RUNNER_TEMP/week13-bundle.json"
+          node scripts/test-next-major-bundle-rollback.mjs "$RUNNER_TEMP/week13-bundle.json"
+          node scripts/verify-weekly-ledger-parity.mjs
+          node scripts/test-primary-record-book.mjs
+          git diff --stat
+          echo 'Isolated reviewed Week 13 replay only; no production writes or publication.'
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: pr365-reviewed-week13-replay
+          path: |
+            ${{ runner.temp }}/week13-preview/
+            ${{ runner.temp }}/week13-bundle.json
