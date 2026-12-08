@@ -6,6 +6,8 @@ on:
       - 'scripts/test-autonomous-weekly-certification.mjs'
       - 'platform/autonomous-release-policy.mjs'
       - 'scripts/test-autonomous-release-policy.mjs'
+      - 'platform/autonomous-postseason.mjs'
+      - 'scripts/test-autonomous-postseason.mjs'
       - '.github/workflows/autonomous-operations-certification.yml'
   push:
     branches: [development/autonomous-operations-v1]
@@ -14,6 +16,8 @@ on:
       - 'scripts/test-autonomous-weekly-certification.mjs'
       - 'platform/autonomous-release-policy.mjs'
       - 'scripts/test-autonomous-release-policy.mjs'
+      - 'platform/autonomous-postseason.mjs'
+      - 'scripts/test-autonomous-postseason.mjs'
       - '.github/workflows/autonomous-operations-certification.yml'
   workflow_dispatch:
 permissions:
@@ -29,3 +33,4 @@ jobs:
       - run: |
           node scripts/test-autonomous-weekly-certification.mjs
           node scripts/test-autonomous-release-policy.mjs
+          node scripts/test-autonomous-postseason.mjs
