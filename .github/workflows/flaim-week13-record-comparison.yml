@@ -1,0 +1,58 @@
+name: Isolated Week 13 record comparison
+on:
+  push:
+    branches: [evidence/flaim-week13-review]
+    paths: ['.github/workflows/flaim-week13-record-comparison.yml','scripts/compare-flaim-weekly-records.mjs']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: evidence
+      - uses: actions/checkout@v4
+        with:
+          ref: 71ea4c666259418cda19888c06c23460974bc0a4
+          path: candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay in disposable candidate checkout
+        working-directory: candidate
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+          FELLAS_APPROVE_NFL_WEEKLY_REFRESH: 'YES'
+        run: |
+          set -euo pipefail
+          cp ../evidence/scripts/review-flaim-weekly-evidence.mjs scripts/
+          mkdir -p "$RUNNER_TEMP/record-comparison"
+          node platform/build-fellas-central-db.mjs
+          node scripts/inventory-next-record-review.mjs > "$RUNNER_TEMP/record-comparison/before-official.json"
+          node platform/build-next-major-preview.mjs "$RUNNER_TEMP/record-comparison/before"
+          node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/record-comparison/before" 2026 12
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {adaptFlaim} from './scripts/review-flaim-weekly-evidence.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const root='../evidence/data-integrity/flaim-weekly-observations/';
+          const {candidate,domain}=adaptFlaim(read(root+'2026-week13.json'),read(root+'2026-week14-progression.json'));
+          const dir='data-integrity/sleeper-sync-candidates/';
+          fs.mkdirSync(dir,{recursive:true});
+          fs.writeFileSync(dir+'2026-week13.json',JSON.stringify(candidate,null,2));
+          fs.writeFileSync(dir+'2026-domain-evidence-week13.json',JSON.stringify(domain,null,2));
+          NODE
+          # Isolated rehearsal only: no publication or push.
+          node scripts/apply-reviewed-sleeper-week.mjs data-integrity/sleeper-sync-candidates/2026-week13.json
+          node scripts/inventory-next-record-review.mjs > "$RUNNER_TEMP/record-comparison/after-official.json"
+          node platform/build-next-major-preview.mjs "$RUNNER_TEMP/record-comparison/after"
+          node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/record-comparison/after" 2026 13
+          node ../evidence/scripts/compare-flaim-weekly-records.mjs "$RUNNER_TEMP/record-comparison" | tee "$RUNNER_TEMP/record-comparison/changes.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flaim-week13-record-comparison
+          path: ${{ runner.temp }}/record-comparison/
+          if-no-files-found: warn
