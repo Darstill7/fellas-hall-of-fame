@@ -1,0 +1,41 @@
+name: Official transaction window live rehearsal
+on:
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths:
+      - '.github/workflows/official-transaction-window-rehearsal.yml'
+      - 'platform/nfl-transaction-calendar.mjs'
+      - 'platform/transaction-week-attribution.mjs'
+      - 'scripts/rehearse-official-transaction-windows.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: official-transaction-window-rehearsal
+  cancel-in-progress: true
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate transaction attribution regression tests
+        run: node scripts/test-transaction-week-attribution.mjs
+      - name: Reconcile latest two finalized weeks using live schedule and Sleeper receipts
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/official-transaction-rehearsal
+        run: node scripts/rehearse-official-transaction-windows.mjs
+      - name: Confirm production files unchanged
+        if: always()
+        run: test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-transaction-window-evidence
+          path: ${{ runner.temp }}/official-transaction-rehearsal/
+          if-no-files-found: warn
