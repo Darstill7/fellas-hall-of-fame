@@ -1,0 +1,25 @@
+name: Autonomous operations input certification
+on:
+  pull_request:
+    paths:
+      - 'platform/autonomous-weekly-certification.mjs'
+      - 'scripts/test-autonomous-weekly-certification.mjs'
+      - '.github/workflows/autonomous-operations-certification.yml'
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths:
+      - 'platform/autonomous-weekly-certification.mjs'
+      - 'scripts/test-autonomous-weekly-certification.mjs'
+      - '.github/workflows/autonomous-operations-certification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-autonomous-weekly-certification.mjs
