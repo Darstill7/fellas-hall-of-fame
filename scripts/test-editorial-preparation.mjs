@@ -36,4 +36,32 @@ try{
   prepare(kind,data,false);[archive,article,image].forEach((p,i)=>assert.deepEqual(fs.readFileSync(p),bytes[i]));
   console.log('PASS '+kind+' generation, stale source rollback, archive update and duplicate refusal');
  }
+
+ // Derive synthetic playoff seeds from the synthetic final regular-season ledger.
+ const ranked=names.map(name=>{let w=0,pf=0;for(const g of ledger.games.filter(g=>g.year===2026&&g.stage==='regular'&&(g.home===name||g.away===name))){const p=g.home===name?g.homeScore:g.awayScore,q=g.home===name?g.awayScore:g.homeScore;w+=p>q?1:0;pf+=Math.round(p*100)}return {name,w,pf}}).sort((a,b)=>b.w-a.w||b.pf-a.pf);
+ const seeds=ranked.slice(0,6).map((r,i)=>({manager:r.name,seed:i+1}));
+ const n=i=>seeds[i-1].manager;
+ const game=(home,away)=>({home,away,homeScore:120,awayScore:100,winner:home});
+ const opening=[game(n(3),n(6)),game(n(4),n(5))],semi=[game(n(1),n(4)),game(n(2),n(3))],final=[game(n(1),n(2))];
+ const commit=()=>{run('git',['add','data-integrity/postseason-editorial']);run('git',['-c','user.name=Test fixture','-c','user.email=fixture@example.invalid','commit','-qm','TEST ONLY postseason evidence']);return run('git',['rev-parse','HEAD']).trim()};
+ for(const week of [15,16,17])for(const kind of ['shitter','hangover']){
+  const status=kind==='hangover'?'final':'preview';
+  const current=({15:opening,16:semi,17:final})[week];
+  const evidence={schema:'fellas-postseason-editorial-evidence-v1',year:2026,week,league:'1340027406009761792',provider:'Sleeper',status,observedAt:'2026-12-29T12:00:00Z',regularSeasonCommit:sourceCommit,evidence:preview.evidence,round:({15:'opening',16:'semifinal',17:'final'})[week],seeds,priorRounds:[{week:15,games:opening},{week:16,games:semi}].slice(0,week-15),titleGames:current.map(g=>status==='final'?g:{home:g.home,away:g.away}),byes:week===15?[n(1),n(2)]:[],shitterBowl:ranked.slice(6).map((r,i)=>{const weeks=Array.from({length:week-14-(status==='preview'?1:0)},(_,j)=>({week:15+j,points:90+i+j}));return {manager:r.name,weeks,cumulativePoints:weeks.reduce((s,w)=>s+w.points,0)}})};
+  const folder=path.join(tmp,'data-integrity/postseason-editorial');fs.mkdirSync(folder,{recursive:true});
+  fs.writeFileSync(path.join(folder,'2026-week'+week+'-'+status+'.json'),JSON.stringify(evidence));
+  const evidenceCommit=commit();
+  const data=kind==='hangover'?{...recap,week,evidenceCommit,roasts:current.map(g=>({winner:g.winner,loser:g.away,headline:'Fixture',copy:'Fixture only'}))}:{...preview,week,issue:week-9,evidenceCommit,matchups:current.map(g=>({home:g.home,away:g.away,pick:g.home,copy:'Fixture',line:'Fixture only'}))};
+  const dir=kind==='hangover'?'tuesday-hangover':'weekly-shitter',slug=kind==='hangover'?'2026-week-'+week:'issue-'+String(week-9).padStart(2,'0');
+  const article=path.join(tmp,dir,slug+'.html'),image=path.join(tmp,dir,'assets',slug+'-social.jpg'),archive=path.join(tmp,dir,'index.html');
+  const before=fs.readFileSync(archive);
+  prepare(kind,{...data,evidenceCommit:'0'.repeat(40)},false);
+  assert.deepEqual(fs.readFileSync(archive),before);assert(!fs.existsSync(article)&&!fs.existsSync(image));
+  prepare(kind,data,true);
+  const html=fs.readFileSync(article,'utf8');assert(html.includes('TEST ONLY')&&html.includes('Shitter Bowl')&&html.includes('reviewed postseason evidence'));
+  assert.equal(html.includes('Shitter of the Year:'),week===17&&kind==='hangover');
+  const bytes=[article,image,archive].map(p=>fs.readFileSync(p));
+  prepare(kind,data,false);[article,image,archive].forEach((p,i)=>assert.deepEqual(fs.readFileSync(p),bytes[i]));
+  console.log('PASS postseason '+kind+' Week '+week+' full generation, verification, rollback and duplicate refusal');
+ }
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
