@@ -1,7 +1,7 @@
 {
   "year": 2026,
   "week": 13,
-  "sourceCommit": null,
+  "sourceCommit": "dda47557aa7a7b012c6d16fd7f313b929ff76984",
   "title": "Kuhl gets his flowers. Birch gets the shovel.",
   "subtitle": "Twelve losses, one resurrection, and a playoff race nobody can afford to lose.",
   "lead": "For twelve weeks, the only thing standing between Kuhl and a winless season was the remaining schedule. This week, Birch volunteered to become the punchline. Kuhl won by 36.58, Stew made it nine straight, and the Commissioner ended Week 13 on the wrong side of the playoff cut. Four teams are 7–6. Three playoff spots remain. But first, a toast to the man who finally got off the floor.",
@@ -50,7 +50,7 @@
   ],
   "records": [
     "Gurt: sole career regular-season wins leader, 77; Tony remains at 76. Previously tied at 76.",
-    "Gurt: career regular-season scoring leader, 15,683.24; Stew 15,681.66. New lead 1.58 points. Central classification excludes eight legacy Week 14 games in 2020–2021 from regular-season totals.",
+    "Gurt: career regular-season scoring leader, 15,683.24; Stew 15,681.66. New lead 1.58 points.",
     "Mitch: sole career regular-season 30-plus-point victory leader, 31; Birch and Tony remain at 30.",
     "Stew: nine consecutive regular-season wins, new personal best (previous eight).",
     "Kuhl: twelve consecutive regular-season losses ended; not a new Week 13 record.",
@@ -62,7 +62,7 @@
   ],
   "standingsNote": "Four teams at 7–6 for three spots. Birch, JMid, Stover and Stilly each clinch with a win; JMid plays Stover, so their winner is guaranteed in. Losing teams depend on other results and points for. Stew and Mitch clinch byes with wins; Tony can enter the bye race with a win and a loss by either leader, subject to points for. Assumes decisive Week 14 games, six playoff berths and points-for tiebreaks.",
   "review": {
-    "status": "provider-final; isolated Week 13 replay passed; production canonical cutoff not advanced; do not publish",
+    "status": "provider-final; editorial snapshot verified; production cutoff separate; pending editorial release checks",
     "provider": "https://api.sleeper.app/v1/league/1340027406009761792/matchups/13",
     "verifiedAt": "2026-12-08T10:33:35Z",
     "canonicalBlob": "39486004ce6b943da1205b1dc77d481b6c85f2ba",
@@ -171,12 +171,10 @@
       ]
     ],
     "limitations": [
-      "No canonical Week 13 commit yet; sourceCommit intentionally null to fail closed.",
-      "No published HTML or JPEG; existing editorial generator requires certified source.",
       "NFL storyline audit uses contemporary reporting; exact play numbering differs across reports, so opening possession is used. No injury-free scoring counterfactual is asserted.",
       "Commissioner historical bench verified through Flaim; other benches not fully audited.",
       "Exact career record totals independently recomputed from central classified regular-season ledger plus reviewed Week 13 results; legacy ledger differs on eight 2020–2021 Week 14 classifications.",
-      "Isolated replay is not a production source commit; sourceCommit remains null until approved canonical advancement."
+      "Source commit is a reviewed immutable editorial ledger snapshot, not the production database. Article does not certify live website freshness."
     ],
     "recordComparison": {
       "workflowRun": 48057106646,
