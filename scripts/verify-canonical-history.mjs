@@ -38,7 +38,7 @@ const centralLedger=json('data/fellas-central-matchups-v1.json');
 const centralCareer=json('data/fellas-central-career-v1.json');
 const centralGuide=json('data/fellas-central-season-guide-v1.json');
 const archive=buildRecordsArchive(centralLedger,centralCareer,centralGuide);
-const primary=buildPrimaryRecordBook(centralLedger,centralCareer,centralGuide,json('data/v9_draft_engine.json'),verifyMuseumProjection(json('data/trade_museum_stage66.json')),json('data/fellas-central-playoffs-v1.json'));
+const primary=buildPrimaryRecordBook(centralLedger,centralCareer,centralGuide,json('data/v9_draft_engine.json'),verifyMuseumProjection(),json('data/fellas-central-playoffs-v1.json'));
 // Reconcile the existing verified Week 14 stage-correction preview, not a
 // manually adjusted career record. The original archive remains frozen evidence.
 const stageAudit=json('data/week14_2020_2021_career_record_impact_v1.json');
