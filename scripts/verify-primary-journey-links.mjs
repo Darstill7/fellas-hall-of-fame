@@ -27,7 +27,7 @@ for(const {source,nav,skip} of pages){
  assert.equal((content.match(/<h1\b/g)||[]).length,1,'Each page needs one heading: '+source);
 }
 const tradesHtml=readFileSync('analytics/trade-museum.html','utf8');
-const archive=verifyMuseumProjection(JSON.parse(readFileSync('data/trade_museum_stage66.json','utf8')));
+const archive=verifyMuseumProjection();
 const managers=new Set(archive.flatMap(t=>t.sides.map(s=>s.manager)));
 for(const manager of ['Evans','Koble'])assert(managers.has(manager),'Historical participant source must be audited: '+manager);
 assert(tradesHtml.includes("key==='evansbrandon'?'Evans':name"),'EvansBrandon must resolve to the canonical Evans record book');
