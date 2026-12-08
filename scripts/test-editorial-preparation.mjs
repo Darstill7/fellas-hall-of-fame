@@ -64,4 +64,5 @@ try{
   prepare(kind,data,false);[article,image,archive].forEach((p,i)=>assert.deepEqual(fs.readFileSync(p),bytes[i]));
   console.log('PASS postseason '+kind+' Week '+week+' full generation, verification, rollback and duplicate refusal');
  }
+ if(process.argv.includes('--browser'))console.log(run('node',[path.join(root,'scripts/verify-editorial-fixture-browser.mjs'),tmp],root));
 }finally{fs.rmSync(tmp,{recursive:true,force:true})}
