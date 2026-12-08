@@ -1247,98 +1247,98 @@
     "standings": [
       {
         "name": "Stew",
-        "w": 9,
+        "w": 10,
         "l": 3,
         "t": 0,
-        "pf": 1555.14,
-        "pa": 1297.44,
-        "games": 12
+        "pf": 1677.7,
+        "pa": 1398.84,
+        "games": 13
       },
       {
         "name": "Mitch",
-        "w": 9,
+        "w": 10,
         "l": 3,
         "t": 0,
-        "pf": 1495.66,
-        "pa": 1288.32,
-        "games": 12
+        "pf": 1621.24,
+        "pa": 1362.42,
+        "games": 13
       },
       {
         "name": "Tony",
         "w": 9,
-        "l": 3,
+        "l": 4,
         "t": 0,
-        "pf": 1396.16,
-        "pa": 1142.7,
-        "games": 12
+        "pf": 1462.72,
+        "pa": 1268.82,
+        "games": 13
       },
       {
         "name": "Birch",
         "w": 7,
-        "l": 5,
+        "l": 6,
         "t": 0,
-        "pf": 1418.94,
-        "pa": 1358.22,
-        "games": 12
+        "pf": 1504.64,
+        "pa": 1480.5,
+        "games": 13
+      },
+      {
+        "name": "JMid",
+        "w": 7,
+        "l": 6,
+        "t": 0,
+        "pf": 1469.22,
+        "pa": 1374.44,
+        "games": 13
+      },
+      {
+        "name": "Stover",
+        "w": 7,
+        "l": 6,
+        "t": 0,
+        "pf": 1462.72,
+        "pa": 1471.96,
+        "games": 13
       },
       {
         "name": "Stilly",
         "w": 7,
-        "l": 5,
-        "t": 0,
-        "pf": 1357.72,
-        "pa": 1247.76,
-        "games": 12
-      },
-      {
-        "name": "JMid",
-        "w": 6,
         "l": 6,
         "t": 0,
-        "pf": 1343.1,
-        "pa": 1307.88,
-        "games": 12
-      },
-      {
-        "name": "Stover",
-        "w": 6,
-        "l": 6,
-        "t": 0,
-        "pf": 1338.16,
-        "pa": 1376.54,
-        "games": 12
+        "pf": 1459.12,
+        "pa": 1370.32,
+        "games": 13
       },
       {
         "name": "Scott",
         "w": 4,
-        "l": 8,
+        "l": 9,
         "t": 0,
-        "pf": 1208.56,
-        "pa": 1404.96,
-        "games": 12
+        "pf": 1282.66,
+        "pa": 1530.54,
+        "games": 13
       },
       {
         "name": "Thommy",
         "w": 3,
-        "l": 9,
+        "l": 10,
         "t": 0,
-        "pf": 1204.24,
-        "pa": 1396.48,
-        "games": 12
+        "pf": 1299.66,
+        "pa": 1521.04,
+        "games": 13
       },
       {
         "name": "Kuhl",
-        "w": 0,
+        "w": 1,
         "l": 12,
         "t": 0,
-        "pf": 936.02,
-        "pa": 1433.4,
-        "games": 12
+        "pf": 1058.3,
+        "pa": 1519.1,
+        "games": 13
       }
     ],
-    "coverage": "2026 archived regular-season results; 60 games. Reconstructed standings, not official tiebreaker seed order. 2026 currently through Week 12.",
-    "games": 60,
-    "summary": "2026 season results are archived through Week 12. Stew leads the reconstructed standings at 9–3; the championship is not yet decided.",
+    "coverage": "2026 archived regular-season results; 65 games. Reconstructed standings, not official tiebreaker seed order. 2026 currently through Week 13.",
+    "games": 65,
+    "summary": "2026 season results are archived through Week 13. Stew leads the reconstructed standings at 10–3; the championship is not yet decided.",
     "seasonHigh": {
       "year": 2026,
       "week": 10,

@@ -1,0 +1,2466 @@
+{
+  "schema": "fellas-weekly-domain-evidence-v1",
+  "status": "REVIEW_REQUIRED",
+  "league": "1340027406009761792",
+  "year": 2026,
+  "week": 13,
+  "providerWeek": 14,
+  "source": "Flaim normalized matchup observations; direct Sleeper transaction receipts reconciled by ID",
+  "starterWeek": {
+    "week": 13,
+    "teams": [
+      {
+        "roster": 1,
+        "players": [
+          [
+            "11566",
+            "Jayden Daniels",
+            "QB",
+            0.4
+          ],
+          [
+            "8132",
+            "Tyler Allgeier",
+            "RB",
+            20.3
+          ],
+          [
+            "8138",
+            "James Cook III",
+            "RB",
+            13.3
+          ],
+          [
+            "6786",
+            "CeeDee Lamb",
+            "WR",
+            19.4
+          ],
+          [
+            "7564",
+            "Ja'Marr Chase",
+            "WR",
+            23.2
+          ],
+          [
+            "10859",
+            "Sam LaPorta",
+            "TE",
+            3.8
+          ],
+          [
+            "5850",
+            "Josh Jacobs",
+            "RB",
+            9.2
+          ],
+          [
+            "13281",
+            "Jordyn Tyson",
+            "WR",
+            4.8
+          ],
+          [
+            "HOU",
+            "Houston Texans",
+            "DEF",
+            7
+          ]
+        ]
+      },
+      {
+        "roster": 2,
+        "players": [
+          [
+            "8183",
+            "Brock Purdy",
+            "QB",
+            28.32
+          ],
+          [
+            "5967",
+            "Tony Pollard",
+            "RB",
+            11.2
+          ],
+          [
+            "9753",
+            "Zach Charbonnet",
+            "RB",
+            24.5
+          ],
+          [
+            "8167",
+            "Christian Watson",
+            "WR",
+            19.3
+          ],
+          [
+            "13285",
+            "Malachi Fields",
+            "WR",
+            3.4
+          ],
+          [
+            "4217",
+            "George Kittle",
+            "TE",
+            14.3
+          ],
+          [
+            "13337",
+            "Emmett Johnson",
+            "RB",
+            4.5
+          ],
+          [
+            "12506",
+            "Harold Fannin Jr.",
+            "TE",
+            8.6
+          ],
+          [
+            "TB",
+            "Tampa Bay Buccaneers",
+            "DEF",
+            12
+          ]
+        ]
+      },
+      {
+        "roster": 3,
+        "players": [
+          [
+            "3163",
+            "Jared Goff",
+            "QB",
+            15.32
+          ],
+          [
+            "12512",
+            "Quinshon Judkins",
+            "RB",
+            9.4
+          ],
+          [
+            "7611",
+            "Rhamondre Stevenson",
+            "RB",
+            14.6
+          ],
+          [
+            "11632",
+            "Malik Nabers",
+            "WR",
+            3.7
+          ],
+          [
+            "7526",
+            "Jaylen Waddle",
+            "WR",
+            8.1
+          ],
+          [
+            "7553",
+            "Kyle Pitts Sr.",
+            "TE",
+            5.9
+          ],
+          [
+            "8408",
+            "Jordan Mason",
+            "RB",
+            11.5
+          ],
+          [
+            "13298",
+            "KC Concepcion Jr.",
+            "WR",
+            16.9
+          ],
+          [
+            "PHI",
+            "Philadelphia Eagles",
+            "DEF",
+            10
+          ]
+        ]
+      },
+      {
+        "roster": 4,
+        "players": [
+          [
+            "6804",
+            "Jordan Love",
+            "QB",
+            23.76
+          ],
+          [
+            "8151",
+            "Kenneth Walker III",
+            "RB",
+            17.5
+          ],
+          [
+            "9221",
+            "Jahmyr Gibbs",
+            "RB",
+            22
+          ],
+          [
+            "7569",
+            "Nico Collins",
+            "WR",
+            3
+          ],
+          [
+            "12501",
+            "Matthew Golden",
+            "WR",
+            23.6
+          ],
+          [
+            "8210",
+            "Chig Okonkwo",
+            "TE",
+            2.2
+          ],
+          [
+            "13345",
+            "Jonah Coleman",
+            "RB",
+            15.8
+          ],
+          [
+            "10219",
+            "Chris Rodriguez Jr.",
+            "RB",
+            2.7
+          ],
+          [
+            "DET",
+            "Detroit Lions",
+            "DEF",
+            12
+          ]
+        ]
+      },
+      {
+        "roster": 5,
+        "players": [
+          [
+            "11557",
+            "Joe Milton",
+            "QB",
+            9.8
+          ],
+          [
+            "11586",
+            "Blake Corum",
+            "RB",
+            13
+          ],
+          [
+            "9509",
+            "Bijan Robinson",
+            "RB",
+            11.2
+          ],
+          [
+            "4983",
+            "DJ Moore",
+            "WR",
+            5.5
+          ],
+          [
+            "12514",
+            "Emeka Egbuka",
+            "WR",
+            7.2
+          ],
+          [
+            "13322",
+            "Sam Roush",
+            "TE",
+            0
+          ],
+          [
+            "12533",
+            "Jacory Croskey-Merritt",
+            "RB",
+            11.4
+          ],
+          [
+            "12519",
+            "Luther Burden III",
+            "WR",
+            6
+          ],
+          [
+            "GB",
+            "Green Bay Packers",
+            "DEF",
+            10
+          ]
+        ]
+      },
+      {
+        "roster": 6,
+        "players": [
+          [
+            "4984",
+            "Josh Allen",
+            "QB",
+            21.68
+          ],
+          [
+            "6790",
+            "D'Andre Swift",
+            "RB",
+            3.5
+          ],
+          [
+            "11584",
+            "Bucky Irving",
+            "RB",
+            19.3
+          ],
+          [
+            "9488",
+            "Jaxon Smith-Njigba",
+            "WR",
+            4.2
+          ],
+          [
+            "6794",
+            "Justin Jefferson",
+            "WR",
+            35.4
+          ],
+          [
+            "8131",
+            "Isaiah Likely",
+            "TE",
+            15.2
+          ],
+          [
+            "8112",
+            "Drake London",
+            "WR",
+            18.8
+          ],
+          [
+            "11646",
+            "Jalen Coker",
+            "WR",
+            1.5
+          ],
+          [
+            "MIN",
+            "Minnesota Vikings",
+            "DEF",
+            6
+          ]
+        ]
+      },
+      {
+        "roster": 7,
+        "players": [
+          [
+            "11560",
+            "Caleb Williams",
+            "QB",
+            21.16
+          ],
+          [
+            "7588",
+            "Javonte Williams",
+            "RB",
+            6.1
+          ],
+          [
+            "12507",
+            "Omarion Hampton",
+            "RB",
+            4.9
+          ],
+          [
+            "12526",
+            "Tetairoa McMillan",
+            "WR",
+            20.9
+          ],
+          [
+            "8144",
+            "Chris Olave",
+            "WR",
+            1.4
+          ],
+          [
+            "4993",
+            "Mike Gesicki",
+            "TE",
+            1.7
+          ],
+          [
+            "8148",
+            "Jameson Williams",
+            "WR",
+            2.9
+          ],
+          [
+            "2449",
+            "Stefon Diggs",
+            "WR",
+            4.5
+          ],
+          [
+            "CIN",
+            "Cincinnati Bengals",
+            "DEF",
+            3
+          ]
+        ]
+      },
+      {
+        "roster": 8,
+        "players": [
+          [
+            "7523",
+            "Trevor Lawrence",
+            "QB",
+            8.56
+          ],
+          [
+            "4034",
+            "Christian McCaffrey",
+            "RB",
+            22.3
+          ],
+          [
+            "8150",
+            "Kyren Williams",
+            "RB",
+            2
+          ],
+          [
+            "8137",
+            "George Pickens",
+            "WR",
+            3.8
+          ],
+          [
+            "7525",
+            "DeVonta Smith",
+            "WR",
+            14
+          ],
+          [
+            "5844",
+            "T.J. Hockenson",
+            "TE",
+            8.8
+          ],
+          [
+            "11620",
+            "Rome Odunze",
+            "WR",
+            29.4
+          ],
+          [
+            "13279",
+            "Carnell Tate",
+            "WR",
+            29.7
+          ],
+          [
+            "BUF",
+            "Buffalo Bills",
+            "DEF",
+            6
+          ]
+        ]
+      },
+      {
+        "roster": 9,
+        "players": [
+          [
+            "1166",
+            "Kirk Cousins",
+            "QB",
+            21.68
+          ],
+          [
+            "8228",
+            "Jaylen Warren",
+            "RB",
+            10.2
+          ],
+          [
+            "7543",
+            "Travis Etienne Jr.",
+            "RB",
+            12.9
+          ],
+          [
+            "11635",
+            "Ladd McConkey",
+            "WR",
+            14.2
+          ],
+          [
+            "12718",
+            "Konata Mumpfield",
+            "WR",
+            4.8
+          ],
+          [
+            "2505",
+            "Darren Waller",
+            "TE",
+            10.6
+          ],
+          [
+            "4866",
+            "Saquon Barkley",
+            "RB",
+            24.3
+          ],
+          [
+            "9500",
+            "Josh Downs",
+            "WR",
+            12.6
+          ],
+          [
+            "DEN",
+            "Denver Broncos",
+            "DEF",
+            11
+          ]
+        ]
+      },
+      {
+        "roster": 10,
+        "players": [
+          [
+            "4046",
+            "Patrick Mahomes",
+            "QB",
+            13.2
+          ],
+          [
+            "7594",
+            "Chuba Hubbard",
+            "RB",
+            11.2
+          ],
+          [
+            "4199",
+            "Aaron Jones Sr.",
+            "RB",
+            15.8
+          ],
+          [
+            "10229",
+            "Rashee Rice",
+            "WR",
+            7.2
+          ],
+          [
+            "7547",
+            "Amon-Ra St. Brown",
+            "WR",
+            9.1
+          ],
+          [
+            "8130",
+            "Trey McBride",
+            "TE",
+            11.9
+          ],
+          [
+            "2216",
+            "Mike Evans",
+            "WR",
+            7.4
+          ],
+          [
+            "1466",
+            "Travis Kelce",
+            "TE",
+            4.9
+          ],
+          [
+            "ARI",
+            "Arizona Cardinals",
+            "DEF",
+            5
+          ]
+        ]
+      }
+    ]
+  },
+  "transactionWindow": {
+    "week": 13,
+    "count": 20,
+    "ok": true
+  },
+  "completedTransactions": [
+    {
+      "id": "1435084501326786560",
+      "type": "add",
+      "date": "2026-12-05",
+      "timestamp": 1796513316998,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "13346"
+      ],
+      "drops": [
+        "11603"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1435084163668529152",
+      "type": "add",
+      "date": "2026-12-05",
+      "timestamp": 1796513236495,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "11435"
+      ],
+      "drops": [
+        "13286"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434663425664909312",
+      "type": "add",
+      "date": "2026-12-04",
+      "timestamp": 1796412924737,
+      "week": 13,
+      "teamIds": [
+        "10"
+      ],
+      "adds": [
+        "6130"
+      ],
+      "drops": [
+        "11610"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434372279290068992",
+      "type": "add",
+      "date": "2026-12-04",
+      "timestamp": 1796343510033,
+      "week": 13,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "11603"
+      ],
+      "drops": [
+        "3214"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434363076878024704",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796341316006,
+      "week": 13,
+      "teamIds": [
+        "3"
+      ],
+      "adds": [
+        "7553"
+      ],
+      "drops": [
+        "5022"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434287769261211648",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796323361272,
+      "week": 13,
+      "teamIds": [
+        "1"
+      ],
+      "adds": [
+        "8205"
+      ],
+      "drops": [
+        "6806"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434255697096232960",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796315714671,
+      "week": 13,
+      "teamIds": [
+        "10"
+      ],
+      "adds": [
+        "ARI"
+      ],
+      "drops": [
+        "CLE"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434066266196283392",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796270550825,
+      "week": 13,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [
+        "9506"
+      ],
+      "drops": [
+        "7021"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1434064076962557952",
+      "type": "add",
+      "date": "2026-12-03",
+      "timestamp": 1796270028871,
+      "week": 13,
+      "teamIds": [
+        "4"
+      ],
+      "adds": [
+        "DET"
+      ],
+      "drops": [
+        "11625"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433961941549735936",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796245677891,
+      "week": 13,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [
+        "7021"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1433961756614492160",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796245633799,
+      "week": 13,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [],
+      "drops": [
+        "10222"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433941648282222592",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796240839599,
+      "week": 13,
+      "teamIds": [
+        "1"
+      ],
+      "adds": [
+        "6806"
+      ],
+      "drops": [
+        "13301"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433917710856630272",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235132473,
+      "week": 13,
+      "teamIds": [
+        "9"
+      ],
+      "adds": [
+        "11577"
+      ],
+      "drops": [
+        "10213"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433917674194219008",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235123731,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "9756"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1433917286711836672",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235031348,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "13322"
+      ],
+      "drops": [
+        "13346"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433917273910816768",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796235028296,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [],
+      "drops": [
+        "9482"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433916078941028352",
+      "type": "add",
+      "date": "2026-12-02",
+      "timestamp": 1796234743393,
+      "week": 13,
+      "teamIds": [
+        "3"
+      ],
+      "adds": [
+        "PHI"
+      ],
+      "drops": [
+        "NYG"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433898178335211520",
+      "type": "waiver",
+      "date": "2026-12-02",
+      "timestamp": 1796234686378,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "GB"
+      ],
+      "drops": [
+        "WAS"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433893910731575296",
+      "type": "waiver",
+      "date": "2026-12-02",
+      "timestamp": 1796234686378,
+      "week": 13,
+      "teamIds": [
+        "5"
+      ],
+      "adds": [
+        "11557"
+      ],
+      "drops": [
+        "12545"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1433827847218147328",
+      "type": "waiver",
+      "date": "2026-12-02",
+      "timestamp": 1796234686378,
+      "week": 13,
+      "teamIds": [
+        "2"
+      ],
+      "adds": [
+        "13294"
+      ],
+      "drops": [
+        "10218"
+      ],
+      "sides": null
+    }
+  ],
+  "waiverReceipts": [
+    {
+      "id": "1433898178335211520",
+      "week": 13,
+      "bid": 1,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "5"
+      ],
+      "playerIds": [
+        "GB"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1433893910731575296",
+      "week": 13,
+      "bid": 0,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "5"
+      ],
+      "playerIds": [
+        "11557"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1433827847218147328",
+      "week": 13,
+      "bid": 0,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "2"
+      ],
+      "playerIds": [
+        "13294"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    }
+  ],
+  "acquisitionWeek": {
+    "week": 13,
+    "tx": [
+      {
+        "id": "1435084501326786560",
+        "date": "2026-12-05",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "13346",
+            "name": "Denzel Boston",
+            "position": "WR"
+          }
+        ]
+      },
+      {
+        "id": "1435084163668529152",
+        "date": "2026-12-05",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "11435",
+            "name": "Emanuel Wilson",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1434663425664909312",
+        "date": "2026-12-04",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "10"
+        ],
+        "players": [
+          {
+            "id": "6130",
+            "name": "Devin Singletary",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1434372279290068992",
+        "date": "2026-12-04",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "11603",
+            "name": "AJ Barner",
+            "position": "TE"
+          }
+        ]
+      },
+      {
+        "id": "1434363076878024704",
+        "date": "2026-12-03",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "3"
+        ],
+        "players": [
+          {
+            "id": "7553",
+            "name": "Kyle Pitts Sr.",
+            "position": "TE"
+          }
+        ]
+      },
+      {
+        "id": "1434287769261211648",
+        "date": "2026-12-03",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "1"
+        ],
+        "players": [
+          {
+            "id": "8205",
+            "name": "Isiah Pacheco",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1434255697096232960",
+        "date": "2026-12-03",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "10"
+        ],
+        "players": [
+          {
+            "id": "ARI",
+            "name": "Arizona Cardinals",
+            "position": "DEF"
+          }
+        ]
+      },
+      {
+        "id": "1434066266196283392",
+        "date": "2026-12-03",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "9506",
+            "name": "Sean Tucker",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1434064076962557952",
+        "date": "2026-12-03",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "4"
+        ],
+        "players": [
+          {
+            "id": "DET",
+            "name": "Detroit Lions",
+            "position": "DEF"
+          }
+        ]
+      },
+      {
+        "id": "1433961941549735936",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "7021",
+            "name": "Rico Dowdle",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1433941648282222592",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "1"
+        ],
+        "players": [
+          {
+            "id": "6806",
+            "name": "J.K. Dobbins",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1433917710856630272",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "11577",
+            "name": "Will Shipley",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1433917674194219008",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "9756",
+            "name": "Jordan Addison",
+            "position": "WR"
+          }
+        ]
+      },
+      {
+        "id": "1433917286711836672",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "13322",
+            "name": "Sam Roush",
+            "position": "TE"
+          }
+        ]
+      },
+      {
+        "id": "1433916078941028352",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "add",
+        "teamIds": [
+          "3"
+        ],
+        "players": [
+          {
+            "id": "PHI",
+            "name": "Philadelphia Eagles",
+            "position": "DEF"
+          }
+        ]
+      },
+      {
+        "id": "1433898178335211520",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "waiver",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "GB",
+            "name": "Green Bay Packers",
+            "position": "DEF"
+          }
+        ]
+      },
+      {
+        "id": "1433893910731575296",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "waiver",
+        "teamIds": [
+          "5"
+        ],
+        "players": [
+          {
+            "id": "11557",
+            "name": "Joe Milton",
+            "position": "QB"
+          }
+        ]
+      },
+      {
+        "id": "1433827847218147328",
+        "date": "2026-12-02",
+        "week": 13,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "13294",
+            "name": "Makai Lemon",
+            "position": "WR"
+          }
+        ]
+      }
+    ]
+  },
+  "rawTransactions": [
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796513316998,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443958533935853568",
+      "transaction_id": "1435084501326786560",
+      "adds": {
+        "13346": 7
+      },
+      "drops": {
+        "11603": 7
+      },
+      "consenter_ids": [
+        7
+      ],
+      "roster_ids": [
+        7
+      ],
+      "status_updated": 1796513316998,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796513236495,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443958533935853568",
+      "transaction_id": "1435084163668529152",
+      "adds": {
+        "11435": 7
+      },
+      "drops": {
+        "13286": 7
+      },
+      "consenter_ids": [
+        7
+      ],
+      "roster_ids": [
+        7
+      ],
+      "status_updated": 1796513236495,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796412924737,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "440742568079126528",
+      "transaction_id": "1434663425664909312",
+      "adds": {
+        "6130": 10
+      },
+      "drops": {
+        "11610": 10
+      },
+      "consenter_ids": [
+        10
+      ],
+      "roster_ids": [
+        10
+      ],
+      "status_updated": 1796412924737,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796343510033,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443958533935853568",
+      "transaction_id": "1434372279290068992",
+      "adds": {
+        "11603": 7
+      },
+      "drops": {
+        "3214": 7
+      },
+      "consenter_ids": [
+        7
+      ],
+      "roster_ids": [
+        7
+      ],
+      "status_updated": 1796343510033,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796341316006,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "438498715502637056",
+      "transaction_id": "1434363076878024704",
+      "adds": {
+        "7553": 3
+      },
+      "drops": {
+        "5022": 3
+      },
+      "consenter_ids": [
+        3
+      ],
+      "roster_ids": [
+        3
+      ],
+      "status_updated": 1796341316006,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796323361272,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443953366511382528",
+      "transaction_id": "1434287769261211648",
+      "adds": {
+        "8205": 1
+      },
+      "drops": {
+        "6806": 1
+      },
+      "consenter_ids": [
+        1
+      ],
+      "roster_ids": [
+        1
+      ],
+      "status_updated": 1796323361272,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796315714671,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "440742568079126528",
+      "transaction_id": "1434255697096232960",
+      "adds": {
+        "ARI": 10
+      },
+      "drops": {
+        "CLE": 10
+      },
+      "consenter_ids": [
+        10
+      ],
+      "roster_ids": [
+        10
+      ],
+      "status_updated": 1796315714671,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796270550825,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "458708924770545664",
+      "transaction_id": "1434066266196283392",
+      "adds": {
+        "9506": 6
+      },
+      "drops": {
+        "7021": 6
+      },
+      "consenter_ids": [
+        6
+      ],
+      "roster_ids": [
+        6
+      ],
+      "status_updated": 1796270550825,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796270028871,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "424680739947163648",
+      "transaction_id": "1434064076962557952",
+      "adds": {
+        "DET": 4
+      },
+      "drops": {
+        "11625": 4
+      },
+      "consenter_ids": [
+        4
+      ],
+      "roster_ids": [
+        4
+      ],
+      "status_updated": 1796270028871,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796245677891,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "458708924770545664",
+      "transaction_id": "1433961941549735936",
+      "adds": {
+        "7021": 6
+      },
+      "drops": null,
+      "consenter_ids": [
+        6
+      ],
+      "roster_ids": [
+        6
+      ],
+      "status_updated": 1796245677891,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796245633799,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "458708924770545664",
+      "transaction_id": "1433961756614492160",
+      "adds": null,
+      "drops": {
+        "10222": 6
+      },
+      "consenter_ids": [
+        6
+      ],
+      "roster_ids": [
+        6
+      ],
+      "status_updated": 1796245633799,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796240839599,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "443953366511382528",
+      "transaction_id": "1433941648282222592",
+      "adds": {
+        "6806": 1
+      },
+      "drops": {
+        "13301": 1
+      },
+      "consenter_ids": [
+        1
+      ],
+      "roster_ids": [
+        1
+      ],
+      "status_updated": 1796240839599,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796235132473,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "469916472634765312",
+      "transaction_id": "1433917710856630272",
+      "adds": {
+        "11577": 9
+      },
+      "drops": {
+        "10213": 9
+      },
+      "consenter_ids": [
+        9
+      ],
+      "roster_ids": [
+        9
+      ],
+      "status_updated": 1796235132473,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796235123731,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "994237580004712448",
+      "transaction_id": "1433917674194219008",
+      "adds": {
+        "9756": 5
+      },
+      "drops": null,
+      "consenter_ids": [
+        5
+      ],
+      "roster_ids": [
+        5
+      ],
+      "status_updated": 1796235123731,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796235031348,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "994237580004712448",
+      "transaction_id": "1433917286711836672",
+      "adds": {
+        "13322": 5
+      },
+      "drops": {
+        "13346": 5
+      },
+      "consenter_ids": [
+        5
+      ],
+      "roster_ids": [
+        5
+      ],
+      "status_updated": 1796235031348,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796235028296,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "994237580004712448",
+      "transaction_id": "1433917273910816768",
+      "adds": null,
+      "drops": {
+        "9482": 5
+      },
+      "consenter_ids": [
+        5
+      ],
+      "roster_ids": [
+        5
+      ],
+      "status_updated": 1796235028296,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "free_agent",
+      "metadata": null,
+      "created": 1796234743393,
+      "settings": null,
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "438498715502637056",
+      "transaction_id": "1433916078941028352",
+      "adds": {
+        "PHI": 3
+      },
+      "drops": {
+        "NYG": 3
+      },
+      "consenter_ids": [
+        3
+      ],
+      "roster_ids": [
+        3
+      ],
+      "status_updated": 1796234743393,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "waiver",
+      "metadata": {
+        "notes": "Your waiver claim was processed successfully!"
+      },
+      "created": 1796230475557,
+      "settings": {
+        "seq": 4,
+        "waiver_bid": 1
+      },
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "994237580004712448",
+      "transaction_id": "1433898178335211520",
+      "adds": {
+        "GB": 5
+      },
+      "drops": {
+        "WAS": 5
+      },
+      "consenter_ids": [
+        5
+      ],
+      "roster_ids": [
+        5
+      ],
+      "status_updated": 1796234686378,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "waiver",
+      "metadata": {
+        "notes": "Your waiver claim was processed successfully!"
+      },
+      "created": 1796229458080,
+      "settings": {
+        "seq": 6,
+        "waiver_bid": 0
+      },
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "994237580004712448",
+      "transaction_id": "1433893910731575296",
+      "adds": {
+        "11557": 5
+      },
+      "drops": {
+        "12545": 5
+      },
+      "consenter_ids": [
+        5
+      ],
+      "roster_ids": [
+        5
+      ],
+      "status_updated": 1796234686378,
+      "waiver_budget": []
+    },
+    {
+      "status": "complete",
+      "type": "waiver",
+      "metadata": {
+        "notes": "Your waiver claim was processed successfully!"
+      },
+      "created": 1796213707312,
+      "settings": {
+        "seq": 5,
+        "waiver_bid": 0
+      },
+      "leg": 13,
+      "draft_picks": [],
+      "creator": "754546552110092288",
+      "transaction_id": "1433827847218147328",
+      "adds": {
+        "13294": 2
+      },
+      "drops": {
+        "10218": 2
+      },
+      "consenter_ids": [
+        2
+      ],
+      "roster_ids": [
+        2
+      ],
+      "status_updated": 1796234686378,
+      "waiver_budget": []
+    }
+  ],
+  "rawMatchups": [
+    {
+      "roster_id": 1,
+      "points": 101.4,
+      "starters": [
+        "11566",
+        "8132",
+        "8138",
+        "6786",
+        "7564",
+        "10859",
+        "5850",
+        "13281",
+        "HOU"
+      ],
+      "starters_points": [
+        0.4,
+        20.3,
+        13.3,
+        19.4,
+        23.2,
+        3.8,
+        9.2,
+        4.8,
+        7
+      ]
+    },
+    {
+      "roster_id": 4,
+      "points": 122.56,
+      "starters": [
+        "6804",
+        "8151",
+        "9221",
+        "7569",
+        "12501",
+        "8210",
+        "13345",
+        "10219",
+        "DET"
+      ],
+      "starters_points": [
+        23.76,
+        17.5,
+        22,
+        3,
+        23.6,
+        2.2,
+        15.8,
+        2.7,
+        12
+      ]
+    },
+    {
+      "roster_id": 2,
+      "points": 126.12,
+      "starters": [
+        "8183",
+        "5967",
+        "9753",
+        "8167",
+        "13285",
+        "4217",
+        "13337",
+        "12506",
+        "TB"
+      ],
+      "starters_points": [
+        28.32,
+        11.2,
+        24.5,
+        19.3,
+        3.4,
+        14.3,
+        4.5,
+        8.6,
+        12
+      ]
+    },
+    {
+      "roster_id": 7,
+      "points": 66.56,
+      "starters": [
+        "11560",
+        "7588",
+        "12507",
+        "12526",
+        "8144",
+        "4993",
+        "8148",
+        "2449",
+        "CIN"
+      ],
+      "starters_points": [
+        21.16,
+        6.1,
+        4.9,
+        20.9,
+        1.4,
+        1.7,
+        2.9,
+        4.5,
+        3
+      ]
+    },
+    {
+      "roster_id": 3,
+      "points": 95.42,
+      "starters": [
+        "3163",
+        "12512",
+        "7611",
+        "11632",
+        "7526",
+        "7553",
+        "8408",
+        "13298",
+        "PHI"
+      ],
+      "starters_points": [
+        15.32,
+        9.4,
+        14.6,
+        3.7,
+        8.1,
+        5.9,
+        11.5,
+        16.9,
+        10
+      ]
+    },
+    {
+      "roster_id": 8,
+      "points": 124.56,
+      "starters": [
+        "7523",
+        "4034",
+        "8150",
+        "8137",
+        "7525",
+        "5844",
+        "11620",
+        "13279",
+        "BUF"
+      ],
+      "starters_points": [
+        8.56,
+        22.3,
+        2,
+        3.8,
+        14,
+        8.8,
+        29.4,
+        29.7,
+        6
+      ]
+    },
+    {
+      "roster_id": 5,
+      "points": 74.1,
+      "starters": [
+        "11557",
+        "11586",
+        "9509",
+        "4983",
+        "12514",
+        "13322",
+        "12533",
+        "12519",
+        "GB"
+      ],
+      "starters_points": [
+        9.8,
+        13,
+        11.2,
+        5.5,
+        7.2,
+        0,
+        11.4,
+        6,
+        10
+      ]
+    },
+    {
+      "roster_id": 6,
+      "points": 125.58,
+      "starters": [
+        "4984",
+        "6790",
+        "11584",
+        "9488",
+        "6794",
+        "8131",
+        "8112",
+        "11646",
+        "MIN"
+      ],
+      "starters_points": [
+        21.68,
+        3.5,
+        19.3,
+        4.2,
+        35.4,
+        15.2,
+        18.8,
+        1.5,
+        6
+      ]
+    },
+    {
+      "roster_id": 9,
+      "points": 122.28,
+      "starters": [
+        "1166",
+        "8228",
+        "7543",
+        "11635",
+        "12718",
+        "2505",
+        "4866",
+        "9500",
+        "DEN"
+      ],
+      "starters_points": [
+        21.68,
+        10.2,
+        12.9,
+        14.2,
+        4.8,
+        10.6,
+        24.3,
+        12.6,
+        11
+      ]
+    },
+    {
+      "roster_id": 10,
+      "points": 85.7,
+      "starters": [
+        "4046",
+        "7594",
+        "4199",
+        "10229",
+        "7547",
+        "8130",
+        "2216",
+        "1466",
+        "ARI"
+      ],
+      "starters_points": [
+        13.2,
+        11.2,
+        15.8,
+        7.2,
+        9.1,
+        11.9,
+        7.4,
+        4.9,
+        5
+      ]
+    }
+  ],
+  "playerMetadata": {
+    "1166": {
+      "full_name": "Kirk Cousins",
+      "position": "QB"
+    },
+    "1466": {
+      "full_name": "Travis Kelce",
+      "position": "TE"
+    },
+    "2216": {
+      "full_name": "Mike Evans",
+      "position": "WR"
+    },
+    "2449": {
+      "full_name": "Stefon Diggs",
+      "position": "WR"
+    },
+    "2505": {
+      "full_name": "Darren Waller",
+      "position": "TE"
+    },
+    "3163": {
+      "full_name": "Jared Goff",
+      "position": "QB"
+    },
+    "4034": {
+      "full_name": "Christian McCaffrey",
+      "position": "RB"
+    },
+    "4046": {
+      "full_name": "Patrick Mahomes",
+      "position": "QB"
+    },
+    "4199": {
+      "full_name": "Aaron Jones Sr.",
+      "position": "RB"
+    },
+    "4217": {
+      "full_name": "George Kittle",
+      "position": "TE"
+    },
+    "4866": {
+      "full_name": "Saquon Barkley",
+      "position": "RB"
+    },
+    "4983": {
+      "full_name": "DJ Moore",
+      "position": "WR"
+    },
+    "4984": {
+      "full_name": "Josh Allen",
+      "position": "QB"
+    },
+    "4993": {
+      "full_name": "Mike Gesicki",
+      "position": "TE"
+    },
+    "5844": {
+      "full_name": "T.J. Hockenson",
+      "position": "TE"
+    },
+    "5850": {
+      "full_name": "Josh Jacobs",
+      "position": "RB"
+    },
+    "5967": {
+      "full_name": "Tony Pollard",
+      "position": "RB"
+    },
+    "6130": {
+      "full_name": "Devin Singletary",
+      "position": "RB"
+    },
+    "6786": {
+      "full_name": "CeeDee Lamb",
+      "position": "WR"
+    },
+    "6790": {
+      "full_name": "D'Andre Swift",
+      "position": "RB"
+    },
+    "6794": {
+      "full_name": "Justin Jefferson",
+      "position": "WR"
+    },
+    "6804": {
+      "full_name": "Jordan Love",
+      "position": "QB"
+    },
+    "6806": {
+      "full_name": "J.K. Dobbins",
+      "position": "RB"
+    },
+    "7021": {
+      "full_name": "Rico Dowdle",
+      "position": "RB"
+    },
+    "7523": {
+      "full_name": "Trevor Lawrence",
+      "position": "QB"
+    },
+    "7525": {
+      "full_name": "DeVonta Smith",
+      "position": "WR"
+    },
+    "7526": {
+      "full_name": "Jaylen Waddle",
+      "position": "WR"
+    },
+    "7543": {
+      "full_name": "Travis Etienne Jr.",
+      "position": "RB"
+    },
+    "7547": {
+      "full_name": "Amon-Ra St. Brown",
+      "position": "WR"
+    },
+    "7553": {
+      "full_name": "Kyle Pitts Sr.",
+      "position": "TE"
+    },
+    "7564": {
+      "full_name": "Ja'Marr Chase",
+      "position": "WR"
+    },
+    "7569": {
+      "full_name": "Nico Collins",
+      "position": "WR"
+    },
+    "7588": {
+      "full_name": "Javonte Williams",
+      "position": "RB"
+    },
+    "7594": {
+      "full_name": "Chuba Hubbard",
+      "position": "RB"
+    },
+    "7611": {
+      "full_name": "Rhamondre Stevenson",
+      "position": "RB"
+    },
+    "8112": {
+      "full_name": "Drake London",
+      "position": "WR"
+    },
+    "8130": {
+      "full_name": "Trey McBride",
+      "position": "TE"
+    },
+    "8131": {
+      "full_name": "Isaiah Likely",
+      "position": "TE"
+    },
+    "8132": {
+      "full_name": "Tyler Allgeier",
+      "position": "RB"
+    },
+    "8137": {
+      "full_name": "George Pickens",
+      "position": "WR"
+    },
+    "8138": {
+      "full_name": "James Cook III",
+      "position": "RB"
+    },
+    "8144": {
+      "full_name": "Chris Olave",
+      "position": "WR"
+    },
+    "8148": {
+      "full_name": "Jameson Williams",
+      "position": "WR"
+    },
+    "8150": {
+      "full_name": "Kyren Williams",
+      "position": "RB"
+    },
+    "8151": {
+      "full_name": "Kenneth Walker III",
+      "position": "RB"
+    },
+    "8167": {
+      "full_name": "Christian Watson",
+      "position": "WR"
+    },
+    "8183": {
+      "full_name": "Brock Purdy",
+      "position": "QB"
+    },
+    "8205": {
+      "full_name": "Isiah Pacheco",
+      "position": "RB"
+    },
+    "8210": {
+      "full_name": "Chig Okonkwo",
+      "position": "TE"
+    },
+    "8228": {
+      "full_name": "Jaylen Warren",
+      "position": "RB"
+    },
+    "8408": {
+      "full_name": "Jordan Mason",
+      "position": "RB"
+    },
+    "9221": {
+      "full_name": "Jahmyr Gibbs",
+      "position": "RB"
+    },
+    "9488": {
+      "full_name": "Jaxon Smith-Njigba",
+      "position": "WR"
+    },
+    "9500": {
+      "full_name": "Josh Downs",
+      "position": "WR"
+    },
+    "9506": {
+      "full_name": "Sean Tucker",
+      "position": "RB"
+    },
+    "9509": {
+      "full_name": "Bijan Robinson",
+      "position": "RB"
+    },
+    "9753": {
+      "full_name": "Zach Charbonnet",
+      "position": "RB"
+    },
+    "9756": {
+      "full_name": "Jordan Addison",
+      "position": "WR"
+    },
+    "10219": {
+      "full_name": "Chris Rodriguez Jr.",
+      "position": "RB"
+    },
+    "10229": {
+      "full_name": "Rashee Rice",
+      "position": "WR"
+    },
+    "10859": {
+      "full_name": "Sam LaPorta",
+      "position": "TE"
+    },
+    "11435": {
+      "full_name": "Emanuel Wilson",
+      "position": "RB"
+    },
+    "11557": {
+      "full_name": "Joe Milton",
+      "position": "QB"
+    },
+    "11560": {
+      "full_name": "Caleb Williams",
+      "position": "QB"
+    },
+    "11566": {
+      "full_name": "Jayden Daniels",
+      "position": "QB"
+    },
+    "11577": {
+      "full_name": "Will Shipley",
+      "position": "RB"
+    },
+    "11584": {
+      "full_name": "Bucky Irving",
+      "position": "RB"
+    },
+    "11586": {
+      "full_name": "Blake Corum",
+      "position": "RB"
+    },
+    "11603": {
+      "full_name": "AJ Barner",
+      "position": "TE"
+    },
+    "11620": {
+      "full_name": "Rome Odunze",
+      "position": "WR"
+    },
+    "11632": {
+      "full_name": "Malik Nabers",
+      "position": "WR"
+    },
+    "11635": {
+      "full_name": "Ladd McConkey",
+      "position": "WR"
+    },
+    "11646": {
+      "full_name": "Jalen Coker",
+      "position": "WR"
+    },
+    "12501": {
+      "full_name": "Matthew Golden",
+      "position": "WR"
+    },
+    "12506": {
+      "full_name": "Harold Fannin Jr.",
+      "position": "TE"
+    },
+    "12507": {
+      "full_name": "Omarion Hampton",
+      "position": "RB"
+    },
+    "12512": {
+      "full_name": "Quinshon Judkins",
+      "position": "RB"
+    },
+    "12514": {
+      "full_name": "Emeka Egbuka",
+      "position": "WR"
+    },
+    "12519": {
+      "full_name": "Luther Burden III",
+      "position": "WR"
+    },
+    "12526": {
+      "full_name": "Tetairoa McMillan",
+      "position": "WR"
+    },
+    "12533": {
+      "full_name": "Jacory Croskey-Merritt",
+      "position": "RB"
+    },
+    "12718": {
+      "full_name": "Konata Mumpfield",
+      "position": "WR"
+    },
+    "13279": {
+      "full_name": "Carnell Tate",
+      "position": "WR"
+    },
+    "13281": {
+      "full_name": "Jordyn Tyson",
+      "position": "WR"
+    },
+    "13285": {
+      "full_name": "Malachi Fields",
+      "position": "WR"
+    },
+    "13294": {
+      "full_name": "Makai Lemon",
+      "position": "WR"
+    },
+    "13298": {
+      "full_name": "KC Concepcion Jr.",
+      "position": "WR"
+    },
+    "13322": {
+      "full_name": "Sam Roush",
+      "position": "TE"
+    },
+    "13337": {
+      "full_name": "Emmett Johnson",
+      "position": "RB"
+    },
+    "13345": {
+      "full_name": "Jonah Coleman",
+      "position": "RB"
+    },
+    "13346": {
+      "full_name": "Denzel Boston",
+      "position": "WR"
+    },
+    "HOU": {
+      "full_name": "Houston Texans",
+      "position": "DEF"
+    },
+    "TB": {
+      "full_name": "Tampa Bay Buccaneers",
+      "position": "DEF"
+    },
+    "PHI": {
+      "full_name": "Philadelphia Eagles",
+      "position": "DEF"
+    },
+    "DET": {
+      "full_name": "Detroit Lions",
+      "position": "DEF"
+    },
+    "GB": {
+      "full_name": "Green Bay Packers",
+      "position": "DEF"
+    },
+    "MIN": {
+      "full_name": "Minnesota Vikings",
+      "position": "DEF"
+    },
+    "CIN": {
+      "full_name": "Cincinnati Bengals",
+      "position": "DEF"
+    },
+    "BUF": {
+      "full_name": "Buffalo Bills",
+      "position": "DEF"
+    },
+    "DEN": {
+      "full_name": "Denver Broncos",
+      "position": "DEF"
+    },
+    "ARI": {
+      "full_name": "Arizona Cardinals",
+      "position": "DEF"
+    }
+  }
+}

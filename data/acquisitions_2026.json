@@ -3228,6 +3228,299 @@
           ]
         }
       ]
+    },
+    {
+      "week": 13,
+      "tx": [
+        {
+          "id": "1435084501326786560",
+          "date": "2026-12-05",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "7"
+          ],
+          "players": [
+            {
+              "id": "13346",
+              "name": "Denzel Boston",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "id": "1435084163668529152",
+          "date": "2026-12-05",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "7"
+          ],
+          "players": [
+            {
+              "id": "11435",
+              "name": "Emanuel Wilson",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1434663425664909312",
+          "date": "2026-12-04",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "10"
+          ],
+          "players": [
+            {
+              "id": "6130",
+              "name": "Devin Singletary",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1434372279290068992",
+          "date": "2026-12-04",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "7"
+          ],
+          "players": [
+            {
+              "id": "11603",
+              "name": "AJ Barner",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1434363076878024704",
+          "date": "2026-12-03",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "3"
+          ],
+          "players": [
+            {
+              "id": "7553",
+              "name": "Kyle Pitts Sr.",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1434287769261211648",
+          "date": "2026-12-03",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "1"
+          ],
+          "players": [
+            {
+              "id": "8205",
+              "name": "Isiah Pacheco",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1434255697096232960",
+          "date": "2026-12-03",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "10"
+          ],
+          "players": [
+            {
+              "id": "ARI",
+              "name": "Arizona Cardinals",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1434066266196283392",
+          "date": "2026-12-03",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "6"
+          ],
+          "players": [
+            {
+              "id": "9506",
+              "name": "Sean Tucker",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1434064076962557952",
+          "date": "2026-12-03",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "4"
+          ],
+          "players": [
+            {
+              "id": "DET",
+              "name": "Detroit Lions",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1433961941549735936",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "6"
+          ],
+          "players": [
+            {
+              "id": "7021",
+              "name": "Rico Dowdle",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1433941648282222592",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "1"
+          ],
+          "players": [
+            {
+              "id": "6806",
+              "name": "J.K. Dobbins",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1433917710856630272",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "9"
+          ],
+          "players": [
+            {
+              "id": "11577",
+              "name": "Will Shipley",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1433917674194219008",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "9756",
+              "name": "Jordan Addison",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "id": "1433917286711836672",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "13322",
+              "name": "Sam Roush",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1433916078941028352",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "add",
+          "teamIds": [
+            "3"
+          ],
+          "players": [
+            {
+              "id": "PHI",
+              "name": "Philadelphia Eagles",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1433898178335211520",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "waiver",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "GB",
+              "name": "Green Bay Packers",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1433893910731575296",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "waiver",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "11557",
+              "name": "Joe Milton",
+              "position": "QB"
+            }
+          ]
+        },
+        {
+          "id": "1433827847218147328",
+          "date": "2026-12-02",
+          "week": 13,
+          "type": "waiver",
+          "teamIds": [
+            "2"
+          ],
+          "players": [
+            {
+              "id": "13294",
+              "name": "Makai Lemon",
+              "position": "WR"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

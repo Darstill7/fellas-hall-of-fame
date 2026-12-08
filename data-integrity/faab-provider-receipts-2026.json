@@ -63,10 +63,15 @@
       "week": 12,
       "count": 10,
       "ok": true
+    },
+    {
+      "week": 13,
+      "count": 20,
+      "ok": true
     }
   ],
-  "archiveRecords": 198,
-  "archiveWaivers": 95,
+  "archiveRecords": 216,
+  "archiveWaivers": 98,
   "policy": "Only status=complete bids are actual winning expenditures. status=failed bids are attempted claims; do not count them as spend. Never infer a failed reason or manager skill. Archive reconciliation requires transaction ID, roster IDs and player IDs. Do not substitute editorial numbers.",
   "issues": [],
   "receipts": [
@@ -3367,13 +3372,64 @@
       "archiveType": null,
       "rosterMatch": false,
       "playerMatch": false
+    },
+    {
+      "id": "1433898178335211520",
+      "week": 13,
+      "bid": 1,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "5"
+      ],
+      "playerIds": [
+        "GB"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1433893910731575296",
+      "week": 13,
+      "bid": 0,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "5"
+      ],
+      "playerIds": [
+        "11557"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1433827847218147328",
+      "week": 13,
+      "bid": 0,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "2"
+      ],
+      "playerIds": [
+        "13294"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
     }
   ],
   "outcomeSummary": {
-    "completedClaims": 95,
+    "completedClaims": 98,
     "failedClaims": 99,
-    "completedSpend": 413,
+    "completedSpend": 414,
     "failedAttemptedBidTotal": 245,
-    "completedWithArchiveMatch": 95
+    "completedWithArchiveMatch": 98
   }
 }

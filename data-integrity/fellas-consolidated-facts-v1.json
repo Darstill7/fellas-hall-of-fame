@@ -11830,6 +11830,76 @@
       "era": "Sleeper",
       "source": "sleeper_api_staged_week_12",
       "id": "2026:12:Kuhl:Mitch"
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Stilly",
+      "away": "Stew",
+      "homeScore": 101.4,
+      "awayScore": 122.56,
+      "winner": "AWAY",
+      "margin": 21.16,
+      "id": "2026:13:Stew:Stilly"
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "JMid",
+      "away": "Tony",
+      "homeScore": 126.12,
+      "awayScore": 66.56,
+      "winner": "HOME",
+      "margin": 59.56,
+      "id": "2026:13:JMid:Tony"
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Thommy",
+      "away": "Stover",
+      "homeScore": 95.42,
+      "awayScore": 124.56,
+      "winner": "AWAY",
+      "margin": 29.14,
+      "id": "2026:13:Stover:Thommy"
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Scott",
+      "away": "Mitch",
+      "homeScore": 74.1,
+      "awayScore": 125.58,
+      "winner": "AWAY",
+      "margin": 51.48,
+      "id": "2026:13:Mitch:Scott"
+    },
+    {
+      "year": 2026,
+      "week": 13,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_13",
+      "home": "Kuhl",
+      "away": "Birch",
+      "homeScore": 122.28,
+      "awayScore": 85.7,
+      "winner": "HOME",
+      "margin": 36.58,
+      "id": "2026:13:Birch:Kuhl"
     }
   ],
   "trades": [
@@ -16217,7 +16287,7 @@
     }
   ],
   "summary": {
-    "matchups": 824,
+    "matchups": 829,
     "trades": 58,
     "counts": {
       "2016": {
@@ -16261,7 +16331,7 @@
         "postseason": 11
       },
       "2026": {
-        "regular": 60,
+        "regular": 65,
         "postseason": 0
       }
     }
@@ -16272,7 +16342,7 @@
     "2026 coverage limited to approved existing inputs."
   ],
   "sources": {
-    "data/unified_record_book_2016_2026.json": "39486004ce6b943da1205b1dc77d481b6c85f2ba",
+    "data/unified_record_book_2016_2026.json": "1ccbaf94c629b2b39a4ac3b9932d7413f5a362a3",
     "data/trade_receipts_locked_2020_2026_v1.json": "8dde32f00327e5fa2930d0da4a4b33b57020fd6d",
     "data/verified_sleeper_playoff_brackets_2020_2025.json": "90c96eb8c43c1f970ed929554ca23c711dabca2d",
     "data/postseason_winners_bracket_record_receipts_2016_2025_v1.json": "c4d67671e87cdbad6b277ec42bf38d466a2b28c6",
