@@ -27,6 +27,8 @@ write('attribution.json',b);
 assert.deepEqual(a,b,'Transaction observations changed');
 console.log('TRANSACTION CALENDAR '+JSON.stringify(windows));
 console.log('TRANSACTION EXCEPTIONS '+JSON.stringify(b.exceptions));
+const exceptionIds=new Set(b.exceptions.map(x=>x.id));
+console.log('EXCEPTION RECEIPTS '+JSON.stringify(second.flatMap(o=>o.transactions.filter(t=>exceptionIds.has(t.transaction_id)).map(t=>({providerWeek:o.providerWeek,id:t.transaction_id,type:t.type,status:t.status,created:t.created,statusUpdated:t.status_updated,rosterIds:t.roster_ids,adds:t.adds,drops:t.drops,settings:t.settings})))));
 console.log('TRANSACTION PENDING '+JSON.stringify(b.pending));
 assert(b.ready,'Unresolved transaction attribution; inspect artifact before publication');
 assert.equal(b.pending.length,0,'Unresolved pending transactions in observed windows');
