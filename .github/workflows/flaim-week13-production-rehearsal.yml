@@ -1,0 +1,63 @@
+name: Week 13 production release rehearsal
+on:
+  push:
+    branches: [evidence/flaim-week13-review]
+    paths: ['.github/workflows/flaim-week13-production-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 71ea4c666259418cda19888c06c23460974bc0a4
+          path: verified-development
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rehearse existing production release checks without publishing
+        working-directory: candidate
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          cp ../evidence/scripts/review-flaim-weekly-evidence.mjs scripts/
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {adaptFlaim} from './scripts/review-flaim-weekly-evidence.mjs';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const root='../evidence/data-integrity/flaim-weekly-observations/';
+          const {candidate,domain}=adaptFlaim(read(root+'2026-week13.json'),read(root+'2026-week14-progression.json'),read('../verified-development/data-integrity/reviewed-live-transaction-evidence/2026-week13.json'));
+          const dir='data-integrity/sleeper-sync-candidates/';
+          fs.mkdirSync(dir,{recursive:true});
+          fs.writeFileSync(dir+'2026-week13.json',JSON.stringify(candidate,null,2));
+          fs.writeFileSync(dir+'2026-domain-evidence-week13.json',JSON.stringify(domain,null,2));
+          NODE
+          node scripts/apply-reviewed-sleeper-week.mjs data-integrity/sleeper-sync-candidates/2026-week13.json
+          node scripts/refresh-certified-record-watch-feed.mjs
+          node scripts/refresh-certified-record-watch-feed.mjs --check
+          node scripts/sync-franchise-timeline-current.mjs
+          node scripts/sync-weekly-manager-portfolios.mjs
+          node scripts/sync-records-career-fallbacks.mjs
+          node scripts/verify-weekly-ledger-parity.mjs
+          node scripts/verify-current-week-website.mjs
+          node scripts/sync-weekly-manager-fallbacks.mjs
+          node scripts/verify-core-consumers.mjs
+          node scripts/verify-franchise-timeline-freshness.mjs
+          node scripts/verify-canonical-history.mjs
+          node scripts/audit-weekly-publication.mjs --expected-week=13
+          git diff --stat
+          echo 'REHEARSAL ONLY: no commit, push, merge or publication'
