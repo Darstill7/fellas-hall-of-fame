@@ -15,7 +15,7 @@ html{scroll-padding-top:90px}
 .records-pathfinder .pathfinder-bottom{display:flex;gap:9px;flex-wrap:wrap;border-top:1px solid #435a69;padding-top:17px;margin-top:20px}
 .records-pathfinder .pathfinder-bottom a{display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;border:1px solid #557083;border-radius:9px;color:#f1d498;text-decoration:none;background:#1b3443;font-size:12px;font-weight:850}
 .records-pathfinder a:focus-visible{outline:3px solid #f6d58b;outline-offset:3px}
-.record-recovery{position:fixed;z-index:24;right:16px;bottom:17px;border:1px solid #f2d99c;background:#e7c57d;color:#10202c!important;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;padding:11px 15px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 6px 16px #0008}
+.record-recovery{position:fixed;z-index:60;right:16px;bottom:17px;border:1px solid #f2d99c;background:#e7c57d;color:#10202c!important;border-radius:99px;min-height:44px;display:inline-flex;align-items:center;padding:11px 15px;text-decoration:none;font-size:12px;font-weight:850;box-shadow:0 6px 16px #0008}
 .record-recovery:hover{background:#f4dfa5}
 .record-recovery{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
 .record-recovery.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
@@ -41,3 +41,68 @@ html{scroll-padding-top:90px}
 .record-collection-fold .section h2{margin-bottom:12px}
 .record-collection-fold .section p{line-height:1.75}
 @media(max-width:540px){.record-collection-fold>summary{padding:15px;align-items:flex-start;flex-direction:column;gap:8px}.record-collection-fold>.section{padding:15px!important}}
+
+/* Premium research discovery: scoped to the new collection pages. */
+body.research-collection main{max-width:1240px}
+.research-collection header{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.research-collection .rb30-controls{padding:16px;background:#101c27;border:1px solid var(--line);border-radius:10px;gap:12px;align-items:end}
+.research-collection .rb30-controls label,.record-layout-field label{font-size:12px;color:var(--muted);font-weight:600;display:block;margin-bottom:5px}
+.research-collection .rb30-controls input,.research-collection .rb30-controls select,.record-layout-field select{font:inherit;font-size:14px;color:var(--text);background:#071019;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 10px;width:100%;min-width:0}
+.research-collection :is(a,button,summary,select,input):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.research-collection .rb30-status{color:var(--muted);font-size:13px}
+.record-results-bar{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:14px 0}
+.record-results-bar>p{margin:0;color:var(--muted);font-size:13px}
+.record-layout-field{min-width:126px}
+.research-collection .rb30-results{align-items:start;gap:14px}
+.research-collection .rb30-result{padding:18px;gap:12px;border-radius:10px;box-shadow:none}
+.record-card-head{display:flex;flex-direction:column;gap:8px;min-width:0}
+.record-kicker{font-size:10px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.research-collection .scoped-record-title{font-size:17px;line-height:1.35;font-weight:650;letter-spacing:-.015em}
+.record-mark{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;min-width:0}
+.record-mark strong{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.045em;color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.record-mark small{font-size:12px;color:var(--muted)}
+.record-holder{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:4px}
+.record-holder small{color:var(--muted);font-size:11px}
+.record-holder strong{font-size:18px;line-height:1.35}
+.record-holder a{text-decoration:none;color:var(--text)}
+.record-holder a:hover{text-decoration:underline;color:var(--gold)}
+.research-collection .rb30-result details{margin:0;border-top:1px solid var(--line)}
+.research-collection .rb30-result summary{font-size:13px;min-height:44px;padding:12px 0;line-height:20px;color:var(--text)}
+.research-collection .rb30-result .record-qualification summary{color:var(--muted)}
+.record-qualification p{font-size:13px;margin:0 0 8px;line-height:1.6}
+.record-qualification small{color:var(--muted);font-size:12px}
+.record-share-link{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px;align-self:flex-start}
+.record-share-link:hover{color:var(--gold)}
+.research-collection .rb30-result.record-selected{border-color:var(--gold);scroll-margin-top:16px}
+.research-collection .rb30-ranking-list{margin:0 0 8px}
+.research-collection .rb30-ranking-list li{font-size:13px;align-items:start;font-variant-numeric:tabular-nums}
+.research-collection .rb30-results[data-layout=compact]{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.research-collection .rb30-results[data-layout=compact] .rb30-result{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px 16px;padding:14px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.research-collection .rb30-results[data-layout=compact] .record-mark strong{font-size:26px}
+.research-collection .rb30-results[data-layout=compact] .record-holder{border:0;padding:0}
+.research-collection .rb30-results[data-layout=compact] .record-holder strong{font-size:15px}
+.research-collection .rb30-results[data-layout=compact] .record-card-head{gap:3px}
+.research-collection .rb30-results[data-layout=compact] .scoped-record-title{font-size:15px}
+.research-collection .rb30-results[data-layout=compact] .rb30-result details[open]{grid-column:1/-1}
+.research-collection .rb30-results[data-layout=compact] .record-selected{outline:1px solid var(--gold);outline-offset:-1px}
+@media(max-width:600px){.research-collection .rb30-controls{padding:12px;gap:10px}.research-collection .rb30-controls>div:first-child{grid-column:1/-1}.research-collection .rb30-result{padding:16px}.research-collection .rb30-results[data-layout=compact] .rb30-result{grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:6px 12px}.research-collection .rb30-results[data-layout=compact] .record-card-head{grid-column:1/-1}.research-collection .rb30-results[data-layout=compact] .record-mark strong{font-size:24px}.research-collection .rb30-results[data-layout=compact] .record-holder{text-align:right}.research-collection .rb30-results[data-layout=compact] .record-share-link{grid-column:1/-1;min-height:44px}.research-collection .rb30-results[data-layout=compact] .record-holder strong{font-size:14px}}
+
+/* Editorial record language and evidence context; keep canonical data untouched. */
+.record-context{display:block;color:var(--muted);font-size:12px;line-height:1.45;margin-top:3px;font-variant-numeric:tabular-nums}
+.research-collection .rb30-result .record-holder{gap:2px}
+.research-collection .rb30-result .record-holder strong{font-weight:700}
+.research-collection .rb30-result .record-share-link{min-height:44px;text-decoration:none}
+.research-collection .rb30-result .record-share-link:hover{text-decoration:underline}
+.research-collection .rb30-result .rb30-ranking-list li{padding-block:8px;gap:8px}
+.research-collection .rb30-result .rb30-ranking-list li small{line-height:1.4}
+.research-collection .rb30-results[data-layout=compact] .record-context{font-size:11px}
+@media(max-width:600px){.research-collection .rb30-result{gap:8px}.research-collection .record-holder{padding-top:8px}.research-collection .rb30-result summary{padding-block:10px}.research-collection .rb30-results[data-layout=compact] .record-holder{padding:0}}
+
+/* Reserve a separate sticky strip for the return action. Keep the app dock clear. */
+.record-recovery-strip{position:sticky;top:0;z-index:100;display:flex;justify-content:flex-end;align-items:center;height:56px;margin-bottom:-56px;padding:4px 16px;pointer-events:none;box-sizing:border-box}
+/* overflow-x:hidden creates a non-scrolling sticky containing block on body.
+   Clip horizontal overflow without creating an intermediate scroll container. */
+html:has(.record-recovery-strip),body:has(>.record-recovery-strip){overflow-x:clip;overflow-y:visible}
+.record-recovery-strip.is-visible{background:#10202d;box-shadow:0 2px 8px #0004}
+.record-recovery-strip a.record-recovery{position:static;inset:auto!important;margin:0;min-height:44px;box-sizing:border-box;transform:none;transition:none}
+.record-recovery-strip a.record-recovery.is-visible{pointer-events:auto}

@@ -67,6 +67,7 @@ jobs:
       - name: Recalculate approved games, standings, playoff odds, luck and 2026 records
         env:
           FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+          FELLAS_APPROVE_NFL_WEEKLY_REFRESH: 'YES'
         run: |
           set -euo pipefail
           node scripts/apply-reviewed-sleeper-week.mjs "$CANDIDATE"
@@ -84,6 +85,21 @@ jobs:
           node scripts/audit-weekly-publication.mjs "--expected-week=$REVIEWED_WEEK"
           echo "Reviewed Week $REVIEWED_WEEK regenerated from staged commit $STAGING_COMMIT" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$CANDIDATE" # don't mix staging evidence into the publication PR
+      - name: Generate isolated next-major research preview (before initial publication)
+        if: ${{ hashFiles('data/fellas-next-major-website-bundle-v1.json') == '' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          node platform/build-fellas-central-db.mjs
+          node platform/build-next-major-preview.mjs "$RUNNER_TEMP/next-major-weekly-preview"
+          node scripts/verify-next-major-preview-bundle.mjs "$RUNNER_TEMP/next-major-weekly-preview" 2026 "$REVIEWED_WEEK"
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('data/fellas-next-major-website-bundle-v1.json') == '' }}
+        continue-on-error: true
+        with:
+          name: reviewed-next-major-weekly-preview
+          path: ${{ runner.temp }}/next-major-weekly-preview/
+          if-no-files-found: error
       - name: Build one reviewable weekly release PR; never merge automatically
         uses: peter-evans/create-pull-request@v7
         with:
@@ -96,8 +112,10 @@ jobs:
             Canonical and consumer checks must pass before merging.
             Trade evidence and Record Watch certification remain separately reviewed; no automated publication.
             Weekly matchup approval never automatically certifies record claims.
+            Installed NFL rankings are refreshed only after scoring parity and cutoff checks; default half-PPR is not a claim of custom league scoring parity.
           add-paths: |
             data/*.json
+            data-integrity/nfl-season-scoring/2026.json
             data-integrity/sleeper-sync-candidates/2026-domain-evidence-week*.json
             data-integrity/faab-provider-receipts-2026.json
             data-integrity/faab-manager-spend-research-v1.json

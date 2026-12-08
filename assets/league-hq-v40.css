@@ -279,3 +279,32 @@
 .hq-v70.home-overview #conditional-record-watch{margin-top:12px}
 .hq-v70.home-overview .edition #cutoff{font-size:12px;line-height:1.4}
 @media(min-width:1100px){.hq-v70.home-overview main>#news{grid-row:2/4}.hq-v70.home-overview main>.hq40-league-link{grid-column:1/-1}}
+
+/* HQ final editorial refinement: scoped to the active homepage. */
+.hq-v70.home-overview .edition{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hq-v70.home-overview .edition h1{font-weight:760;letter-spacing:-.045em}
+.hq-v70.home-overview .section-heading h2,.hq-v70.home-overview #hq40-now h2{font-size:19px;font-weight:730;letter-spacing:-.025em}
+.hq-v70.home-overview #news .story.hangover{border-radius:8px;background:#142635;box-shadow:none}
+.hq-v70.home-overview #news .story.hangover strong{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}
+.hq-v70.home-overview #news .story small{letter-spacing:.075em}
+.hq-v70.home-overview .hq40-briefing-item strong{font-weight:650;letter-spacing:-.01em}
+.hq-v70.home-overview .hq40-briefing-item small{color:var(--muted);font-weight:650;letter-spacing:.04em}
+.hq-v70.home-overview .hq40-franchise-card{border-radius:10px;box-shadow:none}
+.hq-v70.home-overview .personal-stats strong{font-variant-numeric:tabular-nums}
+.hq-v70.more-view .more-links a{gap:12px}
+.hq-v70.more-view .more-links a>span:first-child{min-width:0}
+.hq-v70.more-view .more-links a small{line-height:1.35}
+.hq-v70 :is(a,button,select,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:759px){
+ .hq-v70.home-overview main{padding-inline:16px}
+ .hq-v70.home-overview .edition{margin-bottom:8px}
+ .hq-v70.home-overview #news{margin:14px 0}
+ .hq-v70.home-overview #news .story.hangover{padding:14px}
+ .hq-v70.home-overview #news .story.hangover strong{font-size:clamp(23px,6vw,30px)}
+ .hq-v70.home-overview .hq40-briefing-item{min-height:52px}
+}
+@media(min-width:1100px){
+ .hq-v70.home-overview main{column-gap:32px}
+ .hq-v70.home-overview #news .story.hangover{padding:24px}
+ .hq-v70.home-overview #news .story.hangover strong{font-size:clamp(27px,2.6vw,36px)}
+}

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {buildPlayerMilestoneWatch} from '../assets/player-milestone-watch.mjs';
+const p=(playerId,points,starts)=>({playerId,name:playerId,points,starts,recent:[{week:11,points:20},{week:12,points:25}]});
+const career={coverage:{year:2026,throughWeek:12,currentComplete:true,remainingRegularWeeks:2},scope:'Observed only',players:[p('leader',2000,100),p('challenger',1978,98),p('distant',1000,50)]};
+const rosters={season:2026,teams:Array.from({length:10},(_,i)=>({manager:'M'+i,startersWeek:13,starters:i===0?[{id:'challenger'}]:[],bench:[]}))};
+const rows=buildPlayerMilestoneWatch(career,rosters);
+assert(rows.some(r=>r.id==='challenger:points:2000'&&r.gap===22));
+assert(rows.some(r=>r.id==='challenger:starts:100'&&r.gap===2));
+assert(rows.some(r=>r.kind==='record-challenge'&&r.metric==='points'&&r.breakGap===22.01&&r.holders[0].playerId==='leader'));
+assert(!rows.some(r=>r.kind==='record-challenge'&&r.metric==='starts'));
+assert(rows.every(r=>r.playerId==='challenger'));
+for(const patch of [{remainingRegularWeeks:0},{currentComplete:false},{throughWeek:13}])assert.deepEqual(buildPlayerMilestoneWatch({...career,coverage:{...career.coverage,...patch}},rosters),[]);
+assert.deepEqual(buildPlayerMilestoneWatch(career,{...rosters,season:2025}),[]);
+assert.deepEqual(buildPlayerMilestoneWatch(career,{...rosters,teams:rosters.teams.slice(0,9)}),[]);
+assert.deepEqual(buildPlayerMilestoneWatch(career,{...rosters,teams:rosters.teams.map(t=>({...t,starters:[],bench:[]}))}),[]);
+assert.deepEqual(buildPlayerMilestoneWatch({...career,players:[p('leader',2000,100),{...p('challenger',1978,98),recent:[{week:12,points:25}]}]},rosters),[]);
+console.log('PASS player milestone eligibility, tie/break, stale, absent, insufficient evidence and impossible opportunities');

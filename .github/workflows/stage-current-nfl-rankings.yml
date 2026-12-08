@@ -1,0 +1,38 @@
+name: Stage current NFL rankings
+on:
+  push:
+    branches: [development/fellas-next-major-release]
+    paths:
+      - 'scripts/stage-current-nfl-rankings.mjs'
+      - 'scripts/install-current-nfl-rankings.mjs'
+      - 'platform/nfl-season-rankings.mjs'
+      - '.github/workflows/stage-current-nfl-rankings.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/stage-current-nfl-rankings.mjs "$RUNNER_TEMP/current-rankings"
+      - name: Rehearse independently verified installation without publishing
+        env:
+          FELLAS_APPROVE_CURRENT_NFL_RANKINGS: 'YES'
+          FELLAS_APPROVE_RESEARCH_PUBLICATION: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/install-current-nfl-rankings.mjs "$RUNNER_TEMP/current-rankings"
+          node platform/build-fellas-central-db.mjs
+          node scripts/install-next-major-publication.mjs
+          node scripts/install-next-major-publication.mjs --check
+          echo "Read-only runner rehearsal complete; no commit, push or deployment."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-nfl-rankings-candidate
+          path: ${{ runner.temp }}/current-rankings/

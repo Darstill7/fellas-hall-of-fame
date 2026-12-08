@@ -1,0 +1,3390 @@
+{
+  "schema": "fellas-nfl-season-scoring-v1",
+  "population": "all-eligible-nfl-players",
+  "scoring": "half-ppr",
+  "year": 2023,
+  "throughWeek": 18,
+  "complete": true,
+  "source": "https://api.sleeper.app/v1/stats/nfl/regular/2023",
+  "sourceSha256": "a603a8ec819d09e6b7e4b0d6e9f3babce0a363a49d8280f183782568c8b99934",
+  "players": [
+    {
+      "playerId": "19",
+      "position": "QB",
+      "points": 108.84,
+      "games": 5
+    },
+    {
+      "playerId": "111",
+      "position": "TE",
+      "points": 10.9,
+      "games": 17
+    },
+    {
+      "playerId": "345",
+      "position": "QB",
+      "points": 6.94,
+      "games": 3
+    },
+    {
+      "playerId": "421",
+      "position": "QB",
+      "points": 254.1,
+      "games": 15
+    },
+    {
+      "playerId": "616",
+      "position": "TE",
+      "points": 30.9,
+      "games": 13
+    },
+    {
+      "playerId": "827",
+      "position": "QB",
+      "points": 90.34,
+      "games": 11
+    },
+    {
+      "playerId": "829",
+      "position": "QB",
+      "points": 23.64,
+      "games": 3
+    },
+    {
+      "playerId": "862",
+      "position": "QB",
+      "points": 8.9,
+      "games": 2
+    },
+    {
+      "playerId": "928",
+      "position": "WR",
+      "points": 14.4,
+      "games": 11
+    },
+    {
+      "playerId": "947",
+      "position": "WR",
+      "points": 30.9,
+      "games": 11
+    },
+    {
+      "playerId": "1034",
+      "position": "RB",
+      "points": 11.1,
+      "games": 17
+    },
+    {
+      "playerId": "1049",
+      "position": "QB",
+      "points": 87.04,
+      "games": 10
+    },
+    {
+      "playerId": "1067",
+      "position": "WR",
+      "points": 4,
+      "games": 6
+    },
+    {
+      "playerId": "1166",
+      "position": "QB",
+      "points": 154.74,
+      "games": 8
+    },
+    {
+      "playerId": "1234",
+      "position": "QB",
+      "points": 264.9,
+      "games": 15
+    },
+    {
+      "playerId": "1338",
+      "position": "QB",
+      "points": -0.3,
+      "games": 1
+    },
+    {
+      "playerId": "1339",
+      "position": "TE",
+      "points": 38.2,
+      "games": 7
+    },
+    {
+      "playerId": "1346",
+      "position": "WR",
+      "points": 12,
+      "games": 12
+    },
+    {
+      "playerId": "1352",
+      "position": "WR",
+      "points": 69.3,
+      "games": 14
+    },
+    {
+      "playerId": "1373",
+      "position": "QB",
+      "points": 235.76,
+      "games": 15
+    },
+    {
+      "playerId": "1426",
+      "position": "WR",
+      "points": 186.1,
+      "games": 17
+    },
+    {
+      "playerId": "1466",
+      "position": "TE",
+      "points": 172.9,
+      "games": 15
+    },
+    {
+      "playerId": "1476",
+      "position": "RB",
+      "points": 74.4,
+      "games": 16
+    },
+    {
+      "playerId": "1479",
+      "position": "WR",
+      "points": 224.86,
+      "games": 13
+    },
+    {
+      "playerId": "1535",
+      "position": "RB",
+      "points": 32.4,
+      "games": 14
+    },
+    {
+      "playerId": "1689",
+      "position": "WR",
+      "points": 179.5,
+      "games": 17
+    },
+    {
+      "playerId": "1737",
+      "position": "QB",
+      "points": 12.74,
+      "games": 2
+    },
+    {
+      "playerId": "1833",
+      "position": "RB",
+      "points": 6.5,
+      "games": 3
+    },
+    {
+      "playerId": "1837",
+      "position": "QB",
+      "points": 73.1,
+      "games": 7
+    },
+    {
+      "playerId": "1895",
+      "position": "QB",
+      "points": 0.76,
+      "games": 2
+    },
+    {
+      "playerId": "1911",
+      "position": "WR",
+      "points": 2.4,
+      "games": 4
+    },
+    {
+      "playerId": "1992",
+      "position": "WR",
+      "points": 45,
+      "games": 17
+    },
+    {
+      "playerId": "2028",
+      "position": "QB",
+      "points": 249.12,
+      "games": 17
+    },
+    {
+      "playerId": "2078",
+      "position": "WR",
+      "points": 90,
+      "games": 14
+    },
+    {
+      "playerId": "2133",
+      "position": "WR",
+      "points": 213.9,
+      "games": 17
+    },
+    {
+      "playerId": "2152",
+      "position": "QB",
+      "points": -0.2,
+      "games": 1
+    },
+    {
+      "playerId": "2161",
+      "position": "RB",
+      "points": 71.86,
+      "games": 12
+    },
+    {
+      "playerId": "2197",
+      "position": "WR",
+      "points": 146.2,
+      "games": 16
+    },
+    {
+      "playerId": "2216",
+      "position": "WR",
+      "points": 243,
+      "games": 17
+    },
+    {
+      "playerId": "2251",
+      "position": "TE",
+      "points": 99.3,
+      "games": 16
+    },
+    {
+      "playerId": "2306",
+      "position": "QB",
+      "points": 14.96,
+      "games": 7
+    },
+    {
+      "playerId": "2307",
+      "position": "QB",
+      "points": 12.76,
+      "games": 3
+    },
+    {
+      "playerId": "2309",
+      "position": "WR",
+      "points": 191,
+      "games": 15
+    },
+    {
+      "playerId": "2319",
+      "position": "WR",
+      "points": 55.9,
+      "games": 13
+    },
+    {
+      "playerId": "2320",
+      "position": "RB",
+      "points": 18.2,
+      "games": 4
+    },
+    {
+      "playerId": "2325",
+      "position": "WR",
+      "points": 79.6,
+      "games": 17
+    },
+    {
+      "playerId": "2359",
+      "position": "RB",
+      "points": 31.5,
+      "games": 17
+    },
+    {
+      "playerId": "2374",
+      "position": "WR",
+      "points": 162.9,
+      "games": 17
+    },
+    {
+      "playerId": "2381",
+      "position": "WR",
+      "points": 8.4,
+      "games": 8
+    },
+    {
+      "playerId": "2399",
+      "position": "RB",
+      "points": 7.4,
+      "games": 13
+    },
+    {
+      "playerId": "2410",
+      "position": "WR",
+      "points": 27.9,
+      "games": 17
+    },
+    {
+      "playerId": "2422",
+      "position": "TE",
+      "points": 9.1,
+      "games": 17
+    },
+    {
+      "playerId": "2446",
+      "position": "TE",
+      "points": 21.5,
+      "games": 17
+    },
+    {
+      "playerId": "2449",
+      "position": "WR",
+      "points": 220.3,
+      "games": 17
+    },
+    {
+      "playerId": "2460",
+      "position": "TE",
+      "points": 15.8,
+      "games": 12
+    },
+    {
+      "playerId": "2505",
+      "position": "TE",
+      "points": 87.2,
+      "games": 12
+    },
+    {
+      "playerId": "2545",
+      "position": "TE",
+      "points": 14.4,
+      "games": 14
+    },
+    {
+      "playerId": "2549",
+      "position": "QB",
+      "points": 30.96,
+      "games": 5
+    },
+    {
+      "playerId": "2711",
+      "position": "QB",
+      "points": 70,
+      "games": 5
+    },
+    {
+      "playerId": "2749",
+      "position": "RB",
+      "points": 255.2,
+      "games": 15
+    },
+    {
+      "playerId": "2750",
+      "position": "WR",
+      "points": 7.7,
+      "games": 17
+    },
+    {
+      "playerId": "3048",
+      "position": "TE",
+      "points": 2.6,
+      "games": 16
+    },
+    {
+      "playerId": "3155",
+      "position": "WR",
+      "points": 2.1,
+      "games": 5
+    },
+    {
+      "playerId": "3161",
+      "position": "QB",
+      "points": 27.12,
+      "games": 2
+    },
+    {
+      "playerId": "3163",
+      "position": "QB",
+      "points": 301.1,
+      "games": 17
+    },
+    {
+      "playerId": "3164",
+      "position": "RB",
+      "points": 149,
+      "games": 17
+    },
+    {
+      "playerId": "3198",
+      "position": "RB",
+      "points": 232.66,
+      "games": 17
+    },
+    {
+      "playerId": "3199",
+      "position": "WR",
+      "points": 70.3,
+      "games": 10
+    },
+    {
+      "playerId": "3200",
+      "position": "WR",
+      "points": 15.3,
+      "games": 15
+    },
+    {
+      "playerId": "3202",
+      "position": "TE",
+      "points": 35.9,
+      "games": 17
+    },
+    {
+      "playerId": "3214",
+      "position": "TE",
+      "points": 98.9,
+      "games": 14
+    },
+    {
+      "playerId": "3225",
+      "position": "WR",
+      "points": 112.3,
+      "games": 17
+    },
+    {
+      "playerId": "3242",
+      "position": "RB",
+      "points": 2.1,
+      "games": 3
+    },
+    {
+      "playerId": "3257",
+      "position": "QB",
+      "points": 22.86,
+      "games": 3
+    },
+    {
+      "playerId": "3258",
+      "position": "TE",
+      "points": 0.8,
+      "games": 8
+    },
+    {
+      "playerId": "3269",
+      "position": "WR",
+      "points": 58.3,
+      "games": 17
+    },
+    {
+      "playerId": "3271",
+      "position": "TE",
+      "points": 85,
+      "games": 15
+    },
+    {
+      "playerId": "3286",
+      "position": "WR",
+      "points": 74.4,
+      "games": 16
+    },
+    {
+      "playerId": "3294",
+      "position": "QB",
+      "points": 351.84,
+      "games": 17
+    },
+    {
+      "playerId": "3312",
+      "position": "RB",
+      "points": -0.2,
+      "games": 1
+    },
+    {
+      "playerId": "3321",
+      "position": "WR",
+      "points": 316.9,
+      "games": 16
+    },
+    {
+      "playerId": "3362",
+      "position": "QB",
+      "points": 15.94,
+      "games": 1
+    },
+    {
+      "playerId": "3423",
+      "position": "WR",
+      "points": 20.6,
+      "games": 9
+    },
+    {
+      "playerId": "3433",
+      "position": "WR",
+      "points": 37.2,
+      "games": 8
+    },
+    {
+      "playerId": "3634",
+      "position": "WR",
+      "points": 79.9,
+      "games": 17
+    },
+    {
+      "playerId": "3969",
+      "position": "RB",
+      "points": 4,
+      "games": 2
+    },
+    {
+      "playerId": "3976",
+      "position": "QB",
+      "points": 53.68,
+      "games": 5
+    },
+    {
+      "playerId": "4017",
+      "position": "QB",
+      "points": 90.8,
+      "games": 6
+    },
+    {
+      "playerId": "4018",
+      "position": "RB",
+      "points": 241,
+      "games": 17
+    },
+    {
+      "playerId": "4029",
+      "position": "RB",
+      "points": 32.7,
+      "games": 15
+    },
+    {
+      "playerId": "4033",
+      "position": "TE",
+      "points": 160.7,
+      "games": 16
+    },
+    {
+      "playerId": "4034",
+      "position": "RB",
+      "points": 357.8,
+      "games": 16
+    },
+    {
+      "playerId": "4035",
+      "position": "RB",
+      "points": 195.5,
+      "games": 13
+    },
+    {
+      "playerId": "4037",
+      "position": "WR",
+      "points": 167.7,
+      "games": 17
+    },
+    {
+      "playerId": "4039",
+      "position": "WR",
+      "points": 134.9,
+      "games": 12
+    },
+    {
+      "playerId": "4040",
+      "position": "WR",
+      "points": 46.5,
+      "games": 11
+    },
+    {
+      "playerId": "4046",
+      "position": "QB",
+      "points": 294.22,
+      "games": 16
+    },
+    {
+      "playerId": "4054",
+      "position": "TE",
+      "points": 42.6,
+      "games": 17
+    },
+    {
+      "playerId": "4066",
+      "position": "TE",
+      "points": 173.3,
+      "games": 17
+    },
+    {
+      "playerId": "4068",
+      "position": "WR",
+      "points": 40.7,
+      "games": 3
+    },
+    {
+      "playerId": "4080",
+      "position": "WR",
+      "points": 61.1,
+      "games": 9
+    },
+    {
+      "playerId": "4082",
+      "position": "WR",
+      "points": 126.2,
+      "games": 16
+    },
+    {
+      "playerId": "4089",
+      "position": "TE",
+      "points": 85.6,
+      "games": 15
+    },
+    {
+      "playerId": "4098",
+      "position": "RB",
+      "points": 111,
+      "games": 15
+    },
+    {
+      "playerId": "4111",
+      "position": "RB",
+      "points": 85.7,
+      "games": 9
+    },
+    {
+      "playerId": "4127",
+      "position": "QB",
+      "points": 21.46,
+      "games": 7
+    },
+    {
+      "playerId": "4137",
+      "position": "RB",
+      "points": 188,
+      "games": 13
+    },
+    {
+      "playerId": "4144",
+      "position": "TE",
+      "points": 99.2,
+      "games": 17
+    },
+    {
+      "playerId": "4147",
+      "position": "RB",
+      "points": 96.3,
+      "games": 17
+    },
+    {
+      "playerId": "4149",
+      "position": "RB",
+      "points": 51.8,
+      "games": 13
+    },
+    {
+      "playerId": "4171",
+      "position": "WR",
+      "points": 108.8,
+      "games": 17
+    },
+    {
+      "playerId": "4177",
+      "position": "WR",
+      "points": 34.1,
+      "games": 13
+    },
+    {
+      "playerId": "4179",
+      "position": "QB",
+      "points": 210.66,
+      "games": 13
+    },
+    {
+      "playerId": "4183",
+      "position": "QB",
+      "points": -0.4,
+      "games": 2
+    },
+    {
+      "playerId": "4189",
+      "position": "TE",
+      "points": 2.7,
+      "games": 10
+    },
+    {
+      "playerId": "4197",
+      "position": "WR",
+      "points": 11.1,
+      "games": 13
+    },
+    {
+      "playerId": "4198",
+      "position": "WR",
+      "points": 33.3,
+      "games": 11
+    },
+    {
+      "playerId": "4199",
+      "position": "RB",
+      "points": 119.9,
+      "games": 11
+    },
+    {
+      "playerId": "4217",
+      "position": "TE",
+      "points": 170.7,
+      "games": 16
+    },
+    {
+      "playerId": "4218",
+      "position": "WR",
+      "points": -2.2,
+      "games": 17
+    },
+    {
+      "playerId": "4234",
+      "position": "WR",
+      "points": 85.1,
+      "games": 10
+    },
+    {
+      "playerId": "4274",
+      "position": "WR",
+      "points": 17.9,
+      "games": 7
+    },
+    {
+      "playerId": "4314",
+      "position": "TE",
+      "points": 31.7,
+      "games": 17
+    },
+    {
+      "playerId": "4319",
+      "position": "WR",
+      "points": 3.9,
+      "games": 14
+    },
+    {
+      "playerId": "4335",
+      "position": "QB",
+      "points": 24.96,
+      "games": 6
+    },
+    {
+      "playerId": "4381",
+      "position": "TE",
+      "points": 127.02,
+      "games": 16
+    },
+    {
+      "playerId": "4443",
+      "position": "TE",
+      "points": 31.3,
+      "games": 17
+    },
+    {
+      "playerId": "4454",
+      "position": "WR",
+      "points": 81.5,
+      "games": 8
+    },
+    {
+      "playerId": "4455",
+      "position": "RB",
+      "points": 38.4,
+      "games": 17
+    },
+    {
+      "playerId": "4464",
+      "position": "QB",
+      "points": 74.74,
+      "games": 5
+    },
+    {
+      "playerId": "4574",
+      "position": "QB",
+      "points": 4.26,
+      "games": 7
+    },
+    {
+      "playerId": "4602",
+      "position": "TE",
+      "points": 16.7,
+      "games": 17
+    },
+    {
+      "playerId": "4663",
+      "position": "RB",
+      "points": 159.9,
+      "games": 14
+    },
+    {
+      "playerId": "4718",
+      "position": "RB",
+      "points": 10.3,
+      "games": 12
+    },
+    {
+      "playerId": "4854",
+      "position": "WR",
+      "points": 22.6,
+      "games": 10
+    },
+    {
+      "playerId": "4866",
+      "position": "RB",
+      "points": 202.7,
+      "games": 14
+    },
+    {
+      "playerId": "4881",
+      "position": "QB",
+      "points": 338.22,
+      "games": 16
+    },
+    {
+      "playerId": "4892",
+      "position": "QB",
+      "points": 284.06,
+      "games": 17
+    },
+    {
+      "playerId": "4943",
+      "position": "QB",
+      "points": 24.38,
+      "games": 10
+    },
+    {
+      "playerId": "4950",
+      "position": "WR",
+      "points": 121.76,
+      "games": 12
+    },
+    {
+      "playerId": "4951",
+      "position": "WR",
+      "points": 98,
+      "games": 15
+    },
+    {
+      "playerId": "4972",
+      "position": "QB",
+      "points": 39.56,
+      "games": 4
+    },
+    {
+      "playerId": "4973",
+      "position": "TE",
+      "points": 33.4,
+      "games": 9
+    },
+    {
+      "playerId": "4981",
+      "position": "WR",
+      "points": 191.9,
+      "games": 17
+    },
+    {
+      "playerId": "4983",
+      "position": "WR",
+      "points": 239.5,
+      "games": 17
+    },
+    {
+      "playerId": "4984",
+      "position": "QB",
+      "points": 410.64,
+      "games": 17
+    },
+    {
+      "playerId": "4985",
+      "position": "RB",
+      "points": 4.3,
+      "games": 3
+    },
+    {
+      "playerId": "4988",
+      "position": "RB",
+      "points": 21.1,
+      "games": 2
+    },
+    {
+      "playerId": "4993",
+      "position": "TE",
+      "points": 51.9,
+      "games": 17
+    },
+    {
+      "playerId": "4995",
+      "position": "TE",
+      "points": 8.1,
+      "games": 12
+    },
+    {
+      "playerId": "5000",
+      "position": "RB",
+      "points": 32.7,
+      "games": 13
+    },
+    {
+      "playerId": "5001",
+      "position": "TE",
+      "points": 121,
+      "games": 15
+    },
+    {
+      "playerId": "5008",
+      "position": "TE",
+      "points": 54.1,
+      "games": 16
+    },
+    {
+      "playerId": "5010",
+      "position": "TE",
+      "points": 31.7,
+      "games": 16
+    },
+    {
+      "playerId": "5012",
+      "position": "TE",
+      "points": 112.9,
+      "games": 10
+    },
+    {
+      "playerId": "5022",
+      "position": "TE",
+      "points": 106.8,
+      "games": 14
+    },
+    {
+      "playerId": "5032",
+      "position": "TE",
+      "points": 20.7,
+      "games": 17
+    },
+    {
+      "playerId": "5038",
+      "position": "WR",
+      "points": 70.8,
+      "games": 17
+    },
+    {
+      "playerId": "5045",
+      "position": "WR",
+      "points": 160.7,
+      "games": 16
+    },
+    {
+      "playerId": "5046",
+      "position": "RB",
+      "points": 45.7,
+      "games": 14
+    },
+    {
+      "playerId": "5086",
+      "position": "WR",
+      "points": 46,
+      "games": 16
+    },
+    {
+      "playerId": "5089",
+      "position": "QB",
+      "points": 3.06,
+      "games": 6
+    },
+    {
+      "playerId": "5096",
+      "position": "WR",
+      "points": 22.5,
+      "games": 12
+    },
+    {
+      "playerId": "5113",
+      "position": "WR",
+      "points": 58.6,
+      "games": 15
+    },
+    {
+      "playerId": "5121",
+      "position": "WR",
+      "points": 44.4,
+      "games": 16
+    },
+    {
+      "playerId": "5122",
+      "position": "RB",
+      "points": 13.8,
+      "games": 15
+    },
+    {
+      "playerId": "5127",
+      "position": "QB",
+      "points": -1.3,
+      "games": 7
+    },
+    {
+      "playerId": "5128",
+      "position": "QB",
+      "points": 0.68,
+      "games": 1
+    },
+    {
+      "playerId": "5133",
+      "position": "TE",
+      "points": 92.6,
+      "games": 17
+    },
+    {
+      "playerId": "5134",
+      "position": "WR",
+      "points": 12.2,
+      "games": 13
+    },
+    {
+      "playerId": "5137",
+      "position": "WR",
+      "points": 14.4,
+      "games": 9
+    },
+    {
+      "playerId": "5154",
+      "position": "WR",
+      "points": 20.1,
+      "games": 17
+    },
+    {
+      "playerId": "5171",
+      "position": "TE",
+      "points": 1.1,
+      "games": 14
+    },
+    {
+      "playerId": "5185",
+      "position": "WR",
+      "points": 48.6,
+      "games": 14
+    },
+    {
+      "playerId": "5199",
+      "position": "WR",
+      "points": 21.1,
+      "games": 17
+    },
+    {
+      "playerId": "5209",
+      "position": "RB",
+      "points": 9.8,
+      "games": 9
+    },
+    {
+      "playerId": "5248",
+      "position": "RB",
+      "points": 181,
+      "games": 17
+    },
+    {
+      "playerId": "5257",
+      "position": "QB",
+      "points": 14.9,
+      "games": 3
+    },
+    {
+      "playerId": "5284",
+      "position": "RB",
+      "points": 34.3,
+      "games": 10
+    },
+    {
+      "playerId": "5285",
+      "position": "TE",
+      "points": 1.7,
+      "games": 12
+    },
+    {
+      "playerId": "5323",
+      "position": "WR",
+      "points": 8.7,
+      "games": 7
+    },
+    {
+      "playerId": "5374",
+      "position": "WR",
+      "points": 75.5,
+      "games": 16
+    },
+    {
+      "playerId": "5409",
+      "position": "TE",
+      "points": 60.7,
+      "games": 12
+    },
+    {
+      "playerId": "5695",
+      "position": "WR",
+      "points": 52.6,
+      "games": 17
+    },
+    {
+      "playerId": "5773",
+      "position": "WR",
+      "points": 30.2,
+      "games": 17
+    },
+    {
+      "playerId": "5844",
+      "position": "TE",
+      "points": 171.5,
+      "games": 15
+    },
+    {
+      "playerId": "5846",
+      "position": "WR",
+      "points": 192.4,
+      "games": 16
+    },
+    {
+      "playerId": "5848",
+      "position": "WR",
+      "points": 109.2,
+      "games": 14
+    },
+    {
+      "playerId": "5849",
+      "position": "QB",
+      "points": 151.36,
+      "games": 8
+    },
+    {
+      "playerId": "5850",
+      "position": "RB",
+      "points": 162.6,
+      "games": 13
+    },
+    {
+      "playerId": "5854",
+      "position": "QB",
+      "points": 32.12,
+      "games": 4
+    },
+    {
+      "playerId": "5857",
+      "position": "TE",
+      "points": 57.4,
+      "games": 17
+    },
+    {
+      "playerId": "5859",
+      "position": "WR",
+      "points": 236.6,
+      "games": 17
+    },
+    {
+      "playerId": "5870",
+      "position": "QB",
+      "points": 62.96,
+      "games": 6
+    },
+    {
+      "playerId": "5872",
+      "position": "WR",
+      "points": 213.7,
+      "games": 15
+    },
+    {
+      "playerId": "5880",
+      "position": "WR",
+      "points": 20.4,
+      "games": 12
+    },
+    {
+      "playerId": "5890",
+      "position": "RB",
+      "points": 18,
+      "games": 6
+    },
+    {
+      "playerId": "5892",
+      "position": "RB",
+      "points": 199.2,
+      "games": 14
+    },
+    {
+      "playerId": "5906",
+      "position": "TE",
+      "points": 43.6,
+      "games": 12
+    },
+    {
+      "playerId": "5916",
+      "position": "RB",
+      "points": 38.5,
+      "games": 4
+    },
+    {
+      "playerId": "5917",
+      "position": "WR",
+      "points": 18.2,
+      "games": 11
+    },
+    {
+      "playerId": "5927",
+      "position": "WR",
+      "points": 169.7,
+      "games": 17
+    },
+    {
+      "playerId": "5937",
+      "position": "WR",
+      "points": 127.2,
+      "games": 13
+    },
+    {
+      "playerId": "5938",
+      "position": "WR",
+      "points": 40.7,
+      "games": 17
+    },
+    {
+      "playerId": "5947",
+      "position": "WR",
+      "points": 183.08,
+      "games": 16
+    },
+    {
+      "playerId": "5955",
+      "position": "WR",
+      "points": 36,
+      "games": 17
+    },
+    {
+      "playerId": "5965",
+      "position": "WR",
+      "points": 3.2,
+      "games": 17
+    },
+    {
+      "playerId": "5967",
+      "position": "RB",
+      "points": 195.1,
+      "games": 17
+    },
+    {
+      "playerId": "5970",
+      "position": "WR",
+      "points": 52.5,
+      "games": 16
+    },
+    {
+      "playerId": "5973",
+      "position": "TE",
+      "points": 42.3,
+      "games": 17
+    },
+    {
+      "playerId": "5985",
+      "position": "TE",
+      "points": 35.8,
+      "games": 15
+    },
+    {
+      "playerId": "5987",
+      "position": "RB",
+      "points": 118.2,
+      "games": 16
+    },
+    {
+      "playerId": "5995",
+      "position": "RB",
+      "points": 95.3,
+      "games": 16
+    },
+    {
+      "playerId": "6001",
+      "position": "TE",
+      "points": 39.3,
+      "games": 17
+    },
+    {
+      "playerId": "6011",
+      "position": "QB",
+      "points": 205.2,
+      "games": 17
+    },
+    {
+      "playerId": "6032",
+      "position": "WR",
+      "points": 6.3,
+      "games": 5
+    },
+    {
+      "playerId": "6037",
+      "position": "QB",
+      "points": 5.78,
+      "games": 2
+    },
+    {
+      "playerId": "6039",
+      "position": "RB",
+      "points": 28.9,
+      "games": 10
+    },
+    {
+      "playerId": "6068",
+      "position": "RB",
+      "points": 1.8,
+      "games": 3
+    },
+    {
+      "playerId": "6074",
+      "position": "TE",
+      "points": 66,
+      "games": 14
+    },
+    {
+      "playerId": "6075",
+      "position": "TE",
+      "points": 0.9,
+      "games": 13
+    },
+    {
+      "playerId": "6111",
+      "position": "QB",
+      "points": 150.94,
+      "games": 9
+    },
+    {
+      "playerId": "6126",
+      "position": "TE",
+      "points": 24.5,
+      "games": 12
+    },
+    {
+      "playerId": "6130",
+      "position": "RB",
+      "points": 152.34,
+      "games": 17
+    },
+    {
+      "playerId": "6136",
+      "position": "QB",
+      "points": 27.64,
+      "games": 3
+    },
+    {
+      "playerId": "6144",
+      "position": "RB",
+      "points": 11.4,
+      "games": 17
+    },
+    {
+      "playerId": "6149",
+      "position": "WR",
+      "points": 126,
+      "games": 17
+    },
+    {
+      "playerId": "6151",
+      "position": "RB",
+      "points": 74.1,
+      "games": 16
+    },
+    {
+      "playerId": "6171",
+      "position": "WR",
+      "points": 1.5,
+      "games": 7
+    },
+    {
+      "playerId": "6181",
+      "position": "TE",
+      "points": 2.6,
+      "games": 15
+    },
+    {
+      "playerId": "6185",
+      "position": "QB",
+      "points": 68.56,
+      "games": 5
+    },
+    {
+      "playerId": "6234",
+      "position": "WR",
+      "points": 32.5,
+      "games": 16
+    },
+    {
+      "playerId": "6239",
+      "position": "WR",
+      "points": 2.3,
+      "games": 3
+    },
+    {
+      "playerId": "6271",
+      "position": "WR",
+      "points": 33.4,
+      "games": 17
+    },
+    {
+      "playerId": "6290",
+      "position": "WR",
+      "points": 33.6,
+      "games": 17
+    },
+    {
+      "playerId": "6323",
+      "position": "RB",
+      "points": 33.3,
+      "games": 15
+    },
+    {
+      "playerId": "6402",
+      "position": "WR",
+      "points": 4.1,
+      "games": 3
+    },
+    {
+      "playerId": "6421",
+      "position": "WR",
+      "points": 19.9,
+      "games": 8
+    },
+    {
+      "playerId": "6453",
+      "position": "WR",
+      "points": 13.1,
+      "games": 7
+    },
+    {
+      "playerId": "6598",
+      "position": "WR",
+      "points": 50.1,
+      "games": 16
+    },
+    {
+      "playerId": "6659",
+      "position": "RB",
+      "points": 27.1,
+      "games": 17
+    },
+    {
+      "playerId": "6694",
+      "position": "RB",
+      "points": 29.8,
+      "games": 17
+    },
+    {
+      "playerId": "6699",
+      "position": "WR",
+      "points": 2.5,
+      "games": 12
+    },
+    {
+      "playerId": "6753",
+      "position": "RB",
+      "points": 2.6,
+      "games": 6
+    },
+    {
+      "playerId": "6768",
+      "position": "QB",
+      "points": 284.36,
+      "games": 17
+    },
+    {
+      "playerId": "6770",
+      "position": "QB",
+      "points": 153.16,
+      "games": 10
+    },
+    {
+      "playerId": "6783",
+      "position": "WR",
+      "points": 114.8,
+      "games": 16
+    },
+    {
+      "playerId": "6786",
+      "position": "WR",
+      "points": 335.7,
+      "games": 17
+    },
+    {
+      "playerId": "6790",
+      "position": "RB",
+      "points": 179.8,
+      "games": 16
+    },
+    {
+      "playerId": "6794",
+      "position": "WR",
+      "points": 168.2,
+      "games": 10
+    },
+    {
+      "playerId": "6797",
+      "position": "QB",
+      "points": 240.66,
+      "games": 13
+    },
+    {
+      "playerId": "6798",
+      "position": "WR",
+      "points": 25,
+      "games": 11
+    },
+    {
+      "playerId": "6801",
+      "position": "WR",
+      "points": 116.6,
+      "games": 12
+    },
+    {
+      "playerId": "6803",
+      "position": "WR",
+      "points": 211.7,
+      "games": 16
+    },
+    {
+      "playerId": "6804",
+      "position": "QB",
+      "points": 330.06,
+      "games": 17
+    },
+    {
+      "playerId": "6806",
+      "position": "RB",
+      "points": 10.7,
+      "games": 1
+    },
+    {
+      "playerId": "6813",
+      "position": "RB",
+      "points": 146.9,
+      "games": 10
+    },
+    {
+      "playerId": "6814",
+      "position": "WR",
+      "points": 16.5,
+      "games": 8
+    },
+    {
+      "playerId": "6819",
+      "position": "WR",
+      "points": 195.7,
+      "games": 16
+    },
+    {
+      "playerId": "6820",
+      "position": "RB",
+      "points": 61.6,
+      "games": 15
+    },
+    {
+      "playerId": "6824",
+      "position": "WR",
+      "points": 22,
+      "games": 15
+    },
+    {
+      "playerId": "6826",
+      "position": "TE",
+      "points": 144.6,
+      "games": 17
+    },
+    {
+      "playerId": "6828",
+      "position": "RB",
+      "points": 106.6,
+      "games": 15
+    },
+    {
+      "playerId": "6845",
+      "position": "RB",
+      "points": 156.1,
+      "games": 14
+    },
+    {
+      "playerId": "6847",
+      "position": "WR",
+      "points": 6.3,
+      "games": 13
+    },
+    {
+      "playerId": "6850",
+      "position": "TE",
+      "points": 31.4,
+      "games": 17
+    },
+    {
+      "playerId": "6853",
+      "position": "WR",
+      "points": 31.3,
+      "games": 17
+    },
+    {
+      "playerId": "6857",
+      "position": "WR",
+      "points": 1.6,
+      "games": 3
+    },
+    {
+      "playerId": "6865",
+      "position": "TE",
+      "points": 49.2,
+      "games": 17
+    },
+    {
+      "playerId": "6869",
+      "position": "TE",
+      "points": 49.4,
+      "games": 17
+    },
+    {
+      "playerId": "6878",
+      "position": "RB",
+      "points": 2.1,
+      "games": 3
+    },
+    {
+      "playerId": "6885",
+      "position": "RB",
+      "points": 5.4,
+      "games": 6
+    },
+    {
+      "playerId": "6886",
+      "position": "WR",
+      "points": 17.7,
+      "games": 12
+    },
+    {
+      "playerId": "6894",
+      "position": "TE",
+      "points": 10.1,
+      "games": 17
+    },
+    {
+      "playerId": "6904",
+      "position": "QB",
+      "points": 371.82,
+      "games": 17
+    },
+    {
+      "playerId": "6908",
+      "position": "RB",
+      "points": 12.5,
+      "games": 3
+    },
+    {
+      "playerId": "6909",
+      "position": "WR",
+      "points": 17,
+      "games": 15
+    },
+    {
+      "playerId": "6918",
+      "position": "RB",
+      "points": 34.9,
+      "games": 8
+    },
+    {
+      "playerId": "6920",
+      "position": "WR",
+      "points": 49.5,
+      "games": 17
+    },
+    {
+      "playerId": "6926",
+      "position": "TE",
+      "points": 10.3,
+      "games": 15
+    },
+    {
+      "playerId": "6927",
+      "position": "WR",
+      "points": 27.7,
+      "games": 9
+    },
+    {
+      "playerId": "6931",
+      "position": "RB",
+      "points": 5.2,
+      "games": 17
+    },
+    {
+      "playerId": "6938",
+      "position": "RB",
+      "points": 41.2,
+      "games": 7
+    },
+    {
+      "playerId": "6943",
+      "position": "WR",
+      "points": 138.9,
+      "games": 17
+    },
+    {
+      "playerId": "6945",
+      "position": "RB",
+      "points": 103.4,
+      "games": 16
+    },
+    {
+      "playerId": "6955",
+      "position": "RB",
+      "points": 0.5,
+      "games": 1
+    },
+    {
+      "playerId": "6957",
+      "position": "WR",
+      "points": -2,
+      "games": 10
+    },
+    {
+      "playerId": "6960",
+      "position": "WR",
+      "points": 7.8,
+      "games": 1
+    },
+    {
+      "playerId": "6963",
+      "position": "RB",
+      "points": 24.5,
+      "games": 11
+    },
+    {
+      "playerId": "6970",
+      "position": "TE",
+      "points": 18.5,
+      "games": 11
+    },
+    {
+      "playerId": "6984",
+      "position": "RB",
+      "points": 28.7,
+      "games": 7
+    },
+    {
+      "playerId": "7002",
+      "position": "TE",
+      "points": 79.3,
+      "games": 13
+    },
+    {
+      "playerId": "7009",
+      "position": "WR",
+      "points": 3.9,
+      "games": 7
+    },
+    {
+      "playerId": "7021",
+      "position": "RB",
+      "points": 83,
+      "games": 16
+    },
+    {
+      "playerId": "7045",
+      "position": "RB",
+      "points": 57.7,
+      "games": 17
+    },
+    {
+      "playerId": "7049",
+      "position": "WR",
+      "points": 42,
+      "games": 13
+    },
+    {
+      "playerId": "7050",
+      "position": "TE",
+      "points": 10.5,
+      "games": 15
+    },
+    {
+      "playerId": "7064",
+      "position": "RB",
+      "points": 26.5,
+      "games": 7
+    },
+    {
+      "playerId": "7066",
+      "position": "WR",
+      "points": 96,
+      "games": 16
+    },
+    {
+      "playerId": "7075",
+      "position": "TE",
+      "points": 4.7,
+      "games": 17
+    },
+    {
+      "playerId": "7083",
+      "position": "QB",
+      "points": 25.62,
+      "games": 5
+    },
+    {
+      "playerId": "7087",
+      "position": "RB",
+      "points": 1.1,
+      "games": 7
+    },
+    {
+      "playerId": "7090",
+      "position": "WR",
+      "points": 63.4,
+      "games": 15
+    },
+    {
+      "playerId": "7106",
+      "position": "TE",
+      "points": 11.6,
+      "games": 11
+    },
+    {
+      "playerId": "7204",
+      "position": "RB",
+      "points": 1.8,
+      "games": 17
+    },
+    {
+      "playerId": "7436",
+      "position": "WR",
+      "points": 1.1,
+      "games": 6
+    },
+    {
+      "playerId": "7496",
+      "position": "WR",
+      "points": 71,
+      "games": 14
+    },
+    {
+      "playerId": "7523",
+      "position": "QB",
+      "points": 276.54,
+      "games": 16
+    },
+    {
+      "playerId": "7525",
+      "position": "WR",
+      "points": 187.1,
+      "games": 16
+    },
+    {
+      "playerId": "7526",
+      "position": "WR",
+      "points": 162.6,
+      "games": 14
+    },
+    {
+      "playerId": "7527",
+      "position": "QB",
+      "points": 118.4,
+      "games": 11
+    },
+    {
+      "playerId": "7528",
+      "position": "RB",
+      "points": 181,
+      "games": 17
+    },
+    {
+      "playerId": "7529",
+      "position": "RB",
+      "points": 9.1,
+      "games": 7
+    },
+    {
+      "playerId": "7536",
+      "position": "TE",
+      "points": 10.6,
+      "games": 15
+    },
+    {
+      "playerId": "7538",
+      "position": "QB",
+      "points": 126.94,
+      "games": 12
+    },
+    {
+      "playerId": "7543",
+      "position": "RB",
+      "points": 253.4,
+      "games": 17
+    },
+    {
+      "playerId": "7547",
+      "position": "WR",
+      "points": 272.4,
+      "games": 16
+    },
+    {
+      "playerId": "7551",
+      "position": "RB",
+      "points": 1.5,
+      "games": 4
+    },
+    {
+      "playerId": "7553",
+      "position": "TE",
+      "points": 110.8,
+      "games": 17
+    },
+    {
+      "playerId": "7559",
+      "position": "WR",
+      "points": 28.5,
+      "games": 17
+    },
+    {
+      "playerId": "7561",
+      "position": "RB",
+      "points": 44.5,
+      "games": 11
+    },
+    {
+      "playerId": "7562",
+      "position": "WR",
+      "points": 92.9,
+      "games": 16
+    },
+    {
+      "playerId": "7564",
+      "position": "WR",
+      "points": 212.72,
+      "games": 16
+    },
+    {
+      "playerId": "7565",
+      "position": "WR",
+      "points": 23.4,
+      "games": 9
+    },
+    {
+      "playerId": "7567",
+      "position": "RB",
+      "points": 82.38,
+      "games": 16
+    },
+    {
+      "playerId": "7568",
+      "position": "TE",
+      "points": 42.4,
+      "games": 14
+    },
+    {
+      "playerId": "7569",
+      "position": "WR",
+      "points": 221.4,
+      "games": 15
+    },
+    {
+      "playerId": "7571",
+      "position": "WR",
+      "points": 60.5,
+      "games": 16
+    },
+    {
+      "playerId": "7585",
+      "position": "QB",
+      "points": 17.82,
+      "games": 6
+    },
+    {
+      "playerId": "7587",
+      "position": "WR",
+      "points": 29.96,
+      "games": 17
+    },
+    {
+      "playerId": "7588",
+      "position": "RB",
+      "points": 155.7,
+      "games": 16
+    },
+    {
+      "playerId": "7591",
+      "position": "QB",
+      "points": 239.18,
+      "games": 13
+    },
+    {
+      "playerId": "7593",
+      "position": "RB",
+      "points": 18.8,
+      "games": 14
+    },
+    {
+      "playerId": "7594",
+      "position": "RB",
+      "points": 163,
+      "games": 17
+    },
+    {
+      "playerId": "7595",
+      "position": "WR",
+      "points": 7.6,
+      "games": 11
+    },
+    {
+      "playerId": "7596",
+      "position": "WR",
+      "points": 102.6,
+      "games": 17
+    },
+    {
+      "playerId": "7597",
+      "position": "TE",
+      "points": 3.8,
+      "games": 5
+    },
+    {
+      "playerId": "7600",
+      "position": "TE",
+      "points": 61.8,
+      "games": 12
+    },
+    {
+      "playerId": "7601",
+      "position": "WR",
+      "points": 85,
+      "games": 17
+    },
+    {
+      "playerId": "7602",
+      "position": "TE",
+      "points": 58,
+      "games": 15
+    },
+    {
+      "playerId": "7605",
+      "position": "QB",
+      "points": -0.1,
+      "games": 2
+    },
+    {
+      "playerId": "7606",
+      "position": "WR",
+      "points": 39.5,
+      "games": 13
+    },
+    {
+      "playerId": "7607",
+      "position": "RB",
+      "points": 46.8,
+      "games": 15
+    },
+    {
+      "playerId": "7608",
+      "position": "RB",
+      "points": 102.5,
+      "games": 12
+    },
+    {
+      "playerId": "7611",
+      "position": "RB",
+      "points": 126.7,
+      "games": 12
+    },
+    {
+      "playerId": "7612",
+      "position": "WR",
+      "points": 0.5,
+      "games": 4
+    },
+    {
+      "playerId": "7670",
+      "position": "WR",
+      "points": 87.7,
+      "games": 10
+    },
+    {
+      "playerId": "7694",
+      "position": "TE",
+      "points": 48.9,
+      "games": 16
+    },
+    {
+      "playerId": "7716",
+      "position": "TE",
+      "points": 24.6,
+      "games": 17
+    },
+    {
+      "playerId": "7720",
+      "position": "RB",
+      "points": 1.3,
+      "games": 9
+    },
+    {
+      "playerId": "7746",
+      "position": "WR",
+      "points": 2.9,
+      "games": 16
+    },
+    {
+      "playerId": "7757",
+      "position": "WR",
+      "points": 17.5,
+      "games": 17
+    },
+    {
+      "playerId": "7771",
+      "position": "RB",
+      "points": 2.7,
+      "games": 4
+    },
+    {
+      "playerId": "7794",
+      "position": "RB",
+      "points": 1.6,
+      "games": 8
+    },
+    {
+      "playerId": "7812",
+      "position": "WR",
+      "points": 7.4,
+      "games": 6
+    },
+    {
+      "playerId": "7828",
+      "position": "TE",
+      "points": 56.6,
+      "games": 17
+    },
+    {
+      "playerId": "7842",
+      "position": "TE",
+      "points": 22,
+      "games": 17
+    },
+    {
+      "playerId": "7891",
+      "position": "TE",
+      "points": 21.6,
+      "games": 14
+    },
+    {
+      "playerId": "7944",
+      "position": "WR",
+      "points": 5,
+      "games": 4
+    },
+    {
+      "playerId": "7946",
+      "position": "TE",
+      "points": 6.3,
+      "games": 17
+    },
+    {
+      "playerId": "7989",
+      "position": "WR",
+      "points": 2,
+      "games": 10
+    },
+    {
+      "playerId": "8013",
+      "position": "WR",
+      "points": 14.8,
+      "games": 17
+    },
+    {
+      "playerId": "8110",
+      "position": "TE",
+      "points": 141.6,
+      "games": 17
+    },
+    {
+      "playerId": "8111",
+      "position": "TE",
+      "points": 93,
+      "games": 17
+    },
+    {
+      "playerId": "8112",
+      "position": "WR",
+      "points": 139.88,
+      "games": 16
+    },
+    {
+      "playerId": "8114",
+      "position": "WR",
+      "points": 2.2,
+      "games": 2
+    },
+    {
+      "playerId": "8116",
+      "position": "RB",
+      "points": 41.3,
+      "games": 17
+    },
+    {
+      "playerId": "8117",
+      "position": "WR",
+      "points": 47.8,
+      "games": 17
+    },
+    {
+      "playerId": "8118",
+      "position": "WR",
+      "points": 41.7,
+      "games": 15
+    },
+    {
+      "playerId": "8119",
+      "position": "WR",
+      "points": 100.3,
+      "games": 17
+    },
+    {
+      "playerId": "8121",
+      "position": "WR",
+      "points": 144.9,
+      "games": 17
+    },
+    {
+      "playerId": "8122",
+      "position": "RB",
+      "points": 2.6,
+      "games": 2
+    },
+    {
+      "playerId": "8125",
+      "position": "WR",
+      "points": 44.2,
+      "games": 17
+    },
+    {
+      "playerId": "8126",
+      "position": "WR",
+      "points": 103.2,
+      "games": 15
+    },
+    {
+      "playerId": "8127",
+      "position": "TE",
+      "points": 18.2,
+      "games": 15
+    },
+    {
+      "playerId": "8129",
+      "position": "RB",
+      "points": 76.2,
+      "games": 14
+    },
+    {
+      "playerId": "8130",
+      "position": "TE",
+      "points": 141,
+      "games": 17
+    },
+    {
+      "playerId": "8131",
+      "position": "TE",
+      "points": 86.1,
+      "games": 17
+    },
+    {
+      "playerId": "8132",
+      "position": "RB",
+      "points": 128.6,
+      "games": 17
+    },
+    {
+      "playerId": "8134",
+      "position": "WR",
+      "points": 93.6,
+      "games": 17
+    },
+    {
+      "playerId": "8135",
+      "position": "WR",
+      "points": 31.9,
+      "games": 11
+    },
+    {
+      "playerId": "8136",
+      "position": "RB",
+      "points": 235.9,
+      "games": 17
+    },
+    {
+      "playerId": "8137",
+      "position": "WR",
+      "points": 177.3,
+      "games": 17
+    },
+    {
+      "playerId": "8138",
+      "position": "RB",
+      "points": 210.7,
+      "games": 17
+    },
+    {
+      "playerId": "8139",
+      "position": "RB",
+      "points": 66.4,
+      "games": 17
+    },
+    {
+      "playerId": "8140",
+      "position": "WR",
+      "points": 8.3,
+      "games": 10
+    },
+    {
+      "playerId": "8142",
+      "position": "WR",
+      "points": 79.4,
+      "games": 17
+    },
+    {
+      "playerId": "8143",
+      "position": "RB",
+      "points": 189.2,
+      "games": 17
+    },
+    {
+      "playerId": "8144",
+      "position": "WR",
+      "points": 187.8,
+      "games": 16
+    },
+    {
+      "playerId": "8145",
+      "position": "TE",
+      "points": 23.1,
+      "games": 15
+    },
+    {
+      "playerId": "8146",
+      "position": "WR",
+      "points": 165.7,
+      "games": 17
+    },
+    {
+      "playerId": "8147",
+      "position": "WR",
+      "points": 24.2,
+      "games": 16
+    },
+    {
+      "playerId": "8148",
+      "position": "WR",
+      "points": 68.3,
+      "games": 12
+    },
+    {
+      "playerId": "8150",
+      "position": "RB",
+      "points": 239,
+      "games": 12
+    },
+    {
+      "playerId": "8151",
+      "position": "RB",
+      "points": 184.9,
+      "games": 15
+    },
+    {
+      "playerId": "8153",
+      "position": "RB",
+      "points": 16,
+      "games": 9
+    },
+    {
+      "playerId": "8154",
+      "position": "RB",
+      "points": 180.1,
+      "games": 15
+    },
+    {
+      "playerId": "8155",
+      "position": "RB",
+      "points": 252.5,
+      "games": 17
+    },
+    {
+      "playerId": "8157",
+      "position": "QB",
+      "points": 78.18,
+      "games": 10
+    },
+    {
+      "playerId": "8159",
+      "position": "QB",
+      "points": 188.64,
+      "games": 15
+    },
+    {
+      "playerId": "8160",
+      "position": "QB",
+      "points": 114.2,
+      "games": 12
+    },
+    {
+      "playerId": "8161",
+      "position": "QB",
+      "points": 3.06,
+      "games": 3
+    },
+    {
+      "playerId": "8162",
+      "position": "QB",
+      "points": 278.04,
+      "games": 17
+    },
+    {
+      "playerId": "8167",
+      "position": "WR",
+      "points": 87.3,
+      "games": 9
+    },
+    {
+      "playerId": "8168",
+      "position": "WR",
+      "points": 43.2,
+      "games": 14
+    },
+    {
+      "playerId": "8170",
+      "position": "TE",
+      "points": 3.8,
+      "games": 15
+    },
+    {
+      "playerId": "8171",
+      "position": "WR",
+      "points": 23.6,
+      "games": 9
+    },
+    {
+      "playerId": "8172",
+      "position": "TE",
+      "points": 4,
+      "games": 2
+    },
+    {
+      "playerId": "8174",
+      "position": "RB",
+      "points": 19.8,
+      "games": 4
+    },
+    {
+      "playerId": "8177",
+      "position": "TE",
+      "points": 5.9,
+      "games": 15
+    },
+    {
+      "playerId": "8180",
+      "position": "WR",
+      "points": 4.4,
+      "games": 6
+    },
+    {
+      "playerId": "8181",
+      "position": "RB",
+      "points": 30.2,
+      "games": 17
+    },
+    {
+      "playerId": "8183",
+      "position": "QB",
+      "points": 306.6,
+      "games": 17
+    },
+    {
+      "playerId": "8188",
+      "position": "WR",
+      "points": 20.7,
+      "games": 9
+    },
+    {
+      "playerId": "8194",
+      "position": "RB",
+      "points": 2.8,
+      "games": 6
+    },
+    {
+      "playerId": "8195",
+      "position": "RB",
+      "points": 17.6,
+      "games": 9
+    },
+    {
+      "playerId": "8197",
+      "position": "TE",
+      "points": 7.8,
+      "games": 8
+    },
+    {
+      "playerId": "8204",
+      "position": "WR",
+      "points": 37.9,
+      "games": 5
+    },
+    {
+      "playerId": "8205",
+      "position": "RB",
+      "points": 191.9,
+      "games": 14
+    },
+    {
+      "playerId": "8207",
+      "position": "RB",
+      "points": 15.1,
+      "games": 6
+    },
+    {
+      "playerId": "8210",
+      "position": "TE",
+      "points": 86.4,
+      "games": 17
+    },
+    {
+      "playerId": "8211",
+      "position": "RB",
+      "points": 2.1,
+      "games": 1
+    },
+    {
+      "playerId": "8214",
+      "position": "TE",
+      "points": 17.5,
+      "games": 12
+    },
+    {
+      "playerId": "8221",
+      "position": "RB",
+      "points": 12,
+      "games": 8
+    },
+    {
+      "playerId": "8223",
+      "position": "WR",
+      "points": 9.1,
+      "games": 14
+    },
+    {
+      "playerId": "8225",
+      "position": "TE",
+      "points": 38,
+      "games": 17
+    },
+    {
+      "playerId": "8227",
+      "position": "TE",
+      "points": 4.3,
+      "games": 7
+    },
+    {
+      "playerId": "8228",
+      "position": "RB",
+      "points": 165.9,
+      "games": 17
+    },
+    {
+      "playerId": "8230",
+      "position": "RB",
+      "points": 90.5,
+      "games": 17
+    },
+    {
+      "playerId": "8235",
+      "position": "WR",
+      "points": 11.8,
+      "games": 11
+    },
+    {
+      "playerId": "8249",
+      "position": "TE",
+      "points": 19.5,
+      "games": 7
+    },
+    {
+      "playerId": "8253",
+      "position": "WR",
+      "points": 26.4,
+      "games": 17
+    },
+    {
+      "playerId": "8255",
+      "position": "RB",
+      "points": 14.1,
+      "games": 12
+    },
+    {
+      "playerId": "8408",
+      "position": "RB",
+      "points": 43.2,
+      "games": 17
+    },
+    {
+      "playerId": "8414",
+      "position": "WR",
+      "points": 6.2,
+      "games": 16
+    },
+    {
+      "playerId": "8435",
+      "position": "WR",
+      "points": 0.7,
+      "games": 1
+    },
+    {
+      "playerId": "8484",
+      "position": "TE",
+      "points": 6.7,
+      "games": 16
+    },
+    {
+      "playerId": "8489",
+      "position": "TE",
+      "points": 31.2,
+      "games": 12
+    },
+    {
+      "playerId": "8500",
+      "position": "TE",
+      "points": 1.7,
+      "games": 9
+    },
+    {
+      "playerId": "8523",
+      "position": "TE",
+      "points": 2.7,
+      "games": 2
+    },
+    {
+      "playerId": "8583",
+      "position": "TE",
+      "points": 27,
+      "games": 16
+    },
+    {
+      "playerId": "8676",
+      "position": "WR",
+      "points": 132.6,
+      "games": 15
+    },
+    {
+      "playerId": "8756",
+      "position": "WR",
+      "points": 63.9,
+      "games": 13
+    },
+    {
+      "playerId": "8840",
+      "position": "TE",
+      "points": 1.1,
+      "games": 2
+    },
+    {
+      "playerId": "8885",
+      "position": "TE",
+      "points": 1.4,
+      "games": 6
+    },
+    {
+      "playerId": "8917",
+      "position": "WR",
+      "points": 53.7,
+      "games": 16
+    },
+    {
+      "playerId": "9220",
+      "position": "RB",
+      "points": 1.2,
+      "games": 1
+    },
+    {
+      "playerId": "9221",
+      "position": "RB",
+      "points": 216.1,
+      "games": 15
+    },
+    {
+      "playerId": "9222",
+      "position": "RB",
+      "points": 1.9,
+      "games": 10
+    },
+    {
+      "playerId": "9224",
+      "position": "RB",
+      "points": 46.5,
+      "games": 12
+    },
+    {
+      "playerId": "9225",
+      "position": "RB",
+      "points": 22.3,
+      "games": 17
+    },
+    {
+      "playerId": "9226",
+      "position": "RB",
+      "points": 177.2,
+      "games": 11
+    },
+    {
+      "playerId": "9227",
+      "position": "RB",
+      "points": 12.8,
+      "games": 6
+    },
+    {
+      "playerId": "9228",
+      "position": "QB",
+      "points": 166.38,
+      "games": 16
+    },
+    {
+      "playerId": "9229",
+      "position": "QB",
+      "points": 73.68,
+      "games": 4
+    },
+    {
+      "playerId": "9231",
+      "position": "QB",
+      "points": 3.12,
+      "games": 3
+    },
+    {
+      "playerId": "9479",
+      "position": "TE",
+      "points": 9.6,
+      "games": 17
+    },
+    {
+      "playerId": "9480",
+      "position": "TE",
+      "points": 12,
+      "games": 14
+    },
+    {
+      "playerId": "9481",
+      "position": "TE",
+      "points": 58.2,
+      "games": 11
+    },
+    {
+      "playerId": "9482",
+      "position": "TE",
+      "points": 57.9,
+      "games": 14
+    },
+    {
+      "playerId": "9484",
+      "position": "TE",
+      "points": 63,
+      "games": 17
+    },
+    {
+      "playerId": "9486",
+      "position": "WR",
+      "points": 100.26,
+      "games": 15
+    },
+    {
+      "playerId": "9487",
+      "position": "WR",
+      "points": 31.2,
+      "games": 9
+    },
+    {
+      "playerId": "9488",
+      "position": "WR",
+      "points": 118.3,
+      "games": 17
+    },
+    {
+      "playerId": "9490",
+      "position": "WR",
+      "points": 27.4,
+      "games": 17
+    },
+    {
+      "playerId": "9492",
+      "position": "WR",
+      "points": 76.2,
+      "games": 17
+    },
+    {
+      "playerId": "9493",
+      "position": "WR",
+      "points": 246,
+      "games": 17
+    },
+    {
+      "playerId": "9494",
+      "position": "WR",
+      "points": 59.7,
+      "games": 16
+    },
+    {
+      "playerId": "9495",
+      "position": "WR",
+      "points": 8,
+      "games": 10
+    },
+    {
+      "playerId": "9497",
+      "position": "WR",
+      "points": 48.8,
+      "games": 17
+    },
+    {
+      "playerId": "9500",
+      "position": "WR",
+      "points": 123.1,
+      "games": 17
+    },
+    {
+      "playerId": "9501",
+      "position": "WR",
+      "points": 82.7,
+      "games": 14
+    },
+    {
+      "playerId": "9502",
+      "position": "WR",
+      "points": 141.5,
+      "games": 11
+    },
+    {
+      "playerId": "9504",
+      "position": "WR",
+      "points": 2.9,
+      "games": 5
+    },
+    {
+      "playerId": "9505",
+      "position": "RB",
+      "points": 11.5,
+      "games": 7
+    },
+    {
+      "playerId": "9506",
+      "position": "RB",
+      "points": 4.2,
+      "games": 11
+    },
+    {
+      "playerId": "9508",
+      "position": "RB",
+      "points": 127.8,
+      "games": 17
+    },
+    {
+      "playerId": "9509",
+      "position": "RB",
+      "points": 217.3,
+      "games": 17
+    },
+    {
+      "playerId": "9511",
+      "position": "RB",
+      "points": 65.4,
+      "games": 8
+    },
+    {
+      "playerId": "9753",
+      "position": "RB",
+      "points": 89.6,
+      "games": 16
+    },
+    {
+      "playerId": "9754",
+      "position": "WR",
+      "points": 75,
+      "games": 17
+    },
+    {
+      "playerId": "9756",
+      "position": "WR",
+      "points": 186.3,
+      "games": 17
+    },
+    {
+      "playerId": "9757",
+      "position": "RB",
+      "points": 38.3,
+      "games": 8
+    },
+    {
+      "playerId": "9758",
+      "position": "QB",
+      "points": 280.52,
+      "games": 15
+    },
+    {
+      "playerId": "9997",
+      "position": "WR",
+      "points": 167.9,
+      "games": 16
+    },
+    {
+      "playerId": "9999",
+      "position": "QB",
+      "points": 108.02,
+      "games": 9
+    },
+    {
+      "playerId": "10212",
+      "position": "TE",
+      "points": 19.9,
+      "games": 11
+    },
+    {
+      "playerId": "10213",
+      "position": "WR",
+      "points": 62.3,
+      "games": 16
+    },
+    {
+      "playerId": "10214",
+      "position": "TE",
+      "points": 20.5,
+      "games": 15
+    },
+    {
+      "playerId": "10217",
+      "position": "QB",
+      "points": 9.48,
+      "games": 7
+    },
+    {
+      "playerId": "10218",
+      "position": "WR",
+      "points": 17.9,
+      "games": 16
+    },
+    {
+      "playerId": "10219",
+      "position": "RB",
+      "points": 36.9,
+      "games": 13
+    },
+    {
+      "playerId": "10220",
+      "position": "TE",
+      "points": 29.7,
+      "games": 12
+    },
+    {
+      "playerId": "10221",
+      "position": "WR",
+      "points": 28.8,
+      "games": 17
+    },
+    {
+      "playerId": "10222",
+      "position": "WR",
+      "points": 185.2,
+      "games": 16
+    },
+    {
+      "playerId": "10223",
+      "position": "RB",
+      "points": 10,
+      "games": 13
+    },
+    {
+      "playerId": "10225",
+      "position": "WR",
+      "points": 63.3,
+      "games": 15
+    },
+    {
+      "playerId": "10226",
+      "position": "WR",
+      "points": 43.1,
+      "games": 16
+    },
+    {
+      "playerId": "10227",
+      "position": "TE",
+      "points": 8.3,
+      "games": 13
+    },
+    {
+      "playerId": "10228",
+      "position": "WR",
+      "points": 17.2,
+      "games": 11
+    },
+    {
+      "playerId": "10229",
+      "position": "WR",
+      "points": 173,
+      "games": 16
+    },
+    {
+      "playerId": "10231",
+      "position": "TE",
+      "points": 29.3,
+      "games": 11
+    },
+    {
+      "playerId": "10232",
+      "position": "WR",
+      "points": 95.5,
+      "games": 13
+    },
+    {
+      "playerId": "10234",
+      "position": "WR",
+      "points": 28.2,
+      "games": 17
+    },
+    {
+      "playerId": "10235",
+      "position": "RB",
+      "points": 85.1,
+      "games": 15
+    },
+    {
+      "playerId": "10236",
+      "position": "TE",
+      "points": 113.8,
+      "games": 16
+    },
+    {
+      "playerId": "10444",
+      "position": "WR",
+      "points": 33.7,
+      "games": 14
+    },
+    {
+      "playerId": "10859",
+      "position": "TE",
+      "points": 196.3,
+      "games": 17
+    },
+    {
+      "playerId": "10862",
+      "position": "QB",
+      "points": 26.1,
+      "games": 8
+    },
+    {
+      "playerId": "10863",
+      "position": "WR",
+      "points": 54.6,
+      "games": 10
+    },
+    {
+      "playerId": "10866",
+      "position": "QB",
+      "points": 132.82,
+      "games": 11
+    },
+    {
+      "playerId": "10867",
+      "position": "WR",
+      "points": 47.4,
+      "games": 17
+    },
+    {
+      "playerId": "10871",
+      "position": "TE",
+      "points": 22.5,
+      "games": 17
+    },
+    {
+      "playerId": "10983",
+      "position": "QB",
+      "points": 1.28,
+      "games": 2
+    },
+    {
+      "playerId": "11034",
+      "position": "WR",
+      "points": 9.4,
+      "games": 7
+    },
+    {
+      "playerId": "11046",
+      "position": "WR",
+      "points": 0.8,
+      "games": 10
+    },
+    {
+      "playerId": "11053",
+      "position": "WR",
+      "points": 0.7,
+      "games": 9
+    },
+    {
+      "playerId": "11082",
+      "position": "TE",
+      "points": 10.1,
+      "games": 17
+    },
+    {
+      "playerId": "11114",
+      "position": "RB",
+      "points": 2.9,
+      "games": 4
+    },
+    {
+      "playerId": "11139",
+      "position": "WR",
+      "points": 5.3,
+      "games": 9
+    },
+    {
+      "playerId": "11199",
+      "position": "RB",
+      "points": 62.8,
+      "games": 14
+    },
+    {
+      "playerId": "11210",
+      "position": "WR",
+      "points": 26,
+      "games": 13
+    },
+    {
+      "playerId": "11256",
+      "position": "QB",
+      "points": 59.26,
+      "games": 5
+    },
+    {
+      "playerId": "11292",
+      "position": "QB",
+      "points": 96.54,
+      "games": 9
+    },
+    {
+      "playerId": "11306",
+      "position": "WR",
+      "points": 48.2,
+      "games": 17
+    },
+    {
+      "playerId": "11311",
+      "position": "WR",
+      "points": 14.1,
+      "games": 7
+    },
+    {
+      "playerId": "11370",
+      "position": "RB",
+      "points": 10.6,
+      "games": 9
+    },
+    {
+      "playerId": "11371",
+      "position": "TE",
+      "points": 5.8,
+      "games": 15
+    },
+    {
+      "playerId": "11433",
+      "position": "TE",
+      "points": 4.2,
+      "games": 10
+    },
+    {
+      "playerId": "11435",
+      "position": "RB",
+      "points": 12.8,
+      "games": 7
+    },
+    {
+      "playerId": "11439",
+      "position": "RB",
+      "points": 90.5,
+      "games": 17
+    },
+    {
+      "playerId": "HOU",
+      "position": "DEF",
+      "points": 138,
+      "games": 17
+    },
+    {
+      "playerId": "NE",
+      "position": "DEF",
+      "points": 118,
+      "games": 17
+    },
+    {
+      "playerId": "BAL",
+      "position": "DEF",
+      "points": 182,
+      "games": 17
+    },
+    {
+      "playerId": "PIT",
+      "position": "DEF",
+      "points": 156,
+      "games": 17
+    },
+    {
+      "playerId": "IND",
+      "position": "DEF",
+      "points": 150,
+      "games": 17
+    },
+    {
+      "playerId": "ARI",
+      "position": "DEF",
+      "points": 66,
+      "games": 17
+    },
+    {
+      "playerId": "SEA",
+      "position": "DEF",
+      "points": 116,
+      "games": 17
+    },
+    {
+      "playerId": "LV",
+      "position": "DEF",
+      "points": 154,
+      "games": 17
+    },
+    {
+      "playerId": "NYJ",
+      "position": "DEF",
+      "points": 167,
+      "games": 17
+    },
+    {
+      "playerId": "DAL",
+      "position": "DEF",
+      "points": 188,
+      "games": 17
+    },
+    {
+      "playerId": "WAS",
+      "position": "DEF",
+      "points": 64,
+      "games": 17
+    },
+    {
+      "playerId": "LAC",
+      "position": "DEF",
+      "points": 121,
+      "games": 17
+    },
+    {
+      "playerId": "TB",
+      "position": "DEF",
+      "points": 145,
+      "games": 17
+    },
+    {
+      "playerId": "CLE",
+      "position": "DEF",
+      "points": 166,
+      "games": 17
+    },
+    {
+      "playerId": "ATL",
+      "position": "DEF",
+      "points": 113,
+      "games": 17
+    },
+    {
+      "playerId": "CAR",
+      "position": "DEF",
+      "points": 70,
+      "games": 17
+    },
+    {
+      "playerId": "JAX",
+      "position": "DEF",
+      "points": 125,
+      "games": 17
+    },
+    {
+      "playerId": "LAR",
+      "position": "DEF",
+      "points": 83,
+      "games": 17
+    },
+    {
+      "playerId": "NO",
+      "position": "DEF",
+      "points": 144,
+      "games": 17
+    },
+    {
+      "playerId": "GB",
+      "position": "DEF",
+      "points": 118,
+      "games": 17
+    },
+    {
+      "playerId": "MIA",
+      "position": "DEF",
+      "points": 158,
+      "games": 17
+    },
+    {
+      "playerId": "DET",
+      "position": "DEF",
+      "points": 114,
+      "games": 17
+    },
+    {
+      "playerId": "BUF",
+      "position": "DEF",
+      "points": 167,
+      "games": 17
+    },
+    {
+      "playerId": "PHI",
+      "position": "DEF",
+      "points": 109,
+      "games": 17
+    },
+    {
+      "playerId": "SF",
+      "position": "DEF",
+      "points": 145,
+      "games": 17
+    },
+    {
+      "playerId": "NYG",
+      "position": "DEF",
+      "points": 144,
+      "games": 17
+    },
+    {
+      "playerId": "TEN",
+      "position": "DEF",
+      "points": 104,
+      "games": 17
+    },
+    {
+      "playerId": "CHI",
+      "position": "DEF",
+      "points": 126,
+      "games": 17
+    },
+    {
+      "playerId": "CIN",
+      "position": "DEF",
+      "points": 122,
+      "games": 17
+    },
+    {
+      "playerId": "DEN",
+      "position": "DEF",
+      "points": 130,
+      "games": 17
+    },
+    {
+      "playerId": "KC",
+      "position": "DEF",
+      "points": 139,
+      "games": 17
+    },
+    {
+      "playerId": "MIN",
+      "position": "DEF",
+      "points": 143,
+      "games": 17
+    }
+  ]
+}

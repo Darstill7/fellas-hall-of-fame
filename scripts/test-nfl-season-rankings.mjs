@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {rankSeason,positions} from '../platform/nfl-season-rankings.mjs';
+const players=Array.from({length:105},(_,i)=>({playerId:String(i+1),position:positions[i%5],points:i<2?300:i===5?300:200-i,games:16}));
+const receipt={schema:'fellas-nfl-season-scoring-v1',population:'all-eligible-nfl-players',scoring:'half-ppr',year:2025,throughWeek:18,complete:true,source:'synthetic test only',players};
+const rows=rankSeason(receipt),get=id=>rows.find(r=>r.playerId===String(id));
+assert.equal(get(1).overallRank,1);assert.equal(get(2).overallRank,1);assert.equal(get(6).overallRank,1);assert.equal(get(3).overallRank,4);
+assert.equal(get(1).positionRank,1);assert.equal(get(6).positionRank,1);assert.equal(get(11).positionRank,3);
+assert.equal(get(1).pointsPerGame,18.75);
+assert.deepEqual(rankSeason({...receipt,players:[...players].reverse()}),rows);
+for(const change of [{population:'fellas-rosters-only'},{scoring:'ppr'},{throughWeek:14},{players:players.slice(0,90)},{players:[...players,players[0]]},{players:players.map(p=>({...p,position:'WR'}))},{players:players.map(p=>({...p,games:0}))}])assert.throws(()=>rankSeason({...receipt,...change}));
+assert.equal(rankSeason({...receipt,year:2026,throughWeek:12,complete:false,players:players.map(p=>({...p,games:12}))})[0].complete,false);
+console.log('PASS NFL season ranking ties, deterministic ordering, coverage and malformed receipt rejection');

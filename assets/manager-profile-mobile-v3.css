@@ -1158,3 +1158,19 @@ body.premium-franchise .profile-feature-directory .profile-feature-group[open]>.
 @media(max-width:650px){
  body.premium-franchise main>.hero>.eyebrow{display:none!important}
 }
+
+/* Final franchise editorial pass. Preserve all interactive chapters and evidence. */
+body.premium-franchise.profile-landing .hof-career-exhibit{background:#142833;box-shadow:none;border-left-width:2px;border-radius:8px}
+body.premium-franchise.profile-landing #profile-season-pulse{background:#142833;border-top-width:2px;box-shadow:none}
+body.premium-franchise .profile-feature-directory .profile-feature-group{background:#142833;box-shadow:none;border-radius:8px;border-top-width:1px;border-color:#405566}
+body.premium-franchise .profile-feature-directory .profile-feature-group[open]{border-color:#a99161}
+body.premium-franchise .profile-feature-directory .profile-feature-group>summary::before{color:#acbbc7;font-size:clamp(23px,5vw,31px)}
+body.premium-franchise .profile-feature-directory .profile-feature-group>summary::after{color:#acbbc7}
+body.premium-franchise .profile-feature-directory .profile-feature-group>summary strong{font-weight:650;letter-spacing:-.015em}
+body.premium-franchise .profile-feature-directory .profile-feature-group>summary span{color:#afbdc8}
+@media(max-width:650px){
+ body.premium-franchise .profile-feature-directory .profile-feature-groups{gap:8px}
+ body.premium-franchise .profile-feature-directory .profile-feature-group>summary{min-height:64px;padding-block:10px;column-gap:8px}
+ body.premium-franchise .profile-feature-directory .profile-feature-group>summary span{font-size:12px}
+ body.premium-franchise .hof-manager-select{font-size:16px}
+}
