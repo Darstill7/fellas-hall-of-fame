@@ -1,9 +1,10 @@
+import {readCentralMuseum} from './read-central-museum.mjs';
 // Championship trade history must follow exact archived playoff starters and receiving-side trades.
 // Does NOT claim a trade was necessary for a win or infer replacement lineups.
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-const archive=read('data/trade_museum_stage66.json');
+const archive=readCentralMuseum();
 const boxes=read('data/championship_player_boxscores_2020_2025_v1.json').games;
 const brackets=read('data/verified_sleeper_playoff_brackets_2020_2025.json').seasons;
 const research=read('data/championship_trade_impact_receipts_2020_2025_v1.json');
