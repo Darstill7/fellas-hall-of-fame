@@ -35,6 +35,7 @@ jobs:
           set -euo pipefail
           git rev-parse HEAD
           cp ../evidence/scripts/review-flaim-weekly-evidence.mjs scripts/
+          cp ../evidence/scripts/rehearsal-sync-weekly-manager-fallbacks.mjs scripts/sync-weekly-manager-fallbacks.mjs
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import {adaptFlaim} from './scripts/review-flaim-weekly-evidence.mjs';
