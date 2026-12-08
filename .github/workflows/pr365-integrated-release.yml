@@ -31,6 +31,11 @@ jobs:
           node scripts/test-player-milestone-watch.mjs
           node scripts/test-pages-release-parity.mjs
           node scripts/verify-core-consumers.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install editorial image dependency
+        run: python3 -m pip install Pillow==11.3.0
       - name: Verify editorial remains compatible
         run: |
           node scripts/test-editorial-preparation.mjs
