@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {buildPrimaryRecordBook} from '../assets/primary-record-book-data.mjs';
 import {verifyMuseumProjection} from './verify-central-museum-projection.mjs';
 const read=p=>JSON.parse(fs.readFileSync('data/'+p,'utf8'));
-const ledger=read('fellas-central-matchups-v1.json'),career=read('fellas-central-career-v1.json'),guide=read('fellas-central-season-guide-v1.json'),draft=read('v9_draft_engine.json'),brackets=read('fellas-central-playoffs-v1.json'),trades=verifyMuseumProjection(read('trade_museum_stage66.json'));
+const ledger=read('fellas-central-matchups-v1.json'),career=read('fellas-central-career-v1.json'),guide=read('fellas-central-season-guide-v1.json'),draft=read('v9_draft_engine.json'),brackets=read('fellas-central-playoffs-v1.json'),trades=verifyMuseumProjection();
 const book=buildPrimaryRecordBook(ledger,career,guide,draft,trades,brackets);
 const regular=ledger.games.filter(g=>g.stage==='regular');
 assert.equal(book.weekly.high.length,regular.length*2);
