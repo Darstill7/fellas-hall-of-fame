@@ -38,16 +38,24 @@ export function attributeTransactions({windows,policy,observations}){
    else byId.set(id,{receipt,providerWeeks:new Set([observation.providerWeek])});
   }
  }
- const attributed=[],pending=[],exceptions=[];
+ const attributed=[],pending=[],exceptions=[],lockedPeriodDrops=[];
  for(const [id,{receipt,providerWeeks}] of byId){
   const sourceWeeks=[...providerWeeks].sort((a,b)=>a-b);
   if(!['complete','failed'].includes(receipt.status)){pending.push({id,providerWeeks:sourceWeeks,status:receipt.status});continue}
   const processedAt=receipt.status_updated??(receipt.type==='free_agent'?receipt.created:null);
   if(!Number.isFinite(processedAt)){exceptions.push({id,providerWeeks:sourceWeeks,reason:'MISSING_PROCESSED_TIMESTAMP'});continue}
   const match=calendar.filter(w=>processedAt>=w.opens-(receipt.type==='waiver'?policy.waiverEarlyToleranceSeconds*1000:0)&&processedAt<w.closes);
+  if(match.length===0&&receipt.type==='free_agent'&&receipt.status==='complete'&&Object.keys(receipt.adds??{}).length===0&&Object.keys(receipt.drops??{}).length>0){
+   const previous=calendar.filter(w=>w.closes<=processedAt).at(-1);
+   const next=calendar.find(w=>w.opens>processedAt);
+   if(previous&&(!next||next.week===previous.week+1)&&processedAt< (next?.opens??previous.closes+3*24*60*60*1000)){
+    lockedPeriodDrops.push({id,providerWeeks:sourceWeeks,processedAt,afterWeek:previous.week,beforeWeek:previous.week+1,receipt});continue;
+   }
+  }
   if(match.length!==1){exceptions.push({id,providerWeeks:sourceWeeks,processedAt,reason:'OUTSIDE_VERIFIED_TRANSACTION_WINDOW'});continue}
   attributed.push({id,providerWeeks:sourceWeeks,officialWeek:match[0].week,processedAt,waiverBatchToleranceUsed:processedAt<match[0].opens,receipt});
  }
  attributed.sort((a,b)=>a.processedAt-b.processedAt||a.id.localeCompare(b.id));
- return {attributed,pending,exceptions,ready:exceptions.length===0};
+ lockedPeriodDrops.sort((a,b)=>a.processedAt-b.processedAt||a.id.localeCompare(b.id));
+ return {attributed,pending,exceptions,lockedPeriodDrops,ready:exceptions.length===0};
 }
