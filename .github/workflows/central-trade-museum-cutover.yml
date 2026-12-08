@@ -39,6 +39,13 @@ jobs:
           node --input-type=module -e "import {verifyMuseumProjection} from './scripts/verify-central-museum-projection.mjs'; console.log('Verified trades:',verifyMuseumProjection().length)"
           node scripts/audit-weekly-publication.mjs | tee /tmp/trade-cutover/publication-audit.json
           git diff --stat
+      - name: Verify historical award ownership using central receipts
+        run: |
+          set -euo pipefail
+          node scripts/audit-unified-specialist-ownership.mjs
+          node scripts/verify-championship-trade-impact.mjs
+          node scripts/verify-playoff-trade-revenge.mjs
+          node scripts/verify-greatest-worst-trades.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
