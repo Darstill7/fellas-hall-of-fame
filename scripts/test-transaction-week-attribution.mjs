@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {attributeTransactions} from '../platform/transaction-week-attribution.mjs';
+const policy=JSON.parse(fs.readFileSync('config/autonomous-league-policy.json')).transactionPolicy;
+// Synthetic cutoff times are test inputs only, not asserted historical kickoff times.
+const windows=[{week:12,opensAt:'2026-11-25T18:05:00Z',finalGameKickoffAt:'2026-12-01T01:15:00Z',kickoffSource:'fixture'},{week:13,opensAt:'2026-12-02T18:05:00Z',finalGameKickoffAt:'2026-12-08T01:15:00Z',kickoffSource:'fixture'}];
+const row=(id,type,time,status='complete')=>({transaction_id:String(id),type,status,status_updated:Date.parse(time)});
+const a=row(1,'free_agent','2026-12-01T01:14:59Z'),b=row(2,'waiver','2026-12-02T18:04:46.378Z'),c=row(3,'free_agent','2026-12-02T18:05:00Z'),d=row(4,'waiver','2026-12-02T18:04:46.378Z','failed');
+const run=(transactions,other=[])=>attributeTransactions({policy,windows,observations:[{providerWeek:12,transactions},{providerWeek:13,transactions:other}]});
+const result=run([a,b,d],[b,c]);
+assert.equal(result.ready,true);
+assert.deepEqual(result.attributed.map(x=>[x.id,x.officialWeek]),[['1',12],['2',13],['4',13],['3',13]]);
+assert.deepEqual(result.attributed.find(x=>x.id==='2').providerWeeks,[12,13]);
+assert.equal(result.attributed.find(x=>x.id==='2').waiverBatchToleranceUsed,true);
+for(const time of ['2026-12-01T01:15:00Z','2026-12-01T12:00:00Z','2026-12-02T18:04:59Z'])assert.equal(run([row(5,'free_agent',time)]).exceptions.length,1);
+assert.equal(run([row(6,'waiver','2026-12-02T18:04:29Z')]).ready,false);
+assert.equal(run([row(7,'waiver','2026-12-02T18:05:01Z','pending')]).pending.length,1);
+assert.throws(()=>run([b],[{...b,status:'failed'}]));
+assert.throws(()=>run([b,b]));
+assert.throws(()=>attributeTransactions({policy,windows:[{...windows[0],kickoffSource:''}],observations:[]}));
+const daylight=[{week:5,opensAt:'2026-10-07T17:05:00Z',finalGameKickoffAt:'2026-10-13T00:15:00Z',kickoffSource:'fixture'}];
+assert.equal(attributeTransactions({policy,windows:daylight,observations:[]}).ready,true);
+// Real archived receipt timestamps, exercised against synthetic cutoff fixtures.
+const archive=JSON.parse(fs.readFileSync('data-integrity/reviewed-live-transaction-evidence/2026-week12.json'));
+const live=run(archive.rawTransactions);
+assert.equal(live.ready,true);
+assert.equal(live.attributed.filter(r=>r.officialWeek===12).length,10);
+assert.equal(live.attributed.filter(r=>r.officialWeek===13).length,4);
+assert.equal(live.attributed.filter(r=>r.officialWeek===13&&r.receipt.status==='complete').reduce((s,r)=>s+r.receipt.settings.waiver_bid,0),10);
+console.log('PASS: cutoff boundaries, waiver tolerance, DST, locked interval, receipt deduplication and four archived Week 13 waiver receipts');
