@@ -82,7 +82,8 @@ jobs:
           node scripts/verify-core-consumers.mjs
           node scripts/verify-franchise-timeline-freshness.mjs
           node scripts/verify-canonical-history.mjs
-          node scripts/audit-weekly-publication.mjs "--expected-week=$REVIEWED_WEEK"
+          node scripts/audit-weekly-publication.mjs "--expected-week=$REVIEWED_WEEK" | tee "$RUNNER_TEMP/publication-audit.json"
+          node -e "const x=require(process.env.RUNNER_TEMP+'/publication-audit.json');if(!x.publicationReady)process.exit(1)"
           echo "Reviewed Week $REVIEWED_WEEK regenerated from staged commit $STAGING_COMMIT" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$CANDIDATE" # don't mix staging evidence into the publication PR
       - name: Generate isolated next-major research preview (before initial publication)
