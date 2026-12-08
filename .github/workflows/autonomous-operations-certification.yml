@@ -10,6 +10,8 @@ on:
       - 'scripts/test-autonomous-postseason.mjs'
       - 'platform/transaction-week-attribution.mjs'
       - 'scripts/test-transaction-week-attribution.mjs'
+      - 'platform/official-receipt-change-classifier.mjs'
+      - 'scripts/test-official-receipt-change-classifier.mjs'
       - 'config/autonomous-league-policy.json'
       - '.github/workflows/autonomous-operations-certification.yml'
   push:
@@ -23,6 +25,8 @@ on:
       - 'scripts/test-autonomous-postseason.mjs'
       - 'platform/transaction-week-attribution.mjs'
       - 'scripts/test-transaction-week-attribution.mjs'
+      - 'platform/official-receipt-change-classifier.mjs'
+      - 'scripts/test-official-receipt-change-classifier.mjs'
       - 'config/autonomous-league-policy.json'
       - '.github/workflows/autonomous-operations-certification.yml'
   workflow_dispatch:
@@ -41,3 +45,4 @@ jobs:
           node scripts/test-autonomous-release-policy.mjs
           node scripts/test-autonomous-postseason.mjs
           node scripts/test-transaction-week-attribution.mjs
+          node scripts/test-official-receipt-change-classifier.mjs
