@@ -33,6 +33,28 @@ for(const doc of [f,p,t])for(const [source,sha] of Object.entries(doc.sources)){
  if(sources[source])assert.equal(sources[source],sha,'Conflicting source '+source);
  sources[source]=sha;
 }
+// Separate roster-only events do not contribute to acquisition or FAAB counts.
+const betweenWeekDrops=[];
+for(const year of [...new Set(p.identity.map(r=>r.year))]){
+ const source='data-integrity/between-week-roster-drops-'+year+'.json';
+ if(!fs.existsSync(source))continue;
+ const bytes=fs.readFileSync(source),doc=JSON.parse(bytes);
+ assert.equal(doc.schema,'fellas-between-week-roster-drops-v1');assert.equal(doc.year,year);
+ sources[source]=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+ const ids=new Set();
+ for(const r of doc.rows){
+  assert.equal(r.year,year);assert(typeof r.id==='string'&&!ids.has(r.id));ids.add(r.id);
+  assert(Number.isInteger(r.afterWeek)&&r.afterWeek>=1&&r.beforeWeek===r.afterWeek+1&&Number.isFinite(r.timestamp));
+  assert(!t.transactions.some(x=>x.year===year&&x.id===r.id),'Roster drop duplicated in weekly transaction facts');
+  assert(Array.isArray(r.drops)&&r.drops.length>0);
+  const players=new Set();
+  for(const d of r.drops){
+   assert(typeof d.playerId==='string'&&!players.has(d.playerId));players.add(d.playerId);
+   assert(p.identity.some(x=>x.year===year&&String(x.roster)===String(d.rosterId)),'Unknown drop owner');
+   betweenWeekDrops.push({...r,playerId:d.playerId,roster:String(d.rosterId)});
+  }
+ }
+}
 const receipts=loadHistoricalReceipts(p.identity);
 for(const [source,sha] of Object.entries(receipts.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
 const liveTransactions=loadLiveTransactionEvidence({identity:p.identity,matchups:f.matchups,transactions:t.transactions,claims:receipts.claims,acquisitions:receipts.acquisitions,root});
@@ -116,6 +138,7 @@ try{
  CREATE TABLE identity(year INTEGER NOT NULL,roster TEXT NOT NULL,manager TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,roster));
  CREATE TABLE starter(year INTEGER NOT NULL,week INTEGER NOT NULL,roster TEXT NOT NULL,player_id TEXT NOT NULL,points REAL NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,week,roster,player_id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
  CREATE TABLE draft_pick(year INTEGER NOT NULL,overall INTEGER NOT NULL,roster TEXT NOT NULL,player_id TEXT,payload TEXT NOT NULL,PRIMARY KEY(year,overall),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
+ CREATE TABLE between_week_roster_drop(year INTEGER NOT NULL,id TEXT NOT NULL,player_id TEXT NOT NULL,roster TEXT NOT NULL,after_week INTEGER NOT NULL,before_week INTEGER NOT NULL,timestamp INTEGER NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,id,player_id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster),CHECK(before_week=after_week+1));
  CREATE TABLE transaction_fact(year INTEGER NOT NULL,id TEXT NOT NULL,type TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,id));
  CREATE TABLE trade(year INTEGER NOT NULL,id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,id),FOREIGN KEY(year,id) REFERENCES transaction_fact(year,id));
  CREATE TABLE trade_side(year INTEGER NOT NULL,trade_id TEXT NOT NULL,roster TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(year,trade_id,roster),FOREIGN KEY(year,trade_id) REFERENCES trade(year,id),FOREIGN KEY(year,roster) REFERENCES identity(year,roster));
@@ -147,6 +170,8 @@ try{
  insert('INSERT INTO identity VALUES (?,?,?,?)',p.identity.map(r=>[r.year,r.roster,r.manager,j(r)]));
  insert('INSERT INTO starter VALUES (?,?,?,?,?,?)',p.starts.map(r=>[r.year,r.week,r.roster,r.playerId,r.points,j(r)]));
  insert('INSERT INTO draft_pick VALUES (?,?,?,?,?)',p.picks.map(r=>[r.year,r.overall,r.roster,r.playerId,j(r)]));
+ insert('INSERT INTO between_week_roster_drop VALUES (?,?,?,?,?,?,?,?)',betweenWeekDrops.map(r=>[r.year,r.id,r.playerId,r.roster,r.afterWeek,r.beforeWeek,r.timestamp,j(r)]));
+ assert.equal(db.prepare('SELECT count(*) AS n FROM between_week_roster_drop').get().n,betweenWeekDrops.length);
  insert('INSERT INTO transaction_fact VALUES (?,?,?,?)',t.transactions.map(r=>[r.year,r.id,r.type,j(r)]));
  insert('INSERT INTO trade VALUES (?,?,?)',f.trades.map(r=>[r.year,r.id,j(r)]));
  insert('INSERT INTO trade_side VALUES (?,?,?,?)',f.trades.flatMap(r=>r.sides.map(s=>[r.year,r.id,s.rosterId,j(s)])));
