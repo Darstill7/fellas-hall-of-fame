@@ -28,5 +28,14 @@
     "8": "dillionpanthers15",
     "9": "ckuhl5",
     "10": "birchhh"
+  },
+  "transactionPolicy": {
+    "timeZone": "America/Indiana/Indianapolis",
+    "waiverDay": "Wednesday",
+    "waiverTime": "13:05",
+    "waiverEarlyToleranceSeconds": 30,
+    "closeAt": "final-game-kickoff",
+    "attribution": "processed-time",
+    "providerLookbackWeeks": 2
   }
 }
