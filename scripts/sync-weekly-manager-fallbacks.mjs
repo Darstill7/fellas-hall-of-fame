@@ -22,13 +22,8 @@ for(const path of ['data/league.json','data/manager_legacy_resumes.json']){
  if(path.endsWith('manager_legacy_resumes.json'))for(const key of Object.keys(rows))if(careers[key==='Tom'?'Thommy':key])rows[key].record=record(key);
  changes.set(path,JSON.stringify(doc,null,2)+'\n');
 }
-const path='analytics/legacy.html',raw=read(path);
-const re=/(<script[^>]*id="legacyData"[^>]*>)([\s\S]*?)(<\/script>)/;
-if(!re.test(raw))throw Error('Missing legacy fallback');
-changes.set(path,raw.replace(re,(_,a,body,b)=>{
- const doc=JSON.parse(body);
- for(const row of doc.managers){const m=canonical(row.manager);row.career_wins=m.w;row.career_losses=m.l;row.career_ties=m.t;row.career_win_pct=(m.w+m.t/2)/m.games;if(!/2026 Week \d+/.test(row.record_scope))throw Error('Unexpected scope '+row.manager);row.record_scope=row.record_scope.replace(/2026 Week \d+/,'2026 Week '+week)}
- return a+JSON.stringify(doc)+b;
-}));
+// Legacy prototype now consumes central evidence; fail if retired inline data reappears.
+const legacy=read('analytics/legacy.html');
+if(/id="legacyData"/.test(legacy)||!legacy.includes('loadLegacyEvidence')||!legacy.includes('legacy-central-evidence.mjs'))throw Error('Legacy prototype is not using central evidence');
 for(const [path,next] of changes)if(next!==read(path))fs.writeFileSync(path,next);
 console.log('Manager hero, shared WLT and legacy fallback refresh through Week '+week);
