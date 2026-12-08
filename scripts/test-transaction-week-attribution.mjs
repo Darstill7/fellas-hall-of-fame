@@ -28,3 +28,15 @@ assert.equal(live.attributed.filter(r=>r.officialWeek===12).length,10);
 assert.equal(live.attributed.filter(r=>r.officialWeek===13).length,4);
 assert.equal(live.attributed.filter(r=>r.officialWeek===13&&r.receipt.status==='complete').reduce((s,r)=>s+r.receipt.settings.waiver_bid,0),10);
 console.log('PASS: cutoff boundaries, waiver tolerance, DST, locked interval, receipt deduplication and four archived Week 13 waiver receipts');
+
+const drop={...row(88,'free_agent','2026-12-08T21:47:49.225Z'),adds:null,drops:{'12529':1},roster_ids:[1]};
+const locked=run([drop]);
+assert.equal(locked.ready,true);
+assert.equal(locked.attributed.length,0);
+assert.equal(locked.lockedPeriodDrops.length,1);
+assert.equal(locked.lockedPeriodDrops[0].afterWeek,13);
+assert.equal(locked.lockedPeriodDrops[0].beforeWeek,14);
+assert.equal(run([{...drop,adds:{'999':1}}]).ready,false);
+assert.equal(run([{...drop,status:'failed'}]).ready,false);
+assert.equal(run([{...drop,status_updated:Date.parse('2026-12-12T18:00:00Z')}]).ready,false);
+console.log('PASS: standalone locked-period drops preserved; acquisitions remain locked');
