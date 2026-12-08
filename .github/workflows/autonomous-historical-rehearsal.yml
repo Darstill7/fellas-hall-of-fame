@@ -2,7 +2,10 @@ name: Autonomous historical import rehearsal
 on:
   push:
     branches: [development/autonomous-operations-v1]
-    paths: ['.github/workflows/autonomous-historical-rehearsal.yml']
+    paths:
+      - '.github/workflows/autonomous-historical-rehearsal.yml'
+      - 'scripts/prepare-autonomous-release-input.mjs'
+      - 'scripts/build-autonomous-shadow-release.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,6 +39,7 @@ jobs:
             cp "$p" "$RUNNER_TEMP/rehearsal/$p"
           done
           mkdir -p "$RUNNER_TEMP/rehearsal/data-integrity/reviewed-live-transaction-evidence"
+          cp data-integrity/reviewed-live-transaction-evidence/2026-week12.json "$RUNNER_TEMP/rehearsal/data-integrity/reviewed-live-transaction-evidence/"
           cp data-integrity/reviewed-live-transaction-evidence/2026-week13.json "$RUNNER_TEMP/rehearsal/data-integrity/reviewed-live-transaction-evidence/"
       - name: Reconcile Week 13 production independently
         env:
