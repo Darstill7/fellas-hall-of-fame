@@ -38,7 +38,7 @@ jobs:
           import {adaptFlaim} from './scripts/review-flaim-weekly-evidence.mjs';
           const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
           const root='../evidence/data-integrity/flaim-weekly-observations/';
-          const {candidate,domain}=adaptFlaim(read(root+'2026-week13.json'),read(root+'2026-week14-progression.json'));
+          const {candidate,domain}=adaptFlaim(read(root+'2026-week13.json'),read(root+'2026-week14-progression.json'),read('data-integrity/reviewed-live-transaction-evidence/2026-week13.json'));
           const dir='data-integrity/sleeper-sync-candidates/';
           fs.mkdirSync(dir,{recursive:true});
           fs.writeFileSync(dir+'2026-week13.json',JSON.stringify(candidate,null,2));
