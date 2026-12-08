@@ -17,8 +17,6 @@ jobs:
   shadow:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
-    env:
-      AUTONOMOUS_REPLAY_DIR: ${{ runner.temp }}/autonomous-replay
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +45,7 @@ jobs:
         env:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/autonomous-next
           AUTONOMOUS_SHADOW_BUILD: 'YES'
+          AUTONOMOUS_REPLAY_DIR: ${{ runner.temp }}/autonomous-replay
         run: |
           node scripts/build-autonomous-shadow-release.mjs
           git diff --stat
