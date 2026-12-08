@@ -16,7 +16,7 @@ export function loadLiveTransactionEvidence({identity,matchups,transactions,clai
   const o=JSON.parse(bytes.toString('utf8'));assert.equal(name,'2026-week'+o.week+'.json');observations.push(o);
  }
  // Original observations remain immutable; official week overrides are independently replayed.
- const officialWeeks=new Map();
+ const officialWeeks=new Map(),originalWindows=new Map();
  const officialPath='data-integrity/official-transaction-attribution-2026.json';
  if(fs.existsSync(path.join(root,officialPath))){
   const bytes=fs.readFileSync(path.join(root,officialPath)),doc=JSON.parse(bytes);
@@ -38,7 +38,7 @@ export function loadLiveTransactionEvidence({identity,matchups,transactions,clai
      assert.equal(raw.settings?.waiver_bid,r.receipt.settings?.waiver_bid);
      assert(r.providerWeeks.includes(o.week),'Original provider window not verified');
      if(officialWeeks.has(r.id))assert.equal(officialWeeks.get(r.id),r.officialWeek,'Conflicting official week');
-     officialWeeks.set(r.id,r.officialWeek);
+     officialWeeks.set(r.id,r.officialWeek);originalWindows.set(r.id,o.week);
     }
    }
   }
@@ -49,6 +49,6 @@ export function loadLiveTransactionEvidence({identity,matchups,transactions,clai
  const finalizedWeek=Math.max(0,...matchups.filter(g=>g.year===2026&&g.stage==='regular').map(g=>g.week));
  const report=reconcileLiveTransactions({finalizedWeek,transactions:transactions.filter(r=>r.year===2026),waivers:claims.filter(r=>r.year===2026).map(r=>r.payload),acquisitions:acquisitions.filter(r=>r.year===2026).map(r=>r.payload),observations,officialWeeks});
  const byWeek=new Map(observations.map(o=>[o.week,o]));
- const wrap=(rows,kind)=>rows.map(r=>({year:2026,id:r.id,week:r.week,kind,source:dir+'/2026-week'+r.week+'.json',observedAt:byWeek.get(r.week).observedAt,managers:(r.teamIds??r.rosterIds).map(id=>owners.get(String(id))),status:'RECONCILED_EVIDENCE_NOT_PUBLISHED',payload:r}));
+ const wrap=(rows,kind)=>rows.map(r=>({year:2026,id:r.id,week:r.week,providerWeek:originalWindows.get(r.id)??r.week,kind,source:dir+'/2026-week'+(originalWindows.get(r.id)??r.week)+'.json',observedAt:byWeek.get(originalWindows.get(r.id)??r.week).observedAt,managers:(r.teamIds??r.rosterIds).map(id=>owners.get(String(id))),status:'RECONCILED_EVIDENCE_NOT_PUBLISHED',payload:r}));
  return {sources,report,observations:observations.map(o=>({year:2026,week:o.week,source:dir+'/2026-week'+o.week+'.json',observedAt:o.observedAt,finalizedScoringThroughWeek:o.finalizedScoringThroughWeek,terminalRows:o.rawTransactions.length,pendingRows:o.pendingRowCount})),facts:[...wrap(report.newTransactions,'completed_transaction'),...wrap(report.newWaivers,'waiver_claim'),...wrap(report.newAcquisitions,'acquisition')]};
 }
