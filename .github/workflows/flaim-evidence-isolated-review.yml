@@ -1,0 +1,26 @@
+name: Flaim evidence isolated review
+on:
+  push:
+    branches: [evidence/flaim-week13-review]
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/review-flaim-weekly-evidence.mjs
+      - data-integrity/flaim-weekly-observations/**
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.event_name == 'push' || github.head_ref == 'evidence/flaim-week13-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate archived Week 13 evidence
+        run: |
+          node --check scripts/review-flaim-weekly-evidence.mjs
+          node scripts/review-flaim-weekly-evidence.mjs data-integrity/flaim-weekly-observations/2026-week13.json data-integrity/flaim-weekly-observations/2026-week14-progression.json
+          git diff --exit-code
