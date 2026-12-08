@@ -1,0 +1,40 @@
+name: Official transaction central regeneration rehearsal
+on:
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths: ['.github/workflows/official-transaction-central-shadow.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: official-transaction-central-shadow
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile fresh live transaction evidence
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/official-central
+        run: node scripts/rehearse-official-transaction-windows.mjs
+      - name: Rebuild central projections in disposable checkout
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/official-central
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: node scripts/build-official-transaction-shadow.mjs
+      - name: Report generated files
+        if: always()
+        run: git diff --stat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-central-rehearsal-evidence
+          path: ${{ runner.temp }}/official-central/
+          if-no-files-found: warn
