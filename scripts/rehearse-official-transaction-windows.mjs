@@ -7,6 +7,7 @@ import {fetchTransactionCalendar} from '../platform/nfl-transaction-calendar.mjs
 import {attributeTransactions} from '../platform/transaction-week-attribution.mjs';
 import {createSleeperProvider} from '../platform/sleeper-autonomous-provider.mjs';
 import {normalizeTransactionWindow} from './transaction-window-evidence.mjs';
+import {mergeBetweenWeekDrops} from '../platform/between-week-roster-drops.mjs';
 import {planOfficialTransactionAdditions} from './plan-official-transaction-additions.mjs';
 import {rosterNames} from './prepare-weekly-domain-evidence.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -47,5 +48,13 @@ const report=normalized.map(n=>{
 write('comparison.json',report);
 const plan=planOfficialTransactionAdditions({year:policy.year,normalized,read});
 write('central-correction-preview.json',plan);
+const dropPath='data-integrity/between-week-roster-drops-'+policy.year+'.json';
+const existing=fs.existsSync(dropPath)?read(dropPath).rows:[];
+const dropArchive=mergeBetweenWeekDrops({year:policy.year,existing,observed:b.lockedPeriodDrops,rosterIds:policy.rosterIds});
+write('between-week-drop-archive-preview.json',dropArchive);
+const repeated=mergeBetweenWeekDrops({year:policy.year,existing:dropArchive.rows,observed:b.lockedPeriodDrops,rosterIds:policy.rosterIds});
+assert.deepEqual(repeated.rows,dropArchive.rows);
+assert.equal(repeated.added.length,0);
+console.log('BETWEEN WEEK ARCHIVE PREVIEW '+JSON.stringify({rows:dropArchive.rows.length,added:dropArchive.added.length,idempotent:true}));
 console.log('CENTRAL CORRECTION PREVIEW '+JSON.stringify({summaries:plan.summaries,changed:plan.changed}));
 console.log('OFFICIAL TRANSACTION REHEARSAL '+JSON.stringify({windows,report,reattributed:b.attributed.filter(r=>!r.providerWeeks.includes(r.officialWeek)).map(r=>({id:r.id,providerWeeks:r.providerWeeks,officialWeek:r.officialWeek}))}));
