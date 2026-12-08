@@ -1,0 +1,60 @@
+name: Autonomous release input and isolated build
+on:
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths:
+      - '.github/workflows/autonomous-release-shadow.yml'
+      - 'platform/autonomous-release-input.mjs'
+      - 'scripts/prepare-autonomous-release-input.mjs'
+      - 'scripts/build-autonomous-shadow-release.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autonomous-release-shadow
+  cancel-in-progress: true
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      AUTONOMOUS_REPLAY_DIR: ${{ runner.temp }}/autonomous-replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Certify baseline and provider
+        run: |
+          node scripts/test-autonomous-weekly-certification.mjs
+          node scripts/test-sleeper-autonomous-provider.mjs
+      - name: Detect changes to previously published results
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/autonomous-replay
+        run: |
+          node scripts/observe-autonomous-week.mjs --replay-current
+          node scripts/prepare-autonomous-release-input.mjs --replay-current
+          test -z "$(git status --porcelain)"
+      - name: Collect and certify next finalized week
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/autonomous-next
+        run: |
+          node scripts/observe-autonomous-week.mjs
+          node scripts/prepare-autonomous-release-input.mjs
+      - name: Run central regeneration in disposable checkout only
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/autonomous-next
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: |
+          node scripts/build-autonomous-shadow-release.mjs
+          git diff --stat
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autonomous-release-shadow-evidence
+          path: |
+            ${{ runner.temp }}/autonomous-replay/
+            ${{ runner.temp }}/autonomous-next/
+          if-no-files-found: warn
