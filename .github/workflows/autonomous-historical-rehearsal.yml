@@ -1,0 +1,92 @@
+name: Autonomous historical import rehearsal
+on:
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths: ['.github/workflows/autonomous-historical-rehearsal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autonomous-historical-rehearsal
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build disposable Week 12 baseline with current certified processing code
+        run: |
+          set -euo pipefail
+          BASE=f3f2dbf195551c78a5c25e3e4b51e7bc9b3740c5
+          git worktree add --detach "$RUNNER_TEMP/rehearsal" "$BASE"
+          # Copy only current processing code/config, never Week 13 generated datasets.
+          cp -a platform/. "$RUNNER_TEMP/rehearsal/platform/"
+          cp -a scripts/. "$RUNNER_TEMP/rehearsal/scripts/"
+          mkdir -p "$RUNNER_TEMP/rehearsal/config"
+          cp config/autonomous-league-policy.json "$RUNNER_TEMP/rehearsal/config/"
+          # Preserve the known pre-import page code while restoring the central Museum consumers.
+          for p in analytics/trade-museum.html analytics/trade-museum-archive.html analytics/trades.html; do
+            cp "$p" "$RUNNER_TEMP/rehearsal/$p"
+          done
+          mkdir -p "$RUNNER_TEMP/rehearsal/data-integrity/reviewed-live-transaction-evidence"
+          cp data-integrity/reviewed-live-transaction-evidence/2026-week13.json "$RUNNER_TEMP/rehearsal/data-integrity/reviewed-live-transaction-evidence/"
+      - name: Reconcile Week 13 production independently
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/published-replay
+        run: |
+          node scripts/observe-autonomous-week.mjs --replay-current
+          node scripts/prepare-autonomous-release-input.mjs --replay-current
+      - name: Observe and prepare real Week 13 as next week on Week 12 baseline
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/import-replay
+        run: |
+          cd "$RUNNER_TEMP/rehearsal"
+          node scripts/observe-autonomous-week.mjs
+          node scripts/prepare-autonomous-release-input.mjs
+          node -e "const a=require(process.env.AUTONOMOUS_OUTPUT_DIR+'/reconciliation.json');if(a.status!=='IMPORT_INPUT_READY'||a.week!==13)process.exit(1)"
+      - name: Verify Week 12 prior release before allowing replay import
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/baseline-replay
+        run: |
+          cd "$RUNNER_TEMP/rehearsal"
+          node scripts/observe-autonomous-week.mjs --replay-current
+          node scripts/prepare-autonomous-release-input.mjs --replay-current
+      - name: Recollect fresh Week 13 evidence and exercise actual automatic importer
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/import-replay
+          AUTONOMOUS_REPLAY_DIR: ${{ runner.temp }}/baseline-replay
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: |
+          cd "$RUNNER_TEMP/rehearsal"
+          node scripts/observe-autonomous-week.mjs
+          node scripts/prepare-autonomous-release-input.mjs
+          node scripts/build-autonomous-shadow-release.mjs
+          node -e "const a=require(process.env.AUTONOMOUS_OUTPUT_DIR+'/build-status.json');if(a.status!=='SHADOW_BUILD_CERTIFIED'||a.week!==13)process.exit(1)"
+          git diff --stat
+      - name: Confirm regenerated matchup facts equal published production
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='data/unified_record_book_2016_2026.json';
+          const key=g=>JSON.stringify([g.year,g.week,g.stage,[[g.home,g.homeScore],[g.away,g.awayScore]].sort((a,b)=>a[0].localeCompare(b[0]))]);
+          const keys=root=>JSON.parse(fs.readFileSync(root+p)).games.map(key).sort();
+          assert.deepEqual(keys(process.env.RUNNER_TEMP+'/rehearsal/'),keys(''));
+          console.log('PASS: all regenerated matchup facts match certified production');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autonomous-historical-rehearsal
+          path: |
+            ${{ runner.temp }}/published-replay/
+            ${{ runner.temp }}/baseline-replay/
+            ${{ runner.temp }}/import-replay/
+          if-no-files-found: warn
