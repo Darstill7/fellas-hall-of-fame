@@ -6,6 +6,8 @@ import {candidateFromObservations,verifyPublishedReplay} from '../platform/auton
 import {createSleeperProvider} from '../platform/sleeper-autonomous-provider.mjs';
 import {buildWeeklyEvidence} from './weekly-domain-evidence.mjs';
 import {rosterNames,prepareWeeklyEvidence} from './prepare-weekly-domain-evidence.mjs';
+import {fetchTransactionCalendar} from '../platform/nfl-transaction-calendar.mjs';
+import {attributeTransactions} from '../platform/transaction-week-attribution.mjs';
 import {reconcileLateTransactions} from './reconcile-late-transactions.mjs';
 import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -22,9 +24,23 @@ const observations=read(path.join(dir,'observations.json'));
 const {receipt,candidate,latest}=candidateFromObservations({policy,previousWeek:replay?replayWeek-1:last,observations,rosterNames});
 assert.deepEqual(receipt,status,'Stored certification does not match original observations');
 assert(Date.now()-Date.parse(latest.observedAt)<15*60*1000&&Date.now()>=Date.parse(latest.observedAt),'Expired or future-dated observation');
-const players=await createSleeperProvider().get('players/nfl');
-const evidence=buildWeeklyEvidence({league:policy.league,year:policy.year,week:receipt.week,providerWeek:latest.providerWeek,matchups:latest.matchups,transactions:latest.transactions,players,rosterNames,games:candidate.games});
+const provider=createSleeperProvider();
+const players=await provider.get('players/nfl');
+const weeks=[Math.max(1,receipt.week-1),receipt.week].filter((w,i,a)=>a.indexOf(w)===i);
+const windows=await fetchTransactionCalendar({year:policy.year,weeks,policy:policy.transactionPolicy});
+const makeWindows=async observation=>Promise.all(weeks.map(async providerWeek=>({providerWeek,transactions:providerWeek===receipt.week?observation.transactions:await provider.get('league/'+policy.league+'/transactions/'+providerWeek)})));
+const first=await makeWindows(observations[0]);
+await new Promise(resolve=>setTimeout(resolve,policy.minObservationGapMs+1000));
+const second=await makeWindows(observations[1]);
+const args={windows,policy:policy.transactionPolicy};
+const attribution=attributeTransactions({...args,observations:second});
+// Receipts outside the previous window on its earlier boundary are not ignored.
+assert.deepEqual(attributeTransactions({...args,observations:first}),attribution,'Unstable adjacent transaction receipts');
+assert(attribution.ready&&attribution.pending.length===0,'Unresolved official transaction windows');
+const officialTransactions=attribution.attributed.filter(r=>r.officialWeek===receipt.week).map(r=>r.receipt);
+const evidence=buildWeeklyEvidence({league:policy.league,year:policy.year,week:receipt.week,providerWeek:latest.providerWeek,matchups:latest.matchups,transactions:officialTransactions,players,rosterNames,games:candidate.games});
 const write=(name,x)=>fs.writeFileSync(path.join(dir,name),JSON.stringify(x,null,2)+'\n');
+write('official-attribution.json',{windows,first,second,attribution});
 if(replay){
  const starterWeeks=[...read('data/player_starts_2026.json').weeks,...read('data-integrity/trade-grading-v2/2026-week10-11-baseline-extension.json').weeks];
  const correction=reconcileLateTransactions({year:policy.year,week:receipt.week,evidence,read});
