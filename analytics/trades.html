@@ -9,8 +9,8 @@ $('trade-lab-close').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===m
 try{
  const trades=await loadLeagueData('trades');
  const managers=new Map(),allSides=trades.flatMap(t=>t.sides);
- for(const s of allSides){const key=name(s.manager),row=managers.get(key)||{total:0,scored:0};row.total++;if(Number.isFinite(s.raw_starter_points))row.scored++;managers.set(key,row);}
- const counts=[['Tracked transactions',trades.length],['Recorded participant sides',allSides.length],['Sides with provisional points',allSides.filter(s=>Number.isFinite(s.raw_starter_points)).length],['Official grades','Not certified']];
+ for(const s of allSides){const key=name(s.manager),row=managers.get(key)||{total:0,scored:0};row.total++;if(Number.isFinite(s.attributed_starter_points))row.scored++;managers.set(key,row);}
+ const counts=[['Tracked transactions',trades.length],['Recorded participant sides',allSides.length],['Sides with attributed points',allSides.filter(s=>Number.isFinite(s.attributed_starter_points)).length],['Official grades','Not certified']];
  $('central-trade-summary').innerHTML=counts.map(([label,n])=>'<div class="card"><h2>'+esc(n)+'</h2>'+esc(label)+'</div>').join('');
  $('central-manager-trades').innerHTML=[...managers].sort((a,b)=>b[1].total-a[1].total||a[0].localeCompare(b[0])).map(([n,r])=>'<tr><td><a href="'+url(n)+'">'+esc(n)+'</a></td><td>'+r.total+'</td><td>'+r.scored+'</td><td>'+(r.total-r.scored)+'</td></tr>').join('');
  for(const y of [...new Set(trades.map(t=>t.year))].sort((a,b)=>b-a)){const o=document.createElement('option');o.value=y;o.textContent=y;$('central-trade-year').append(o);}
@@ -18,11 +18,11 @@ try{
   const q=$('central-trade-search').value.trim().toLowerCase(),year=$('central-trade-year').value;
   const items=trades.filter(t=>(year==='all'||String(t.year)===year)&&[t.id,t.date,...t.sides.flatMap(s=>[name(s.manager),s.assets,s.outgoingAssets])].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
   $('central-trade-status').textContent=items.length+' matching tracked receipts';
-  $('central-trade-list').innerHTML=items.map(t=>'<details><summary>'+esc(t.date)+' · W'+esc(t.week??'?')+' · '+t.sides.map(s=>esc(name(s.manager))).join(' / ')+'</summary><ul>'+t.sides.map(s=>'<li><b>'+esc(name(s.manager))+'</b> received '+esc(s.assets||'Unconfirmed assets')+' · provisional starter points: '+fmt(s.raw_starter_points)+'</li>').join('')+'</ul><button type="button" class="trade-detail-open" data-trade-id="'+esc(t.id)+'">Trade details</button> <a href="trade-museum.html?trade='+encodeURIComponent(t.id)+'">Full museum receipt →</a></details>').join('');
+  $('central-trade-list').innerHTML=items.map(t=>'<details><summary>'+esc(t.date)+' · W'+esc(t.week??'?')+' · '+t.sides.map(s=>esc(name(s.manager))).join(' / ')+'</summary><ul>'+t.sides.map(s=>'<li><b>'+esc(name(s.manager))+'</b> received '+esc(s.assets||'Unconfirmed assets')+' · central attributed regular-season points: '+fmt(s.attributed_starter_points)+'</li>').join('')+'</ul><button type="button" class="trade-detail-open" data-trade-id="'+esc(t.id)+'">Trade details</button> <a href="trade-museum.html?trade='+encodeURIComponent(t.id)+'">Full museum receipt →</a></details>').join('');
  }
  function open(id){
   const t=trades.find(t=>t.id===id);if(!t)return;
-  $('trade-lab-content').innerHTML='<h2>Trade Details</h2><p>'+esc(t.date)+' · W'+esc(t.week??'?')+' · '+esc(t.id)+'</p>'+t.sides.map(s=>'<section><h3><a href="'+url(s.manager)+'">'+esc(name(s.manager))+'</a></h3><p>Received: '+esc(s.assets||'Unconfirmed')+'</p><p>Sent: '+esc(s.outgoingAssets||'Unconfirmed')+'</p><p>Provisional starter points: '+fmt(s.raw_starter_points)+' · Starts: '+(Number.isInteger(s.started_games)?s.started_games:'Unavailable')+'</p><p>Evidence: '+esc(s.source_status)+'</p></section>').join('')+'<p>'+esc(t.evidence||'Official grade not certified.')+'</p>';
+  $('trade-lab-content').innerHTML='<h2>Trade Details</h2><p>'+esc(t.date)+' · W'+esc(t.week??'?')+' · '+esc(t.id)+'</p>'+t.sides.map(s=>'<section><h3><a href="'+url(s.manager)+'">'+esc(name(s.manager))+'</a></h3><p>Received: '+esc(s.assets||'Unconfirmed')+'</p><p>Sent: '+esc(s.outgoingAssets||'Unconfirmed')+'</p><p>Central attributed regular-season points: '+fmt(s.attributed_starter_points)+' · Starts: '+(Number.isInteger(s.attributed_started_games)?s.attributed_started_games:'Unavailable')+'</p><p>Evidence: '+esc(s.source_status)+'</p></section>').join('')+'<p>'+esc(t.evidence||'Official grade not certified.')+'</p>';
   modal.showModal();
  }
  $('central-trade-list').addEventListener('click',e=>{const b=e.target.closest('[data-trade-id]');if(b)open(b.dataset.tradeId);});
