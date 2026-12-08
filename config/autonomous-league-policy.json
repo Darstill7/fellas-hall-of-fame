@@ -1,0 +1,32 @@
+{
+  "provider": "sleeper",
+  "league": "1340027406009761792",
+  "year": 2026,
+  "regularSeasonWeeks": 14,
+  "rosterIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "starterSlots": 9,
+  "minObservationGapMs": 60000,
+  "rosterOwners": {
+    "1": "darstill",
+    "2": "jmidd",
+    "3": "thommy",
+    "4": "dsylvester9",
+    "5": "sheffla",
+    "6": "huppdawg80",
+    "7": "tsteg",
+    "8": "dillionpanthers15",
+    "9": "ckuhl5",
+    "10": "birchhh"
+  }
+}
