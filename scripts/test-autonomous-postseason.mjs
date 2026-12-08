@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {projectPostseason} from '../platform/autonomous-postseason.mjs';
+const policy={year:2026,regularSeasonWeeks:14,rosterIds:[1,2,3,4,5,6,7,8,9,10],playoffTeams:6,postseasonWeeks:3};
+const qualifiers=[1,2,3,4,5,6];
+const rounds=[{id:'a',week:15,round:'opening',home:3,away:6,winner:3},{id:'b',week:15,round:'opening',home:4,away:5,winner:4},{id:'c',week:16,round:'semifinal',home:1,away:4,winner:1},{id:'d',week:16,round:'semifinal',home:2,away:3,winner:2},{id:'e',week:17,round:'final',home:1,away:2,winner:1}];
+const weeklyScores=[15,16,17].flatMap(week=>policy.rosterIds.map(roster=>({week,roster,points:200-roster*10+(roster===10&&week===15?100:0)})));
+const fixture={policy,qualifiers,rounds,weeklyScores,throughWeek:17};
+const run=mutate=>{const x=structuredClone(fixture);mutate(x);return projectPostseason(x)};
+const result=projectPostseason(fixture);
+assert.equal(result.champion,1);assert.equal(result.games.length,5);assert.deepEqual(result.consolation.lowest,[9]);assert.equal(result.consolation.standings.find(x=>x.roster===10).points,400);
+const partial=run(x=>{x.throughWeek=15;x.rounds=x.rounds.filter(r=>r.week<=15);x.weeklyScores=x.weeklyScores.filter(r=>r.week<=15)});
+assert.equal(partial.champion,null);assert.deepEqual(partial.consolation.lowest,[]);assert.equal(partial.complete,false);
+for(const mutate of [x=>x.weeklyScores.pop(),x=>x.weeklyScores.push(x.weeklyScores[0]),x=>x.qualifiers[0]=9,x=>x.rounds[4].winner=2,x=>x.rounds[4].home=6,x=>x.rounds.pop(),x=>x.rounds[1].home=3,x=>x.rounds[4].id='a',x=>x.weeklyScores.find(r=>r.week===17&&r.roster===2).points=190])assert.throws(()=>run(mutate));
+const tie=run(x=>{for(const r of x.weeklyScores.filter(r=>r.roster===10))r.points=110});
+assert.deepEqual(tie.consolation.lowest,[9,10]);assert.equal(tie.consolation.tieRequiresResolution,true);
+console.log('PASS: postseason brackets, partial rounds, cumulative punishment, ties and incomplete evidence safeguards');
