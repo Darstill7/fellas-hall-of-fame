@@ -7,6 +7,7 @@ import {fetchTransactionCalendar} from '../platform/nfl-transaction-calendar.mjs
 import {attributeTransactions} from '../platform/transaction-week-attribution.mjs';
 import {createSleeperProvider} from '../platform/sleeper-autonomous-provider.mjs';
 import {normalizeTransactionWindow} from './transaction-window-evidence.mjs';
+import {planOfficialTransactionAdditions} from './plan-official-transaction-additions.mjs';
 import {rosterNames} from './prepare-weekly-domain-evidence.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const policy=read('config/autonomous-league-policy.json');
@@ -24,6 +25,8 @@ const first=await collect();await sleep(policy.minObservationGapMs+1000);const s
 write('raw-observations.json',{first,second});
 const a=attributeTransactions({windows,policy:policy.transactionPolicy,observations:first}),b=attributeTransactions({windows,policy:policy.transactionPolicy,observations:second});
 write('attribution.json',b);
+write('between-week-roster-drops.json',b.lockedPeriodDrops);
+console.log('LOCKED PERIOD DROPS '+JSON.stringify(b.lockedPeriodDrops.map(({id,providerWeeks,processedAt,afterWeek,beforeWeek,receipt})=>({id,providerWeeks,processedAt,afterWeek,beforeWeek,rosterIds:receipt.roster_ids,drops:receipt.drops}))));
 assert.deepEqual(a,b,'Transaction observations changed');
 console.log('TRANSACTION CALENDAR '+JSON.stringify(windows));
 console.log('TRANSACTION EXCEPTIONS '+JSON.stringify(b.exceptions));
@@ -42,4 +45,7 @@ const report=normalized.map(n=>{
  return {week,providerRows:n.transactionWindow.count,completed:fresh.length,previousCompleted:old.length,newIds,missingIds,waiverSpend:n.waiverReceipts.filter(r=>r.status==='complete').reduce((s,r)=>s+r.bid,0)};
 });
 write('comparison.json',report);
+const plan=planOfficialTransactionAdditions({year:policy.year,normalized,read});
+write('central-correction-preview.json',plan);
+console.log('CENTRAL CORRECTION PREVIEW '+JSON.stringify({summaries:plan.summaries,changed:plan.changed}));
 console.log('OFFICIAL TRANSACTION REHEARSAL '+JSON.stringify({windows,report,reattributed:b.attributed.filter(r=>!r.providerWeeks.includes(r.officialWeek)).map(r=>({id:r.id,providerWeeks:r.providerWeeks,officialWeek:r.officialWeek}))}));
