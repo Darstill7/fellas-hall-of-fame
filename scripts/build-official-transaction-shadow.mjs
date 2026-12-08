@@ -31,6 +31,13 @@ const ledgerPath='data/unified_record_book_2016_2026.json',ledgerBefore=fs.readF
 const matchupPath='data/fellas-central-matchups-v1.json',matchupsBefore=fs.readFileSync(matchupPath);
 for(const [p,doc] of Object.entries(plan.updates))fs.writeFileSync(p,JSON.stringify(doc,null,2)+'\n');
 const {added,...archive}=dropArchive;fs.writeFileSync(dropPath,JSON.stringify(archive,null,2)+'\n');
+const attributionPath='data-integrity/official-transaction-attribution-'+policy.year+'.json';
+const previous=fs.existsSync(attributionPath)?read(attributionPath):{schema:'fellas-official-transaction-attribution-v1',year:policy.year,batches:[]};
+assert.equal(previous.schema,'fellas-official-transaction-attribution-v1');assert.equal(previous.year,policy.year);
+const batch={windows,observations:second};
+const key=JSON.stringify(windows.map(w=>w.week));
+previous.batches=previous.batches.filter(x=>JSON.stringify(x.windows.map(w=>w.week))!==key).concat(batch);
+fs.writeFileSync(attributionPath,JSON.stringify(previous,null,2)+'\n');
 const run=(name,args=[])=>execFileSync(process.execPath,['scripts/'+name,...args],{stdio:'inherit',env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'}});
 run('rebuild-central-weekly-projections.mjs');
 run('rebuild-central-weekly-projections.mjs',['--check']);
