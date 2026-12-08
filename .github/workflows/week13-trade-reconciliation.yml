@@ -1,0 +1,78 @@
+name: Week 13 central trade attribution reconciliation
+on:
+  push:
+    branches: [certification/week13-trade-reconciliation]
+    paths: ['.github/workflows/week13-trade-reconciliation.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4b0f461969e42fd46d600bed4f97bbbeba97acb6
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: dea64545d2b8bc2ccd34278d543587793e14837d
+          path: migration
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify current central trade scores and preserve historical award boundary
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/trade-reconciliation"
+          cp ../migration/scripts/audit-trade-scoring-crosswalk.mjs scripts/
+          node scripts/audit-trade-scoring-crosswalk.mjs > "$RUNNER_TEMP/trade-reconciliation/week13-crosswalk.json"
+          node platform/build-fellas-central-db.mjs
+          node scripts/rebuild-trade-grade-projection.mjs --db-ready --check
+          node scripts/verify-championship-trade-impact.mjs
+          node scripts/verify-playoff-trade-revenge.mjs
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const locked=read('data/trade_receipts_locked_2020_2026_v1.json').rows;
+          const archive=read('data/championship_trade_impact_receipts_2020_2025_v1.json');
+          const boxes=read('data/championship_player_boxscores_2020_2025_v1.json').games;
+          const rows=[];
+          for(const g of boxes)for(const t of locked.filter(t=>t.year===g.year&&t.providerWeek<g.week)){
+            const s=t.sides.find(s=>s.manager===g.champion);if(!s)continue;
+            const players=g.starters.filter(p=>s.incoming.some(a=>a.name===p.name));if(!players.length)continue;
+            rows.push({year:g.year,round:g.round,week:g.week,tradeId:t.id,manager:g.champion,players,points:Number(players.reduce((a,p)=>a+p.points,0).toFixed(2)),margin:Number((g.score-g.opponentScore).toFixed(2))});
+          }
+          const key=x=>[x.year,x.round,x.tradeId].join('|');
+          const extra=rows.filter(x=>!archive.qualifiedPlayoffReceipts.some(y=>key(y)===key(x)));
+          const missing=archive.qualifiedPlayoffReceipts.filter(x=>!rows.some(y=>key(x)===key(y)));
+          assert.equal(missing.length,0);assert.equal(extra.length,2);
+          assert(extra.every(x=>x.tradeId==='1028057686711058432'));
+          assert.equal(Number(extra.reduce((s,x)=>s+x.points,0).toFixed(2)),33.1);
+          const trade=locked.find(t=>t.id===extra[0].tradeId);
+          assert.equal(trade.sides.length,3);
+          const incoming=trade.sides.find(s=>s.manager==='Stilly').incoming;
+          for(const player of incoming){
+            assert(!locked.some(t=>t.year===2023&&t.completedAt>trade.completedAt&&t.sides.some(s=>s.manager==='Stilly'&&s.outgoing.some(p=>p.id===player.id))));
+          }
+          const report={status:'RESEARCH_CANDIDATE_ONLY',existingReceipts:archive.qualifiedPlayoffReceipts.length,additionalCandidates:extra,missing,lockedTrade:trade,limitations:['No later locked trade exit found; non-trade ownership exits and full player identity lineage still require independent verification.','No official award change authorized by this audit.']};
+          fs.writeFileSync(process.env.RUNNER_TEMP+'/trade-reconciliation/historical-candidates.json',JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+      - name: Rehearse central Museum export at Week 13
+        working-directory: candidate
+        run: |
+          cp ../migration/platform/export-fellas-trade-museum.mjs platform/
+          cp ../migration/scripts/verify-central-museum-projection.mjs scripts/
+          node platform/export-fellas-trade-museum.mjs
+          node platform/export-fellas-trade-museum.mjs --check
+          node --input-type=module -e "import {verifyMuseumProjection} from './scripts/verify-central-museum-projection.mjs'; console.log('Verified trades:',verifyMuseumProjection().length)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week13-trade-reconciliation
+          path: ${{ runner.temp }}/trade-reconciliation/
+          if-no-files-found: error
