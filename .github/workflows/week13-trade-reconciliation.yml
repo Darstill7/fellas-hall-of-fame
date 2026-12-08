@@ -65,11 +65,18 @@ jobs:
       - name: Rehearse central Museum export at Week 13
         working-directory: candidate
         run: |
+          set -euo pipefail
+          cp ../migration/analytics/trade-museum.html analytics/
+          cp ../migration/analytics/trade-museum-archive.html analytics/
+          cp ../migration/analytics/trades.html analytics/
           cp ../migration/platform/export-fellas-trade-museum.mjs platform/
           cp ../migration/scripts/verify-central-museum-projection.mjs scripts/
           node platform/export-fellas-trade-museum.mjs
           node platform/export-fellas-trade-museum.mjs --check
           node --input-type=module -e "import {verifyMuseumProjection} from './scripts/verify-central-museum-projection.mjs'; console.log('Verified trades:',verifyMuseumProjection().length)"
+          cp ../migration/scripts/audit-weekly-publication.mjs scripts/
+          node scripts/audit-weekly-publication.mjs --expected-week=13 | tee "$RUNNER_TEMP/trade-reconciliation/publication-audit.json"
+          node -e "const x=require(process.env.RUNNER_TEMP+'/trade-reconciliation/publication-audit.json');if(!x.publicationReady||x.tradeMuseum.scoringCutoffWeek2026!==13)process.exit(1)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
