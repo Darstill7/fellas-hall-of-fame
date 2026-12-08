@@ -19,6 +19,22 @@ export function validatePostseasonEvidence(d){
  assert.equal(new Set(d.seeds.map(x=>x.manager)).size,6);
  assert(d.seeds.every(x=>names.includes(x.manager)));
  assert(Array.isArray(d.titleGames));assert.equal(d.titleGames.length,d.week===17?1:2);
+ assert(Array.isArray(d.priorRounds),'Prior reviewed bracket rounds required');
+ assert.deepEqual(d.priorRounds.map(x=>x.week),Array.from({length:d.week-15},(_,i)=>15+i));
+ let eligible=d.seeds.filter(x=>x.seed>2).map(x=>x.manager).sort();
+ for(const round of d.priorRounds){
+  assert(Array.isArray(round.games)&&round.games.length===2);
+  assert.deepEqual(round.games.flatMap(g=>[g.home,g.away]).sort(),eligible,'Prior round participant mismatch');
+  for(const g of round.games){
+   const h=cents(g.homeScore),a=cents(g.awayScore);
+   assert(h!==a,'Prior tied result requires reviewed tiebreak');
+   assert.equal(g.winner,h>a?g.home:g.away);
+  }
+  eligible=round.games.map(g=>g.winner);
+  if(round.week===15)eligible.push(...d.seeds.filter(x=>x.seed<=2).map(x=>x.manager));
+  eligible.sort();
+ }
+ assert.deepEqual(d.titleGames.flatMap(g=>[g.home,g.away]).sort(),eligible,'Current title bracket progression mismatch');
  const played=new Set(),seedByManager=new Map(d.seeds.map(x=>[x.manager,x.seed]));
  for(const g of d.titleGames){
   for(const n of [g.home,g.away]){assert(seedByManager.has(n)&&!played.has(n),'Duplicate or ineligible title participant');played.add(n)}
