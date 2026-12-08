@@ -1,3 +1,4 @@
+import {readCentralMuseum} from './read-central-museum.mjs';
 // Independently reconstruct scoped trade awards from transaction and starter receipts,
 // and career schedule fortune from central regular-season matchup facts.
 import fs from 'node:fs';
@@ -38,7 +39,7 @@ try{
  const bestRate=Math.max(...fortune.map(r=>r.surplusPerWeek));
  check('career-schedule-normalized-rate',luck,r=>r.rate,fortune.filter(r=>r.surplusPerWeek===bestRate).map(r=>r.manager),bestRate);
  const boxes=read('championship_player_boxscores_2020_2025_v1.json').games;
- const trades=read('trade_museum_stage66.json');
+ const trades=readCentralMuseum();
  const award=read('championship_trade_awards_2020_2025_v1.json').officialScopedRecord;
  const revenge=read('playoff_trade_revenge_2020_2025_v1.json');
  assert.equal(boxes.length,12);
