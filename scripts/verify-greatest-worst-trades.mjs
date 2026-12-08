@@ -1,3 +1,4 @@
+import {readCentralMuseum} from './read-central-museum.mjs';
 // Independent research gate for the Greatest & Worst Trades study.
 // No canonical matchup or trade file is rewritten.
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ const load=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const registry=load('data/greatest_worst_trades_research_v1.json');
 const original=load('data/trade_winners_losers_research_2020_2025_v1.json');
 const preview=load('data/trade_par_preview.json');
-const museum=load('data/trade_museum_stage66.json');
+const museum=readCentralMuseum();
 const page=fs.readFileSync('analytics/greatest-worst-trades.html','utf8');
 const hall=fs.readFileSync('hall/shame.html','utf8');
 const trades=fs.readFileSync('analytics/trades.html','utf8');
