@@ -8,7 +8,7 @@ const run=(script,args=[])=>execFileSync(process.execPath,[script,...args],{stdi
 run('scripts/verify-locked-trade-receipts.mjs');
 run('platform/build-fellas-central-db.mjs');
 run('scripts/verify-domain-coverage.mjs');
-const exporters=['matchups','career','season-guide','statistical-awards','playoffs','matchup-extremes','all-play','heartbreak','brutal','trade-museum','certified-matchup-records'];
+const exporters=['matchups','career','season-guide','statistical-awards','playoffs','matchup-extremes','all-play','heartbreak','brutal','certified-matchup-records'];
 // Only generated outputs may change; preserve the previous coherent release if any exporter fails.
 const published=['matchups','career','season-guide','statistical-awards','playoffs','highest-matchups','lowest-matchups','fortune','luck-performance','all-play','heartbreak','brutal','espn-draft-board','draft-receipts','waiver-receipts','keeper-selections','keeper-tracker','acquisition-receipts','manager-acquisition-seasons'].map(name=>'data/fellas-central-'+name+'-v1.json').concat('assets/fellas-trade-museum-data.js','data/fellas-central-trade-grades-v1.json','data/expanded_records_verified_v1.json','data/fellas-central-certified-matchup-records-v1.json');
 const previous=check?null:new Map(published.map(path=>[path,fs.existsSync(path)?fs.readFileSync(path):null]));
@@ -16,6 +16,7 @@ try{
  for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',check?['--check']:[]);
  run('platform/export-fellas-historical-receipts.mjs',check?['--check']:[]);
  run('scripts/rebuild-trade-grade-projection.mjs',['--db-ready',...(check?['--check']:[])]);
+ run('platform/export-fellas-trade-museum.mjs',check?['--check']:[]);
  if(!check)run('scripts/regenerate-expanded-records.mjs');
  run('scripts/regenerate-expanded-records.mjs',['--check']);
  // Ownership is a derived view of these same projections. Validate after all
@@ -30,6 +31,7 @@ try{
   for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',['--check']);
   run('platform/export-fellas-historical-receipts.mjs',['--check']);
   run('scripts/rebuild-trade-grade-projection.mjs',['--db-ready','--check']);
+  run('platform/export-fellas-trade-museum.mjs',['--check']);
  }
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const source=read('data/unified_record_book_2016_2026.json'),projection=read('data/fellas-central-matchups-v1.json');
