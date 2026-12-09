@@ -8,9 +8,9 @@ const run=(script,args=[])=>execFileSync(process.execPath,[script,...args],{stdi
 run('scripts/verify-locked-trade-receipts.mjs');
 run('platform/build-fellas-central-db.mjs');
 run('scripts/verify-domain-coverage.mjs');
-const exporters=['matchups','career','season-guide','statistical-awards','playoffs','matchup-extremes','all-play','heartbreak','brutal','certified-matchup-records'];
+const exporters=['matchups','career','season-guide','statistical-awards','playoffs','current-postseason','matchup-extremes','all-play','heartbreak','brutal','certified-matchup-records'];
 // Only generated outputs may change; preserve the previous coherent release if any exporter fails.
-const published=['matchups','career','season-guide','statistical-awards','playoffs','highest-matchups','lowest-matchups','fortune','luck-performance','all-play','heartbreak','brutal','espn-draft-board','draft-receipts','waiver-receipts','keeper-selections','keeper-tracker','acquisition-receipts','manager-acquisition-seasons'].map(name=>'data/fellas-central-'+name+'-v1.json').concat('assets/fellas-trade-museum-data.js','data/fellas-central-trade-grades-v1.json','data/expanded_records_verified_v1.json','data/fellas-central-certified-matchup-records-v1.json');
+const published=['matchups','career','season-guide','statistical-awards','playoffs','current-postseason','highest-matchups','lowest-matchups','fortune','luck-performance','all-play','heartbreak','brutal','espn-draft-board','draft-receipts','waiver-receipts','keeper-selections','keeper-tracker','acquisition-receipts','manager-acquisition-seasons'].map(name=>'data/fellas-central-'+name+'-v1.json').concat('assets/fellas-trade-museum-data.js','data/fellas-central-trade-grades-v1.json','data/expanded_records_verified_v1.json','data/fellas-central-certified-matchup-records-v1.json');
 const researchBundle='data/fellas-next-major-website-bundle-v1.json';
 // Once explicitly installed, research follows the same reviewed weekly rollback boundary.
 // Initial publication is never triggered by ordinary weekly matchup approval.
