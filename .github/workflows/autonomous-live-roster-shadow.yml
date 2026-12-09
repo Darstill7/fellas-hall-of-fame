@@ -7,6 +7,7 @@ on:
       - 'platform/current-roster-projection.mjs'
       - 'platform/live-faab-projection.mjs'
       - 'platform/central-live-observation.mjs'
+      - 'platform/export-fellas-live-observation.mjs'
       - 'platform/build-fellas-central-db.mjs'
       - 'scripts/install-live-observation-shadow.mjs'
       - 'platform/live-transaction-projection.mjs'
@@ -42,6 +43,12 @@ jobs:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/live-roster
           AUTONOMOUS_SHADOW_BUILD: 'YES'
         run: node scripts/install-live-observation-shadow.mjs
+      - name: Generate and independently verify website live data exports
+        run: |
+          node platform/export-fellas-live-observation.mjs
+          node platform/export-fellas-live-observation.mjs --check
+          git diff --exit-code -- data/fellas-central-matchups-v1.json data/fellas-central-waiver-receipts-v1.json data/fellas-central-acquisition-receipts-v1.json
+          cp data/current-rosters-v1.json data/keeper-live-acquisition-evidence-v1.json data/fellas-central-live-v1.json "${{ runner.temp }}/live-roster/"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
