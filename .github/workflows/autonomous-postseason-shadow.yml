@@ -1,0 +1,56 @@
+name: Autonomous postseason shadow rehearsal
+on:
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths:
+      - '.github/workflows/autonomous-postseason-shadow.yml'
+      - 'scripts/collect-certified-postseason.mjs'
+      - 'platform/central-postseason-evidence.mjs'
+      - 'assets/current-postseason.mjs'
+      - 'platform/transaction-week-attribution.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autonomous-postseason-shadow
+  cancel-in-progress: true
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify postseason and official transaction evidence
+        run: |
+          node scripts/test-autonomous-postseason.mjs
+          node scripts/test-sleeper-postseason-evidence.mjs
+          node scripts/test-transaction-week-attribution.mjs
+      - name: Rebuild central database and verify current postseason export
+        run: |
+          node platform/build-fellas-central-db.mjs
+          node platform/export-fellas-current-postseason.mjs --check
+      - name: Collect eligible postseason evidence without modifying canonical sources
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
+        run: |
+          node scripts/collect-certified-postseason.mjs
+          cat "$AUTONOMOUS_OUTPUT_DIR/postseason-status.json"
+      - name: Validate shared page bindings
+        run: |
+          node --check assets/current-postseason.mjs
+          node --check assets/league-data.mjs
+          for page in analytics/playoff-race.html analytics/playoff-history.html analytics/postseason-records.html analytics/records.html managers/record-books.html hall/championship-stories.html; do
+            grep -q 'data-current-postseason=' "$page"
+            grep -q 'assets/current-postseason.mjs' "$page"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postseason-shadow-evidence
+          path: ${{ runner.temp }}/postseason/
+          if-no-files-found: warn
