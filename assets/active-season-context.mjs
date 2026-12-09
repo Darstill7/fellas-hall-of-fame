@@ -6,11 +6,13 @@ export function buildActiveSeasonContext({home,race,guide,postseason}){
  const season=guide?.[year];
  if(!season||season.year!==year||season.games!==home.games?.length)throw Error('Active season guide mismatch');
  if(home.games.some(g=>g.year!==year||g.stage!=='regular'||g.week<1||g.week>week))throw Error('Active season matchup scope mismatch');
- const managers=Object.keys(race.teams??{}).sort();
+ const managerName=n=>n==='Tom'?'Thommy':n;
+ const managers=Object.keys(race.teams??{}).map(managerName).sort();
+ if(new Set(managers).size!==managers.length)throw Error('Duplicate active season manager alias');
  if(managers.length<2||managers.length%2!==0||season.games!==managers.length*week/2)throw Error('Active season matchup coverage mismatch');
- if(JSON.stringify(season.standings.map(r=>r.name).sort())!==JSON.stringify(managers))throw Error('Active season manager mismatch');
+ if(JSON.stringify(season.standings.map(r=>managerName(r.name)).sort())!==JSON.stringify(managers))throw Error('Active season manager mismatch');
  for(let w=1;w<=week;w++){
-  const rows=home.games.filter(g=>g.week===w),names=rows.flatMap(g=>[g.home,g.away]).sort();
+  const rows=home.games.filter(g=>g.week===w),names=rows.flatMap(g=>[g.home,g.away]).map(managerName).sort();
   if(JSON.stringify(names)!==JSON.stringify(managers))throw Error('Incomplete active season week '+w);
  }
  const post=(postseason?.seasons??[]).find(s=>s.year===year);
