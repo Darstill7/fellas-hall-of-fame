@@ -59,7 +59,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
 <div class="chapter-bottom" id="chapter-bottom"></div>
 <section class="year-directory" aria-labelledby="year-directory-title"><h2 id="year-directory-title">Explore another championship</h2><p>Browse the other years—or use the season selector above to switch stories.</p><nav id="chapters" class="archive" aria-label="Championship story archive"></nav></section>
 <div class="notice"><strong>Source standard:</strong> The season and postseason scores are drawn from the verified ESPN and Sleeper historical records. ESPN 2016 and 2017 playoff results are two-week aggregate scores. A narrative interpretation is not evidence that a specific player, trade or lineup decision caused a victory.</div>
-</main>
+<section data-current-postseason="league" hidden aria-label="Certified current postseason" style="margin:24px auto;padding:18px;border:1px solid #526b7a;border-radius:12px"></section></main>
 <script type="module">
 import {loadLeagueData} from '../assets/league-data.mjs';
 import {championshipEvidence} from '../assets/championship-evidence.mjs';
@@ -244,4 +244,4 @@ const storyParagraphs=text=>{
  window.addEventListener('popstate',()=>{const q=Number(new URLSearchParams(location.search).get('year'));active=years.includes(q)?q:2025;draw()});
 }catch(error){console.error(error);$('championship-feature').innerHTML='<div class="notice error" role="alert">The verified championship archive cannot be loaded. No unverified season story will be shown.</div>'}
 })();
-</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>
+</script><script type="module" src="../assets/app-shell-v34.mjs"></script><script type="module" src="../assets/current-postseason.mjs"></script></body></html>
