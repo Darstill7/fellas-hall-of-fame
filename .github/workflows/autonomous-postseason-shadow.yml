@@ -6,6 +6,7 @@ on:
       - '.github/workflows/autonomous-postseason-shadow.yml'
       - 'scripts/collect-certified-postseason.mjs'
       - 'scripts/install-certified-postseason-shadow.mjs'
+      - 'scripts/prepare-postseason-release-handoff.mjs'
       - 'platform/central-postseason-evidence.mjs'
       - 'assets/current-postseason.mjs'
       - 'platform/extend-postseason-records.mjs'
@@ -64,9 +65,61 @@ jobs:
             grep -q 'data-current-postseason=' "$page"
             grep -q 'assets/current-postseason.mjs' "$page"
           done
+      - name: Package eligible postseason round as immutable candidate
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: |
+          node scripts/prepare-postseason-release-handoff.mjs
+          node scripts/package-autonomous-shadow-candidate.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: postseason-shadow-evidence
           path: ${{ runner.temp }}/postseason/
           if-no-files-found: warn
+  verify-candidate:
+    needs: shadow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: postseason-shadow-evidence
+          path: ${{ runner.temp }}/postseason-review
+      - name: Reconstruct eligible candidate and verify exact central postseason projections
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason-review
+        run: |
+          node scripts/verify-autonomous-shadow-candidate.mjs
+          if [ ! -f "$AUTONOMOUS_OUTPUT_DIR/candidate-verification.json" ]; then
+            echo "No eligible postseason candidate"
+            exit 0
+          fi
+          SHA=$(node -p "require(process.env.AUTONOMOUS_OUTPUT_DIR+'/candidate-verification.json').candidateSha")
+          git checkout --detach "$SHA"
+          node platform/build-fellas-central-db.mjs
+          node platform/export-fellas-current-postseason.mjs --check
+          node platform/export-fellas-postseason-records.mjs --check
+          node platform/export-fellas-season-guide.mjs --check
+          node scripts/verify-canonical-history.mjs
+          node scripts/audit-internal-links.mjs --strict
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          for browser in chromium webkit; do
+            FELLAS_BROWSER=$browser FELLAS_VISUAL_AUDIT=1 node scripts/test-browser-release.mjs
+          done
+          node scripts/visual-quality-gate.mjs
+          test "$(git rev-parse HEAD)" = "$SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postseason-candidate-verification
+          path: ${{ runner.temp }}/postseason-review/candidate-verification.json
+          if-no-files-found: ignore
