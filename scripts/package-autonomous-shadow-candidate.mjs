@@ -21,7 +21,16 @@ assert.equal(reconciliation.status,'IMPORT_INPUT_READY');
 for(const doc of [build,reconciliation]){assert.equal(doc.week,receipt.week);assert.equal(doc.evidenceHash,receipt.evidenceHash)}
 const baseSha=git(['rev-parse','HEAD']);
 assert.equal(git(['diff','--cached','--name-only']),'','Unexpected pre-staged changes');
-const changed=git(['ls-files','-m','-o','--exclude-standard','-z']).split('\0').filter(Boolean);
+const paths=git(['ls-files','-m','-o','--exclude-standard','-z']).split('\0').filter(Boolean);
+// The database is rebuilt from canonical JSON sources by each verification
+// checkout. Exclude only this exact local artifact, never arbitrary SQLite files.
+const localDb='data-integrity/fellas-central-v1.sqlite';
+if(paths.includes(localDb)){
+ assert(!git(['ls-files','--',localDb]),'Central database unexpectedly tracked; explicit migration required');
+ assert(fs.lstatSync(localDb).isFile(),'Local central database is not a regular file');
+ fs.rmSync(localDb);
+}
+const changed=paths.filter(p=>p!==localDb);
 assert(changed.length>0,'No generated release changes');
 for(const p of changed){
  assert(/^(data|data-integrity|assets|analytics|managers|seasons|hall|weekly-shitter)\//.test(p)&&!p.split('/').some(x=>!x||x==='.'||x==='..'),'Unexpected generated path '+p);
