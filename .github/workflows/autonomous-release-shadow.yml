@@ -9,6 +9,7 @@ on:
       - 'scripts/build-autonomous-shadow-release.mjs'
       - 'scripts/package-autonomous-shadow-candidate.mjs'
       - 'scripts/verify-autonomous-shadow-candidate.mjs'
+      - 'platform/autonomous-handoff-decision.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -188,3 +189,76 @@ jobs:
         with:
           name: candidate-gate-${{ matrix.gate }}
           path: ${{ runner.temp }}/candidate-gate.json
+  release-decision:
+    if: always()
+    needs: [shadow, verify-candidate, candidate-quality]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        if: needs.shadow.result == 'success'
+        with:
+          name: autonomous-release-shadow-evidence
+          path: ${{ runner.temp }}/decision-evidence
+      - uses: actions/download-artifact@v4
+        if: needs.verify-candidate.outputs.eligible == 'true' && needs.candidate-quality.result == 'success'
+        with:
+          name: independent-candidate-verification
+          path: ${{ runner.temp }}/decision-verification
+      - uses: actions/download-artifact@v4
+        if: needs.verify-candidate.outputs.eligible == 'true' && needs.candidate-quality.result == 'success'
+        with:
+          pattern: candidate-gate-*
+          path: ${{ runner.temp }}/decision-gates
+      - name: Record read-only release decision and actionable exceptions
+        env:
+          SHADOW_RESULT: ${{ needs.shadow.result }}
+          VERIFICATION_RESULT: ${{ needs.verify-candidate.result }}
+          QUALITY_RESULT: ${{ needs.candidate-quality.result }}
+          ELIGIBLE: ${{ needs.verify-candidate.outputs.eligible }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {assessCandidateHandoff,operationalOutcome} from './platform/autonomous-handoff-decision.mjs';
+          const tmp=process.env.RUNNER_TEMP,dir=tmp+'/decision-evidence/autonomous-next';
+          const read=p=>JSON.parse(fs.readFileSync(p));
+          const results={shadow:process.env.SHADOW_RESULT,verification:process.env.VERIFICATION_RESULT,quality:process.env.QUALITY_RESULT};
+          const runUrl=process.env.GITHUB_SERVER_URL+'/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID;
+          let outcome,decision,week;
+          try{
+            if(results.shadow!=='success'||results.verification!=='success')throw Error('Input or independent verification failed');
+            const receipt=read(dir+'/status.json');week=receipt.week;
+            if(['NOT_FINAL','POSTSEASON_REQUIRED'].includes(receipt.status)){
+              if(process.env.ELIGIBLE!=='false')throw Error('Inconsistent eligibility');
+              outcome=operationalOutcome({stage:'input',status:receipt.status,week,runUrl});
+            }else{
+              const handoff=read(dir+'/candidate-handoff.json'),build=read(dir+'/build-status.json');
+              const verification=read(tmp+'/decision-verification/candidate-verification.json');
+              const gates=['canonical','chromium','webkit','visual'].map(g=>read(tmp+'/decision-gates/candidate-gate-'+g+'/candidate-gate.json'));
+              const response=await fetch('https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'}});
+              if(!response.ok)throw Error('Production ref unavailable');
+              const currentMainSha=(await response.json()).object.sha;
+              decision=assessCandidateHandoff({handoff,verification,receipt,build,gates,results,currentMainSha});
+              outcome=operationalOutcome({stage:'release',status:decision.decision.status,week,runUrl});
+            }
+          }catch(error){
+            outcome={...operationalOutcome({stage:'certification',status:'EXCEPTION',week,runUrl}),detail:String(error.message).slice(0,500)};
+          }
+          fs.writeFileSync(tmp+'/operational-outcome.json',JSON.stringify({outcome,decision},null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Autonomous weekly outcome\n\n'+outcome.message+'\n\nCommissioner exception: '+(outcome.notifyCommissioner?'YES':'No')+'\n\n[Evidence]('+runUrl+')\n');
+          console.log(JSON.stringify(outcome));
+          if(outcome.notifyCommissioner)process.exitCode=1;
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autonomous-operational-outcome
+          path: ${{ runner.temp }}/operational-outcome.json
+          if-no-files-found: warn
