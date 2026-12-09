@@ -1,0 +1,41 @@
+name: Autonomous live roster and transaction shadow
+on:
+  push:
+    branches: [development/autonomous-operations-v1]
+    paths:
+      - '.github/workflows/autonomous-live-roster-shadow.yml'
+      - 'platform/current-roster-projection.mjs'
+      - 'platform/live-transaction-projection.mjs'
+      - 'scripts/collect-autonomous-current-rosters.mjs'
+      - 'scripts/test-live-transaction-projection.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autonomous-live-roster-shadow
+  cancel-in-progress: false
+jobs:
+  shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify split-week transaction and deduplication behavior
+        run: node scripts/test-live-transaction-projection.mjs
+      - name: Build canonical identity database
+        run: node platform/build-fellas-central-db.mjs
+      - name: Observe live ownership and transactions
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/live-roster
+        run: node scripts/collect-autonomous-current-rosters.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-roster-shadow-evidence
+          path: ${{ runner.temp }}/live-roster/
+          if-no-files-found: warn
