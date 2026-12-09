@@ -8,6 +8,7 @@ import {mergeBetweenWeekDrops} from '../platform/between-week-roster-drops.mjs';
 import {candidateFromObservations} from '../platform/autonomous-release-input.mjs';
 import {rosterNames,prepareWeeklyEvidence} from './prepare-weekly-domain-evidence.mjs';
 import {preserveArchivedWaiverLabels} from './preserve-archived-waiver-labels.mjs';
+import {reconcilePreviousRelease} from './reconcile-autonomous-previous-release.mjs';
 import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 assert.equal(process.env.GITHUB_ACTIONS,'true','Run only in isolated CI checkout');
@@ -19,7 +20,9 @@ if(['NOT_FINAL','POSTSEASON_REQUIRED'].includes(status.status)){console.log('No 
 const policy=read('config/autonomous-league-policy.json'),ledger=read('data/unified_record_book_2016_2026.json');
 const last=Math.max(0,...ledger.games.filter(g=>g.year===policy.year&&g.stage==='regular').map(g=>g.week));
 const replay=read(path.join(replayDir,'reconciliation.json'));
-assert.equal(replay.status,'PUBLISHED_REPLAY_MATCH');assert.equal(replay.week,last);
+assert(['PUBLISHED_REPLAY_MATCH','PUBLISHED_REPLAY_ADDITIONS_READY'].includes(replay.status));assert.equal(replay.week,last);
+const previous=reconcilePreviousRelease({dir:replayDir,policy,ledger,last,read});
+const correctedRead=p=>previous.updates[p]??read(p);
 const observations=read(path.join(dir,'observations.json'));
 const {receipt,candidate,latest}=candidateFromObservations({policy,previousWeek:last,observations,rosterNames});
 assert.deepEqual(receipt,status);
@@ -39,23 +42,30 @@ assert(verified.ready&&verified.pending.length===0);
 const waiverPlayerIds=[...new Set(verified.attributed.filter(r=>r.receipt.type==='waiver'&&r.receipt.status==='complete').flatMap(r=>Object.keys(r.receipt.adds??{})))].sort();
 assert.deepEqual(Object.keys(official.waiverPlayerMetadata??{}).sort(),waiverPlayerIds,'Incomplete adjacent waiver metadata');
 for(const id of waiverPlayerIds)if(evidence.playerMetadata[id])assert.deepEqual(official.waiverPlayerMetadata[id],evidence.playerMetadata[id],'Conflicting waiver player metadata '+id);
-const selection=preserveArchivedWaiverLabels({week:receipt.week,attribution:verified,players:{...official.waiverPlayerMetadata,...evidence.playerMetadata},rosterNames,read});
+const selection=preserveArchivedWaiverLabels({week:receipt.week,attribution:verified,players:{...official.waiverPlayerMetadata,...evidence.playerMetadata},rosterNames,read:correctedRead});
 assert.deepEqual(official.preservedWaiverLabels,selection.preserved);
 assert.deepEqual(evidence.rawTransactions,selection.transactions);
 const attributionPath='data-integrity/official-transaction-attribution-'+policy.year+'.json';
 const priorAttribution=fs.existsSync(attributionPath)?read(attributionPath):{schema:'fellas-official-transaction-attribution-v1',year:policy.year,batches:[]};
 assert.equal(priorAttribution.year,policy.year);
 const windowKey=w=>JSON.stringify(w.map(x=>x.week));
-priorAttribution.batches=priorAttribution.batches.filter(b=>windowKey(b.windows)!==windowKey(official.windows)).concat({windows:official.windows,observations:official.second});
+for(const source of [previous.official,official]){
+ priorAttribution.batches=priorAttribution.batches.filter(b=>windowKey(b.windows)!==windowKey(source.windows)).concat({windows:source.windows,observations:source.second});
+}
 const dropPath='data-integrity/between-week-roster-drops-'+policy.year+'.json';
-const {added,...dropArchive}=mergeBetweenWeekDrops({year:policy.year,existing:fs.existsSync(dropPath)?read(dropPath).rows:[],observed:verified.lockedPeriodDrops,rosterIds:policy.rosterIds});
+const {added,...dropArchive}=mergeBetweenWeekDrops({year:policy.year,existing:fs.existsSync(dropPath)?read(dropPath).rows:[],observed:[...new Map([...previous.verified.lockedPeriodDrops,...verified.lockedPeriodDrops].map(r=>[r.id,r])).values()],rosterIds:policy.rosterIds});
 assert.deepEqual(evidence.rawMatchups,latest.matchups.map(r=>({roster_id:r.roster_id,points:r.points,starters:r.starters,starters_points:r.starters_points})));
-const updates=prepareWeeklyEvidence(candidate,evidence,read);verifyWeeklyInputCoverage(receipt.week,p=>updates[p]??read(p));
+const updates=prepareWeeklyEvidence(candidate,evidence,correctedRead);verifyWeeklyInputCoverage(receipt.week,p=>updates[p]??correctedRead(p));
 const candidateDir='data-integrity/sleeper-sync-candidates';
 fs.mkdirSync(candidateDir,{recursive:true});
 const candidatePath=candidateDir+'/2026-week'+receipt.week+'.json';
 const evidencePath=candidateDir+'/2026-domain-evidence-week'+receipt.week+'.json';
 for(const p of [candidatePath,evidencePath])assert(!fs.existsSync(p),'Unexpected pre-existing staging evidence '+p);
+// Apply only independently verified prior-week additions, never score changes.
+if(previous.summary.newCompleted+previous.summary.newClaims+previous.summary.newAcquisitions>0){
+ for(const [p,doc] of Object.entries(previous.updates))fs.writeFileSync(p,JSON.stringify(doc,null,2)+'\n');
+ console.log('Prior-week late receipts reconciled '+JSON.stringify(previous.summary));
+}
 fs.writeFileSync(attributionPath,JSON.stringify(priorAttribution,null,2)+'\n');
 fs.writeFileSync(dropPath,JSON.stringify(dropArchive,null,2)+'\n');
 fs.writeFileSync(candidatePath,JSON.stringify(candidate,null,2)+'\n');
