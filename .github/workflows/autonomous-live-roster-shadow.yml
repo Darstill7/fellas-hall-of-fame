@@ -5,6 +5,10 @@ on:
     paths:
       - '.github/workflows/autonomous-live-roster-shadow.yml'
       - 'platform/current-roster-projection.mjs'
+      - 'platform/live-faab-projection.mjs'
+      - 'platform/central-live-observation.mjs'
+      - 'platform/build-fellas-central-db.mjs'
+      - 'scripts/install-live-observation-shadow.mjs'
       - 'platform/live-transaction-projection.mjs'
       - 'scripts/collect-autonomous-current-rosters.mjs'
       - 'scripts/test-live-transaction-projection.mjs'
@@ -33,6 +37,11 @@ jobs:
         env:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/live-roster
         run: node scripts/collect-autonomous-current-rosters.mjs
+      - name: Independently install and replay live central evidence
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/live-roster
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: node scripts/install-live-observation-shadow.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
