@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {preserveArchivedWaiverLabels} from './preserve-archived-waiver-labels.mjs';
+import {normalizeTransactionWindow} from './transaction-window-evidence.mjs';
+import {paths} from './prepare-weekly-domain-evidence.mjs';
+const rosterNames=new Map([[6,'Mitch']]);
+const players={'12469':{full_name:'Dylan Sampson',position:'RB'},'5995':{full_name:'Justice Hill',position:'RB'}};
+const raw={transaction_id:'1430978924854136832',type:'waiver',status:'complete',status_updated:1795629905765,roster_ids:[6],adds:{'12469':6},drops:{'12499':6},settings:{waiver_bid:12}};
+const failed={...raw,transaction_id:'1430804012667506688',status:'failed',settings:{waiver_bid:0}};
+const extra={...raw,transaction_id:'1430979041564844032',adds:{'5995':6},settings:{waiver_bid:10}};
+const historical=normalizeTransactionWindow({week:11,transactions:[raw,failed],players,rosterNames});
+const docs={[paths.tx]:{rows:historical.completedTransactions},[paths.waivers]:{receipts:historical.waiverReceipts},[paths.acq]:{weeks:[historical.acquisitionWeek]}};
+const original=JSON.stringify(docs),read=p=>docs[p];
+const attribution={attributed:[raw,failed,extra].map(receipt=>({receipt,officialWeek:12}))};
+const select=(week,a=attribution)=>preserveArchivedWaiverLabels({week,attribution:a,players,rosterNames,read});
+assert.deepEqual(select(11).transactions,[raw,failed]);
+assert.deepEqual(select(12).transactions,[extra]);
+assert.deepEqual(select(12).preserved,[raw,failed].map(r=>({id:r.transaction_id,archivedWeek:11,officialWeek:12})));
+assert.equal(JSON.stringify(docs),original);
+for(const mutate of [r=>r.settings.waiver_bid++,r=>r.status='failed',r=>r.status_updated++,r=>r.adds={'5995':6},r=>r.drops={}]){const a=structuredClone(attribution);mutate(a.attributed[0].receipt);assert.throws(()=>select(12,a))}
+assert.throws(()=>select(11,{attributed:attribution.attributed.slice(1)}));
+assert.throws(()=>select(12,{attributed:[...attribution.attributed,attribution.attributed[0]]}));
+console.log('PASS: archived waiver labels preserved, new receipts included once, immutable evidence and FAAB/identity safeguards');
