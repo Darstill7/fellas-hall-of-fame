@@ -44,7 +44,7 @@ function showLeague(data){
   const arr=data.leaders[key],top=arr[0]?.count||0;
   const leaders=arr.filter(x=>x.count===top).map(x=>x.manager).join(' · ');
   return card(label,String(top),leaders);
- }).join('')+'</div><p class="postseason-intro">Verified championship brackets from 2016–2025. Championship appearances are separate from consolation games and unclassified postseason scores.</p><a class="postseason-action" href="postseason-records.html">Explore postseason records →</a>';
+ }).join('')+'</div><p class="postseason-intro">Verified championship brackets from 2016–'+Math.max(...data.brackets.map(b=>b.year))+'. Championship appearances are separate from consolation games and unclassified postseason scores.</p><a class="postseason-action" href="postseason-records.html">Explore postseason records →</a>';
 }
 function showProfile(data){
  const el=document.querySelector('[data-postseason-profile]');if(!el)return;
@@ -68,7 +68,7 @@ function showManagerBook(data){
   const name=picker.value==='Thommy'?'Tom':picker.value;
   const m=data.managers.find(x=>x.manager===name);
   if(!m){el.innerHTML='<h2>Postseason record</h2><p class="muted">No source-verified championship bracket record for this manager.</p>';return}
-  el.innerHTML='<h2>Postseason records · '+E(name)+'</h2><p class="muted">Verified championship-bracket achievements, completed 2016–2025 seasons.</p>'
+  el.innerHTML='<h2>Postseason records · '+E(name)+'</h2><p class="muted">Verified championship-bracket achievements, completed seasons through '+Math.max(...data.brackets.map(b=>b.year))+'.</p>'
    +managerCards(m)
    +'<div class="postseason-grid postseason-grid--three">'
    +card('Championship titles',m.championships.length,yearLabel(m.championships))
@@ -139,7 +139,7 @@ function showDetail(data){
 }
 try{
  const data=await loadLeagueData('postseasonRecords');
- if(data.version!==1||data.seasonCount!==10)throw Error('Postseason dataset version or season coverage mismatch');
+ if(data.version!==1||!Number.isInteger(data.seasonCount)||data.seasonCount<10||data.brackets?.length!==data.seasonCount)throw Error('Postseason dataset version or season coverage mismatch');
  showLeague(data);showProfile(data);showManagerBook(data);showDetail(data);
 }catch(error){
  for(const id of ['postseason-league-panel','postseason-manager-panel','postseason-detail']){
