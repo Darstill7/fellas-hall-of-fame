@@ -49,7 +49,11 @@ const selection=preserveArchivedWaiverLabels({week:receipt.week,attribution,play
 const officialTransactions=selection.transactions;
 const evidence=buildWeeklyEvidence({league:policy.league,year:policy.year,week:receipt.week,providerWeek:latest.providerWeek,matchups:latest.matchups,transactions:officialTransactions,players,rosterNames,games:candidate.games});
 const write=(name,x)=>fs.writeFileSync(path.join(dir,name),JSON.stringify(x,null,2)+'\n');
-write('official-attribution.json',{windows,first,second,attribution,preservedWaiverLabels:selection.preserved});
+// The independent build replays adjacent-window waiver identities, not just
+// target-week starters and acquisitions. Preserve all required waiver metadata.
+const waiverPlayerIds=[...new Set(attribution.attributed.filter(r=>r.receipt.type==='waiver'&&r.receipt.status==='complete').flatMap(r=>Object.keys(r.receipt.adds??{})))].sort();
+const waiverPlayerMetadata=Object.fromEntries(waiverPlayerIds.map(id=>{assert(players[id],'Missing waiver player metadata '+id);return [id,players[id]]}));
+write('official-attribution.json',{windows,first,second,attribution,preservedWaiverLabels:selection.preserved,waiverPlayerMetadata});
 console.log('Preserved verified archived waiver labels: '+JSON.stringify(selection.preserved));
 if(replay){
  const starterWeeks=[...read('data/player_starts_2026.json').weeks,...read('data-integrity/trade-grading-v2/2026-week10-11-baseline-extension.json').weeks];
