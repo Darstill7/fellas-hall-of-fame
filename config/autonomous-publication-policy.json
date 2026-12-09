@@ -1,0 +1,16 @@
+{
+  "schema": "fellas-autonomous-publication-policy-v1",
+  "repository": "Darstill7/fellas-hall-of-fame",
+  "branch": "main",
+  "publicationEnabled": false,
+  "recoveryEnabled": false,
+  "requiredWriter": "repository-scoped-github-app",
+  "allowedEvents": [
+    "schedule",
+    "workflow_dispatch"
+  ],
+  "requireVerifiedBaseline": true,
+  "requireExactCandidate": true,
+  "requireDeploymentVerification": true,
+  "commissionerNotification": "exceptions-only"
+}
