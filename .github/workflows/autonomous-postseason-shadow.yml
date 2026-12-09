@@ -80,6 +80,8 @@ jobs:
           if-no-files-found: warn
   verify-candidate:
     needs: shadow
+    outputs:
+      eligible: ${{ steps.eligibility.outputs.eligible }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
@@ -93,6 +95,12 @@ jobs:
         with:
           name: postseason-shadow-evidence
           path: ${{ runner.temp }}/postseason-review
+      - name: Determine postseason eligibility
+        id: eligibility
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason-review
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const s=JSON.parse(fs.readFileSync(process.env.AUTONOMOUS_OUTPUT_DIR+"/status.json"));fs.appendFileSync(process.env.GITHUB_OUTPUT,"eligible="+(s.status==="CERTIFIED_INPUT")+"\n")'
       - name: Reconstruct eligible candidate and verify exact central postseason projections
         env:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason-review
@@ -151,8 +159,7 @@ jobs:
           name: postseason-shadow-evidence
           path: ${{ runner.temp }}/postseason-decision
       - uses: actions/download-artifact@v4
-        if: needs.verify-candidate.result == 'success'
-        continue-on-error: true
+        if: needs.verify-candidate.result == 'success' && needs.verify-candidate.outputs.eligible == 'true'
         with:
           name: postseason-candidate-verification
           path: ${{ runner.temp }}/postseason-gates
