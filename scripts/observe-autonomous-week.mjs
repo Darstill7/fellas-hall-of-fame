@@ -1,13 +1,14 @@
 // Shadow collection only: never changes canonical data or publishes.
 import fs from 'node:fs';
+import {loadActiveSeason,activeRegularWeek} from '../platform/active-season.mjs';
 import path from 'node:path';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {createSleeperProvider} from '../platform/sleeper-autonomous-provider.mjs';
 import {certifyWeeklyObservations} from '../platform/autonomous-weekly-certification.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-const policy=read('config/autonomous-league-policy.json');
+const policy=loadActiveSeason({read});
 const ledger=read('data/unified_record_book_2016_2026.json');
-const last=Math.max(0,...ledger.games.filter(g=>g.year===policy.year&&g.stage==='regular').map(g=>g.week));
+const last=activeRegularWeek(policy,ledger.games);
 const replayArg=process.argv.find(a=>a.startsWith('--replay-week='));
 const replay=process.argv.includes('--replay-current')||Boolean(replayArg);
 const target=replayArg?Number(replayArg.split('=')[1]):last;
