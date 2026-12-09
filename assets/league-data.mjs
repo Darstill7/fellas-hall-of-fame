@@ -41,6 +41,7 @@ const sources=Object.freeze({
  expandedTradeRevenge:'expanded_playoff_trade_revenge_2020_2025_v1.json',
  tradeRevenge:'playoff_trade_revenge_2020_2025_v1.json',
  currentRosters:'current-rosters-v1.json',
+ liveObservation:'fellas-central-live-v1.json',
  draftBoard2026:'fellas_2026_sleeper_draft_board_verified_v1.json',
  draftProduction:'v9_draft_engine.json',
  keeperResearch2025:'keeper_2025_website_research_v1.json',
@@ -135,6 +136,10 @@ export function loadTransactionReceiptEvidence(year,week){
 const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadActiveSeasonContext(){return loadLeagueData('activeSeasonContext');}
 export function loadLeagueData(key){
+ if(key==='liveData'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('liveObservation'),loadLeagueData('currentRosters'),loadLeagueData('activeSeasonContext'),import('./live-data-context.mjs')]).then(([doc,rosters,context,m])=>m.validateLiveData(doc,rosters,context)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='activeSeasonContext'){
   if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('homeProjection'),loadLeagueData('playoffRace'),loadLeagueData('seasonGuide'),loadLeagueData('currentPostseason'),import('./active-season-context.mjs')]).then(([home,race,guide,postseason,m])=>m.buildActiveSeasonContext({home,race,guide,postseason})).catch(e=>{pending.delete(key);throw e}));
   return pending.get(key);
@@ -177,7 +182,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['homeProjection','postseasonRecords','currentPostseason','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['liveObservation','homeProjection','postseasonRecords','currentPostseason','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
