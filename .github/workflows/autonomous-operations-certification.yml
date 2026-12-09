@@ -40,6 +40,11 @@ on:
       - 'config/autonomous-league-policy.json'
       - 'platform/active-season.mjs'
       - 'scripts/test-active-season.mjs'
+      - 'scripts/test-active-season-context.mjs'
+      - 'assets/active-season-context.mjs'
+      - 'assets/league-data.mjs'
+      - 'analytics/playoff-race.html'
+      - 'assets/current-postseason.mjs'
       - '.github/workflows/autonomous-operations-certification.yml'
   push:
     branches: [development/autonomous-operations-v1]
@@ -73,6 +78,11 @@ on:
       - 'config/autonomous-league-policy.json'
       - 'platform/active-season.mjs'
       - 'scripts/test-active-season.mjs'
+      - 'scripts/test-active-season-context.mjs'
+      - 'assets/active-season-context.mjs'
+      - 'assets/league-data.mjs'
+      - 'analytics/playoff-race.html'
+      - 'assets/current-postseason.mjs'
       - '.github/workflows/autonomous-operations-certification.yml'
   workflow_dispatch:
 permissions:
@@ -87,6 +97,7 @@ jobs:
           node-version: '22'
       - run: |
           node scripts/test-active-season.mjs
+          node scripts/test-active-season-context.mjs
           node scripts/test-autonomous-weekly-certification.mjs
           node scripts/test-autonomous-release-policy.mjs
           node scripts/test-autonomous-handoff-decision.mjs
