@@ -7,6 +7,20 @@ export function projectPostseason({policy,qualifiers,rounds,weeklyScores,through
  assert.equal(qualifiers.length,playoffTeams);
  assert.equal(new Set(qualifiers).size,playoffTeams);
  assert(qualifiers.every(id=>rosterIds.includes(id)),'Unknown qualifier');
+ assert.equal(playoffTeams,6,'Unsupported playoff format');
+ assert.equal(postseasonWeeks,3,'Unsupported postseason length');
+ const expectedRounds=['opening','semifinal','final'],expectedCounts=[2,2,1];
+ let remaining=new Set(qualifiers);
+ for(let week=start;week<=throughWeek;week++){
+  const index=week-start,weekGames=rounds.filter(g=>g.week===week);
+  assert.equal(weekGames.length,expectedCounts[index],'Incomplete championship round '+week);
+  assert(weekGames.every(g=>g.round===expectedRounds[index]),'Incorrect championship round label');
+  const participants=weekGames.flatMap(g=>[g.home,g.away]);
+  assert.equal(new Set(participants).size,participants.length,'Duplicate championship participant');
+  const eligible=index===0?qualifiers.slice(2):[...remaining];
+  assert.deepEqual([...participants].sort((a,b)=>a-b),[...eligible].sort((a,b)=>a-b),'Incorrect bracket advancement or bye');
+  for(const g of weekGames){assert([g.home,g.away].includes(g.winner),'Invalid bracket winner');remaining.delete(g.winner===g.home?g.away:g.home)}
+ }
  const consolation=rosterIds.filter(id=>!qualifiers.includes(id));
  const scores=new Map();
  for(const row of weeklyScores){
