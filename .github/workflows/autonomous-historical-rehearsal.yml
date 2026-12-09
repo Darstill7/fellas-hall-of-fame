@@ -9,6 +9,8 @@ on:
       - 'platform/transaction-week-attribution.mjs'
       - 'scripts/rebuild-central-weekly-projections.mjs'
       - 'scripts/reconcile-late-transactions.mjs'
+      - 'scripts/package-autonomous-shadow-candidate.mjs'
+      - 'scripts/verify-autonomous-shadow-candidate.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -88,6 +90,35 @@ jobs:
           assert.deepEqual(keys(process.env.RUNNER_TEMP+'/rehearsal/'),keys(''));
           console.log('PASS: all regenerated matchup facts match certified production');
           NODE
+      - name: Verify regenerated historical site before browser certification
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/import-replay
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: |
+          # The rehearsal worktree contains copied development code, which is
+          # deliberately not part of a weekly data-only release. Establish a
+          # disposable baseline using the exact development tree plus the
+          # pre-import data from the pinned Week 12 source.
+          # Until that baseline is established, certify the actual generated
+          # checkout directly, without pretending it is a production candidate.
+          cd "$RUNNER_TEMP/rehearsal"
+          node scripts/verify-canonical-history.mjs
+          node scripts/verify-core-consumers.mjs
+      - name: Install browser dependencies for regenerated historical site
+        working-directory: ${{ runner.temp }}/rehearsal
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Certify actual regenerated site in Chromium and WebKit
+        working-directory: ${{ runner.temp }}/rehearsal
+        run: |
+          for browser in chromium webkit; do
+            FELLAS_BROWSER=$browser FELLAS_VISUAL_AUDIT=0 FELLAS_HOME_PREFLIGHT=1 node scripts/test-browser-release.mjs
+            FELLAS_BROWSER=$browser FELLAS_VISUAL_AUDIT=1 node scripts/test-browser-release.mjs
+          done
+      - name: Independent visual quality gate
+        working-directory: ${{ runner.temp }}/rehearsal
+        run: node scripts/visual-quality-gate.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
