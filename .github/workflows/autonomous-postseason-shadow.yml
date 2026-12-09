@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/autonomous-postseason-shadow.yml'
       - 'scripts/collect-certified-postseason.mjs'
+      - 'scripts/install-certified-postseason-shadow.mjs'
       - 'platform/central-postseason-evidence.mjs'
       - 'assets/current-postseason.mjs'
       - 'platform/extend-postseason-records.mjs'
@@ -49,6 +50,11 @@ jobs:
         run: |
           node scripts/collect-certified-postseason.mjs
           cat "$AUTONOMOUS_OUTPUT_DIR/postseason-status.json"
+      - name: Install eligible certified round in isolated checkout
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: node scripts/install-certified-postseason-shadow.mjs
       - name: Validate shared page bindings
         run: |
           node --check assets/current-postseason.mjs
