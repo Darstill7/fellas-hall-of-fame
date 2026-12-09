@@ -54,5 +54,23 @@ export async function executeCertifiedPromotion({plan,manifest,transport,publica
  const recoverySha=await transport.createRecovery({failed:plan.candidateSha,knownGood:plan.lastKnownGoodSha});
  // Recovery uses an ordinary new child commit with the prior tree, not a force reset.
  await transport.pushDirect({expected:plan.candidateSha,next:recoverySha});
- return {status:'RECOVERY_PUBLISHED_PENDING_VERIFICATION',recoverySha,lastKnownGoodSha:plan.lastKnownGoodSha,failedCandidateSha:plan.candidateSha,mismatches:outcome.mismatches};
+ // Recheck restored bytes against the prior Git tree. New files in the failed
+ // release must disappear; existing files must match the last known good bytes.
+ const {digest}=await import('./autonomous-release-manifest.mjs');
+ const previous=manifest.files.map(f=>{
+  try{return {path:f.path,sha256:digest(execFileSync('git',['show',plan.lastKnownGoodSha+':'+f.path],{cwd,stdio:['ignore','pipe','pipe'],maxBuffer:128*1024*1024}))}}
+  catch{return {path:f.path,sha256:null,absent:true}}
+ });
+ const expected=previous.filter(f=>!f.absent);
+ const absent=previous.filter(f=>f.absent);
+ for(let attempt=1;attempt<=maxAttempts;attempt++){
+  if(await transport.readMain()!==recoverySha)return {status:'EXCEPTION',reason:'Production changed during recovery verification',recoverySha};
+  const restored=expected.length?await observe({manifest:{...manifest,candidateSha:recoverySha,files:expected}}):[];
+  // The same observer hashes returned bytes; a 404 is the only accepted
+  // evidence that a newly introduced public file has been removed.
+  const removed=absent.length?await observe({manifest:{...manifest,candidateSha:recoverySha,files:absent.map(f=>({path:f.path,sha256:'0'.repeat(64)}))}}):[];
+  if(expected.every(f=>restored.some(r=>r.path===f.path&&r.sha256===f.sha256))&&absent.every(f=>removed.some(r=>r.path===f.path&&r.httpStatus===404)))return {status:'RECOVERY_VERIFIED',recoverySha,lastKnownGoodSha:plan.lastKnownGoodSha,failedCandidateSha:plan.candidateSha};
+  if(attempt<maxAttempts)await wait(30000*attempt);
+ }
+ return {status:'EXCEPTION',reason:'Restored deployment could not be verified',recoverySha,lastKnownGoodSha:plan.lastKnownGoodSha,failedCandidateSha:plan.candidateSha};
 }
