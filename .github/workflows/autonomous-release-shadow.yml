@@ -7,6 +7,7 @@ on:
       - 'platform/autonomous-release-input.mjs'
       - 'scripts/prepare-autonomous-release-input.mjs'
       - 'scripts/build-autonomous-shadow-release.mjs'
+      - 'scripts/package-autonomous-shadow-candidate.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,6 +50,7 @@ jobs:
         run: |
           node scripts/build-autonomous-shadow-release.mjs
           git diff --stat
+          node scripts/package-autonomous-shadow-candidate.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
