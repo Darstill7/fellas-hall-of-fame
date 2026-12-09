@@ -11,12 +11,14 @@ on:
       - 'scripts/verify-autonomous-shadow-candidate.mjs'
       - 'platform/autonomous-handoff-decision.mjs'
       - 'scripts/execute-autonomous-release-handoff.mjs'
+  schedule:
+    - cron: '7 9 * * 2,3'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: autonomous-release-shadow
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   shadow:
     runs-on: ubuntu-24.04
