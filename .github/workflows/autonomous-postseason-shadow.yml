@@ -117,9 +117,90 @@ jobs:
           done
           node scripts/visual-quality-gate.mjs
           test "$(git rev-parse HEAD)" = "$SHA"
+          export SHA
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const dir=process.env.AUTONOMOUS_OUTPUT_DIR;
+          for(const gate of ['canonical','chromium','webkit','visual']){
+            fs.writeFileSync(dir+'/gate-'+gate+'.json',JSON.stringify({gate,candidateSha:process.env.SHA,status:'PASSED',publicationEnabled:false})+'\n');
+          }
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: postseason-candidate-verification
-          path: ${{ runner.temp }}/postseason-review/candidate-verification.json
+          path: |
+            ${{ runner.temp }}/postseason-review/candidate-verification.json
+            ${{ runner.temp }}/postseason-review/gate-*.json
           if-no-files-found: ignore
+  release-decision:
+    if: always()
+    needs: [shadow, verify-candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        if: needs.shadow.result == 'success'
+        with:
+          name: postseason-shadow-evidence
+          path: ${{ runner.temp }}/postseason-decision
+      - uses: actions/download-artifact@v4
+        if: needs.verify-candidate.result == 'success'
+        continue-on-error: true
+        with:
+          name: postseason-candidate-verification
+          path: ${{ runner.temp }}/postseason-gates
+      - name: Evaluate postseason release and classify commissioner exceptions
+        env:
+          SHADOW_RESULT: ${{ needs.shadow.result }}
+          VERIFICATION_RESULT: ${{ needs.verify-candidate.result }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {assessCandidateHandoff,operationalOutcome} from './platform/autonomous-handoff-decision.mjs';
+          import {planPromotion} from './platform/autonomous-promotion-plan.mjs';
+          const tmp=process.env.RUNNER_TEMP,dir=tmp+'/postseason-decision';
+          const read=p=>JSON.parse(fs.readFileSync(p));
+          const runUrl=process.env.GITHUB_SERVER_URL+'/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID;
+          let outcome,decision,plan,week;
+          try{
+            assert.equal(process.env.SHADOW_RESULT,'success');
+            assert.equal(process.env.VERIFICATION_RESULT,'success');
+            const receipt=read(dir+'/status.json');week=receipt.week;
+            assert.equal(receipt.releaseType,'postseason');
+            if(receipt.status==='NOT_FINAL'){
+              outcome=operationalOutcome({stage:'postseason-input',status:'NOT_FINAL',week,runUrl});
+              outcome.detail=receipt.reason;
+            }else{
+              const handoff=read(dir+'/candidate-handoff.json'),build=read(dir+'/build-status.json'),manifest=read(dir+'/release-manifest.json');
+              const verification=read(tmp+'/postseason-gates/candidate-verification.json');
+              const gates=['canonical','chromium','webkit','visual'].map(g=>read(tmp+'/postseason-gates/gate-'+g+'.json'));
+              const res=await fetch('https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/git/ref/heads/main',{headers:{Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'}});
+              assert(res.ok,'Production ref unavailable');
+              const currentMainSha=(await res.json()).object.sha;
+              decision=assessCandidateHandoff({handoff,verification,receipt,build,gates,results:{shadow:process.env.SHADOW_RESULT,verification:process.env.VERIFICATION_RESULT,quality:process.env.VERIFICATION_RESULT},currentMainSha});
+              plan=planPromotion({decision:decision.decision,currentMainSha,candidateParentSha:handoff.baseSha,manifest,publicationEnabled:false});
+              outcome=operationalOutcome({stage:'postseason-release',status:plan.status==='SHADOW_PROMOTION_READY'?'SHADOW_CERTIFIED':decision.decision.status,week,runUrl});
+            }
+          }catch(e){
+            outcome={...operationalOutcome({stage:'postseason-certification',status:'EXCEPTION',week,runUrl}),detail:String(e.message).slice(0,500)};
+          }
+          fs.writeFileSync(tmp+'/postseason-operational-outcome.json',JSON.stringify({outcome,decision,plan},null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Postseason outcome\n\n'+outcome.message+'\n\nCommissioner exception: '+(outcome.notifyCommissioner?'YES':'No')+'\n');
+          console.log(JSON.stringify(outcome));
+          if(outcome.notifyCommissioner)process.exitCode=1;
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postseason-operational-outcome
+          path: ${{ runner.temp }}/postseason-operational-outcome.json
+          if-no-files-found: warn
