@@ -8,6 +8,7 @@ import {buildWeeklyEvidence} from './weekly-domain-evidence.mjs';
 import {rosterNames,prepareWeeklyEvidence} from './prepare-weekly-domain-evidence.mjs';
 import {fetchTransactionCalendar} from '../platform/nfl-transaction-calendar.mjs';
 import {attributeTransactions} from '../platform/transaction-week-attribution.mjs';
+import {preserveArchivedWaiverLabels} from './preserve-archived-waiver-labels.mjs';
 import {reconcileLateTransactions} from './reconcile-late-transactions.mjs';
 import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -44,10 +45,12 @@ const deferred=attribution.exceptions.filter(x=>{const row=second.flatMap(w=>w.t
 assert.equal(deferred.length,0,'Future waiver receipts require explicit next-week calendar rather than implicit attribution');
 if(!attribution.ready||attribution.pending.length)console.log('OFFICIAL WINDOW DIAGNOSTICS '+JSON.stringify({windows,exceptions:attribution.exceptions,pending:attribution.pending}));
 assert(attribution.ready&&attribution.pending.length===0,'Unresolved official transaction windows');
-const officialTransactions=attribution.attributed.filter(r=>r.officialWeek===receipt.week).map(r=>r.receipt);
+const selection=preserveArchivedWaiverLabels({week:receipt.week,attribution,players,rosterNames,read});
+const officialTransactions=selection.transactions;
 const evidence=buildWeeklyEvidence({league:policy.league,year:policy.year,week:receipt.week,providerWeek:latest.providerWeek,matchups:latest.matchups,transactions:officialTransactions,players,rosterNames,games:candidate.games});
 const write=(name,x)=>fs.writeFileSync(path.join(dir,name),JSON.stringify(x,null,2)+'\n');
-write('official-attribution.json',{windows,first,second,attribution});
+write('official-attribution.json',{windows,first,second,attribution,preservedWaiverLabels:selection.preserved});
+console.log('Preserved verified archived waiver labels: '+JSON.stringify(selection.preserved));
 if(replay){
  const starterWeeks=[...read('data/player_starts_2026.json').weeks,...read('data-integrity/trade-grading-v2/2026-week10-11-baseline-extension.json').weeks];
  const correction=reconcileLateTransactions({year:policy.year,week:receipt.week,evidence,read});
