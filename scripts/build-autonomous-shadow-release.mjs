@@ -83,6 +83,9 @@ const run=(name,args=[],env=approvedEnv)=>execFileSync(process.execPath,['script
 run('apply-reviewed-sleeper-week.mjs',[candidatePath],{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES',FELLAS_APPROVE_NFL_WEEKLY_REFRESH:'YES'});
 for(const name of ['refresh-certified-record-watch-feed.mjs','sync-franchise-timeline-current.mjs','sync-weekly-manager-portfolios.mjs','sync-weekly-manager-fallbacks.mjs','sync-records-career-fallbacks.mjs','verify-weekly-ledger-parity.mjs','verify-current-week-website.mjs','verify-core-consumers.mjs','verify-franchise-timeline-freshness.mjs','verify-canonical-history.mjs'])run(name);
 run('audit-weekly-publication.mjs',['--expected-week='+receipt.week]);
+// Preserve raw domain evidence in the release artifact, not the temporary staging directory.
+fs.copyFileSync(evidencePath,path.join(dir,'installed-domain-evidence.json'));
 fs.rmSync(candidatePath);
+fs.rmSync(evidencePath);
 fs.writeFileSync(path.join(dir,'build-status.json'),JSON.stringify({status:'SHADOW_BUILD_CERTIFIED',week:receipt.week,evidenceHash:receipt.evidenceHash},null,2)+'\n');
 console.log('PASS: isolated central regeneration, no push or publication performed');
