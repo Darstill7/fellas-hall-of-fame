@@ -8,6 +8,7 @@ on:
       - 'scripts/build-autonomous-shadow-release.mjs'
       - 'platform/transaction-week-attribution.mjs'
       - 'scripts/rebuild-central-weekly-projections.mjs'
+      - 'scripts/reconcile-late-transactions.mjs'
   workflow_dispatch:
 permissions:
   contents: read
