@@ -5,6 +5,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {assessCandidateHandoff,operationalOutcome} from '../platform/autonomous-handoff-decision.mjs';
+import {publicationAuthorization} from '../platform/autonomous-publication-authorization.mjs';
 import {planPromotion} from '../platform/autonomous-promotion-plan.mjs';
 import {createGitPromotionTransport,executeCertifiedPromotion} from '../platform/autonomous-publication-executor.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -16,14 +17,8 @@ const verification=read(tmp+'/decision-verification/candidate-verification.json'
 const gates=['canonical','chromium','webkit','visual'].map(g=>read(tmp+'/decision-gates/candidate-gate-'+g+'/candidate-gate.json'));
 const results={shadow:process.env.SHADOW_RESULT,verification:process.env.VERIFICATION_RESULT,quality:process.env.QUALITY_RESULT};
 const runUrl=process.env.GITHUB_SERVER_URL+'/'+process.env.GITHUB_REPOSITORY+'/actions/runs/'+process.env.GITHUB_RUN_ID;
-const enabled=process.env.FELLAS_AUTONOMOUS_PUBLICATION==='YES';
-assert.equal(process.env.GITHUB_ACTIONS,'true');
-assert.equal(process.env.GITHUB_REPOSITORY,'Darstill7/fellas-hall-of-fame');
-if(enabled){
- assert.equal(process.env.GITHUB_REF,'refs/heads/main','Only trusted main workflow may publish');
- assert(['schedule','workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME),'Untrusted release trigger');
- assert.equal(process.env.FELLAS_TRUSTED_WRITER,'YES','Trusted writer not configured');
-}
+const authorization=publicationAuthorization({policy:read('config/autonomous-publication-policy.json'),env:process.env});
+const enabled=authorization.publicationEnabled;
 const transport=createGitPromotionTransport();
 const currentMainSha=transport.readMain();
 const decision=assessCandidateHandoff({handoff,verification,receipt,build,gates,results,currentMainSha}).decision;
@@ -42,7 +37,7 @@ if(plan.status==='PROMOTION_PLAN_READY'){
  assert(baselineFiles.length,'No baseline files to verify');
  const observed=await observeDeployedFiles({manifest:{...manifest,candidateSha:currentMainSha,files:baselineFiles}});
  assert(baselineFiles.every(f=>observed.some(o=>o.path===f.path&&o.sha256===f.sha256)),'Current production is not independently verified');
- result=await executeCertifiedPromotion({plan,manifest,transport,publicationEnabled:true,recoveryEnabled:process.env.FELLAS_AUTONOMOUS_RECOVERY==='YES',maxAttempts:5});
+ result=await executeCertifiedPromotion({plan,manifest,transport,publicationEnabled:true,recoveryEnabled:authorization.recoveryEnabled,maxAttempts:5});
 }else result={status:plan.status==='SHADOW_PROMOTION_READY'?'SHADOW_CERTIFIED':plan.status};
 const outcome=operationalOutcome({stage:'publication',status:result.status,week:handoff.week,runUrl});
 fs.writeFileSync(tmp+'/publication-outcome.json',JSON.stringify({outcome,result},null,2)+'\n');
