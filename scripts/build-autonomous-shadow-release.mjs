@@ -7,6 +7,7 @@ import {attributeTransactions} from '../platform/transaction-week-attribution.mj
 import {mergeBetweenWeekDrops} from '../platform/between-week-roster-drops.mjs';
 import {candidateFromObservations} from '../platform/autonomous-release-input.mjs';
 import {rosterNames,prepareWeeklyEvidence} from './prepare-weekly-domain-evidence.mjs';
+import {preserveArchivedWaiverLabels} from './preserve-archived-waiver-labels.mjs';
 import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 assert.equal(process.env.GITHUB_ACTIONS,'true','Run only in isolated CI checkout');
@@ -35,7 +36,9 @@ const verified=attributeTransactions({...attributionArgs,observations:official.s
 assert.deepEqual(attributeTransactions({...attributionArgs,observations:official.first}),verified);
 assert.deepEqual(verified,official.attribution);
 assert(verified.ready&&verified.pending.length===0);
-assert.deepEqual(evidence.rawTransactions,verified.attributed.filter(r=>r.officialWeek===receipt.week).map(r=>r.receipt));
+const selection=preserveArchivedWaiverLabels({week:receipt.week,attribution:verified,players:evidence.playerMetadata,rosterNames,read});
+assert.deepEqual(official.preservedWaiverLabels,selection.preserved);
+assert.deepEqual(evidence.rawTransactions,selection.transactions);
 const attributionPath='data-integrity/official-transaction-attribution-'+policy.year+'.json';
 const priorAttribution=fs.existsSync(attributionPath)?read(attributionPath):{schema:'fellas-official-transaction-attribution-v1',year:policy.year,batches:[]};
 assert.equal(priorAttribution.year,policy.year);
