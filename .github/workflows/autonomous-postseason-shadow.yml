@@ -16,12 +16,14 @@ on:
       - 'assets/league-data.mjs'
       - 'platform/export-fellas-season-guide.mjs'
       - 'platform/transaction-week-attribution.mjs'
+  schedule:
+    - cron: '17 10 * * 2,3'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: autonomous-postseason-shadow
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   shadow:
     runs-on: ubuntu-24.04
