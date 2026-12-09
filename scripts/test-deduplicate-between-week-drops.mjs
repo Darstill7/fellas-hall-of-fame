@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {excludeWeeklyArchivedDrops} from '../platform/deduplicate-between-week-drops.mjs';
+const item={id:'123',processedAt:1000,receipt:{transaction_id:'123',type:'free_agent',status:'complete',status_updated:1000,roster_ids:[1],drops:{'44':1},adds:null}};
+const row={id:'123',timestamp:1000,type:'drop',adds:[],drops:['44'],teamIds:['1']};
+const run=(weeklyRows,observed=[item],existing=[])=>excludeWeeklyArchivedDrops({weeklyRows,observed,existing});
+assert.deepEqual(run([row]),[]);
+assert.deepEqual(run([{...row,type:'add'}]),[]);
+assert.deepEqual(run([]),[item]);
+for(const change of [{timestamp:1001},{type:'trade'},{adds:['55']},{drops:['55']},{teamIds:['2']}])assert.throws(()=>run([{...row,...change}]));
+assert.throws(()=>run([row,row]));
+assert.throws(()=>run([row],[item],[{id:'123'}]));
+assert.throws(()=>run([row],[{...item,receipt:{...item.receipt,drops:{'44':2}}}]));
+assert.throws(()=>run([row],[{...item,receipt:{...item.receipt,adds:{'55':1}}}]));
+console.log('PASS: legacy drop and add labels, exact player/owner/timestamp parity, duplicate prevention and retention of distinct between-week drops');
