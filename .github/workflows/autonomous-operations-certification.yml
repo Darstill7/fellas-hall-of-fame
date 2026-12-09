@@ -5,6 +5,8 @@ on:
       - 'platform/autonomous-weekly-certification.mjs'
       - 'scripts/test-autonomous-weekly-certification.mjs'
       - 'platform/autonomous-release-policy.mjs'
+      - 'platform/github-release-evidence.mjs'
+      - 'scripts/test-github-release-evidence.mjs'
       - 'scripts/test-autonomous-release-policy.mjs'
       - 'platform/autonomous-postseason.mjs'
       - 'scripts/test-autonomous-postseason.mjs'
@@ -25,6 +27,8 @@ on:
       - 'platform/autonomous-weekly-certification.mjs'
       - 'scripts/test-autonomous-weekly-certification.mjs'
       - 'platform/autonomous-release-policy.mjs'
+      - 'platform/github-release-evidence.mjs'
+      - 'scripts/test-github-release-evidence.mjs'
       - 'scripts/test-autonomous-release-policy.mjs'
       - 'platform/autonomous-postseason.mjs'
       - 'scripts/test-autonomous-postseason.mjs'
@@ -53,6 +57,7 @@ jobs:
       - run: |
           node scripts/test-autonomous-weekly-certification.mjs
           node scripts/test-autonomous-release-policy.mjs
+          node scripts/test-github-release-evidence.mjs
           node scripts/test-autonomous-postseason.mjs
           node scripts/test-sleeper-postseason-evidence.mjs
           node scripts/test-transaction-week-attribution.mjs
