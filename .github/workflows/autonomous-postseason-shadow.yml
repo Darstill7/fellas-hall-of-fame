@@ -6,6 +6,8 @@ on:
       - '.github/workflows/autonomous-postseason-shadow.yml'
       - 'scripts/collect-certified-postseason.mjs'
       - 'scripts/install-certified-postseason-shadow.mjs'
+      - 'scripts/certify-season-closeout.mjs'
+      - 'platform/autonomous-season-rollover.mjs'
       - 'scripts/prepare-postseason-release-handoff.mjs'
       - 'platform/central-postseason-evidence.mjs'
       - 'assets/current-postseason.mjs'
@@ -58,6 +60,11 @@ jobs:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
           AUTONOMOUS_SHADOW_BUILD: 'YES'
         run: node scripts/install-certified-postseason-shadow.mjs
+      - name: Certify completed season and preserve closeout archive
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: node scripts/certify-season-closeout.mjs --install
       - name: Validate shared page bindings
         run: |
           node --check assets/current-postseason.mjs
@@ -118,6 +125,7 @@ jobs:
           node platform/export-fellas-current-postseason.mjs --check
           node platform/export-fellas-postseason-records.mjs --check
           node platform/export-fellas-season-guide.mjs --check
+          node scripts/certify-season-closeout.mjs
           node scripts/verify-canonical-history.mjs
           node scripts/audit-internal-links.mjs --strict
           npm install --no-save playwright@1.56.1
