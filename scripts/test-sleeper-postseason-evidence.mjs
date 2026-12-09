@@ -19,3 +19,32 @@ const partial=structuredClone(input);partial.throughWeek=15;for(const o of parti
 assert.equal(certifyPostseason(partial).projection.champion,null);
 const notFinal=await observePostseason({provider:{observe:async()=>({status:'NOT_FINAL',week:15})},policy,throughWeek:15});assert.equal(notFinal.status,'NOT_FINAL');
 console.log('PASS: postseason provider evidence, championship and placement separation, complete lineup coverage, stable observations, partial rounds and finality');
+
+import {DatabaseSync} from 'node:sqlite';
+import {derivePostseasonSeeds,loadCertifiedPostseason,installPostseasonTables,exportPostseasonFromCentral} from '../platform/central-postseason-evidence.mjs';
+const identity=policy.rosterIds.map(roster=>({year:2026,roster:String(roster),manager:'Manager '+roster}));
+const matchups=Array.from({length:14},(_,i)=>i+1).flatMap(week=>Array.from({length:5},(_,i)=>({year:2026,week,stage:'regular',home:'Manager '+(i*2+1),away:'Manager '+(i*2+2),homeScore:200-(i*2+1)*10,awayScore:200-(i*2+2)*10})));
+const seeds=derivePostseasonSeeds({policy,matchups,identity});
+assert.deepEqual(seeds,[1,3,5,7,9,2]);
+const remap=id=>seeds[id-1]??[4,6,8,10][id-7];
+// Make the synthetic regular-season seed order agree with the independent bracket fixture.
+const correctedIdentity=identity.map(r=>({...r,manager:'Manager '+r.roster}));
+const correctedMatchups=Array.from({length:14},(_,i)=>i+1).flatMap(week=>Array.from({length:5},(_,i)=>({year:2026,week,stage:'regular',home:'Manager '+(i+1),away:'Manager '+(i+6),homeScore:200-(i+1)*10,awayScore:200-(i+6)*10})));
+assert.deepEqual(derivePostseasonSeeds({policy,matchups:correctedMatchups,identity:correctedIdentity}),qualifiers);
+assert.throws(()=>derivePostseasonSeeds({policy,matchups:correctedMatchups.slice(1),identity}));
+const archive={schema:'fellas-postseason-observation-archive-v1',year:2026,league:policy.league,qualifiers,throughWeek:17,observations:[first,second],receipt:result};
+const central=loadCertifiedPostseason({policy,matchups:correctedMatchups,identity,archive});
+assert.throws(()=>loadCertifiedPostseason({policy,matchups:correctedMatchups,identity,archive:{...archive,qualifiers:[2,1,3,4,5,6]}}));
+const db=new DatabaseSync(':memory:');
+try{
+ db.exec('PRAGMA foreign_keys=ON; CREATE TABLE identity(year INTEGER,roster TEXT,manager TEXT,PRIMARY KEY(year,roster))');
+ for(const row of identity)db.prepare('INSERT INTO identity VALUES (?,?,?)').run(row.year,row.roster,row.manager);
+ installPostseasonTables(db,central);
+ const doc=exportPostseasonFromCentral(db),season=doc.seasons[0];
+ assert.equal(season.champion,'Manager 1');assert.equal(season.games.length,5);
+ assert.deepEqual(season.consolation.lowestManagers,['Manager 10']);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM postseason_lineup').get().n,270);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM postseason_score').get().n,30);
+ assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+}finally{db.close()}
+console.log('PASS: complete regular-season seeding, replay-certified central SQL, 270 postseason starters, five championship games and cumulative consolation export');
