@@ -60,7 +60,10 @@ fs.writeFileSync(attributionPath,JSON.stringify(priorAttribution,null,2)+'\n');
 fs.writeFileSync(dropPath,JSON.stringify(dropArchive,null,2)+'\n');
 fs.writeFileSync(candidatePath,JSON.stringify(candidate,null,2)+'\n');
 fs.writeFileSync(evidencePath,JSON.stringify(evidence,null,2)+'\n');
-const run=(name,args=[],env=process.env)=>execFileSync(process.execPath,['scripts/'+name,...args],{stdio:'inherit',env});
+// Approval is scoped to this isolated CI process after independent evidence verification.
+// Never set repository-wide approval or grant production write credentials.
+const approvedEnv={...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES',FELLAS_APPROVE_NFL_WEEKLY_REFRESH:'YES'};
+const run=(name,args=[],env=approvedEnv)=>execFileSync(process.execPath,['scripts/'+name,...args],{stdio:'inherit',env});
 run('apply-reviewed-sleeper-week.mjs',[candidatePath],{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES',FELLAS_APPROVE_NFL_WEEKLY_REFRESH:'YES'});
 for(const name of ['refresh-certified-record-watch-feed.mjs','sync-franchise-timeline-current.mjs','sync-weekly-manager-portfolios.mjs','sync-weekly-manager-fallbacks.mjs','sync-records-career-fallbacks.mjs','verify-weekly-ledger-parity.mjs','verify-current-week-website.mjs','verify-core-consumers.mjs','verify-franchise-timeline-freshness.mjs','verify-canonical-history.mjs'])run(name);
 run('audit-weekly-publication.mjs',['--expected-week='+receipt.week]);
