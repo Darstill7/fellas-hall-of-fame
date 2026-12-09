@@ -1,6 +1,6 @@
 // Read-only schedule adapter; reject incomplete or unfinalized NFL schedule evidence.
 import assert from 'node:assert/strict';
-export function calendarFromScoreboard({year,week,scoreboard,policy}){
+export function calendarFromScoreboard({year,week,scoreboard,policy,requireFinal=true}){
  assert.equal(scoreboard.leagues?.[0]?.id,'28','Expected NFL scoreboard');
  assert.equal(scoreboard.week?.number,week,'Wrong NFL schedule week');
  assert.equal(scoreboard.season?.year,year,'Wrong NFL season');
@@ -12,8 +12,10 @@ export function calendarFromScoreboard({year,week,scoreboard,policy}){
   assert(typeof event.id==='string'&&!ids.has(event.id),'Duplicate NFL game');ids.add(event.id);
   assert.equal(event.week?.number,week,'Unexpected event week');
   const competition=event.competitions?.[0];
-  assert.equal(competition?.status?.type?.completed,true,'NFL schedule includes unfinished game');
-  assert.equal(competition.status.type.state,'post','NFL game not final');
+  if(requireFinal){
+   assert.equal(competition?.status?.type?.completed,true,'NFL schedule includes unfinished game');
+   assert.equal(competition.status.type.state,'post','NFL game not final');
+  }else assert(['pre','in','post'].includes(competition?.status?.type?.state),'Invalid adjacent schedule state');
   const competitors=competition.competitors;
   assert.equal(competitors?.length,2,'Missing teams');
   for(const t of competitors){assert(t.team?.id&&!teams.has(t.team.id),'Duplicate NFL team');teams.add(t.team.id)}
@@ -33,11 +35,11 @@ export function calendarFromScoreboard({year,week,scoreboard,policy}){
  for(let i=0;i<3;i++){const p=Object.fromEntries(format.formatToParts(new Date(instant)).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));instant+=localTarget-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)}
  return {week,opensAt:new Date(instant).toISOString(),finalGameKickoffAt:new Date(close).toISOString(),kickoffSource:'ESPN NFL scoreboard '+year+' regular week '+week,gameCount:events.length,gameIds:[...ids].sort()};
 }
-export async function fetchTransactionCalendar({year,weeks,policy,fetchImpl=fetch}){
+export async function fetchTransactionCalendar({year,weeks,policy,fetchImpl=fetch,allowUnfinishedWeeks=[]}){
  return Promise.all(weeks.map(async week=>{
   const url='https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+year+'&seasontype=2&week='+week+'&limit=100';
   const r=await fetchImpl(url,{signal:AbortSignal.timeout(25000)});
   assert(r.ok,'NFL schedule HTTP '+r.status);
-  return calendarFromScoreboard({year,week,scoreboard:await r.json(),policy});
+  return calendarFromScoreboard({year,week,scoreboard:await r.json(),policy,requireFinal:!allowUnfinishedWeeks.includes(week)});
  }));
 }
