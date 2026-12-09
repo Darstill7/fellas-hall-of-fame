@@ -64,6 +64,9 @@ jobs:
     needs: shadow
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      eligible: ${{ steps.candidate.outputs.eligible }}
+      sha: ${{ steps.candidate.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,9 +82,109 @@ jobs:
         env:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/independent-evidence/autonomous-next
         run: node scripts/verify-autonomous-shadow-candidate.mjs
+      - name: Record independently verified candidate identity
+        id: candidate
+        env:
+          EVIDENCE_DIR: ${{ runner.temp }}/independent-evidence/autonomous-next
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const dir=process.env.EVIDENCE_DIR;
+          const status=JSON.parse(fs.readFileSync(dir+'/status.json'));
+          if(['NOT_FINAL','POSTSEASON_REQUIRED'].includes(status.status)){
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,'eligible=false\n');
+          }else{
+            const v=JSON.parse(fs.readFileSync(dir+'/candidate-verification.json'));
+            assert.equal(v.status,'BUNDLE_VERIFIED_NOT_AUTHORIZED');
+            assert(/^[a-f0-9]{40}$/.test(v.candidateSha));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT,'eligible=true\nsha='+v.candidateSha+'\n');
+          }
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: independent-candidate-verification
           path: ${{ runner.temp }}/independent-evidence/autonomous-next/candidate-verification.json
           if-no-files-found: ignore
+  candidate-quality:
+    needs: verify-candidate
+    if: needs.verify-candidate.outputs.eligible == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [canonical, chromium, webkit, visual]
+    name: Candidate quality (${{ matrix.gate }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: autonomous-release-shadow-evidence
+          path: ${{ runner.temp }}/candidate-evidence
+      - name: Reconstruct and checkout exact independently verified candidate
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/candidate-evidence/autonomous-next
+          EXPECTED_CANDIDATE_SHA: ${{ needs.verify-candidate.outputs.sha }}
+        run: |
+          node scripts/verify-autonomous-shadow-candidate.mjs
+          test "$(git rev-parse refs/fellas/verified-shadow-candidate)" = "$EXPECTED_CANDIDATE_SHA"
+          git checkout --detach "$EXPECTED_CANDIDATE_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_CANDIDATE_SHA"
+      - name: Verify canonical history, domains and publication readiness
+        if: matrix.gate == 'canonical'
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/candidate-evidence/autonomous-next
+        run: |
+          node platform/build-fellas-central-db.mjs
+          node scripts/verify-domain-coverage.mjs
+          node scripts/verify-canonical-history.mjs
+          node scripts/verify-core-consumers.mjs
+          node scripts/verify-expanded-records.mjs
+          node scripts/verify-legendary-records.mjs
+          node scripts/verify-postseason-records.mjs
+          node scripts/audit-internal-links.mjs --strict
+          node scripts/smoke-static-site.mjs
+          WEEK=$(node -p "require(process.env.AUTONOMOUS_OUTPUT_DIR+'/status.json').week")
+          node scripts/audit-weekly-publication.mjs --expected-week="$WEEK"
+      - name: Install pinned browser dependencies
+        if: matrix.gate != 'canonical'
+        env:
+          GATE: ${{ matrix.gate }}
+        run: |
+          npm install --no-save playwright@1.56.1
+          if [ "$GATE" = visual ]; then
+            npx playwright install --with-deps chromium webkit
+          else
+            npx playwright install --with-deps "$GATE"
+          fi
+      - name: Run full candidate browser tests
+        if: matrix.gate == 'chromium' || matrix.gate == 'webkit'
+        env:
+          FELLAS_BROWSER: ${{ matrix.gate }}
+        run: |
+          FELLAS_VISUAL_AUDIT=0 FELLAS_HOME_PREFLIGHT=1 node scripts/test-browser-release.mjs
+          FELLAS_VISUAL_AUDIT=1 node scripts/test-browser-release.mjs
+      - name: Run independent visual quality gate
+        if: matrix.gate == 'visual'
+        run: |
+          node scripts/verify-core-user-journeys.mjs
+          node scripts/verify-weekly-shitter-visual.mjs
+          node scripts/visual-quality-gate.mjs
+      - name: Bind quality gate result to candidate commit
+        env:
+          EXPECTED_CANDIDATE_SHA: ${{ needs.verify-candidate.outputs.sha }}
+          GATE: ${{ matrix.gate }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_CANDIDATE_SHA"
+          node --input-type=module -e 'import fs from "node:fs";fs.writeFileSync(process.env.RUNNER_TEMP+"/candidate-gate.json",JSON.stringify({status:"PASSED",candidateSha:process.env.EXPECTED_CANDIDATE_SHA,gate:process.env.GATE,publicationEnabled:false})+"\n")'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-gate-${{ matrix.gate }}
+          path: ${{ runner.temp }}/candidate-gate.json
