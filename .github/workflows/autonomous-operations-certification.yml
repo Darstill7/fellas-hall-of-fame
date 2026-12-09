@@ -12,6 +12,9 @@ on:
       - 'scripts/test-autonomous-release-manifest.mjs'
       - 'platform/autonomous-publication-executor.mjs'
       - 'scripts/test-autonomous-publication-executor.mjs'
+      - 'scripts/package-autonomous-shadow-candidate.mjs'
+      - 'scripts/verify-autonomous-shadow-candidate.mjs'
+      - 'scripts/test-autonomous-candidate-handoff.mjs'
       - 'scripts/preserve-archived-waiver-labels.mjs'
       - 'scripts/test-preserve-archived-waiver-labels.mjs'
       - 'scripts/test-github-release-evidence.mjs'
@@ -71,6 +74,7 @@ jobs:
           node scripts/test-autonomous-promotion-plan.mjs
           node scripts/test-autonomous-release-manifest.mjs
           node scripts/test-autonomous-publication-executor.mjs
+          node scripts/test-autonomous-candidate-handoff.mjs
           node scripts/test-preserve-archived-waiver-labels.mjs
           node scripts/test-autonomous-postseason.mjs
           node scripts/test-sleeper-postseason-evidence.mjs
