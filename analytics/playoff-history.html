@@ -27,7 +27,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
 <div class="controller"><label for="playoff-year">Choose season</label><button type="button" id="prev-year" aria-label="Previous playoff season">← Previous</button><select id="playoff-year" aria-label="Choose playoff year"><option value="2025">2025</option></select><button type="button" id="next-year" aria-label="Next playoff season">Next →</button><div class="era" id="source-coverage"></div></div>
 <div id="playoff-view" aria-live="polite" aria-atomic="false"><p class="subtitle">Loading verified playoff archive…</p></div>
 <section class="section-head" aria-labelledby="archive-rules"><h3 id="archive-rules">What the archive can prove</h3><p>These are completed 2016–2025 championship-bracket results. The 2016–2017 scores aggregate two NFL weeks; the 2022 championship reflects the canceled Buffalo–Cincinnati game. Missing early Sleeper scores are clearly marked. The 2026 playoffs remain unfinished and are not included here.</p></section>
-</main><footer class="footer"><div class="wrap">The Fellas Hall of Fame · Official archived matchups, not projections · <a href="../data-integrity/replay-booth.html">Correction archive</a></div></footer>
+<section data-current-postseason="league" hidden aria-label="Certified current postseason" style="margin:24px auto;padding:18px;border:1px solid #526b7a;border-radius:12px"></section></main><footer class="footer"><div class="wrap">The Fellas Hall of Fame · Official archived matchups, not projections · <a href="../data-integrity/replay-booth.html">Correction archive</a></div></footer>
 <script>
 (()=>{'use strict';
  const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -75,4 +75,4 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
    }catch(err){console.error(err);$('playoff-view').innerHTML='<p role="alert" class="score-warning">The verified playoff history could not be loaded. <a href="postseason-records.html">View the Postseason Record Book instead.</a></p>'}
  };init();
 })();
-</script></body></html>
+</script><script type="module" src="../assets/current-postseason.mjs"></script></body></html>
