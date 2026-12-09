@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {loadActiveSeason,validateActiveSeason,activeRegularWeek} from '../platform/active-season.mjs';
+const policy=loadActiveSeason();
+const round=week=>Array.from({length:policy.rosterIds.length/2},(_,i)=>({year:policy.year,stage:'regular',week,home:'M'+(2*i),away:'M'+(2*i+1)}));
+assert.equal(activeRegularWeek(policy,[]),0);
+assert.equal(activeRegularWeek(policy,[...round(1),...round(2),{year:policy.year-1,stage:'regular',week:14},{year:policy.year,stage:'playoff',week:15}]),2);
+assert.throws(()=>activeRegularWeek(policy,round(2)));
+assert.throws(()=>activeRegularWeek(policy,round(1).slice(1)));
+const duplicate=round(1);duplicate[0].away=duplicate[1].home;
+assert.throws(()=>activeRegularWeek(policy,duplicate));
+assert.throws(()=>validateActiveSeason({...policy,rosterIds:[1,1]}));
+assert.throws(()=>validateActiveSeason({...policy,league:'unknown'}));
+assert.throws(()=>validateActiveSeason({...policy,rosterOwners:{}}));
+const next={...policy,year:policy.year+1,league:'999999999999999999'};
+assert.equal(activeRegularWeek(validateActiveSeason(next),round(1)),0);
+console.log('PASS: shared active season, complete contiguous weeks, duplicate identity rejection and future season isolation');
