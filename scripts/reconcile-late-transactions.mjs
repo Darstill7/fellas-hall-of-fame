@@ -20,7 +20,11 @@ export function reconcileLateTransactions({year,week,evidence,read}){
  const newClaims=additions(waivers.receipts.filter(r=>r.week===week),evidence.waiverReceipts,'waiver');
  const newAcq=additions(acqWindow.tx,evidence.acquisitionWeek.tx,'acquisition');
  assert(newTx.every(r=>['add','waiver','drop'].includes(r.type)),'New trade or unknown receipt requires exception review');
- assert(newTx.every(r=>!tx.rows.some(t=>t.id===r.id))&&newClaims.every(r=>!waivers.receipts.some(t=>t.id===r.id))&&newAcq.every(r=>!acq.weeks.some(w=>w.tx.some(t=>t.id===r.id))),'Cross-window receipt collision');
+ const collisions=[];
+ for(const r of newTx){const prior=tx.rows.find(t=>t.id===r.id);if(prior)collisions.push({domain:'transaction',id:r.id,archivedWeek:prior.week,officialWeek:week,archived:prior,observed:r})}
+ for(const r of newClaims){const prior=waivers.receipts.find(t=>t.id===r.id);if(prior)collisions.push({domain:'waiver',id:r.id,archivedWeek:prior.week,officialWeek:week,archived:prior,observed:r})}
+ for(const r of newAcq)for(const w of acq.weeks){const prior=w.tx.find(t=>t.id===r.id);if(prior)collisions.push({domain:'acquisition',id:r.id,archivedWeek:w.week,officialWeek:week,archived:prior,observed:r})}
+ assert.equal(collisions.length,0,'Cross-window receipt collision '+JSON.stringify(collisions));
  assert.equal(evidence.transactionWindow.count-window.count,newTx.length+newClaims.filter(r=>r.status==='failed').length,'Unexplained transaction count delta');
  tx.rows.push(...newTx);window.count=evidence.transactionWindow.count;window.window.returned_rows=window.count;
  waiverWindow.count=window.count;waivers.receipts.push(...newClaims);acqWindow.tx.push(...newAcq);
