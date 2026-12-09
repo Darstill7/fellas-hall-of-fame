@@ -31,7 +31,11 @@ const weeks=[Math.max(1,receipt.week-1),receipt.week,...(replay&&latest.provider
 const calendarWeeks=[...weeks];
 // The earliest queried provider window may contain a receipt from its preceding official week.
 if(weeks[0]>1)calendarWeeks.unshift(weeks[0]-1);
-const windows=await fetchTransactionCalendar({year:policy.year,weeks:calendarWeeks,policy:policy.transactionPolicy});
+// Include the next scheduled window for boundary classification only. The
+// target matchup week remains independently finalized; no future score is imported.
+const adjacent=receipt.week+1;
+if(adjacent<=policy.regularSeasonWeeks+policy.postseasonWeeks&&!calendarWeeks.includes(adjacent))calendarWeeks.push(adjacent);
+const windows=await fetchTransactionCalendar({year:policy.year,weeks:calendarWeeks,policy:policy.transactionPolicy,allowUnfinishedWeeks:calendarWeeks.filter(w=>w>receipt.week)});
 const makeWindows=async observation=>Promise.all(weeks.map(async providerWeek=>({providerWeek,transactions:providerWeek===receipt.week?observation.transactions:await provider.get('league/'+policy.league+'/transactions/'+providerWeek)})));
 const first=await makeWindows(observations[0]);
 await new Promise(resolve=>setTimeout(resolve,policy.minObservationGapMs+1000));
