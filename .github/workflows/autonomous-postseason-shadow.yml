@@ -8,6 +8,8 @@ on:
       - 'scripts/install-certified-postseason-shadow.mjs'
       - 'scripts/certify-season-closeout.mjs'
       - 'platform/autonomous-season-rollover.mjs'
+      - 'scripts/test-autonomous-season-rollover.mjs'
+      - 'scripts/discover-autonomous-successor.mjs'
       - 'scripts/prepare-postseason-release-handoff.mjs'
       - 'platform/central-postseason-evidence.mjs'
       - 'assets/current-postseason.mjs'
@@ -40,6 +42,7 @@ jobs:
       - name: Verify postseason and official transaction evidence
         run: |
           node scripts/test-autonomous-postseason.mjs
+          node scripts/test-autonomous-season-rollover.mjs
           node scripts/test-extend-postseason-records.mjs
           node scripts/test-sleeper-postseason-evidence.mjs
           node scripts/test-transaction-week-attribution.mjs
@@ -65,6 +68,10 @@ jobs:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
           AUTONOMOUS_SHADOW_BUILD: 'YES'
         run: node scripts/certify-season-closeout.mjs --install
+      - name: Discover successor league after certified closeout
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
+        run: node scripts/discover-autonomous-successor.mjs
       - name: Validate shared page bindings
         run: |
           node --check assets/current-postseason.mjs
