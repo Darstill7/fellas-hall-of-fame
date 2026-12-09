@@ -5,6 +5,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {loadActiveSeason} from '../platform/active-season.mjs';
 import {createSleeperProvider} from '../platform/sleeper-autonomous-provider.mjs';
 import {projectLiveTransactions,mergeLiveAcquisitions} from '../platform/live-transaction-projection.mjs';
+import {projectLiveFaab} from '../platform/live-faab-projection.mjs';
 import {projectCurrentRosters} from '../platform/current-roster-projection.mjs';
 const dir=process.env.AUTONOMOUS_OUTPUT_DIR;assert(dir&&path.isAbsolute(dir));
 const policy=loadActiveSeason(),provider=createSleeperProvider(),base='league/'+policy.league;
@@ -19,14 +20,16 @@ async function observe(){
  const windows=await Promise.all(weeks.map(async week=>({week,transactions:await provider.get(base+'/transactions/'+week)})));
  const roster=projectCurrentRosters({policy,identity,config,users,rosters,players,week,observedAt});
  const transactions=projectLiveTransactions({policy,identity,windows,players,observedAt,currentWeek:week});
- return {roster,transactions};
+ const faab=projectLiveFaab({policy,identity,config,rosters,observedAt});
+ return {roster,transactions,faab};
 }
 const first=await observe();await new Promise(r=>setTimeout(r,61000));const second=await observe();
 assert.deepEqual({...first.roster,collectedAt:second.roster.collectedAt},second.roster,'Current roster observation changed; retry required');
 assert.deepEqual({...first.transactions,observedAt:second.transactions.observedAt},second.transactions,'Live transactions changed; retry required');
+assert.deepEqual({...first.faab,observedAt:second.faab.observedAt},second.faab,'Live FAAB changed; retry required');
 fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,'current-rosters-v1.json'),JSON.stringify(second.roster,null,2)+'\n');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const supplement=mergeLiveAcquisitions({prior:read('data/keeper-live-acquisition-evidence-v1.json'),observation:second.transactions,canonical:read('data/fellas-central-acquisition-receipts-v1.json')});
-for(const [name,value] of [['live-transactions.json',second.transactions],['keeper-live-acquisition-evidence-v1.json',supplement]])fs.writeFileSync(path.join(dir,name),JSON.stringify(value,null,2)+'\n');
+for(const [name,value] of [['live-faab.json',second.faab],['live-transactions.json',second.transactions],['keeper-live-acquisition-evidence-v1.json',supplement]])fs.writeFileSync(path.join(dir,name),JSON.stringify(value,null,2)+'\n');
 console.log('PASS: stable live ownership for '+second.roster.teams.length+' teams and '+second.transactions.rows.length+' completed transactions; no publication');
