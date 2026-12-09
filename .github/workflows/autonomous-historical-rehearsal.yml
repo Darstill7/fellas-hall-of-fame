@@ -6,6 +6,8 @@ on:
       - '.github/workflows/autonomous-historical-rehearsal.yml'
       - 'scripts/prepare-autonomous-release-input.mjs'
       - 'scripts/build-autonomous-shadow-release.mjs'
+      - 'platform/transaction-week-attribution.mjs'
+      - 'scripts/rebuild-central-weekly-projections.mjs'
   workflow_dispatch:
 permissions:
   contents: read
