@@ -26,7 +26,7 @@ assert.deepEqual(receipt,status,'Stored certification does not match original ob
 assert(Date.now()-Date.parse(latest.observedAt)<15*60*1000&&Date.now()>=Date.parse(latest.observedAt),'Expired or future-dated observation');
 const provider=createSleeperProvider();
 const players=await provider.get('players/nfl');
-const weeks=[Math.max(1,receipt.week-1),receipt.week,...(replay&&receipt.week<last?[receipt.week+1]:[])].filter((w,i,a)=>a.indexOf(w)===i);
+const weeks=[Math.max(1,receipt.week-1),receipt.week,...(replay&&latest.providerWeek>receipt.week+1&&receipt.week<policy.regularSeasonWeeks?[receipt.week+1]:[])].filter((w,i,a)=>a.indexOf(w)===i);
 const windows=await fetchTransactionCalendar({year:policy.year,weeks,policy:policy.transactionPolicy});
 const makeWindows=async observation=>Promise.all(weeks.map(async providerWeek=>({providerWeek,transactions:providerWeek===receipt.week?observation.transactions:await provider.get('league/'+policy.league+'/transactions/'+providerWeek)})));
 const first=await makeWindows(observations[0]);
