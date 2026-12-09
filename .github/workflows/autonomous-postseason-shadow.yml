@@ -7,6 +7,12 @@ on:
       - 'scripts/collect-certified-postseason.mjs'
       - 'platform/central-postseason-evidence.mjs'
       - 'assets/current-postseason.mjs'
+      - 'platform/extend-postseason-records.mjs'
+      - 'platform/export-fellas-postseason-records.mjs'
+      - 'scripts/test-extend-postseason-records.mjs'
+      - 'assets/postseason-records.mjs'
+      - 'assets/league-data.mjs'
+      - 'platform/export-fellas-season-guide.mjs'
       - 'platform/transaction-week-attribution.mjs'
   workflow_dispatch:
 permissions:
@@ -28,12 +34,15 @@ jobs:
       - name: Verify postseason and official transaction evidence
         run: |
           node scripts/test-autonomous-postseason.mjs
+          node scripts/test-extend-postseason-records.mjs
           node scripts/test-sleeper-postseason-evidence.mjs
           node scripts/test-transaction-week-attribution.mjs
       - name: Rebuild central database and verify current postseason export
         run: |
           node platform/build-fellas-central-db.mjs
           node platform/export-fellas-current-postseason.mjs --check
+          node platform/export-fellas-postseason-records.mjs --check
+          node platform/export-fellas-season-guide.mjs --check
       - name: Collect eligible postseason evidence without modifying canonical sources
         env:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
@@ -43,6 +52,7 @@ jobs:
       - name: Validate shared page bindings
         run: |
           node --check assets/current-postseason.mjs
+          node --check assets/postseason-records.mjs
           node --check assets/league-data.mjs
           for page in analytics/playoff-race.html analytics/playoff-history.html analytics/postseason-records.html analytics/records.html managers/record-books.html hall/championship-stories.html; do
             grep -q 'data-current-postseason=' "$page"
