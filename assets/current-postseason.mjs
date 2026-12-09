@@ -15,7 +15,7 @@ export function renderCurrentPostseason(host,season,manager=null){
   if(seed)host.append(el('p','Playoff seed #'+seed.seed+(seed.seed<=2?' · First-round bye':'')));
   if(row)host.append(el('p','Shitter Bowl · '+score(row.points)+' cumulative points'));
   if(season.champion&&name(season.champion)===name(manager))host.append(el('strong','League champion'));
-  if(season.complete&&season.consolation.lowestManagers.includes(manager)&&!season.consolation.tieRequiresResolution)host.append(el('strong','Shitter of the Year'));
+  if(season.complete&&season.consolation.lowestManagers.some(m=>name(m)===name(manager))&&!season.consolation.tieRequiresResolution)host.append(el('strong','Shitter of the Year'));
  }
  else{
   host.append(el('h3','Championship field'));
@@ -38,8 +38,8 @@ export function renderCurrentPostseason(host,season,manager=null){
 export async function mountCurrentPostseason(){
  const hosts=[...document.querySelectorAll('[data-current-postseason]')];if(!hosts.length)return;
  try{
-  const doc=await loadLeagueData('currentPostseason');
-  const season=doc.seasons.at(-1);
+  const [doc,context]=await Promise.all([loadLeagueData('currentPostseason'),loadLeagueData('activeSeasonContext')]);
+  const season=doc.seasons.find(s=>s.year===context.year);
   for(const host of hosts){
    const picker=document.getElementById('manager');
    const paint=()=>renderCurrentPostseason(host,season,host.dataset.currentPostseason==='manager'?picker?.value||host.dataset.manager:null);
