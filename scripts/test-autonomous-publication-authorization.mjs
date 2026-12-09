@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {publicationAuthorization} from '../platform/autonomous-publication-authorization.mjs';
+const disabled=JSON.parse(fs.readFileSync('config/autonomous-publication-policy.json'));
+const env={GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:disabled.repository,GITHUB_REF:'refs/heads/main',GITHUB_EVENT_NAME:'schedule',FELLAS_TRUSTED_WRITER:'YES'};
+const publish={...env,FELLAS_AUTONOMOUS_PUBLICATION:'YES'};
+const enabled={...disabled,publicationEnabled:true};
+const run=(policy,e)=>publicationAuthorization({policy,env:e});
+assert.deepEqual(run(disabled,env),{publicationEnabled:false,recoveryEnabled:false});
+assert.throws(()=>run(disabled,publish));
+assert.deepEqual(run(enabled,publish),{publicationEnabled:true,recoveryEnabled:false});
+for(const changes of [{GITHUB_REF:'refs/heads/development'},{GITHUB_EVENT_NAME:'pull_request'},{GITHUB_REPOSITORY:'other/repo'},{FELLAS_TRUSTED_WRITER:'NO'},{GITHUB_ACTIONS:'false'}])assert.throws(()=>run(enabled,{...publish,...changes}));
+for(const k of ['requireVerifiedBaseline','requireExactCandidate','requireDeploymentVerification'])assert.throws(()=>run({...enabled,[k]:false},publish));
+assert.throws(()=>run(enabled,{...publish,FELLAS_AUTONOMOUS_RECOVERY:'YES'}));
+assert.throws(()=>run({...enabled,recoveryEnabled:true},{...env,FELLAS_AUTONOMOUS_RECOVERY:'YES'}));
+assert.deepEqual(run({...enabled,recoveryEnabled:true},{...publish,FELLAS_AUTONOMOUS_RECOVERY:'YES'}),{publicationEnabled:true,recoveryEnabled:true});
+console.log('PASS: committed authorization ceiling, repository/branch/event boundaries, mandatory protections and separate recovery authorization');
