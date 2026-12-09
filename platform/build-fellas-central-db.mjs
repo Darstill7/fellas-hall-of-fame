@@ -19,6 +19,7 @@ import {buildRecoveredPlayerChampionship} from './recovered-player-championship.
 import {buildRecoveredWaiverProduction} from './recovered-waiver-production.mjs';
 import {loadLineupEvidence,buildRecoveredLineupRecords} from './recovered-lineup-records.mjs';
 import {reviewRecoveredRegistry,buildRecoveredOwnership,buildRecordPublicationAudit} from './recovered-record-registry.mjs';
+import {loadCertifiedPostseason,installPostseasonTables} from './central-postseason-evidence.mjs';
 import {rankSeason} from './nfl-season-rankings.mjs';
 const root=process.cwd();
 const dir=path.join(root,'data-integrity');
@@ -54,6 +55,14 @@ for(const year of [...new Set(p.identity.map(r=>r.year))]){
    betweenWeekDrops.push({...r,playerId:d.playerId,roster:String(d.rosterId)});
   }
  }
+}
+const postseasonPath='data-integrity/certified-postseason-2026.json';
+let postseasonReceipt=null;
+if(fs.existsSync(postseasonPath)){
+ const policyPath='config/autonomous-league-policy.json';
+ const bytes=fs.readFileSync(postseasonPath),policyBytes=fs.readFileSync(policyPath);
+ postseasonReceipt=loadCertifiedPostseason({policy:JSON.parse(policyBytes),matchups:f.matchups,identity:p.identity,archive:JSON.parse(bytes)});
+ for(const [file,b] of [[postseasonPath,bytes],[policyPath,policyBytes]])sources[file]=crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 }
 const receipts=loadHistoricalReceipts(p.identity);
 for(const [source,sha] of Object.entries(receipts.sources)){if(sources[source])assert.equal(sources[source],sha);sources[source]=sha;}
@@ -168,6 +177,7 @@ try{
  insert('INSERT INTO matchup VALUES (?,?,?,?,?,?,?,?,?)',f.matchups.map(g=>[g.id,g.year,g.week,g.home,g.away,g.homeScore,g.awayScore,g.stage,j(g)]));
  insert('INSERT INTO championship_matchup VALUES (?,?,?)',[...titleEvidence].map(([id,m])=>[id,m.round,j(m)]));
  insert('INSERT INTO identity VALUES (?,?,?,?)',p.identity.map(r=>[r.year,r.roster,r.manager,j(r)]));
+ installPostseasonTables(db,postseasonReceipt);
  insert('INSERT INTO starter VALUES (?,?,?,?,?,?)',p.starts.map(r=>[r.year,r.week,r.roster,r.playerId,r.points,j(r)]));
  insert('INSERT INTO draft_pick VALUES (?,?,?,?,?)',p.picks.map(r=>[r.year,r.overall,r.roster,r.playerId,j(r)]));
  insert('INSERT INTO between_week_roster_drop VALUES (?,?,?,?,?,?,?,?)',betweenWeekDrops.map(r=>[r.year,r.id,r.playerId,r.roster,r.afterWeek,r.beforeWeek,r.timestamp,j(r)]));
