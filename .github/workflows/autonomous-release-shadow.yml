@@ -10,6 +10,7 @@ on:
       - 'scripts/package-autonomous-shadow-candidate.mjs'
       - 'scripts/verify-autonomous-shadow-candidate.mjs'
       - 'platform/autonomous-handoff-decision.mjs'
+      - 'scripts/execute-autonomous-release-handoff.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -194,6 +195,8 @@ jobs:
     needs: [shadow, verify-candidate, candidate-quality]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      ready: ${{ steps.decision.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -217,6 +220,7 @@ jobs:
           pattern: candidate-gate-*
           path: ${{ runner.temp }}/decision-gates
       - name: Record read-only release decision and actionable exceptions
+        id: decision
         env:
           SHADOW_RESULT: ${{ needs.shadow.result }}
           VERIFICATION_RESULT: ${{ needs.verify-candidate.result }}
@@ -253,6 +257,7 @@ jobs:
           }
           fs.writeFileSync(tmp+'/operational-outcome.json',JSON.stringify({outcome,decision},null,2)+'\n');
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Autonomous weekly outcome\n\n'+outcome.message+'\n\nCommissioner exception: '+(outcome.notifyCommissioner?'YES':'No')+'\n\n[Evidence]('+runUrl+')\n');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'ready='+(decision?.decision?.status==='SHADOW_CERTIFIED'&&!outcome.notifyCommissioner?'true':'false')+'\n');
           console.log(JSON.stringify(outcome));
           if(outcome.notifyCommissioner)process.exitCode=1;
           NODE
@@ -261,4 +266,46 @@ jobs:
         with:
           name: autonomous-operational-outcome
           path: ${{ runner.temp }}/operational-outcome.json
+          if-no-files-found: warn
+  publication-handoff:
+    needs: [shadow, verify-candidate, candidate-quality, release-decision]
+    if: needs.release-decision.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: autonomous-release-shadow-evidence
+          path: ${{ runner.temp }}/publication-evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-candidate-verification
+          path: ${{ runner.temp }}/decision-verification
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: candidate-gate-*
+          path: ${{ runner.temp }}/decision-gates
+      - name: Recompute certified publication plan without write permission
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/publication-evidence/autonomous-next
+          SHADOW_RESULT: ${{ needs.shadow.result }}
+          VERIFICATION_RESULT: ${{ needs.verify-candidate.result }}
+          QUALITY_RESULT: ${{ needs.candidate-quality.result }}
+          FELLAS_AUTONOMOUS_PUBLICATION: 'NO'
+          FELLAS_TRUSTED_WRITER: 'NO'
+          FELLAS_AUTONOMOUS_RECOVERY: 'NO'
+        run: node scripts/execute-autonomous-release-handoff.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autonomous-publication-outcome
+          path: ${{ runner.temp }}/publication-outcome.json
           if-no-files-found: warn
