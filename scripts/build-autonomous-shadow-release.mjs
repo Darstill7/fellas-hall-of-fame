@@ -36,7 +36,10 @@ const verified=attributeTransactions({...attributionArgs,observations:official.s
 assert.deepEqual(attributeTransactions({...attributionArgs,observations:official.first}),verified);
 assert.deepEqual(verified,official.attribution);
 assert(verified.ready&&verified.pending.length===0);
-const selection=preserveArchivedWaiverLabels({week:receipt.week,attribution:verified,players:evidence.playerMetadata,rosterNames,read});
+const waiverPlayerIds=[...new Set(verified.attributed.filter(r=>r.receipt.type==='waiver'&&r.receipt.status==='complete').flatMap(r=>Object.keys(r.receipt.adds??{})))].sort();
+assert.deepEqual(Object.keys(official.waiverPlayerMetadata??{}).sort(),waiverPlayerIds,'Incomplete adjacent waiver metadata');
+for(const id of waiverPlayerIds)if(evidence.playerMetadata[id])assert.deepEqual(official.waiverPlayerMetadata[id],evidence.playerMetadata[id],'Conflicting waiver player metadata '+id);
+const selection=preserveArchivedWaiverLabels({week:receipt.week,attribution:verified,players:{...official.waiverPlayerMetadata,...evidence.playerMetadata},rosterNames,read});
 assert.deepEqual(official.preservedWaiverLabels,selection.preserved);
 assert.deepEqual(evidence.rawTransactions,selection.transactions);
 const attributionPath='data-integrity/official-transaction-attribution-'+policy.year+'.json';
