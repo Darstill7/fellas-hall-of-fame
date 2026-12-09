@@ -1,5 +1,6 @@
 // Prepare isolated import inputs from a fresh live certification. No canonical writes.
 import fs from 'node:fs';
+import {loadActiveSeason,activeRegularWeek} from '../platform/active-season.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {candidateFromObservations,verifyPublishedReplay} from '../platform/autonomous-release-input.mjs';
@@ -12,8 +13,8 @@ import {preserveArchivedWaiverLabels} from './preserve-archived-waiver-labels.mj
 import {reconcileLateTransactions} from './reconcile-late-transactions.mjs';
 import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-const policy=read('config/autonomous-league-policy.json'),ledger=read('data/unified_record_book_2016_2026.json');
-const last=Math.max(0,...ledger.games.filter(g=>g.year===policy.year&&g.stage==='regular').map(g=>g.week));
+const policy=loadActiveSeason({read}),ledger=read('data/unified_record_book_2016_2026.json');
+const last=activeRegularWeek(policy,ledger.games);
 const replayArg=process.argv.find(a=>a.startsWith('--replay-week='));
 const replay=process.argv.includes('--replay-current')||Boolean(replayArg),dir=process.env.AUTONOMOUS_OUTPUT_DIR;
 const replayWeek=replayArg?Number(replayArg.split('=')[1]):last;
