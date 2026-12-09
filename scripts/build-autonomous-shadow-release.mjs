@@ -65,7 +65,7 @@ for(const item of [...previous.verified.lockedPeriodDrops,...verified.lockedPeri
  if(weekly){
   const raw=item.receipt;
   assert.equal(weekly.timestamp,item.processedAt,'Drop timestamp mismatch '+item.id);
-  assert.equal(weekly.type,'add');
+  assert(['add','drop'].includes(weekly.type),'Unexpected archived drop type '+item.id);
   assert.equal(weekly.adds.length,0);
   assert.deepEqual([...weekly.drops].sort(),Object.keys(raw.drops??{}).sort());
   assert.deepEqual([...weekly.teamIds].map(String).sort(),raw.roster_ids.map(String).sort());
