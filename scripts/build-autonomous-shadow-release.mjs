@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {attributeTransactions} from '../platform/transaction-week-attribution.mjs';
 import {mergeBetweenWeekDrops} from '../platform/between-week-roster-drops.mjs';
 import {candidateFromObservations} from '../platform/autonomous-release-input.mjs';
-import {rosterNames,prepareWeeklyEvidence} from './prepare-weekly-domain-evidence.mjs';
+import {rosterNames,paths,prepareWeeklyEvidence} from './prepare-weekly-domain-evidence.mjs';
 import {preserveArchivedWaiverLabels} from './preserve-archived-waiver-labels.mjs';
 import {reconcilePreviousRelease} from './reconcile-autonomous-previous-release.mjs';
 import {verifyWeeklyInputCoverage} from './verify-weekly-input-coverage.mjs';
@@ -53,9 +53,29 @@ for(const source of [previous.official,official]){
  priorAttribution.batches=priorAttribution.batches.filter(b=>windowKey(b.windows)!==windowKey(source.windows)).concat({windows:source.windows,observations:source.second});
 }
 const dropPath='data-integrity/between-week-roster-drops-'+policy.year+'.json';
-const {added,...dropArchive}=mergeBetweenWeekDrops({year:policy.year,existing:fs.existsSync(dropPath)?read(dropPath).rows:[],observed:[...new Map([...previous.verified.lockedPeriodDrops,...verified.lockedPeriodDrops].map(r=>[r.id,r])).values()],rosterIds:policy.rosterIds});
 assert.deepEqual(evidence.rawMatchups,latest.matchups.map(r=>({roster_id:r.roster_id,points:r.points,starters:r.starters,starters_points:r.starters_points})));
 const updates=prepareWeeklyEvidence(candidate,evidence,correctedRead);verifyWeeklyInputCoverage(receipt.week,p=>updates[p]??correctedRead(p));
+// The same receipt can be seen in an earlier replay's incomplete calendar
+// and the next import's expanded calendar. A verified weekly receipt takes
+// precedence over a provisional between-week classification, without duplication.
+const weeklyById=new Map((updates[paths.tx]??correctedRead(paths.tx)).rows.map(r=>[r.id,r]));
+const observedDrops=[];
+for(const item of [...previous.verified.lockedPeriodDrops,...verified.lockedPeriodDrops]){
+ const weekly=weeklyById.get(item.id);
+ if(weekly){
+  const raw=item.receipt;
+  assert.equal(weekly.timestamp,item.processedAt,'Drop timestamp mismatch '+item.id);
+  assert.equal(weekly.type,'add');
+  assert.equal(weekly.adds.length,0);
+  assert.deepEqual([...weekly.drops].sort(),Object.keys(raw.drops??{}).sort());
+  assert.deepEqual([...weekly.teamIds].map(String).sort(),raw.roster_ids.map(String).sort());
+  continue;
+ }
+ observedDrops.push(item);
+}
+const archivedDrops=fs.existsSync(dropPath)?read(dropPath).rows:[];
+assert(archivedDrops.every(r=>!weeklyById.has(r.id)),'Previously archived between-week drop collides with weekly receipt');
+const {added,...dropArchive}=mergeBetweenWeekDrops({year:policy.year,existing:archivedDrops,observed:observedDrops,rosterIds:policy.rosterIds});
 const candidateDir='data-integrity/sleeper-sync-candidates';
 fs.mkdirSync(candidateDir,{recursive:true});
 const candidatePath=candidateDir+'/2026-week'+receipt.week+'.json';
