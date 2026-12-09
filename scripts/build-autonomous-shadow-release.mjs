@@ -4,6 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {attributeTransactions} from '../platform/transaction-week-attribution.mjs';
+import {excludeWeeklyArchivedDrops} from '../platform/deduplicate-between-week-drops.mjs';
 import {mergeBetweenWeekDrops} from '../platform/between-week-roster-drops.mjs';
 import {candidateFromObservations} from '../platform/autonomous-release-input.mjs';
 import {rosterNames,paths,prepareWeeklyEvidence} from './prepare-weekly-domain-evidence.mjs';
@@ -58,23 +59,8 @@ const updates=prepareWeeklyEvidence(candidate,evidence,correctedRead);verifyWeek
 // The same receipt can be seen in an earlier replay's incomplete calendar
 // and the next import's expanded calendar. A verified weekly receipt takes
 // precedence over a provisional between-week classification, without duplication.
-const weeklyById=new Map((updates[paths.tx]??correctedRead(paths.tx)).rows.map(r=>[r.id,r]));
-const observedDrops=[];
-for(const item of [...previous.verified.lockedPeriodDrops,...verified.lockedPeriodDrops]){
- const weekly=weeklyById.get(item.id);
- if(weekly){
-  const raw=item.receipt;
-  assert.equal(weekly.timestamp,item.processedAt,'Drop timestamp mismatch '+item.id);
-  assert(['add','drop'].includes(weekly.type),'Unexpected archived drop type '+item.id);
-  assert.equal(weekly.adds.length,0);
-  assert.deepEqual([...weekly.drops].sort(),Object.keys(raw.drops??{}).sort());
-  assert.deepEqual([...weekly.teamIds].map(String).sort(),raw.roster_ids.map(String).sort());
-  continue;
- }
- observedDrops.push(item);
-}
 const archivedDrops=fs.existsSync(dropPath)?read(dropPath).rows:[];
-assert(archivedDrops.every(r=>!weeklyById.has(r.id)),'Previously archived between-week drop collides with weekly receipt');
+const observedDrops=excludeWeeklyArchivedDrops({weeklyRows:(updates[paths.tx]??correctedRead(paths.tx)).rows,observed:[...previous.verified.lockedPeriodDrops,...verified.lockedPeriodDrops],existing:archivedDrops});
 const {added,...dropArchive}=mergeBetweenWeekDrops({year:policy.year,existing:archivedDrops,observed:observedDrops,rosterIds:policy.rosterIds});
 const candidateDir='data-integrity/sleeper-sync-candidates';
 fs.mkdirSync(candidateDir,{recursive:true});
