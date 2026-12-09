@@ -25,6 +25,8 @@ on:
       - 'platform/central-postseason-evidence.mjs'
       - 'scripts/test-sleeper-postseason-evidence.mjs'
       - 'platform/transaction-week-attribution.mjs'
+      - 'platform/deduplicate-between-week-drops.mjs'
+      - 'scripts/test-deduplicate-between-week-drops.mjs'
       - 'scripts/test-transaction-week-attribution.mjs'
       - 'platform/official-receipt-change-classifier.mjs'
       - 'scripts/test-official-receipt-change-classifier.mjs'
@@ -49,6 +51,8 @@ on:
       - 'platform/central-postseason-evidence.mjs'
       - 'scripts/test-sleeper-postseason-evidence.mjs'
       - 'platform/transaction-week-attribution.mjs'
+      - 'platform/deduplicate-between-week-drops.mjs'
+      - 'scripts/test-deduplicate-between-week-drops.mjs'
       - 'scripts/test-transaction-week-attribution.mjs'
       - 'platform/official-receipt-change-classifier.mjs'
       - 'scripts/test-official-receipt-change-classifier.mjs'
@@ -79,5 +83,6 @@ jobs:
           node scripts/test-autonomous-postseason.mjs
           node scripts/test-sleeper-postseason-evidence.mjs
           node scripts/test-transaction-week-attribution.mjs
+          node scripts/test-deduplicate-between-week-drops.mjs
           node scripts/test-official-receipt-change-classifier.mjs
           node scripts/test-official-live-reconciliation.mjs
