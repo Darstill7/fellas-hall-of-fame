@@ -10,6 +10,11 @@ on:
       - 'platform/autonomous-season-rollover.mjs'
       - 'scripts/test-autonomous-season-rollover.mjs'
       - 'scripts/discover-autonomous-successor.mjs'
+      - 'scripts/prepare-autonomous-successor-season.mjs'
+      - 'scripts/test-autonomous-season-initialization.mjs'
+      - 'platform/autonomous-season-initialization.mjs'
+      - 'platform/central-prepared-season.mjs'
+      - 'platform/build-fellas-central-db.mjs'
       - 'scripts/prepare-postseason-release-handoff.mjs'
       - 'platform/central-postseason-evidence.mjs'
       - 'assets/current-postseason.mjs'
@@ -43,6 +48,7 @@ jobs:
         run: |
           node scripts/test-autonomous-postseason.mjs
           node scripts/test-autonomous-season-rollover.mjs
+          node scripts/test-autonomous-season-initialization.mjs
           node scripts/test-extend-postseason-records.mjs
           node scripts/test-sleeper-postseason-evidence.mjs
           node scripts/test-transaction-week-attribution.mjs
@@ -72,6 +78,11 @@ jobs:
         env:
           AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
         run: node scripts/discover-autonomous-successor.mjs
+      - name: Prepare successor season evidence without activating it
+        env:
+          AUTONOMOUS_OUTPUT_DIR: ${{ runner.temp }}/postseason
+          AUTONOMOUS_SHADOW_BUILD: 'YES'
+        run: node scripts/prepare-autonomous-successor-season.mjs
       - name: Validate shared page bindings
         run: |
           node --check assets/current-postseason.mjs
