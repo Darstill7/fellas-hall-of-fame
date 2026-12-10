@@ -25,6 +25,32 @@ try{
  const names=[...new Set(week12.flatMap(g=>[g.home,g.away]))];
  const preview={...common,week:14,issue:5,snapshotAt:'2026-12-10T08:00:00-05:00',scheduleSource:'Sleeper',transactionSource:'Sleeper',evidence:[{label:'TEST ONLY',url:'https://api.sleeper.app/v1/league/1340027406009761792/matchups/14'},{label:'TEST ONLY',url:'https://api.sleeper.app/v1/league/1340027406009761792/transactions/14'}],sections:Object.fromEntries(['games','deadline','roast','records','playoffs','seating','lines','closing'].map(k=>[k,{heading:k,paragraphs:['Synthetic test only']} ])),managers:names.map(name=>({name,copy:'Fixture'})),matchups:week12.map(g=>({home:g.home,away:g.away,pick:g.home,copy:'Fixture',line:'Fixture only'})),shitter:{name:names[0],copy:'Fixture'}};
  const prepare=(kind,data,success)=>{const p=path.join(tmp,'test-input.json');fs.writeFileSync(p,JSON.stringify(data));const r=spawnSync('node',['scripts/prepare-editorial-edition.mjs',kind,p],{cwd:tmp,encoding:'utf8'});assert.equal(r.status===0,success,r.stdout+'\n'+r.stderr)};
+ // Verify duplicate protection against an actual published edition before resetting
+ // the isolated fixture clone. Never overwrite a real edition with a rehearsal.
+ for(const [kind,data,dir,slug] of [['hangover',recap,'tuesday-hangover','2026-week-14'],['shitter',preview,'weekly-shitter','issue-05']]){
+  const paths=[path.join(tmp,dir,'index.html'),path.join(tmp,dir,slug+'.html'),path.join(tmp,dir,'assets',slug+'-social.jpg')];
+  if(paths.slice(1).some(p=>fs.existsSync(p))){
+   const before=paths.map(p=>fs.existsSync(p)?fs.readFileSync(p):null);
+   const input=path.join(tmp,'test-input.json');fs.writeFileSync(input,JSON.stringify(data));
+   const r=spawnSync('node',['scripts/prepare-editorial-edition.mjs',kind,input],{cwd:tmp,encoding:'utf8'});
+   assert.notEqual(r.status,0);assert((r.stdout+'\n'+r.stderr).includes('Refuse to overwrite'));
+   paths.forEach((p,i)=>assert.deepEqual(fs.existsSync(p)?fs.readFileSync(p):null,before[i]));
+   console.log('PASS existing '+slug+' protected against overwrite');
+  }
+ }
+ // Freeze the starting archives for synthetic generation. The historical pin
+ // is fetched by the workflow; it contains Hangover W12 and Shitter Issue 04.
+ // Reset fixture-target publication paths ONLY in the temporary clone.
+ const archiveBaseline='dda47557aa7a7b012c6d16fd7f313b929ff76984';
+ for(const [dir,pattern,threshold] of [['tuesday-hangover',/^2026-week-([0-9]+)[.]html$/,13],['weekly-shitter',/^issue-([0-9]+)[.]html$/,5]]){
+  const dirPath=path.join(tmp,dir);
+  for(const name of fs.readdirSync(dirPath)){
+   const match=name.match(pattern);if(!match||Number(match[1])<threshold)continue;
+   const slug=name.slice(0,-5);fs.rmSync(path.join(dirPath,name),{force:true});
+   for(const ext of ['jpg','svg','png'])fs.rmSync(path.join(dirPath,'assets',slug+'-social.'+ext),{force:true});
+  }
+  fs.writeFileSync(path.join(dirPath,'index.html'),run('git',['show',archiveBaseline+':'+dir+'/index.html']));
+ }
  for(const [kind,data,dir,slug] of [['hangover',recap,'tuesday-hangover','2026-week-14'],['shitter',preview,'weekly-shitter','issue-05']]){
   const archive=path.join(tmp,dir,'index.html'),article=path.join(tmp,dir,slug+'.html'),image=path.join(tmp,dir,'assets',slug+'-social.jpg');
   const original=fs.readFileSync(archive);
