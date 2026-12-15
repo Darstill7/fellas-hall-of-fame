@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-08",
-  "coverage": "ESPN 2016–2019; Sleeper 2020–2025 regular + archived playoff matchups; 2026 Weeks 1–13 regular",
+  "updated": "2026-12-15",
+  "coverage": "ESPN 2016–2019; Sleeper 2020–2025 regular + archived playoff matchups; 2026 Weeks 1–14 regular",
   "cautions": [
     "ESPN and Sleeper scoring systems may differ; cross-era raw scores are displayed but not normalized.",
     "2016–2017 ESPN two-week playoff aggregates are not single-week scores.",
@@ -51,7 +51,7 @@
       "postseason": 11
     },
     "2026": {
-      "regular": 65,
+      "regular": 70,
       "postseason": 0
     }
   },
@@ -11118,6 +11118,71 @@
       "awayScore": 85.7,
       "winner": "HOME",
       "margin": 36.58
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_14",
+      "home": "Stilly",
+      "away": "Tony",
+      "homeScore": 104.56,
+      "awayScore": 140.78,
+      "winner": "AWAY",
+      "margin": 36.22
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_14",
+      "home": "JMid",
+      "away": "Stover",
+      "homeScore": 108.68,
+      "awayScore": 87.6,
+      "winner": "HOME",
+      "margin": 21.08
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_14",
+      "home": "Thommy",
+      "away": "Mitch",
+      "homeScore": 89.04,
+      "awayScore": 172.14,
+      "winner": "AWAY",
+      "margin": 83.1
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_14",
+      "home": "Stew",
+      "away": "Kuhl",
+      "homeScore": 106.18,
+      "awayScore": 103.74,
+      "winner": "HOME",
+      "margin": 2.44
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "flaim_normalized_sleeper_week_14",
+      "home": "Scott",
+      "away": "Birch",
+      "homeScore": 88.46,
+      "awayScore": 116.22,
+      "winner": "AWAY",
+      "margin": 27.76
     }
   ],
   "rankings": {
@@ -11136,6 +11201,14 @@
         "manager": "Stover",
         "opponent": "Thommy",
         "points": 178.82,
+        "era": "Sleeper"
+      },
+      {
+        "year": 2026,
+        "week": 10,
+        "manager": "Birch",
+        "opponent": "Stover",
+        "points": 178.32,
         "era": "Sleeper"
       },
       {
@@ -11168,6 +11241,14 @@
         "manager": "Mitch",
         "opponent": "Thommy",
         "points": 172.9,
+        "era": "Sleeper"
+      },
+      {
+        "year": 2026,
+        "week": 14,
+        "manager": "Mitch",
+        "opponent": "Thommy",
+        "points": 172.14,
         "era": "Sleeper"
       },
       {
@@ -11308,6 +11389,14 @@
       },
       {
         "year": 2026,
+        "week": 10,
+        "manager": "Stover",
+        "opponent": "Birch",
+        "points": 163.98,
+        "era": "Sleeper"
+      },
+      {
+        "year": 2026,
         "week": 2,
         "manager": "Stilly",
         "opponent": "Thommy",
@@ -11372,6 +11461,14 @@
       },
       {
         "year": 2026,
+        "week": 10,
+        "manager": "Stew",
+        "opponent": "Mitch",
+        "points": 161.4,
+        "era": "Sleeper"
+      },
+      {
+        "year": 2026,
         "week": 1,
         "manager": "Mitch",
         "opponent": "Stew",
@@ -11379,10 +11476,26 @@
         "era": "Sleeper"
       },
       {
+        "year": 2026,
+        "week": 12,
+        "manager": "Stew",
+        "opponent": "Birch",
+        "points": 161.14,
+        "era": "Sleeper"
+      },
+      {
         "year": 2020,
         "week": 11,
         "manager": "Mitch",
         "opponent": "Kuhl",
+        "points": 161.04,
+        "era": "Sleeper"
+      },
+      {
+        "year": 2026,
+        "week": 12,
+        "manager": "Tony",
+        "opponent": "Thommy",
         "points": 161.04,
         "era": "Sleeper"
       },
@@ -11763,6 +11876,14 @@
         "era": "ESPN"
       },
       {
+        "year": 2026,
+        "week": 9,
+        "manager": "JMid",
+        "opponent": "Scott",
+        "points": 148.74,
+        "era": "Sleeper"
+      },
+      {
         "year": 2024,
         "week": 8,
         "manager": "Stilly",
@@ -11865,65 +11986,17 @@
         "opponent": "Koble",
         "points": 146.24,
         "era": "ESPN"
-      },
-      {
-        "year": 2022,
-        "week": 1,
-        "manager": "Stover",
-        "opponent": "Evans",
-        "points": 145.9,
-        "era": "Sleeper"
-      },
-      {
-        "year": 2023,
-        "week": 4,
-        "manager": "Thommy",
-        "opponent": "Mitch",
-        "points": 145.9,
-        "era": "Sleeper"
-      },
-      {
-        "year": 2024,
-        "week": 5,
-        "manager": "JMid",
-        "opponent": "Scott",
-        "points": 145.68,
-        "era": "Sleeper"
-      },
-      {
-        "year": 2024,
-        "week": 14,
-        "manager": "JMid",
-        "opponent": "Scott",
-        "points": 145.66,
-        "era": "Sleeper"
-      },
-      {
-        "year": 2023,
-        "week": 10,
-        "manager": "Evans",
-        "opponent": "Stover",
-        "points": 145.32,
-        "era": "Sleeper"
-      },
-      {
-        "year": 2022,
-        "week": 5,
-        "manager": "Kuhl",
-        "opponent": "Koble",
-        "points": 145.26,
-        "era": "Sleeper"
-      },
-      {
-        "year": 2023,
-        "week": 2,
-        "manager": "Birch",
-        "opponent": "Thommy",
-        "points": 145.2,
-        "era": "Sleeper"
       }
     ],
     "lowScores": [
+      {
+        "year": 2026,
+        "week": 12,
+        "manager": "Kuhl",
+        "opponent": "Mitch",
+        "points": 43.84,
+        "era": "Sleeper"
+      },
       {
         "year": 2017,
         "week": 1,
@@ -11963,6 +12036,14 @@
         "opponent": "Tony",
         "points": 48.24,
         "era": "ESPN"
+      },
+      {
+        "year": 2026,
+        "week": 10,
+        "manager": "Kuhl",
+        "opponent": "Tony",
+        "points": 48.92,
+        "era": "Sleeper"
       },
       {
         "year": 2017,
@@ -12290,6 +12371,14 @@
         "manager": "Scott",
         "opponent": "Birch",
         "points": 66.22,
+        "era": "Sleeper"
+      },
+      {
+        "year": 2026,
+        "week": 13,
+        "manager": "Tony",
+        "opponent": "JMid",
+        "points": 66.56,
         "era": "Sleeper"
       },
       {
@@ -12699,30 +12788,6 @@
         "opponent": "Stew",
         "points": 73.5,
         "era": "Sleeper"
-      },
-      {
-        "year": 2026,
-        "week": 1,
-        "manager": "JMid",
-        "opponent": "Thommy",
-        "points": 73.56,
-        "era": "Sleeper"
-      },
-      {
-        "year": 2018,
-        "week": 13,
-        "manager": "Stover",
-        "opponent": "Kuhl",
-        "points": 73.64,
-        "era": "ESPN"
-      },
-      {
-        "year": 2020,
-        "week": 6,
-        "manager": "Mitch",
-        "opponent": "Koble",
-        "points": 73.82,
-        "era": "Sleeper"
       }
     ],
     "biggestWins": [
@@ -12805,6 +12870,19 @@
         "source": "espn_history_2016_2019"
       },
       {
+        "year": 2026,
+        "week": 14,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "flaim_normalized_sleeper_week_14",
+        "home": "Thommy",
+        "away": "Mitch",
+        "homeScore": 89.04,
+        "awayScore": 172.14,
+        "winner": "AWAY",
+        "margin": 83.1
+      },
+      {
         "year": 2019,
         "week": 10,
         "home": "Thommy",
@@ -12857,6 +12935,19 @@
         "source": "sleeper_matchups_2021"
       },
       {
+        "year": 2026,
+        "week": 12,
+        "home": "Mitch",
+        "away": "Kuhl",
+        "homeScore": 120.54,
+        "awayScore": 43.84,
+        "winner": "HOME",
+        "margin": 76.7,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "sleeper_api_staged_week_12"
+      },
+      {
         "year": 2021,
         "week": 13,
         "home": "Koble",
@@ -12907,6 +12998,19 @@
         "stage": "regular",
         "era": "Sleeper",
         "source": "sleeper_matchups_2021"
+      },
+      {
+        "year": 2026,
+        "week": 12,
+        "home": "Thommy",
+        "away": "Tony",
+        "homeScore": 87.72,
+        "awayScore": 161.04,
+        "winner": "AWAY",
+        "margin": 73.32,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "sleeper_api_staged_week_12"
       },
       {
         "year": 2019,
@@ -13364,6 +13468,19 @@
         "source": "sleeper_matchups_2020"
       },
       {
+        "year": 2026,
+        "week": 13,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "flaim_normalized_sleeper_week_13",
+        "home": "JMid",
+        "away": "Tony",
+        "homeScore": 126.12,
+        "awayScore": 66.56,
+        "winner": "HOME",
+        "margin": 59.56
+      },
+      {
         "year": 2020,
         "week": 11,
         "home": "Koble",
@@ -13375,6 +13492,19 @@
         "stage": "regular",
         "era": "Sleeper",
         "source": "sleeper_matchups_2020"
+      },
+      {
+        "year": 2026,
+        "week": 8,
+        "home": "JMid",
+        "away": "Kuhl",
+        "homeScore": 141.68,
+        "awayScore": 82.38,
+        "winner": "HOME",
+        "margin": 59.3,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "connected_sleeper_2026_week8_final"
       },
       {
         "year": 2019,
@@ -13611,6 +13741,19 @@
         "source": "sleeper_matchups_2025"
       },
       {
+        "year": 2026,
+        "week": 8,
+        "home": "Stew",
+        "away": "Stover",
+        "homeScore": 134.16,
+        "awayScore": 79.1,
+        "winner": "HOME",
+        "margin": 55.06,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "connected_sleeper_2026_week8_final"
+      },
+      {
         "year": 2016,
         "week": 7,
         "home": "Evans",
@@ -13780,6 +13923,19 @@
         "source": "sleeper_matchups_2020"
       },
       {
+        "year": 2026,
+        "week": 13,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "flaim_normalized_sleeper_week_13",
+        "home": "Scott",
+        "away": "Mitch",
+        "homeScore": 74.1,
+        "awayScore": 125.58,
+        "winner": "AWAY",
+        "margin": 51.48
+      },
+      {
         "year": 2023,
         "week": 11,
         "home": "Stover",
@@ -13934,97 +14090,6 @@
         "stage": "regular",
         "era": "Sleeper",
         "source": "league_2026_w1_7"
-      },
-      {
-        "year": 2026,
-        "week": 1,
-        "home": "Tony",
-        "away": "Kuhl",
-        "homeScore": 153.86,
-        "awayScore": 105.92,
-        "winner": "HOME",
-        "margin": 47.94,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "league_2026_w1_7"
-      },
-      {
-        "year": 2022,
-        "week": 2,
-        "home": "Evans",
-        "away": "Koble",
-        "homeScore": 105.36,
-        "awayScore": 153.06,
-        "winner": "AWAY",
-        "margin": 47.7,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "sleeper_matchups_2022"
-      },
-      {
-        "year": 2026,
-        "week": 3,
-        "home": "JMid",
-        "away": "Stilly",
-        "homeScore": 152.58,
-        "awayScore": 104.98,
-        "winner": "HOME",
-        "margin": 47.6,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "league_2026_w1_7"
-      },
-      {
-        "year": 2026,
-        "week": 5,
-        "home": "Stew",
-        "away": "Kuhl",
-        "homeScore": 142.56,
-        "awayScore": 95.1,
-        "winner": "HOME",
-        "margin": 47.46,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "league_2026_w1_7"
-      },
-      {
-        "year": 2021,
-        "week": 11,
-        "home": "Tony",
-        "away": "Stover",
-        "homeScore": 168.88,
-        "awayScore": 121.48,
-        "winner": "HOME",
-        "margin": 47.4,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "sleeper_matchups_2021"
-      },
-      {
-        "year": 2024,
-        "week": 1,
-        "home": "JMid",
-        "away": "Stover",
-        "homeScore": 92.96,
-        "awayScore": 140.32,
-        "winner": "AWAY",
-        "margin": 47.36,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "sleeper_matchups_2024"
-      },
-      {
-        "year": 2020,
-        "week": 2,
-        "home": "Stilly",
-        "away": "Tony",
-        "homeScore": 91.14,
-        "awayScore": 138.36,
-        "winner": "AWAY",
-        "margin": 47.22,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "sleeper_matchups_2020"
       }
     ],
     "closestGames": [
@@ -14068,6 +14133,19 @@
         "source": "sleeper_matchups_2024"
       },
       {
+        "year": 2026,
+        "week": 12,
+        "home": "Stilly",
+        "away": "JMid",
+        "homeScore": 86.8,
+        "awayScore": 87.04,
+        "winner": "AWAY",
+        "margin": 0.24,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "sleeper_api_staged_week_12"
+      },
+      {
         "year": 2019,
         "week": 5,
         "home": "Koble",
@@ -14105,6 +14183,19 @@
         "stage": "regular",
         "era": "ESPN",
         "source": "espn_history_2016_2019"
+      },
+      {
+        "year": 2026,
+        "week": 9,
+        "home": "Thommy",
+        "away": "Stew",
+        "homeScore": 86.6,
+        "awayScore": 87.36,
+        "winner": "AWAY",
+        "margin": 0.76,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "sleeper_api_staged_week_9"
       },
       {
         "year": 2019,
@@ -14458,6 +14549,19 @@
         "source": "sleeper_matchups_2024"
       },
       {
+        "year": 2026,
+        "week": 14,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "flaim_normalized_sleeper_week_14",
+        "home": "Stew",
+        "away": "Kuhl",
+        "homeScore": 106.18,
+        "awayScore": 103.74,
+        "winner": "HOME",
+        "margin": 2.44
+      },
+      {
         "year": 2020,
         "week": 6,
         "home": "Stover",
@@ -14770,19 +14874,6 @@
         "source": "sleeper_matchups_2024"
       },
       {
-        "year": 2026,
-        "week": 7,
-        "home": "Stew",
-        "away": "Scott",
-        "homeScore": 110.14,
-        "awayScore": 106.22,
-        "winner": "HOME",
-        "margin": 3.92,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "league_2026_w1_7"
-      },
-      {
         "year": 2016,
         "week": 11,
         "home": "Halderman",
@@ -14939,6 +15030,19 @@
         "source": "sleeper_matchups_2024"
       },
       {
+        "year": 2026,
+        "week": 9,
+        "home": "Mitch",
+        "away": "Stover",
+        "homeScore": 97.76,
+        "awayScore": 102.58,
+        "winner": "AWAY",
+        "margin": 4.82,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "sleeper_api_staged_week_9"
+      },
+      {
         "year": 2021,
         "week": 3,
         "home": "Stilly",
@@ -14960,6 +15064,19 @@
         "awayScore": 115.12,
         "winner": "HOME",
         "margin": 4.86,
+        "stage": "regular",
+        "era": "Sleeper",
+        "source": "league_2026_w1_7"
+      },
+      {
+        "year": 2026,
+        "week": 7,
+        "home": "Stew",
+        "away": "Scott",
+        "homeScore": 110.14,
+        "awayScore": 105.22,
+        "winner": "HOME",
+        "margin": 4.92,
         "stage": "regular",
         "era": "Sleeper",
         "source": "league_2026_w1_7"
@@ -15275,58 +15392,6 @@
         "stage": "regular",
         "era": "ESPN",
         "source": "espn_history_2016_2019"
-      },
-      {
-        "year": 2024,
-        "week": 4,
-        "home": "JMid",
-        "away": "Tony",
-        "homeScore": 113.78,
-        "awayScore": 119.98,
-        "winner": "AWAY",
-        "margin": 6.2,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "sleeper_matchups_2024"
-      },
-      {
-        "year": 2019,
-        "week": 3,
-        "home": "Stilly",
-        "away": "Mitch",
-        "homeScore": 130.06,
-        "awayScore": 123.74,
-        "winner": "HOME",
-        "margin": 6.32,
-        "stage": "regular",
-        "era": "ESPN",
-        "source": "espn_history_2016_2019"
-      },
-      {
-        "year": 2021,
-        "week": 4,
-        "home": "Stew",
-        "away": "Kuhl",
-        "homeScore": 111.16,
-        "awayScore": 117.52,
-        "winner": "AWAY",
-        "margin": 6.36,
-        "stage": "regular",
-        "era": "Sleeper",
-        "source": "sleeper_matchups_2021"
-      },
-      {
-        "year": 2018,
-        "week": 9,
-        "home": "Tony",
-        "away": "Mitch",
-        "homeScore": 102.28,
-        "awayScore": 95.86,
-        "winner": "HOME",
-        "margin": 6.42,
-        "stage": "regular",
-        "era": "ESPN",
-        "source": "espn_history_2016_2019"
       }
     ]
   },
@@ -15350,9 +15415,10 @@
   ],
   "editorialEvidence": {
     "status": "REVIEWED_EDITORIAL_SNAPSHOT_NOT_PRODUCTION",
-    "provider": "Flaim normalized Sleeper matchups",
-    "recordComparisonRun": 48057106646,
-    "productionRehearsalRun": 48058782491,
-    "base": "1ff0896021dc50f5b50461aa5a525a7e4e8c2080"
+    "provider": "Flaim normalized Sleeper final matchups",
+    "base": "dda47557aa7a7b012c6d16fd7f313b929ff76984",
+    "week": 14,
+    "leagueId": "1340027406009761792",
+    "note": "Five final games reconciled against canonical roster IDs; rankings below rebuilt from archived regular games."
   }
 }
