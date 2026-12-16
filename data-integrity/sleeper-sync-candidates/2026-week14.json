@@ -1,0 +1,76 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "league": "1340027406009761792",
+  "year": 2026,
+  "week": 14,
+  "source": "Sleeper public API",
+  "matchupCount": 5,
+  "reason": "Automated source fetch does not itself certify stat corrections or downstream projection parity",
+  "games": [
+    {
+      "year": 2026,
+      "week": 14,
+      "home": "Stilly",
+      "away": "Tony",
+      "homeScore": 104.56,
+      "awayScore": 140.78,
+      "winner": "AWAY",
+      "margin": 36.22,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_14"
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "home": "JMid",
+      "away": "Stover",
+      "homeScore": 108.68,
+      "awayScore": 87.6,
+      "winner": "HOME",
+      "margin": 21.08,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_14"
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "home": "Thommy",
+      "away": "Mitch",
+      "homeScore": 89.04,
+      "awayScore": 172.14,
+      "winner": "AWAY",
+      "margin": 83.1,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_14"
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "home": "Stew",
+      "away": "Kuhl",
+      "homeScore": 106.18,
+      "awayScore": 103.74,
+      "winner": "HOME",
+      "margin": 2.44,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_14"
+    },
+    {
+      "year": 2026,
+      "week": 14,
+      "home": "Scott",
+      "away": "Birch",
+      "homeScore": 88.46,
+      "awayScore": 116.22,
+      "winner": "AWAY",
+      "margin": 27.76,
+      "stage": "regular",
+      "era": "Sleeper",
+      "source": "sleeper_api_staged_week_14"
+    }
+  ]
+}

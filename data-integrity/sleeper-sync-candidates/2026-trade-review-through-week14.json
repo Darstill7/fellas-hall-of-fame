@@ -1,0 +1,20 @@
+{
+  "schema": "fellas-trade-museum-review-diff-v1",
+  "status": "REVIEW_REQUIRED",
+  "through_week": 14,
+  "source": "data-integrity/sleeper-sync-candidates/2026-trades-through-week14.json",
+  "museum_source": "data/trade_museum_stage66.json",
+  "staged_completed_trades": 13,
+  "museum_current_receipts": 57,
+  "matched_museum_ids": 13,
+  "new_provider_ids_awaiting_review": 0,
+  "existing_ids_with_participant_conflicts": 0,
+  "participant_conflicts": [],
+  "review_queue": [],
+  "disclaimers": [
+    "A new provider ID is NOT automatically a publishable trade or proof of asset direction.",
+    "Raw Sleeper roster IDs and player IDs must be mapped against the season-specific team/players archive.",
+    "FAAB, pick fields and three-team transactions need transaction-specific review.",
+    "Historic starter points and trade grades are not recalculated by this staging diff."
+  ]
+}

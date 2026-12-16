@@ -1,0 +1,6427 @@
+{
+  "schema": "fellas-keeper-weekly-stage-v1",
+  "status": "REVIEW_REQUIRED",
+  "league": "1340027406009761792",
+  "observedOn": "2026-12-16T22:16:49.546Z",
+  "transactionThroughWeek": 14,
+  "coverage": [
+    {
+      "week": 0,
+      "returned": 0
+    },
+    {
+      "week": 1,
+      "returned": 23
+    },
+    {
+      "week": 2,
+      "returned": 24
+    },
+    {
+      "week": 3,
+      "returned": 34
+    },
+    {
+      "week": 4,
+      "returned": 40
+    },
+    {
+      "week": 5,
+      "returned": 32
+    },
+    {
+      "week": 6,
+      "returned": 33
+    },
+    {
+      "week": 7,
+      "returned": 17
+    },
+    {
+      "week": 8,
+      "returned": 27
+    },
+    {
+      "week": 9,
+      "returned": 24
+    },
+    {
+      "week": 10,
+      "returned": 47
+    },
+    {
+      "week": 11,
+      "returned": 27
+    },
+    {
+      "week": 12,
+      "returned": 14
+    },
+    {
+      "week": 13,
+      "returned": 37
+    },
+    {
+      "week": 14,
+      "returned": 25
+    }
+  ],
+  "rosters": [
+    {
+      "rosterId": 1,
+      "players": [
+        "10859",
+        "11566",
+        "11729",
+        "12474",
+        "12492",
+        "12495",
+        "13281",
+        "5850",
+        "6786",
+        "7564",
+        "8132",
+        "8138",
+        "9480",
+        "GB",
+        "HOU"
+      ],
+      "reserve": [],
+      "taxi": []
+    },
+    {
+      "rosterId": 2,
+      "players": [
+        "11834",
+        "12506",
+        "13294",
+        "13317",
+        "13337",
+        "2133",
+        "4217",
+        "5967",
+        "6770",
+        "8111",
+        "8146",
+        "8155",
+        "8167",
+        "8183",
+        "9753",
+        "TB"
+      ],
+      "reserve": [
+        "2133"
+      ],
+      "taxi": []
+    },
+    {
+      "rosterId": 3,
+      "players": [
+        "11576",
+        "11583",
+        "11632",
+        "12512",
+        "13298",
+        "13414",
+        "13417",
+        "3163",
+        "5872",
+        "6801",
+        "7526",
+        "7553",
+        "7611",
+        "8408",
+        "9493",
+        "PHI"
+      ],
+      "reserve": [
+        "13417"
+      ],
+      "taxi": []
+    },
+    {
+      "rosterId": 4,
+      "players": [
+        "11579",
+        "12490",
+        "12501",
+        "13287",
+        "13345",
+        "4147",
+        "6804",
+        "7569",
+        "8151",
+        "8210",
+        "9221",
+        "9482",
+        "9758",
+        "9997",
+        "CIN"
+      ],
+      "reserve": [
+        "13287"
+      ],
+      "taxi": []
+    },
+    {
+      "rosterId": 5,
+      "players": [
+        "11557",
+        "11586",
+        "11603",
+        "12514",
+        "12517",
+        "12519",
+        "12527",
+        "12533",
+        "1479",
+        "4983",
+        "5892",
+        "9228",
+        "9509",
+        "9756",
+        "JAX"
+      ],
+      "reserve": [],
+      "taxi": []
+    },
+    {
+      "rosterId": 6,
+      "players": [
+        "11584",
+        "11646",
+        "12469",
+        "12518",
+        "12787",
+        "4984",
+        "5995",
+        "6790",
+        "6794",
+        "7567",
+        "8112",
+        "8131",
+        "9487",
+        "9488",
+        "9506",
+        "MIN"
+      ],
+      "reserve": [
+        "7567"
+      ],
+      "taxi": []
+    },
+    {
+      "rosterId": 7,
+      "players": [
+        "11435",
+        "11560",
+        "11604",
+        "12507",
+        "12526",
+        "13346",
+        "2449",
+        "3294",
+        "6813",
+        "7588",
+        "7600",
+        "8144",
+        "8148",
+        "CLE",
+        "KC"
+      ],
+      "reserve": [],
+      "taxi": []
+    },
+    {
+      "rosterId": 8,
+      "players": [
+        "10236",
+        "11620",
+        "12489",
+        "13279",
+        "4034",
+        "421",
+        "5844",
+        "5947",
+        "7523",
+        "7525",
+        "8134",
+        "8137",
+        "8150",
+        "9224",
+        "BAL"
+      ],
+      "reserve": [],
+      "taxi": []
+    },
+    {
+      "rosterId": 9,
+      "players": [
+        "11564",
+        "11635",
+        "1166",
+        "12522",
+        "12534",
+        "12718",
+        "2505",
+        "4866",
+        "4993",
+        "5859",
+        "7543",
+        "8228",
+        "9500",
+        "DEN",
+        "PIT",
+        "SEA"
+      ],
+      "reserve": [
+        "5859"
+      ],
+      "taxi": []
+    },
+    {
+      "rosterId": 10,
+      "players": [
+        "10229",
+        "12481",
+        "1466",
+        "2216",
+        "3198",
+        "4037",
+        "4046",
+        "4199",
+        "4881",
+        "5846",
+        "6130",
+        "7021",
+        "7547",
+        "7594",
+        "8130",
+        "WAS"
+      ],
+      "reserve": [
+        "4881"
+      ],
+      "taxi": []
+    }
+  ],
+  "draft": {
+    "id": "1340027406018150400",
+    "picks": [
+      {
+        "playerId": "4034",
+        "rosterId": 8,
+        "round": 1,
+        "keeper": false
+      },
+      {
+        "playerId": "6813",
+        "rosterId": 6,
+        "round": 1,
+        "keeper": false
+      },
+      {
+        "playerId": "4866",
+        "rosterId": 9,
+        "round": 1,
+        "keeper": false
+      },
+      {
+        "playerId": "7564",
+        "rosterId": 2,
+        "round": 1,
+        "keeper": true
+      },
+      {
+        "playerId": "8138",
+        "rosterId": 10,
+        "round": 1,
+        "keeper": false
+      },
+      {
+        "playerId": "6794",
+        "rosterId": 7,
+        "round": 1,
+        "keeper": false
+      },
+      {
+        "playerId": "9493",
+        "rosterId": 3,
+        "round": 1,
+        "keeper": true
+      },
+      {
+        "playerId": "7547",
+        "rosterId": 1,
+        "round": 1,
+        "keeper": true
+      },
+      {
+        "playerId": "9509",
+        "rosterId": 5,
+        "round": 1,
+        "keeper": true
+      },
+      {
+        "playerId": "9221",
+        "rosterId": 4,
+        "round": 1,
+        "keeper": true
+      },
+      {
+        "playerId": "9224",
+        "rosterId": 4,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "12527",
+        "rosterId": 5,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "6786",
+        "rosterId": 1,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "9226",
+        "rosterId": 3,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "12507",
+        "rosterId": 7,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "3198",
+        "rosterId": 10,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "8151",
+        "rosterId": 2,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "5859",
+        "rosterId": 9,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "8112",
+        "rosterId": 6,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "8150",
+        "rosterId": 8,
+        "round": 2,
+        "keeper": false
+      },
+      {
+        "playerId": "8137",
+        "rosterId": 8,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "4984",
+        "rosterId": 6,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "7569",
+        "rosterId": 9,
+        "round": 3,
+        "keeper": true
+      },
+      {
+        "playerId": "13287",
+        "rosterId": 2,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "8130",
+        "rosterId": 10,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "8144",
+        "rosterId": 7,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "11632",
+        "rosterId": 3,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "5850",
+        "rosterId": 1,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "5892",
+        "rosterId": 5,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "8146",
+        "rosterId": 4,
+        "round": 3,
+        "keeper": false
+      },
+      {
+        "playerId": "9997",
+        "rosterId": 4,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "12517",
+        "rosterId": 5,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "8155",
+        "rosterId": 1,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "7526",
+        "rosterId": 3,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "12526",
+        "rosterId": 7,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "4881",
+        "rosterId": 10,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "5927",
+        "rosterId": 2,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "7543",
+        "rosterId": 9,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "11584",
+        "rosterId": 6,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "12512",
+        "rosterId": 8,
+        "round": 4,
+        "keeper": false
+      },
+      {
+        "playerId": "7525",
+        "rosterId": 8,
+        "round": 5,
+        "keeper": true
+      },
+      {
+        "playerId": "6790",
+        "rosterId": 6,
+        "round": 5,
+        "keeper": false
+      },
+      {
+        "playerId": "8167",
+        "rosterId": 9,
+        "round": 5,
+        "keeper": false
+      },
+      {
+        "playerId": "6770",
+        "rosterId": 2,
+        "round": 5,
+        "keeper": false
+      },
+      {
+        "playerId": "10229",
+        "rosterId": 10,
+        "round": 5,
+        "keeper": true
+      },
+      {
+        "playerId": "13286",
+        "rosterId": 7,
+        "round": 5,
+        "keeper": false
+      },
+      {
+        "playerId": "6801",
+        "rosterId": 3,
+        "round": 5,
+        "keeper": true
+      },
+      {
+        "playerId": "12529",
+        "rosterId": 1,
+        "round": 5,
+        "keeper": false
+      },
+      {
+        "playerId": "4983",
+        "rosterId": 5,
+        "round": 5,
+        "keeper": false
+      },
+      {
+        "playerId": "12490",
+        "rosterId": 4,
+        "round": 5,
+        "keeper": false
+      },
+      {
+        "playerId": "12514",
+        "rosterId": 4,
+        "round": 6,
+        "keeper": true
+      },
+      {
+        "playerId": "12519",
+        "rosterId": 5,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "2133",
+        "rosterId": 1,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "7611",
+        "rosterId": 3,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "8148",
+        "rosterId": 7,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "2216",
+        "rosterId": 10,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "11620",
+        "rosterId": 2,
+        "round": 6,
+        "keeper": true
+      },
+      {
+        "playerId": "8228",
+        "rosterId": 9,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "9487",
+        "rosterId": 6,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "13279",
+        "rosterId": 8,
+        "round": 6,
+        "keeper": false
+      },
+      {
+        "playerId": "11631",
+        "rosterId": 8,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "9488",
+        "rosterId": 6,
+        "round": 7,
+        "keeper": true
+      },
+      {
+        "playerId": "5045",
+        "rosterId": 9,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "5967",
+        "rosterId": 2,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "5846",
+        "rosterId": 10,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "11604",
+        "rosterId": 7,
+        "round": 7,
+        "keeper": true
+      },
+      {
+        "playerId": "8408",
+        "rosterId": 3,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "11628",
+        "rosterId": 1,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "10232",
+        "rosterId": 5,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "6904",
+        "rosterId": 4,
+        "round": 7,
+        "keeper": false
+      },
+      {
+        "playerId": "6806",
+        "rosterId": 4,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "11635",
+        "rosterId": 5,
+        "round": 8,
+        "keeper": true
+      },
+      {
+        "playerId": "10859",
+        "rosterId": 1,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "12533",
+        "rosterId": 3,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "7021",
+        "rosterId": 7,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "7594",
+        "rosterId": 10,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "8142",
+        "rosterId": 2,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "7553",
+        "rosterId": 9,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "12518",
+        "rosterId": 6,
+        "round": 8,
+        "keeper": true
+      },
+      {
+        "playerId": "12489",
+        "rosterId": 8,
+        "round": 8,
+        "keeper": false
+      },
+      {
+        "playerId": "421",
+        "rosterId": 8,
+        "round": 9,
+        "keeper": true
+      },
+      {
+        "playerId": "13294",
+        "rosterId": 6,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "12534",
+        "rosterId": 9,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "12506",
+        "rosterId": 2,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "4037",
+        "rosterId": 10,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "11560",
+        "rosterId": 7,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "13417",
+        "rosterId": 3,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "11583",
+        "rosterId": 1,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "11586",
+        "rosterId": 5,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "9484",
+        "rosterId": 4,
+        "round": 9,
+        "keeper": false
+      },
+      {
+        "playerId": "6819",
+        "rosterId": 4,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "8126",
+        "rosterId": 5,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "13281",
+        "rosterId": 1,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "12508",
+        "rosterId": 3,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "7588",
+        "rosterId": 7,
+        "round": 10,
+        "keeper": true
+      },
+      {
+        "playerId": "12481",
+        "rosterId": 10,
+        "round": 10,
+        "keeper": true
+      },
+      {
+        "playerId": "9756",
+        "rosterId": 2,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "9754",
+        "rosterId": 9,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "10222",
+        "rosterId": 6,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "10236",
+        "rosterId": 8,
+        "round": 10,
+        "keeper": false
+      },
+      {
+        "playerId": "12501",
+        "rosterId": 8,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "7567",
+        "rosterId": 6,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "9500",
+        "rosterId": 9,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "13298",
+        "rosterId": 2,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "4199",
+        "rosterId": 10,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "2449",
+        "rosterId": 7,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "11581",
+        "rosterId": 3,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "4217",
+        "rosterId": 1,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "8121",
+        "rosterId": 5,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "5947",
+        "rosterId": 4,
+        "round": 11,
+        "keeper": false
+      },
+      {
+        "playerId": "13293",
+        "rosterId": 4,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "6797",
+        "rosterId": 5,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "11566",
+        "rosterId": 1,
+        "round": 12,
+        "keeper": true
+      },
+      {
+        "playerId": "7523",
+        "rosterId": 3,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "3294",
+        "rosterId": 7,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "1466",
+        "rosterId": 10,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "8183",
+        "rosterId": 2,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "11624",
+        "rosterId": 9,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "8131",
+        "rosterId": 6,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "8134",
+        "rosterId": 8,
+        "round": 12,
+        "keeper": false
+      },
+      {
+        "playerId": "8136",
+        "rosterId": 8,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "11646",
+        "rosterId": 6,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "SEA",
+        "rosterId": 9,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "8132",
+        "rosterId": 2,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "5872",
+        "rosterId": 10,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "5022",
+        "rosterId": 7,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "9504",
+        "rosterId": 3,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "12474",
+        "rosterId": 1,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "13305",
+        "rosterId": 5,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "11655",
+        "rosterId": 4,
+        "round": 13,
+        "keeper": false
+      },
+      {
+        "playerId": "9753",
+        "rosterId": 4,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "PHI",
+        "rosterId": 5,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "LAR",
+        "rosterId": 1,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "7002",
+        "rosterId": 3,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "HOU",
+        "rosterId": 7,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "4046",
+        "rosterId": 10,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "8110",
+        "rosterId": 2,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "11564",
+        "rosterId": 9,
+        "round": 14,
+        "keeper": true
+      },
+      {
+        "playerId": "10219",
+        "rosterId": 6,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "DEN",
+        "rosterId": 8,
+        "round": 14,
+        "keeper": false
+      },
+      {
+        "playerId": "13414",
+        "rosterId": 8,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "GB",
+        "rosterId": 6,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "9225",
+        "rosterId": 9,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "BAL",
+        "rosterId": 2,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "NE",
+        "rosterId": 10,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "4035",
+        "rosterId": 7,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "LAC",
+        "rosterId": 3,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "11563",
+        "rosterId": 1,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "5849",
+        "rosterId": 5,
+        "round": 15,
+        "keeper": false
+      },
+      {
+        "playerId": "JAX",
+        "rosterId": 4,
+        "round": 15,
+        "keeper": false
+      }
+    ]
+  },
+  "transactions": [
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1405753571357589504",
+        "type": "waiver",
+        "created": 1789520278352,
+        "status_updated": 1789578289056,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "11834": 2
+        },
+        "drops": {
+          "8110": 2
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1405747341390069760",
+        "type": "free_agent",
+        "created": 1789518793011,
+        "status_updated": 1789518793011,
+        "roster_ids": [
+          5
+        ],
+        "adds": {},
+        "drops": {
+          "5849": 5
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1405700692244430848",
+        "type": "waiver",
+        "created": 1789507670989,
+        "status_updated": 1789578289056,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "13337": 3
+        },
+        "drops": {
+          "13285": 3
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1405542619848708096",
+        "type": "waiver",
+        "created": 1789469983592,
+        "status_updated": 1789578289056,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "3214": 9
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1404953949810774016",
+        "type": "waiver",
+        "created": 1789329633718,
+        "status_updated": 1789578289056,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "TB": 1
+        },
+        "drops": {
+          "PIT": 1
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1404903719849533440",
+        "type": "free_agent",
+        "created": 1789317657963,
+        "status_updated": 1789317657963,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "13285": 3
+        },
+        "drops": {
+          "9504": 3
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1403884101697560576",
+        "type": "free_agent",
+        "created": 1789074562051,
+        "status_updated": 1789074562051,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "4892": 1
+        },
+        "drops": {
+          "8800": 1
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1403872860392439808",
+        "type": "free_agent",
+        "created": 1789071881916,
+        "status_updated": 1789071881916,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "13311": 4
+        },
+        "drops": {
+          "13293": 4
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1403141718697590784",
+        "type": "waiver",
+        "created": 1788897564152,
+        "status_updated": 1788973450927,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "13345": 4
+        },
+        "drops": {
+          "11655": 4
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1403141609670914048",
+        "type": "waiver",
+        "created": 1788897538158,
+        "status_updated": 1788973450927,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "9486": 4
+        },
+        "drops": {
+          "11610": 4
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1403079743808495616",
+        "type": "waiver",
+        "created": 1788882788187,
+        "status_updated": 1788887038963,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "KC": 10
+        },
+        "drops": {
+          "NE": 10
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1400522174271340544",
+        "type": "trade",
+        "created": 1788273016091,
+        "status_updated": 1788273615700,
+        "roster_ids": [
+          4,
+          5
+        ],
+        "adds": {
+          "11635": 4,
+          "12514": 5
+        },
+        "drops": {
+          "11635": 5,
+          "12514": 4
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1400136132385079296",
+        "type": "free_agent",
+        "created": 1788180976533,
+        "status_updated": 1788180976533,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "8800": 1
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1399889389147979776",
+        "type": "trade",
+        "created": 1788122148362,
+        "status_updated": 1788134446345,
+        "roster_ids": [
+          1,
+          3
+        ],
+        "adds": {
+          "11581": 1,
+          "11583": 3
+        },
+        "drops": {
+          "11581": 3,
+          "11583": 1
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1399600844936105984",
+        "type": "free_agent",
+        "created": 1788053354060,
+        "status_updated": 1788053354060,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "11610": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1399600298837729280",
+        "type": "free_agent",
+        "created": 1788053223861,
+        "status_updated": 1788053223861,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "PIT": 1
+        },
+        "drops": {
+          "11563": 1
+        }
+      }
+    },
+    {
+      "week": 1,
+      "receipt": {
+        "id": "1384948134974615552",
+        "type": "free_agent",
+        "created": 1784559875772,
+        "status_updated": 1784559875772,
+        "roster_ids": [
+          1
+        ],
+        "adds": {},
+        "drops": {
+          "CLE": 1
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1408321547390795776",
+        "type": "waiver",
+        "created": 1790132531549,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "5001": 9
+        },
+        "drops": {
+          "3214": 9
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1408217407742365696",
+        "type": "waiver",
+        "created": 1790107702722,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "MIN": 3
+        },
+        "drops": {
+          "LAC": 3
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1408217295087575040",
+        "type": "waiver",
+        "created": 1790107675862,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "3163": 3
+        },
+        "drops": {
+          "12492": 3
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1408193786563055616",
+        "type": "waiver",
+        "created": 1790102070993,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "7571": 9
+        },
+        "drops": {
+          "9754": 9
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1408148200560312320",
+        "type": "waiver",
+        "created": 1790091202444,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "CIN": 4
+        },
+        "drops": {
+          "6819": 4
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1407950153893130240",
+        "type": "waiver",
+        "created": 1790043984439,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "13337": 1
+        },
+        "drops": {
+          "TB": 1
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1407903458836705280",
+        "type": "free_agent",
+        "created": 1790032851470,
+        "status_updated": 1790032851470,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "NYG": 1
+        },
+        "drops": {
+          "LAR": 1
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1407445688958115840",
+        "type": "free_agent",
+        "created": 1789923710626,
+        "status_updated": 1789923710626,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "13285": 3
+        },
+        "drops": {
+          "13337": 3
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1406506815801315328",
+        "type": "free_agent",
+        "created": 1789699865821,
+        "status_updated": 1789699865821,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "NE": 4
+        },
+        "drops": {
+          "JAX": 4
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1406044911987367936",
+        "type": "free_agent",
+        "created": 1789589739371,
+        "status_updated": 1789589739371,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "13296": 1
+        },
+        "drops": {
+          "4892": 1
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1406037812955955200",
+        "type": "free_agent",
+        "created": 1789588046829,
+        "status_updated": 1789588046829,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "12492": 3
+        },
+        "drops": {
+          "13417": 3
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1406026024243761152",
+        "type": "free_agent",
+        "created": 1789585236181,
+        "status_updated": 1789585236181,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "5012": 3
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1406025277322141696",
+        "type": "free_agent",
+        "created": 1789585058102,
+        "status_updated": 1789585058102,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "CAR": 8
+        },
+        "drops": {
+          "8136": 8
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1405999320708268032",
+        "type": "trade",
+        "created": 1789578869563,
+        "status_updated": 1789584648836,
+        "roster_ids": [
+          3,
+          8
+        ],
+        "adds": {
+          "7523": 8,
+          "12512": 3
+        },
+        "drops": {
+          "7523": 3,
+          "12512": 8
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1405997321975599104",
+        "type": "free_agent",
+        "created": 1789578393028,
+        "status_updated": 1789578393028,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "SF": 7
+        },
+        "drops": {
+          "4035": 7
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1405997205235462144",
+        "type": "free_agent",
+        "created": 1789578365195,
+        "status_updated": 1789578365195,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "6804": 4
+        },
+        "drops": {
+          "13311": 4
+        }
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1405992582894366720",
+        "type": "waiver",
+        "created": 1789577263143,
+        "status_updated": 1789578289056,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "12545": 5
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 2,
+      "receipt": {
+        "id": "1405979705936539648",
+        "type": "waiver",
+        "created": 1789574193037,
+        "status_updated": 1789578289056,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "13301": 5
+        },
+        "drops": {
+          "13305": 5
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1410702904490205184",
+        "type": "waiver",
+        "created": 1790700291325,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "CHI": 10
+        },
+        "drops": {
+          "KC": 10
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1410674384703643648",
+        "type": "waiver",
+        "created": 1790693491677,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "9511": 3
+        },
+        "drops": {
+          "9226": 3
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1410674276104667136",
+        "type": "waiver",
+        "created": 1790693465786,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "11563": 3
+        },
+        "drops": {
+          "4892": 3
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1410611360034787328",
+        "type": "waiver",
+        "created": 1790678465426,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "4035": 9
+        },
+        "drops": {
+          "7553": 9
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1410483353324400640",
+        "type": "waiver",
+        "created": 1790647946248,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "4943": 1
+        },
+        "drops": {
+          "9758": 1
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1410483083379040256",
+        "type": "waiver",
+        "created": 1790647881887,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "12495": 1
+        },
+        "drops": {
+          "13337": 1
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1409009294250082304",
+        "type": "waiver",
+        "created": 1790296503178,
+        "status_updated": 1790465685771,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "BAL": 3
+        },
+        "drops": {
+          "11435": 3
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1409008957611065344",
+        "type": "free_agent",
+        "created": 1790296422916,
+        "status_updated": 1790296422916,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "DET": 2
+        },
+        "drops": {
+          "BAL": 2
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408943999649075200",
+        "type": "free_agent",
+        "created": 1790280935731,
+        "status_updated": 1790280935731,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "PIT": 4
+        },
+        "drops": {
+          "8110": 4
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408579966056013824",
+        "type": "free_agent",
+        "created": 1790194143360,
+        "status_updated": 1790194143360,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "11610": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408579573527920640",
+        "type": "free_agent",
+        "created": 1790194049773,
+        "status_updated": 1790194049773,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "NE": 4
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408538175550308352",
+        "type": "free_agent",
+        "created": 1790184179726,
+        "status_updated": 1790184179726,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "11435": 3
+        },
+        "drops": {
+          "13285": 3
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408538021938073600",
+        "type": "free_agent",
+        "created": 1790184143102,
+        "status_updated": 1790184143102,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "11576": 3
+        },
+        "drops": {
+          "11583": 3
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408537148440809472",
+        "type": "free_agent",
+        "created": 1790183934845,
+        "status_updated": 1790183934845,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "4892": 3
+        },
+        "drops": {
+          "12508": 3
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408535768661544960",
+        "type": "free_agent",
+        "created": 1790183605879,
+        "status_updated": 1790183605879,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "9758": 1
+        },
+        "drops": {
+          "5854": 1
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408534241704247296",
+        "type": "free_agent",
+        "created": 1790183241825,
+        "status_updated": 1790183241825,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "8110": 4
+        },
+        "drops": {
+          "5947": 4
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408533955598159872",
+        "type": "free_agent",
+        "created": 1790183173611,
+        "status_updated": 1790183173611,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "5854": 1
+        },
+        "drops": {
+          "13296": 1
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408533826942042112",
+        "type": "free_agent",
+        "created": 1790183142937,
+        "status_updated": 1790183142937,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "10213": 7
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408523342700417024",
+        "type": "free_agent",
+        "created": 1790180643299,
+        "status_updated": 1790180643299,
+        "roster_ids": [
+          7
+        ],
+        "adds": {},
+        "drops": {
+          "5022": 7
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408459631281405952",
+        "type": "waiver",
+        "created": 1790165453314,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "NO": 6
+        },
+        "drops": {
+          "10219": 6
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408456903129845760",
+        "type": "waiver",
+        "created": 1790164802872,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "9228": 5
+        },
+        "drops": {
+          "6797": 5
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408454293681451008",
+        "type": "waiver",
+        "created": 1790164180731,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "13346": 5
+        },
+        "drops": {
+          "13301": 5
+        }
+      }
+    },
+    {
+      "week": 3,
+      "receipt": {
+        "id": "1408451643279675392",
+        "type": "waiver",
+        "created": 1790163548826,
+        "status_updated": 1790183067258,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "11625": 2
+        },
+        "drops": {
+          "8142": 2
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413457408210046976",
+        "type": "waiver",
+        "created": 1791357016188,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "8121": 4
+        },
+        "drops": {
+          "9486": 4
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413374597046296576",
+        "type": "waiver",
+        "created": 1791337272468,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "11577": 9
+        },
+        "drops": {
+          "9225": 9
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413348344784273408",
+        "type": "waiver",
+        "created": 1791331013441,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "3257": 10
+        },
+        "drops": {
+          "CHI": 10
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413317292871208960",
+        "type": "waiver",
+        "created": 1791323610088,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "8132": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413316893904834560",
+        "type": "free_agent",
+        "created": 1791323514966,
+        "status_updated": 1791323514966,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "3634": 4
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413272078576029696",
+        "type": "waiver",
+        "created": 1791312830160,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "11620": 8
+        },
+        "drops": {
+          "KC": 8
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413222530990276608",
+        "type": "waiver",
+        "created": 1791301017095,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "DAL": 1
+        },
+        "drops": {
+          "NYG": 1
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413184799484518400",
+        "type": "waiver",
+        "created": 1791292021202,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "8154": 2
+        },
+        "drops": {
+          "8136": 2
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413184588699721728",
+        "type": "waiver",
+        "created": 1791291970948,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "11630": 2
+        },
+        "drops": {
+          "11625": 2
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1413170597155934208",
+        "type": "waiver",
+        "created": 1791288635104,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "JAX": 6
+        },
+        "drops": {
+          "GB": 6
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1412517302347345920",
+        "type": "free_agent",
+        "created": 1791132877483,
+        "status_updated": 1791132877483,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "10219": 6
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1412499417960873984",
+        "type": "free_agent",
+        "created": 1791128613514,
+        "status_updated": 1791128613514,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "KC": 8
+        },
+        "drops": {
+          "CAR": 8
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1412346323855769600",
+        "type": "free_agent",
+        "created": 1791092113034,
+        "status_updated": 1791092113034,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "4663": 7
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1412201682380546048",
+        "type": "free_agent",
+        "created": 1791057627820,
+        "status_updated": 1791057627820,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "11435": 1
+        },
+        "drops": {
+          "11581": 1
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411106181035872256",
+        "type": "free_agent",
+        "created": 1790796439946,
+        "status_updated": 1790796439946,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "13311": 4
+        },
+        "drops": {
+          "11610": 4
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411084146385715200",
+        "type": "free_agent",
+        "created": 1790791186475,
+        "status_updated": 1790791186475,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "3321": 7
+        },
+        "drops": {
+          "10213": 7
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411070511873523712",
+        "type": "free_agent",
+        "created": 1790787935755,
+        "status_updated": 1790787935755,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "LAR": 6
+        },
+        "drops": {
+          "NO": 6
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411041160884932608",
+        "type": "free_agent",
+        "created": 1790780937934,
+        "status_updated": 1790780937934,
+        "roster_ids": [
+          2
+        ],
+        "adds": {},
+        "drops": {
+          "11620": 2
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411040452999692288",
+        "type": "waiver",
+        "created": 1790780769161,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "CLE": 5
+        },
+        "drops": {
+          "PHI": 5
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411040117073702912",
+        "type": "waiver",
+        "created": 1790780689069,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "13330": 5
+        },
+        "drops": {
+          "8121": 5
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411017318028328960",
+        "type": "waiver",
+        "created": 1790775253354,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "3634": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411012593170010112",
+        "type": "trade",
+        "created": 1790774126859,
+        "status_updated": 1790774641323,
+        "roster_ids": [
+          2,
+          4
+        ],
+        "adds": {
+          "6806": 2,
+          "8167": 2,
+          "13287": 4
+        },
+        "drops": {
+          "6806": 4,
+          "8167": 4,
+          "13287": 2
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411011318445608960",
+        "type": "waiver",
+        "created": 1790773822941,
+        "status_updated": 1790787876031,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "8136": 2
+        },
+        "drops": {
+          "8132": 2
+        }
+      }
+    },
+    {
+      "week": 4,
+      "receipt": {
+        "id": "1411009536306733056",
+        "type": "trade",
+        "created": 1790773398046,
+        "status_updated": 1790774035083,
+        "roster_ids": [
+          4,
+          9
+        ],
+        "adds": {
+          "6904": 9,
+          "8167": 4,
+          "11564": 4,
+          "11635": 9
+        },
+        "drops": {
+          "6904": 4,
+          "8167": 9,
+          "11564": 9,
+          "11635": 4
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1415965998300790784",
+        "type": "waiver",
+        "created": 1791955110673,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "10213": 9
+        },
+        "drops": {
+          "11577": 9
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1415899367654608896",
+        "type": "waiver",
+        "created": 1791939224689,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "9480": 1
+        },
+        "drops": {
+          "2505": 1
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1415896742041325568",
+        "type": "waiver",
+        "created": 1791938598694,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "4454": 2
+        },
+        "drops": {
+          "11630": 2
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1415896540194623488",
+        "type": "waiver",
+        "created": 1791938550569,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "11647": 2
+        },
+        "drops": {
+          "8154": 2
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1415737351526780928",
+        "type": "waiver",
+        "created": 1791900597034,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "NE": 10
+        },
+        "drops": {
+          "3257": 10
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1415722161657626624",
+        "type": "waiver",
+        "created": 1791896975487,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "KC": 1
+        },
+        "drops": {
+          "NYJ": 1
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414878701279084544",
+        "type": "free_agent",
+        "created": 1791695878861,
+        "status_updated": 1791695878861,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "10235": 4
+        },
+        "drops": {
+          "13311": 4
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414670396111761408",
+        "type": "free_agent",
+        "created": 1791646215039,
+        "status_updated": 1791646215039,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "13305": 5
+        },
+        "drops": {
+          "3321": 5
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414412681879838720",
+        "type": "free_agent",
+        "created": 1791584771179,
+        "status_updated": 1791584771179,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "5022": 9
+        },
+        "drops": {
+          "5001": 9
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414412123030790144",
+        "type": "free_agent",
+        "created": 1791584637939,
+        "status_updated": 1791584637939,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "11637": 9
+        },
+        "drops": {
+          "7571": 9
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414341650259443712",
+        "type": "free_agent",
+        "created": 1791567835920,
+        "status_updated": 1791567835920,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "ATL": 3
+        },
+        "drops": {
+          "9511": 3
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414340723225976832",
+        "type": "trade",
+        "created": 1791567614899,
+        "status_updated": 1791567805762,
+        "roster_ids": [
+          3,
+          10
+        ],
+        "adds": {
+          "5872": 3,
+          "MIN": 10
+        },
+        "drops": {
+          "5872": 10,
+          "MIN": 3
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414116499920109568",
+        "type": "free_agent",
+        "created": 1791514155896,
+        "status_updated": 1791514155896,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "2505": 1
+        },
+        "drops": {
+          "4943": 1
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1414035294239424512",
+        "type": "free_agent",
+        "created": 1791494794953,
+        "status_updated": 1791494794953,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "11610": 7
+        },
+        "drops": {
+          "SF": 7
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413663582763200512",
+        "type": "free_agent",
+        "created": 1791406172031,
+        "status_updated": 1791406172031,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "NYJ": 1
+        },
+        "drops": {
+          "DAL": 1
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413639203186655232",
+        "type": "waiver",
+        "created": 1791400359487,
+        "status_updated": 1791568516137,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "3321": 5
+        },
+        "drops": {
+          "8126": 5
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413634707811266560",
+        "type": "free_agent",
+        "created": 1791399287706,
+        "status_updated": 1791399287706,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "9508": 7
+        },
+        "drops": {
+          "3321": 7
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413634355980447744",
+        "type": "free_agent",
+        "created": 1791399203823,
+        "status_updated": 1791399203823,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "7528": 7
+        },
+        "drops": {
+          "4663": 7
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413614381119365120",
+        "type": "free_agent",
+        "created": 1791394441445,
+        "status_updated": 1791394441445,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "4993": 5
+        },
+        "drops": {
+          "13330": 5
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413607491866005504",
+        "type": "free_agent",
+        "created": 1791392798919,
+        "status_updated": 1791392798919,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "11581": 1
+        },
+        "drops": {
+          "11637": 1
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413607203553755136",
+        "type": "free_agent",
+        "created": 1791392730181,
+        "status_updated": 1791392730181,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "11637": 1
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413602104378916864",
+        "type": "waiver",
+        "created": 1791391514443,
+        "status_updated": 1791392669009,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "11559": 3
+        },
+        "drops": {
+          "11563": 3
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413599956245217280",
+        "type": "free_agent",
+        "created": 1791391002287,
+        "status_updated": 1791391002287,
+        "roster_ids": [
+          2
+        ],
+        "adds": {},
+        "drops": {
+          "9756": 2
+        }
+      }
+    },
+    {
+      "week": 5,
+      "receipt": {
+        "id": "1413584172332654592",
+        "type": "trade",
+        "created": 1791387239109,
+        "status_updated": 1791390897874,
+        "roster_ids": [
+          1,
+          2
+        ],
+        "adds": {
+          "2133": 2,
+          "4217": 2,
+          "7564": 1,
+          "8155": 2,
+          "11834": 1
+        },
+        "drops": {
+          "2133": 1,
+          "4217": 1,
+          "7564": 2,
+          "8155": 1,
+          "11834": 2
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418472532872372224",
+        "type": "waiver",
+        "created": 1792552715083,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "9757": 3
+        },
+        "drops": {
+          "12533": 3
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418471949318754304",
+        "type": "waiver",
+        "created": 1792552575953,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "NYJ": 5
+        },
+        "drops": {
+          "4993": 5
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418365767103033344",
+        "type": "waiver",
+        "created": 1792527260141,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "9501": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418365625838960640",
+        "type": "free_agent",
+        "created": 1792527226460,
+        "status_updated": 1792527226460,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "8121": 4
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418309830329782272",
+        "type": "free_agent",
+        "created": 1792513923775,
+        "status_updated": 1792513923775,
+        "roster_ids": [
+          7
+        ],
+        "adds": {},
+        "drops": {
+          "7528": 7
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418301292635303936",
+        "type": "waiver",
+        "created": 1792511888229,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "11655": 2
+        },
+        "drops": {
+          "11647": 2
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418301042675683328",
+        "type": "waiver",
+        "created": 1792511828635,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "13276": 2
+        },
+        "drops": {
+          "3271": 2
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418285236143292416",
+        "type": "waiver",
+        "created": 1792508060064,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "CLE": 3
+        },
+        "drops": {
+          "11559": 3
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418262110680424448",
+        "type": "waiver",
+        "created": 1792502546524,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "13424": 6
+        },
+        "drops": {
+          "JAX": 6
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418244727555239936",
+        "type": "waiver",
+        "created": 1792498402064,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "9758": 1
+        },
+        "drops": {
+          "11581": 1
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418219123925598208",
+        "type": "waiver",
+        "created": 1792492297683,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "5849": 9
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1418218903905091584",
+        "type": "free_agent",
+        "created": 1792492245226,
+        "status_updated": 1792492245226,
+        "roster_ids": [
+          9
+        ],
+        "adds": {},
+        "drops": {
+          "6904": 9
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1417566927630454784",
+        "type": "free_agent",
+        "created": 1792336801968,
+        "status_updated": 1792336801968,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "8136": 7
+        },
+        "drops": {
+          "11610": 7
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1417565851195826176",
+        "type": "free_agent",
+        "created": 1792336545326,
+        "status_updated": 1792336545326,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "3271": 2
+        },
+        "drops": {
+          "13298": 2
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416506410061123584",
+        "type": "free_agent",
+        "created": 1792083954876,
+        "status_updated": 1792083954876,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "CAR": 1
+        },
+        "drops": {
+          "KC": 1
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416406625127759872",
+        "type": "free_agent",
+        "created": 1792060164294,
+        "status_updated": 1792060164294,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "13274": 4
+        },
+        "drops": {
+          "CIN": 4
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416185865910173696",
+        "type": "free_agent",
+        "created": 1792007531196,
+        "status_updated": 1792007531196,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "1166": 9
+        },
+        "drops": {
+          "5045": 9
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416151023847854080",
+        "type": "free_agent",
+        "created": 1791999224200,
+        "status_updated": 1791999224200,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "IND": 2
+        },
+        "drops": {
+          "DET": 2
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416144847638708224",
+        "type": "free_agent",
+        "created": 1791997751677,
+        "status_updated": 1791997751677,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "8126": 3
+        },
+        "drops": {
+          "5012": 3
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416144467060162560",
+        "type": "waiver",
+        "created": 1791997660940,
+        "status_updated": 1792167307284,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "13294": 3
+        },
+        "drops": {
+          "ATL": 3
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416144039949922304",
+        "type": "free_agent",
+        "created": 1791997559109,
+        "status_updated": 1791997559109,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "SF": 5
+        },
+        "drops": {
+          "CLE": 5
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416130381740011520",
+        "type": "waiver",
+        "created": 1791994302739,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "8129": 6
+        },
+        "drops": {
+          "13294": 6
+        }
+      }
+    },
+    {
+      "week": 6,
+      "receipt": {
+        "id": "1416130239641214976",
+        "type": "waiver",
+        "created": 1791994268859,
+        "status_updated": 1791997510706,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "4943": 6
+        },
+        "drops": {
+          "10219": 6
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1421004389388226560",
+        "type": "waiver",
+        "created": 1793156356716,
+        "status_updated": 1793207100904,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "CIN": 3
+        },
+        "drops": {
+          "BAL": 3
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1421004250237935616",
+        "type": "waiver",
+        "created": 1793156323541,
+        "status_updated": 1793207100904,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "12469": 3
+        },
+        "drops": {
+          "7002": 3
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1421003873425887232",
+        "type": "waiver",
+        "created": 1793156233701,
+        "status_updated": 1793207100904,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "13298": 3
+        },
+        "drops": {
+          "9757": 3
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1420797468458680320",
+        "type": "waiver",
+        "created": 1793107022922,
+        "status_updated": 1793207100904,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "5844": 6
+        },
+        "drops": {
+          "4943": 6
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1420694344217702400",
+        "type": "free_agent",
+        "created": 1793082436187,
+        "status_updated": 1793082436187,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "8132": 4
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1420243473671401472",
+        "type": "free_agent",
+        "created": 1792974940273,
+        "status_updated": 1792974940273,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "JAX": 6
+        },
+        "drops": {
+          "8129": 6
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1420132704715812864",
+        "type": "free_agent",
+        "created": 1792948530896,
+        "status_updated": 1792948530896,
+        "roster_ids": [
+          3
+        ],
+        "adds": {},
+        "drops": {
+          "13294": 3
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1419117319308779520",
+        "type": "free_agent",
+        "created": 1792706444150,
+        "status_updated": 1792706444150,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "11610": 10
+        },
+        "drops": {
+          "NE": 10
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1418715854580817920",
+        "type": "free_agent",
+        "created": 1792610727500,
+        "status_updated": 1792610727500,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "4147": 7
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1418701793310838784",
+        "type": "free_agent",
+        "created": 1792607375032,
+        "status_updated": 1792607375032,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "DAL": 2
+        },
+        "drops": {
+          "IND": 2
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1418683550827376640",
+        "type": "free_agent",
+        "created": 1792603025685,
+        "status_updated": 1792603025685,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "13293": 4
+        },
+        "drops": {
+          "10235": 4
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1418608163728461824",
+        "type": "waiver",
+        "created": 1792585052000,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "9502": 2
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1418607334866866176",
+        "type": "free_agent",
+        "created": 1792584854383,
+        "status_updated": 1792584854383,
+        "roster_ids": [
+          2
+        ],
+        "adds": {},
+        "drops": {
+          "5927": 2
+        }
+      }
+    },
+    {
+      "week": 7,
+      "receipt": {
+        "id": "1418571160865566720",
+        "type": "waiver",
+        "created": 1792576229829,
+        "status_updated": 1792602322080,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "3214": 8
+        },
+        "drops": {
+          "13414": 8
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1423535567848648704",
+        "type": "waiver",
+        "created": 1793759836689,
+        "status_updated": 1793815476487,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "13337": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1423534836403941376",
+        "type": "free_agent",
+        "created": 1793759662298,
+        "status_updated": 1793759662298,
+        "roster_ids": [
+          7
+        ],
+        "adds": {},
+        "drops": {
+          "9508": 7
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1423437160119308288",
+        "type": "waiver",
+        "created": 1793736374458,
+        "status_updated": 1793815476487,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "1479": 4
+        },
+        "drops": {
+          "13293": 4
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1423375556098932736",
+        "type": "free_agent",
+        "created": 1793721686914,
+        "status_updated": 1793721686914,
+        "roster_ids": [
+          7
+        ],
+        "adds": {},
+        "drops": {
+          "4147": 7
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1423308703741784064",
+        "type": "waiver",
+        "created": 1793705748071,
+        "status_updated": 1793815476487,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "HOU": 1
+        },
+        "drops": {
+          "WAS": 1
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1423198264865325056",
+        "type": "waiver",
+        "created": 1793679417390,
+        "status_updated": 1793815476487,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "11625": 6
+        },
+        "drops": {
+          "5844": 6
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421308408962797568",
+        "type": "free_agent",
+        "created": 1793228840631,
+        "status_updated": 1793228840631,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "TB": 2
+        },
+        "drops": {
+          "DAL": 2
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421256669370777600",
+        "type": "free_agent",
+        "created": 1793216504951,
+        "status_updated": 1793216504951,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "11583": 3
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421256401405136896",
+        "type": "free_agent",
+        "created": 1793216441063,
+        "status_updated": 1793216441063,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "13417": 3
+        },
+        "drops": {
+          "12469": 3
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421223417377529856",
+        "type": "free_agent",
+        "created": 1793208577058,
+        "status_updated": 1793208577058,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "7553": 3
+        },
+        "drops": {
+          "CLE": 3
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421218675297431552",
+        "type": "free_agent",
+        "created": 1793207446458,
+        "status_updated": 1793207446458,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "WAS": 1
+        },
+        "drops": {
+          "CAR": 1
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421217650066890752",
+        "type": "free_agent",
+        "created": 1793207202024,
+        "status_updated": 1793207202024,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "KC": 7
+        },
+        "drops": {
+          "HOU": 7
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421215945854087168",
+        "type": "waiver",
+        "created": 1793206795709,
+        "status_updated": 1793207100904,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "13296": 5
+        },
+        "drops": {
+          "13305": 5
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421215355077988352",
+        "type": "waiver",
+        "created": 1793206654856,
+        "status_updated": 1793207100904,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "NE": 5
+        },
+        "drops": {
+          "NYJ": 5
+        }
+      }
+    },
+    {
+      "week": 8,
+      "receipt": {
+        "id": "1421186118845526016",
+        "type": "waiver",
+        "created": 1793199684396,
+        "status_updated": 1793207100904,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "11783": 2
+        },
+        "drops": {
+          "11655": 2
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1425876888785522688",
+        "type": "free_agent",
+        "created": 1794318051099,
+        "status_updated": 1794318051099,
+        "roster_ids": [
+          1
+        ],
+        "adds": {},
+        "drops": {
+          "11834": 1
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1425867994386419712",
+        "type": "free_agent",
+        "created": 1794315930510,
+        "status_updated": 1794315930510,
+        "roster_ids": [
+          5
+        ],
+        "adds": {},
+        "drops": {
+          "10232": 5
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1425864555912790016",
+        "type": "waiver",
+        "created": 1794315110714,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "5947": 8
+        },
+        "drops": {
+          "11631": 8
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1425864479043751936",
+        "type": "waiver",
+        "created": 1794315092387,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "LAR": 8
+        },
+        "drops": {
+          "DEN": 8
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1425732596922343424",
+        "type": "waiver",
+        "created": 1794283649239,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "4663": 6
+        },
+        "drops": {
+          "9756": 6
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1425176989702135808",
+        "type": "free_agent",
+        "created": 1794151182154,
+        "status_updated": 1794151182154,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "13301": 8
+        },
+        "drops": {
+          "9757": 8
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1424524349456621568",
+        "type": "free_agent",
+        "created": 1793995580594,
+        "status_updated": 1793995580594,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "9756": 6
+        },
+        "drops": {
+          "LAR": 6
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1424524291990450196",
+        "type": "trade",
+        "created": 1793995566894,
+        "status_updated": 1793995628259,
+        "roster_ids": [
+          4,
+          6
+        ],
+        "adds": {
+          "11625": 4,
+          "MIN": 6
+        },
+        "drops": {
+          "11625": 6,
+          "MIN": 4
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1424080909241454592",
+        "type": "free_agent",
+        "created": 1793889856208,
+        "status_updated": 1793889856208,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "4993": 7
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1424054905873727488",
+        "type": "waiver",
+        "created": 1793883656522,
+        "status_updated": 1793996085507,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "9753": 2
+        },
+        "drops": {
+          "4454": 2
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1424054719571124224",
+        "type": "free_agent",
+        "created": 1793883612104,
+        "status_updated": 1793883612104,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "DET": 2
+        },
+        "drops": {
+          "TB": 2
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423815045371981824",
+        "type": "free_agent",
+        "created": 1793826469323,
+        "status_updated": 1793826469323,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "10219": 4
+        },
+        "drops": {
+          "9753": 4
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423785441127075840",
+        "type": "free_agent",
+        "created": 1793819411120,
+        "status_updated": 1793819411120,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "13305": 9
+        },
+        "drops": {
+          "11637": 9
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423777024991866880",
+        "type": "waiver",
+        "created": 1793817404558,
+        "status_updated": 1793985897383,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "MIN": 4
+        },
+        "drops": {
+          "9501": 4
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423775013361758218",
+        "type": "free_agent",
+        "created": 1793816924947,
+        "status_updated": 1793816924947,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "12492": 1
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423772735787606016",
+        "type": "free_agent",
+        "created": 1793816381932,
+        "status_updated": 1793816381932,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "NO": 10
+        },
+        "drops": {
+          "MIN": 10
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423770177928982528",
+        "type": "free_agent",
+        "created": 1793815772091,
+        "status_updated": 1793815772091,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "9757": 8
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423770099755585536",
+        "type": "free_agent",
+        "created": 1793815753452,
+        "status_updated": 1793815753452,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "NYG": 5
+        },
+        "drops": {
+          "NE": 5
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423769276950622208",
+        "type": "free_agent",
+        "created": 1793815557281,
+        "status_updated": 1793815557281,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "CHI": 4
+        },
+        "drops": {
+          "PIT": 4
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423743193513500672",
+        "type": "waiver",
+        "created": 1793809338505,
+        "status_updated": 1793815476487,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "8132": 1
+        },
+        "drops": {
+          "9758": 1
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423743090371391488",
+        "type": "free_agent",
+        "created": 1793809313914,
+        "status_updated": 1793809313914,
+        "roster_ids": [
+          1
+        ],
+        "adds": {},
+        "drops": {
+          "11435": 1
+        }
+      }
+    },
+    {
+      "week": 9,
+      "receipt": {
+        "id": "1423736504756301824",
+        "type": "waiver",
+        "created": 1793807743780,
+        "status_updated": 1793815476487,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "6130": 5
+        },
+        "drops": {
+          "SF": 5
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428622254828158976",
+        "type": "waiver",
+        "created": 1794972597371,
+        "status_updated": 1795025142541,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "9482": 5
+        },
+        "drops": {
+          "7600": 5
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428620750406811648",
+        "type": "waiver",
+        "created": 1794972238688,
+        "status_updated": 1795025142541,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "12533": 5
+        },
+        "drops": {
+          "12491": 5
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428592534338158621",
+        "type": "waiver",
+        "created": 1794965511453,
+        "status_updated": 1795025142541,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "9758": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428592318839005184",
+        "type": "free_agent",
+        "created": 1794965460075,
+        "status_updated": 1794965460075,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "13274": 4
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428592174101970944",
+        "type": "free_agent",
+        "created": 1794965425566,
+        "status_updated": 1794965425566,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "BAL": 4
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428537210138791936",
+        "type": "waiver",
+        "created": 1794952321136,
+        "status_updated": 1795025142541,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "13414": 3
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428536872681897984",
+        "type": "free_agent",
+        "created": 1794952240680,
+        "status_updated": 1794952240680,
+        "roster_ids": [
+          3
+        ],
+        "adds": {},
+        "drops": {
+          "8126": 3
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428425108392792064",
+        "type": "waiver",
+        "created": 1794925593997,
+        "status_updated": 1795025142541,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "12499": 6
+        },
+        "drops": {
+          "4663": 6
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1428087857486008320",
+        "type": "free_agent",
+        "created": 1794845187116,
+        "status_updated": 1794845187116,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "9754": 2
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1427800414346039296",
+        "type": "free_agent",
+        "created": 1794776655330,
+        "status_updated": 1794776655330,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "9479": 1
+        },
+        "drops": {
+          "8122": 1
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1427541119381561344",
+        "type": "free_agent",
+        "created": 1794714834593,
+        "status_updated": 1794714834593,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "8122": 1
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1427488044335788032",
+        "type": "trade",
+        "created": 1794702180516,
+        "status_updated": 1794706462308,
+        "roster_ids": [
+          4,
+          9
+        ],
+        "adds": {
+          "7569": 4,
+          "11564": 9
+        },
+        "drops": {
+          "7569": 9,
+          "11564": 4
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1427428323906031616",
+        "type": "free_agent",
+        "created": 1794687942057,
+        "status_updated": 1794687942057,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "2505": 9
+        },
+        "drops": {
+          "5844": 9
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1427011808434089984",
+        "type": "free_agent",
+        "created": 1794588637029,
+        "status_updated": 1794588637029,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "9501": 1
+        },
+        "drops": {
+          "11199": 1
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426796462586466304",
+        "type": "free_agent",
+        "created": 1794537294578,
+        "status_updated": 1794537294578,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "11199": 1
+        },
+        "drops": {
+          "11628": 1
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426370901670105088",
+        "type": "free_agent",
+        "created": 1794435832950,
+        "status_updated": 1794435832950,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "IND": 10
+        },
+        "drops": {
+          "NO": 10
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426312718234681344",
+        "type": "waiver",
+        "created": 1794421960938,
+        "status_updated": 1794589515697,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "9756": 9
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426312658822397952",
+        "type": "free_agent",
+        "created": 1794421946772,
+        "status_updated": 1794421946772,
+        "roster_ids": [
+          9
+        ],
+        "adds": {},
+        "drops": {
+          "5849": 9
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426312553994129408",
+        "type": "free_agent",
+        "created": 1794421921779,
+        "status_updated": 1794421921779,
+        "roster_ids": [
+          9
+        ],
+        "adds": {},
+        "drops": {
+          "13305": 9
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426308192341622784",
+        "type": "free_agent",
+        "created": 1794420881880,
+        "status_updated": 1794420881880,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "7002": 3
+        },
+        "drops": {
+          "7553": 3
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426308096191385600",
+        "type": "free_agent",
+        "created": 1794420858956,
+        "status_updated": 1794420858956,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "BUF": 3
+        },
+        "drops": {
+          "CIN": 3
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426306351444807680",
+        "type": "free_agent",
+        "created": 1794420442976,
+        "status_updated": 1794420442976,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "MIA": 2
+        },
+        "drops": {
+          "DET": 2
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426306285602611200",
+        "type": "free_agent",
+        "created": 1794420427278,
+        "status_updated": 1794420427278,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "7600": 5
+        },
+        "drops": {
+          "6130": 5
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426306124641996800",
+        "type": "free_agent",
+        "created": 1794420388902,
+        "status_updated": 1794420388902,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "GB": 5
+        },
+        "drops": {
+          "NYG": 5
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426292464276234240",
+        "type": "waiver",
+        "created": 1794417132018,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "BAL": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426292355962523648",
+        "type": "free_agent",
+        "created": 1794417106193,
+        "status_updated": 1794417106193,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "1479": 4
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426272510042734592",
+        "type": "waiver",
+        "created": 1794412374558,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "12491": 5
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426210601817878528",
+        "type": "waiver",
+        "created": 1794397614487,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "PIT": 9
+        },
+        "drops": {
+          "11624": 9
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426209503493263360",
+        "type": "waiver",
+        "created": 1794397352626,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "11579": 9
+        },
+        "drops": {
+          "4035": 9
+        }
+      }
+    },
+    {
+      "week": 10,
+      "receipt": {
+        "id": "1426208935072784384",
+        "type": "waiver",
+        "created": 1794397217103,
+        "status_updated": 1794420311544,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "5844": 9
+        },
+        "drops": {
+          "5022": 9
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1431153006992187392",
+        "type": "waiver",
+        "created": 1795575975706,
+        "status_updated": 1795629905765,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "13301": 1
+        },
+        "drops": {
+          "11199": 1
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1430984265771778049",
+        "type": "waiver",
+        "created": 1795535744664,
+        "status_updated": 1795629905765,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "NYG": 3
+        },
+        "drops": {
+          "BUF": 3
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1430984210302115840",
+        "type": "waiver",
+        "created": 1795535731439,
+        "status_updated": 1795629905765,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "5022": 3
+        },
+        "drops": {
+          "7002": 3
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1430979041564844032",
+        "type": "waiver",
+        "created": 1795534499116,
+        "status_updated": 1795629905765,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "5995": 6
+        },
+        "drops": {
+          "13424": 6
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1430978924854136832",
+        "type": "waiver",
+        "created": 1795534471290,
+        "status_updated": 1795629905765,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "12469": 6
+        },
+        "drops": {
+          "12499": 6
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1429613039585329152",
+        "type": "free_agent",
+        "created": 1795208818865,
+        "status_updated": 1795208818865,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "5844": 8
+        },
+        "drops": {
+          "13301": 8
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1429303589188165632",
+        "type": "free_agent",
+        "created": 1795135040141,
+        "status_updated": 1795135040141,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "8210": 4
+        },
+        "drops": {
+          "5001": 4
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428955977289302016",
+        "type": "free_agent",
+        "created": 1795052163006,
+        "status_updated": 1795052163006,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "12540": 10
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428928764036800513",
+        "type": "free_agent",
+        "created": 1795045674860,
+        "status_updated": 1795045674860,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "DAL": 8
+        },
+        "drops": {
+          "3214": 8
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428927046507069440",
+        "type": "trade",
+        "created": 1795045265370,
+        "status_updated": 1795045481136,
+        "roster_ids": [
+          4,
+          8
+        ],
+        "adds": {
+          "9224": 8,
+          "12501": 4
+        },
+        "drops": {
+          "9224": 4,
+          "12501": 8
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428892072911310848",
+        "type": "free_agent",
+        "created": 1795036927015,
+        "status_updated": 1795036927015,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "CAR": 10
+        },
+        "drops": {
+          "IND": 10
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428887570439245824",
+        "type": "trade",
+        "created": 1795035853541,
+        "status_updated": 1795044265316,
+        "roster_ids": [
+          1,
+          10
+        ],
+        "adds": {
+          "7547": 10,
+          "8138": 1
+        },
+        "drops": {
+          "7547": 1,
+          "8138": 10
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428878310045151232",
+        "type": "trade",
+        "created": 1795033645691,
+        "status_updated": 1795035776825,
+        "roster_ids": [
+          6,
+          7
+        ],
+        "adds": {
+          "6794": 6,
+          "6813": 7
+        },
+        "drops": {
+          "6794": 7,
+          "6813": 6
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428843560194572288",
+        "type": "free_agent",
+        "created": 1795025360681,
+        "status_updated": 1795025360681,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "DET": 5
+        },
+        "drops": {
+          "GB": 5
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428843422092894208",
+        "type": "free_agent",
+        "created": 1795025327756,
+        "status_updated": 1795025327756,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "TB": 2
+        },
+        "drops": {
+          "MIA": 2
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428843173534261248",
+        "type": "free_agent",
+        "created": 1795025268494,
+        "status_updated": 1795025268494,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "4147": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428843085873299456",
+        "type": "free_agent",
+        "created": 1795025247595,
+        "status_updated": 1795025247595,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "5001": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428842852133130240",
+        "type": "free_agent",
+        "created": 1795025191867,
+        "status_updated": 1795025191867,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "11199": 1
+        },
+        "drops": {
+          "9479": 1
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428842325336932352",
+        "type": "waiver",
+        "created": 1795025066269,
+        "status_updated": 1795025142541,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "DEN": 9
+        },
+        "drops": {
+          "11579": 9
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428842096835436544",
+        "type": "waiver",
+        "created": 1795025011789,
+        "status_updated": 1795025142541,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "10218": 2
+        },
+        "drops": {
+          "6806": 2
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428841889162858496",
+        "type": "free_agent",
+        "created": 1795024962276,
+        "status_updated": 1795024962276,
+        "roster_ids": [
+          2
+        ],
+        "adds": {},
+        "drops": {
+          "9754": 2
+        }
+      }
+    },
+    {
+      "week": 11,
+      "receipt": {
+        "id": "1428829144581406720",
+        "type": "trade",
+        "created": 1795021923732,
+        "status_updated": 1795022243705,
+        "roster_ids": [
+          2,
+          4
+        ],
+        "adds": {
+          "8146": 2,
+          "8151": 4,
+          "13337": 2
+        },
+        "drops": {
+          "8146": 4,
+          "8151": 2,
+          "13337": 4
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1433688721143664640",
+        "type": "waiver",
+        "created": 1796180537070,
+        "status_updated": 1796234686378,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "BUF": 8
+        },
+        "drops": {
+          "DAL": 8
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1433483615546667008",
+        "type": "waiver",
+        "created": 1796131636086,
+        "status_updated": 1796234686378,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "13285": 2
+        },
+        "drops": {
+          "13276": 2
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1433338892471267328",
+        "type": "waiver",
+        "created": 1796097131416,
+        "status_updated": 1796234686378,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "SF": 6
+        },
+        "drops": {
+          "JAX": 6
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1432859823615012864",
+        "type": "free_agent",
+        "created": 1795982912499,
+        "status_updated": 1795982912499,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "3214": 7
+        },
+        "drops": {
+          "8136": 7
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1432514002872713216",
+        "type": "free_agent",
+        "created": 1795900462409,
+        "status_updated": 1795900462409,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "13394": 9
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1431679297910763520",
+        "type": "free_agent",
+        "created": 1795701453238,
+        "status_updated": 1795701453238,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "CLE": 10
+        },
+        "drops": {
+          "CAR": 10
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1431379805642706944",
+        "type": "free_agent",
+        "created": 1795630048717,
+        "status_updated": 1795630048717,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "12718": 9
+        },
+        "drops": {
+          "9756": 9
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1431379371066683392",
+        "type": "free_agent",
+        "created": 1795629945107,
+        "status_updated": 1795629945107,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "CIN": 7
+        },
+        "drops": {
+          "7021": 7
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1431379320072327168",
+        "type": "free_agent",
+        "created": 1795629932949,
+        "status_updated": 1795629932949,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "WAS": 5
+        },
+        "drops": {
+          "DET": 5
+        }
+      }
+    },
+    {
+      "week": 12,
+      "receipt": {
+        "id": "1431345392364056598",
+        "type": "waiver",
+        "created": 1795621843953,
+        "status_updated": 1795629905765,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "NYJ": 4
+        },
+        "drops": {
+          "CHI": 4
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436243378307100672",
+        "type": "free_agent",
+        "created": 1796789614801,
+        "status_updated": 1796789614801,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "DET": 4
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436243216943841280",
+        "type": "waiver",
+        "created": 1796789576330,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "CHI": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436166862143520768",
+        "type": "waiver",
+        "created": 1796771371927,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "3214": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436146446960173056",
+        "type": "waiver",
+        "created": 1796766504568,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "13269": 1
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436146298720878592",
+        "type": "free_agent",
+        "created": 1796766469225,
+        "status_updated": 1796766469225,
+        "roster_ids": [
+          1
+        ],
+        "adds": {},
+        "drops": {
+          "12529": 1
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436146180265381888",
+        "type": "waiver",
+        "created": 1796766440982,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "11729": 1
+        },
+        "drops": {
+          "9501": 1
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436145771803054080",
+        "type": "free_agent",
+        "created": 1796766343597,
+        "status_updated": 1796766343597,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "10219": 4
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1436065593643003904",
+        "type": "waiver",
+        "created": 1796747227635,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "12522": 9
+        },
+        "drops": {
+          "13394": 9
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1435787356333412352",
+        "type": "waiver",
+        "created": 1796680890690,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "7021": 10
+        },
+        "drops": {
+          "12540": 10
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1435787170546728960",
+        "type": "waiver",
+        "created": 1796680846396,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "WAS": 10
+        },
+        "drops": {
+          "ARI": 10
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1435084501326786560",
+        "type": "free_agent",
+        "created": 1796513316998,
+        "status_updated": 1796513316998,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "13346": 7
+        },
+        "drops": {
+          "11603": 7
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1435084163668529152",
+        "type": "free_agent",
+        "created": 1796513236495,
+        "status_updated": 1796513236495,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "11435": 7
+        },
+        "drops": {
+          "13286": 7
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1434663425664909312",
+        "type": "free_agent",
+        "created": 1796412924737,
+        "status_updated": 1796412924737,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "6130": 10
+        },
+        "drops": {
+          "11610": 10
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1434372279290068992",
+        "type": "free_agent",
+        "created": 1796343510033,
+        "status_updated": 1796343510033,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "11603": 7
+        },
+        "drops": {
+          "3214": 7
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1434363076878024704",
+        "type": "free_agent",
+        "created": 1796341316006,
+        "status_updated": 1796341316006,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "7553": 3
+        },
+        "drops": {
+          "5022": 3
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1434287769261211648",
+        "type": "free_agent",
+        "created": 1796323361272,
+        "status_updated": 1796323361272,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "8205": 1
+        },
+        "drops": {
+          "6806": 1
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1434255697096232960",
+        "type": "free_agent",
+        "created": 1796315714671,
+        "status_updated": 1796315714671,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "ARI": 10
+        },
+        "drops": {
+          "CLE": 10
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1434066266196283392",
+        "type": "free_agent",
+        "created": 1796270550825,
+        "status_updated": 1796270550825,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "9506": 6
+        },
+        "drops": {
+          "7021": 6
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1434064076962557952",
+        "type": "free_agent",
+        "created": 1796270028871,
+        "status_updated": 1796270028871,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "DET": 4
+        },
+        "drops": {
+          "11625": 4
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433961941549735936",
+        "type": "free_agent",
+        "created": 1796245677891,
+        "status_updated": 1796245677891,
+        "roster_ids": [
+          6
+        ],
+        "adds": {
+          "7021": 6
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433961756614492160",
+        "type": "free_agent",
+        "created": 1796245633799,
+        "status_updated": 1796245633799,
+        "roster_ids": [
+          6
+        ],
+        "adds": {},
+        "drops": {
+          "10222": 6
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433941648282222592",
+        "type": "free_agent",
+        "created": 1796240839599,
+        "status_updated": 1796240839599,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "6806": 1
+        },
+        "drops": {
+          "13301": 1
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433917710856630272",
+        "type": "free_agent",
+        "created": 1796235132473,
+        "status_updated": 1796235132473,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "11577": 9
+        },
+        "drops": {
+          "10213": 9
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433917674194219008",
+        "type": "free_agent",
+        "created": 1796235123731,
+        "status_updated": 1796235123731,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "9756": 5
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433917286711836672",
+        "type": "free_agent",
+        "created": 1796235031348,
+        "status_updated": 1796235031348,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "13322": 5
+        },
+        "drops": {
+          "13346": 5
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433917273910816768",
+        "type": "free_agent",
+        "created": 1796235028296,
+        "status_updated": 1796235028296,
+        "roster_ids": [
+          5
+        ],
+        "adds": {},
+        "drops": {
+          "9482": 5
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433916078941028352",
+        "type": "free_agent",
+        "created": 1796234743393,
+        "status_updated": 1796234743393,
+        "roster_ids": [
+          3
+        ],
+        "adds": {
+          "PHI": 3
+        },
+        "drops": {
+          "NYG": 3
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433898178335211520",
+        "type": "waiver",
+        "created": 1796230475557,
+        "status_updated": 1796234686378,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "GB": 5
+        },
+        "drops": {
+          "WAS": 5
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433893910731575296",
+        "type": "waiver",
+        "created": 1796229458080,
+        "status_updated": 1796234686378,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "11557": 5
+        },
+        "drops": {
+          "12545": 5
+        }
+      }
+    },
+    {
+      "week": 13,
+      "receipt": {
+        "id": "1433827847218147328",
+        "type": "waiver",
+        "created": 1796213707312,
+        "status_updated": 1796234686378,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "13294": 2
+        },
+        "drops": {
+          "10218": 2
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1438741096480907264",
+        "type": "free_agent",
+        "created": 1797385117219,
+        "status_updated": 1797385117219,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "CHI": 4
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1437882315693912064",
+        "type": "free_agent",
+        "created": 1797180367925,
+        "status_updated": 1797180367925,
+        "roster_ids": [
+          9
+        ],
+        "adds": {
+          "4993": 9
+        },
+        "drops": {
+          "11577": 9
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1437871078780174336",
+        "type": "free_agent",
+        "created": 1797177688835,
+        "status_updated": 1797177688835,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "9482": 4
+        },
+        "drops": {
+          "9484": 4
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1437834149204365312",
+        "type": "free_agent",
+        "created": 1797168884138,
+        "status_updated": 1797168884138,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "DET": 1
+        },
+        "drops": {
+          "13276": 1
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1437716424658272256",
+        "type": "free_agent",
+        "created": 1797140816419,
+        "status_updated": 1797140816419,
+        "roster_ids": [
+          1
+        ],
+        "adds": {},
+        "drops": {
+          "8205": 1
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436955631943704576",
+        "type": "free_agent",
+        "created": 1796959429302,
+        "status_updated": 1796959429302,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "13276": 1
+        },
+        "drops": {
+          "10219": 1
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436955343811780608",
+        "type": "free_agent",
+        "created": 1796959360605,
+        "status_updated": 1796959360605,
+        "roster_ids": [
+          1
+        ],
+        "adds": {
+          "10219": 1
+        },
+        "drops": {
+          "13269": 1
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436766686698020864",
+        "type": "free_agent",
+        "created": 1796914381245,
+        "status_updated": 1796914381245,
+        "roster_ids": [
+          8
+        ],
+        "adds": {
+          "BAL": 8
+        },
+        "drops": {
+          "LAR": 8
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436476043140567040",
+        "type": "free_agent",
+        "created": 1796845086420,
+        "status_updated": 1796845086420,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "LV": 2
+        },
+        "drops": {
+          "TB": 2
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436470603048587264",
+        "type": "free_agent",
+        "created": 1796843789402,
+        "status_updated": 1796843789402,
+        "roster_ids": [
+          10
+        ],
+        "adds": {
+          "CAR": 10
+        },
+        "drops": {
+          "WAS": 10
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436465571305656320",
+        "type": "waiver",
+        "created": 1796842589741,
+        "status_updated": 1797008112126,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "CIN": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436465389482561536",
+        "type": "free_agent",
+        "created": 1796842546390,
+        "status_updated": 1796842546390,
+        "roster_ids": [
+          4
+        ],
+        "adds": {
+          "11579": 4
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436465298222911488",
+        "type": "free_agent",
+        "created": 1796842524633,
+        "status_updated": 1796842524633,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "NYJ": 4
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436465118954156032",
+        "type": "free_agent",
+        "created": 1796842481892,
+        "status_updated": 1796842481892,
+        "roster_ids": [
+          4
+        ],
+        "adds": {},
+        "drops": {
+          "3214": 4
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436457796106215424",
+        "type": "free_agent",
+        "created": 1796840735988,
+        "status_updated": 1796840735988,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "7600": 7
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436453562744832000",
+        "type": "free_agent",
+        "created": 1796839726677,
+        "status_updated": 1796839726677,
+        "roster_ids": [
+          8
+        ],
+        "adds": {},
+        "drops": {
+          "BUF": 8
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436451384202383360",
+        "type": "waiver",
+        "created": 1796839207272,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          7
+        ],
+        "adds": {
+          "CLE": 7
+        },
+        "drops": {}
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436450753542623232",
+        "type": "free_agent",
+        "created": 1796839056911,
+        "status_updated": 1796839056911,
+        "roster_ids": [
+          7
+        ],
+        "adds": {},
+        "drops": {
+          "4993": 7
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436449915990478848",
+        "type": "free_agent",
+        "created": 1796838857222,
+        "status_updated": 1796838857222,
+        "roster_ids": [
+          7
+        ],
+        "adds": {},
+        "drops": {
+          "CIN": 7
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436437002651181056",
+        "type": "waiver",
+        "created": 1796835778442,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          2
+        ],
+        "adds": {
+          "11834": 2
+        },
+        "drops": {
+          "11783": 2
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436420313544941568",
+        "type": "waiver",
+        "created": 1796831799449,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "1479": 5
+        },
+        "drops": {
+          "13296": 5
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436420150784983040",
+        "type": "waiver",
+        "created": 1796831760644,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "11603": 5
+        },
+        "drops": {
+          "13322": 5
+        }
+      }
+    },
+    {
+      "week": 14,
+      "receipt": {
+        "id": "1436419905665650688",
+        "type": "waiver",
+        "created": 1796831702204,
+        "status_updated": 1796839510549,
+        "roster_ids": [
+          5
+        ],
+        "adds": {
+          "JAX": 5
+        },
+        "drops": {
+          "GB": 5
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Roster snapshot is current at collection, not a historical week-end roster.",
+    "Transaction window ends at proposed scoring week; later acquisitions may exist. Reconcile before publishing.",
+    "No eligibility, tenure, future declaration, keeper cost or public grade certified."
+  ]
+}
