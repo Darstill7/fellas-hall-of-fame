@@ -32,6 +32,7 @@ function verifyPostseason(html,route,year,week,kind){
  const rendered=postseasonSections(post.evidence,kind);
  assert(html.includes(rendered.championshipHtml),route+' verified championship rendering');
  assert(html.includes(rendered.consolationHtml),route+' verified cumulative consolation rendering');
+ if(kind==='shitter'&&week===15){assert(!html.includes('Lowest cumulative total so far:'),route+' premature consolation leaderboard');assert(!html.includes('<th>Cumulative PF</th>'),route+' premature cumulative standings table');}
  const ids=new Set([...html.matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
  for(const m of html.matchAll(/href="#([^"]+)"/g))assert(ids.has(m[1]),route+' broken section link');
  if(kind==='hangover'){

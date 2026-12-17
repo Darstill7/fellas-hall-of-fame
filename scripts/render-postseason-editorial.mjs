@@ -13,5 +13,5 @@ export function postseasonSections(evidence,kind){
  const totals='<table class="standings"><thead><tr><th>Manager</th><th>Cumulative PF</th></tr></thead><tbody>'+d.shitterBowl.map(r=>'<tr><td>'+esc(r.manager)+'</td><td>'+points(r.cumulativePoints)+'</td></tr>').join('')+'</tbody></table>';
  const label=d.finalShitterEligible?(d.lowestCumulative.length===1?'Shitter of the Year: '+d.lowestCumulative[0]:'Tied lowest total — Commissioner review required: '+d.lowestCumulative.join(', ')):'Lowest cumulative total so far: '+d.lowestCumulative.join(', ')+' (not a final award)';
  const champion=d.round==='final'&&kind==='hangover'?'<p>Champion: '+esc(d.titleGames[0].winner)+'</p>':'';
- return {roundLabel,championshipHtml:titleGames+bye+champion,consolationHtml:totals+'<p>'+esc(label)+'</p>',finalAwards:d.finalShitterEligible,regularSeasonFrozen:true};
+ return {roundLabel,championshipHtml:titleGames+bye+champion,consolationHtml:evidence.status==='preview'&&evidence.week===15?"<p class=\"shitter-bowl-preview\">The Shitter Bowl begins in Week 15. Cumulative standings debut after the opening week is final.</p>":totals+'<p>'+esc(label)+'</p>',finalAwards:d.finalShitterEligible,regularSeasonFrozen:true};
 }

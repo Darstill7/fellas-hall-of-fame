@@ -18,11 +18,11 @@ try{
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     const response=await p.goto('http://127.0.0.1:'+server.address().port+'/'+route);assert.equal(response.status(),200);
     await p.locator('details.edition-contents').evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
-    const result=await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,title:document.querySelector('h1')?.textContent,anchors:[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1))),roasts:document.querySelectorAll('.roast-label').length,picks:document.querySelectorAll('.match-card').length,regular:document.querySelectorAll('#table tr').length,consolation:document.querySelectorAll('table.standings tbody:not(#table) tr').length,share:!!document.querySelector('#share'),copy:!!document.querySelector('#copy'),images:[...document.images].every(i=>i.complete&&i.naturalWidth>0)}));
+    const result=await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,title:document.querySelector('h1')?.textContent,anchors:[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.hash.slice(1))),roasts:document.querySelectorAll('.roast-label').length,picks:document.querySelectorAll('.match-card').length,regular:document.querySelectorAll('#table tr').length,consolation:document.querySelectorAll('table.standings tbody:not(#table) tr').length,preview:document.querySelectorAll('.shitter-bowl-preview').length,share:!!document.querySelector('#share'),copy:!!document.querySelector('#copy'),images:[...document.images].every(i=>i.complete&&i.naturalWidth>0)}));
     assert.equal(errors.length,0,errors.join('; '));assert(result.title?.includes('TEST ONLY'));assert(result.width<=result.viewport+2,route+' overflow '+JSON.stringify(result));assert(result.anchors&&result.share&&result.copy&&result.images);
     const expected=week===14?5:week===17?1:2;
     if(kind==='hangover'){assert.equal(result.roasts,expected);assert.equal(result.regular,10)}else assert.equal(result.picks,expected);
-    if(week>14)assert.equal(result.consolation,4);
+    if(kind==='shitter'&&week===15){assert.equal(result.consolation,0,route+' pregame standings must be absent');assert.equal(result.preview,1,route+' opening preview must be present')}else if(week>14){assert.equal(result.consolation,4,route+' scored standings required');assert.equal(result.preview,0,route+' opening preview must not recur')}
     await p.screenshot({path:path.join(output,kind+'-week'+week+'-'+label+'.png'),fullPage:true});
     console.log('PASS fixture browser '+kind+' Week '+week+' '+label);
    }finally{await p.close()}
