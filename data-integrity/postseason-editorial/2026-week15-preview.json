@@ -1,0 +1,94 @@
+{
+  "schema": "fellas-postseason-editorial-evidence-v1",
+  "year": 2026,
+  "week": 15,
+  "league": "1340027406009761792",
+  "provider": "Flaim normalized Sleeper",
+  "status": "preview",
+  "observedAt": "2026-12-17T16:19:39Z",
+  "regularSeasonCommit": "d62a4c785b758190f92b9a7f640d2b4318c0224b",
+  "evidence": [
+    {
+      "label": "Final regular-season snapshot",
+      "url": "https://github.com/Darstill7/fellas-hall-of-fame/blob/d62a4c785b758190f92b9a7f640d2b4318c0224b/data/unified_record_book_2016_2026.json"
+    },
+    {
+      "label": "Sleeper Week 15 matchups (verified via Flaim)",
+      "url": "https://api.sleeper.app/v1/league/1340027406009761792/matchups/15"
+    },
+    {
+      "label": "Sleeper standings and roster identities (verified via Flaim)",
+      "url": "https://api.sleeper.app/v1/league/1340027406009761792/rosters"
+    }
+  ],
+  "round": "opening",
+  "seeds": [
+    {
+      "seed": 1,
+      "manager": "Mitch"
+    },
+    {
+      "seed": 2,
+      "manager": "Stew"
+    },
+    {
+      "seed": 3,
+      "manager": "Tony"
+    },
+    {
+      "seed": 4,
+      "manager": "Birch"
+    },
+    {
+      "seed": 5,
+      "manager": "JMid"
+    },
+    {
+      "seed": 6,
+      "manager": "Stilly"
+    }
+  ],
+  "titleGames": [
+    {
+      "home": "Stilly",
+      "away": "Tony",
+      "homeScore": null,
+      "awayScore": null,
+      "winner": null
+    },
+    {
+      "home": "JMid",
+      "away": "Birch",
+      "homeScore": null,
+      "awayScore": null,
+      "winner": null
+    }
+  ],
+  "priorRounds": [],
+  "byes": [
+    "Mitch",
+    "Stew"
+  ],
+  "shitterBowl": [
+    {
+      "manager": "Scott",
+      "weeks": [],
+      "cumulativePoints": 0
+    },
+    {
+      "manager": "Stover",
+      "weeks": [],
+      "cumulativePoints": 0
+    },
+    {
+      "manager": "Thommy",
+      "weeks": [],
+      "cumulativePoints": 0
+    },
+    {
+      "manager": "Kuhl",
+      "weeks": [],
+      "cumulativePoints": 0
+    }
+  ]
+}
