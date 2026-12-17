@@ -67,6 +67,34 @@ try{
       ];
       for(const [ok,label] of checks)if(!ok)errors.push(name+': '+label+' '+JSON.stringify(report));
       await page.screenshot({path:path.join(out,'weekly-shitter-'+name+'.png'),fullPage:true});
+      const issue06Url=url.replace('issue-02.html','issue-06.html');
+      const response=await page.goto(issue06Url,{waitUntil:'networkidle'});
+      const playoff=await page.evaluate(()=>{
+        const q=s=>document.querySelector(s), rect=s=>q(s)?.getBoundingClientRect();
+        const nav=q('details.edition-contents');
+        const initialClosed=nav&&!nav.open;
+        if(nav)nav.open=true;
+        const links=[...document.querySelectorAll('.story-nav a')];
+        const anchors=links.every(a=>document.getElementById(a.hash.slice(1)));
+        const navigationFits=links.every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>=44});
+        if(nav)nav.open=false;
+        return {title:q('h1')?.innerText,headingCount:document.querySelectorAll('h1').length,width:document.documentElement.scrollWidth,viewport:innerWidth,initialClosed,anchors,navigationFits,links:links.length,picks:document.querySelectorAll('.match-card').length,preview:document.querySelectorAll('.shitter-bowl-preview').length,standings:[...document.querySelectorAll('table th')].some(t=>t.textContent.trim()==='Cumulative PF'),coverHeight:rect('.editorial-cover')?.height,coverFits:!!rect('.cover-left>strong')&&q('.cover-left>strong').scrollWidth<=q('.cover-left>strong').clientWidth+2,gurt:!!q('#gurt'),closing:q('#closing')?.innerText,signoff:!!q('.final-flush-signoff'),images:[...document.images].every(i=>i.complete&&i.naturalWidth>0)};
+      });
+      const playoffChecks=[
+        [response?.status()===200,'article loads'],
+        [playoff.headingCount===1&&/PLAYOFFS/i.test(playoff.title||''),'single playoff headline'],
+        [playoff.width<=width+2&&playoff.coverFits,'no page or cover overflow'],
+        [playoff.initialClosed&&playoff.anchors&&playoff.navigationFits&&playoff.links===10,'collapsed accessible navigation'],
+        [playoff.picks===2,'two championship matchup cards'],
+        [playoff.preview===1&&!playoff.standings,'pregame preview without standings'],
+        [playoff.gurt&&playoff.closing==='The Final Flush'&&playoff.signoff,'investigation and closing present'],
+        [playoff.images,'article images loaded'],
+        [width>=500||playoff.coverHeight<330,'compact mobile cover']
+      ];
+      for(const [ok,label] of playoffChecks)if(!ok)errors.push(name+' issue06: '+label+' '+JSON.stringify(playoff));
+      await page.screenshot({path:path.join(out,'weekly-shitter-issue06-'+name+'.png'),fullPage:true});
+      await page.screenshot({path:path.join(out,'weekly-shitter-issue06-first-screen-'+name+'.png')});
+      console.log(name+' issue06',JSON.stringify(playoff));
       await context.close();
       console.log(name,JSON.stringify(report));
     }finally{await browser.close();}
