@@ -97,7 +97,15 @@ function render(data){
    }
    host.append(card);
   }
-  host.nextElementSibling.textContent='Shitter Bowl · '+managers.slice(6).map(clean).join(' · ')+'. Lowest cumulative postseason score loses. Week 15 scores pending verification.';
+  host.nextElementSibling.hidden=true;
+  const bowl=document.createElement('section');
+  bowl.className='command';
+  bowl.id='shitter-bowl';
+  bowl.textContent='Loading Shitter Bowl…';
+  host.closest('section').after(bowl);
+  Promise.all([loadLeagueData('shitterBowl2026'),import('../assets/shitter-bowl-2026.mjs')])
+   .then(([board,m])=>m.renderBowl(bowl,board,managers.slice(6).map(clean)))
+   .catch(()=>{bowl.textContent='Shitter Bowl standings unavailable. Please check back later.'});
   for(const id of ['command-title','race-week','sos-title'])$(id).closest('section').style.display='none';
   const table=$('race-standings').closest('section');
   table.querySelector('h2').textContent='Final regular-season standings';

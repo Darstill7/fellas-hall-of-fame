@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "throughWeek": null,
+  "rows": [
+    {
+      "manager": "Stover",
+      "scores": [],
+      "total": null
+    },
+    {
+      "manager": "Scott",
+      "scores": [],
+      "total": null
+    },
+    {
+      "manager": "Thommy",
+      "scores": [],
+      "total": null
+    },
+    {
+      "manager": "Kuhl",
+      "scores": [],
+      "total": null
+    }
+  ],
+  "lowest": []
+}

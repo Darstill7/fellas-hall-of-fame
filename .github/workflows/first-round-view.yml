@@ -5,6 +5,10 @@ on:
       - 'analytics/playoff-race.html'
       - '.github/workflows/first-round-view.yml'
       - 'data/playoff_race_v1.json'
+      - 'data/fellas-central-shitter-bowl-2026.json'
+      - 'data-integrity/postseason-editorial/**'
+      - 'assets/shitter-bowl-2026.mjs'
+      - 'scripts/build-2026-shitter-bowl.mjs'
 permissions:
   contents: read
 jobs:
@@ -18,6 +22,7 @@ jobs:
       - name: Verify postseason routing and seeding at mobile and desktop widths
         run: |
           set -euo pipefail
+          node scripts/build-2026-shitter-bowl.mjs --check
           python3 -m http.server 8088 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
@@ -42,6 +47,9 @@ jobs:
                   assert page.locator('#race-standings tr:nth-child(7) td:nth-child(5)').inner_text() == 'Shitter Bowl'
                   assert not page.locator('#command-title').is_visible()
                   assert not page.locator('#race-week').is_visible()
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                  page.locator('#shitter-bowl tbody').wait_for(timeout=8000)
+                  assert set(page.locator('#shitter-bowl tbody th').all_text_contents()) == {'Stover','Scott','Thommy','Kuhl'}
                   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                   assert not errors, errors
                   print('Verified first round at', width)
