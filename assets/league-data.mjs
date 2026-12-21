@@ -193,6 +193,9 @@ export function loadLeagueData(key){
    if(data.season!==2026||!Number.isFinite(Date.parse(data.observedAt))||
     !Number.isInteger(data.budget)||data.rows?.length!==10||!Array.isArray(data.additions)||
     new Set(data.rows.map(t=>t.manager)).size!==10||
+    new Set(data.rows.map(t=>t.rosterId)).size!==10||
+    data.rows.reduce((n,t)=>n+t.netTrade,0)!==0||
+    data.rows.some(t=>t.won<0||t.failed<0)||
     data.rows.some(t=>![t.spent,t.netTrade,t.remaining,t.won,t.failed].every(Number.isSafeInteger)||
      t.spent<0||t.remaining<0||t.remaining!==data.budget+t.netTrade-t.spent))
     throw Error('Invalid FAAB reconciliation');

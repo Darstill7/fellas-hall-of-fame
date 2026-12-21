@@ -6,6 +6,14 @@ on:
       - 'scripts/build-roster-budget-2026.mjs'
       - 'data-integrity/roster-faab-observation-2026.json'
       - 'data-integrity/reviewed-live-transaction-evidence/**'
+      - 'data-integrity/faab-provider-receipts-2026.json'
+      - 'data-integrity/keeper-2026-transaction-source-v1.json'
+      - 'data/acquisitions_2026.json'
+      - 'data/fellas-central-draft-receipts-v1.json'
+      - 'data/keeper-live-acquisition-evidence-v1.json'
+      - 'scripts/reconcile-live-transactions.mjs'
+      - 'assets/league-config.mjs'
+      - 'assets/keeper-candidate-evidence.mjs'
       - 'data/current-rosters-v1.json'
       - 'data/keeper_ownership_snapshot_2026_v1.json'
       - 'data/fellas-central-roster-budget-2026.json'
@@ -64,6 +72,15 @@ jobs:
                   page.select_option('#my-manager','Stilly')
                   page.locator('.personal-roster summary').first.click()
                   page.get_by_text('$0 FAAB left',exact=False).first.wait_for()
+                  stale={**budget,'observedAt':'2026-09-01T00:00:00Z'}
+                  page.route('**/fellas-central-roster-budget-2026.json',lambda route:route.fulfill(json=stale))
+                  page.goto('http://127.0.0.1:8088/analytics/keeper-tracker.html')
+                  page.locator('#faab summary').click()
+                  page.get_by_text('Verified FAAB balances unavailable.',exact=True).wait_for()
+                  assert page.locator('#budget-rows tr').count()==0
+                  page.locator('#candidate-status').filter(has_text='Current keeper evidence unavailable').wait_for(state='attached')
+                  page.locator('#cards .keeper').first.wait_for(state='attached')
+                  assert page.locator('#cards .keeper').count()==20
                   print('Verified all manager rosters, FAAB and keeper view at',width)
                   page.close()
               browser.close()

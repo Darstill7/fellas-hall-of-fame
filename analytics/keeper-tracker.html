@@ -44,7 +44,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const managers=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
 $('manager').insertAdjacentHTML('beforeend',managers.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join(''));
 let records=[],ownership=null;
-loadLeagueData('rosterBudget').then(b=>{
+Promise.all([loadLeagueData('rosterBudget'),loadLeagueData('currentRosters')]).then(([b,r])=>{
+ if(b.observedAt!==r.collectedAt||!b.rows.every(t=>r.teams.some(x=>x.rosterId===t.rosterId&&x.manager===t.manager)))throw Error('Mismatched roster snapshot');
  const dollars=n=>(n<0?'−':'')+'$'+Math.abs(n);
  const rows=[...b.rows].sort((a,b)=>b.remaining-a.remaining||a.manager.localeCompare(b.manager));
  $('budget-rows').replaceChildren(...rows.map(t=>{
@@ -56,7 +57,7 @@ loadLeagueData('rosterBudget').then(b=>{
   }
   return tr;
  }));
- $('budget-note').textContent='As of '+b.observedAt.slice(0,10)+' · $'+b.budget+' starting budget. Only winning bids count. Trade adjustments are included in the balance.';
+ $('budget-note').textContent='As of '+b.observedAt.slice(0,10)+(Date.now()-Date.parse(b.observedAt)>86400000?' · Older snapshot. Check Sleeper for recent moves.':'')+' · $'+b.budget+' starting budget. Only winning bids count. Trade adjustments are included in the balance.';
 }).catch(()=>{$('budget-note').textContent='Verified FAAB balances unavailable.'});
 function ownershipLabel(k,manager){
  const row=ownership?.rows.find(x=>x.player===k.name&&x.originalKeeperManager===manager);

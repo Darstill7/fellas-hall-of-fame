@@ -16,6 +16,16 @@ const waivers=read('data-integrity/faab-provider-receipts-2026.json').receipts;
 const acquisitions=read('data/acquisitions_2026.json').weeks.flatMap(w=>w.tx);
 const dir='data-integrity/reviewed-live-transaction-evidence/';
 const observations=readdirSync(dir).sort().map(name=>read(dir+name));
+const cutoff=Date.parse(proof.collectedAt);
+assert(Number.isFinite(cutoff));
+assert.equal(original.observedOn,proof.collectedAt.slice(0,10));
+assert.equal(original.providerSnapshot.startersWeek,proof.counts.length);
+assert.equal(proof.balances.length,10);
+assert.equal(new Set(proof.trades.map(t=>t.id)).size,proof.trades.length);
+for(const o of observations){
+ assert(o.week<=proof.counts.length&&Date.parse(o.observedAt)<=cutoff,'Refresh roster and FAAB evidence before adding newer transactions');
+ assert.equal(o.pendingRowCount,0,'Pending transactions require review');
+}
 const extra=reconcileLiveTransactions({finalizedWeek:14,transactions,waivers,acquisitions,observations});
 const moves=[...transactions,...extra.newTransactions].sort((a,b)=>a.timestamp-b.timestamp||a.id.localeCompare(b.id));
 const claims=new Map([...waivers,...extra.newWaivers].map(r=>[r.id,r]));
@@ -56,6 +66,7 @@ for(const p of read('data/fellas-central-draft-receipts-v1.json').rows.filter(p=
 }
 assert.equal(owners.size,proof.draft.rounds*proof.draft.teams);
 for(const m of moves){
+ assert(Number.isSafeInteger(m.timestamp)&&m.timestamp<=cutoff);
  if(m.timestamp<proof.draft.startTime)continue;
  const sides=m.sides??[{teamId:m.teamIds[0],adds:m.adds,drops:m.drops}];
  for(const s of sides)for(const id of s.drops){
@@ -70,6 +81,7 @@ assert.equal(current.teams.length,10);
 assert.equal(new Set(current.teams.map(t=>t.rosterId)).size,10);
 for(const t of current.teams){
  assert.equal(t.manager,rosterNames.get(t.rosterId));
+ assert.equal(t.startersWeek,proof.counts.length);
  assert.equal(t.starters.length,9);
  for(const p of [...t.starters,...t.bench,...t.reserve,...t.taxi]){
   assert(!seen.has(p.id));seen.add(p.id);
@@ -78,6 +90,7 @@ for(const t of current.teams){
 }
 assert.equal(owners.size,seen.size);
 assert.equal(original.rows.length,20);
+assert.equal(new Set(original.rows.map(k=>k.playerId)).size,20);
 for(const k of original.rows){
  assert.equal(owners.get(k.playerId),k.rosterId,'Recheck keeper '+k.player);
  assert.equal(rosterNames.get(k.rosterId),k.rosterManagerAtSnapshot);
