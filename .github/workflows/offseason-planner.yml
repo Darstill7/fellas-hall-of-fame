@@ -1,0 +1,78 @@
+name: Offseason planner verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/offseason-planner.yml'
+      - 'scripts/test-offseason-planner.mjs'
+      - 'scripts/audit-2024-keeper-coverage.mjs'
+      - 'assets/offseason*'
+      - 'analytics/offseason.html'
+      - 'analytics/keeper-tracker.html'
+      - 'assets/home-app-v3.mjs'
+      - 'assets/keeper-candidate-evidence.mjs'
+      - 'assets/league-data.mjs'
+      - 'data/current-rosters-v1.json'
+      - 'data/fellas-central-roster-budget-2026.json'
+      - 'data/fellas-central-keeper-selections-v1.json'
+      - 'data/keeper_rules_commissioner_confirmed_2026_v1.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit every manager and keeper combination
+        run: node scripts/test-offseason-planner.mjs
+      - name: Audit original 2024 keeper flags against verified 2025 control
+        run: node scripts/audit-2024-keeper-coverage.mjs
+      - name: Verify planner at phone and desktop widths
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8088 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $!' EXIT
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.52.0
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          roster=json.load(open('data/current-rosters-v1.json'))
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(channel='chrome')
+              for width in [320,390,768,1280]:
+                  page=browser.new_page(viewport={'width':width,'height':844})
+                  page.set_default_timeout(10000)
+                  page.goto('http://127.0.0.1:8088/analytics/offseason.html?manager=Stilly')
+                  page.locator('#players .player').first.wait_for()
+                  assert page.locator('#franchise').input_value()=='Stilly'
+                  assert page.locator('#league-rows tr').count()==10
+                  for team in roster['teams']:
+                      page.select_option('#franchise',team['manager'])
+                      expected=sum(len(team[k]) for k in ['starters','bench','reserve','taxi'])
+                      assert page.locator('#players .player').count()==expected
+                      assert page.locator('#assessment').get_attribute('data-status')=='empty'
+                      first=page.locator('#players button').first
+                      first.click()
+                      assert page.locator('#shortlist .selection').count()==1
+                      page.locator('#players button').nth(1).click()
+                      assert page.locator('#shortlist .selection').count()==2
+                      assert page.locator('#players button:enabled').count()==2
+                      assert page.locator('#assessment').get_attribute('data-status') in ['conditional','unresolved','conflict']
+                      page.locator('#clear').click()
+                      assert page.locator('#shortlist .selection').count()==0
+                      page.select_option('#position',team['starters'][0]['position'])
+                      assert page.locator('#players .player').count()==sum(p['position']==team['starters'][0]['position'] for k in ['starters','bench','reserve','taxi'] for p in team[k])
+                      page.select_option('#position','')
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                  page.route('**/fellas-central-roster-budget-2026.json',lambda r:r.fulfill(json={}))
+                  page.reload()
+                  page.get_by_text('Verified offseason evidence is unavailable.',exact=False).wait_for()
+                  assert not page.locator('#planner').is_visible()
+                  print('Verified all ten franchise plans at',width)
+                  page.close()
+              browser.close()
+          PY

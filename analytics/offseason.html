@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1821"><title>2027 Offseason | The Fellas</title>
+<meta name="description" content="Plan conditional keeper combinations and review the verified roster evidence for the next Fellas season.">
+<link rel="stylesheet" href="../assets/fellas-ui-system.css"><link rel="stylesheet" href="../assets/offseason.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main navigation"><a class="brand" href="../index.html">THE FELLAS</a><div><a href="../index.html#my-team-section">My Team</a><a href="keeper-tracker.html">Keeper Tracker</a></div></nav></header>
+<main id="main">
+ <div class="intro"><p class="eyebrow">FRANCHISE PLANNING · 2027</p><h1>Offseason HQ</h1><p class="lede">Build your keeper shortlist and see how it affects your draft before the next season.</p></div>
+ <p id="status" role="status">Loading verified roster evidence…</p>
+ <div id="planner" hidden>
+ <div class="controls"><label for="franchise">Franchise</label><select id="franchise"></select></div>
+ <div id="metrics" class="metrics" aria-label="Roster summary"></div>
+ <div class="layout">
+ <section class="surface shortlist" aria-labelledby="shortlist-title">
+ <h2 id="shortlist-title">Keeper shortlist</h2><p class="muted">Choose up to two players.</p>
+ <div id="shortlist"></div><div id="assessment" role="status" class="assessment"></div><button class="secondary" id="clear" type="button">Clear choices</button>
+ <details class="details"><summary>How eligibility is checked</summary><p>Two keepers maximum. Draft cost moves one round earlier each year, with a Round 1 minimum. A verified waiver or free-agent acquisition resets cost to Round 9. A trade to a new manager resets tenure, while cost follows the player.</p><p>Three consecutive keeper years maximum. Same-round conflicts and any missing tenure history require review. All eligibility remains conditional until the final roster lock.</p><p id="history-coverage" class="muted"></p></details>
+ </section>
+ <section class="surface roster-list" aria-labelledby="pool-title"><div class="pool-head"><div><h2 id="pool-title">Current roster</h2><p id="count" class="muted"></p></div><label for="position">Position<select id="position"><option value="">All positions</option></select></label></div><div id="players"></div></section>
+ </div>
+ <section class="surface overview" aria-labelledby="league-title"><div class="pool-head"><h2 id="league-title">League overview</h2><p class="muted">Two-player combinations by evidence status</p></div><div class="overview-table"><table><thead><tr><th scope="col">Manager</th><th scope="col">Cost-ready</th><th scope="col">Review</th><th scope="col">Conflict</th></tr></thead><tbody id="league-rows"></tbody></table></div></section>
+ </div>
+ <footer><a href="keeper-tracker.html">View the historical keeper ledger</a><p>Planning only. No selections are submitted to Sleeper.</p></footer>
+</main><script type="module" src="../assets/offseason-page.mjs"></script>
+</body></html>
