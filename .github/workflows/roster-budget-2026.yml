@@ -1,0 +1,87 @@
+name: Roster and FAAB reconciliation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/roster-budget-2026.yml'
+      - 'scripts/build-roster-budget-2026.mjs'
+      - 'data-integrity/roster-faab-observation-2026.json'
+      - 'data-integrity/reviewed-live-transaction-evidence/**'
+      - 'data-integrity/faab-provider-receipts-2026.json'
+      - 'data-integrity/keeper-2026-transaction-source-v1.json'
+      - 'data/acquisitions_2026.json'
+      - 'data/fellas-central-draft-receipts-v1.json'
+      - 'data/keeper-live-acquisition-evidence-v1.json'
+      - 'scripts/reconcile-live-transactions.mjs'
+      - 'assets/league-config.mjs'
+      - 'assets/keeper-candidate-evidence.mjs'
+      - 'data/current-rosters-v1.json'
+      - 'data/keeper_ownership_snapshot_2026_v1.json'
+      - 'data/fellas-central-roster-budget-2026.json'
+      - 'analytics/keeper-tracker.html'
+      - 'assets/current-roster-v51.mjs'
+      - 'assets/league-data.mjs'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay transactions and audit published roster and budget data
+        run: |
+          set -euo pipefail
+          node scripts/build-roster-budget-2026.mjs --check
+          python3 -m http.server 8088 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.52.0
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          roster=json.load(open('data/current-rosters-v1.json'))
+          budget=json.load(open('data/fellas-central-roster-budget-2026.json'))
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(channel='chrome')
+              for width in [390,1280]:
+                  page=browser.new_page(viewport={'width':width,'height':844})
+                  page.set_default_timeout(8000)
+                  page.goto('http://127.0.0.1:8088/analytics/keeper-tracker.html')
+                  page.locator('#faab summary').click()
+                  page.locator('#budget-rows tr').first.wait_for()
+                  assert page.locator('#budget-rows tr').count()==10
+                  page.locator('#candidate-list .candidate-row').first.wait_for()
+                  assert budget['observedAt'][:10] in page.inner_text('#ownershipNotice')
+                  for team in roster['teams']:
+                      name=team['manager']
+                      page.select_option('#candidate-manager',name)
+                      count=sum(len(team[k]) for k in ['starters','bench','reserve','taxi'])
+                      assert page.locator('#candidate-list .candidate-row').count()==count,name
+                      balance=next(t['remaining'] for t in budget['rows'] if t['manager']==name)
+                      row=page.locator('#budget-rows tr').filter(has_text=name)
+                      assert row.locator('td').last.inner_text()=='$'+str(balance)
+                  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                  page.goto('http://127.0.0.1:8088/#my-team-section')
+                  page.locator('#my-team .source-note').first.wait_for(state='attached')
+                  page.select_option('#my-manager','Stilly')
+                  page.locator('.personal-roster summary').first.click()
+                  page.get_by_text('$0 FAAB left',exact=False).first.wait_for()
+                  stale={**budget,'observedAt':'2026-09-01T00:00:00Z'}
+                  page.route('**/fellas-central-roster-budget-2026.json',lambda route:route.fulfill(json=stale))
+                  page.goto('http://127.0.0.1:8088/analytics/keeper-tracker.html')
+                  page.locator('#faab summary').click()
+                  page.get_by_text('Verified FAAB balances unavailable.',exact=True).wait_for()
+                  assert page.locator('#budget-rows tr').count()==0
+                  page.locator('#candidate-status').filter(has_text='Current keeper evidence unavailable').wait_for(state='attached')
+                  page.locator('#cards .keeper').first.wait_for(state='attached')
+                  assert page.locator('#cards .keeper').count()==20
+                  print('Verified all manager rosters, FAAB and keeper view at',width)
+                  page.close()
+              browser.close()
+          PY

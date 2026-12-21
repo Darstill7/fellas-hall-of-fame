@@ -861,23 +861,31 @@ try{
    // from the actual homepage-style hash destination (not just an href check).
    if(width===390&&(route==='managers/stover/'||route==='managers/stilly/')){
     const direct=await context.newPage();
+    await direct.bringToFront();
     await direct.setViewportSize({width:390,height:844});
     for(const section of ['seasons','rivalries']){
      await direct.goto(baseUrl+route+'#'+section,{waitUntil:'networkidle'});
-     await direct.waitForFunction(section=>{
+     // Require sustained visibility across layout changes before taking the final measurement.
+     const stable=await direct.waitForFunction(section=>{
        const selected=document.querySelector('[data-profile-tab="'+section+'"]');
        const bounds=document.querySelector('[data-manager-profile-tabs]')?.getBoundingClientRect();
-       return selected?.getAttribute('aria-selected')==='true'&&!!bounds&&bounds.bottom>0&&bounds.top<window.innerHeight;
-      },section,{timeout:5000}).catch(()=>{});
+       const visible=location.hash==='#'+section&&selected?.getAttribute('aria-selected')==='true'&&
+        !!bounds&&bounds.bottom>0&&bounds.top<window.innerHeight;
+       const previous=window.__profileVisibility;
+       const count=visible?(previous?.section===section?previous.count:0)+1:0;
+       window.__profileVisibility={section,count};
+       return count>=4;
+      },section,{timeout:5000,polling:100}).then(()=>true).catch(()=>false);
       const result=await direct.evaluate(section=>{
       const selected=document.querySelector('[data-profile-tab="'+section+'"]');
       const nav=document.querySelector('[data-manager-profile-tabs]');
       const bounds=nav?.getBoundingClientRect();
       return {selected:selected?.getAttribute('aria-selected'),
        visible:!!bounds&&bounds.bottom>0&&bounds.top<window.innerHeight,
-       hash:location.hash};
+       hash:location.hash,top:bounds?.top,height:bounds?.height,y:scrollY,
+       open:nav?.querySelector('details')?.open,classes:document.body.className};
      },section);
-     if(result.selected!=='true'||!result.visible||result.hash!=='#'+section)
+     if(!stable||result.selected!=='true'||!result.visible||result.hash!=='#'+section)
       errors.push(width+' '+route+' homepage deep link did not reveal '+section+' tab: '+JSON.stringify(result));
     }
     await direct.close();
@@ -2908,6 +2916,7 @@ try{
     const failure=await context.newPage();
     await failure.route('**/data/waiver_award_candidates.json',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"injected"}'}));
     await failure.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
+    await failure.locator('#franchise-encyclopedia[data-encyclopedia-updated="unavailable"]').waitFor({state:'attached',timeout:8000});
     const status=await failure.locator('#franchise-encyclopedia').getAttribute('data-encyclopedia-updated');
     const waiver=await failure.locator('[data-encyclopedia-waiver]').innerText();
     const trade=await failure.locator('[data-encyclopedia-trade]').innerText();
@@ -2925,6 +2934,7 @@ try{
      await intercepted.fulfill({response:original,json});
     });
     await corrupt.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
+    await corrupt.locator('#franchise-encyclopedia[data-encyclopedia-updated="unavailable"]').waitFor({state:'attached',timeout:8000});
     const corruptStatus=await corrupt.locator('#franchise-encyclopedia').getAttribute('data-encyclopedia-updated');
     const corruptText=await corrupt.locator('#franchise-encyclopedia').innerText();
     if(corruptStatus!=='unavailable'||!corruptText.includes('Pickup history unavailable')||!corruptText.includes('Trade history unavailable'))
@@ -2941,6 +2951,7 @@ try{
      await intercepted.fulfill({response:original,json});
     });
     await missingType.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
+    await missingType.locator('#franchise-encyclopedia[data-encyclopedia-updated="unavailable"]').waitFor({state:'attached',timeout:8000});
     const missingTypeStatus=await missingType.locator('#franchise-encyclopedia').getAttribute('data-encyclopedia-updated');
     const missingTypeText=await missingType.locator('#franchise-encyclopedia').innerText();
     if(missingTypeStatus!=='unavailable'||!missingTypeText.includes('Pickup history unavailable'))
@@ -2958,6 +2969,7 @@ try{
      await intercepted.fulfill({response:original,json});
     });
     await corruptTrade.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
+    await corruptTrade.locator('#franchise-encyclopedia[data-encyclopedia-updated="unavailable"]').waitFor({state:'attached',timeout:8000});
     const badTradeStatus=await corruptTrade.locator('#franchise-encyclopedia').getAttribute('data-encyclopedia-updated');
     const badTradeText=await corruptTrade.locator('#franchise-encyclopedia').innerText();
     if(badTradeStatus!=='unavailable'||!badTradeText.includes('Trade history unavailable')||!badTradeText.includes('Pickup history unavailable'))

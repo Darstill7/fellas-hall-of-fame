@@ -1,0 +1,51 @@
+name: Review Sleeper roster refresh
+on:
+  pull_request:
+    branches: [main, development/roster-budget-2026]
+    paths:
+      - '.github/workflows/roster-refresh-2026.yml'
+      - 'scripts/*roster-refresh.mjs'
+      - 'scripts/build-roster-budget-2026.mjs'
+      - 'scripts/transaction-window-evidence.mjs'
+      - 'scripts/reconcile-live-transactions.mjs'
+  workflow_dispatch:
+  schedule:
+    - cron: '35 9,18,23 * 12,1 *'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test baseline and simulate next waiver
+        run: |
+          node scripts/build-roster-budget-2026.mjs --check
+          node scripts/test-roster-refresh.mjs
+      - name: Rehearse against Sleeper in disposable checkout
+        id: stage
+        run: |
+          day=$(date -u +%Y%m%d)
+          if [[ "$day" < 20261215 || "$day" > 20270105 ]]; then
+            echo "Outside 2026 postseason window"
+            exit 0
+          fi
+          node scripts/stage-roster-refresh.mjs
+          git add -- data/current-rosters-v1.json data/keeper_ownership_snapshot_2026_v1.json data-integrity/roster-faab-observation-2026.json data/fellas-central-roster-budget-2026.json data-integrity/reviewed-live-transaction-evidence/
+          git diff --cached --binary > "$RUNNER_TEMP/roster-review.patch"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "Review only. Base commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: steps.stage.outputs.ready == 'true' && github.event_name != 'pull_request'
+        with:
+          name: roster-review-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/roster-review.patch
+          retention-days: 7
+          if-no-files-found: error

@@ -1,0 +1,90 @@
+{
+  "source": "Sleeper via Flaim. Explicit transaction windows 1–15, standings and draft.",
+  "leagueId": "1340027406009761792",
+  "season": 2026,
+  "collectedAt": "2026-12-21T12:21:20Z",
+  "draft": {
+    "id": "1340027406018150400",
+    "type": "snake",
+    "status": "complete",
+    "startTime": 1787664059653,
+    "teams": 10,
+    "rounds": 15
+  },
+  "counts": [
+    23,
+    24,
+    34,
+    40,
+    32,
+    33,
+    17,
+    27,
+    24,
+    47,
+    27,
+    14,
+    37,
+    25,
+    9
+  ],
+  "balances": [
+    {
+      "roster": 1,
+      "remaining": 0
+    },
+    {
+      "roster": 2,
+      "remaining": 24
+    },
+    {
+      "roster": 3,
+      "remaining": 33
+    },
+    {
+      "roster": 4,
+      "remaining": 65
+    },
+    {
+      "roster": 5,
+      "remaining": 32
+    },
+    {
+      "roster": 6,
+      "remaining": 20
+    },
+    {
+      "roster": 7,
+      "remaining": 81
+    },
+    {
+      "roster": 8,
+      "remaining": 54
+    },
+    {
+      "roster": 9,
+      "remaining": 68
+    },
+    {
+      "roster": 10,
+      "remaining": 50
+    }
+  ],
+  "trades": [
+    {
+      "id": "1424524291990450196",
+      "sides": [
+        {
+          "roster": 4,
+          "received": 2,
+          "sent": 0
+        },
+        {
+          "roster": 6,
+          "received": 0,
+          "sent": 2
+        }
+      ]
+    }
+  ]
+}

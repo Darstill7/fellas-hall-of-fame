@@ -27,11 +27,16 @@ h1{font:700 clamp(40px,7vw,67px)/1.06 Georgia,serif;letter-spacing:-.035em;margi
 <main id="main"><div class="eyebrow">The Fellas · Keeper reference</div><h1>Keeper Tracker.</h1><p id="ownershipNotice" class="rules">Historical 2026 selections, not current rosters. Loading dated ownership evidence…</p>
 <p class="lede">Who was kept, what round it cost, and the round it would cost to keep that player again. Explore each player’s documented trade appearances without assuming current ownership.</p>
 <p class="rules"><strong>League rules:</strong> Two keepers per team. Each additional keeper year costs one round earlier, stopping at Round 1. Up to three consecutive years per manager. Waiver/free-agent pickups and reacquisitions reset to Round 9; later trades preserve that cost. A trade resets the new manager's three-year allowance, <strong>not</strong> the player's draft-round cost.</p>
+<details id="faab" class="rules"><summary style="cursor:pointer"><strong>FAAB balances &amp; waiver spending</strong></summary>
+<p id="budget-note" role="status">Checking verified balances…</p>
+<div style="overflow:auto"><table style="width:100%;text-align:right;font-variant-numeric:tabular-nums;font-size:.88rem">
+<thead><tr><th style="text-align:left">Manager</th><th>Won</th><th>Spent</th><th>Trade ±</th><th>Left</th></tr></thead>
+<tbody id="budget-rows"></tbody></table></div></details>
 <section aria-labelledby="current-keeper-title"><h2 id="current-keeper-title">2027 keeper round reference</h2><p class="summary" id="candidate-status" role="status">Loading current roster evidence…</p><div class="filters"><label for="candidate-manager">Current manager</label><select id="candidate-manager"></select></div><div class="card" id="candidate-list"></div><p class="note">Round costs are conditional on the archived movement history. Current roster membership is not final eligibility. No recommendations or value rankings are provided.</p></section><h2>Original 2026 selections</h2><div class="filters"><label for="manager">Manager</label><select id="manager"><option value="all">All managers</option></select></div>
 <p class="summary" id="summary"></p><div class="status" id="status" role="status" aria-live="polite">Loading keeper rounds…</div>
 <div class="cards" id="cards"></div>
 <p class="note"><strong>Historical 2026 keeper selections.</strong> The manager headings show original draft selections, not current owners. The next-round column is a conditional player cost reference, not a right held by the original manager. It does not mean the player has been selected for 2027. A Round 1 keeper remains a Round 1 keeper if eligible to be kept again. This page does not recommend who anyone should keep. Trade links show documented receiving-side appearances, not complete ownership or eligibility histories.</p>
-</main><footer>The Fellas · Keeper rounds only</footer>
+</main><footer>The Fellas · Keeper and waiver reference</footer>
 <script>
 const loadLeagueData=key=>import('../assets/league-data.mjs').then(m=>m.loadLeagueData(key));
 const $=id=>document.getElementById(id);
@@ -39,6 +44,21 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const managers=['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'];
 $('manager').insertAdjacentHTML('beforeend',managers.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join(''));
 let records=[],ownership=null;
+Promise.all([loadLeagueData('rosterBudget'),loadLeagueData('currentRosters')]).then(([b,r])=>{
+ if(b.observedAt!==r.collectedAt||!b.rows.every(t=>r.teams.some(x=>x.rosterId===t.rosterId&&x.manager===t.manager)))throw Error('Mismatched roster snapshot');
+ const dollars=n=>(n<0?'−':'')+'$'+Math.abs(n);
+ const rows=[...b.rows].sort((a,b)=>b.remaining-a.remaining||a.manager.localeCompare(b.manager));
+ $('budget-rows').replaceChildren(...rows.map(t=>{
+  const tr=document.createElement('tr');
+  for(const value of [t.manager,t.won,dollars(t.spent),t.netTrade?dollars(t.netTrade):'—',dollars(t.remaining)]){
+   const cell=tr.insertCell();cell.textContent=value;cell.style.padding='6px 2px';
+   if(cell.cellIndex===0)cell.style.textAlign='left';
+   if(cell.cellIndex===4)cell.style.color='var(--gold)';
+  }
+  return tr;
+ }));
+ $('budget-note').textContent='As of '+b.observedAt.slice(0,10)+(Date.now()-Date.parse(b.observedAt)>86400000?' · Older snapshot. Check Sleeper for recent moves.':'')+' · $'+b.budget+' starting budget. Only winning bids count. Trade adjustments are included in the balance.';
+}).catch(()=>{$('budget-note').textContent='Verified FAAB balances unavailable.'});
 function ownershipLabel(k,manager){
  const row=ownership?.rows.find(x=>x.player===k.name&&x.originalKeeperManager===manager);
  if(!row)return '<small style="display:block;font-weight:400;color:var(--muted)">Current ownership not verified</small>';
@@ -74,7 +94,7 @@ loadLeagueData('keeperCandidates').then(d=>{
  const choice=new URLSearchParams(location.search).get('manager');if(names.includes(choice))select.value=choice;
  const draw=()=>{
   const rows=d.rows.filter(r=>r.manager===select.value).sort((a,b)=>a.player.localeCompare(b.player));
-  status.textContent=d.season+' reference · Roster observed '+d.rosterObservedAt.slice(0,10)+' · '+rows.length+' assets · acquisition archive through Week '+d.acquisitionThroughWeek+' (may be partial).';
+  status.textContent=d.season+' reference · Roster observed '+d.rosterObservedAt.slice(0,10)+' · '+rows.length+' players · Transactions checked through '+d.supplementObservedOn+'.';
   host.replaceChildren(...rows.map(r=>{const row=document.createElement('div');row.className='candidate-row';const name=document.createElement('div'),cost=document.createElement('div'),tenure=document.createElement('div');name.append(el('strong',r.player),el('small',r.position+' · '+(basis[r.costBasis]??'Unverified')));cost.className='round';cost.append(el('strong',r.conditionalRound===null?'—':'R'+r.conditionalRound),el('small','Conditional cost'));tenure.append(el('strong',r.recordedConsecutiveSelections===null?'—':String(r.recordedConsecutiveSelections)),el('small','Recorded tenure'));row.append(name,cost,tenure);return row}));
  };
  select.addEventListener('change',draw);draw();

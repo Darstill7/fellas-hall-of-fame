@@ -1401,17 +1401,30 @@ if(main&&tabs){
     aligned=true;
    }
   };
+  // A restored viewport can scroll past the nav without resizing either element.
+  // Observe visibility during initial layout only, yielding immediately to user input.
+  const visibility=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>!entry.isIntersecting))requestAnimationFrame(revealDirectTab);
+  });
+  visibility.observe(tabs);
+  signal.addEventListener('abort',()=>visibility.disconnect(),{once:true});
   const watch=new ResizeObserver(()=>requestAnimationFrame(revealDirectTab));
   watch.observe(main);
   watch.observe(tabs);
+  // WebKit can defer animation frames until a newly opened tab is foregrounded.
+  revealDirectTab();
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden)revealDirectTab();
+  },{signal});
   const finish=()=>{
+   revealDirectTab();
    requestAnimationFrame(()=>requestAnimationFrame(revealDirectTab));
-   const timer=setTimeout(()=>{revealDirectTab();stop()},1500);
+   const timer=setTimeout(()=>{revealDirectTab();stop()},3500);
    signal.addEventListener('abort',()=>clearTimeout(timer),{once:true});
   };
   signal.addEventListener('abort',()=>watch.disconnect(),{once:true});
   if(document.readyState==='complete')finish();
   else window.addEventListener('load',finish,{once:true,signal});
-  window.addEventListener('pageshow',()=>requestAnimationFrame(revealDirectTab),{once:true,signal});
+  window.addEventListener('pageshow',revealDirectTab,{once:true,signal});
  }
 }

@@ -2,11 +2,10 @@
   "schema": "fellas-keeper-ownership-snapshot-v1",
   "status": "dated_roster_snapshot_not_future_eligibility",
   "season": 2026,
-  "observedOn": "2026-11-29",
+  "observedOn": "2026-12-21",
   "providerSnapshot": {
     "type": "current",
-    "pointsWeek": 12,
-    "startersWeek": 12,
+    "startersWeek": 15,
     "rostersChecked": 10
   },
   "source": "Sleeper current roster reads via Flaim, all ten teams; confirmed 2026 keeper tracker",

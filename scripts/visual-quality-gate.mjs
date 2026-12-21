@@ -1022,8 +1022,13 @@ try{
          throw Error('Keeper Tracker must distinguish historical cost and conditional future cost');
         await page.waitForFunction(()=>document.querySelector('#ownershipNotice')?.textContent.includes('roster ownership observed'),null,{timeout:12000});
         const keeperSnapshot=await page.locator('#cards .keeper').filter({hasText:'Amon-Ra St. Brown'}).innerText();
-        if(!keeperSnapshot.includes('now with Birch')||!keeperSnapshot.includes('2026-11-29'))
-         throw Error('Historical Stilly keeper must show verified Birch ownership at dated snapshot');
+        const rosters=JSON.parse(await fs.readFile(path.join(root,'data/current-rosters-v1.json'),'utf8'));
+        const owners=rosters.teams.filter(t=>[...t.starters,...t.bench,...t.reserve,...t.taxi].some(p=>p.id==='7547'));
+        if(owners.length!==1)throw Error('Expected one verified owner for Amon-Ra St. Brown');
+        const manager=owners[0].manager;
+        const label=manager==='Stilly'?'still with Stilly':'now with '+manager;
+        if(!keeperSnapshot.includes(label+' · '+rosters.collectedAt.slice(0,10)))
+         throw Error('Historical Stilly keeper must show verified ownership and the roster collection date');
         if(/starter points|observed value|peer surplus|decision grade/i.test(text))
          throw Error('Keeper Tracker must not expose keeper performance analysis');
         if(!text.includes('Amon-Ra St. Brown')||!text.includes('R1'))
