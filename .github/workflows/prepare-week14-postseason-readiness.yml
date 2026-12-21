@@ -1,0 +1,76 @@
+name: Prepare reviewed Week 14 central production cutover
+on:
+  push:
+    branches: [development/2026-postseason-readiness]
+    paths: ['.github/workflows/prepare-week14-central-cutover.yml']
+permissions:
+  contents: write
+concurrency:
+  group: week14-central-production
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: development/2026-postseason-readiness
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          ref: 38a8dc7d842ad2b4b824bb4e15d474f972f13bda
+          path: reviewed-evidence
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare commissioner-approved real Week 14 evidence
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/main)" = cf2d8d64ac54a8ac49b1dc41faf3542e87a3db5b
+          test "$(git -C reviewed-evidence rev-parse HEAD)" = 38a8dc7d842ad2b4b824bb4e15d474f972f13bda
+          dir=data-integrity/sleeper-sync-candidates
+          mkdir -p "$dir"
+          cp "reviewed-evidence/$dir/2026-week14.json" "reviewed-evidence/$dir/2026-domain-evidence-week14.json" "$dir/"
+          rm -rf reviewed-evidence
+      - name: Regenerate all approved central projections and central-backed website fallbacks
+        env:
+          FELLAS_APPROVE_WEEKLY_IMPORT: 'YES'
+          FELLAS_APPROVE_NFL_WEEKLY_REFRESH: 'YES'
+        run: |
+          set -euo pipefail
+          node scripts/apply-reviewed-sleeper-week.mjs data-integrity/sleeper-sync-candidates/2026-week14.json
+          node scripts/refresh-certified-record-watch-feed.mjs
+          node scripts/refresh-certified-record-watch-feed.mjs --check
+          node scripts/sync-franchise-timeline-current.mjs
+          node scripts/sync-weekly-manager-portfolios.mjs
+          node scripts/sync-weekly-manager-fallbacks.mjs
+          node scripts/sync-records-career-fallbacks.mjs
+          node scripts/verify-weekly-ledger-parity.mjs
+          node scripts/verify-current-week-website.mjs
+          node scripts/verify-core-consumers.mjs
+          node scripts/verify-franchise-timeline-freshness.mjs
+          node scripts/verify-canonical-history.mjs
+          node scripts/rebuild-central-weekly-projections.mjs --check
+          node scripts/audit-weekly-publication.mjs --expected-week=14
+          node scripts/test-primary-record-book.mjs
+          git diff --stat
+      - name: Commit generated release on review branch only
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = development/2026-postseason-readiness
+          git add -u
+          git add data-integrity/sleeper-sync-candidates/2026-week14.json data-integrity/sleeper-sync-candidates/2026-domain-evidence-week14.json
+          git diff --cached --name-only | while IFS= read -r p; do
+            case "$p" in
+              data/*.json|data-integrity/*.json|assets/fellas-trade-museum-data.js|index.html|analytics/*.html|seasons/*.html|managers/*.html) ;;
+              *) echo "Unexpected generated path: $p"; exit 1;;
+            esac
+          done
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Regenerate approved Week 14 central data and website projections'
+          git push origin HEAD:development/2026-postseason-readiness
+          echo 'Generated review branch only; no merge or deployment.' >> "$GITHUB_STEP_SUMMARY"
