@@ -1,0 +1,25 @@
+name: Manager Profile 3.0
+on:
+  pull_request:
+    paths: ['assets/manager-three.*','managers/profile.html','scripts/test-manager-three.mjs','.github/workflows/manager-three.yml']
+permissions:
+  contents: read
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.55.1
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          python3 -m http.server 8123 --bind 127.0.0.1 >/tmp/profile-server.log 2>&1 &
+          sleep 1
+          node scripts/test-manager-three.mjs ${{ matrix.engine }}
