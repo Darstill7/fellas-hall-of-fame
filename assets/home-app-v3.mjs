@@ -89,7 +89,14 @@ function renderPersonal(d,race,name){
  const g=d.latest.find(g=>[norm(g.home),norm(g.away)].includes(name));
  if(g){const home=norm(g.home)===name,o=norm(home?g.away:g.home),pf=home?g.homeScore:g.awayScore,pa=home?g.awayScore:g.homeScore;
  const result=el('div',null,'personal-latest-result');result.append(el('span','Week '+d.week+' · '+(pf>pa?'Win over ':pf<pa?'Loss to ':'Tie with ')+o,pf>pa?'win':pf<pa?'loss':''),el('strong',fmt(pf)+'–'+fmt(pa)));card.append(result)}
- if(clean&&p.opponent){const next=el('a',null,'hq60-next');next.href='analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent.name);next.append(el('small','NEXT · WEEK '+p.week),el('strong',name+' vs '+p.opponent.name),el('span','›'));card.append(next)}
+ if(clean && d.week===fellasLeague.regularSeasonWeeks && p.odds){
+  const next=el('a',null,'hq60-next');
+  next.href='analytics/playoff-race.html?manager='+encodeURIComponent(name);
+  const title=p.rank<=fellasLeague.playoffByes?'First-round bye':
+   p.rank<=fellasLeague.playoffTeams?'Championship bracket':'Shitter Bowl';
+  next.append(el('small','POSTSEASON · #'+p.rank),el('strong',title),el('span','›'));
+  card.append(next);
+ }else if(clean&&p.opponent){const next=el('a',null,'hq60-next');next.href='analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent.name);next.append(el('small','NEXT · WEEK '+p.week),el('strong',name+' vs '+p.opponent.name),el('span','›'));card.append(next)}
  const more=el('a','My Team dashboard ›','personal-home-cta');more.href='#my-team-section';card.append(more);
  if(hq)enhanceHQFranchise(card,p,d);
  if(document.body.classList.contains('hq-v70')){const profile=el('a','Franchise profile ›','hq70-franchise-link');profile.href='managers/'+slug(name)+'/?app=1';profile.setAttribute('aria-label','Open '+name+' franchise profile');identity.append(profile);}
