@@ -88,6 +88,46 @@ function render(data){
    : 'Six teams qualified for the championship bracket.';
   host.textContent='Loading verified matchups…';
   host.nextElementSibling.hidden=true;
+  // Keep franchise deep links and preferences when the regular-season lab closes.
+  const selector=$('path-manager'), summary=$('personal-summary');
+  const personal=selector.closest('.personal-path');
+  personal.replaceChildren(personal.querySelector('label'),selector,summary);
+  host.after(personal);
+  const names=managers.map(clean);
+  selector.replaceChildren(...names.map(n=>new Option(n,n)));
+  let saved;
+  try{saved=localStorage.getItem('fellas.franchise.v1')||localStorage.getItem('fellas-playoff-manager')}catch{}
+  const requested=new URL(location.href).searchParams.get('manager');
+  selector.value=[requested,saved,names[0]].map(clean).find(n=>names.includes(n));
+  let verified;
+  function showFranchise(){
+   const name=selector.value,index=names.indexOf(name),team=teams[index];
+   const cards=[];
+   function stat(value,caption){
+    const card=document.createElement('article');
+    const number=document.createElement('strong'),label=document.createElement('small');
+    number.textContent=value;label.textContent=caption;card.append(number,label);cards.push(card);
+   }
+   stat('#'+(index+1)+' · '+team.w+'–'+team.l,'Regular season');
+   stat(fmt(team.pf),'Points for');
+   const latest=verified?.rounds?.at(-1);
+   const game=latest?.games.find(g=>[g.home,g.away].includes(name));
+   if(index>=6){
+    const total=verified?.rows.find(r=>r.manager===name)?.total;
+    stat('Shitter Bowl',total==null?'Scores pending':fmt(total)+' cumulative points');
+   }else if(game){
+    const other=game.home===name?game.away:game.home;
+    stat(game.winner?(game.winner===name?'Won':'Lost')+' vs '+other:'vs '+other,'Week '+latest.week);
+   }else if(index<2&&latest?.week===15)stat('First-round bye','Seeded into semifinals');
+   else stat(latest?'Eliminated':'Championship bracket','Postseason');
+   summary.replaceChildren(...cards);
+  }
+  selector.onchange=()=>{
+   try{localStorage.setItem('fellas.franchise.v1',selector.value);localStorage.setItem('fellas-playoff-manager',selector.value)}catch{}
+   const url=new URL(location.href);url.searchParams.set('manager',selector.value);
+   history.replaceState(history.state,'',url);showFranchise();
+  };
+  showFranchise();
   const bowl=document.createElement('section');
   bowl.className='command';
   bowl.id='shitter-bowl';
@@ -97,6 +137,7 @@ function render(data){
    .then(([board,m])=>{
     m.renderRounds(board,managers.map(clean));
     m.renderBowl(bowl,board,managers.slice(6).map(clean));
+    verified=board;showFranchise();
    })
    .catch(()=>{if(!host.children.length)host.textContent='Matchups unavailable.';bowl.textContent='Shitter Bowl standings unavailable. Please check back later.'});
   for(const id of ['command-title','race-week','sos-title'])$(id).closest('section').style.display='none';
