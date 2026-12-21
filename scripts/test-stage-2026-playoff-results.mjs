@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,mkdirSync,copyFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import {stage,collect} from './stage-2026-playoff-results.mjs';
 import {rosterNames} from './prepare-weekly-domain-evidence.mjs';
 const preview=JSON.parse(readFileSync('data-integrity/postseason-editorial/2026-week15-preview.json','utf8'));
@@ -7,12 +9,20 @@ const league={league_id:preview.league,season:'2026',sport:'nfl',settings:{playo
 const roster=name=>[...rosterNames].find(([,n])=>n===name)[0];
 const clock={season:'2026',season_type:'regular',week:15};
 let calls=0;
-const live=await collect(15,async endpoint=>{
+// Keep the live-week test independent of previously published finals.
+const cwd=process.cwd(),temp=mkdtempSync(join(tmpdir(),'week15-replay-'));
+try{
+ const dir='data-integrity/postseason-editorial';
+ mkdirSync(join(temp,dir),{recursive:true});
+ copyFileSync(dir+'/2026-week15-preview.json',join(temp,dir,'2026-week15-preview.json'));
+ process.chdir(temp);
+ const live=await collect(15,async endpoint=>{
  assert(endpoint.endsWith('/state/nfl'));
  calls++;return {ok:true,json:async()=>clock};
 });
 assert.equal(live.status,'NOT_FINAL');
 assert.equal(calls,1);
+}finally{process.chdir(cwd);rmSync(temp,{recursive:true,force:true})}
 const reject=(base,change,pattern)=>{
  const copy=structuredClone(base);
  change(copy);

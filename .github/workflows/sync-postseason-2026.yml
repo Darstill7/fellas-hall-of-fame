@@ -1,0 +1,91 @@
+name: Fellas postseason sync 2026
+on:
+  schedule:
+    - cron: '12 8,9,14 * 12,1 *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/sync-postseason-2026.yml'
+      - 'scripts/*postseason*.mjs'
+      - 'scripts/*playoff-results.mjs'
+      - 'scripts/build-2026-shitter-bowl.mjs'
+      - 'data-integrity/postseason-editorial/**'
+      - 'data/fellas-central-shitter-bowl-2026.json'
+permissions:
+  contents: read
+concurrency:
+  group: postseason-2026-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify season boundary and all postseason transitions
+        run: |
+          set -euo pipefail
+          node scripts/verify-2026-season-close.mjs
+          node scripts/test-weekly-import-rehearsal.mjs
+          node scripts/test-stage-2026-playoff-results.mjs
+          node scripts/test-postseason-rounds-2026.mjs
+          node scripts/test-sync-postseason-2026.mjs
+          node scripts/build-2026-shitter-bowl.mjs --check
+      - name: Compare candidate to fresh Sleeper results
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'automation/postseason-2026-')
+        run: node scripts/sync-postseason-2026.mjs --check
+      - name: Rehearse the installed collector without writes
+        if: github.event_name == 'pull_request' && github.head_ref == 'development/weekly-postseason-sync'
+        run: node scripts/sync-postseason-2026.mjs --probe
+  stage:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check season and prepare verified data
+        id: collect
+        run: |
+          set -euo pipefail
+          if [[ $(date -u +%Y%m%d) > 20270115 ]]; then
+            echo "2026 postseason automation retired"
+            exit 0
+          fi
+          node scripts/sync-postseason-2026.mjs --stage
+      - name: Stage only verified receipts and their projection
+        if: steps.collect.outputs.status == 'VERIFIED_CANDIDATE'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git add data-integrity/postseason-editorial/ data/fellas-central-shitter-bowl-2026.json
+          git diff --cached --name-only | while IFS= read -r path; do
+            case "$path" in
+              data-integrity/postseason-editorial/2026-week1[567]-final.json|data-integrity/postseason-editorial/2026-week1[67]-preview.json)
+                if git cat-file -e "HEAD:$path" 2>/dev/null; then exit 1; fi ;;
+              data/fellas-central-shitter-bowl-2026.json) ;;
+              *) exit 1 ;;
+            esac
+          done
+          git diff --exit-code
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch="automation/postseason-2026-$GITHUB_SHA"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            echo "Existing candidate $branch. No overwrite."
+          else
+            git commit -m "Stage verified 2026 postseason results for $GITHUB_SHA"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "Candidate $branch" >> "$GITHUB_STEP_SUMMARY"
