@@ -1,8 +1,8 @@
-name: Prepare reviewed Week 14 central production cutover
+name: Prepare reviewed Week 14 development candidate
 on:
   push:
     branches: [development/2026-postseason-readiness]
-    paths: ['.github/workflows/prepare-week14-central-cutover.yml']
+    paths: ['.github/workflows/prepare-week14-postseason-readiness.yml']
 permissions:
   contents: write
 concurrency:
@@ -28,6 +28,7 @@ jobs:
       - name: Prepare commissioner-approved real Week 14 evidence
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse origin/main)" = cf2d8d64ac54a8ac49b1dc41faf3542e87a3db5b
           test "$(git -C reviewed-evidence rev-parse HEAD)" = 38a8dc7d842ad2b4b824bb4e15d474f972f13bda
           dir=data-integrity/sleeper-sync-candidates
