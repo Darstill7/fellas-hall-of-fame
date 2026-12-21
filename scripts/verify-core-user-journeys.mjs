@@ -75,7 +75,16 @@ try{
  await page.locator('#explore-the-league a.discovery-card[href="managers/"]').click();
  await page.waitForURL(url=>url.pathname.endsWith('/managers/'),{timeout:12000});
  visited.push('managers/');
- await page.locator('#manager-directory-cards a.manager[href="stew/"]').click();
+ await page.locator('#manager-directory-cards a.manager[href="profile.html?manager=Stew"]').click();
+ await page.waitForURL(url=>url.pathname.endsWith('/managers/profile.html')&&url.searchParams.get('manager')==='Stew');
+ await page.locator('.form').waitFor();
+ assert.equal(await page.locator('h1').textContent(),'Stew');
+ visited.push('managers/profile.html?manager=Stew');
+ await page.locator('nav a[href="#records"]').click();
+ await page.locator('#owned > *').first().waitFor();
+ const recordLink=page.locator('article a[href*="record-books.html"]');
+ assert.equal(new URL(await recordLink.getAttribute('href'),page.url()).searchParams.get('manager'),'Stew');
+ await page.locator('#archive').click();
  await page.waitForURL(url=>url.pathname.endsWith('/managers/stew/'),{timeout:12000});
  visited.push('managers/stew/');
  // Prefer the interactive hub; the accessible static chapter link is an
