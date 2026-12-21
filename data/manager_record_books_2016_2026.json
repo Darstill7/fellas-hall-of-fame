@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-21",
   "source": "data/unified_record_book_2016_2026.json",
-  "scope": "Verified 2016–2026 regular-season source ledger through 2026 Week 13; postseason records remain separately sourced and historical recovery is not necessarily exhaustive.",
+  "scope": "Verified 2016–2026 regular-season source ledger through 2026 Week 14; postseason records remain separately sourced and historical recovery is not necessarily exhaustive.",
   "caveats": [
     "Regular-season games and postseason separate.",
     "2016-2017 ESPN two-week playoff aggregates must not be used for single-week scoring records.",
     "ESPN and Sleeper raw scores are not normalized across scoring formats.",
     "Schermerhorn is a separate former owner, not Thommy. Thommy equals Thommy.",
-    "2026 is incomplete through final Week 13; no later games are included.",
+    "2026 is incomplete through final Week 14; no later games are included.",
     "The 2019 bottom-four consolation ladder used cumulative Week 14–16 running totals; those multiweek running totals are excluded from best individual postseason matchup records."
   ],
   "managers": [
@@ -17,8 +17,8 @@
       "firstSeason": 2017,
       "lastSeason": 2026,
       "regular": {
-        "games": 133,
-        "w": 74,
+        "games": 134,
+        "w": 75,
         "l": 59,
         "t": 0
       },
@@ -226,10 +226,10 @@
         },
         {
           "opponent": "Scott",
-          "w": 2,
+          "w": 3,
           "l": 1,
           "t": 0,
-          "games": 3
+          "games": 4
         },
         {
           "opponent": "Halderman",
@@ -303,7 +303,7 @@
         },
         {
           "year": 2026,
-          "w": 7,
+          "w": 8,
           "l": 6,
           "t": 0
         }
@@ -806,8 +806,8 @@
       "firstSeason": 2024,
       "lastSeason": 2026,
       "regular": {
-        "games": 41,
-        "w": 20,
+        "games": 42,
+        "w": 21,
         "l": 21,
         "t": 0
       },
@@ -947,16 +947,16 @@
           "games": 6
         },
         {
+          "opponent": "Stover",
+          "w": 2,
+          "l": 4,
+          "t": 0,
+          "games": 6
+        },
+        {
           "opponent": "Scott",
           "w": 3,
           "l": 2,
-          "t": 0,
-          "games": 5
-        },
-        {
-          "opponent": "Stover",
-          "w": 1,
-          "l": 4,
           "t": 0,
           "games": 5
         },
@@ -1018,7 +1018,7 @@
         },
         {
           "year": 2026,
-          "w": 7,
+          "w": 8,
           "l": 6,
           "t": 0
         }
@@ -1029,9 +1029,9 @@
       "firstSeason": 2018,
       "lastSeason": 2026,
       "regular": {
-        "games": 123,
+        "games": 124,
         "w": 52,
-        "l": 71,
+        "l": 72,
         "t": 0
       },
       "bestWeek": {
@@ -1191,14 +1191,14 @@
           "games": 13
         },
         {
-          "opponent": "Koble",
+          "opponent": "Stew",
           "w": 7,
-          "l": 5,
+          "l": 6,
           "t": 0,
-          "games": 12
+          "games": 13
         },
         {
-          "opponent": "Stew",
+          "opponent": "Koble",
           "w": 7,
           "l": 5,
           "t": 0,
@@ -1292,7 +1292,7 @@
         {
           "year": 2026,
           "w": 1,
-          "l": 12,
+          "l": 13,
           "t": 0
         }
       ]
@@ -1302,8 +1302,8 @@
       "firstSeason": 2018,
       "lastSeason": 2026,
       "regular": {
-        "games": 122,
-        "w": 73,
+        "games": 123,
+        "w": 74,
         "l": 49,
         "t": 0
       },
@@ -1343,19 +1343,19 @@
       },
       "biggestWin": {
         "year": 2026,
-        "week": 12,
-        "home": "Mitch",
-        "away": "Kuhl",
-        "homeScore": 120.54,
-        "awayScore": 43.84,
-        "winner": "HOME",
-        "margin": 76.7,
+        "week": 14,
+        "home": "Thommy",
+        "away": "Mitch",
+        "homeScore": 89.04,
+        "awayScore": 172.14,
+        "winner": "AWAY",
+        "margin": 83.1,
         "stage": "regular",
         "era": "Sleeper",
-        "source": "sleeper_api_staged_week_12",
-        "points": 120.54,
-        "opponentPoints": 43.84,
-        "opponent": "Kuhl",
+        "source": "sleeper_api_staged_week_14",
+        "points": 172.14,
+        "opponentPoints": 89.04,
+        "opponent": "Thommy",
         "outcome": "W"
       },
       "closestWin": {
@@ -1461,10 +1461,10 @@
         },
         {
           "opponent": "Thommy",
-          "w": 8,
+          "w": 9,
           "l": 5,
           "t": 0,
-          "games": 13
+          "games": 14
         },
         {
           "opponent": "Tony",
@@ -1567,7 +1567,7 @@
         },
         {
           "year": 2026,
-          "w": 10,
+          "w": 11,
           "l": 3,
           "t": 0
         }
@@ -1799,9 +1799,9 @@
       "firstSeason": 2024,
       "lastSeason": 2026,
       "regular": {
-        "games": 41,
+        "games": 42,
         "w": 17,
-        "l": 24,
+        "l": 25,
         "t": 0
       },
       "bestWeek": {
@@ -1984,9 +1984,9 @@
         {
           "opponent": "Birch",
           "w": 1,
-          "l": 2,
+          "l": 3,
           "t": 0,
-          "games": 3
+          "games": 4
         },
         {
           "opponent": "Stew",
@@ -2012,7 +2012,7 @@
         {
           "year": 2026,
           "w": 4,
-          "l": 9,
+          "l": 10,
           "t": 0
         }
       ]
@@ -2022,8 +2022,8 @@
       "firstSeason": 2016,
       "lastSeason": 2026,
       "regular": {
-        "games": 148,
-        "w": 72,
+        "games": 149,
+        "w": 73,
         "l": 76,
         "t": 0
       },
@@ -2202,16 +2202,16 @@
           "games": 13
         },
         {
+          "opponent": "Kuhl",
+          "w": 6,
+          "l": 7,
+          "t": 0,
+          "games": 13
+        },
+        {
           "opponent": "Evans",
           "w": 7,
           "l": 5,
-          "t": 0,
-          "games": 12
-        },
-        {
-          "opponent": "Kuhl",
-          "w": 5,
-          "l": 7,
           "t": 0,
           "games": 12
         },
@@ -2314,7 +2314,7 @@
         },
         {
           "year": 2026,
-          "w": 10,
+          "w": 11,
           "l": 3,
           "t": 0
         }
@@ -2325,9 +2325,9 @@
       "firstSeason": 2016,
       "lastSeason": 2026,
       "regular": {
-        "games": 148,
+        "games": 149,
         "w": 69,
-        "l": 79,
+        "l": 80,
         "t": 0
       },
       "bestWeek": {
@@ -2484,16 +2484,16 @@
           "games": 16
         },
         {
+          "opponent": "Tony",
+          "w": 5,
+          "l": 11,
+          "t": 0,
+          "games": 16
+        },
+        {
           "opponent": "Mitch",
           "w": 4,
           "l": 11,
-          "t": 0,
-          "games": 15
-        },
-        {
-          "opponent": "Tony",
-          "w": 5,
-          "l": 10,
           "t": 0,
           "games": 15
         },
@@ -2618,7 +2618,7 @@
         {
           "year": 2026,
           "w": 7,
-          "l": 6,
+          "l": 7,
           "t": 0
         }
       ]
@@ -2628,9 +2628,9 @@
       "firstSeason": 2016,
       "lastSeason": 2026,
       "regular": {
-        "games": 148,
+        "games": 149,
         "w": 79,
-        "l": 69,
+        "l": 70,
         "t": 0
       },
       "bestWeek": {
@@ -2838,9 +2838,9 @@
         {
           "opponent": "JMid",
           "w": 4,
-          "l": 1,
+          "l": 2,
           "t": 0,
-          "games": 5
+          "games": 6
         },
         {
           "opponent": "Schermerhorn",
@@ -2921,7 +2921,7 @@
         {
           "year": 2026,
           "w": 7,
-          "l": 6,
+          "l": 7,
           "t": 0
         }
       ]
@@ -2931,9 +2931,9 @@
       "firstSeason": 2016,
       "lastSeason": 2026,
       "regular": {
-        "games": 148,
+        "games": 149,
         "w": 67,
-        "l": 80,
+        "l": 81,
         "t": 1
       },
       "bestWeek": {
@@ -3113,9 +3113,9 @@
         {
           "opponent": "Mitch",
           "w": 5,
-          "l": 8,
+          "l": 9,
           "t": 0,
-          "games": 13
+          "games": 14
         },
         {
           "opponent": "Evans",
@@ -3224,7 +3224,7 @@
         {
           "year": 2026,
           "w": 3,
-          "l": 10,
+          "l": 11,
           "t": 0
         }
       ]
@@ -3234,8 +3234,8 @@
       "firstSeason": 2017,
       "lastSeason": 2026,
       "regular": {
-        "games": 134,
-        "w": 76,
+        "games": 135,
+        "w": 77,
         "l": 58,
         "t": 0
       },
@@ -3387,10 +3387,10 @@
         },
         {
           "opponent": "Stilly",
-          "w": 10,
+          "w": 11,
           "l": 5,
           "t": 0,
-          "games": 15
+          "games": 16
         },
         {
           "opponent": "Kuhl",
@@ -3520,7 +3520,7 @@
         },
         {
           "year": 2026,
-          "w": 9,
+          "w": 10,
           "l": 4,
           "t": 0
         }

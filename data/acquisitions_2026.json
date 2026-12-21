@@ -3521,6 +3521,267 @@
           ]
         }
       ]
+    },
+    {
+      "week": 14,
+      "tx": [
+        {
+          "id": "1437882315693912064",
+          "date": "2026-12-13",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "9"
+          ],
+          "players": [
+            {
+              "id": "4993",
+              "name": "Mike Gesicki",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1437871078780174336",
+          "date": "2026-12-13",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "4"
+          ],
+          "players": [
+            {
+              "id": "9482",
+              "name": "Michael Mayer",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1437834149204365312",
+          "date": "2026-12-13",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "1"
+          ],
+          "players": [
+            {
+              "id": "DET",
+              "name": "Detroit Lions",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1436955631943704576",
+          "date": "2026-12-11",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "1"
+          ],
+          "players": [
+            {
+              "id": "13276",
+              "name": "Omar Cooper Jr.",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "id": "1436955343811780608",
+          "date": "2026-12-11",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "1"
+          ],
+          "players": [
+            {
+              "id": "10219",
+              "name": "Chris Rodriguez Jr.",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1436766686698020864",
+          "date": "2026-12-10",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "8"
+          ],
+          "players": [
+            {
+              "id": "BAL",
+              "name": "Baltimore Ravens",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1436476043140567040",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "2"
+          ],
+          "players": [
+            {
+              "id": "LV",
+              "name": "Las Vegas Raiders",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1436470603048587264",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "10"
+          ],
+          "players": [
+            {
+              "id": "CAR",
+              "name": "Carolina Panthers",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1436465571305656320",
+          "date": "2026-12-11",
+          "week": 14,
+          "type": "waiver",
+          "teamIds": [
+            "4"
+          ],
+          "players": [
+            {
+              "id": "CIN",
+              "name": "Cincinnati Bengals",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1436465389482561536",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "4"
+          ],
+          "players": [
+            {
+              "id": "11579",
+              "name": "Audric Estime",
+              "position": "RB"
+            }
+          ]
+        },
+        {
+          "id": "1436457796106215424",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "add",
+          "teamIds": [
+            "7"
+          ],
+          "players": [
+            {
+              "id": "7600",
+              "name": "Pat Freiermuth",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1436451384202383360",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "waiver",
+          "teamIds": [
+            "7"
+          ],
+          "players": [
+            {
+              "id": "CLE",
+              "name": "Cleveland Browns",
+              "position": "DEF"
+            }
+          ]
+        },
+        {
+          "id": "1436437002651181056",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "waiver",
+          "teamIds": [
+            "2"
+          ],
+          "players": [
+            {
+              "id": "11834",
+              "name": "Devaughn Vele",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "id": "1436420313544941568",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "waiver",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "1479",
+              "name": "Keenan Allen",
+              "position": "WR"
+            }
+          ]
+        },
+        {
+          "id": "1436420150784983040",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "waiver",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "11603",
+              "name": "AJ Barner",
+              "position": "TE"
+            }
+          ]
+        },
+        {
+          "id": "1436419905665650688",
+          "date": "2026-12-09",
+          "week": 14,
+          "type": "waiver",
+          "teamIds": [
+            "5"
+          ],
+          "players": [
+            {
+              "id": "JAX",
+              "name": "Jacksonville Jaguars",
+              "position": "DEF"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
