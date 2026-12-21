@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/offseason-planner.yml'
       - 'scripts/test-offseason-planner.mjs'
+      - 'scripts/audit-2024-keeper-coverage.mjs'
       - 'assets/offseason*'
       - 'analytics/offseason.html'
       - 'analytics/keeper-tracker.html'
@@ -27,6 +28,8 @@ jobs:
           node-version: '22'
       - name: Audit every manager and keeper combination
         run: node scripts/test-offseason-planner.mjs
+      - name: Audit original 2024 keeper flags against verified 2025 control
+        run: node scripts/audit-2024-keeper-coverage.mjs
       - name: Verify planner at phone and desktop widths
         run: |
           set -euo pipefail
