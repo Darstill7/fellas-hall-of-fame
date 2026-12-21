@@ -30,7 +30,17 @@ const leader=(id,name,val,year,week)=>{
  if(week!==undefined)assert.equal(c.holders[0].week,week,id+' week');
  return c;
 };
-leader('weekly-highs','Mitch',22);
+// Mitch led Week 14 with 172.14. Keep the historical baseline independently
+// pinned and require evidence for the increment in the season-close ledger.
+const finale = completed.filter(g => g.week === 14)
+ .flatMap(g => [[g.home,g.homeScore],[g.away,g.awayScore]])
+ .sort((a,b) => b[1]-a[1]);
+if (latest === 14) {
+ assert.equal(finale.length,10);
+ assert.deepEqual(finale[0],['Mitch',172.14]);
+ assert(finale[0][1] > finale[1][1]);
+}
+leader('weekly-highs','Mitch',latest === 14 ? 23 : 22);
 leader('weekly-lows','Stilly',20);
 // Independently tally weekly runner-up scores from canonical matchups.
 const scoringWeeks=new Map();

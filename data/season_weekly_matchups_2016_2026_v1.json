@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "scope": "2016-2026 Week13 unified ESPN and Sleeper weekly team scores, not individual player box scores",
+  "scope": "2016-2026 Week14 unified ESPN and Sleeper weekly team scores, not individual player box scores",
   "seasonYears": [
     2016,
     2017,
@@ -11067,98 +11067,98 @@
     "2026": {
       "year": 2026,
       "complete": false,
-      "regularGames": 65,
+      "regularGames": 70,
       "postseasonGames": 0,
       "standings": [
         {
-          "manager": "Stew",
-          "w": 10,
+          "manager": "Mitch",
+          "w": 11,
           "l": 3,
           "t": 0,
-          "pf": 1677.7,
-          "pa": 1398.84,
-          "games": 13
+          "pf": 1793.38,
+          "pa": 1451.46,
+          "games": 14
         },
         {
-          "manager": "Mitch",
-          "w": 10,
+          "manager": "Stew",
+          "w": 11,
           "l": 3,
           "t": 0,
-          "pf": 1621.24,
-          "pa": 1362.42,
-          "games": 13
+          "pf": 1783.88,
+          "pa": 1502.58,
+          "games": 14
         },
         {
           "manager": "Tony",
-          "w": 9,
+          "w": 10,
           "l": 4,
           "t": 0,
-          "pf": 1462.72,
-          "pa": 1268.82,
-          "games": 13
+          "pf": 1603.5,
+          "pa": 1373.38,
+          "games": 14
         },
         {
           "manager": "Birch",
-          "w": 7,
+          "w": 8,
           "l": 6,
           "t": 0,
-          "pf": 1504.64,
-          "pa": 1480.5,
-          "games": 13
+          "pf": 1620.86,
+          "pa": 1568.96,
+          "games": 14
         },
         {
           "manager": "JMid",
-          "w": 7,
+          "w": 8,
           "l": 6,
           "t": 0,
-          "pf": 1469.22,
-          "pa": 1374.44,
-          "games": 13
-        },
-        {
-          "manager": "Stover",
-          "w": 7,
-          "l": 6,
-          "t": 0,
-          "pf": 1462.72,
-          "pa": 1471.96,
-          "games": 13
+          "pf": 1577.9,
+          "pa": 1462.04,
+          "games": 14
         },
         {
           "manager": "Stilly",
           "w": 7,
-          "l": 6,
+          "l": 7,
           "t": 0,
-          "pf": 1459.12,
-          "pa": 1370.32,
-          "games": 13
+          "pf": 1563.68,
+          "pa": 1511.1,
+          "games": 14
+        },
+        {
+          "manager": "Stover",
+          "w": 7,
+          "l": 7,
+          "t": 0,
+          "pf": 1550.32,
+          "pa": 1580.64,
+          "games": 14
         },
         {
           "manager": "Scott",
           "w": 4,
-          "l": 9,
+          "l": 10,
           "t": 0,
-          "pf": 1282.66,
-          "pa": 1530.54,
-          "games": 13
+          "pf": 1371.12,
+          "pa": 1646.76,
+          "games": 14
         },
         {
           "manager": "Thommy",
           "w": 3,
-          "l": 10,
+          "l": 11,
           "t": 0,
-          "pf": 1299.66,
-          "pa": 1521.04,
-          "games": 13
+          "pf": 1388.7,
+          "pa": 1693.18,
+          "games": 14
         },
         {
           "manager": "Kuhl",
           "w": 1,
-          "l": 12,
+          "l": 13,
           "t": 0,
-          "pf": 1058.3,
-          "pa": 1519.1,
-          "games": 13
+          "pf": 1162.04,
+          "pa": 1625.28,
+          "games": 14
         }
       ],
       "games": [
@@ -12006,6 +12006,71 @@
           "era": "Sleeper",
           "weeksCovered": null,
           "twoWeekAggregate": false
+        },
+        {
+          "week": 14,
+          "stage": "regular",
+          "home": "Stilly",
+          "away": "Tony",
+          "homeScore": 104.56,
+          "awayScore": 140.78,
+          "winner": "AWAY",
+          "margin": 36.22,
+          "era": "Sleeper",
+          "weeksCovered": null,
+          "twoWeekAggregate": false
+        },
+        {
+          "week": 14,
+          "stage": "regular",
+          "home": "JMid",
+          "away": "Stover",
+          "homeScore": 108.68,
+          "awayScore": 87.6,
+          "winner": "HOME",
+          "margin": 21.08,
+          "era": "Sleeper",
+          "weeksCovered": null,
+          "twoWeekAggregate": false
+        },
+        {
+          "week": 14,
+          "stage": "regular",
+          "home": "Thommy",
+          "away": "Mitch",
+          "homeScore": 89.04,
+          "awayScore": 172.14,
+          "winner": "AWAY",
+          "margin": 83.1,
+          "era": "Sleeper",
+          "weeksCovered": null,
+          "twoWeekAggregate": false
+        },
+        {
+          "week": 14,
+          "stage": "regular",
+          "home": "Stew",
+          "away": "Kuhl",
+          "homeScore": 106.18,
+          "awayScore": 103.74,
+          "winner": "HOME",
+          "margin": 2.44,
+          "era": "Sleeper",
+          "weeksCovered": null,
+          "twoWeekAggregate": false
+        },
+        {
+          "week": 14,
+          "stage": "regular",
+          "home": "Scott",
+          "away": "Birch",
+          "homeScore": 88.46,
+          "awayScore": 116.22,
+          "winner": "AWAY",
+          "margin": 27.76,
+          "era": "Sleeper",
+          "weeksCovered": null,
+          "twoWeekAggregate": false
         }
       ]
     }
@@ -12116,11 +12181,11 @@
         "year": 2026,
         "manager": "Stilly",
         "w": 7,
-        "l": 6,
+        "l": 7,
         "t": 0,
-        "pf": 1459.12,
-        "pa": 1370.32,
-        "games": 13
+        "pf": 1563.68,
+        "pa": 1511.1,
+        "games": 14
       }
     ],
     "Stover": [
@@ -12228,11 +12293,11 @@
         "year": 2026,
         "manager": "Stover",
         "w": 7,
-        "l": 6,
+        "l": 7,
         "t": 0,
-        "pf": 1462.72,
-        "pa": 1471.96,
-        "games": 13
+        "pf": 1550.32,
+        "pa": 1580.64,
+        "games": 14
       }
     ],
     "Halderman": [
@@ -12361,12 +12426,12 @@
       {
         "year": 2026,
         "manager": "Stew",
-        "w": 10,
+        "w": 11,
         "l": 3,
         "t": 0,
-        "pf": 1677.7,
-        "pa": 1398.84,
-        "games": 13
+        "pf": 1783.88,
+        "pa": 1502.58,
+        "games": 14
       }
     ],
     "Thommy": [
@@ -12474,11 +12539,11 @@
         "year": 2026,
         "manager": "Thommy",
         "w": 3,
-        "l": 10,
+        "l": 11,
         "t": 0,
-        "pf": 1299.66,
-        "pa": 1521.04,
-        "games": 13
+        "pf": 1388.7,
+        "pa": 1693.18,
+        "games": 14
       }
     ],
     "Koble": [
@@ -12761,12 +12826,12 @@
       {
         "year": 2026,
         "manager": "Tony",
-        "w": 9,
+        "w": 10,
         "l": 4,
         "t": 0,
-        "pf": 1462.72,
-        "pa": 1268.82,
-        "games": 13
+        "pf": 1603.5,
+        "pa": 1373.38,
+        "games": 14
       }
     ],
     "Birch": [
@@ -12863,12 +12928,12 @@
       {
         "year": 2026,
         "manager": "Birch",
-        "w": 7,
+        "w": 8,
         "l": 6,
         "t": 0,
-        "pf": 1504.64,
-        "pa": 1480.5,
-        "games": 13
+        "pf": 1620.86,
+        "pa": 1568.96,
+        "games": 14
       }
     ],
     "Mitch": [
@@ -12955,12 +13020,12 @@
       {
         "year": 2026,
         "manager": "Mitch",
-        "w": 10,
+        "w": 11,
         "l": 3,
         "t": 0,
-        "pf": 1621.24,
-        "pa": 1362.42,
-        "games": 13
+        "pf": 1793.38,
+        "pa": 1451.46,
+        "games": 14
       }
     ],
     "Kuhl": [
@@ -13048,11 +13113,11 @@
         "year": 2026,
         "manager": "Kuhl",
         "w": 1,
-        "l": 12,
+        "l": 13,
         "t": 0,
-        "pf": 1058.3,
-        "pa": 1519.1,
-        "games": 13
+        "pf": 1162.04,
+        "pa": 1625.28,
+        "games": 14
       }
     ],
     "JMid": [
@@ -13079,12 +13144,12 @@
       {
         "year": 2026,
         "manager": "JMid",
-        "w": 7,
+        "w": 8,
         "l": 6,
         "t": 0,
-        "pf": 1469.22,
-        "pa": 1374.44,
-        "games": 13
+        "pf": 1577.9,
+        "pa": 1462.04,
+        "games": 14
       }
     ],
     "Scott": [
@@ -13112,11 +13177,11 @@
         "year": 2026,
         "manager": "Scott",
         "w": 4,
-        "l": 9,
+        "l": 10,
         "t": 0,
-        "pf": 1282.66,
-        "pa": 1530.54,
-        "games": 13
+        "pf": 1371.12,
+        "pa": 1646.76,
+        "games": 14
       }
     ]
   },

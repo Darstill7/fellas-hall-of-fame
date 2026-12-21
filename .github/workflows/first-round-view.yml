@@ -1,0 +1,89 @@
+name: Check 2026 first-round view
+on:
+  pull_request:
+    paths:
+      - 'analytics/playoff-race.html'
+      - '.github/workflows/first-round-view.yml'
+      - 'data/playoff_race_v1.json'
+      - 'data/fellas-central-shitter-bowl-2026.json'
+      - 'data-integrity/postseason-editorial/**'
+      - 'assets/shitter-bowl-2026.mjs'
+      - 'scripts/build-2026-shitter-bowl.mjs'
+      - 'scripts/test-postseason-rounds-2026.mjs'
+      - 'scripts/stage-2026-playoff-results.mjs'
+      - 'scripts/test-stage-2026-playoff-results.mjs'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify postseason routing and seeding at mobile and desktop widths
+        run: |
+          set -euo pipefail
+          node scripts/build-2026-shitter-bowl.mjs --check
+          node scripts/test-stage-2026-playoff-results.mjs
+          export FELLAS_TEST_ROUNDS="$RUNNER_TEMP/synthetic-rounds.json"
+          node scripts/test-postseason-rounds-2026.mjs
+          python3 -m http.server 8088 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --fail -sS http://127.0.0.1:8088/analytics/playoff-race.html >/dev/null
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.52.0
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import os, json
+          with open(os.environ['FELLAS_TEST_ROUNDS']) as f:
+              samples = json.load(f)
+          with open('data/fellas-central-shitter-bowl-2026.json') as f:
+              actual = json.load(f)
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(channel='chrome')
+              for width in [390, 1280]:
+                  page = browser.new_page(viewport={'width':width, 'height':844})
+                  errors = []
+                  page.on('pageerror', lambda error: errors.append(str(error)))
+                  for board in [actual, *samples]:
+                      if board is not actual:
+                          page.route('**/fellas-central-shitter-bowl-2026.json', lambda route: route.fulfill(json=board))
+                      page.goto('http://127.0.0.1:8088/analytics/playoff-race.html')
+                      page.locator('#shitter-bowl tbody').wait_for(timeout=8000)
+                      latest = board['rounds'][-1]
+                      page.select_option('#path-manager','Thommy')
+                      assert 'Shitter Bowl' in page.inner_text('#personal-summary')
+                      page.select_option('#path-manager','Stilly')
+                      assert '#6' in page.inner_text('#personal-summary')
+                      assert '13.36' in page.inner_text('#record-bounds-note')
+                      assert page.locator('#race-standings tr').count() == 10
+                      assert page.locator('#race-standings tr:nth-child(7) td:nth-child(5)').inner_text() == 'Shitter Bowl'
+                      assert not page.locator('#command-title').is_visible()
+                      assert not page.locator('#race-week').is_visible()
+                      assert set(page.locator('#shitter-bowl tbody th').all_text_contents()) == {'Stover','Scott','Thommy','Kuhl'}
+                      assert 'WEEK '+str(latest['week']) in page.inner_text('#race-asof')
+                      cards=page.locator('#record-bounds-results article')
+                      assert cards.count()==len(latest['games'])
+                      for card,game in zip(cards.all(),latest['games']):
+                          for side in ['home','away']:
+                              assert game[side] in card.inner_text()
+                              if latest['status']=='final':
+                                  assert format(game[side+'Score'],'.2f') in card.inner_text()
+                      if not board['throughWeek']:
+                          assert '#1 Mitch' in page.inner_text('#race-subtitle')
+                          assert '#2 Stew' in page.inner_text('#race-subtitle')
+                          assert page.locator('#record-bounds-results strong').all_text_contents() == ['#3 Tony','#6 Stilly','#4 Birch','#5 JMid']
+                      if latest['week']>15:
+                          page.get_by_text('Earlier playoff results',exact=True).click()
+                      if board['throughWeek']==17:
+                          assert latest['games'][0]['winner'] in page.inner_text('#race-subtitle')
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                      assert not errors, errors
+                      page.unroute_all()
+                  print('Verified opening through championship at',width)
+                  page.close()
+              browser.close()
+          PY
