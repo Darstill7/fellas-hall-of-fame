@@ -6,13 +6,6 @@ on:
       - 'scripts/test-offseason-planner.mjs'
       - 'scripts/audit-2024-keeper-coverage.mjs'
       - 'assets/offseason*'
-      - 'assets/keeper-value.mjs'
-      - 'scripts/build-keeper-production-2026.mjs'
-      - 'data/fellas-central-keeper-production-2026.json'
-      - 'data/player_starts_2026.json'
-      - 'data-integrity/trade-grading-v2/2026-week10-11-baseline-extension.json'
-      - 'data/fellas-central-matchups-v1.json'
-      - 'data/fellas-central-draft-receipts-v1.json'
       - 'analytics/offseason.html'
       - 'analytics/keeper-tracker.html'
       - 'assets/home-app-v3.mjs'
@@ -34,9 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Audit every manager and keeper combination
-        run: |
-          node scripts/build-keeper-production-2026.mjs --check
-          node scripts/test-offseason-planner.mjs
+        run: node scripts/test-offseason-planner.mjs
       - name: Audit original 2024 keeper flags against verified 2025 control
         run: node scripts/audit-2024-keeper-coverage.mjs
       - name: Verify planner at phone and desktop widths
@@ -59,19 +50,15 @@ jobs:
                   page.locator('#players .player').first.wait_for()
                   assert page.locator('#franchise').input_value()=='Stilly'
                   assert page.locator('#league-rows tr').count()==10
-                  assert '2026 Weeks 1–14' in page.locator('#value-status').inner_text()
-                  assert page.locator('#value-rows tr').count()==10
-                  page.select_option('#leader-position','QB')
-                  assert page.locator('#value-rows tr').count()>0
-                  assert all(' · QB' in x for x in page.locator('#value-rows tr td:first-child').all_inner_texts())
-                  page.select_option('#leader-position','')
-                  page.select_option('#sort','points')
-                  assert page.locator('#players .production').count()>0
-                  page.select_option('#sort','value')
+                  assert not page.get_by_text('Observed keeper value leaders',exact=True).count()
+                  assert not page.locator('#value-rows').count()
+                  assert 'sorted by round' in page.locator('#count').inner_text()
                   for team in roster['teams']:
                       page.select_option('#franchise',team['manager'])
                       expected=sum(len(team[k]) for k in ['starters','bench','reserve','taxi'])
                       assert page.locator('#players .player').count()==expected
+                      costs=[int(x[1:]) for x in page.locator('#players .cost').all_inner_texts() if x.startswith('R')]
+                      assert costs==sorted(costs),team['manager']
                       assert page.locator('#assessment').get_attribute('data-status')=='empty'
                       first=page.locator('#players button').first
                       first.click()
@@ -86,12 +73,6 @@ jobs:
                       assert page.locator('#players .player').count()==sum(p['position']==team['starters'][0]['position'] for k in ['starters','bench','reserve','taxi'] for p in team[k])
                       page.select_option('#position','')
                       assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-                  page.route('**/fellas-central-keeper-production-2026.json',lambda r:r.fulfill(json={}))
-                  page.reload()
-                  page.get_by_text('Historical production unavailable',exact=True).wait_for()
-                  assert page.locator('#planner').is_visible()
-                  assert not page.locator('#value-leaders').is_visible()
-                  assert page.locator('#players .player').count()>0
                   page.route('**/fellas-central-roster-budget-2026.json',lambda r:r.fulfill(json={}))
                   page.reload()
                   page.get_by_text('Verified offseason evidence is unavailable.',exact=False).wait_for()
