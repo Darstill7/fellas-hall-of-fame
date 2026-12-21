@@ -1402,7 +1402,11 @@ try{
      await visitor.waitForURL(u=>u.pathname.endsWith('/managers/'),{timeout:10000});
      if(!(await visitor.locator('main h1').innerText()).includes('Meet the Fellas'))
       errors.push(width+' first-visit navigation failed to reach manager directory');
-     await visitor.locator('#manager-directory-cards a.manager[href="stilly/"]').click();
+     await visitor.locator('#manager-directory-cards a.manager[href="profile.html?manager=Stilly"]').click();
+     await visitor.waitForURL(u=>u.pathname.endsWith('/managers/profile.html')&&u.searchParams.get('manager')==='Stilly',{timeout:12000});
+     await visitor.locator('.form').waitFor({timeout:12000});
+     if(await visitor.locator('h1').innerText()!=='Stilly'||await visitor.evaluate(()=>window.scrollY)>24)throw Error('Expected Stilly overview at top');
+     await visitor.locator('#archive').click();
      await visitor.waitForURL(u=>u.pathname.endsWith('/managers/stilly/'),{timeout:10000});
      await visitor.locator('.manager-home-hub').waitFor({state:'visible',timeout:10000});
      if(!await visitor.locator('.manager-home-hub-grid').isVisible())
@@ -1503,7 +1507,7 @@ try{
     }
     const input=page.locator('#manager-name-search');
     await input.fill('stover');
-    if(await page.locator('#manager-directory-cards a.manager:visible').count()!==1||!await page.locator('a.manager[href="stover/"]').isVisible())
+    if(await page.locator('#manager-directory-cards a.manager:visible').count()!==1||!await page.locator('a.manager[href="profile.html?manager=Stover"]').isVisible())
      errors.push(width+' manager quick search should reveal only Stover');
     await input.fill('not-a-manager');
     if(!await page.locator('#manager-no-results').isVisible()||await page.locator('#manager-directory-cards a.manager:visible').count()!==0)

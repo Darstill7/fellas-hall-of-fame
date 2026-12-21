@@ -1,0 +1,146 @@
+import {loadLeagueData as data} from './league-data.mjs';
+import {fellasLeague,managerSlug,normalizeManager} from './league-config.mjs';
+import {managerPersonas} from './manager-personas.mjs';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const n=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
+const record=s=>[s.w,s.l,...(s.t?[s.t]:[])].join('–');
+const pct=s=>s.games?(100*(s.w+s.t/2)/s.games).toFixed(1)+'%':'—';
+const row=(left,right)=>`<div class="row"><span>${left}</span><b>${right}</b></div>`;
+const link=(path,label)=>`<a class="row" href="${esc(path)}">${esc(label)} <span>›</span></a>`;
+const stats=items=>'<div class="stats">'+items.map(([label,value])=>`<div><b>${value}</b><small>${label}</small></div>`).join('')+'</div>';
+const teams=fellasLeague.managers;
+const name=normalizeManager(new URLSearchParams(location.search).get('manager'));
+const tabs=['Overview','Seasons','Records','Rivals','GM'];
+const route=(who,tab)=>'?manager='+encodeURIComponent(who)+'#'+tab.toLowerCase();
+const archive='./'+managerSlug(teams.includes(name)?name:teams[0])+'/';
+const player=id=>'../labs/player-directory-preview.html?player='+encodeURIComponent(id);
+const fold=(title,value,inside)=>`<details><summary><span>${title}</span><span>${value}</span></summary>${inside}</details>`;
+const meter=(label,value,ratio)=>`<div class="line"><span>${label}<span class="bar"><i style="width:${100*ratio}%"></i></span></span><b>${value}</b></div>`;
+let career,guide,m,years,titles,latest;
+const article=$('article');
+function milestones(){
+ const target=Math.floor(m.regular.w/10+1)*10;
+ const points=years.reduce((sum,x)=>sum+Math.round(x.pf*100),0)/100;
+ const next=(Math.floor(points/1000)+1)*1000;
+ return '<h2>Milestone watch</h2>'+meter(target+' career wins',target-m.regular.w+' to go',m.regular.w/target)+meter(n(next)+' career points',n(next-points)+' to go',points/next);
+}
+async function games(){
+ const ledger=await data('matchups');
+ return ledger.games.filter(g=>g.stage==='regular'&&[g.home,g.away].includes(name)).map(g=>{
+  const home=g.home===name,us=home?g.homeScore:g.awayScore,them=home?g.awayScore:g.homeScore;
+  return {...g,us,them,opp:home?g.away:g.home,result:us>them?'W':us<them?'L':'T'};
+ }).sort((a,b)=>b.year-a.year||b.week-a.week);
+}
+const log=rows=>rows.map(g=>row(g.year+' · W'+g.week+'<small>vs '+esc(g.opp)+'</small>',g.result+' '+n(g.us)+'–'+n(g.them))).join('');
+async function overview(host){
+ const a=latest,persona=managerPersonas[name];
+ const standings=guide[a.year].standings;
+ const avg=standings.reduce((s,x)=>s+x.pf,0)/standings.reduce((s,x)=>s+x.games,0);
+ host.innerHTML=`<div class="columns"><div><h2>${a.year} regular season</h2>
+ <small>${a.games} games · League average ${n(avg)} pts/game</small>
+ ${stats([['Record',record(a)],['Pts/game',n(a.pf/a.games)],['Total points',n(a.pf)]])}
+ <div id="recent"></div>${link('#seasons','Season history & lineups')}</div>
+ <div>${milestones()}${link('#records','Personal bests & records')}</div></div>
+ <h2>Franchise story</h2><p>${esc(persona?.origin??'')}</p>
+ ${titles.length?row('Championships',titles.join(' · ')):''}
+ ${link(archive+'#franchise-story','Full career story')}`;
+ const recent=(await games()).filter(g=>g.year===a.year).slice(0,5).reverse();
+ host.querySelector('#recent').innerHTML='<h3>Recent form</h3><div class="form">'+recent.map(g=>`<span class="${g.result}">${g.result}<small>W${g.week}</small></span>`).join('')+'</div>'+log(recent.slice(-1));
+}
+async function seasons(host){
+ const all=await games();
+ const peak=Math.max(...years.map(y=>y.pf/y.games));
+ host.innerHTML='<h2>Season history</h2><small>Regular season · Select a year for every result.</small>'+
+ '<label class="row">Compare seasons<select id="metric"><option>Pts/game</option><option>Win pct.</option></select></label>'+
+ years.map(y=>{
+ const league=guide[y.year].standings;
+ const avg=league.reduce((s,x)=>s+x.pf,0)/league.reduce((s,x)=>s+x.games,0);
+ const score=y.pf/y.games;
+ return fold(y.year+(titles.includes(y.year)?' · Champion':'')+'<small>'+n(score)+' pts/game</small><span class="bar"><i style="width:'+score/peak*100+'%"></i></span>',record(y),
+ meter('Scoring',n(score),score/Math.max(score,avg))+meter('League',n(avg),avg/Math.max(score,avg))+log(all.filter(g=>g.year===y.year)));
+ }).join('')+'<h2>Playoff lineups</h2><small>2020–25 winners’ bracket</small><div id="playoffs" class="block"></div>';
+ host.querySelector('#metric').onchange=e=>{
+  const wins=e.target.selectedIndex===1;
+  host.querySelectorAll(':scope > details').forEach((el,i)=>{
+   const y=years[i],score=y.pf/y.games;
+   el.querySelector('small').textContent=wins?pct(y)+' win pct.':n(score)+' pts/game';
+   el.querySelector('.bar i').style.width=(wins?(y.w+y.t/2)/y.games:score/peak)*100+'%';
+  });
+ };
+ const slot=host.querySelector('#playoffs');
+ try{await (await import('./player-archive.mjs')).franchisePlayoffs(slot,name)}
+ catch{slot.textContent='Playoff lineups unavailable.'}
+}
+async function records(host){
+ host.innerHTML='<h2>Personal bests</h2><small>Regular season</small>'+
+ [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?row(label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small>',n(i?Math.abs(g.margin):g.points)+' pts'):'').join('')+milestones()+
+ '<h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'#career-first','Open personal record book');
+ const [espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(['espnBrackets','sleeperBrackets','sleeperPlacements','placementReceipts','finalPlacements'].map(data));
+ const {findOwnedRecords}=await import('./manager-record-ownership.mjs');
+ const list=findOwnedRecords(career,guide,name,{espn,sleeper,placements,placementReceipts,allEra});
+ host.querySelector('#owned').innerHTML=list.map(x=>row(esc(x.label)+(x.shared?' · shared':''),n(x.value)+' '+esc(x.unit??''))).join('')||'<p>No category leads yet.</p>';
+}
+async function rivals(host){
+ const all=await games();
+ host.innerHTML='<h2>Head to head</h2><small>Regular season · Most meetings first</small>'+m.headToHead.slice().sort((a,b)=>b.games-a.games).map(r=>{
+ const meetings=all.filter(g=>g.opp===r.opponent);
+ const mean=key=>n(meetings.reduce((a,g)=>a+g[key],0)/meetings.length);
+ return fold(esc(r.opponent)+'<small>'+r.games+' games · '+pct(r)+' win pct.</small>',record(r),
+ (meetings.length?row('Avg. points for / against',mean('us')+' / '+mean('them')):'')+
+ (teams.includes(r.opponent)?link(route(r.opponent,'Rivals'),'View '+r.opponent+'’s rivals'):'')+log(meetings));
+ }).join('');
+}
+async function gm(host){
+ const [draft,trades,careerPlayers]=await Promise.all(['draftReceipts','tradeGrades','playerCareerPreview'].map(data));
+ const legends=careerPlayers.players.flatMap(p=>{
+  const s=p.managerProduction.find(x=>x.manager===name);
+  return s?[{...s,p}]:[];
+ }).sort((a,b)=>b.points-a.points);
+ const sides=trades.rows.filter(t=>t.manager===name).sort((a,b)=>b.year-a.year||b.transactionWeek-a.transactionWeek);
+ host.innerHTML='<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
+ legends.slice(0,5).map(s=>row('<a href="'+player(s.p.playerId)+'">'+esc(s.p.name)+'</a><small>'+s.starts+' starts</small>',n(s.points))).join('')+
+ link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+
+ '<h2>Draft history</h2><small>Available original draft receipts</small>'+
+ [...draft.seasons].sort((a,b)=>b-a).map(y=>{
+ const picks=draft.rows.filter(x=>x.year===y&&x.manager===name).sort((a,b)=>a.overall-b.overall);
+ return picks.length?fold(y,picks.length+' picks',picks.map(x=>row('R'+x.round+' · #'+x.overall,esc(x.receipt.player)+(x.keeper?' · Kept':''))).join('')):'';
+ }).join('')+link('../analytics/drafts.html','Complete draft archive')+
+ '<h2>Trades</h2>'+fold('Model grades',sides.length+' deals',sides.map(s=>row(s.year+' · W'+s.transactionWeek+'<small>'+esc(s.classification)+'</small>',esc(s.candidate?.grade??'—'))).join(''))+
+ link('../analytics/trade-museum.html?manager='+name,'Trade Museum')+link('../analytics/keeper-tracker.html?manager='+name,'Keeper rounds')+
+ link('../analytics/manager-report-cards.html?manager='+name,'Manager report card');
+}
+function render(){
+ const tab=tabs.find(t=>'#'+t.toLowerCase()===location.hash)??tabs[0];
+ document.title=name+' · '+tab+' | The Fellas';
+ $('nav').innerHTML=tabs.map(t=>`<a href="#${t.toLowerCase()}" ${t===tab?'aria-current="page"':''}>${t}</a>`).join('');
+ const host=document.createElement('div');host.textContent='Loading…';article.replaceChildren(host);
+ [overview,seasons,records,rivals,gm][tabs.indexOf(tab)](host).catch(e=>{
+  console.error(e);
+  if(host.textContent==='Loading…')host.replaceChildren();
+  const retry=document.createElement('button');retry.textContent='Retry loading '+tab;retry.onclick=render;host.append(retry);
+ });
+ window.scrollTo(0,0);
+}
+async function start(){
+ if(!teams.includes(name)){location.replace('./');return}
+ $('#archive').href=archive;
+ [career,guide]=await Promise.all(['careerRecords','seasonGuide'].map(data));
+ m=career.managers.find(x=>x.manager===name);
+ years=[...m.annual].sort((a,b)=>b.year-a.year);
+ latest=years[0];
+ titles=years.filter(y=>guide[y.year].champion===name).map(y=>y.year);
+ $('#identity').innerHTML=`<div class="name"><div><h1>${name}</h1><small>Member since ${m.firstSeason}</small></div>
+ <select aria-label="Switch manager"><option disabled selected>Switch</option>${teams.map(t=>'<option>'+t+'</option>').join('')}</select></div>
+ ${stats([['Career record',record(m.regular)],['Win pct.',pct(m.regular)],['Titles',titles.length]])}`;
+ $('select').onchange=e=>location.assign(route(e.target.value,location.hash.slice(1)||'Overview'));
+ $('#share').onclick=async e=>{
+  const button=e.currentTarget;
+  try{if(navigator.share)await navigator.share({title:document.title,url:location.href});
+   else{await navigator.clipboard.writeText(location.href);button.textContent='Link copied';setTimeout(()=>button.textContent='Share profile',2000)}}
+  catch(err){if(err.name!=='AbortError')prompt('Copy profile link',location.href)}
+ };
+ window.addEventListener('hashchange',render);render();
+}
+start().catch(e=>{console.error(e);$('#identity').innerHTML='Profile unavailable. '+link(archive,'Open franchise archive')});

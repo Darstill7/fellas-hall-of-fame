@@ -1450,3 +1450,12 @@ if(legendHost&&profileName){
   });
  }
 }
+
+// Keep direct archive links and bookmarked research chapters intact.
+if(profileName && document.querySelector('main .profile-crumbs')){
+ const mobile=document.createElement('a');
+ mobile.href='../profile.html?manager='+encodeURIComponent(profileName==='Tom'?'Thommy':profileName);
+ mobile.textContent='Profile overview';
+ mobile.style.cssText='display:inline-flex;align-items:center;min-height:44px;margin-left:auto;color:#efc579';
+ document.querySelector('main .profile-crumbs').append(mobile);
+}

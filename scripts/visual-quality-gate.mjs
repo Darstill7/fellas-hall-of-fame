@@ -827,7 +827,11 @@ try{
          await journey.goto(baseUrl+classicRoute,{waitUntil:'domcontentloaded',timeout:15000});
          await journey.locator('.discovery-grid a.discovery-card[href="managers/"]').click();
          await journey.waitForURL(url=>url.pathname.endsWith('/managers/'),{timeout:12000});
-         await journey.locator('#manager-directory-cards a.manager[href="stilly/"]').click();
+         await journey.locator('#manager-directory-cards a.manager[href="profile.html?manager=Stilly"]').click();
+         await journey.waitForURL(u=>u.pathname.endsWith('/managers/profile.html')&&u.searchParams.get('manager')==='Stilly',{timeout:12000});
+         await journey.locator('.form').waitFor({timeout:12000});
+         if(await journey.locator('h1').innerText()!=='Stilly'||await journey.evaluate(()=>window.scrollY)>24)throw Error('Expected Stilly overview at top');
+         await journey.locator('#archive').click();
          await journey.waitForURL(url=>url.pathname.endsWith('/managers/stilly/'),{timeout:12000});
          const arrivedAtTop=await journey.evaluate(()=>window.scrollY);
          if(arrivedAtTop>24)throw Error('Manager profile navigation must start at page top: '+arrivedAtTop);
