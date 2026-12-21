@@ -1,0 +1,57 @@
+name: Manager HQ postseason verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/franchise-postseason.yml'
+      - 'scripts/test-franchise-postseason.mjs'
+      - 'assets/franchise-postseason.mjs'
+      - 'assets/home-app-v3.mjs'
+      - 'data/fellas-central-shitter-bowl-2026.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify rounds and mobile / desktop franchise summaries
+        run: |
+          set -euo pipefail
+          node scripts/test-franchise-postseason.mjs
+          python3 -m http.server 8088 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill $!' EXIT
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.52.0
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          board=json.load(open('data/fellas-central-shitter-bowl-2026.json'))
+          names=['Mitch','Stew','Tony','Birch','JMid','Stilly','Stover','Scott','Thommy','Kuhl']
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(channel='chrome')
+              for width in [390,1280]:
+                  page=browser.new_page(viewport={'width':width,'height':844})
+                  page.set_default_timeout(8000)
+                  page.goto('http://127.0.0.1:8088/#my-team-section')
+                  page.locator('#my-team .source-note').first.wait_for(state='attached')
+                  for index,name in enumerate(names):
+                      page.select_option('#my-manager',name)
+                      panel=page.locator('.postseason-detail')
+                      panel.locator('a').wait_for()
+                      text=panel.inner_text()
+                      assert 'unavailable' not in text,name
+                      assert 'Regular-season seed #'+str(index+1) in text,name
+                      assert ('Your Shitter Bowl' if index>=6 else 'Your postseason') in text,name
+                      assert page.locator('.postseason-status').inner_text()==panel.locator('strong').inner_text()
+                      assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                  page.route('**/fellas-central-shitter-bowl-2026.json',lambda r:r.fulfill(json={}))
+                  page.reload()
+                  page.locator('.postseason-detail').get_by_text('Verified postseason data unavailable.').wait_for()
+                  print('Verified ten personal postseason summaries and unavailable state at',width)
+                  page.close()
+              browser.close()
+          PY

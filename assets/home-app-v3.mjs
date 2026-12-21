@@ -4,6 +4,7 @@ import {fellasLeague,normalizeManager,managerSlug} from './league-config.mjs';
 import {selectRecordWatch,renderRecordWatchFeed} from './certified-record-watch-feed.mjs';
 import {mountLeagueComparison} from './league-intelligence-v51.mjs';
 import {mountRoster} from './current-roster-v51.mjs';
+import {renderFranchisePostseason} from './franchise-postseason.mjs';
 import {renderHQBriefing,enhanceHQFranchise} from './league-hq-v40.mjs';
 import {mountCompetitiveIntelligence} from './league-hq-competitive-v40.mjs';
 import {mountHistoricalDiscovery} from './league-hq-history-v40.mjs';
@@ -70,9 +71,9 @@ export function buildActivityFeed(d,race,name){
  const run=Number(t.streak.slice(1)),result=t.streak[0];
  if(run>=3&&result!=='T')add('streak',run>=7?100:80,run+' consecutive '+(result==='W'?'wins':'losses'), 'Your current regular-season streak through Week '+week+'.',profile);
  if(d.leaders.some(r=>r.name===name))add('scoring',95,d.leaders.length>1?'Tied for weekly scoring lead':'Weekly scoring leader',fmt(t.latest)+' points in Week '+week+'.','analytics/sportscenter.html');
- if(p.odds&&p.odds.playoff>0&&p.odds.playoff<100)add('playoff',p.odds.playoff>=20&&p.odds.playoff<=80?85:45,'Playoff watch · '+p.odds.playoff+'%', 'Model estimate through Week '+week+'; not an official clinch.','analytics/playoff-race.html');
+ if(d.week<fellasLeague.regularSeasonWeeks&&p.odds&&p.odds.playoff>0&&p.odds.playoff<100)add('playoff',p.odds.playoff>=20&&p.odds.playoff<=80?85:45,'Playoff watch · '+p.odds.playoff+'%', 'Model estimate through Week '+week+'; not an official clinch.','analytics/playoff-race.html');
  const g=d.latest.find(g=>[norm(g.home),norm(g.away)].includes(name));if(g){const home=norm(g.home)===name,o=norm(home?g.away:g.home),pf=home?g.homeScore:g.awayScore,pa=home?g.awayScore:g.homeScore;add('result',Math.abs(pf-pa)>=30?75:60,(pf>pa?'Victory over ':pf<pa?'Loss to ':'Tie with ')+o,fmt(pf)+' – '+fmt(pa)+' · Week '+week,'analytics/sportscenter.html')}
- if(p.opponent)add('next',65,p.opponent.name+' awaits','Week '+p.week+' schedule preview · '+record(p.opponent), 'analytics/rivalry-war-room.html');
+ if(d.week<fellasLeague.regularSeasonWeeks&&p.opponent)add('next',65,p.opponent.name+' awaits','Week '+p.week+' schedule preview · '+record(p.opponent), 'analytics/rivalry-war-room.html');
  return items.sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,3);
 }
 function renderActivity(host,d,race,name){
@@ -83,18 +84,18 @@ function renderActivity(host,d,race,name){
 
 function renderPersonal(d,race,name){
  const host=document.getElementById('my-team');host.replaceChildren();const compact=document.body.classList.contains('personal-v51');const p=buildPersonalDashboard(d,race,name);const clean=document.body.classList.contains('hq-v60');if(clean){const records=document.querySelector('[data-hq60-records]');if(records){records.href='analytics/records.html'+(name?'?manager='+encodeURIComponent(name):'');records.firstChild.textContent=name?'Records I own ':'Record Book ';}document.body.classList.toggle('hq60-has-team',!!p);}const hq=document.body.classList.contains('league-hq-v40');if(hq){renderHQBriefing(d,p);mountCompetitiveIntelligence(document.getElementById('hq40-competition'),d,race,name);mountHistoricalDiscovery(document.getElementById('hq40-history'),d,name)}if(!p){host.append(el('p','Choose your franchise to personalize this device. No account required.','source-note'));return}
+ const postseason=d.week===fellasLeague.regularSeasonWeeks;
  const card=el('div',null,'personal-card'),top=el('div',null,'personal-top'),identity=el('div'),avatar=el('span',name.slice(0,2).toUpperCase(),'team-avatar');identity.append(el('strong',name),el('small',compact?'2026 season':'Franchise headquarters'));const form=el('div',null,'team-form');form.append(el('strong',record(p.team)),el('small',p.team.streak+' streak',p.team.streak[0]==='W'?'win':'loss'));top.append(avatar,identity,form);card.append(top);
- const stats=el('div',null,'personal-stats');for(const [label,value] of [['Standing','#'+p.rank],[compact?'Avg. points':'Weekly PF',fmt(p.team.pf/d.week)],['Playoff odds',p.odds?p.odds.playoff+'%':'—']]){const x=el('div');x.append(el('strong',value),el('small',label));stats.append(x)}card.append(stats);const median=d.median?.rows.find(r=>r.name===name);if(median&&!compact){card.append(el('p','Median format: '+record({w:median.combinedW,l:median.combinedL,t:median.combinedT})+' · hypothetical, not official','source-note'))}host.append(card);
+ const stats=el('div',null,'personal-stats');for(const [label,value] of [[postseason?'Final seed':'Standing','#'+p.rank],[compact?'Avg. points':'Weekly PF',fmt(p.team.pf/d.week)],[postseason?'Qualified':'Playoff odds',postseason?(p.rank<=fellasLeague.playoffTeams?'Yes':'No'):p.odds?p.odds.playoff+'%':'—']]){const x=el('div');x.append(el('strong',value),el('small',label));stats.append(x)}card.append(stats);const median=d.median?.rows.find(r=>r.name===name);if(median&&!compact){card.append(el('p','Median format: '+record({w:median.combinedW,l:median.combinedL,t:median.combinedT})+' · hypothetical, not official','source-note'))}host.append(card);
  if(compact){
  const g=d.latest.find(g=>[norm(g.home),norm(g.away)].includes(name));
  if(g){const home=norm(g.home)===name,o=norm(home?g.away:g.home),pf=home?g.homeScore:g.awayScore,pa=home?g.awayScore:g.homeScore;
  const result=el('div',null,'personal-latest-result');result.append(el('span','Week '+d.week+' · '+(pf>pa?'Win over ':pf<pa?'Loss to ':'Tie with ')+o,pf>pa?'win':pf<pa?'loss':''),el('strong',fmt(pf)+'–'+fmt(pa)));card.append(result)}
- if(clean && d.week===fellasLeague.regularSeasonWeeks && p.odds){
+ if(clean && postseason){
   const next=el('a',null,'hq60-next');
   next.href='analytics/playoff-race.html?manager='+encodeURIComponent(name);
-  const title=p.rank<=fellasLeague.playoffByes?'First-round bye':
-   p.rank<=fellasLeague.playoffTeams?'Championship bracket':'Shitter Bowl';
-  next.append(el('small','POSTSEASON · #'+p.rank),el('strong',title),el('span','›'));
+  const title='Checking postseason…';
+  next.append(el('small','POSTSEASON · #'+p.rank),el('strong',title,'postseason-status'),el('span','›'));
   card.append(next);
  }else if(clean&&p.opponent){const next=el('a',null,'hq60-next');next.href='analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent.name);next.append(el('small','NEXT · WEEK '+p.week),el('strong',name+' vs '+p.opponent.name),el('span','›'));card.append(next)}
  const more=el('a','My Team dashboard ›','personal-home-cta');more.href='#my-team-section';card.append(more);
@@ -102,8 +103,14 @@ function renderPersonal(d,race,name){
  if(document.body.classList.contains('hq-v70')){const profile=el('a','Franchise profile ›','hq70-franchise-link');profile.href='managers/'+slug(name)+'/?app=1';profile.setAttribute('aria-label','Open '+name+' franchise profile');identity.append(profile);}
 
  }
+ if(postseason){
+  const panel=el('div',null,'personal-detail postseason-detail');panel.append(el('h3','Your postseason'),el('p','Checking verified bracket…','source-note'));host.append(panel);
+  const summary=card.querySelector('.postseason-status')??el('span');
+  void loadLeagueData('shitterBowl2026').then(board=>{if(panel.isConnected)renderFranchisePostseason(panel,summary,board,d.standings.map(r=>r.name),name)}).catch(()=>{if(panel.isConnected){summary.textContent='Postseason center';panel.replaceChildren(el('h3','Your postseason'),el('p','Verified postseason data unavailable.','source-note'));const a=el('a','Postseason center ›','personal-insight-link');a.href='analytics/playoff-race.html';panel.append(a)}});
+ }else{
  const match=el('div',null,'personal-detail');match.append(el('h3','Your next matchup'));if(p.opponent){match.append(el('small','Week '+p.week+' · schedule preview'),el('strong',name+' vs '+p.opponent.name),el('p',record(p.team)+' vs '+record(p.opponent)+' · Avg PF '+fmt(p.team.pf/d.week)+' – '+fmt(p.opponent.pf/d.week)))}else match.append(el('p','Matching future fixture unavailable.'));if(compact&&p.opponent){const a=el('a','Head-to-head history ›','personal-insight-link');a.href='analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent.name);match.append(a);const diff=p.team.pf/d.week-p.opponent.pf/d.week;match.append(el('p',Math.abs(diff)<.005?'Equal season scoring averages.':(diff>0?name:p.opponent.name)+' averages '+fmt(Math.abs(diff))+' more points per game. Not a projection.','source-note'))}host.append(match);
  const outlook=el('div',null,'personal-detail');outlook.append(el('h3','Your playoff picture'));if(p.odds){for(const [label,value] of [['Playoffs',p.odds.playoff],['First-round bye',p.odds.bye]]){const row=el('div',null,'odds-row'),meter=el('meter');meter.min=0;meter.max=100;meter.value=value;meter.setAttribute('aria-label',label);row.append(el('span',label),el('b',value+'%'),meter);outlook.append(row)}outlook.append(el('small','Model estimates through Week '+d.week+'; not official clinches.'))}else outlook.append(el('p','Matching playoff model unavailable.'));if(compact){const a=el('a','Playoff scenarios ›','personal-insight-link');a.href='analytics/playoff-race.html';outlook.append(a)}host.append(outlook);
+ }
  const links=el('div',null,'personal-links');for(const [label,href] of [[compact?'Franchise':'Career','managers/'+slug(name)+'/'],['Records','managers/record-books.html?manager='+encodeURIComponent(name)+(compact?'#owned-records':'#career-first')],[compact?'Trade history':'Trades','analytics/trade-museum.html?manager='+encodeURIComponent(name)],['Rivalries','analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent?.name??names.find(n=>n!==name))]]){const a=el('a',label);a.href=href;links.append(a)}host.append(links);renderActivity(host,d,race,name);
  if(compact){const activity=host.querySelector('.personal-activity');if(activity){const summary=el('summary','Franchise activity · '+activity.querySelectorAll('.activity-item').length+' updates');const details=el('details',null,'personal-activity-fold');details.append(summary);activity.before(details);details.append(activity)}mountRoster(host,name);}
 }
