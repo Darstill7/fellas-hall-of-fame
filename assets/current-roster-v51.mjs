@@ -32,7 +32,11 @@ export function mountRoster(host,name){
  for(const [label,players] of [['Starters',team.starters],['Bench',team.bench],['IR / reserve',team.reserve],['Taxi',team.taxi]]){
   const section=el('section',null,'roster-group');section.append(el('h4',label+' · '+players.length));
   if(!players.length){section.append(el('p','None in snapshot','source-note'));body.append(section);continue}
-  for(const [i,p] of players.entries()){const row=el('div',null,'roster-row');row.append(el('span',label==='Starters'?data.slots[i]:(p.position||'—'),'roster-slot'),el('strong',p.id==='0'?'Empty slot':p.name),el('small',[p.team,p.status].filter(Boolean).join(' · ')));section.append(row)}body.append(section)
+  for(const [i,p] of players.entries()){const row=el('div',null,'roster-row');row.append(el('span',label==='Starters'?data.slots[i]:(p.position||'—'),'roster-slot'),el('strong',p.id==='0'?'Empty slot':p.name),el('small',[p.team,p.status].filter(Boolean).join(' · ')));if(p.id!=='0'){
+   const name=row.querySelector('strong'),a=el('a',p.name);
+   a.href=new URL('../labs/player-directory-preview.html?player='+encodeURIComponent(p.id),import.meta.url);
+   a.style.textUnderlineOffset='3px';name.replaceChildren(a);
+  }section.append(row)}body.append(section)
  }
  }catch{if(panel.isConnected){loaded=false;body.replaceChildren(el('p','Roster snapshot unavailable. Close and reopen to retry.','source-note'))}}});
  return panel;

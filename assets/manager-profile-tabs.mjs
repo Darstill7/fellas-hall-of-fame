@@ -1428,3 +1428,12 @@ if(main&&tabs){
   window.addEventListener('pageshow',revealDirectTab,{once:true,signal});
  }
 }
+
+// Link each franchise to its own regular-season player leaderboard.
+const legendHost=document.querySelector('[data-franchise-legends]');
+if(legendHost&&profileName){
+ const players=document.createElement('a');
+ players.href='../../labs/player-directory-preview.html?manager='+encodeURIComponent(profileName==='Tom'?'Thommy':profileName);
+ players.className='btn secondary';players.textContent='Explore all starters for '+profileName;
+ legendHost.before(players);
+}

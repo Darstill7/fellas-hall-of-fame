@@ -1,0 +1,21 @@
+name: Player profile coverage
+on:
+  pull_request:
+    paths: ['assets/*player*','scripts/*player*','labs/player-directory-preview.html','data/fellas-central-player-starts-v1.json','data/fellas-next-major-website-bundle-v1.json','.github/workflows/player-profile-v2.yml']
+  push:
+    branches: [main]
+    paths: ['assets/*player*','scripts/*player*','labs/player-directory-preview.html','data/fellas-central-player-starts-v1.json','data/fellas-next-major-website-bundle-v1.json','.github/workflows/player-profile-v2.yml']
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-player-start-log.mjs --check
+      - run: node scripts/test-player-profile-v2.mjs
