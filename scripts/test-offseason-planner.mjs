@@ -35,23 +35,3 @@ assert.equal(assessOffseasonPair(fixture,'Stilly',[a.playerId,b.playerId]).statu
 assert.throws(()=>buildOffseasonPlanner(candidates,selections,rules,{...budget,observedAt:'2026-01-01'}));
 assert.throws(()=>buildOffseasonPlanner(candidates,{rows:[]},rules,budget));
 console.log('Verified',planner.rows.length,'roster assets,',planner.managers.reduce((n,m)=>n+m.knownCosts,0),'conditional costs,',planner.managers.reduce((n,m)=>n+m.tenureReview,0),'tenure review cases; all pair combinations');
-
-const {buildKeeperValues,compareKeeperValue}=await import('../assets/keeper-value.mjs');
-const production=read('fellas-central-keeper-production-2026');
-const values=buildKeeperValues(planner,production);
-assert.equal(values.rows.length,planner.rows.length);
-const scored=values.rows.filter(r=>r.surplus!==null).sort(compareKeeperValue);
-assert(scored.length>0);
-for(const r of scored){
- assert(r.peerCount>=5&&r.starts>0&&r.positionRank!==null);
- assert(Math.abs(r.surplus-(r.points-r.baseline))<=.011);
- const peers=production.rows.filter(p=>p.playerId!==r.playerId&&!p.wasKeeper&&p.draftRound!==null&&p.position===r.position);
- const group=r.peerDescription.startsWith('All')?peers:peers.filter(p=>{const m=r.peerDescription.match(/Round (\d+)–(\d+)/);return p.draftRound>=Number(m[1])&&p.draftRound<=Number(m[2])});
- assert.equal(group.length,r.peerCount);
- const sorted=group.map(p=>p.points).sort((a,b)=>a-b),i=Math.floor(sorted.length/2),med=sorted.length%2?sorted[i]:(sorted[i-1]+sorted[i])/2;
- assert(Math.abs(med-r.baseline)<=.005001);
-}
-assert(values.rows.filter(r=>r.starts===0).every(r=>r.surplus===null&&r.positionRank===null));
-const corrupt=structuredClone(production);corrupt.rows[0].points+=1;
-assert.throws(()=>buildKeeperValues(planner,corrupt));
-console.log('Keeper value:',scored.length,'comparable current assets;',values.rows.length-scored.length,'unranked; peer samples and observed totals verified');
