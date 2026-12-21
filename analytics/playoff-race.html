@@ -78,25 +78,15 @@ function render(data){
   if(teams.some((t,i)=>t.w+t.l!==14 || !Number.isFinite(t.pf) ||
     (i>0 && t.w===teams[i-1].w && t.pf===teams[i-1].pf)))throw Error('Unresolved seeding');
   $('race-title').textContent='2026 Playoffs';
-  $('race-asof').textContent='THE FELLAS · WEEK 15 · FIRST ROUND';
+  $('race-asof').textContent='THE FELLAS · POSTSEASON';
   $('race-subtitle').textContent='First-round byes for '+seed(1)+' and '+seed(2)+'.';
   $('race-status').textContent='Final regular-season standings · 70 games · Week 14 complete';
-  $('record-bounds-title').textContent='First-round matchups';
+  $('record-bounds-title').textContent='Playoff matchups';
   const note=$('record-bounds-note'), host=$('record-bounds-results');
   note.textContent=teams[5].w===teams[6].w
    ? clean(managers[5])+' earned the final berth by '+fmt(teams[5].pf-teams[6].pf)+' points over '+clean(managers[6])+'.'
    : 'Six teams qualified for the championship bracket.';
-  host.replaceChildren();
-  for(const [a,b] of [[3,6],[4,5]]){
-   const card=document.createElement('article');
-   for(const i of [a,b]){
-    const row=document.createElement('strong');
-    row.style.display='block';
-    row.textContent=seed(i);
-    card.append(row);
-   }
-   host.append(card);
-  }
+  host.textContent='Loading verified matchups…';
   host.nextElementSibling.hidden=true;
   const bowl=document.createElement('section');
   bowl.className='command';
@@ -104,8 +94,11 @@ function render(data){
   bowl.textContent='Loading Shitter Bowl…';
   host.closest('section').after(bowl);
   Promise.all([loadLeagueData('shitterBowl2026'),import('../assets/shitter-bowl-2026.mjs')])
-   .then(([board,m])=>m.renderBowl(bowl,board,managers.slice(6).map(clean)))
-   .catch(()=>{bowl.textContent='Shitter Bowl standings unavailable. Please check back later.'});
+   .then(([board,m])=>{
+    m.renderRounds(board,managers.map(clean));
+    m.renderBowl(bowl,board,managers.slice(6).map(clean));
+   })
+   .catch(()=>{if(!host.children.length)host.textContent='Matchups unavailable.';bowl.textContent='Shitter Bowl standings unavailable. Please check back later.'});
   for(const id of ['command-title','race-week','sos-title'])$(id).closest('section').style.display='none';
   const table=$('race-standings').closest('section');
   table.querySelector('h2').textContent='Final regular-season standings';

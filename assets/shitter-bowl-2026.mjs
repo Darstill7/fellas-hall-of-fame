@@ -36,3 +36,57 @@ export function renderBowl(host,board,field){
  host.replaceChildren(node('h2','Shitter Bowl'),node('p',status),wrap,
   node('small','Lowest combined score across Weeks 15–17 loses. Only verified finals count.'));
 }
+
+// Pairings come from the reviewed bracket. Advancement alone never implies reseeding.
+export function renderRounds(board,field){
+ const get=id=>document.getElementById(id);
+ const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+ const seed=name=>field.indexOf(name)+1;
+ const titles=['First round','Semifinals','Championship'];
+ const rounds=board.rounds;
+ if(!Array.isArray(rounds)||!rounds.length||rounds.length>3)throw Error('Missing rounds');
+ let eligible=field.slice(2,6);
+ const sections=rounds.map(({week,status,games},i)=>{
+  const final=status==='final';
+  if(week!==15+i||(!final&&(status!=='preview'||i!==rounds.length-1))||
+     games.length!==(i===2?1:2))throw Error('Invalid round');
+  const entrants=games.flatMap(g=>[g.home,g.away]);
+  if(new Set(entrants).size!==eligible.length||entrants.some(n=>!eligible.includes(n)))
+   throw Error('Invalid playoff field');
+  const grid=document.createElement('div');
+  grid.className='result-grid';
+  for(const game of games){
+   const {home,away,homeScore,awayScore,winner}=game;
+   if(final?(!Number.isFinite(homeScore)||!Number.isFinite(awayScore)||homeScore===awayScore||
+      winner!==(homeScore>awayScore?home:away)):(homeScore!=null||awayScore!=null||winner!=null))
+    throw Error('Invalid matchup');
+   const card=document.createElement('article');
+   for(const name of [home,away].sort((a,b)=>seed(a)-seed(b))){
+    const row=node('strong','#'+seed(name)+' '+name);
+    row.style.display='block';
+    if(final)row.append(node('span',' · '+(name===home?homeScore:awayScore).toFixed(2)));
+    card.append(row);
+   }
+   if(final)card.append(node('small',i===2?winner+' wins the championship':winner+' advances'));
+   grid.append(card);
+  }
+  eligible=games.map(g=>g.winner);
+  if(!i)eligible.push(...field.slice(0,2));
+  return grid;
+ });
+ const last=rounds.at(-1),final=last.status==='final',i=rounds.length-1;
+ if(board.throughWeek!==(final?last.week:i?last.week-1:null))throw Error('Inconsistent scoring windows');
+ const host=get('record-bounds-results');
+ get('race-asof').textContent='THE FELLAS · WEEK '+last.week+' · '+titles[i].toUpperCase();
+ get('record-bounds-title').textContent=i===0&&!final?'First-round matchups':titles[i]+(final?' results':' matchups');
+ if(final)get('race-subtitle').textContent=i===2?eligible[0]+' wins the 2026 championship.':
+  eligible.join(' · ')+' advance. Next pairings pending verification.';
+ else if(i)get('race-subtitle').textContent='Matchups confirmed for Week '+last.week+'. Scores pending verification.';
+ host.replaceChildren(...sections.pop().children);
+ if(sections.length){
+  const archive=document.createElement('details');
+  archive.append(node('summary','Earlier playoff results'));
+  sections.forEach((grid,index)=>archive.append(node('h3',titles[index]),grid));
+  host.after(archive);
+ }
+}
