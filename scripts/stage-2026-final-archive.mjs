@@ -121,12 +121,12 @@ export function buildArchive({snapshot,regular,awards,board,codes,regularLedger}
   const played=titleMatches.filter(g=>[g.home,g.away].includes(manager));
   return {manager,championships:Number(manager===readiness.champion),runnerUp:Number(manager===readiness.runnerUp),playoffAppearances:Number(seeded.indexOf(manager)<6),titleBracketWins:played.filter(g=>g.winner===manager).length,titleBracketLosses:played.filter(g=>g.loser===manager).length,shitterAwards:Number(manager===readiness.shitter),finish:ranks.find(r=>r.manager===manager).rank};
  });
- return {schema:'fellas-2026-final-archive-review-v1',season:2026,status:'REVIEW_REQUIRED',leagueId,providerWeek:state.week,
+ return {schema:'fellas-2026-final-archive-review-v1',season:2026,status:'REVIEW_REQUIRED',leagueId,providerFinality:'2026 Week 17 closed',
   sources:['Sleeper winners_bracket and losers_bracket','Sleeper explicit matchups 15–17','2025 signed-off placement-code control','Verified 2026 regular season and published postseason board'],
   placementCodes:codes,finishers:ranks,champion:readiness.champion,runnerUp:readiness.runnerUp,shitterOfTheYear:readiness.shitter,
   championshipMatches:titleMatches,placementGames:all.filter(g=>g.placementCode!==null),bracketGames:all,
   bowl:board.rows,regularSeasonAwards:{...awards,status:'complete',champion:readiness.champion},careerDelta,
-  rawEvidence:snapshot,archivePublication:'REVIEW_REQUIRED',remaining:['Review final placements and award outcomes','Apply reviewed receipt to historical source archives and regenerate existing date-scoped public projections with full CI']};
+  rawEvidence:{league:{league_id:league.league_id,season:league.season,sport:league.sport,total_rosters:league.total_rosters,settings:league.settings},games,brackets},archivePublication:'REVIEW_REQUIRED',remaining:['Review final placements and award outcomes','Apply reviewed receipt to historical source archives and regenerate existing date-scoped public projections with full CI']};
 }
 async function get(path){const r=await fetch(root+path,{signal:AbortSignal.timeout(20000)});assert(r.ok,path+' HTTP '+r.status);return r.json()}
 async function sample(id,withState=true){
