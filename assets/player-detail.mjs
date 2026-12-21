@@ -1,0 +1,112 @@
+import {loadLeagueData} from './league-data.mjs';
+import {buildOffseasonPlanner} from './offseason-planner.mjs';
+import {fellasLeague,managerSlug,normalizeManager} from './league-config.mjs';
+
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+function link(text,url){const a=node('a',text);a.href=url;return a}
+function manager(name){
+ const m=normalizeManager(name);
+ return fellasLeague.managers.includes(m)?link(m,'../managers/'+managerSlug(m)+'/'):node('span',m);
+}
+function grid(head,rows){
+ const table=node('table',null,'player-production-table'),tr=table.createTHead().insertRow();
+ for(const name of head){const th=node('th',name);th.scope='col';tr.append(th)}
+ const body=table.createTBody();
+ for(const values of rows){const row=body.insertRow();for(const value of values)row.insertCell().append(value)}
+ return table;
+}
+function select(label,options){
+ const field=node('label',label),input=node('select');field.append(input);
+ for(const [key,title] of options)input.add(new Option(title,key));
+ return {field,input};
+}
+function log(section,rows){
+ const choices=(key,title)=>[['',title],...[...new Set(rows.map(r=>r[key]))].sort((a,b)=>key==='year'?b-a:a.localeCompare(b)).map(v=>[v,v])];
+ const year=select('Season',choices('year','All seasons')),owner=select('Manager',choices('manager','All managers'));
+ const order=select('Order',[['new','Latest'],['high','Highest'],['low','Lowest']]);
+ const filters=node('div',null,'pp-filters'),summary=node('p',null,'pp-summary'),out=node('div'),more=node('button','Show more starts','player-more');
+ summary.role='status';filters.append(year.field,owner.field,order.field);
+ section.append(filters,summary,out,more);
+ let limit=8;
+ function draw(){
+  const found=rows.filter(r=>(!year.input.value||String(r.year)===year.input.value)&&(!owner.input.value||r.manager===owner.input.value));
+  found.sort((a,b)=>(order.input.value==='high'?b.points-a.points:order.input.value==='low'?a.points-b.points:0)||b.year-a.year||b.week-a.week);
+  const sum=found.reduce((s,r)=>s+Math.round(r.points*100),0)/100;
+  summary.textContent=found.length?found.length+' '+(found.length===1?'start':'starts')+' · '+fmt(sum)+' pts · '+fmt(sum/found.length)+' per start':'No starts for these filters.';
+  out.replaceChildren();more.hidden=found.length<=limit;
+  if(found.length)out.append(grid(['Week','Manager','Against','Pts'],found.slice(0,limit).map(r=>[r.year+' W'+r.week,manager(r.manager),r.opponent,fmt(r.points)])));
+ }
+ filters.onchange=()=>{limit=8;draw()};more.onclick=()=>{limit+=12;draw()};draw();
+}
+export function eventsFor(id,drafts,adds,trades){
+ const events=[];
+ for(const d of drafts.rows)if(d.provider==='sleeper'&&String(d.playerId)===id)
+  events.push({date:String(d.year),kind:d.keeper?'Kept':'Drafted',label:'Round '+d.round+' · Pick '+d.overall,owner:d.manager});
+ for(const a of adds.rows)if(a.receipt.players?.some(p=>String(p.id)===id))
+  events.push({date:a.receipt.date,kind:a.receipt.type==='waiver'?'Waivers':'Added',label:'Week '+a.receipt.week+(a.bid!=null?' · $'+a.bid:''),owner:a.manager});
+ for(const t of trades)for(const side of t.sides)if(side.source_status==='VERIFIED_SOURCE'&&side.incoming?.some(p=>String(p.id)===id)){
+  const from=t.sides.filter(s=>s.outgoing?.some(p=>String(p.id)===id));
+  events.push({date:t.date,kind:'Traded',label:from.length===1?'From '+from[0].manager:'Trade receipt',owner:side.manager,trade:t.id});
+ }
+ return events.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+}
+async function historyPanel(section,id){
+ const [drafts,adds,trades]=await Promise.all(['draftReceipts','acquisitionReceipts','trades'].map(loadLeagueData));
+ const events=eventsFor(id,drafts,adds,trades);
+ section.append(node('p','Sleeper drafts and keepers from '+drafts.rows.filter(d=>d.provider==='sleeper').map(d=>d.year).filter((y,i,a)=>a.indexOf(y)===i).join(' and ')+'. Recorded pickups and trades may leave gaps between owners.','player-context'));
+ const list=node('ol',null,'pp-history');section.append(list);
+ const paint=kind=>{
+  list.replaceChildren();
+  for(const e of events.filter(e=>!kind||e.kind===kind)){
+   const row=node('li'),action=node('div');action.append(node('strong',e.kind+' · '),manager(e.owner));
+   action.append(e.trade?link(e.label+' ↗','../analytics/trade-museum.html?trade='+encodeURIComponent(e.trade)):node('small',e.label));
+   row.append(node('time',e.date),action);list.append(row);
+  }
+  if(!list.children.length)list.append(node('li','No matching receipts.'));
+ };
+ if(events.length>5){const filter=select('Activity',[['','All activity'],...[...new Set(events.map(e=>e.kind))].map(x=>[x,x])]);filter.input.onchange=()=>paint(filter.input.value);list.before(filter.field)}
+ paint('');
+}
+export function enhance(host,p){
+ const hero=host.querySelector('.player-profile-hero');
+ const nav=node('nav',null,'pp-nav');nav.setAttribute('aria-label','Player sections');
+ const games=node('section'),moves=node('section');
+ games.append(node('h3','Game log'));moves.append(node('h3','Roster history'));
+ const season=host.querySelector('.player-season-trend'),ranks=host.querySelector('.player-season-finishes');
+ const tables=[...host.querySelectorAll(':scope > section')].filter(s=>!s.className);
+ const highlights=node('div',null,'pp-extremes');
+ const pending=node('p','Loading verified starts…','player-context');
+ games.append(pending);
+ const watch=host.querySelector('.player-milestone-watch'),awards=host.querySelector('.player-achievements');
+ hero.after(nav);host.append(...[highlights,watch,awards,season,...tables,games,ranks,moves].filter(Boolean));
+ for(const [title,target] of [['Seasons',season],['Managers',tables[1]],['Game log',games],['NFL ranks',ranks],['History',moves]]){
+  if(!target)continue;
+  const b=node('button',title);b.type='button';b.onclick=()=>{target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})};nav.append(b);
+ }
+ const meta=node('p',p.coverage.years[0]+'–'+p.coverage.year+' · Regular season through W'+p.coverage.throughWeek,'pp-meta');
+ hero.append(meta);
+ const share=node('button','Copy link','pp-copy');share.type='button';
+ share.onclick=async()=>{const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('player',p.playerId);
+  try{await navigator.clipboard.writeText(url.href);share.textContent='Copied'}catch{const field=node('input');field.readOnly=true;field.value=url.href;field.setAttribute('aria-label','Player link');hero.append(field);field.select();share.remove()}};
+ hero.prepend(share);
+ loadLeagueData('playerStartIndex').then(index=>{
+  const rows=index.get(p.playerId);if(!rows)throw Error('Incomplete history');
+  pending.remove();log(games,rows);
+  for(const [label,metric] of [['Highest start',Math.max],['Lowest start',Math.min]]){
+   const value=metric(...rows.map(r=>r.points)),ties=rows.filter(r=>r.points===value),r=ties.at(-1);
+   const card=node('div');card.append(node('small',label),node('strong',fmt(value)+' pts'),node('span',r.year+' W'+r.week+' · '+r.manager),node('small','vs '+r.opponent+(ties.length>1?' · '+ties.length+' tied':'')));highlights.append(card);
+   if(rows.length===1){card.firstChild.textContent='Only recorded start';break}
+  }
+ }).catch(()=>{pending.textContent='Full log unavailable. Latest recorded starts shown below.';if(p.recent.length)games.append(grid(['Week','Manager','Pts'],[...p.recent].reverse().map(r=>[r.year+' W'+r.week,manager(r.manager),fmt(r.points)])))});
+ rosterHistory(moves,p);
+}
+export function rosterHistory(moves,p){
+ historyPanel(moves,p.playerId).catch(()=>moves.append(node('p','Roster receipts unavailable.')));
+ if(p.currentManager)Promise.all(['keeperCandidates','keeperSelections','keeperRules','rosterBudget'].map(loadLeagueData)).then(args=>{
+  const planner=buildOffseasonPlanner(...args),r=planner.rows.find(x=>x.playerId===p.playerId&&x.manager===p.currentManager);
+  if(!r)return;
+  const label=r.tenureStatus==='exhausted'?'Tenure exhausted':r.conditionalRound==null?'Round pending review':'Conditional round '+r.conditionalRound+(r.tenureStatus!=='known'?' · Tenure under review':'');
+  moves.querySelector('h3').after(node('p',planner.season+' keeper · '+label,'pp-summary'));
+ }).catch(()=>moves.append(node('p','Keeper round unavailable.','player-context')));
+}

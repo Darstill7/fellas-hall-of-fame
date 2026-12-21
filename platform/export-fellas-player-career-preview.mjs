@@ -6,9 +6,12 @@ const db=new DatabaseSync('data-integrity/fellas-central-v1.sqlite',{readOnly:tr
 const norm=n=>n==='Tom'?'Thommy':n;
 try{
  const latest=db.prepare('SELECT year,week FROM regular_matchup ORDER BY year DESC,week DESC LIMIT 1').get();
- const official=new Map();
+ const official=new Map(),opponents=new Map();
  for(const {payload} of db.prepare("SELECT payload FROM matchup WHERE json_extract(payload,'$.stage')='regular'").all()){
-  const g=JSON.parse(payload);for(const [manager,score] of [[g.home,g.homeScore],[g.away,g.awayScore]])official.set([g.year,g.week,norm(manager)].join(':'),Math.round(score*100));
+  const g=JSON.parse(payload);
+  opponents.set([g.year,g.week,norm(g.home)].join(':'),norm(g.away));
+  opponents.set([g.year,g.week,norm(g.away)].join(':'),norm(g.home));
+  for(const [manager,score] of [[g.home,g.homeScore],[g.away,g.awayScore]])official.set([g.year,g.week,norm(manager)].join(':'),Math.round(score*100));
  }
  const receipts=db.prepare(`SELECT s.year,s.week,s.roster,s.player_id,s.points,i.manager,json_extract(s.payload,'$.name') AS name,json_extract(s.payload,'$.position') AS position FROM starter s JOIN identity i USING(year,roster) ORDER BY s.year,s.week,s.roster,s.player_id`).all();
  const lineups=new Map();for(const r of receipts){const k=[r.year,r.week,norm(r.manager)].join(':');if(!lineups.has(k))lineups.set(k,[]);lineups.get(k).push(r)}
@@ -36,5 +39,15 @@ try{
  const currentComplete=accepted.filter(([k])=>k.startsWith(latest.year+':'+latest.week+':')).length===10;
  // Remaining regular-season opportunities are a ceiling, never a forecast.
  const remaining=latest.year===fellasLeague.season?Math.max(0,fellasLeague.regularSeasonWeeks-latest.week):0;
- process.stdout.write(JSON.stringify({schema:'fellas-central-player-career-preview-v1',status:'development-preview-not-published',coverage:{year:latest.year,throughWeek:latest.week,acceptedLineups:accepted.length,starterObservations:accepted.length*9,years:[...new Set(accepted.flatMap(([,a])=>a.map(r=>r.year)))].sort(),currentComplete,remainingRegularWeeks:remaining},scope:'Observed score-reconciled regular-season starters only; incomplete historical coverage; manager production is not continuous ownership.',players:out},null,2)+'\n');
+ if(process.argv.includes('--start-log')){
+  const managers=[...new Set(out.flatMap(p=>p.managerProduction.map(r=>r.manager)))].sort();
+  const starts={};
+  for(const p of out)starts[p.playerId]=players.get(p.playerId).starts.map(r=>{
+   const opponent=opponents.get([r.year,r.week,r.manager].join(':'));
+   assert(managers.includes(opponent)&&opponent!==r.manager);
+   return [r.year,r.week,managers.indexOf(r.manager),managers.indexOf(opponent),r.points];
+  });
+  const coverage={year:latest.year,throughWeek:latest.week,acceptedLineups:accepted.length,starterObservations:accepted.length*9,years:[...new Set(accepted.flatMap(([,a])=>a.map(r=>r.year)))].sort(),currentComplete,remainingRegularWeeks:remaining};
+  process.stdout.write(JSON.stringify({schema:'fellas-central-player-starts-v1',coverage,managers,starts})+'\n');
+ }else process.stdout.write(JSON.stringify({schema:'fellas-central-player-career-preview-v1',status:'development-preview-not-published',coverage:{year:latest.year,throughWeek:latest.week,acceptedLineups:accepted.length,starterObservations:accepted.length*9,years:[...new Set(accepted.flatMap(([,a])=>a.map(r=>r.year)))].sort(),currentComplete,remainingRegularWeeks:remaining},scope:'Observed score-reconciled regular-season starters only; incomplete historical coverage; manager production is not continuous ownership.',players:out},null,2)+'\n');
 }finally{db.close()}

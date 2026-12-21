@@ -4,6 +4,7 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
+ playerStarts:'fellas-central-player-starts-v1.json',
  rosterBudget:'fellas-central-roster-budget-2026.json',
  shitterBowl2026:'fellas-central-shitter-bowl-2026.json',
  tradeGrades:'fellas-central-trade-grades-v1.json',
@@ -135,6 +136,18 @@ export function loadTransactionReceiptEvidence(year,week){
 
 const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadLeagueData(key){
+ if(key==='playerStartIndex'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('playerCareerPreview'),loadLeagueData('playerStarts')]).then(([career,doc])=>{
+   if(doc.schema!=='fellas-central-player-starts-v1'||doc.coverage.year!==career.coverage.year||doc.coverage.throughWeek!==career.coverage.throughWeek)throw Error('Game log coverage mismatch');
+   const index=new Map();
+   for(const p of career.players){
+    const rows=doc.starts[p.playerId]?.map(([year,week,m,o,points])=>({year,week,manager:doc.managers[m],opponent:doc.managers[o],points:points/100}));
+    if(rows?.length===p.starts&&rows.every(r=>r.manager&&r.opponent&&r.manager!==r.opponent&&Number.isInteger(r.week)&&r.week>0&&r.week<=14)&&rows.reduce((n,r)=>n+Math.round(r.points*100),0)===Math.round(p.points*100))index.set(p.playerId,rows);
+   }
+   return index;
+  }).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(previewKeys.has(key))return loadLeagueData('nextMajorResearchBundle').then(bundle=>bundle[key]);
  if(key==='nextMajorResearchBundle'){
   if(!pending.has(key))pending.set(key,Promise.all([
@@ -177,7 +190,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['rosterBudget','shitterBowl2026','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['playerStarts','rosterBudget','shitterBowl2026','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';

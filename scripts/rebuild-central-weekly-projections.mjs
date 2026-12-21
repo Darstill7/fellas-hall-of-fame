@@ -15,7 +15,8 @@ const researchBundle='data/fellas-next-major-website-bundle-v1.json';
 // Once explicitly installed, research follows the same reviewed weekly rollback boundary.
 // Initial publication is never triggered by ordinary weekly matchup approval.
 const researchEnabled=fs.existsSync(researchBundle);
-if(researchEnabled)published.push(researchBundle);
+const startPath='data/fellas-central-player-starts-v1.json';
+if(researchEnabled)published.push(researchBundle,startPath);
 const previous=check?null:new Map(published.map(path=>[path,fs.existsSync(path)?fs.readFileSync(path):null]));
 try{
  for(const name of exporters)run('platform/export-fellas-'+name+'.mjs',check?['--check']:[]);
@@ -61,6 +62,10 @@ if(researchEnabled){
   execFileSync(process.execPath,['scripts/install-next-major-publication.mjs'],{stdio:'inherit',env:{...process.env,FELLAS_APPROVE_RESEARCH_PUBLICATION:'YES'}});
  }
  run('scripts/install-next-major-publication.mjs',['--check']);
+ const log=execFileSync(process.execPath,['platform/export-fellas-player-career-preview.mjs','--start-log'],{maxBuffer:32*1024*1024});
+ if(!check)fs.writeFileSync(startPath,log);
+ assert(fs.readFileSync(startPath).equals(log),'Player starts differ from central starter evidence');
+ run('scripts/build-player-start-log.mjs',['--check']);
 }
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const source=read('data/unified_record_book_2016_2026.json'),projection=read('data/fellas-central-matchups-v1.json');
