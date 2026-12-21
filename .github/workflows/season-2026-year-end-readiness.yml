@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/season-2026-year-end-readiness.yml'
       - 'scripts/*season-2026-year-end-readiness.mjs'
+      - 'scripts/*stage-2026-final-archive.mjs'
+      - 'data-integrity/season-close/2026-final-archive-review.json'
       - 'data/fellas-central-shitter-bowl-2026.json'
       - 'data/fellas-central-statistical-awards-v1.json'
       - 'data-integrity/postseason-editorial/**'
@@ -12,12 +14,19 @@ on:
     paths:
       - '.github/workflows/season-2026-year-end-readiness.yml'
       - 'scripts/*season-2026-year-end-readiness.mjs'
+      - 'scripts/*stage-2026-final-archive.mjs'
+      - 'data-integrity/season-close/2026-final-archive-review.json'
       - 'data/fellas-central-shitter-bowl-2026.json'
       - 'data/fellas-central-statistical-awards-v1.json'
       - 'data-integrity/postseason-editorial/**'
+  schedule:
+    - cron: '45 14 * 12,1 *'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: archive-2026-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-24.04
@@ -32,3 +41,54 @@ jobs:
           node scripts/build-2026-shitter-bowl.mjs --check
           node scripts/test-season-2026-year-end-readiness.mjs
           node scripts/season-2026-year-end-readiness.mjs
+          node scripts/test-stage-2026-final-archive.mjs
+      - name: Verify historical control against Sleeper
+        if: github.event_name == 'pull_request' && github.head_ref == 'development/final-archive-2026'
+        run: node scripts/stage-2026-final-archive.mjs --probe
+      - name: Verify archive receipt against fresh evidence
+        if: github.event_name == 'pull_request' && github.head_ref == 'automation/final-archive-2026'
+        run: node scripts/stage-2026-final-archive.mjs --check
+  stage:
+    needs: audit
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect final archive evidence
+        id: collect
+        run: |
+          set -euo pipefail
+          if [[ $(date -u +%Y%m%d) > 20270115 ]]; then
+            echo "2026 final archive automatic collection retired" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node scripts/stage-2026-final-archive.mjs --stage
+      - name: Stage a review-only receipt
+        if: steps.collect.outputs.status == 'VERIFIED_ARCHIVE_CANDIDATE'
+        run: |
+          set -euo pipefail
+          path=data-integrity/season-close/2026-final-archive-review.json
+          branch=automation/final-archive-2026
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          git add "$path"
+          test "$(git diff --cached --name-only)" = "$path"
+          git diff --exit-code
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git fetch origin "refs/heads/$branch"
+            git show "FETCH_HEAD:$path" | cmp - "$path"
+            echo "Existing review receipt matches fresh evidence. No overwrite."
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Stage verified 2026 final archive for Commissioner review"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          echo "Verified final archive ready for Commissioner review: [review branch](https://github.com/$GITHUB_REPOSITORY/tree/$branch)" >> "$GITHUB_STEP_SUMMARY"
+          echo "No public archive was changed. Historical application and certification require review." >> "$GITHUB_STEP_SUMMARY"
