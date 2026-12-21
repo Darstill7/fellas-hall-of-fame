@@ -1,10 +1,10 @@
 name: Player profile coverage
 on:
   pull_request:
-    paths: ['assets/*player*','scripts/*player*','labs/player-directory-preview.html','data/fellas-central-player-starts-v1.json','data/fellas-next-major-website-bundle-v1.json','.github/workflows/player-profile-v2.yml']
+    paths: ['data/sleeper-title-starts-2020-2025.json','assets/*player*','scripts/*player*','labs/player-directory-preview.html','data/fellas-central-player-starts-v1.json','data/fellas-next-major-website-bundle-v1.json','.github/workflows/player-profile-v2.yml']
   push:
     branches: [main]
-    paths: ['assets/*player*','scripts/*player*','labs/player-directory-preview.html','data/fellas-central-player-starts-v1.json','data/fellas-next-major-website-bundle-v1.json','.github/workflows/player-profile-v2.yml']
+    paths: ['data/sleeper-title-starts-2020-2025.json','assets/*player*','scripts/*player*','labs/player-directory-preview.html','data/fellas-central-player-starts-v1.json','data/fellas-next-major-website-bundle-v1.json','.github/workflows/player-profile-v2.yml']
 permissions:
   contents: read
 jobs:
@@ -19,3 +19,4 @@ jobs:
           node-version: '22'
       - run: node scripts/build-player-start-log.mjs --check
       - run: node scripts/test-player-profile-v2.mjs
+      - run: node scripts/test-player-playoffs.mjs

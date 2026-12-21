@@ -1436,4 +1436,17 @@ if(legendHost&&profileName){
  players.href='../../labs/player-directory-preview.html?manager='+encodeURIComponent(profileName==='Tom'?'Thommy':profileName);
  players.className='btn secondary';players.textContent='Explore all starters for '+profileName;
  legendHost.before(players);
+ const name=profileName==='Tom'?'Thommy':profileName;
+ const grid=document.querySelector('.manager-home-hub-grid');
+ if(grid){
+  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./player-archive.css',import.meta.url);document.head.append(css);
+  const fold=document.createElement('details'),summary=document.createElement('summary'),body=document.createElement('div');
+  fold.className='pa-franchise';summary.textContent='Playoff lineups · 2020–25';fold.append(summary,body);grid.after(fold);
+  fold.addEventListener('toggle',async()=>{
+   if(!fold.open||body.dataset.ready)return;
+   body.dataset.ready='yes';body.textContent='Loading playoff history…';
+   try{await (await import('./player-archive.mjs')).franchisePlayoffs(body,name)}
+   catch{delete body.dataset.ready;body.textContent='Playoff history unavailable. Reopen to retry.'}
+  });
+ }
 }

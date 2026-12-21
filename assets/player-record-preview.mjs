@@ -34,7 +34,8 @@ export function renderPlayerRecordPortfolio(host,data,playerId){
  host.replaceChildren();const p=playerRecordPortfolio(data,playerId);
  host.append(el('h2','Championship record portfolio'));
  if(!p){host.append(el('p','No qualifying linked championship starter observations.'));return;}
- host.append(el('p',p.name+' · '+p.recordCount+' scoped records held · '+p.records.length+' qualifying categories'));
+ const intro=el('p'),profile=el('a',p.name);profile.href='player-directory-preview.html?player='+encodeURIComponent(p.playerId);
+ intro.append(profile,' · '+p.recordCount+' scoped records held · '+p.records.length+' qualifying categories');host.append(intro);
  const list=el('ul');for(const r of p.records){const li=el('li',recordDisplayTitle(data.categories.find(c=>c.id===r.id)??r)+' — #'+r.rank+' · '+fmt(r.value)+' '+r.unit+(r.holder?' · Record holder':''));list.append(li)}host.append(list);
 }
 export function mountPlayerRecordPreview(host,data){

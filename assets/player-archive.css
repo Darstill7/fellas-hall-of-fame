@@ -1,0 +1,26 @@
+.pa-compare,.pa-franchise{background:#0e1e2c;border:1px solid #30495d;border-radius:12px;margin:0 0 16px;color:#f4f1e8;line-height:1.45}
+.pa-franchise{margin:12px 0;font-size:15px;text-align:left}
+.pa-franchise>summary,.pa-compare>summary{color:#edcc83;font-weight:700;cursor:pointer;padding:14px 16px;min-height:46px}
+.pa-franchise>div,.pa-compare>div{padding:0 16px 12px}
+.pa-controls{display:grid;grid-template-columns:1fr 1.2fr .8fr;gap:8px}
+.pa-controls input,.pa-controls select{min-width:0;max-width:100%;font:inherit;font-size:16px;color:#fff;background:#081520;border:1px solid #385065;border-radius:8px;padding:9px;min-height:44px}
+.pa-pair{display:grid;grid-template-columns:1fr minmax(0,1.2fr) 1fr;align-items:center;text-align:center;gap:5px;padding:11px 0;border-top:1px solid #294053;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pa-pair:first-child{grid-template-columns:1fr 24px 1fr;font-size:16px}
+.pa-pair b:first-child{color:#8ce1d3}
+.pa-pair span,.pa-game small,.pa-stats small{display:block;font-size:12px;color:#adc0d0}
+.pa-game{border-top:1px solid #2b4154;font-variant-numeric:tabular-nums}
+.pa-game>summary{display:flex;gap:8px;align-items:center;padding:14px 0;cursor:pointer;font-size:14px}
+.pa-game>summary strong{margin-left:auto;color:#8ce1d3;text-align:right}
+.pa-game>summary:after{content:'+';color:#edcc83;font-size:18px}
+.pa-game[open]>summary:after{content:'−'}
+.pa-team{padding:10px 12px;background:#132738;border-radius:8px;margin-bottom:12px}
+.pa-team h4{margin:4px 0 12px;font-size:15px}
+.pa-row{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:6px;min-height:44px;border-top:1px solid #2e4557;font-size:14px}
+.pa-row a{color:#edcc83;text-underline-offset:3px;padding:10px 0}
+.pa-stats{display:grid;grid-template-columns:repeat(3,1fr);padding:0 0 14px;text-align:center}
+.pa-stats strong{font-size:22px;color:#8ce1d3}
+.pa-stats div+div{border-left:1px solid #30495d}
+@media(max-width:620px){.pa-controls{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.pa-controls input{grid-column:1/-1}.pa-pair{font-size:13px}.pa-game>summary{font-size:13px}.pa-team{padding:8px}.pa-franchise>div,.pa-compare>div{padding:0 10px 10px}}
+.pa-stage{display:flex;gap:4px;padding:4px;background:#101f2c;border:1px solid #2d4356;border-radius:12px;margin:14px 0;width:fit-content;max-width:100%}
+.pa-stage button{border:0;background:transparent;text-align:center;font-size:13px;font-weight:650;color:#b1c4d3}
+.pa-stage button[aria-pressed=true]{background:#e8c67c;color:#0b1723}

@@ -4,6 +4,7 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
+ titleStarts:'sleeper-title-starts-2020-2025.json',
  playerStarts:'fellas-central-player-starts-v1.json',
  rosterBudget:'fellas-central-roster-budget-2026.json',
  shitterBowl2026:'fellas-central-shitter-bowl-2026.json',
@@ -136,6 +137,10 @@ export function loadTransactionReceiptEvidence(year,week){
 
 const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadLeagueData(key){
+ if(key==='playerPostseason'){
+  if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('titleStarts'),loadLeagueData('playoffBrackets'),loadLeagueData('playerCareerPreview'),import('./player-playoffs.mjs')]).then(([source,brackets,career,m])=>m.postseasonIndex(source,brackets,career)).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='playerStartIndex'){
   if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('playerCareerPreview'),loadLeagueData('playerStarts')]).then(([career,doc])=>{
    if(doc.schema!=='fellas-central-player-starts-v1'||doc.coverage.year!==career.coverage.year||doc.coverage.throughWeek!==career.coverage.throughWeek)throw Error('Game log coverage mismatch');

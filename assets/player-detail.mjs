@@ -84,10 +84,11 @@ export function enhance(host,p){
   if(!target)continue;
   const b=node('button',title);b.type='button';b.onclick=()=>{target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})};nav.append(b);
  }
+ import('./player-archive.mjs').then(m=>m.mountArchive(host,p.playerId,nav,ranks||moves)).catch(()=>{if(nav.isConnected)nav.after(node('p','Postseason archive unavailable.','player-context'))});
  const meta=node('p',p.coverage.years[0]+'–'+p.coverage.year+' · Regular season through W'+p.coverage.throughWeek,'pp-meta');
  hero.append(meta);
  const share=node('button','Copy link','pp-copy');share.type='button';
- share.onclick=async()=>{const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('player',p.playerId);
+ share.onclick=async()=>{const url=new URL(location.href);url.hash='';for(const key of ['q','sort','manager','position'])url.searchParams.delete(key);url.searchParams.set('player',p.playerId);
   try{await navigator.clipboard.writeText(url.href);share.textContent='Copied'}catch{const field=node('input');field.readOnly=true;field.value=url.href;field.setAttribute('aria-label','Player link');hero.append(field);field.select();share.remove()}};
  hero.prepend(share);
  loadLeagueData('playerStartIndex').then(index=>{
