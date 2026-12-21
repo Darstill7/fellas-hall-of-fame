@@ -1,3 +1,5 @@
+import {tmpdir} from 'node:os';
+import {join,resolve,dirname} from 'node:path';
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -8,7 +10,7 @@ const seasonGames=ledger.games.filter(g=>g.year===2026&&g.stage==='regular');
 const latestWeek=Math.max(0,...seasonGames.map(g=>g.week));
 const fixtureWeek=latestWeek+1;
 const lastFive=seasonGames.filter(g=>g.week===latestWeek);
-if(lastFive.length!==5||fixtureWeek>14)throw Error('Fixture needs five verified current-week games and an eligible next week');
+if(lastFive.length!==5||latestWeek>14)throw Error('Fixture needs five verified current-week games within the regular season');
 const file='data-integrity/sleeper-sync-candidates/2026-week'+fixtureWeek+'.json';
 const usingReviewedCandidate=fs.existsSync(file);
 // When a real next-week candidate is staged for review, exercise its dry-run
@@ -30,8 +32,35 @@ try{
  const rejected=run('NO');
  if(rejected.status===0||!rejected.stderr.includes('Human approval required'))throw Error('Approval safeguard failed: '+rejected.stderr);
  const approved=run('YES');
- if(approved.status!==0||!approved.stdout.includes('DRY RUN PASS'))throw Error('Synthetic dry-run failed: '+approved.stderr+' '+approved.stdout);
+ if(latestWeek===14){
+  // After the finale the regular-season importer must reject another week.
+  if(approved.status===0 || !approved.stderr.includes('Noncontiguous or postseason week'))
+   throw Error('Postseason boundary was not enforced: '+approved.stderr);
+  // Retain a positive dry run by replaying the approved finale in isolation.
+  const dir=fs.mkdtempSync(join(tmpdir(),'fellas-rehearsal-'));
+  try{
+   const finale='data-integrity/sleeper-sync-candidates/2026-week14.json';
+   for(const path of [ledgerPath,sourceFiles[1],sourceFiles[2],finale]){
+    const target=join(dir,path);
+    fs.mkdirSync(dirname(target),{recursive:true});
+    fs.copyFileSync(path,target);
+   }
+   const prior=read(ledgerPath);
+   prior.games=prior.games.filter(g=>!(g.year===2026&&g.stage==='regular'&&g.week===14));
+   prior.counts['2026'].regular-=5;
+   const mirror=read(sourceFiles[1]), season=mirror.bySeason['2026'];
+   season.games=season.games.filter(g=>!(g.stage==='regular'&&g.week===14));
+   season.regularGames=65;
+   fs.writeFileSync(join(dir,ledgerPath),JSON.stringify(prior));
+   fs.writeFileSync(join(dir,sourceFiles[1]),JSON.stringify(mirror));
+   const replay=spawnSync(process.execPath,[resolve('scripts/apply-reviewed-sleeper-week.mjs'),finale,'--dry-run'],
+    {cwd:dir,encoding:'utf8',env:{...process.env,FELLAS_APPROVE_WEEKLY_IMPORT:'YES'}});
+   if(replay.status!==0 || !replay.stdout.includes('DRY RUN PASS: staged Week 14'))
+    throw Error('Finale replay failed: '+replay.stderr);
+  }finally{fs.rmSync(dir,{recursive:true,force:true})}
+ }else if(approved.status!==0||!approved.stdout.includes('DRY RUN PASS'))throw Error('Synthetic dry-run failed: '+approved.stderr+' '+approved.stdout);
  const after=sourceFiles.map(hash);
  if(after.some((h,i)=>h!==before[i]))throw Error('Dry-run mutated canonical files');
- console.log('WEEKLY IMPORT REHEARSAL PASS: '+(usingReviewedCandidate?'review candidate':'synthetic fixture')+' Week '+fixtureWeek+', approved dry-run validated; no canonical file changes');
+ if(latestWeek===14)console.log('WEEKLY IMPORT REHEARSAL PASS: Week 14 replayed, Week 15 rejected, no canonical file changes');
+ else console.log('WEEKLY IMPORT REHEARSAL PASS: '+(usingReviewedCandidate?'review candidate':'synthetic fixture')+' Week '+fixtureWeek+', approved dry-run validated; no canonical file changes');
 }finally{if(!usingReviewedCandidate)fs.rmSync(file,{force:true})}
