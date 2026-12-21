@@ -1411,7 +1411,13 @@ if(main&&tabs){
   const watch=new ResizeObserver(()=>requestAnimationFrame(revealDirectTab));
   watch.observe(main);
   watch.observe(tabs);
+  // WebKit can defer animation frames until a newly opened tab is foregrounded.
+  revealDirectTab();
+  document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden)revealDirectTab();
+  },{signal});
   const finish=()=>{
+   revealDirectTab();
    requestAnimationFrame(()=>requestAnimationFrame(revealDirectTab));
    const timer=setTimeout(()=>{revealDirectTab();stop()},3500);
    signal.addEventListener('abort',()=>clearTimeout(timer),{once:true});
@@ -1419,6 +1425,6 @@ if(main&&tabs){
   signal.addEventListener('abort',()=>watch.disconnect(),{once:true});
   if(document.readyState==='complete')finish();
   else window.addEventListener('load',finish,{once:true,signal});
-  window.addEventListener('pageshow',()=>requestAnimationFrame(revealDirectTab),{once:true,signal});
+  window.addEventListener('pageshow',revealDirectTab,{once:true,signal});
  }
 }
