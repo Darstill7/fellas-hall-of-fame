@@ -58,7 +58,7 @@ function comparison(host,index,player){
   const opponent=index.players.get(pick.value);
   const url=new URL(location.href);
   for(const [key,value] of [['compare',pick.value],['season',opponent&&year.value]])if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);
-  history.replaceState(history.state,'',url);
+  if(url.href!==location.href)history.replaceState(history.state,'',url);
   out.replaceChildren();year.disabled=!opponent;
   if(!opponent)return;
   const a=compareStats(player,index,Number(year.value)),b=compareStats(opponent,index,Number(year.value));

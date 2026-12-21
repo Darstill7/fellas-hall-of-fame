@@ -11,7 +11,7 @@ for(const g of box.games){
  assert(game);
  const team=game.sides.find(t=>t.manager===g.champion);
  assert.equal(team.score,g.score);
- assert.deepEqual(team.starters.map(x=>x[1]).sort(),g.starters.map(x=>x.points).sort());
+ assert.deepEqual(team.starters.map(([id,pts])=>[index.players.get(id).name,pts]).sort(),g.starters.map(x=>[x.name,x.points]).sort());
 }
 for(const [id,player] of index.players){
  const rows=index.byPlayer.get(id)??[];
