@@ -88,9 +88,18 @@ export function mountPlayerDirectory(host,career,records,rosters){
  const managerField=el('div'),managerLabel=el('label','Started by');managerLabel.htmlFor=franchise.id;managerField.append(managerLabel,franchise);toolbar.append(managerField);
  franchise.onchange=()=>{limit=20;paint();persist()};
  const params=state();franchise.value=params.get('manager')??'';if(franchise.selectedIndex<0)franchise.value='';search.value=params.get('q')??'';position=params.get('position')??'';sort.value=params.get('sort')??'points';if(!sort.value)sort.value='points';
+ const stage=el('div',null,'pa-stage');
+ const regular=el('button','Regular season'),post=el('button','Playoffs · 2020–25');
+ stage.append(regular,post);
+ let playoffs=params.get('stage')==='playoffs',leaders=null,failed=false;
+ function change(value){playoffs=value;limit=20;paint();persist()}
+ regular.onclick=()=>change(false);post.onclick=()=>change(true);
+ Promise.all([import('./league-data.mjs').then(m=>m.loadLeagueData('playerPostseason')),import('./player-playoffs.mjs')]).then(([index,m])=>{
+  leaders=m.playoffLeaders(index);if(playoffs)paint();
+ }).catch(()=>{failed=true;if(playoffs)paint()});
  const allPositions=['',...new Set(career.players.map(p=>p.position))];if(!allPositions.includes(position))position='';
  for(const pos of allPositions){const b=el('button',pos||'All');b.type='button';b.dataset.position=pos;b.addEventListener('click',()=>{position=pos;limit=20;paint();persist()});positions.append(b)}
- function persist(id=null,push=false){const url=new URL(location.href);for(const [key,v] of [['manager',franchise.value],['q',search.value.trim()],['position',position],['sort',sort.value==='points'?'':sort.value],['player',id]]){if(v)url.searchParams.set(key,v);else url.searchParams.delete(key)}history[push?'pushState':'replaceState'](null,'',url)}
+ function persist(id=null,push=false){const url=new URL(location.href);url.searchParams.delete('compare');url.searchParams.delete('season');for(const [key,v] of [['stage',playoffs?'playoffs':''],['manager',franchise.value],['q',search.value.trim()],['position',position],['sort',sort.value==='points'?'':sort.value],['player',id]]){if(v)url.searchParams.set(key,v);else url.searchParams.delete(key)}history[push?'pushState':'replaceState'](null,'',url)}
  function open(id,push=true){
   const p=buildPlayerProfile(career,records,rosters,id);renderDynamicPlayerProfile(profile,p);
   document.title=(p?p.name+' · '+p.position:'Player database')+' | The Fellas';
@@ -100,6 +109,9 @@ export function mountPlayerDirectory(host,career,records,rosters){
     profile.prepend(el('h2',rostered[0].name+' · '+rostered[0].manager));
     const moves=el('section');moves.append(el('h3','Roster history'));profile.append(moves);
     import('./player-detail.mjs').then(m=>m.rosterHistory(moves,{playerId:id,currentManager:rostered[0].manager}));
+   }else{
+    const initial=profile.firstElementChild;
+    import('./player-archive.mjs').then(m=>{if(initial.parentNode===profile)return m.mountArchive(profile,id)}).catch(()=>{if(initial.parentNode===profile)initial.textContent='Postseason archive unavailable.'});
    }}
  
   directory.hidden=true;back.hidden=false;profile.hidden=false;lastSelected=id;if(push)persist(id,true);
@@ -115,13 +127,15 @@ export function mountPlayerDirectory(host,career,records,rosters){
   const terms=clean(search.value).trim().split(/\s+/).filter(Boolean);
   const production=p=>franchise.value?p.managerProduction.find(r=>r.manager===franchise.value):p;
   const metric=p=>{const r=production(p);return sort.value==='average'?r.points/r.starts:sort.value==='starts'?r.starts:r.points};
-  const rows=career.players.filter(p=>production(p)&&(!position||p.position===position)&&terms.every(t=>clean(p.name+' '+p.position).includes(t))).sort((a,b)=>sort.value==='name'?a.name.localeCompare(b.name):metric(b)-metric(a)||a.name.localeCompare(b.name));
+  regular.setAttribute('aria-pressed',String(!playoffs));post.setAttribute('aria-pressed',String(playoffs));
+  if(playoffs&&!leaders){list.replaceChildren();more.hidden=true;status.textContent=failed?'Playoff history unavailable.':'Loading playoff starts…';return}
+  const rows=(playoffs?leaders:career.players).filter(p=>production(p)&&(!position||p.position===position)&&terms.every(t=>clean(p.name+' '+p.position).includes(t))).sort((a,b)=>sort.value==='name'?a.name.localeCompare(b.name):metric(b)-metric(a)||a.name.localeCompare(b.name));
   list.replaceChildren();status.textContent='Showing '+Math.min(limit,rows.length)+' of '+rows.length+' players';more.hidden=rows.length<=limit;
   for(const [i,p] of rows.slice(0,limit).entries()){const b=el('button',null,'player-leader-row');b.type='button';b.dataset.playerId=p.playerId;const name=el('span',null,'player-leader-name');name.append(el('strong',p.name),el('small',fmt(production(p).starts)+(production(p).starts===1?' start':' starts')+(franchise.value?' · '+franchise.value:'')));const value=el('span',null,'player-leader-value');value.append(el('strong',fmt(metric(p))),el('small',sort.value==='starts'?'starts':sort.value==='average'?'pts/start':'pts'));b.append(el('span',sort.value==='name'?'':String(rows.findIndex(x=>metric(x)===metric(p))+1).padStart(2,'0'),'player-leader-rank'),el('span',p.position,'player-position'),name,value,el('span','›','player-leader-chevron'));b.addEventListener('click',()=>open(p.playerId));list.append(b)}
   if(!rows.length)list.append(el('p','No matching players. Change your search or position filter.'));
  }
  search.addEventListener('input',()=>{limit=20;paint();persist()});sort.addEventListener('change',()=>{limit=20;paint();persist()});more.addEventListener('click',()=>{limit+=20;paint()});back.addEventListener('click',()=>close());
- window.addEventListener('popstate',()=>{const p=state();franchise.value=p.get('manager')??'';if(franchise.selectedIndex<0)franchise.value='';search.value=p.get('q')??'';position=p.get('position')??'';sort.value=p.get('sort')??'points';if(!sort.value)sort.value='points';if(!allPositions.includes(position))position='';const id=p.get('player');if(id)open(id,false);else close(false)});
- directory.append(toolbar,positions,status,list,more);host.append(directory,back,profile);back.hidden=true;profile.hidden=true;paint();
+ window.addEventListener('popstate',()=>{const p=state();playoffs=p.get('stage')==='playoffs';franchise.value=p.get('manager')??'';if(franchise.selectedIndex<0)franchise.value='';search.value=p.get('q')??'';position=p.get('position')??'';sort.value=p.get('sort')??'points';if(!sort.value)sort.value='points';if(!allPositions.includes(position))position='';const id=p.get('player');if(id)open(id,false);else close(false)});
+ directory.append(stage,toolbar,positions,status,list,more);host.append(directory,back,profile);back.hidden=true;profile.hidden=true;paint();
  const id=params.get('player');if(id)open(id,false);
 }

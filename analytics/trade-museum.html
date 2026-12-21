@@ -56,9 +56,25 @@ const assetTokens=assets=>String(assets||'').split(' + ').map(s=>s.trim()).filte
 const nflRankingPromise=Promise.all([loadLeagueData('playerCareerPreview'),import('../assets/nfl-ranking-context.mjs')]).then(([career,m])=>m.buildNflRankingIndex(career)).catch(()=>null);
 async function renderNflTradeContext(t,host){
  const lookup=await nflRankingPromise;if(!host.isConnected)return;
+ loadLeagueData('playerPostseason').then(index=>{
+  if(!host.isConnected)return;
+  for(const [i,section] of [...$('detailBody').querySelectorAll('.tm-side')].entries()){
+   const s=t.sides[i];if(s?.source_status!=='VERIFIED_SOURCE')continue;
+   for(const [selector,players] of [['.tm-asset:not(.tm-outgoing) b',s.incoming],['.tm-outgoing b',s.outgoing]]){
+    const target=section.querySelector(selector);if(!target)continue;
+    for(const p of players??[]){
+     if(!index.players.has(String(p.id)))continue;
+     const text=[...target.childNodes].find(n=>n.nodeType===3&&n.data.includes(p.name));if(!text)continue;
+     const at=text.data.indexOf(p.name),a=document.createElement('a');a.textContent=p.name;
+     a.href='../labs/player-directory-preview.html?player='+encodeURIComponent(p.id);
+     text.replaceWith(text.data.slice(0,at),a,text.data.slice(at+p.name.length));
+    }
+   }
+  }
+ }).catch(()=>{});
  const entries=lookup?t.sides.filter(s=>s.source_status==='VERIFIED_SOURCE').flatMap(s=>s.incoming.map(p=>({p,manager:canonicalManager(s.manager),rank:lookup(p.id,t.year)}))).filter(x=>x.rank):[];
  if(!entries.length){host.hidden=true;return}
- host.innerHTML='<h3>NFL season finishes</h3><p class="tm-muted">Sleeper default half-PPR. Full season or indicated completed-week cutoff, including games before the exchange; not trade grades or points earned for the recipient.</p>'+entries.map(({p,manager,rank})=>`<div class="tm-keeper-entry"><strong>${esc(p.name)}</strong><small>Received by ${esc(manager)}</small><a href="../labs/player-directory-preview.html?player=${encodeURIComponent(rank.profileId)}">${esc(rank.label)}</a></div>`).join('');
+ host.innerHTML='<h3>NFL season finishes</h3><p class="tm-muted">Sleeper default half-PPR. Full season or indicated completed-week cutoff, including games before the exchange; not trade grades or points earned for the recipient.</p>'+entries.map(({p,manager,rank})=>`<div class="tm-keeper-entry"><strong><a href="../labs/player-directory-preview.html?player=${encodeURIComponent(rank.profileId)}">${esc(p.name)}</a></strong><small>Received by ${esc(manager)}</small><a href="../labs/player-directory-preview.html?player=${encodeURIComponent(rank.profileId)}">${esc(rank.label)}</a></div>`).join('');
  host.hidden=false;
 }
 const archiveAssetEvents=new Map();

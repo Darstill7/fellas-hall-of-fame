@@ -144,11 +144,21 @@ try{
   for(const width of [390,1280]){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'analytics/draft-intelligence.html');
-   const draft=page.locator('#steal-rows a[href*="player-directory-preview.html"]').first();await draft.waitFor();
+   const draft=page.locator('#steal-rows small a[href*="player-directory-preview.html"]').first();await draft.waitFor();
+   const named=page.locator('#steal-rows strong a').first();
+   assert.equal(await named.getAttribute('href'),await draft.getAttribute('href'));
    const id=new URL(await draft.getAttribute('href'),page.url()).searchParams.get('player');
    const rank=careerData.players.find(p=>p.playerId===id)?.seasonRankings?.find(r=>r.year===2025);assert(rank);
    assert.equal(await draft.textContent(),rank.position+rank.positionRank+' · #'+rank.overallRank+' overall');
    await draft.click();await page.locator('.player-season-finishes').waitFor();
+   await page.goto(base+'labs/player-directory-preview.html?player=6786&compare=7564&season=2025');
+   await page.locator('.pa-pair').first().waitFor();
+   assert.equal(await page.locator('.pa-controls select').last().inputValue(),'2025');
+   assert.equal(await page.locator('.pa-pair').first().locator('a').textContent(),careerData.players.find(p=>p.playerId==='7564').name);
+   await page.locator('.pa-game summary').first().click();
+   await page.locator('.pa-row').first().waitFor();
+   assert.equal(await page.locator('.pa-row').count(),18);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await page.goto(base+'analytics/trade-museum.html');
    const trades=page.locator('#results button[data-id]');await trades.first().waitFor();
    let found=false;
