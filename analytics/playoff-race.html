@@ -60,6 +60,7 @@ function renderCommand(data){
 function render(data){
  const w=data.verified_through_week;if(!Number.isInteger(w)||w<1||!Array.isArray(data.latest_results))throw Error('Missing verified snapshot');
  const scenario=data.scenarios?.['6'];if(!scenario||Object.keys(scenario).length!==10||Object.keys(data.teams||{}).length!==10)throw Error('Incomplete model');
+ const final = w===14 && data.assumed_regular_season_end_week===w;
  $('race-title').textContent='Playoff Race · Week '+w;
  $('race-asof').textContent='THE FELLAS · VERIFIED THROUGH WEEK '+w+' · '+data.as_of;
  $('race-subtitle').textContent=String(w*5)+' completed league matchups through Week '+w+'. The playoff picture updates from the canonical result ledger.';
@@ -70,6 +71,47 @@ function render(data){
  $('recent-label').textContent='Week '+w+' final scores';
  const results=data.latest_results;if(w===8&&results.length!==5)throw Error('Incomplete Week 8 scores');
  $('recent-results').innerHTML=results.map(g=>'<article class="card"><div class="card-row"><span><b>'+esc(clean(g.a))+'</b> <span class="muted">vs</span> <b>'+esc(clean(g.b))+'</b><span class="pill">FINAL</span></span><span class="score">'+fmt(g.a_score)+' – '+fmt(g.b_score)+'</span></div></article>').join('');
+ if(final){
+  // Sleeper's 2026 Week 15 pairings were verified separately from scoring.
+  const seed=i=>'#'+i+' '+clean(managers[i-1]);
+  const teams=managers.map(n=>data.teams[n]);
+  if(teams.some((t,i)=>t.w+t.l!==14 || !Number.isFinite(t.pf) ||
+    (i>0 && t.w===teams[i-1].w && t.pf===teams[i-1].pf)))throw Error('Unresolved seeding');
+  $('race-title').textContent='2026 Playoffs';
+  $('race-asof').textContent='THE FELLAS · WEEK 15 · FIRST ROUND';
+  $('race-subtitle').textContent='First-round byes for '+seed(1)+' and '+seed(2)+'.';
+  $('race-status').textContent='Final regular-season standings · 70 games · Week 14 complete';
+  $('record-bounds-title').textContent='First-round matchups';
+  const note=$('record-bounds-note'), host=$('record-bounds-results');
+  note.textContent=teams[5].w===teams[6].w
+   ? clean(managers[5])+' earned the final berth by '+fmt(teams[5].pf-teams[6].pf)+' points over '+clean(managers[6])+'.'
+   : 'Six teams qualified for the championship bracket.';
+  host.replaceChildren();
+  for(const [a,b] of [[3,6],[4,5]]){
+   const card=document.createElement('article');
+   for(const i of [a,b]){
+    const row=document.createElement('strong');
+    row.style.display='block';
+    row.textContent=seed(i);
+    card.append(row);
+   }
+   host.append(card);
+  }
+  host.nextElementSibling.textContent='Shitter Bowl · '+managers.slice(6).map(clean).join(' · ')+'. Lowest cumulative postseason score loses. Week 15 scores pending verification.';
+  for(const id of ['command-title','race-week','sos-title'])$(id).closest('section').style.display='none';
+  const table=$('race-standings').closest('section');
+  table.querySelector('h2').textContent='Final regular-season standings';
+  table.querySelector('p').textContent='Ranked by wins, then points for. The top two seeds receive byes.';
+  const headers=table.querySelectorAll('th');
+  headers[4].textContent='Bracket';
+  headers[5].textContent='Bye';
+  [...$('race-standings').rows].forEach((row,i)=>{
+   row.cells[4].textContent=i<6?'Title':'Shitter Bowl';
+   row.cells[5].textContent=i<2?'Yes':'—';
+  });
+  $('race-caveat').style.display='none';
+  return;
+ }
  const weeks=Object.keys(data.fixtures).map(Number).filter(x=>x>w).sort((a,b)=>a-b);$('race-week').replaceChildren(...weeks.map(x=>{const opt=document.createElement('option');opt.value=String(x);opt.textContent='Week '+x;return opt}));
  const draw=()=>{const fixtures=data.fixtures[$('race-week').value]||[];$('race-fixtures').innerHTML=fixtures.map(([a,b])=>'<article class="card"><div class="card-row"><h3>'+esc(clean(a))+' vs '+esc(clean(b))+'</h3><span class="small">Week '+$('race-week').value+'</span></div><div class="small">'+esc(data.teams[a]?.team)+' · '+esc(data.teams[b]?.team)+'</div></article>').join('')};$('race-week').onchange=draw;if(weeks.length)draw();else $('race-fixtures').textContent='No remaining regular-season fixtures in this snapshot.';
  try{
@@ -87,7 +129,9 @@ import {loadLeagueData} from '../assets/league-data.mjs';
 const note=document.getElementById('record-bounds-note'),host=document.getElementById('record-bounds-results');
 const label={clinched:'Clinched',alive:'Alive',eliminated:'Eliminated'};
 const el=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node};
-Promise.all([loadLeagueData('playoffRecordBounds'),loadLeagueData('playoffRace')]).then(([bounds,race])=>{
+loadLeagueData('playoffRace').then(async race=>{
+ if(race.verified_through_week===14 && race.assumed_regular_season_end_week===14)return;
+ const bounds=await loadLeagueData('playoffRecordBounds');
  note.textContent='Conditional on archived schedule through Week '+bounds.endWeek+' · '+bounds.combinations.toLocaleString('en-US')+' outcome combinations · standings through Week '+bounds.throughWeek+'. '+bounds.assumptions;
  const rows=[...bounds.rows].sort((a,b)=>race.teams[b.manager].w-race.teams[a.manager].w||race.teams[b.manager].pf-race.teams[a.manager].pf);
  host.replaceChildren(...rows.map(r=>{const card=document.createElement('article');const t=race.teams[r.manager];card.append(el('strong',r.manager==='Tom'?'Thommy':r.manager),el('small',t.w+'–'+t.l+(t.t?'–'+t.t:'')),el('p','Playoffs: '+label[r.status]),el('small','Bye: '+label[r.byeStatus]),el('small','Possible finish: '+r.bestRank+'–'+r.worstRank));return card}));
