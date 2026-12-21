@@ -31,7 +31,14 @@ t.players.push('99999999');
 t.used++;
 windows[week].push({transaction_id:'999999999999999999',leg:week,status:'complete',type:'waiver',
  created:Date.parse(at)-1000,settings:{waiver_bid:1},roster_ids:[t.roster_id],adds:{99999999:t.roster_id},drops:{[dropped]:t.roster_id}});
+const defense=Object.values(players).find(p=>p.position==='DEF');
+const expected=defense.full_name;
+[defense.first_name,...defense.parts]=expected.split(' ');
+defense.last_name=defense.parts.join(' ');
+delete defense.full_name;
 const build=x=>refresh(x,x,players,at);
+const result=build(snapshot)['data/current-rosters-v1.json'];
+assert(result.teams.some(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].some(p=>p.name===expected)));
 assert.throws(()=>refresh(snapshot,{},players,at),/changed during/);
 for(const mutate of [
  x=>x.windows[week].at(-1).status='pending',

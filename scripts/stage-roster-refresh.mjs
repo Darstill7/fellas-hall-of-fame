@@ -71,8 +71,9 @@ export function refresh(first,second,players,at){
  }
  const describe=id=>{
   const p=players[id];
-  assert(p?.position&&p.full_name,'Missing player metadata '+id);
-  return {id,name:p.full_name,position:p.position,team:p.team??null};
+  const name=p?.full_name||[p?.first_name,p?.last_name].filter(Boolean).join(' ').trim();
+  assert(p?.position&&name,'Missing player metadata '+id);
+  return {id,name,position:p.position,team:p.team??null};
  };
  const budget=read('data/fellas-central-roster-budget-2026.json').budget;
  for(const t of roster.teams){
@@ -104,5 +105,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
  const changes=refresh(first,await sample(),players,new Date().toISOString());
  for(const [path,data] of Object.entries(changes))writeFileSync(path,JSON.stringify(data,null,2)+'\n');
  for(const args of [[],['--check']])execFileSync(process.execPath,['scripts/build-roster-budget-2026.mjs',...args],{stdio:'inherit'});
+ const report=read('data/fellas-central-roster-budget-2026.json');
+ console.log('Verified Week',report.throughWeek,'remaining FAAB',report.rows.reduce((n,r)=>n+r.remaining,0));
  console.log('Verified roster refresh for review only. Scoring and published data unchanged.');
 }
