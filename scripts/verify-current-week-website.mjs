@@ -61,4 +61,6 @@ for(const archive of ['seasons/2026-week7-archive.html','analytics/sportscenter-
  if(!fs.existsSync(archive))throw Error('Historical Week 7 snapshots must remain available');
 const update=fs.readFileSync('scripts/apply-reviewed-sleeper-week.mjs','utf8');
 if(!update.includes('rebuild-playoff-race.mjs'))throw Error('Weekly pipeline lacks playoff model refresh');
+// The independent final standings must remain valid throughout the playoffs.
+await import('./verify-2026-season-close.mjs');
 console.log('WEEKLY WEBSITE PARITY PASS: Week '+week+', '+games.length+' completed games, 10 profiles, standings, luck, season guide, race, homepage, season page and SportsCenter aligned.');
