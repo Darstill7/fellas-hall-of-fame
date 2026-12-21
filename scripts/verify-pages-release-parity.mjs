@@ -9,6 +9,9 @@ import {resolve} from 'node:path';
 
 export const checkedPaths=[
  'index.html',
+ 'analytics/playoff-race.html',
+ 'assets/shitter-bowl-2026.mjs',
+ 'data/fellas-central-shitter-bowl-2026.json',
  'analytics/trade-museum.html',
  'assets/league-data.mjs',
  'assets/trade-grade-release.mjs',
