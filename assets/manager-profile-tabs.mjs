@@ -1379,11 +1379,39 @@ if(main&&tabs){
  if(!initial&&!restoredPosition)document.body.classList.add('profile-landing');
  if(categories[initial]&&!restoredPosition){
   switcher.open=true;
+  // WebKit can restore the viewport after load while the profile is still
+  // expanding. Keep the requested tab in view only during initial navigation.
+  const navigation=new AbortController();
+  const {signal}=navigation;
+  const stop=()=>navigation.abort();
+  for(const event of ['pointerdown','touchstart','wheel','keydown','pagehide','hashchange']){
+   window.addEventListener(event,stop,{once:true,passive:true,capture:true,signal});
+  }
+  let aligned=false;
   const revealDirectTab=()=>{
-   if(location.hash!=='#'+initial||document.body.classList.contains('profile-landing'))return;
-   tabs.scrollIntoView({block:'start',behavior:'instant'});
+   if(signal.aborted)return;
+   if(location.hash.slice(1).toLowerCase()!==initial||
+      document.body.classList.contains('profile-landing')||
+      !switcher.open||!tabs.querySelector('[data-profile-tab="'+initial+'"][aria-selected="true"]')){
+    stop();return;
+   }
+   const rect=tabs.getBoundingClientRect();
+   if(rect.height && (!aligned || rect.top<0 || rect.top>=window.innerHeight-48)){
+    tabs.scrollIntoView({block:'start',behavior:'instant'});
+    aligned=true;
+   }
   };
-  requestAnimationFrame(()=>requestAnimationFrame(revealDirectTab));
-  if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(revealDirectTab),{once:true});
+  const watch=new ResizeObserver(()=>requestAnimationFrame(revealDirectTab));
+  watch.observe(main);
+  watch.observe(tabs);
+  const finish=()=>{
+   requestAnimationFrame(()=>requestAnimationFrame(revealDirectTab));
+   const timer=setTimeout(()=>{revealDirectTab();stop()},1500);
+   signal.addEventListener('abort',()=>clearTimeout(timer),{once:true});
+  };
+  signal.addEventListener('abort',()=>watch.disconnect(),{once:true});
+  if(document.readyState==='complete')finish();
+  else window.addEventListener('load',finish,{once:true,signal});
+  window.addEventListener('pageshow',()=>requestAnimationFrame(revealDirectTab),{once:true,signal});
  }
 }
