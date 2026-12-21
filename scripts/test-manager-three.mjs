@@ -4,7 +4,7 @@ import {fellasLeague} from '../assets/league-config.mjs';
 import {readFileSync} from 'node:fs';
 const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
 const engine=process.argv[2]||'chromium';
-const browser=await ({chromium,webkit})[engine].launch(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--disable-gpu']}:{});
+const browser=await ({chromium,webkit})[engine].launch(engine==='chromium' && process.env.FELLAS_LOCAL_CHROME?{executablePath:process.env.FELLAS_LOCAL_CHROME,args:['--no-sandbox','--disable-gpu']}:{});
 try{
  const page=await browser.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
@@ -20,7 +20,9 @@ try{
    assert.equal(await page.locator('#identity .stats b').first().textContent(),[m.regular.w,m.regular.l,...(m.regular.t?[m.regular.t]:[])].join('–'));
    for(const [tab,selector] of Object.entries({overview:'.form',seasons:'.pa-stats',records:'#owned>*',rivals:'details',gm:'details'})){
     await page.click('nav a[href="#'+tab+'"]');
+    await page.waitForSelector('nav a[aria-current][href="#'+tab+'"]');
     await page.waitForSelector('article '+selector);
+    if(tab==='gm')await page.waitForSelector('article a[href*="player-directory-preview"]');
     if(tab==='seasons'){
      await page.selectOption('#metric',{index:1});
      assert.match(await page.locator('article summary small').first().textContent(),/win pct/);

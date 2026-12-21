@@ -75,7 +75,7 @@ async function seasons(host){
 }
 async function records(host){
  host.innerHTML='<h2>Personal bests</h2><small>Regular season</small>'+
- [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?row(label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small>',n(i?Math.abs(g.margin):g.points)+(i?' margin':' pts')):'').join('')+milestones()+
+ [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?row(label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small>',n(i?Math.abs(g.margin):g.points)+' pts'):'').join('')+milestones()+
  '<h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'#career-first','Open personal record book');
  const [espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(['espnBrackets','sleeperBrackets','sleeperPlacements','placementReceipts','finalPlacements'].map(data));
  const {findOwnedRecords}=await import('./manager-record-ownership.mjs');
