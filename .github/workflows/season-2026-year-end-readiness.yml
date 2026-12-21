@@ -1,0 +1,34 @@
+name: 2026 archive readiness
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/season-2026-year-end-readiness.yml'
+      - 'scripts/*season-2026-year-end-readiness.mjs'
+      - 'data/fellas-central-shitter-bowl-2026.json'
+      - 'data/fellas-central-statistical-awards-v1.json'
+      - 'data-integrity/postseason-editorial/**'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/season-2026-year-end-readiness.yml'
+      - 'scripts/*season-2026-year-end-readiness.mjs'
+      - 'data/fellas-central-shitter-bowl-2026.json'
+      - 'data/fellas-central-statistical-awards-v1.json'
+      - 'data-integrity/postseason-editorial/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node scripts/verify-2026-season-close.mjs
+          node scripts/build-2026-shitter-bowl.mjs --check
+          node scripts/test-season-2026-year-end-readiness.mjs
+          node scripts/season-2026-year-end-readiness.mjs
