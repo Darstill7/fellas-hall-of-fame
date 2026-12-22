@@ -11,6 +11,8 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  const inputs={teams:fellasLeague.managers,draft:read('draft-receipts'),adds:read('acquisition-receipts'),ledger:read('player-starts'),schedule:read('matchups'),trades};
  const league=gmSeason(inputs);
  assert.equal(league.length,10);
+ assert.deepEqual(league.find(r=>r.owner==='Birch').groups.map(g=>g.rank),[2,10,4,5,undefined]);
+ assert(league.every(r=>!r.groups.at(-1).rank));
  for(const r of league){
   assert.equal(r.groups.reduce((n,g)=>n+g.count,0),126);
   const games=inputs.schedule.games.filter(g=>g.year===2026&&g.stage==='regular');
@@ -48,6 +50,7 @@ try{
      await page.waitForSelector('article a[href*="player-directory-preview"]:visible');
      const gm=page.locator('#gm-performance');
      assert.match(await gm.locator('.stats b').first().textContent(),/^[ABCDF]$/);
+     assert.equal(await gm.locator('summary .category-rank').count(),4);
      assert.equal(await gm.locator('a[href$="#gm"]').count(),10);
      if(name==='Thommy')assert.match(await gm.textContent(),/87\.72 pts/);
      if(name==='Stilly')assert(await gm.locator('a[href*="trade-museum.html"]').count()>0);
