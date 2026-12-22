@@ -44,14 +44,18 @@ try{
  for(const width of [375,1280]){
   await page.setViewportSize({width,height:850});
   for(const route of routes){
-   await page.goto('http://127.0.0.1:8123/'+route+(route==='managers/profile.html'?'?manager=Stilly':''));
-   const nav=page.locator('.fellas-app-nav');
+   const surface=await browser.newPage({viewport:{width,height:850}});
+   surface.on('pageerror',e=>errors.push(route+' '+e.message));
+   try{
+   await surface.goto('http://127.0.0.1:8123/'+route+(route==='managers/profile.html'?'?manager=Stilly':''));
+   const nav=surface.locator('.fellas-app-nav');
    await nav.waitFor();
    assert.deepEqual(await nav.locator('a span').allTextContents(),['Home','My Team','League','Legacy','More'],route);
    assert.equal(await nav.locator('a[aria-current]').count(),1,route);
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' overflow on '+route);
-   const chapters=page.locator('.league-chapters');
+   assert(await surface.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' overflow on '+route);
+   const chapters=surface.locator('.league-chapters');
    if(await chapters.count())assert.equal(await chapters.locator('a[aria-current]').count(),1,route);
+   }finally{await surface.close()}
   }
  }
  await page.goto('http://127.0.0.1:8123/managers/profile.html?manager=Stilly#records');
