@@ -923,13 +923,13 @@ try{
          await reader.locator('#manager-rows tr').first().waitFor({timeout:15000});
          await reader.waitForFunction(()=>document.querySelectorAll('#manager-rows tr').length===10,{timeout:15000});
          const firstGrade=await reader.locator('#manager-rows tr').first().innerText();
-         if(!firstGrade.includes('Birch')||!firstGrade.includes('A'))
-          throw Error('Completed 2025 original-pick return leaderboard mismatch');
+         if(!firstGrade.includes('Mitch')||!firstGrade.includes('A')||!(await reader.locator('#manager-rows tr').nth(4).innerText()).includes('32.89'))
+          throw Error('Completed 2025 draft and keeper leaderboard mismatch');
          const evidence=reader.locator('#manager-evidence-rows');
-         if(await evidence.locator('details').count()!==10)
+         if(await evidence.locator(':scope > details').count()!==10)
           throw Error('Ten source-backed manager draft evidence disclosures required');
          const stillyDisclosure=evidence.locator('details').filter({hasText:'Stilly'}).first();
-         await stillyDisclosure.locator('summary').click();
+         await stillyDisclosure.locator('summary').first().click();
          const stillyEvidence=await stillyDisclosure.innerText();
          if(!stillyEvidence.includes('Stilly')||!stillyEvidence.includes('D\'Andre Swift'))
           throw Error('Manager pick-level evidence missing the sourced 2025 Stilly examples');
