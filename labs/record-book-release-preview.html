@@ -53,17 +53,42 @@
  .collection-action{min-height:20px}
  .hub-board-row{gap:6px}
 }
+</style><style>
+#main-content .hero-side{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;background:transparent;border:none;padding:0}
+.hero-side label{font-size:14px;color:#a9bfcc}
+.hero-side :is(strong,p,a){grid-column:1/-1;margin:0}
+#history-owner{padding:8px;width:100%;max-width:190px}
+#main-content .hub-search{background:transparent;border:0;border-block:1px solid #29404f;border-radius:0;padding:16px 0}
+#main-content .hub-search label{font:400 24px Georgia,serif}
+#main-content .official-secondary .shortcut{border:0;border-radius:0;border-bottom:1px solid #29404f;background:transparent;padding:14px 0}
 </style></head>
 <body><a class="skip" href="#main-content">Skip to content</a>
 <header class="masthead"><div class="shell"><a class="brand" href="../index.html">THE <span>FELLAS</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../managers/">Managers</a><a href="record-book-release-preview.html" aria-current="page">Records</a><a href="../hall/">Hall of Fame</a><a href="../seasons/2026.html">2026 Season</a></nav><details class="mobile-nav"><summary>Explore <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation"><a href="../index.html">Home</a><a href="../managers/">Managers</a><a href="record-book-release-preview.html" aria-current="page">Records</a><a href="../hall/">Hall of Fame</a><a href="../seasons/2026.html">2026 Season</a></nav></details></div></header>
 <main class="shell" id="main-content">
-<section class="hero"><div><p class="eyebrow">The Fellas historical archive</p><h1>Record Book.</h1><p class="lead">Every era. Every achievement.</p></div><div class="hero-side"><strong>Make league history personal.</strong><p>Find the records you own, the marks you came closest to, and the managers you are chasing.</p><a href="../managers/record-books.html#owned-records">Explore personal records <span aria-hidden="true">→</span></a></div></section>
+<section class="hero"><div><p class="eyebrow">The Fellas historical archive</p><h1>Record Book</h1><p class="lead">Search league and player history.</p></div><div class="hero-side"><label for="history-owner">Manager</label><select id="history-owner"><option value="">Choose a manager</option></select><strong>Your record book</strong><p>See your first-place finishes, closest calls and personal bests.</p><a href="../managers/record-books.html#owned-records">Explore personal records <span aria-hidden="true">→</span></a></div></section>
 <div class="data-strip" id="release-metrics" hidden aria-label="Record Book statistics"></div>
 <section class="hub-search" id="hub-search" hidden aria-label="Search expanded league history"><label for="hub-query">Search records and players</label><input id="hub-query" type="search" placeholder="Try a player, manager or record…" autocomplete="off"><p id="hub-search-status" class="hub-search-status" role="status"></p><div id="hub-search-results" class="hub-search-results" hidden></div><button id="hub-search-more" class="hub-search-more" type="button" hidden>Show more results</button></section><section id="hub-editorial" class="hub-editorial" hidden aria-label="Highlights from league history"><article id="hub-feature" class="hub-feature"></article><section id="hub-board" class="hub-board" aria-label="Record ownership leaders"></section></section><section id="hub-watch" class="hub-watch" hidden aria-label="Certified record watch"></section><section aria-labelledby="official-title"><div class="section-head"><h2 id="official-title">The official archive</h2><p></p></div><div class="official"><a class="official-primary" href="../analytics/records.html"><span class="eyebrow">Official Record Book</span><h2>League records</h2><p>Scoring, matchups, streaks and postseason history.</p><span class="action">Open the record index <span aria-hidden="true">→</span></span></a><div class="official-secondary"><a class="shortcut" href="../analytics/record-holders.html"><span><strong>Record holders</strong><small>Official ownership standings</small></span><span class="arrow" aria-hidden="true">→</span></a><a class="shortcut" href="../managers/record-books.html#owned-records"><span><strong>Personal records</strong><small>Find the marks you own</small></span><span class="arrow" aria-hidden="true">→</span></a></div></div></section>
 <section aria-labelledby="collection-title"><div class="section-head"><h2 id="collection-title">Explore deeper</h2><p></p></div><p id="release-summary" class="release-status" role="status">Loading verified league history…</p><div id="release-collections" class="collections" hidden></div></section>
 <details class="methodology"><summary>Methodology, coverage &amp; sources</summary><p>All collection statistics are generated from the central Fellas historical database. The official archive and scoped research are separate: research and player-owned records do not award additional official manager ownership credits. Each record retains its qualifying evidence and scope. Missing historical observations are not treated as zero. Research collections are currently in development preview.</p><p><a href="../analytics/records.html">Official archive coverage and evidence</a></p></details>
 </main><footer class="footer"><div class="shell"><span>The Fellas · League history</span><a href="../index.html">Back to league home →</a></div></footer>
 <script type="module">
+import {fellasLeague,normalizeManager} from '../assets/league-config.mjs';
+const picker=document.querySelector('#history-owner');
+for(const name of fellasLeague.managers)picker.add(new Option(name,name));
+let preferredOwner='';
+try{preferredOwner=localStorage.getItem(fellasLeague.preferenceKey)||''}catch{}
+const initialOwner=normalizeManager(new URL(location.href).searchParams.get('manager')??preferredOwner);
+if(fellasLeague.managers.includes(initialOwner))picker.value=initialOwner;
+const targets=document.querySelectorAll('.hero-side a,.official-primary,.official-secondary a[href*="record-books.html"]');
+function syncOwner(){
+ for(const a of targets){
+  const url=new URL(a.href);
+  if(picker.value)url.searchParams.set('manager',picker.value);else url.searchParams.delete('manager');
+  a.href=url.pathname+url.search+url.hash;
+ }
+}
+picker.onchange=()=>{const url=new URL(location.href);url.searchParams.set('manager',picker.value);history.replaceState(null,'',url);syncOwner()};
+syncOwner();
 import {recordDisplayTitle,managerRecordContext} from '../assets/record-display-language.mjs';
 import {loadLeagueData} from '../assets/league-data.mjs';
 import {loadUnifiedOwnership} from '../assets/unified-ownership-source.mjs';

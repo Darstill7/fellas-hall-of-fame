@@ -63,5 +63,21 @@ try{
  await page.locator('#manager-destination a').first().click();
  await page.waitForURL(url=>url.pathname.endsWith('/managers/profile.html')&&url.searchParams.get('manager')==='Stilly'&&url.hash==='#records');
  await page.locator('#owned > *').first().waitFor();
+ await page.goto('http://127.0.0.1:8123/analytics/trade-museum.html?manager=Stilly');
+ const card=page.locator('#results .tm-card').first();
+ await card.waitFor();assert.equal(await card.locator('.tm-package').count(),1);
+ assert.equal(await card.locator('.tm-package-name').textContent(),'Stilly');
+ assert.deepEqual(await card.locator('.tm-package-assets small').allTextContents(),['Incoming','Outgoing']);
+ await card.click();await page.locator('#detail[open]').waitFor();
+ assert.equal(await page.locator('#detail .tm-side h3').first().textContent(),'Stilly');
+ await page.locator('#close').click();
+ await page.goto('http://127.0.0.1:8123/analytics/records.html?manager=Stilly');
+ await page.locator('#rb30-manager').selectOption('Stew');
+ await page.locator('#premium-record-hub-link').click();
+ await page.locator('#history-owner').waitFor();
+ assert.equal(await page.locator('#history-owner').inputValue(),'Stew');
+ await page.locator('#history-owner').selectOption('Birch');
+ await page.locator('.hero-side a').click();
+ await page.waitForURL(url=>url.pathname.endsWith('record-books.html')&&url.searchParams.get('manager')==='Birch');
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
