@@ -40,7 +40,7 @@ try{
   console.log(width,'all chapters passed');
  }
  // All production surfaces should retain the same five primary destinations.
- const routes=["managers/profile.html","analytics/drafts.html","analytics/draft-intelligence.html","analytics/keeper-tracker.html","analytics/offseason.html","analytics/manager-report-cards.html","analytics/rivalries.html","analytics/expanded-records.html","analytics/schedule-matrix.html","analytics/power-ratings.html","seasons/espn-origins.html","seasons/unified-record-book.html","hall/players.html","index.html","managers/index.html","analytics/records.html","managers/record-books.html?manager=Stilly","analytics/trade-museum.html","seasons/index.html","labs/player-directory-preview.html?player=4046","hall/index.html"];
+ const routes=['analytics/record-stories.html',"managers/profile.html","analytics/drafts.html","analytics/draft-intelligence.html","analytics/keeper-tracker.html","analytics/offseason.html","analytics/manager-report-cards.html","analytics/rivalries.html","analytics/expanded-records.html","analytics/schedule-matrix.html","analytics/power-ratings.html","seasons/espn-origins.html","seasons/unified-record-book.html","hall/players.html","index.html","managers/index.html","analytics/records.html","managers/record-books.html?manager=Stilly","analytics/trade-museum.html","seasons/index.html","labs/player-directory-preview.html?player=4046","hall/index.html"];
  for(const width of [375,1280]){
   await page.setViewportSize({width,height:850});
   for(const route of routes){
@@ -54,5 +54,10 @@ try{
    if(await chapters.count())assert.equal(await chapters.locator('a[aria-current]').count(),1,route);
   }
  }
+ await page.goto('http://127.0.0.1:8123/managers/profile.html?manager=Stilly#records');
+ await page.locator('article a[href*="record-books.html"]').click();
+ await page.locator('#manager-destination a').first().click();
+ await page.waitForURL(url=>url.pathname.endsWith('/managers/profile.html')&&url.searchParams.get('manager')==='Stilly'&&url.hash==='#records');
+ await page.locator('#owned > *').first().waitFor();
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

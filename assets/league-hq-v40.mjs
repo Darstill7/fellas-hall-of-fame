@@ -1,6 +1,6 @@
 import {loadLeagueData} from './league-data.mjs';
 // League HQ briefing: interpret verified completed games, never replace Sleeper.
-import {fellasLeague,normalizeManager,managerSlug} from './league-config.mjs';
+import {fellasLeague,normalizeManager} from './league-config.mjs';
 import {managerArchivePortfolio} from './record-book-v30.mjs';
 const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
 // The calendar controls editorial emphasis only; it never establishes a data cutoff.
@@ -19,11 +19,11 @@ export function buildHQBriefing(d,personal,date=new Date()){
  if(personal?.opponent&&remaining>0)add('rivalry','YOUR NEXT CHAPTER',personal.team.name+' vs '+personal.opponent.name,'Week '+personal.week+' · explore the history between these franchises.','analytics/rivalry-war-room.html?a='+encodeURIComponent(personal.team.name)+'&b='+encodeURIComponent(personal.opponent.name));
  if(personal?.team&&typeof personal.team.streak==='string'){
   const code=personal.team.streak[0],count=Number(personal.team.streak.slice(1));
-  if(Number.isInteger(count)&&count>=3&&['W','L'].includes(code))add('personal','FRANCHISE MOMENTUM',personal.team.name+' · '+count+' straight '+(code==='W'?'wins':'losses'),'Your current regular-season streak through Week '+d.week+'. Explore your franchise history.','managers/'+managerSlug(personal.team.name)+'/');
+  if(Number.isInteger(count)&&count>=3&&['W','L'].includes(code))add('personal','FRANCHISE MOMENTUM',personal.team.name+' · '+count+' straight '+(code==='W'?'wins':'losses'),'Your current regular-season streak through Week '+d.week+'. Explore your franchise history.','managers/profile.html?manager='+encodeURIComponent(normalizeManager(personal.team.name)));
  }
  const runs=d.standings.filter(r=>r.streak?.startsWith('W')).sort((a,b)=>Number(b.streak.slice(1))-Number(a.streak.slice(1)));
  const best=Number(runs[0]?.streak.slice(1));
- if(best>=3){const leaders=runs.filter(r=>Number(r.streak.slice(1))===best);if(!(leaders.length===1&&leaders[0].name===personal?.team?.name&&items.some(i=>i.id==='personal')))add('run','LEAGUE TALKING POINT',leaders.map(r=>r.name).join(' & ')+' · '+best+' straight wins','Current regular-season streak through Week '+d.week+'. Not an all-game streak.',leaders.length===1?'managers/'+managerSlug(leaders[0].name)+'/':'#league')}
+ if(best>=3){const leaders=runs.filter(r=>Number(r.streak.slice(1))===best);if(!(leaders.length===1&&leaders[0].name===personal?.team?.name&&items.some(i=>i.id==='personal')))add('run','LEAGUE TALKING POINT',leaders.map(r=>r.name).join(' & ')+' · '+best+' straight wins','Current regular-season streak through Week '+d.week+'. Not an all-game streak.',leaders.length===1?'managers/profile.html?manager='+encodeURIComponent(normalizeManager(leaders[0].name)):'#league')}
  if(d.leaders?.length&&Number.isFinite(d.leaders[0].latest))add('score','WEEK '+d.week+' SCORING LEAD',d.leaders.map(r=>r.name).join(' & ')+' · '+format(d.leaders[0].latest),'Completed matchup scoring leader'+(d.leaders.length>1?'s':'')+'.','analytics/sportscenter.html');
  const order=hqCalendar(date).order;return items.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id)).slice(0,3);
 }
@@ -84,7 +84,7 @@ export function renderFranchiseIntelligence(card,p,d){
   if(!card.isConnected)return;const data=buildFranchiseLegacy(p.team.name,placements,records);if(!data)return;
   const metrics=el('div',null,'hq40-legacy-grid');
   const metric=(label,value,href)=>{const a=el('a');a.href=href;a.append(el('strong',String(value)),el('small',label));metrics.append(a)};
-  if(data.titles!==null){metric('Championships',data.titles.length,'hall/');metric('Completed seasons',data.completed,'managers/'+managerSlug(data.name)+'/')}
+  if(data.titles!==null){metric('Championships',data.titles.length,'hall/');metric('Completed seasons',data.completed,'managers/profile.html?manager='+encodeURIComponent(normalizeManager(data.name)))}
   if(data.owned)metric('First-place categories',data.owned.count,'analytics/records.html?manager='+encodeURIComponent(data.name)+'&app=1');
   if(!metrics.children.length)return;
   const summary=el('a',null,'hq40-legacy-glance');summary.href='#my-team-section';const parts=[];if(data.titles!==null)parts.push(data.titles.length+' championship'+(data.titles.length===1?'':'s'));if(data.owned)parts.push(data.owned.count+' archived first-place categories');if(parts.length){summary.append(el('small','FRANCHISE LEGACY'),el('strong',parts.join(' · ')),el('span','Explore your legacy ›'));card.insertBefore(summary,card.querySelector('.hq40-franchise-actions'));}

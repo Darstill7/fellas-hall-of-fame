@@ -76,4 +76,4 @@ function load(key){select.value=key;$('record-content').hidden=true;$('data-stat
 select.addEventListener('change',function(){var url=new URL(location.href);url.searchParams.set('record',select.value);url.searchParams.delete('rank');url.searchParams.delete('matchup');history.replaceState(null,'',url);load(select.value)});
 var requested=new URLSearchParams(location.search).get('record');load(requested==='lowest'?'lowest':'highest');
 })();
-</script></body></html>
+</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>
