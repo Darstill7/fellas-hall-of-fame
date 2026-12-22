@@ -99,7 +99,17 @@ async function rivals(host){
  }).join('');
 }
 async function gm(host){
- const [draft,trades,careerPlayers]=await Promise.all(['draftReceipts','tradeGrades','playerCareerPreview'].map(data));
+ const [draft,trades,careerPlayers,receipts]=await Promise.all(['draftReceipts','tradeGrades','playerCareerPreview','trades'].map(data));
+ const deals=new Map(receipts.map(t=>[String(t.id),t]));
+ function exchange(s){
+  const deal=deals.get(String(s.id)),side=deal?.sides.find(x=>x.manager===name);
+  const partners=deal?.sides.filter(x=>x.manager!==name).map(x=>esc(x.manager)).join(' &amp; ');
+  const flow=(label,value)=>'<div class="flow"><small>'+label+'</small><span>'+esc(value||'Unconfirmed')+'</span></div>';
+  return '<a class="exchange" href="../analytics/trade-museum.html?trade='+encodeURIComponent(s.id)+'">'+
+   '<small>'+s.year+' · Week '+s.transactionWeek+' · '+esc(s.classification)+'</small>'+
+   '<div class="partner"><strong>'+(partners?'With '+partners:'Trade details')+'</strong><b>'+esc(s.candidate?.grade??'—')+' ›</b></div>'+
+   flow('Incoming',side?.assets)+flow('Outgoing',side?.outgoingAssets)+'</a>';
+ }
  const legends=careerPlayers.players.flatMap(p=>{
   const s=p.managerProduction.find(x=>x.manager===name);
   return s?[{...s,p}]:[];
@@ -111,9 +121,13 @@ async function gm(host){
  '<h2>Draft history</h2><small>Available original draft receipts</small>'+
  [...draft.seasons].sort((a,b)=>b-a).map(y=>{
  const picks=draft.rows.filter(x=>x.year===y&&x.manager===name).sort((a,b)=>a.overall-b.overall);
- return picks.length?fold(y,picks.length+' picks',picks.map(x=>row('R'+x.round+' · #'+x.overall,esc(x.receipt.player)+(x.keeper?' · Kept':''))).join('')):'';
+ return picks.length?fold(y,picks.length+' picks',picks.map(x=>row('R'+x.round+' · #'+x.overall,esc(x.receipt.playerName||x.receipt.player||"Name unavailable")+(x.keeper?' · Kept':''))).join('')):'';
  }).join('')+link('../analytics/drafts.html','Complete draft archive')+
- '<h2>Trades</h2>'+fold('Model grades',sides.length+' deals',sides.map(s=>row(s.year+' · W'+s.transactionWeek+'<small>'+esc(s.classification)+'</small>',esc(s.candidate?.grade??'—'))).join(''))+
+ '<h2>Trades</h2>'+'<small>'+sides.length+' deals · Model grades · Select a trade for details</small>'+
+ [...new Set(sides.map(s=>s.year))].map((year,i)=>{
+  const group=sides.filter(s=>s.year===year);
+  return '<details'+(i?'':' open')+'><summary><span>'+year+'</span><span>'+group.length+(group.length===1?' deal':' deals')+'</span></summary>'+group.map(exchange).join('')+'</details>';
+ }).join('')+
  link('../analytics/trade-museum.html?manager='+name,'Trade Museum')+link('../analytics/keeper-tracker.html?manager='+name,'Keeper rounds')+
  link('../analytics/manager-report-cards.html?manager='+name,'Manager report card');
 }

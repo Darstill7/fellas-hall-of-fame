@@ -53,3 +53,32 @@
 .fellas-universal-shell .fellas-app-nav a svg{stroke-width:1.8}
 .fellas-universal-shell main summary{touch-action:manipulation}
 @media(max-width:759px){.fellas-universal-shell .fellas-app-nav{gap:3px;padding-inline:7px}.fellas-universal-shell .fellas-app-nav a{font-size:11px}}
+
+/* Shared profile typography, palette and archive navigation */
+body.fellas-app-mode{--gold:#efc579;--mint:#84ded2;--rule:#29404f;--ink:#f8f4e9;background-color:#09141e;color:var(--ink);font-family:system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body.fellas-app-mode main h2:not([class]),body.fellas-app-mode .record-heading h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.2}
+body.fellas-app-mode :is(.tm-wrap,#main-content:has(.book-chapters)){max-width:900px;margin-inline:auto;padding-inline:clamp(14px,4vw,32px)}
+body.fellas-app-mode:has(.book-chapters,.tm-wrap){background:#09141e}
+body.fellas-app-mode :is(#record-book-title,.tm-title){font:700 clamp(30px,7vw,46px)/1.15 system-ui,sans-serif;letter-spacing:-.05em;color:var(--ink)}
+.book-chapters:not([hidden]){position:sticky;top:0;z-index:8;background:#09141e;display:flex;justify-content:space-between;gap:4px;border-bottom:1px solid var(--rule)}
+.book-chapters a{display:block;color:#a9bfcc;text-decoration:none;padding:14px 0;font:650 clamp(12px,3.6vw,16px)/1.4 system-ui,sans-serif}
+.book-chapters [aria-current]{color:var(--gold);border-bottom:3px solid}
+body.fellas-app-mode .book-chapters~section{scroll-margin-top:72px}
+body.fellas-app-mode .book-chapters~.record-jump-nav{position:static}
+body.fellas-app-mode .book-chapters~.record-picker{background:#102433;border:1px solid #345160;border-radius:14px;padding:16px}
+body.fellas-app-mode .book-chapters~section .record-heading{background:none;border:0;border-top:1px solid var(--rule);padding:16px 0}
+body.fellas-app-mode .tm-wrap .tm-card{background:#0e202f;border:1px solid var(--rule);border-radius:14px;padding:16px}
+body.fellas-app-mode .tm-wrap .tm-card h3{font:400 clamp(21px,4vw,27px)/1.2 Georgia,serif}
+body.fellas-app-mode .tm-wrap .tm-package{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;padding:12px 0}
+body.fellas-app-mode .tm-wrap .tm-package-assets{display:block;font-size:15px;line-height:1.4;overflow-wrap:anywhere;margin:8px 0}
+body.fellas-app-mode .tm-package-assets small{display:block;color:var(--mint);font-size:12px;letter-spacing:.04em}
+body.fellas-app-mode .tm-package-assets+.tm-package-assets small{color:#a9bfcc}
+body.fellas-app-mode #main-content:has(.book-chapters) :is(.card,.notable-matchup-card){
+ background:transparent;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--rule);padding:14px 0;min-height:0
+}
+body.fellas-app-mode #main-content:has(.book-chapters) .record-heading h2{font:400 clamp(25px,5vw,33px)/1.2 Georgia,serif}
+body.fellas-app-mode #profile .cards .card strong{color:var(--ink);font-size:23px;line-height:1.25}
+@media(max-width:620px){
+ body.fellas-app-mode #main-content:has(.book-chapters) .cards{gap:0}
+}
+body.fellas-app-mode #main-content #profile .cards .card strong{display:block;margin:8px 0 4px;line-height:30px}
