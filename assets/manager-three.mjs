@@ -1,3 +1,4 @@
+import {gmSeason} from './gm-performance.mjs';
 import {loadLeagueData as data} from './league-data.mjs';
 import {fellasLeague,managerSlug,normalizeManager} from './league-config.mjs';
 import {managerPersonas} from './manager-personas.mjs';
@@ -98,8 +99,47 @@ async function rivals(host){
  (teams.includes(r.opponent)?link('../analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(r.opponent),'Compare with '+r.opponent)+link(route(r.opponent,'Rivals'),'View '+r.opponent+'’s rivals'):'')+log(meetings));
  }).join('');
 }
+function gmCard(league,players){
+ const item=league.find(r=>r.owner===name);
+ const signed=v=>(v>0?'+':'')+n(v);
+ const names=new Map(players.map(p=>[String(p.playerId),p.name]));
+ function detail(group){
+  const players=new Map();
+  for(const s of group.rows){
+   const key=(s.id||s.name)+'/'+(s.trade||'');
+   if(!players.has(key))players.set(key,{...s,points:0,weeks:[]});
+   const p=players.get(key);p.points+=s.points;p.weeks.push(s.week);
+  }
+  const breakdown=[...players.values()].sort((a,b)=>b.points-a.points).map(p=>{
+   const title=esc(names.get(p.id)||p.name);
+   const target=p.trade?'../analytics/trade-museum.html?manager='+encodeURIComponent(name)+'&trade='+encodeURIComponent(p.trade):p.id&&names.has(p.id)?player(p.id):null;
+   const label=target?'<a href="'+esc(target)+'">'+title+(p.trade?' · Deal ›':'')+'</a>':title;
+   return row(label+(p.id?'<small>Weeks '+p.weeks.sort((a,b)=>a-b).join(', ')+'</small>':''),n(p.points/100)+' pts');
+  }).join('');
+  return fold(group.source+'<small>'+group.count+' slots · '+n(group.points/100)+' pts</small>',signed(group.delta),breakdown||'<small>No starts from this source.</small>');
+ }
+ const unknown=item.groups.find(g=>g.source==='Unassigned');
+ const board=league.map(r=>row('<a href="'+route(r.owner,'GM')+'">#'+r.rank+' · '+esc(r.owner)+'</a>',signed(r.delta)+' · '+r.grade)).join('');
+ return '<section id="gm-performance"><h2>2026 GM performance</h2><small>Regular season · Weeks 1–14 · Model grade</small>'+
+ stats([['Grade',item.grade],['League rank','#'+item.rank],['Vs peers',signed(item.delta)]])+
+ '<p>'+n(item.total)+' starter points. Open a source to see who contributed.</p>'+
+ item.groups.filter(g=>g.count||g.source!=='Unassigned').map(detail).join('')+
+ (unknown.count?'<p class="sub">Unassigned points count toward the team total. The archive lacks a clear acquisition or a complete lineup for these slots.</p>':'')+
+ fold('Compare all managers','Points vs peers',board)+
+ fold('How the grade works','', 
+ '<p>Each lineup slot counts once. We use the latest recorded move for that manager through game week. A pickup after a trade earns pickup credit. A player sent away keeps the points already scored here. The return earns credit only when started.</p>'+
+ '<p>For each start we subtract the league average for its position and source from the points scored. Each row adds up those differences. With fewer than 20 starts in a group we use the position average. Unknown positions and missing lineup slots use the overall average. We reconcile every week against the official score.</p>'+
+ '<p>We add the differences before rounding. A starts one standard deviation above the league mean, B at 0.35 above, C at 0.35 below and D at one below. Lower results earn F.</p>'+
+ '<p>This measures lineup production. Draft cost, bench depth, future value, playoffs and separate deal grades stay outside the calculation. Move history can be incomplete.</p>')+
+ '</section>';
+}
 async function gm(host){
  const [draft,trades,careerPlayers,receipts]=await Promise.all(['draftReceipts','tradeGrades','playerCareerPreview','trades'].map(data));
+ let performance='<h2>2026 GM performance</h2><small>Grade unavailable while lineup totals are being verified.</small>';
+ try{
+  const [ledger,adds,schedule]=await Promise.all(['playerStarts','acquisitionReceipts','matchups'].map(data));
+  performance=gmCard(gmSeason({teams,draft,trades:receipts,ledger,adds,schedule}),careerPlayers.players);
+ }catch(err){console.warn('GM performance unavailable',err)}
  const deals=new Map(receipts.map(t=>[String(t.id),t]));
  function exchange(s){
   const deal=deals.get(String(s.id)),side=deal?.sides.find(x=>x.manager===name);
@@ -115,7 +155,7 @@ async function gm(host){
   return s?[{...s,p}]:[];
  }).sort((a,b)=>b.points-a.points);
  const sides=trades.rows.filter(t=>t.manager===name).sort((a,b)=>b.year-a.year||b.transactionWeek-a.transactionWeek);
- host.innerHTML='<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
+ host.innerHTML=performance+'<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
  legends.slice(0,5).map(s=>row('<a href="'+player(s.p.playerId)+'">'+esc(s.p.name)+'</a><small>'+s.starts+' starts</small>',n(s.points))).join('')+
  link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+
  '<h2>Draft history</h2><small>Available original draft receipts</small>'+
