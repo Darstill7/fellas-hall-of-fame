@@ -14,14 +14,14 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  const players=JSON.parse(readFileSync('data/fellas-next-major-website-bundle-v1.json')).projections['fellas-central-player-career-preview-v1.json'].players;
  const seasons=gmHistory(inputs,JSON.parse(readFileSync('data/v9_draft_engine.json')),players);
  assert.equal(seasons.length,7);
- const stilly=seasons.find(s=>s.year===2025).league.find(r=>r.owner==='Stilly');
- assert.equal(stilly.draftRank,5);
- assert.equal(stilly.draftNet.toFixed(2),'41.99');
- const swap=stilly.groups[2].items.find(p=>p.trade==='1276026193660899328');
+ const stilly2025=seasons.find(s=>s.year===2025).league.find(r=>r.owner==='Stilly');
+ assert.equal(stilly2025.draftRank,5);
+ assert.equal(stilly2025.draftNet.toFixed(2),'41.99');
+ const swap=stilly2025.groups[2].items.find(p=>p.trade==='1276026193660899328');
  assert.equal(swap.direct,22780);
  assert.equal(swap.sent,30210);
  assert.equal(swap.earned,25550);
- assert.equal(stilly.groups[0].items.find(p=>p.name==='Brock Purdy').delta.toFixed(2),'-7.02');
+ assert.equal(stilly2025.groups[0].items.find(p=>p.name==='Brock Purdy').delta.toFixed(2),'-7.02');
  for(const s of seasons)for(const r of s.league){
   assert(Math.abs(r.delta-r.draftNet-r.groups[2].delta-r.groups[3].delta)<1e-6);
  }
