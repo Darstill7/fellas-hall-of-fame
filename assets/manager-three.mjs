@@ -121,7 +121,11 @@ async function gm(host){
  '<h2>Draft history</h2><small>Available original draft receipts</small>'+
  [...draft.seasons].sort((a,b)=>b-a).map(y=>{
  const picks=draft.rows.filter(x=>x.year===y&&x.manager===name).sort((a,b)=>a.overall-b.overall);
- return picks.length?fold(y,picks.length+' picks',picks.map(x=>row('R'+x.round+' · #'+x.overall,esc(x.receipt.playerName||x.receipt.player||"Name unavailable")+(x.keeper?' · Kept':''))).join('')):'';
+ return picks.length?fold(y,picks.length+' picks',picks.map(x=>{
+  const pick=row('R'+x.round+' · #'+x.overall,esc(x.receipt.playerName||x.receipt.player||"Name unavailable")+(x.keeper?' · Kept':''));
+  const sent=receipts.filter(t=>t.year===y&&x.playerId&&t.sides.some(s=>s.manager===name&&s.outgoing?.some(a=>String(a.id)===String(x.playerId))));
+  return pick+sent.map(t=>link('../analytics/trade-museum.html?manager='+encodeURIComponent(name)+'&trade='+encodeURIComponent(t.id),'Week '+t.week+' · Trade with '+t.sides.filter(s=>s.manager!==name).map(s=>s.manager).join(', '))).join('');
+ }).join('')):'';
  }).join('')+link('../analytics/drafts.html?manager='+encodeURIComponent(name),'Complete draft archive')+
  '<h2>Trades</h2>'+'<small>'+sides.length+' deals · Model grades · Select a trade for details</small>'+
  [...new Set(sides.map(s=>s.year))].map((year,i)=>{
