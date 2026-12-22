@@ -49,16 +49,22 @@ async function overview(host){
  const recent=(await games()).filter(g=>g.year===a.year).slice(0,5).reverse();
  host.querySelector('#recent').innerHTML='<h3>Recent form</h3><div class="form">'+recent.map(g=>`<span class="${g.result}">${g.result}<small>W${g.week}</small></span>`).join('')+'</div>'+log(recent.slice(-1));
 }
+function finishLabel(year,placements){
+ const rank=placements?.seasons.find(s=>s.year===year)?.finishes.find(f=>f.manager===name)?.rank;
+ if(rank===1 || titles.includes(year))return 'Champion';
+ if(rank)return rank+({2:'nd',3:'rd'}[rank]||'th')+' place';
+ return year===latest.year && !guide[year].champion?'In progress':'Finish unavailable';
+}
 async function seasons(host){
- const all=await games();
+ const [all,placements]=await Promise.all([games(),data('finalPlacements').catch(()=>null)]);
  const peak=Math.max(...years.map(y=>y.pf/y.games));
- host.innerHTML='<h2>Season history</h2><small>Regular season · Select a year for every result.</small>'+
+ host.innerHTML='<h2>Season history</h2><small>Final place and regular-season stats. Select a year for results.</small>'+
  '<label class="row">Compare seasons<select id="metric"><option>Pts/game</option><option>Win pct.</option></select></label>'+
  years.map(y=>{
  const league=guide[y.year].standings;
  const avg=league.reduce((s,x)=>s+x.pf,0)/league.reduce((s,x)=>s+x.games,0);
  const score=y.pf/y.games;
- return fold(y.year+(titles.includes(y.year)?' · Champion':'')+'<small>'+n(score)+' pts/game</small><span class="bar"><i style="width:'+score/peak*100+'%"></i></span>',record(y),
+ return fold(y.year+' · '+finishLabel(y.year,placements)+'<small>'+n(score)+' pts/game</small><span class="bar"><i style="width:'+score/peak*100+'%"></i></span>',record(y),
  meter('Scoring',n(score),score/Math.max(score,avg))+meter('League',n(avg),avg/Math.max(score,avg))+log(all.filter(g=>g.year===y.year)));
  }).join('')+'<h2>Playoff lineups</h2><small>2020–25 winners’ bracket</small><div id="playoffs" class="block"></div>';
  host.querySelector('#metric').onchange=e=>{
