@@ -162,3 +162,63 @@ body.fellas-universal-shell[data-view] :is(main,.wrap) a:focus-visible{outline:3
 
 /* Keep the Hall masthead distinct from its section headings on small phones. */
 body.fellas-universal-shell[data-view=archive] .hero:has(.museum-hero-copy) h1{font-size:clamp(34px,7vw,46px)}
+
+/* League HQ and the season and draft archives */
+body.hq-v70 #my-team .personal-card{background:var(--profile-cover);border:1px solid #345160;border-radius:16px;box-shadow:none}
+body.hq-v70 #my-team .personal-top strong{letter-spacing:-.035em}
+body.hq-v70 #my-team .personal-stats{border-block:1px solid var(--rule);padding-block:12px}
+body.hq-v70 #my-team .personal-stats>div{background:transparent;border:0;border-radius:0}
+body.hq-v70 #my-team .personal-stats>div+div{border-left:1px solid #345160}
+.form-strip{grid-column:1/-1;margin:8px 0 0;border-top:1px solid #345160}
+.form-strip summary,.form-match{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:44px;gap:4px;font-weight:600;font-size:14px}
+.form-strip summary{color:var(--gold);list-style:none}
+.form-strip summary::-webkit-details-marker{display:none}
+.form-marks{display:flex;gap:5px;align-items:center}
+.form-marks:after{content:'+';margin-left:4px;font-size:18px}
+.form-strip[open] .form-marks:after{content:'−'}
+.form-marks b{font-size:13px;color:var(--muted)}
+.form-marks .form-W{color:var(--mint)}
+.form-marks .form-L{color:#f0ada0}
+.form-match{border-top:1px solid var(--rule);color:var(--gold)}
+.form-match strong{color:var(--ink);font-weight:600}
+body.hq-v70.home-overview #news .story{border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;background:none;padding:16px 0}
+body.hq-v70.home-overview #news .story strong{font-family:Georgia,serif;font-weight:400;line-height:1.22;letter-spacing:-.02em}
+body.hq-v70.home-overview #news .story small{color:var(--gold);letter-spacing:.1em}
+body.hq-v70 .league-local-nav a[aria-current]{color:var(--gold);border-bottom:3px solid var(--gold)}
+body.hq-v70 .standing:not(.head){border-bottom:1px solid var(--rule);min-height:46px}
+body.fellas-season-classic.fellas-app-mode .mobile-dock{display:none}
+body.fellas-season-classic.fellas-app-mode .season-era-links a,.season-draft-link{min-height:44px;border-radius:9px;display:inline-flex;align-items:center;color:var(--gold)}
+body.fellas-season-classic.fellas-app-mode .wrap .top .callout{background:none;border:0;border-left:2px solid var(--mint);padding:8px 14px}
+body.fellas-app-mode .season-list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.season-list-head h2{margin:0}
+.season-list-head select,#draft-controls :is(select,input){min-height:44px;padding:8px 10px;border:1px solid #3c5969;background:#102433;color:var(--ink);border-radius:9px;font:16px system-ui}
+body.fellas-app-mode #season-order-note{font-size:14px;line-height:1.45;margin:10px 0}
+body.fellas-app-mode .season-archive-actions [hidden]{display:none!important}
+body.fellas-app-mode .season-data-panels #standings td{padding:13px 6px;border-bottom:1px solid var(--rule)}
+body.fellas-app-mode .season-data-panels #standings a{color:var(--gold)}
+body.fellas-app-mode .season-data-panels #standings td:last-child{text-align:right}
+body.fellas-app-mode .season-data-panels #standings tr:first-child td:first-child{color:var(--mint);font-weight:750}
+body.fellas-app-mode .season-editorial-cover{background:#102433;border:1px solid #345160;border-radius:16px;padding:clamp(14px,3vw,24px)}
+body.fellas-app-mode .season-pulse-item{background:none;border-radius:0;border:0;border-block:1px solid var(--rule)}
+#draft-finder{margin:20px 0 36px;scroll-margin-top:20px}
+#draft-finder [hidden]{display:none!important}
+#draft-controls{display:grid;grid-template-columns:1fr 1.3fr 1fr 1.5fr auto;gap:10px;align-items:end}
+#draft-controls label{display:grid;gap:5px;min-width:0;color:var(--muted);font-size:13px}
+#draft-controls :is(input,select){box-sizing:border-box;min-width:0;width:100%}
+#draft-controls button,#pick-more{background:#102433;color:var(--gold);min-height:44px;border:1px solid #3c5969;border-radius:9px;padding:8px 14px;font:600 15px system-ui;cursor:pointer}
+#pick-source{font-size:14px;color:var(--muted);line-height:1.45}
+#pick-summary{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;min-height:48px;gap:5px;font-size:14px}
+#draft-finder a{color:var(--gold);text-decoration:none}
+#draft-finder a:hover{text-decoration:underline}
+.pick-row{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--rule);padding:14px 0;overflow-wrap:anywhere}
+.pick-row small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.pick-score{text-align:right;color:var(--mint)}
+#pick-more{margin-top:12px;width:100%}
+@media(max-width:740px){
+ #draft-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #draft-controls button{grid-column:1/-1}
+ .pick-row{grid-template-columns:2.6rem minmax(0,1fr) auto;gap:6px;font-size:14px}
+ .pick-row small{font-size:12px}
+ body.fellas-app-mode .season-data-panels #standings td{padding:12px 3px;font-size:13px}
+ .form-strip summary,.form-match{font-size:13px}
+}

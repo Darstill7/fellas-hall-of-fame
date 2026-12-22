@@ -82,6 +82,25 @@ function renderActivity(host,d,race,name){
  const list=el('div',null,'activity-list');for(const item of items){const a=el('a',null,'activity-item');a.href=item.href;a.dataset.activityId=item.id;const text=el('div');text.append(el('strong',item.title),el('small',item.detail));a.append(text,el('span','›','activity-arrow'));list.append(a)}panel.append(list);host.append(panel);
 }
 
+function recentResults(d,name){
+ const games=d.history[name].slice(-5);
+ const fold=el('details',null,'form-strip'),header=el('summary'),marks=el('span',null,'form-marks');
+ header.append(el('span','Regular season · Last '+games.length),marks);
+ for(const g of games){
+  const marker=el('b',g.result,'form-'+g.result);
+  marker.setAttribute('aria-label','Week '+g.week+' '+({W:'win',L:'loss',T:'tie'})[g.result]);
+  marks.append(marker);
+ }
+ fold.append(header);
+ for(const g of games.reverse()){
+  const row=el('a',null,'form-match');
+  row.href=profileURL(g.opponent)+'#seasons';
+  row.append(el('span','W'+g.week+' · '+g.opponent),el('strong',fmt(g.pf)+' – '+fmt(g.pa)));
+  fold.append(row);
+ }
+ const link=el('a','Full season history ›','form-match');link.href=profileURL(name)+'#seasons';fold.append(link);
+ return fold;
+}
 function renderPersonal(d,race,name){
  const host=document.getElementById('my-team');host.replaceChildren();const compact=document.body.classList.contains('personal-v51');const p=buildPersonalDashboard(d,race,name);const clean=document.body.classList.contains('hq-v60');if(clean){const records=document.querySelector('[data-hq60-records]');if(records){records.href='analytics/records.html'+(name?'?manager='+encodeURIComponent(name):'');records.firstChild.textContent=name?'Records I own ':'Record Book ';}document.body.classList.toggle('hq60-has-team',!!p);}const hq=document.body.classList.contains('league-hq-v40');if(hq){renderHQBriefing(d,p);mountCompetitiveIntelligence(document.getElementById('hq40-competition'),d,race,name);mountHistoricalDiscovery(document.getElementById('hq40-history'),d,name)}if(!p){host.append(el('p','Choose your franchise to personalize this device. No account required.','source-note'));return}
  const postseason=d.week===fellasLeague.regularSeasonWeeks;
@@ -100,6 +119,7 @@ function renderPersonal(d,race,name){
  }else if(clean&&p.opponent){const next=el('a',null,'hq60-next');next.href='analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent.name);next.append(el('small','NEXT · WEEK '+p.week),el('strong',name+' vs '+p.opponent.name),el('span','›'));card.append(next)}
  const more=el('a','My Team dashboard ›','personal-home-cta');more.href='#my-team-section';card.append(more);
  if(hq)enhanceHQFranchise(card,p,d);
+ if(document.body.classList.contains('hq-v70'))card.append(recentResults(d,name));
  if(document.body.classList.contains('hq-v70')){const profile=el('a','Franchise profile ›','hq70-franchise-link');profile.href=profileURL(name);profile.setAttribute('aria-label','Open '+name+' franchise profile');identity.append(profile);}
 
  }

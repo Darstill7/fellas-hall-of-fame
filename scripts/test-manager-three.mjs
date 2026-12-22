@@ -79,5 +79,28 @@ try{
  await page.locator('#history-owner').selectOption('Birch');
  await page.locator('.hero-side a').click();
  await page.waitForURL(url=>url.pathname.endsWith('record-books.html')&&url.searchParams.get('manager')==='Birch');
+ for(const width of [320,390,1280]){
+  await page.setViewportSize({width,height:844});
+  await page.goto('http://127.0.0.1:8123/seasons/?year=2025');
+  await page.locator('#standings tr').first().waitFor();
+  await page.locator('#season-order').selectOption('final');
+  await page.waitForFunction(()=>document.querySelector('#standings tr a')?.textContent==='Scott');
+  assert.equal(await page.locator('#standings tr').count(),10);
+  await page.locator('#season').selectOption('2026');
+  assert.equal(await page.locator('#season-order').inputValue(),'regular');
+  await page.locator('#edition-draft').click();
+  await page.locator('#pick-owner').selectOption('Stilly');
+  await page.locator('#pick-list a').first().waitFor();
+  assert.equal(await page.locator('.pick-row').count(),15);
+  await page.fill('#pick-query','LaPorta');
+  assert.equal(await page.locator('.pick-row').count(),1);
+  assert.match(await page.locator('#pick-source').textContent(),/through Week/);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Draft explorer overflow');
+  await page.goto('http://127.0.0.1:8123/index.html');
+  await page.locator('#my-manager').selectOption('Stilly');
+  await page.locator('.form-strip summary').click();
+  assert.equal(await page.locator('.form-marks b').count(),5);
+  assert.equal(await page.locator('.form-match strong').count(),5);
+ }
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
