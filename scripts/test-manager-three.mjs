@@ -215,6 +215,16 @@ try{
    await page.waitForSelector('.fellas-app-nav');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path+' overflow '+width);
   };
+  await visit('analytics/draft-value-2.html?year=2025&q=Puka');
+  assert.match(await page.innerText('#list'),/R1 #7/);
+  await page.locator('#list summary').first().click();
+  await page.locator('#list select').first().selectOption({label:'R12'});
+  assert.match(await page.innerText('#list output'),/A/);
+  await page.selectOption('#year','2026');
+  assert.equal(await page.locator('#list details').count(),150);
+  assert.match(await page.innerText('#list'),/Pending/);
+  assert.equal(await page.locator('#teams tr').count(),0);
+  assert.equal(await page.locator('#chart tbody tr').count(),15);
   await visit('analytics/rivalry-war-room.html?a=Thommy&b=Stilly');
   assert.equal(await page.inputValue('#a'),'Tom');
   await page.locator('#swap').click();

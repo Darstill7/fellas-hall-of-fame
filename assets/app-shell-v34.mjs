@@ -9,7 +9,7 @@ export function sectionFor(path,hash=''){if(['','index.html','home-app-preview.h
 // Keep adjacent archives one tap apart, without replacing their filters or deep links.
 const chapters=[
  [['Managers','managers/'],['Report cards','analytics/manager-report-cards.html'],['Ratings','analytics/power-ratings.html'],['Rivalries','analytics/rivalries.html']],
- [['Drafts','analytics/drafts.html'],['Analysis','analytics/draft-intelligence.html'],['Trades','analytics/trade-museum.html'],['Keepers','analytics/keeper-tracker.html'],['Offseason','analytics/offseason.html']],
+ [['Drafts','analytics/drafts.html'],['Value 2.0','analytics/draft-value-2.html'],['Analysis','analytics/draft-intelligence.html'],['Trades','analytics/trade-museum.html'],['Keepers','analytics/keeper-tracker.html'],['Offseason','analytics/offseason.html']],
  [['Records','analytics/records.html'],['Holders','analytics/record-holders.html'],['Managers','analytics/expanded-records.html'],['Players','labs/player-record-preview.html']],
  [['Seasons','seasons/'],['2026','seasons/2026.html'],['Origins','seasons/espn-origins.html'],['Schedule','analytics/schedule-matrix.html']],
  [['Hall of Fame','hall/'],['Playoffs','analytics/playoff-history.html'],['Champions','hall/championship-stories.html'],['Player Hall','hall/players.html']]
