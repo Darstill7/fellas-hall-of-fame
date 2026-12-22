@@ -36,3 +36,37 @@
  .pp-extremes>div{padding:12px}
  .pp-extremes{gap:8px}
 }
+
+/* Profile typography and season explorer */
+#player-directory .dynamic-player-profile{--gold:#efc579;font-variant-numeric:tabular-nums}
+#player-directory .player-profile-hero{background:none;border:0;border-radius:0;padding:12px 0 16px;scroll-margin-top:58px}
+#player-directory .dynamic-player-profile :is(h2,h3){font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.12;margin:12px 0}
+#player-directory .player-profile-hero h2{font-size:clamp(32px,6vw,52px)}
+#player-directory .dynamic-player-profile h3{font-size:clamp(24px,4vw,32px)}
+#player-directory .pp-best{color:var(--aqua);padding:6px 0;font-weight:600;font-size:14px;border:none;background:none}
+#player-directory .pp-best:hover{text-decoration:underline}
+#player-directory .pp-meta{margin-top:6px}
+#player-directory .pp-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);margin:0 0 18px;gap:0 15px;justify-content:space-between}
+#player-directory .pp-nav button{min-height:44px;color:var(--gold);white-space:nowrap}
+#player-directory .dynamic-player-profile section{scroll-margin-top:108px;padding-top:14px;margin:24px 0}
+#player-directory .player-season-trend label{grid-template-columns:1fr auto;align-items:center;font-size:15px;margin:16px 0}
+#player-directory .player-season-bars{gap:0}
+#player-directory .pp-year{display:grid;width:100%;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:14px 0;border:0;border-radius:0;border-top:1px solid var(--line);background:transparent;font-size:16px}
+#player-directory .pp-year small{color:#b6cbd8;font-size:13px;grid-column:1/-1}
+#player-directory .pp-year b{color:var(--aqua)}
+#player-directory .pp-year b:after{content:' ›';color:var(--gold)}
+#player-directory .pp-year:hover{background:#122330}
+#player-directory .pp-year .player-season-track{grid-column:1/-1;height:6px;margin-top:6px}
+#player-directory .pp-year .player-season-track span:not(.negative){background:var(--aqua)}
+.player-milestone-watch progress{display:block;width:100%;height:10px;margin:10px 0;accent-color:var(--aqua)}
+@media(max-width:600px){
+ #player-directory .pp-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px}
+ #player-directory .pp-nav button{font-size:clamp(11px,3.3vw,14px);text-align:center}
+ #player-directory .player-metrics strong{font-size:clamp(16px,4.9vw,22px)}
+}
+#player-directory .dynamic-player-profile:focus,#player-directory .dynamic-player-profile [tabindex="-1"]:focus{outline:none}
+#player-directory .pp-goals{scroll-margin-top:108px;margin:0 0 18px;padding:0 16px;border-block:1px solid var(--line)}
+.pp-goals summary{padding:14px 0;cursor:pointer;color:var(--gold);font-weight:650}
+.pp-goals p{margin:6px 0;font-size:14px}
+.pp-goals progress{width:100%;height:10px;accent-color:var(--aqua)}
+.pp-goals small{color:var(--muted);display:block;margin:10px 0 16px}

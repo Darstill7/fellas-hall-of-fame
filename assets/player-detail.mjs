@@ -1,13 +1,13 @@
 import {loadLeagueData} from './league-data.mjs';
 import {buildOffseasonPlanner} from './offseason-planner.mjs';
-import {fellasLeague,managerSlug,normalizeManager} from './league-config.mjs';
+import {fellasLeague,normalizeManager} from './league-config.mjs';
 
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 function link(text,url){const a=node('a',text);a.href=url;return a}
 function manager(name){
  const m=normalizeManager(name);
- return fellasLeague.managers.includes(m)?link(m,'../managers/'+managerSlug(m)+'/'):node('span',m);
+ return fellasLeague.managers.includes(m)?link(m,'../managers/profile.html?manager='+encodeURIComponent(m)):node('span',m);
 }
 function grid(head,rows){
  const table=node('table',null,'player-production-table'),tr=table.createTHead().insertRow();
@@ -38,6 +38,10 @@ function log(section,rows){
   if(found.length)out.append(grid(['Week','Manager','Against','Pts'],found.slice(0,limit).map(r=>[r.year+' W'+r.week,manager(r.manager),r.opponent,fmt(r.points)])));
  }
  filters.onchange=()=>{limit=8;draw()};more.onclick=()=>{limit+=12;draw()};draw();
+ return value=>{
+  year.input.value=String(value);owner.input.value='';order.input.value='new';
+  limit=8;draw();jump(section);
+ };
 }
 export function eventsFor(id,drafts,adds,trades){
  const events=[];
@@ -68,6 +72,35 @@ async function historyPanel(section,id){
  if(events.length>5){const filter=select('Activity',[['','All activity'],...[...new Set(events.map(e=>e.kind))].map(x=>[x,x])]);filter.input.onchange=()=>paint(filter.input.value);list.before(filter.field)}
  paint('');
 }
+function jump(target){
+ target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+}
+
+// The bar measures Fellas points. The adjacent rank uses the full NFL player pool.
+function seasonExplorer(section,p,showYear){
+ const bars=section.querySelector('.player-season-bars');
+ const seasons=[...p.seasons].sort((a,b)=>b.year-a.year);
+ const peak=Math.max(1,...seasons.map(r=>Math.abs(r.points)));
+ const ranks=new Map(p.seasonRankings.map(r=>[r.year,r]));
+ section.querySelector('.player-context').textContent='Select a year for its starts. Bars show Fellas starter points. NFL ranks use Sleeper half-PPR.';
+ const metric=select('Compare seasons',[['points','Total points'],['average','Points per start']]);
+ bars.before(metric.field);
+ function paint(){
+  const average=metric.input.value==='average';
+  const scale=average?Math.max(1,...seasons.map(r=>Math.abs(r.points/r.starts))):peak;
+  bars.replaceChildren();
+  for(const r of seasons){
+   const value=average?r.points/r.starts:r.points,rank=ranks.get(r.year);
+   const b=node('button',null,'pp-year'),track=node('span',null,'player-season-track'),fill=node('span');
+   b.type='button';b.onclick=()=>showYear(r.year);
+   fill.style.width=Math.abs(value)/scale*100+'%';if(value<0)fill.className='negative';
+   track.setAttribute('aria-hidden','true');track.append(fill);
+   const line=node('small',r.starts+(r.starts===1?' start':' starts')+(rank?' · '+rank.position+rank.positionRank+' · #'+rank.overallRank+' overall'+(rank.complete?'':' through W'+p.coverage.throughWeek):''));
+   b.append(node('strong',r.year),node('b',fmt(value)+(average?' per start':' pts')),line,track);bars.append(b);
+  }
+ }
+ metric.input.onchange=paint;paint();
+}
 export function enhance(host,p){
  const hero=host.querySelector('.player-profile-hero');
  const nav=node('nav',null,'pp-nav');nav.setAttribute('aria-label','Player sections');
@@ -78,14 +111,38 @@ export function enhance(host,p){
  const highlights=node('div',null,'pp-extremes');
  const pending=node('p','Loading verified starts…','player-context');
  games.append(pending);
- const watch=host.querySelector('.player-milestone-watch'),awards=host.querySelector('.player-achievements');
- hero.after(nav);host.append(...[highlights,watch,awards,season,...tables,games,ranks,moves].filter(Boolean));
- for(const [title,target] of [['Seasons',season],['Managers',tables[1]],['Game log',games],['NFL ranks',ranks],['History',moves]]){
+ const awards=host.querySelector('.player-achievements');
+ let watch=host.querySelector('.player-milestone-watch');
+ if(!watch){
+  // Career totals are useful even when no short-term forecast qualifies.
+  watch=node('details',null,'pp-goals');
+  watch.append(node('summary','Career milestones'));
+  for(const [value,step,unit] of [[p.starts,25,'starts'],[p.points,500,'points']]){
+   const target=Math.max(step,(Math.floor(value/step)+1)*step);
+   const bar=node('progress');bar.max=target;bar.value=Math.max(0,value);
+   bar.setAttribute('aria-label','Career '+unit);
+   watch.append(node('p',fmt(target-value)+' more '+unit+' to reach '+fmt(target)),bar);
+  }
+  watch.append(node('small','Fellas regular-season starts only.'));
+ }
+ hero.querySelector('.player-kicker').textContent='The Fellas · Player profile';
+ const best=[...p.seasonRankings].filter(r=>r.complete).sort((a,b)=>a.positionRank-b.positionRank||b.year-a.year)[0];
+ if(best){
+  const badge=node('button','Best NFL finish · '+best.year+' '+best.position+best.positionRank+' · #'+best.overallRank+' overall','pp-best');
+  badge.type='button';badge.onclick=()=>jump(ranks);hero.append(badge);
+ }
+ for(const a of tables[1]?.querySelectorAll('a')??[])a.href='../managers/profile.html?manager='+encodeURIComponent(a.textContent);
+ watch.querySelectorAll('article').forEach((article,i)=>{
+  const m=p.milestones[i],bar=node('progress');bar.max=m.target;bar.value=m.current;
+  bar.setAttribute('aria-label',article.firstChild.textContent);article.firstChild.after(bar);
+ });
+ hero.after(nav);host.append(...[watch,highlights,awards,season,...tables,games,ranks,moves].filter(Boolean));
+ for(const [title,target] of [['Overview',hero],['Milestones',watch],['Seasons',season],['Managers',tables[1]],['Game log',games],['NFL ranks',ranks],['History',moves]]){
   if(!target)continue;
-  const b=node('button',title);b.type='button';b.onclick=()=>{target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})};nav.append(b);
+  const b=node('button',title);b.type='button';b.onclick=()=>{if(target.tagName==='DETAILS')target.open=true;jump(target)};nav.append(b);
  }
  import('./player-archive.mjs').then(m=>m.mountArchive(host,p.playerId,nav,ranks||moves)).catch(()=>{if(nav.isConnected)nav.after(node('p','Postseason archive unavailable.','player-context'))});
- const meta=node('p',p.coverage.years[0]+'–'+p.coverage.year+' · Regular season through W'+p.coverage.throughWeek,'pp-meta');
+ const meta=node('p','Fellas regular season · '+p.coverage.years[0]+'–'+p.coverage.year+' W'+p.coverage.throughWeek,'pp-meta');
  hero.append(meta);
  const share=node('button','Copy link','pp-copy');share.type='button';
  share.onclick=async()=>{const url=new URL(location.href);url.hash='';for(const key of ['q','sort','manager','position'])url.searchParams.delete(key);url.searchParams.set('player',p.playerId);
@@ -93,7 +150,8 @@ export function enhance(host,p){
  hero.prepend(share);
  loadLeagueData('playerStartIndex').then(index=>{
   const rows=index.get(p.playerId);if(!rows)throw Error('Incomplete history');
-  pending.remove();log(games,rows);
+  pending.remove();const showYear=log(games,rows);
+  if(season)seasonExplorer(season,p,showYear);
   for(const [label,metric] of [['Highest start',Math.max],['Lowest start',Math.min]]){
    const value=metric(...rows.map(r=>r.points)),ties=rows.filter(r=>r.points===value),r=ties.at(-1);
    const card=node('div');card.append(node('small',label),node('strong',fmt(value)+' pts'),node('span',r.year+' W'+r.week+' · '+r.manager),node('small','vs '+r.opponent+(ties.length>1?' · '+ties.length+' tied':'')));highlights.append(card);
