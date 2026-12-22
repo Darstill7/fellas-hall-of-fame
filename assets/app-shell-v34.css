@@ -82,3 +82,80 @@ body.fellas-app-mode #profile .cards .card strong{color:var(--ink);font-size:23p
  body.fellas-app-mode #main-content:has(.book-chapters) .cards{gap:0}
 }
 body.fellas-app-mode #main-content #profile .cards .card strong{display:block;margin:8px 0 4px;line-height:30px}
+
+/* The manager profile supplies the common reading and navigation styles. */
+body.fellas-universal-shell {
+ --bg:#09141e;--ink:#f8f4e9;--text:var(--ink);--muted:#a9bfcc;
+ --gold:#efc579;--mint:#84ded2;--rule:#29404f;--line:var(--rule);
+ --panel:#102433;--profile-cover:linear-gradient(115deg,#1c3746,#0e202f 78%);
+ background-color:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;
+}
+body.fellas-universal-shell:is([data-view=archive],[data-view=profile],[data-view=league]){background:var(--bg)}
+body.fellas-universal-shell .league-chapters{
+ box-sizing:border-box;width:100%;max-width:1000px;margin:0 auto;padding:0 clamp(12px,4vw,32px);
+ grid-column:1/-1;text-align:left
+}
+body.fellas-universal-shell .league-chapters nav{
+ display:flex;justify-content:space-between;align-items:stretch;gap:4px;flex-wrap:wrap;
+ background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0;
+ position:static;box-shadow:none;padding:0;margin:0;width:100%;max-width:none
+}
+body.fellas-universal-shell .league-chapters nav a{
+ display:grid;place-items:center;min-height:46px;box-sizing:border-box;padding:5px 0 2px;
+ color:var(--muted);background:transparent;border:none;border-radius:0;border-bottom:3px solid transparent;
+ text-transform:none;text-decoration:none;font:650 clamp(12px,3.45vw,16px)/1.35 system-ui,sans-serif;letter-spacing:0
+}
+body.fellas-universal-shell .league-chapters nav a[aria-current]{color:var(--gold);border-color:currentColor}
+body.fellas-universal-shell .league-chapters nav a:hover{color:var(--ink)}
+.league-chapters .franchise-return:not([hidden]){display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font:600 14px system-ui;text-decoration:none}
+.league-chapters a:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+body.fellas-universal-shell .fellas-app-nav{background:#0b1722;border-color:var(--rule)}
+body.fellas-universal-shell .fellas-app-nav a{padding:0;border-bottom:0;box-sizing:border-box}
+body.fellas-universal-shell .fellas-app-nav a[aria-current]{background:#182f40;box-shadow:inset 0 2px var(--gold)}
+body.fellas-universal-shell[data-view=profile] .fellas-app-nav{top:auto}
+body.fellas-universal-shell[data-view] :is(main,.wrap) h1,
+body.fellas-universal-shell[data-view] header.top h1{
+ font-family:system-ui,sans-serif;font-size:clamp(30px,7vw,46px);font-weight:700;
+ letter-spacing:-.05em;line-height:1.15;color:var(--ink);overflow-wrap:break-word
+}
+body.fellas-universal-shell[data-view] :is(main,.wrap) h2{
+ font:400 clamp(25px,5vw,33px)/1.2 Georgia,serif;letter-spacing:-.025em;color:var(--ink)
+}
+body.fellas-universal-shell[data-view] :is(.section-heading,.section-head,.panel,.card,.stat,.manager) h2{
+ font-size:clamp(21px,4vw,27px)
+}
+body.fellas-universal-shell[data-view] :is(.eyebrow,.kicker,.tm-eyebrow,.records-kicker,.ey,.mini,.player-kicker){
+ color:var(--gold);font:750 11px/1.5 system-ui,sans-serif;letter-spacing:.12em
+}
+body.fellas-universal-shell[data-view] :is(.lead,.lede,.intro,.tm-sub,.records-cover-deck,.source-note,.muted){
+ color:var(--muted);line-height:1.55
+}
+body.fellas-universal-shell[data-view=archive] :is(main,.wrap) :is(.hero,.records-cover,.season-masthead,.top,.tm-hero){
+ background:var(--profile-cover);border:1px solid #345160;border-radius:16px;
+ padding:clamp(15px,3vw,26px);margin-block:18px;box-sizing:border-box
+}
+body.fellas-universal-shell[data-view=league] main .edition{
+ background:var(--profile-cover);border:1px solid #345160;border-radius:16px;
+ padding:14px 18px;box-sizing:border-box;flex-wrap:wrap;gap:8px
+}
+body.fellas-universal-shell[data-view=league] main .edition h1{font-size:clamp(29px,5vw,40px);margin:0}
+body.fellas-universal-shell[data-view] :is(main,.wrap) :is(.panel,.card,.manager,.surface,.hub-board,.hub-watch,.pathfinder-item,.stat){
+ border-color:var(--rule);border-radius:12px;box-shadow:none
+}
+body.fellas-universal-shell[data-view=archive] :is(.manager,.surface,.stat,.hub-board,.pathfinder-item){background:#0e202f}
+body.fellas-universal-shell[data-view=archive] :is(.manager,.pathfinder-item):is(:hover,:focus-visible){background:#183447;border-color:var(--mint)}
+body.fellas-universal-shell[data-view] :is(main,.wrap) :is(select,input[type=search],input[type=text]){
+ border:1px solid #3c5969;border-radius:9px;background:#102433;color:var(--ink);
+ font-family:inherit;min-width:0;max-width:100%;box-sizing:border-box
+}
+body.fellas-universal-shell[data-view] :is(main,.wrap) select{font-size:16px;min-height:44px}
+body.fellas-universal-shell[data-view] :is(main,.wrap) :is(td,th,details){border-color:var(--rule)}
+body.fellas-universal-shell[data-view] :is(main,.wrap) :is(th,td){font-variant-numeric:tabular-nums}
+body.fellas-universal-shell[data-view] :is(main,.wrap) summary{cursor:pointer}
+body.fellas-universal-shell[data-view] :is(main,.wrap) a:focus-visible{outline:3px solid var(--mint)}
+@media(max-width:600px){
+ body.fellas-universal-shell[data-view=archive] :is(main,.wrap) :is(.hero,.records-cover,.season-masthead,.top,.tm-hero){padding:14px}
+ body.fellas-universal-shell[data-view=archive] :is(.grid,.cards,.stat-grid,.controls,.filters,.layout)>*{min-width:0}
+ body.fellas-universal-shell[data-view=archive] :is(.tablewrap,.scroll-table,.scroll,.table-wrap){max-width:100%;overflow-x:auto}
+}

@@ -5,12 +5,63 @@ const tabs=[['team','My Team','home-app-preview.html#main','M3 10 12 3l9 7v10h-6
 const primaryTabs=[['home','Home','index.html#main','M3 10 12 3l9 7v10h-6v-6H9v6H3z'],['team','My Team','index.html#my-team-section','M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z'],['league','League','index.html#league','M4 20V10m8 10V4m8 16V7'],['records','Legacy','analytics/records.html?app=1','M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v6m-5 0h10'],['more','More','index.html#more','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']];
 export function primarySectionFor(path,hash=''){if(['','index.html'].includes(path))return ({'#my-team-section':'team','#my-team':'team','#league':'league','#league-scores':'league','#standings-heading':'league','#matchups-heading':'league','#more':'more'})[hash]||'home';if(/^labs\/(record-book-release|scoped-record|player-record|player-directory|historical-research)-preview\.html$/.test(path)||path==='managers/record-books.html'||path.startsWith('hall/')||path==='analytics/expanded-records.html'||/^analytics\/record(?:s|-[^/]+)\.html$/.test(path))return 'records';if(path==='managers/'||path==='managers/index.html'||path==='seasons/2026.html'||path==='analytics/sportscenter.html'||path==='analytics/playoff-race.html')return 'league';if(path.startsWith('managers/'))return 'team';if(path.startsWith('seasons/')||['analytics/rivalry-war-room.html','analytics/rivalries.html','analytics/schedule-matrix.html'].includes(path))return 'league';if(/^(weekly-shitter|tuesday-hangover|shitter)\//.test(path))return 'home';return 'more'}
 export function sectionFor(path,hash=''){if(['','index.html','home-app-preview.html'].includes(path))return ({'#league':'league','#news':'news','#more':'more'})[hash]||'team';if(path.startsWith('managers/'))return path.includes('record-books')?'more':'managers';if(/^(weekly-shitter|tuesday-hangover)\//.test(path))return 'news';if(path==='seasons/2026.html')return 'league';return 'more'}
+
+// Keep adjacent archives one tap apart, without replacing their filters or deep links.
+const chapters=[
+ [['Managers','managers/'],['Report cards','analytics/manager-report-cards.html'],['Ratings','analytics/power-ratings.html'],['Rivalries','analytics/rivalries.html']],
+ [['Drafts','analytics/drafts.html'],['Analysis','analytics/draft-intelligence.html'],['Trades','analytics/trade-museum.html'],['Keepers','analytics/keeper-tracker.html'],['Offseason','analytics/offseason.html']],
+ [['Records','analytics/records.html'],['Holders','analytics/record-holders.html'],['Managers','analytics/expanded-records.html'],['Players','labs/player-record-preview.html']],
+ [['Seasons','seasons/'],['2026','seasons/2026.html'],['Origins','seasons/espn-origins.html'],['Schedule','analytics/schedule-matrix.html']],
+ [['Hall of Fame','hall/'],['Champions','hall/championship-stories.html'],['Player Hall','hall/players.html']]
+];
+function addChapters(path){
+ const here=path.replace(/\/index\.html$/,'/');
+ const group=chapters.find(items=>items.some(([,href])=>href===here));
+ if(!group)return;
+ const start=document.querySelector('main')||document.querySelector('header.top');
+ if(!start)return;
+ const bar=document.createElement('div');bar.className='league-chapters';
+ const menu=document.createElement('nav');menu.setAttribute('aria-label','Related pages');
+ const back=document.createElement('a');back.className='franchise-return';back.hidden=true;
+ const context=new URL(location.href).searchParams.get('manager');
+ const picker=document.querySelector('#report-manager-select, #manager');
+ const previous=document.referrer?new URL(document.referrer):null;
+ const fromProfile=previous?.origin===root.origin&&previous.pathname===new URL('managers/profile.html',root).pathname?previous.searchParams.get('manager'):null;
+ function sync(){
+  const owner=normalizeManager(picker?.value&&picker.value!=='all'?picker.value:context||fromProfile||'');
+  const known=fellasLeague.managers.includes(owner);
+  back.hidden=!known;
+  if(known){
+   back.href=new URL('managers/profile.html?manager='+encodeURIComponent(owner)+(group===chapters[1]?'#gm':'#overview'),root);
+   back.textContent='← '+owner+'’s profile';
+  }
+  for(const a of menu.children){
+   const target=new URL(a.dataset.route,root);
+   if(known&&['analytics/trade-museum.html','analytics/keeper-tracker.html','analytics/manager-report-cards.html'].includes(a.dataset.route))target.searchParams.set('manager',owner);
+   a.href=target.href;
+  }
+ }
+ for(const [label,href] of group){
+  const a=document.createElement('a');a.textContent=label;a.dataset.route=href;
+  if(href===here)a.setAttribute('aria-current','page');
+  menu.append(a);
+ }
+ bar.append(back,menu);start.before(bar);sync();
+ picker?.addEventListener('change',sync);
+ window.addEventListener('pageshow',sync);
+}
+
 if(typeof document!=='undefined'){
  const relative=location.pathname.slice(root.pathname.length),isPreview=relative==='home-app-preview.html',isProductionHome=relative===''||relative==='index.html',isHome=isPreview||isProductionHome;
  if(!document.querySelector('.fellas-app-nav')){
  const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('assets/app-shell-v34.css',root);document.head.append(css);document.body.classList.add('fellas-app-mode');
  const modern=!isPreview&&new URL(location.href).searchParams.get('shell')!=='preview';
  if(modern)document.body.classList.add('fellas-universal-shell');
+ if(modern){
+  const view=isProductionHome?'league':relative==='managers/profile.html'?'profile':/^(analytics|managers|seasons|labs|hall)\//.test(relative)?'archive':'';
+  if(view)document.body.dataset.view=view;
+  addChapters(relative);
+ }
  if(modern&&isProductionHome)document.body.classList.add('fellas-desktop-shell');
  const nav=document.createElement('nav');nav.className='fellas-app-nav';nav.setAttribute('aria-label','Primary app navigation');
  const ns='http://www.w3.org/2000/svg';for(const [key,label,target,d] of (modern?primaryTabs:tabs)){const a=document.createElement('a');a.dataset.appTab=key;a.href=modern?new URL(target,root).href:target.startsWith('home-app-preview.html#')?(isHome?target.slice(target.indexOf('#')):new URL('home-app-preview.html'+target.slice(target.indexOf('#')),root).href):new URL(target,root).href;if(!modern&&!target.startsWith('home-app-preview.html#')){const u=new URL(a.href);u.searchParams.set('shell','preview');a.href=u.href}const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',d);svg.append(p);const span=document.createElement('span');span.textContent=label;a.append(svg,span);nav.append(a)}
