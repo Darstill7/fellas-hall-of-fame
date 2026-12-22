@@ -1,4 +1,4 @@
-import {gmSeason,gmHistory,gmCareers} from '../assets/gm-performance.mjs';
+import {gmHistory,gmCareers} from '../assets/gm-performance.mjs';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {fellasLeague} from '../assets/league-config.mjs';
@@ -24,9 +24,9 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
    if(year<2025)assert.equal(r.groups[1].count,0);
   }
  }
- const league=gmSeason(inputs);
+ const league=seasons[0].league;
  assert.equal(league.length,10);
- assert.deepEqual(league.find(r=>r.owner==='Birch').groups.map(g=>g.rank),[2,10,4,5,undefined]);
+ assert.deepEqual(league.find(r=>r.owner==='Birch').groups.map(g=>g.rank),[2,7,8,7,undefined]);
  assert(league.every(r=>!r.groups.at(-1).rank));
  for(const r of league){
   assert.equal(r.groups.reduce((n,g)=>n+g.count,0),126);
@@ -40,7 +40,17 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  const duplicate=structuredClone(inputs.ledger);
  const rows=Object.values(duplicate.starts).find(a=>a.some(g=>g[0]===2026));
  rows.push(rows.find(g=>g[0]===2026));
- assert.throws(()=>gmSeason({...inputs,ledger:duplicate}));
+ assert.throws(()=>gmHistory({...inputs,ledger:duplicate},JSON.parse(readFileSync('data/v9_draft_engine.json')),players));
+ const picks=league.flatMap(t=>t.groups.slice(0,2).flatMap(g=>g.items));
+ const love=picks.find(p=>p.name==='Jeremiyah Love'),puka=picks.find(p=>p.name==='Puka Nacua');
+ assert(puka.used===7&&puka.delta<0&&love.delta<0&&love.earned/100>love.curve[11].cost);
+ assert(puka.cost>45+20);
+ assert(picks.some(p=>!p.used&&p.delta<0));
+ for(const pick of picks)assert(pick.curve.every((v,i,a)=>!i||v.cost<=a[i-1].cost));
+ for(const season of seasons){
+  const deals=season.league.flatMap(r=>r.groups[2].items);
+  assert.equal(deals.reduce((n,d)=>n+d.earned-d.sent,0),0);
+ }
 }
 const engine=process.argv[2]||'chromium';
 const browser=await ({chromium,webkit})[engine].launch(engine==='chromium' && process.env.FELLAS_LOCAL_CHROME?{executablePath:process.env.FELLAS_LOCAL_CHROME,args:['--no-sandbox','--disable-gpu']}:{});
@@ -158,6 +168,12 @@ try{
   assert.match(await page.locator('#pick-source').textContent(),/through Week 14/);
   assert.equal(await page.locator('#class-results tr').count(),150);
   assert.equal(await page.locator('#class-results tr:has(.pick-deal)').count(),25);
+  await page.selectOption('#pick-owner','JMid');
+  await page.fill('#pick-query','Jeremiyah Love');
+  await page.locator('.pick-cost summary').click();
+  await page.selectOption('.pick-cost select','12');
+  assert.match(await page.textContent('.pick-cost p'),/Surplus \+16\.38/);
+  await page.selectOption('#pick-owner','Stilly');
   await page.fill('#pick-query','Breece Hall');
   assert.match(await page.locator('#pick-list .pick-deal').textContent(),/JMid.*Package.*Chase/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Draft trade overflow');

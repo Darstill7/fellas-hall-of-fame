@@ -1,4 +1,4 @@
-import {gmSeason,gmHistory,gmCareers} from './gm-performance.mjs';
+import {gmHistory,gmCareers} from './gm-performance.mjs';
 import {loadLeagueData as data} from './league-data.mjs';
 import {fellasLeague,managerSlug,normalizeManager} from './league-config.mjs';
 import {managerPersonas} from './manager-personas.mjs';
@@ -118,10 +118,10 @@ function gmPanel(seasons,players,selected){
   return fold(categories[i]+(me?' <em>#'+me.rank+'</em>':''),me?signed(me.rate):'—',ranking);
  }).join('');
  return '<section id="gm-performance">'+selector+'<small>Sleeper era · '+rows.at(-1).year+'–'+rows[0].year+' · Regular season</small>'+
- stats([['Seasons',rows.length],['Career rank','#'+career.rank],['Vs peers / game',signed(career.rate)]])+
- '<p>Best season by total points above peers · '+best.year+' ('+signed(best.delta)+')</p>'+
- '<h3>Career rankings</h3><small>Points vs peers per team game. Open any row to compare managers.</small>'+comparisons+
- '<p class="sub">Each category uses all regular-season games during a manager’s eligible seasons, including weeks without starts. Keeper comparisons begin in 2025. Managers with no starts in a category are unranked. Equal rates to two decimals share a rank.</p>'+
+ stats([['Seasons',rows.length],['Career rank','#'+career.rank],['Surplus / game',signed(career.rate)]])+
+ '<p>Best season by total surplus · '+best.year+' ('+signed(best.delta)+')</p>'+
+ '<h3>Career rankings</h3><small>Surplus per team game. Open any row to compare managers.</small>'+comparisons+
+ '<p class="sub">Each category uses all regular-season games during a manager’s eligible seasons, including weeks without starts. Keeper comparisons begin in 2025. Managers with no decisions in a category are unranked. Equal rates to two decimals share a rank.</p>'+
  '<h3>Season results</h3><small>Grade · League rank · Total points vs peers</small>'+years+'</section>';
 }
 function gmOwner(r,period){
@@ -133,34 +133,34 @@ function gmCard(league,players,year,weeks){
  const signed=v=>(v>0?'+':'')+n(v);
  const names=new Map(players.map(p=>[String(p.playerId),p.name]));
  function detail(group){
-  const players=new Map();
-  for(const s of group.rows){
-   const key=(s.id||s.name)+'/'+(s.trade||'');
-   if(!players.has(key))players.set(key,{...s,points:0,weeks:[]});
-   const p=players.get(key);p.points+=s.points;p.weeks.push(s.week);
-  }
-  const breakdown=[...players.values()].sort((a,b)=>b.points-a.points).map(p=>{
-   const title=esc(names.get(p.id)||p.name);
+  const badge=group.rank?' <em class="category-rank">#'+group.rank+(group.tied?' (tie)':'')+'</em>':'';
+  if(group.source==='Unassigned')return fold('Unassigned','Excluded',group.rows.map(r=>row(esc(names.get(r.id)||r.name),n(r.points/100)+' pts')).join(''));
+  const breakdown=[...group.items].sort((a,b)=>b.delta-a.delta).map(p=>{
    const target=p.trade?'../analytics/trade-museum.html?manager='+encodeURIComponent(name)+'&trade='+encodeURIComponent(p.trade):p.id&&names.has(p.id)?player(p.id):null;
-   const label=target?'<a href="'+esc(target)+'">'+title+(p.trade?' · Deal ›':'')+'</a>':title;
-   return row(label+(p.id?'<small>Weeks '+p.weeks.sort((a,b)=>a-b).join(', ')+'</small>':''),n(p.points/100)+' pts');
+   const title=esc(p.name||names.get(p.id)||'Unknown');
+   const label=target?'<a href="'+esc(target)+'">'+title+' ›</a>':title;
+   const prefix=p.round?'R'+p.round+' · '+esc(p.position):'W'+p.week;
+   const context=p.trade?n(p.earned/100)+' in · '+n(p.cost)+' out':p.used+' starts · '+n(p.earned/100)+' vs '+n(p.cost);
+   return row(label+'<small>'+prefix+' · '+(p.unresolved?'Incomplete evidence':context)+'</small>',p.unresolved?'—':signed(p.delta));
   }).join('');
-  const badge=group.rank?' <em class="category-rank" aria-label="League rank '+(group.tied?'tied ':'')+group.rank+'">'+(group.tied?'T':'')+'#'+group.rank+'</em>':'';
-  return fold(group.source+badge+'<small>'+group.count+' slots · '+n(group.points/100)+' pts</small>',signed(group.delta),breakdown||'<small>No starts from this source.</small>');
+  return fold(group.source+badge+'<small>'+group.items.length+' moves · '+n(group.points/100)+' team pts</small>',group.items.length?signed(group.delta):'—',breakdown||'<small>No moves recorded.</small>');
  }
  const unknown=item.groups.find(g=>g.source==='Unassigned');
  const board=league.map(r=>row(gmOwner(r,year),signed(r.delta)+' · '+r.grade)).join('');
  return '<section id="gm-performance"><small>'+year+' regular season · Weeks 1–'+weeks+' · Model grade</small>'+
- stats([['Grade',item.grade],['League rank','#'+item.rank],['Vs peers',signed(item.delta)]])+
- '<p>'+n(item.total)+' starter points. Each category ranks managers by points vs peers. Open a row to see who contributed.</p>'+
+ stats([['Grade',item.grade],['League rank','#'+item.rank],['Surplus',signed(item.delta)]])+
+ '<p>'+n(item.total)+' starter points. Open a category to see what each move returned against its cost.</p>'+
  item.groups.filter(g=>g.count||(g.source!=='Unassigned'&&(g.source!=='Keepers'||year>=2025))).map(detail).join('')+
  (unknown.count?'<p class="sub">Unassigned points count toward the team total. The archive lacks a clear acquisition or a complete lineup for these slots.</p>':'')+
- fold('Compare all managers','Points vs peers',board)+
+ fold('Compare all managers','Surplus',board)+
  fold('How the grade works','', 
- '<p>Draft attribution in 2020–2024 uses the archived board matched by player name, position and season. From 2025 we use original draft IDs. A verified start for a departing manager in trade week keeps its earlier source.</p><p>Each lineup slot counts once. We use the latest recorded move for that manager through game week. A pickup after a trade earns pickup credit. A player sent away keeps the points already scored here. The return earns credit only when started.</p>'+
- '<p>For each start we subtract the league average for its position and source from the points scored. Each row adds up those differences. With fewer than 20 starts in a group we use the position average. Unknown positions and missing lineup slots use the overall average. We reconcile every week against the official score.</p>'+
- '<p>Category ranks use points vs peers rounded to hundredths. Ties share a rank. Unassigned points and categories without starts are unranked. We add the differences before rounding. A starts one standard deviation above the league mean, B at 0.35 above, C at 0.35 below and D at one below. Lower results earn F.</p>'+
- '<p>This measures lineup production. Draft cost, bench depth, future value, playoffs and separate deal grades stay outside the calculation. Move history can be incomplete.</p>')+
+ '<p>Draft picks and keepers pay the full cost of their round. Missed starts add zero. We use other 2020–2025 nonkeeper classes scaled to this season’s length. Each position average blends in ten picks at the round mean. Adjacent rounds are pooled if later picks would cost more.</p>'+
+ '<p>Pick value includes starts after a trade until a new pickup. Trades subtract the production sent away and add the return once per package. The same credit and debit cancel across successive deals. Future picks and traded FAAB are excluded. Trade Museum grades use a separate model.</p>'+
+ '<p>Pickups pay the average return per remaining week at their position times weeks left, including the acquisition week. Paid and free moves are separated when at least ten comparable moves exist. Waiver dollars do not convert directly into points.</p>'+
+ '<p>Draft attribution in 2020–2024 uses the archived board matched by player name, position and season. From 2025 we use original draft IDs. A verified start for a departing manager in trade week keeps its earlier source.</p><p>Each lineup slot counts once. We use the latest recorded move for that manager through game week. A pickup after a trade earns pickup credit. A player sent away keeps the points already scored here. </p>'+
+ '<p>Each category ranks total surplus. Team points show starts here only. Missing lineup balances and unresolved picks are excluded from surplus. A higher total reflects more production than the cost of your moves.</p>'+
+ '<p>Category ranks use points vs peers rounded to hundredths. Ties share a rank. Unassigned points and categories without moves are unranked. We add the differences before rounding. A starts one standard deviation above the league mean, B at 0.35 above, C at 0.35 below and D at one below. Lower results earn F.</p>'+
+ '<p>This measures lineup production. Bench depth, future value, playoffs and separate deal grades stay outside the calculation. Move history can be incomplete.</p>')+
  '</section>';
 }
 async function gm(host){
@@ -170,7 +170,7 @@ async function gm(host){
  try{
   const [ledger,adds,schedule]=await Promise.all(['playerStarts','acquisitionReceipts','matchups'].map(data));
   const inputs={teams,draft,trades:receipts,ledger,adds,schedule};
-  performance=gmCard(gmSeason(inputs),careerPlayers.players,2026,14);
+
   const history=gmHistory(inputs,await data('draftProduction'),careerPlayers.players);
   const requested=new URL(location.href).searchParams.get('gmYear');
   const selected=requested==='career'||history.some(s=>String(s.year)===requested&&s.league.some(r=>r.owner===name))?requested:'2026';
