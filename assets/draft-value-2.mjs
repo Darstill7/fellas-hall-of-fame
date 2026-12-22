@@ -87,11 +87,11 @@ export function evaluate(nfl,board,draft,career,adds){
  for(const s of seasons){
   const sample=seasons.filter(o=>o!==s&&o.complete).flatMap(o=>o.rows.filter(p=>p.rank&&!p.keeper));
   s.fraction=s.throughWeek&&!s.complete?s.throughWeek/18:1;
-  s.cost=costs(sample).map(v=>cents(v*s.fraction));
+  s.cost=costs(sample).map(v=>Math.max(0,cents(v*s.fraction)));
   s.history=s.cost.map((cost,i)=>({cost,rows:sample.filter(p=>p.round===i+1)}));
   for(const p of s.rows){
    p.cost=s.cost[p.round-1];
-   p.delta=p.rank?cents(p.value-p.cost):null;
+   p.delta=p.rank?cents(Math.max(0,p.value)-p.cost):null;
    p.rating=p.delta===null?grade(null):grade(p.delta/s.fraction);
   }
  }

@@ -22,3 +22,18 @@ for(let week=15;week<=18;week++){
  assert.equal(test.rows.find(p=>p.id==='9493').points,puka.points);
 }
 console.log('Draft Value verified through week',current.throughWeek);
+
+import {pricePicks,reports} from '../assets/draft-slot-returns.mjs';
+const pilot=pricePicks(read('data/draft_keeper_value_pilot_2025_2026w8_v1'),sources[0]);
+const receipt=reports(read('data/draft_intelligence_research_2025_2026w8_v1'),pilot);
+const stilly=receipt.seasonSummaries.find(s=>s.year===2025).managerGrades.find(m=>m.manager==='Stilly');
+assert.equal(stilly.byRound[14].player,'Brock Purdy');
+assert.equal(stilly.byRound[14].peerSurplus,0);
+assert.equal(stilly.pointsAbovePeerMedian,-58.07);
+for(const p of pilot.draftPicks.filter(p=>!p.keeper)){
+ assert(p.pointsAbovePeerMedian>=-p.limit);
+ assert(p.pointsAbovePeerMedian>=Math.round(100*(p.startedPoints-p.peerMedianStartedPoints))/100);
+}
+for(const season of updated)for(const p of season.rows)if(p.rank){
+ assert(p.delta>=-p.cost&&p.cost>=0);
+}

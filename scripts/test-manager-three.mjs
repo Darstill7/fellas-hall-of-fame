@@ -217,6 +217,11 @@ try{
    await page.waitForSelector('.fellas-app-nav');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path+' overflow '+width);
   };
+  await visit('analytics/draft-intelligence.html');
+  const notes=page.locator('#manager-evidence-rows > details').filter({hasText:'Stilly'});
+  await notes.locator('summary').first().click();
+  await notes.locator('details summary').click();
+  assert.match(await notes.innerText(),/Brock Purdy · 0.00 pts − 0.00 cost/);
   await visit('analytics/draft-value-2.html?year=2025&q=Puka');
   assert.match(await page.innerText('#list'),/R1 #7/);
   await page.locator('#list summary').first().click();
