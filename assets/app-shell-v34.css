@@ -80,7 +80,5 @@ body.fellas-app-mode #main-content:has(.book-chapters) .record-heading h2{font:4
 body.fellas-app-mode #profile .cards .card strong{color:var(--ink);font-size:23px;line-height:1.25}
 @media(max-width:620px){
  body.fellas-app-mode #main-content:has(.book-chapters) .cards{gap:0}
- body.fellas-app-mode #profile .cards .card{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
- body.fellas-app-mode #profile .cards .card strong{grid-column:2;grid-row:1;font-size:18px;margin:0}
- body.fellas-app-mode #profile .cards .card small:last-child{grid-column:1/-1}
 }
+body.fellas-app-mode #main-content #profile .cards .card strong{display:block;margin:8px 0 4px;line-height:30px}
