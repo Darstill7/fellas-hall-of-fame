@@ -1,6 +1,6 @@
 import {loadLeagueData} from './league-data.mjs';
 // Derive every current statistic from the completed regular-season ledger; fail closed on disagreement.
-import {fellasLeague,normalizeManager,managerSlug} from './league-config.mjs';
+import {fellasLeague,normalizeManager} from './league-config.mjs';
 import {selectRecordWatch,renderRecordWatchFeed} from './certified-record-watch-feed.mjs';
 import {mountLeagueComparison} from './league-intelligence-v51.mjs';
 import {mountRoster} from './current-roster-v51.mjs';
@@ -33,10 +33,10 @@ export function buildHomeDashboard(guide,ledger){
 }
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n};
 const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const slug=n=>managerSlug(n);
+const profileURL=name=>'managers/profile.html?manager='+encodeURIComponent(normalizeManager(name));
 const record=r=>r.w+'–'+r.l+(r.t?'–'+r.t:'');
 function render(d){document.getElementById('cutoff').textContent='Through Week '+d.week+' · 2026';const pulse=document.getElementById('pulse');pulse.replaceChildren();for(const [label,title,sub] of [['Standings leader',d.standings[0].name,record(d.standings[0])+' · '+d.standings[0].streak],['Weekly scoring king',d.leaders.map(r=>r.name).join(' / '),fmt(d.leaders[0].latest)+' PF']]){const card=el('div',null,'pulse-card');card.append(el('small',label),el('strong',title),el('b',sub));pulse.append(card)}
- const panel=document.getElementById('standings');panel.replaceChildren();const header=el('div',null,'standing head');for(const x of ['#','MANAGER','W–L','PF','RUN'])header.append(el('span',x));panel.append(header);for(const [i,r] of d.standings.entries()){const a=el('a',null,'standing home-franchise-link');a.href='managers/'+slug(r.name)+'/';a.append(el('span',String(i+1),'rank'),el('strong',r.name),el('span',record(r)),el('span',fmt(r.pf)),el('span',r.streak,r.streak[0]==='W'?'win':r.streak[0]==='L'?'loss':''));panel.append(a)}
+ const panel=document.getElementById('standings');panel.replaceChildren();const header=el('div',null,'standing head');for(const x of ['#','MANAGER','W–L','PF','RUN'])header.append(el('span',x));panel.append(header);for(const [i,r] of d.standings.entries()){const a=el('a',null,'standing home-franchise-link');a.href=profileURL(r.name);a.append(el('span',String(i+1),'rank'),el('strong',r.name),el('span',record(r)),el('span',fmt(r.pf)),el('span',r.streak,r.streak[0]==='W'?'win':r.streak[0]==='L'?'loss':''));panel.append(a)}
  const games=document.getElementById('matchups');games.replaceChildren();for(const g of d.latest){const row=el('div',null,'matchup');row.append(el('span',norm(g.home)),el('b',fmt(g.homeScore)+' – '+fmt(g.awayScore)),el('span',norm(g.away)));games.append(row)}}
 
 function renderMedian(d){
@@ -66,7 +66,7 @@ export function buildPersonalDashboard(d,race,name){
 // Probability estimates are not official clinches. No inferred editorial mentions.
 export function buildActivityFeed(d,race,name){
  const p=buildPersonalDashboard(d,race,name);if(!p)return [];
- const t=p.team,items=[],week=d.week,profile='managers/'+slug(name)+'/?app=1';
+ const t=p.team,items=[],week=d.week,profile=profileURL(name);
  const add=(id,priority,title,detail,href)=>items.push({id:week+':'+name+':'+id,priority,title,detail,href,week});
  const run=Number(t.streak.slice(1)),result=t.streak[0];
  if(run>=3&&result!=='T')add('streak',run>=7?100:80,run+' consecutive '+(result==='W'?'wins':'losses'), 'Your current regular-season streak through Week '+week+'.',profile);
@@ -100,7 +100,7 @@ function renderPersonal(d,race,name){
  }else if(clean&&p.opponent){const next=el('a',null,'hq60-next');next.href='analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent.name);next.append(el('small','NEXT · WEEK '+p.week),el('strong',name+' vs '+p.opponent.name),el('span','›'));card.append(next)}
  const more=el('a','My Team dashboard ›','personal-home-cta');more.href='#my-team-section';card.append(more);
  if(hq)enhanceHQFranchise(card,p,d);
- if(document.body.classList.contains('hq-v70')){const profile=el('a','Franchise profile ›','hq70-franchise-link');profile.href='managers/'+slug(name)+'/?app=1';profile.setAttribute('aria-label','Open '+name+' franchise profile');identity.append(profile);}
+ if(document.body.classList.contains('hq-v70')){const profile=el('a','Franchise profile ›','hq70-franchise-link');profile.href=profileURL(name);profile.setAttribute('aria-label','Open '+name+' franchise profile');identity.append(profile);}
 
  }
  if(postseason){
@@ -111,7 +111,7 @@ function renderPersonal(d,race,name){
  const match=el('div',null,'personal-detail');match.append(el('h3','Your next matchup'));if(p.opponent){match.append(el('small','Week '+p.week+' · schedule preview'),el('strong',name+' vs '+p.opponent.name),el('p',record(p.team)+' vs '+record(p.opponent)+' · Avg PF '+fmt(p.team.pf/d.week)+' – '+fmt(p.opponent.pf/d.week)))}else match.append(el('p','Matching future fixture unavailable.'));if(compact&&p.opponent){const a=el('a','Head-to-head history ›','personal-insight-link');a.href='analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent.name);match.append(a);const diff=p.team.pf/d.week-p.opponent.pf/d.week;match.append(el('p',Math.abs(diff)<.005?'Equal season scoring averages.':(diff>0?name:p.opponent.name)+' averages '+fmt(Math.abs(diff))+' more points per game. Not a projection.','source-note'))}host.append(match);
  const outlook=el('div',null,'personal-detail');outlook.append(el('h3','Your playoff picture'));if(p.odds){for(const [label,value] of [['Playoffs',p.odds.playoff],['First-round bye',p.odds.bye]]){const row=el('div',null,'odds-row'),meter=el('meter');meter.min=0;meter.max=100;meter.value=value;meter.setAttribute('aria-label',label);row.append(el('span',label),el('b',value+'%'),meter);outlook.append(row)}outlook.append(el('small','Model estimates through Week '+d.week+'; not official clinches.'))}else outlook.append(el('p','Matching playoff model unavailable.'));if(compact){const a=el('a','Playoff scenarios ›','personal-insight-link');a.href='analytics/playoff-race.html';outlook.append(a)}host.append(outlook);
  }
- const links=el('div',null,'personal-links');for(const [label,href] of [[compact?'Franchise':'Career','managers/'+slug(name)+'/'],['Records','managers/record-books.html?manager='+encodeURIComponent(name)+(compact?'#owned-records':'#career-first')],[compact?'Trade history':'Trades','analytics/trade-museum.html?manager='+encodeURIComponent(name)],['Rivalries','analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent?.name??names.find(n=>n!==name))]]){const a=el('a',label);a.href=href;links.append(a)}host.append(links);renderActivity(host,d,race,name);
+ const links=el('div',null,'personal-links');for(const [label,href] of [[compact?'Franchise':'Career',profileURL(name)],['Records','managers/record-books.html?manager='+encodeURIComponent(name)+'&from=profile'+(compact?'#owned-records':'#career-first')],[compact?'Trade history':'Trades','analytics/trade-museum.html?manager='+encodeURIComponent(name)],['Rivalries','analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(p.opponent?.name??names.find(n=>n!==name))]]){const a=el('a',label);a.href=href;links.append(a)}host.append(links);renderActivity(host,d,race,name);
  if(postseason){const a=el('a','2027 Offseason HQ');a.href='analytics/offseason.html?manager='+encodeURIComponent(name);links.append(a)}
  if(compact){const activity=host.querySelector('.personal-activity');if(activity){const summary=el('summary','Franchise activity · '+activity.querySelectorAll('.activity-item').length+' updates');const details=el('details',null,'personal-activity-fold');details.append(summary);activity.before(details);details.append(activity)}mountRoster(host,name);}
 }

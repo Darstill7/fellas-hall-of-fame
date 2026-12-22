@@ -82,7 +82,7 @@ async function seasons(host){
 async function records(host){
  host.innerHTML='<h2>Personal bests</h2><small>Regular season</small>'+
  [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?row(label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small>',n(i?Math.abs(g.margin):g.points)+' pts'):'').join('')+milestones()+
- '<h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'#career-first','Open personal record book');
+ '<h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'&from=profile#owned-records','Open personal record book');
  const [espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(['espnBrackets','sleeperBrackets','sleeperPlacements','placementReceipts','finalPlacements'].map(data));
  const {findOwnedRecords}=await import('./manager-record-ownership.mjs');
  const list=findOwnedRecords(career,guide,name,{espn,sleeper,placements,placementReceipts,allEra});
@@ -105,7 +105,7 @@ async function gm(host){
   const deal=deals.get(String(s.id)),side=deal?.sides.find(x=>x.manager===name);
   const partners=deal?.sides.filter(x=>x.manager!==name).map(x=>esc(x.manager)).join(' &amp; ');
   const flow=(label,value)=>'<div class="flow"><small>'+label+'</small><span>'+esc(value||'Unconfirmed')+'</span></div>';
-  return '<a class="exchange" href="../analytics/trade-museum.html?trade='+encodeURIComponent(s.id)+'">'+
+  return '<a class="exchange" href="../analytics/trade-museum.html?manager='+encodeURIComponent(name)+'&trade='+encodeURIComponent(s.id)+'">'+
    '<small>'+s.year+' · Week '+s.transactionWeek+' · '+esc(s.classification)+'</small>'+
    '<div class="partner"><strong>'+(partners?'With '+partners:'Trade details')+'</strong><b>'+esc(s.candidate?.grade??'—')+' ›</b></div>'+
    flow('Incoming',side?.assets)+flow('Outgoing',side?.outgoingAssets)+'</a>';
@@ -122,7 +122,7 @@ async function gm(host){
  [...draft.seasons].sort((a,b)=>b-a).map(y=>{
  const picks=draft.rows.filter(x=>x.year===y&&x.manager===name).sort((a,b)=>a.overall-b.overall);
  return picks.length?fold(y,picks.length+' picks',picks.map(x=>row('R'+x.round+' · #'+x.overall,esc(x.receipt.playerName||x.receipt.player||"Name unavailable")+(x.keeper?' · Kept':''))).join('')):'';
- }).join('')+link('../analytics/drafts.html','Complete draft archive')+
+ }).join('')+link('../analytics/drafts.html?manager='+encodeURIComponent(name),'Complete draft archive')+
  '<h2>Trades</h2>'+'<small>'+sides.length+' deals · Model grades · Select a trade for details</small>'+
  [...new Set(sides.map(s=>s.year))].map((year,i)=>{
   const group=sides.filter(s=>s.year===year);
