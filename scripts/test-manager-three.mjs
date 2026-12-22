@@ -1,8 +1,30 @@
+import {gmSeason} from '../assets/gm-performance.mjs';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {fellasLeague} from '../assets/league-config.mjs';
 import {readFileSync} from 'node:fs';
 const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
+{
+ const read=k=>JSON.parse(readFileSync('data/fellas-central-'+k+'-v1.json'));
+ const raw=readFileSync('assets/fellas-trade-museum-data.js','utf8');
+ const trades=JSON.parse(raw.split('window.FELLAS_TRADE_MUSEUM=')[1].trim().replace(/;$/,''));
+ const inputs={teams:fellasLeague.managers,draft:read('draft-receipts'),adds:read('acquisition-receipts'),ledger:read('player-starts'),schedule:read('matchups'),trades};
+ const league=gmSeason(inputs);
+ assert.equal(league.length,10);
+ for(const r of league){
+  assert.equal(r.groups.reduce((n,g)=>n+g.count,0),126);
+  const games=inputs.schedule.games.filter(g=>g.year===2026&&g.stage==='regular');
+  const total=games.reduce((n,g)=>n+(g.home===r.owner?g.homeScore:g.away===r.owner?g.awayScore:0),0);
+  assert.equal(Math.round(total*100),Math.round(r.total*100));
+ }
+ const stilly=league.find(r=>r.owner==='Stilly');
+ const draft=stilly.groups.find(g=>g.source==='Draft');
+ assert.equal(draft.rows.filter(s=>s.name==='Breece Hall').reduce((n,s)=>n+s.points,0),3850);
+ const duplicate=structuredClone(inputs.ledger);
+ const rows=Object.values(duplicate.starts).find(a=>a.some(g=>g[0]===2026));
+ rows.push(rows.find(g=>g[0]===2026));
+ assert.throws(()=>gmSeason({...inputs,ledger:duplicate}));
+}
 const engine=process.argv[2]||'chromium';
 const browser=await ({chromium,webkit})[engine].launch(engine==='chromium' && process.env.FELLAS_LOCAL_CHROME?{executablePath:process.env.FELLAS_LOCAL_CHROME,args:['--no-sandbox','--disable-gpu']}:{});
 try{
@@ -22,7 +44,14 @@ try{
     await page.click('nav a[href="#'+tab+'"]');
     await page.waitForSelector('nav a[aria-current][href="#'+tab+'"]');
     await page.waitForSelector('article '+selector);
-    if(tab==='gm')await page.waitForSelector('article a[href*="player-directory-preview"]');
+    if(tab==='gm'){
+     await page.waitForSelector('article a[href*="player-directory-preview"]');
+     const gm=page.locator('#gm-performance');
+     assert.match(await gm.locator('.stats b').first().textContent(),/^[ABCDF]$/);
+     assert.equal(await gm.locator('a[href$="#gm"]').count(),10);
+     if(name==='Thommy')assert.match(await gm.textContent(),/87\.72 pts/);
+     if(name==='Stilly')assert(await gm.locator('a[href*="trade-museum.html"]').count()>0);
+    }
     if(tab==='seasons'){
      await page.selectOption('#metric',{index:1});
      assert.match(await page.locator('article summary small').first().textContent(),/win pct/);

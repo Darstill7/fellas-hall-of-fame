@@ -57,3 +57,12 @@ article>div>details>summary>span:first-child{flex:1}nav a:last-child{min-width:4
 .flow{display:grid;grid-template-columns:5rem 1fr;gap:6px;margin-top:6px;font-size:15px;line-height:1.4}
 .flow small{color:var(--mint);font-weight:650;padding-top:2px}
 .flow:last-child small{color:var(--muted)}
+
+#gm-performance .stats{padding:14px;background:#102332;border:1px solid var(--rule);border-radius:12px}
+#gm-performance .stats b{color:var(--mint)}
+#gm-performance .stats div:first-child b{color:var(--gold)}
+#gm-performance .row{font-size:14px}
+#gm-performance .row span{min-width:0;overflow-wrap:anywhere}
+#gm-performance .row b{flex-shrink:0}
+#gm-performance details p{font-size:14px}
+#gm-performance summary span:nth-child(2){font-variant-numeric:tabular-nums;color:var(--mint)}
