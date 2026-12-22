@@ -222,3 +222,27 @@ body.fellas-app-mode .season-pulse-item{background:none;border-radius:0;border:0
  body.fellas-app-mode .season-data-panels #standings td{padding:12px 3px;font-size:13px}
  .form-strip summary,.form-match{font-size:13px}
 }
+
+/* Rivalry and championship archives */
+body.fellas-universal-shell:is([data-history-view],[data-rivalry-pair]) :is(.summary,.quick-stat,.round,.match,.seed-item,.rival-hero,.war .panel,.finals-index,.year-directory,.rivalry-discovery,.feature,.museum-hero-edition){
+ background:#0e1e2b!important;color:#f8f4e9;border-color:#29404f!important;border-radius:12px;box-shadow:none!important;min-width:0
+}
+body.fellas-universal-shell:is([data-history-view],[data-rivalry-pair]) :is(.hero,.war-related,.post-pair,.round-grid){
+ background:none!important;box-shadow:none!important
+}
+body.fellas-universal-shell:is([data-history-view],[data-rivalry-pair]) :is(.round h3,.section-head h3,.finals-index h2,.post-pair h2){
+ font:600 clamp(22px,4vw,30px)/1.16 Georgia,serif;letter-spacing:-.02em;text-transform:none;color:#f8f4e9
+}
+body[data-history-view] .match .won :is(.team-name,.score){color:#84ded2}
+body[data-history-view] #playoff-view [hidden]{display:none!important}
+body[data-history-view] :is(.finals-index,.post-pair){margin:26px 0;padding:clamp(14px,3vw,26px);border:1px solid #29404f;border-radius:12px}
+body[data-history-view] :is(#team-path,#final-count,#post-pair){font:500 15px/1.5 system-ui;color:#a9bfcc}
+.archive-step:not([hidden]),.archive-control{
+ display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;min-height:48px;
+ padding:12px 0;border-top:1px solid #29404f;text-align:left;font:600 16px/1.45 system-ui;letter-spacing:normal;text-transform:none;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+body :is(a.archive-step,.archive-step a,.archive-control select){color:#efc579;text-decoration:none}
+.archive-step b{color:#84ded2}
+.archive-step:hover b,.archive-step a:hover,a.archive-step:hover{text-decoration:underline}
+.archive-control select{max-width:100%;background:#102433;border:1px solid #426173;border-radius:9px;padding:8px 12px;font:inherit;min-height:44px}
+@media(max-width:550px){.archive-step b{width:100%}.archive-step:not([hidden]){font-size:15px}}

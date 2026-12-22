@@ -3,7 +3,7 @@ import {fellasLeague,normalizeManager} from './league-config.mjs';
 const root=new URL('../',import.meta.url);
 const tabs=[['team','My Team','home-app-preview.html#main','M3 10 12 3l9 7v10h-6v-6H9v6H3z'],['league','League','home-app-preview.html#league','M4 20V10m8 10V4m8 16V7'],['managers','Managers','managers/?app=1','M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m8 3 4 4'],['news','News','home-app-preview.html#news','M4 4h16v16H4zM8 8h8M8 12h8M8 16h5'],['more','More','home-app-preview.html#more','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']];
 const primaryTabs=[['home','Home','index.html#main','M3 10 12 3l9 7v10h-6v-6H9v6H3z'],['team','My Team','index.html#my-team-section','M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z'],['league','League','index.html#league','M4 20V10m8 10V4m8 16V7'],['records','Legacy','analytics/records.html?app=1','M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v6m-5 0h10'],['more','More','index.html#more','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z']];
-export function primarySectionFor(path,hash=''){if(['','index.html'].includes(path))return ({'#my-team-section':'team','#my-team':'team','#league':'league','#league-scores':'league','#standings-heading':'league','#matchups-heading':'league','#more':'more'})[hash]||'home';if(/^labs\/(record-book-release|scoped-record|player-record|player-directory|historical-research)-preview\.html$/.test(path)||path==='managers/record-books.html'||path.startsWith('hall/')||path==='analytics/expanded-records.html'||/^analytics\/record(?:s|-[^/]+)\.html$/.test(path))return 'records';if(path==='managers/'||path==='managers/index.html'||path==='seasons/2026.html'||path==='analytics/sportscenter.html'||path==='analytics/playoff-race.html')return 'league';if(path.startsWith('managers/'))return 'team';if(path.startsWith('seasons/')||['analytics/rivalry-war-room.html','analytics/rivalries.html','analytics/schedule-matrix.html'].includes(path))return 'league';if(/^(weekly-shitter|tuesday-hangover|shitter)\//.test(path))return 'home';return 'more'}
+export function primarySectionFor(path,hash=''){if(['','index.html'].includes(path))return ({'#my-team-section':'team','#my-team':'team','#league':'league','#league-scores':'league','#standings-heading':'league','#matchups-heading':'league','#more':'more'})[hash]||'home';if(/^labs\/(record-book-release|scoped-record|player-record|player-directory|historical-research)-preview\.html$/.test(path)||path==='managers/record-books.html'||path.startsWith('hall/')||path==='analytics/playoff-history.html'||path==='analytics/expanded-records.html'||/^analytics\/record(?:s|-[^/]+)\.html$/.test(path))return 'records';if(path==='managers/'||path==='managers/index.html'||path==='seasons/2026.html'||path==='analytics/sportscenter.html'||path==='analytics/playoff-race.html')return 'league';if(path.startsWith('managers/'))return 'team';if(path.startsWith('rivalries/')||path.startsWith('seasons/')||['analytics/rivalry-war-room.html','analytics/rivalries.html','analytics/schedule-matrix.html'].includes(path))return 'league';if(/^(weekly-shitter|tuesday-hangover|shitter)\//.test(path))return 'home';return 'more'}
 export function sectionFor(path,hash=''){if(['','index.html','home-app-preview.html'].includes(path))return ({'#league':'league','#news':'news','#more':'more'})[hash]||'team';if(path.startsWith('managers/'))return path.includes('record-books')?'more':'managers';if(/^(weekly-shitter|tuesday-hangover)\//.test(path))return 'news';if(path==='seasons/2026.html')return 'league';return 'more'}
 
 // Keep adjacent archives one tap apart, without replacing their filters or deep links.
@@ -12,10 +12,11 @@ const chapters=[
  [['Drafts','analytics/drafts.html'],['Analysis','analytics/draft-intelligence.html'],['Trades','analytics/trade-museum.html'],['Keepers','analytics/keeper-tracker.html'],['Offseason','analytics/offseason.html']],
  [['Records','analytics/records.html'],['Holders','analytics/record-holders.html'],['Managers','analytics/expanded-records.html'],['Players','labs/player-record-preview.html']],
  [['Seasons','seasons/'],['2026','seasons/2026.html'],['Origins','seasons/espn-origins.html'],['Schedule','analytics/schedule-matrix.html']],
- [['Hall of Fame','hall/'],['Champions','hall/championship-stories.html'],['Player Hall','hall/players.html']]
+ [['Hall of Fame','hall/'],['Playoffs','analytics/playoff-history.html'],['Champions','hall/championship-stories.html'],['Player Hall','hall/players.html']]
 ];
 function addChapters(path){
- const here=path.replace(/\/index\.html$/,'/');
+ const rivalry=path.startsWith('rivalries/')||path==='analytics/rivalry-war-room.html';
+ const here=rivalry?'analytics/rivalries.html':path.replace(/\/index\.html$/,'/');
  const group=chapters.find(items=>items.some(([,href])=>href===here));
  if(!group)return;
  const start=document.querySelector('main')||document.querySelector('header.top');
@@ -32,7 +33,7 @@ function addChapters(path){
   const known=fellasLeague.managers.includes(owner);
   back.hidden=!known;
   if(known){
-   back.href=new URL('managers/profile.html?manager='+encodeURIComponent(owner)+(group===chapters[1]?'#gm':'#overview'),root);
+   back.href=new URL('managers/profile.html?manager='+encodeURIComponent(owner)+(group===chapters[1]?'#gm':here==='analytics/rivalries.html'?'#rivals':'#overview'),root);
    back.textContent='← '+owner+'’s profile';
   }
   for(const a of menu.children){
@@ -58,7 +59,7 @@ if(typeof document!=='undefined'){
  const modern=!isPreview&&new URL(location.href).searchParams.get('shell')!=='preview';
  if(modern)document.body.classList.add('fellas-universal-shell');
  if(modern){
-  const view=isProductionHome?'league':relative==='managers/profile.html'?'profile':/^(analytics|managers|seasons|labs|hall)\//.test(relative)?'archive':'';
+  const view=isProductionHome?'league':relative==='managers/profile.html'?'profile':/^(analytics|managers|seasons|labs|hall|rivalries)\//.test(relative)?'archive':'';
   if(view)document.body.dataset.view=view;
   addChapters(relative);
  }

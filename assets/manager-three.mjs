@@ -95,7 +95,7 @@ async function rivals(host){
  const mean=key=>n(meetings.reduce((a,g)=>a+g[key],0)/meetings.length);
  return fold(esc(r.opponent)+'<small>'+r.games+' games · '+pct(r)+' win pct.</small>',record(r),
  (meetings.length?row('Avg. points for / against',mean('us')+' / '+mean('them')):'')+
- (teams.includes(r.opponent)?link(route(r.opponent,'Rivals'),'View '+r.opponent+'’s rivals'):'')+log(meetings));
+ (teams.includes(r.opponent)?link('../analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(r.opponent),'Compare with '+r.opponent)+link(route(r.opponent,'Rivals'),'View '+r.opponent+'’s rivals'):'')+log(meetings));
  }).join('');
 }
 async function gm(host){

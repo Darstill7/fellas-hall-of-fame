@@ -5,6 +5,8 @@ const canonical=n=>n==='Tom'?'Thommy':n;
 const display=n=>n==='Thommy'?'Tom':n;
 const path=location.pathname;
 const scriptURL=document.currentScript.src;
+if(document.body.dataset.rivalryPair)import(new URL('app-shell-v34.mjs',scriptURL).href);
+const compare=(a,b)=>depth+'analytics/rivalry-war-room.html?'+new URLSearchParams({a,b});
 const loadLeagueData=key=>import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadLeagueData(key));
 const depth=path.includes('/rivalries/')?(path.endsWith('/')||path.endsWith('/index.html')?'../../':'../'):'../';
 // All rivalry entries share the same accessible visual foundation as the
@@ -154,6 +156,12 @@ loadLeagueData('matchups').then(d=>{
     ?'<div><div class="label">'+E(a)+'</div><div class="metric">'+w+'</div></div><div class="vs">'+w+'–'+l+(t?'–'+t:'')+'</div><div style="text-align:right"><div class="label">'+E(b)+'</div><div class="metric">'+l+'</div></div>'
     :'<p class="muted rivalry-no-results">No verified regular-season meetings found for '+E(a)+' and '+E(b)+'. This is missing evidence, not a 0–0 record.</p>';
   }
+  if(hero){
+   const compareLink=document.createElement('a');
+   compareLink.className='archive-step';compareLink.href=compare(a,b);
+   compareLink.textContent='Compare '+a+' and '+b+' · Regular season & playoffs →';
+   hero.after(compareLink);
+  }
   const section=document.createElement('section');section.className='section';section.dataset.canonicalRivalry='true';
   section.innerHTML='<h2>Regular-season matchup history</h2><p class="muted rivalry-key-facts">'+(games.length?games.length+' documented meetings · '+w+' '+E(a)+' wins · '+l+' '+E(b)+' wins'+(t?' · '+t+' ties':''):'No recovered regular-season meetings for this pair. This is missing evidence, not a 0–0 record or proof that the managers never played.')+'</p><div class="rivalry-recent-context" aria-label="Recent matchup context"><p>'+recentSummary+'</p><p>'+streakSummary+'</p></div><details class="rivalry-game-history"><summary>View all '+games.length+' games and biggest wins</summary><div class="rivalry-game-content"><p class="muted">Largest '+E(a)+' victory: '+E(desc(big(games,a)))+'</p><p class="muted">Largest '+E(b)+' victory: '+E(desc(big(games,b)))+'</p><div class="table-wrap"><table><thead><tr><th>Season</th><th>Week</th><th>'+E(a)+'</th><th>'+E(b)+'</th><th>Winner</th><th>Margin</th></tr></thead><tbody>'+games.map(g=>{const pa=g.home===canonical(a)?g.homeScore:g.awayScore,pb=g.home===canonical(b)?g.homeScore:g.awayScore,winner=g.homeScore===g.awayScore?'Tie':display(g.homeScore>g.awayScore?g.home:g.away);return '<tr><td>'+g.year+'</td><td>'+g.week+'</td><td>'+fmt(pa)+'</td><td>'+fmt(pb)+'</td><td>'+E(winner)+'</td><td>'+fmt(margin(g))+'</td></tr>'}).join('')+'</tbody></table></div><p class="muted">ESPN 2016–2019 and Sleeper 2020 onward, through '+E(coverage)+'. Regular season only; postseason excluded. Former owners remain separate.</p></div></details>';
 
@@ -173,9 +181,14 @@ loadLeagueData('matchups').then(d=>{
    for(const choice of [first,second])for(const name of M){
     const option=document.createElement('option');option.value=name;option.textContent=name;choice.append(option);
    }
+   const shortcut=document.createElement('a');
+   shortcut.className='archive-step';picker.after(shortcut);
    first.value='Stilly';second.value='Tom';
    const update=()=>{
     const valid=first.value!==second.value;
+    shortcut.hidden=!valid;
+    shortcut.href=compare(first.value,second.value);
+    shortcut.textContent='Compare '+first.value+' and '+second.value+' →';
     go.disabled=!valid;
     status.textContent=valid?'Choose two managers to open their matchup history.':'Choose two different managers.';
    };
