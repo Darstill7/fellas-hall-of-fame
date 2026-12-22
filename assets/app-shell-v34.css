@@ -159,3 +159,6 @@ body.fellas-universal-shell[data-view] :is(main,.wrap) a:focus-visible{outline:3
  body.fellas-universal-shell[data-view=archive] :is(.grid,.cards,.stat-grid,.controls,.filters,.layout)>*{min-width:0}
  body.fellas-universal-shell[data-view=archive] :is(.tablewrap,.scroll-table,.scroll,.table-wrap){max-width:100%;overflow-x:auto}
 }
+
+/* Keep the Hall masthead distinct from its section headings on small phones. */
+body.fellas-universal-shell[data-view=archive] .hero:has(.museum-hero-copy) h1{font-size:clamp(34px,7vw,46px)}
