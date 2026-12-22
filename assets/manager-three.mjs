@@ -141,7 +141,8 @@ function gmCard(league,players,year,weeks){
    const label=target?'<a href="'+esc(target)+'">'+title+' ›</a>':title;
    const prefix=p.round?'R'+p.round+' · '+esc(p.position):'W'+p.week;
    const context=p.trade?n(p.earned/100)+' in · '+n(p.cost)+' out':p.used+' starts · '+n(p.earned/100)+' vs '+n(p.cost);
-   return row(label+'<small>'+prefix+' · '+(p.unresolved?'Incomplete evidence':context)+'</small>',p.unresolved?'—':signed(p.delta));
+   const trace=p.trade?'<small>Received '+esc((p.incoming||[]).join(' + '))+' · Sent '+esc((p.outgoing||[]).join(' + '))+'</small><small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after resale</small>':p.round?'<small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after trade · Max loss '+n(p.cost)+'</small>':'';
+   return row(label+trace+'<small>'+prefix+' · '+(p.unresolved?'Incomplete evidence':context)+'</small>',p.unresolved?'—':signed(p.delta));
   }).join('');
   return fold(group.source+badge+'<small>'+group.items.length+' moves · '+n(group.points/100)+' team pts</small>',group.items.length?signed(group.delta):'—',breakdown||'<small>No moves recorded.</small>');
  }
@@ -149,6 +150,7 @@ function gmCard(league,players,year,weeks){
  const board=league.map(r=>row(gmOwner(r,year),signed(r.delta)+' · '+r.grade)).join('');
  return '<section id="gm-performance"><small>'+year+' regular season · Weeks 1–'+weeks+' · Model grade</small>'+
  stats([['Grade',item.grade],['League rank','#'+item.rank],['Surplus',signed(item.delta)]])+
+ '<p><strong>Draft + keepers · '+item.draftGrade+' · #'+item.draftRank+' · '+signed(item.draftNet)+'</strong><small>Subtotal only. Add trade and pickup surplus once for the GM total.</small></p>'+
  '<p>'+n(item.total)+' starter points. Open a category to see what each move returned against its cost.</p>'+
  item.groups.filter(g=>g.count||(g.source!=='Unassigned'&&(g.source!=='Keepers'||year>=2025))).map(detail).join('')+
  (unknown.count?'<p class="sub">Unassigned points count toward the team total. The archive lacks a clear acquisition or a complete lineup for these slots.</p>':'')+

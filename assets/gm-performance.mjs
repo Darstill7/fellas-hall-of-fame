@@ -79,7 +79,10 @@ function prepare({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=
    if(!last)break;
    if(last.source!=='Trades'){
     const item=decisions.find(d=>d.owner===owner&&d.source===last.source&&d.id===s.id&&(!d.date||d.date===last.date));
-    if(item){item.earned+=s.points;item.used++}
+    if(item){
+     item.earned+=s.points;item.used++;
+     if(!visited.size)item.direct=(item.direct||0)+s.points;
+    }
     break;
    }
    const t=deals.find(d=>d.id===last.trade);
@@ -90,6 +93,12 @@ function prepare({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=
    const given=decisions.find(d=>d.trade===t.id&&d.owner===sender);
    ensure(received&&given);
    received.earned+=s.points;received.used++;given.sent+=s.points;
+   if(visited.size===1)received.direct=(received.direct||0)+s.points;
+   const side=t.sides.find(v=>v.manager===sender);
+   if(side){
+    given.incoming=side.incoming.map(v=>v.name);
+    given.outgoing=side.outgoing.map(v=>v.name);
+   }
    owner=sender;week=t.week;cutoff=last.order;
   }
  }
@@ -136,7 +145,7 @@ function gradeSeason({year,weeks,teams,starts,decisions},archive){
    const tier=peers.filter(a=>(a.bid>0)===(d.bid>0));
    d.cost=d.remaining*rate(tier.length>=10?tier:peers);
   }else d.cost=d.sent/100;
-  d.delta=d.unresolved?0:d.earned/100-d.cost;
+  d.delta=d.unresolved?0:(d.round?Math.max(0,d.earned):d.earned)/100-d.cost;
  }
  const output=teams.map(owner=>{
   const groups=['Draft','Keepers','Trades','Pickups','Unassigned'].map(source=>{
@@ -146,7 +155,8 @@ function gradeSeason({year,weeks,teams,starts,decisions},archive){
    const delta=items.reduce((n,d)=>n+d.delta,0);
    return {source,rows,items,count,points,delta};
   });
-  return {owner,groups,total:groups.reduce((n,g)=>n+g.points,0)/100,delta:groups.reduce((n,g)=>n+g.delta,0)};
+  const draftNet=groups.filter(g=>g.source==='Draft'||g.source==='Keepers').reduce((n,g)=>n+g.delta,0);
+  return {owner,groups,draftNet,total:groups.reduce((n,g)=>n+g.points,0)/100,delta:groups.reduce((n,g)=>n+g.delta,0)};
  }).sort((a,b)=>b.delta-a.delta);
  for(const team of output)for(const group of team.groups){
   if(!group.items.length||group.source==='Unassigned')continue;
@@ -154,6 +164,13 @@ function gradeSeason({year,weeks,teams,starts,decisions},archive){
   const score=g=>Math.round(g.delta*100);
   group.rank=1+peers.filter(g=>score(g)>score(group)).length;
   group.tied=peers.some(g=>g!==group&&score(g)===score(group));
+ }
+ const center=avg(output.map(r=>r.draftNet));
+ const spread=Math.sqrt(avg(output.map(r=>(r.draftNet-center)**2)));
+ for(const r of output){
+  const z=spread?(r.draftNet-center)/spread:0;
+  r.draftGrade=z>=1?'A':z>=0.35?'B':z>=-0.35?'C':z>=-1?'D':'F';
+  r.draftRank=1+output.filter(o=>Math.round(o.draftNet*100)>Math.round(r.draftNet*100)).length;
  }
  const mean=output.reduce((n,r)=>n+r.delta,0)/output.length;
  const sd=Math.sqrt(output.reduce((n,r)=>n+(r.delta-mean)**2,0)/output.length);

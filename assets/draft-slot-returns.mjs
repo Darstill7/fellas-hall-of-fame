@@ -49,5 +49,16 @@ export async function loadReturns(){
  const {loadLeagueData:data}=await import('./league-data.mjs');
  const [archive,pilot,board]=await Promise.all(['draftIntelligence','draftKeeperValue','draftProduction'].map(data));
  const priced=pricePicks(pilot,board);
- return {archive:reports(archive,priced),pilot:priced};
+ const results=reports(archive,priced);
+ const [{gmHistory},{fellasLeague},draft,trades,ledger,adds,schedule,career]=await Promise.all([
+  import('./gm-performance.mjs'),import('./league-config.mjs'),
+  ...['draftReceipts','trades','playerStarts','acquisitionReceipts','matchups','playerCareerPreview'].map(data)
+ ]);
+ const history=gmHistory({teams:fellasLeague.managers,draft,trades,ledger,adds,schedule},board,career.players);
+ const completed=results.seasonSummaries.find(s=>s.year===2025);
+ for(const m of completed.managerGrades){
+  m.gm=history.find(s=>s.year===2025).league.find(r=>r.owner===m.manager);
+ }
+ completed.managerGrades.sort((a,b)=>a.gm.draftRank-b.gm.draftRank);
+ return {archive:results,pilot:priced};
 }
