@@ -116,20 +116,21 @@ function gmCard(league,players){
    const label=target?'<a href="'+esc(target)+'">'+title+(p.trade?' · Deal ›':'')+'</a>':title;
    return row(label+(p.id?'<small>Weeks '+p.weeks.sort((a,b)=>a-b).join(', ')+'</small>':''),n(p.points/100)+' pts');
   }).join('');
-  return fold(group.source+'<small>'+group.count+' slots · '+n(group.points/100)+' pts</small>',signed(group.delta),breakdown||'<small>No starts from this source.</small>');
+  const badge=group.rank?' <em class="category-rank" aria-label="League rank '+(group.tied?'tied ':'')+group.rank+'">'+(group.tied?'T':'')+'#'+group.rank+'</em>':'';
+  return fold(group.source+badge+'<small>'+group.count+' slots · '+n(group.points/100)+' pts</small>',signed(group.delta),breakdown||'<small>No starts from this source.</small>');
  }
  const unknown=item.groups.find(g=>g.source==='Unassigned');
  const board=league.map(r=>row('<a href="'+route(r.owner,'GM')+'">#'+r.rank+' · '+esc(r.owner)+'</a>',signed(r.delta)+' · '+r.grade)).join('');
  return '<section id="gm-performance"><h2>2026 GM performance</h2><small>Regular season · Weeks 1–14 · Model grade</small>'+
  stats([['Grade',item.grade],['League rank','#'+item.rank],['Vs peers',signed(item.delta)]])+
- '<p>'+n(item.total)+' starter points. Open a source to see who contributed.</p>'+
+ '<p>'+n(item.total)+' starter points. Each category ranks managers by points vs peers. Open a row to see who contributed.</p>'+
  item.groups.filter(g=>g.count||g.source!=='Unassigned').map(detail).join('')+
  (unknown.count?'<p class="sub">Unassigned points count toward the team total. The archive lacks a clear acquisition or a complete lineup for these slots.</p>':'')+
  fold('Compare all managers','Points vs peers',board)+
  fold('How the grade works','', 
  '<p>Each lineup slot counts once. We use the latest recorded move for that manager through game week. A pickup after a trade earns pickup credit. A player sent away keeps the points already scored here. The return earns credit only when started.</p>'+
  '<p>For each start we subtract the league average for its position and source from the points scored. Each row adds up those differences. With fewer than 20 starts in a group we use the position average. Unknown positions and missing lineup slots use the overall average. We reconcile every week against the official score.</p>'+
- '<p>We add the differences before rounding. A starts one standard deviation above the league mean, B at 0.35 above, C at 0.35 below and D at one below. Lower results earn F.</p>'+
+ '<p>Category ranks use points vs peers rounded to hundredths. Ties share a rank. Unassigned points and categories without starts are unranked. We add the differences before rounding. A starts one standard deviation above the league mean, B at 0.35 above, C at 0.35 below and D at one below. Lower results earn F.</p>'+
  '<p>This measures lineup production. Draft cost, bench depth, future value, playoffs and separate deal grades stay outside the calculation. Move history can be incomplete.</p>')+
  '</section>';
 }

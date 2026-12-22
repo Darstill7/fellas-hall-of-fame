@@ -70,6 +70,13 @@ export function gmSeason({teams,draft,trades,adds,ledger,schedule,year=2026,week
   });
   return {owner,groups,total:groups.reduce((n,g)=>n+g.points,0)/100,delta:groups.reduce((n,g)=>n+g.delta,0)};
  }).sort((a,b)=>b.delta-a.delta);
+ for(const team of output)for(const group of team.groups){
+  if(!group.count||group.source==='Unassigned')continue;
+  const peers=output.flatMap(r=>r.groups).filter(g=>g.source===group.source&&g.count);
+  const score=g=>Math.round(g.delta*100);
+  group.rank=1+peers.filter(g=>score(g)>score(group)).length;
+  group.tied=peers.some(g=>g!==group&&score(g)===score(group));
+ }
  const mean=output.reduce((n,r)=>n+r.delta,0)/output.length;
  const sd=Math.sqrt(output.reduce((n,r)=>n+(r.delta-mean)**2,0)/output.length);
  return output.map(r=>{
