@@ -1,4 +1,4 @@
-import {gmSeason} from './gm-performance.mjs';
+import {gmSeason,gmHistory,gmCareers} from './gm-performance.mjs';
 import {loadLeagueData as data} from './league-data.mjs';
 import {fellasLeague,managerSlug,normalizeManager} from './league-config.mjs';
 import {managerPersonas} from './manager-personas.mjs';
@@ -99,7 +99,36 @@ async function rivals(host){
  (teams.includes(r.opponent)?link('../analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(r.opponent),'Compare with '+r.opponent)+link(route(r.opponent,'Rivals'),'View '+r.opponent+'’s rivals'):'')+log(meetings));
  }).join('');
 }
-function gmCard(league,players){
+function gmPanel(seasons,players,selected){
+ const mine=seasons.filter(s=>s.league.some(r=>r.owner===name));
+ const season=mine.find(s=>String(s.year)===selected);
+ const options=mine.map(s=>'<option value="'+s.year+'" '+(season===s?'selected':'')+'>'+s.year+'</option>').join('');
+ const selector='<div class="name"><h2>GM performance</h2><select id="gm-period" aria-label="GM season">'+options+'<option value="career" '+(!season?'selected':'')+'>Career</option></select></div>';
+ if(season)return selector+gmCard(season.league,players,season.year,season.weeks);
+ const signed=x=>(x>0?'+':'')+n(x);
+ const categories=['Overall','Draft','Keepers','Trades','Pickups'];
+ const boards=categories.map(source=>gmCareers(seasons,source));
+ const career=boards[0].find(r=>r.owner===name);
+ const rows=mine.map(s=>({year:s.year,...s.league.find(r=>r.owner===name)}));
+ const best=[...rows].sort((a,b)=>b.delta-a.delta)[0];
+ const years=rows.map(r=>link('?manager='+encodeURIComponent(name)+'&gmYear='+r.year+'#gm',r.year+' · '+r.grade+' · #'+r.rank+' · '+signed(r.delta)+' pts')).join('');
+ const comparisons=boards.map((board,i)=>{
+  const me=board.find(r=>r.owner===name);
+  const ranking=board.map(r=>row(gmOwner(r,'career')+'<small>'+r.years+' seasons</small>',signed(r.rate))).join('');
+  return fold(categories[i]+(me?' <em>#'+me.rank+'</em>':''),me?signed(me.rate):'—',ranking);
+ }).join('');
+ return '<section id="gm-performance">'+selector+'<small>Sleeper era · '+rows.at(-1).year+'–'+rows[0].year+' · Regular season</small>'+
+ stats([['Seasons',rows.length],['Career rank','#'+career.rank],['Vs peers / game',signed(career.rate)]])+
+ '<p>Best season by total points above peers · '+best.year+' ('+signed(best.delta)+')</p>'+
+ '<h3>Career rankings</h3><small>Points vs peers per team game. Open any row to compare managers.</small>'+comparisons+
+ '<p class="sub">Each category uses all regular-season games during a manager’s eligible seasons, including weeks without starts. Keeper comparisons begin in 2025. Managers with no starts in a category are unranked. Equal rates to two decimals share a rank.</p>'+
+ '<h3>Season results</h3><small>Grade · League rank · Total points vs peers</small>'+years+'</section>';
+}
+function gmOwner(r,period){
+ const label='#'+r.rank+' · '+esc(r.owner);
+ return teams.includes(r.owner)?'<a href="?manager='+encodeURIComponent(r.owner)+'&amp;gmYear='+period+'#gm">'+label+'</a>':label;
+}
+function gmCard(league,players,year,weeks){
  const item=league.find(r=>r.owner===name);
  const signed=v=>(v>0?'+':'')+n(v);
  const names=new Map(players.map(p=>[String(p.playerId),p.name]));
@@ -120,15 +149,15 @@ function gmCard(league,players){
   return fold(group.source+badge+'<small>'+group.count+' slots · '+n(group.points/100)+' pts</small>',signed(group.delta),breakdown||'<small>No starts from this source.</small>');
  }
  const unknown=item.groups.find(g=>g.source==='Unassigned');
- const board=league.map(r=>row('<a href="'+route(r.owner,'GM')+'">#'+r.rank+' · '+esc(r.owner)+'</a>',signed(r.delta)+' · '+r.grade)).join('');
- return '<section id="gm-performance"><h2>2026 GM performance</h2><small>Regular season · Weeks 1–14 · Model grade</small>'+
+ const board=league.map(r=>row(gmOwner(r,year),signed(r.delta)+' · '+r.grade)).join('');
+ return '<section id="gm-performance"><small>'+year+' regular season · Weeks 1–'+weeks+' · Model grade</small>'+
  stats([['Grade',item.grade],['League rank','#'+item.rank],['Vs peers',signed(item.delta)]])+
  '<p>'+n(item.total)+' starter points. Each category ranks managers by points vs peers. Open a row to see who contributed.</p>'+
- item.groups.filter(g=>g.count||g.source!=='Unassigned').map(detail).join('')+
+ item.groups.filter(g=>g.count||(g.source!=='Unassigned'&&(g.source!=='Keepers'||year>=2025))).map(detail).join('')+
  (unknown.count?'<p class="sub">Unassigned points count toward the team total. The archive lacks a clear acquisition or a complete lineup for these slots.</p>':'')+
  fold('Compare all managers','Points vs peers',board)+
  fold('How the grade works','', 
- '<p>Each lineup slot counts once. We use the latest recorded move for that manager through game week. A pickup after a trade earns pickup credit. A player sent away keeps the points already scored here. The return earns credit only when started.</p>'+
+ '<p>Draft attribution in 2020–2024 uses the archived board matched by player name, position and season. From 2025 we use original draft IDs. A verified start for a departing manager in trade week keeps its earlier source.</p><p>Each lineup slot counts once. We use the latest recorded move for that manager through game week. A pickup after a trade earns pickup credit. A player sent away keeps the points already scored here. The return earns credit only when started.</p>'+
  '<p>For each start we subtract the league average for its position and source from the points scored. Each row adds up those differences. With fewer than 20 starts in a group we use the position average. Unknown positions and missing lineup slots use the overall average. We reconcile every week against the official score.</p>'+
  '<p>Category ranks use points vs peers rounded to hundredths. Ties share a rank. Unassigned points and categories without starts are unranked. We add the differences before rounding. A starts one standard deviation above the league mean, B at 0.35 above, C at 0.35 below and D at one below. Lower results earn F.</p>'+
  '<p>This measures lineup production. Draft cost, bench depth, future value, playoffs and separate deal grades stay outside the calculation. Move history can be incomplete.</p>')+
@@ -136,10 +165,17 @@ function gmCard(league,players){
 }
 async function gm(host){
  const [draft,trades,careerPlayers,receipts]=await Promise.all(['draftReceipts','tradeGrades','playerCareerPreview','trades'].map(data));
+ let seasons;
  let performance='<h2>2026 GM performance</h2><small>Grade unavailable while lineup totals are being verified.</small>';
  try{
   const [ledger,adds,schedule]=await Promise.all(['playerStarts','acquisitionReceipts','matchups'].map(data));
-  performance=gmCard(gmSeason({teams,draft,trades:receipts,ledger,adds,schedule}),careerPlayers.players);
+  const inputs={teams,draft,trades:receipts,ledger,adds,schedule};
+  performance=gmCard(gmSeason(inputs),careerPlayers.players,2026,14);
+  const history=gmHistory(inputs,await data('draftProduction'),careerPlayers.players);
+  const requested=new URL(location.href).searchParams.get('gmYear');
+  const selected=requested==='career'||history.some(s=>String(s.year)===requested&&s.league.some(r=>r.owner===name))?requested:'2026';
+  performance=gmPanel(history,careerPlayers.players,selected);
+  seasons=history;
  }catch(err){console.warn('GM performance unavailable',err)}
  const deals=new Map(receipts.map(t=>[String(t.id),t]));
  function exchange(s){
@@ -156,7 +192,7 @@ async function gm(host){
   return s?[{...s,p}]:[];
  }).sort((a,b)=>b.points-a.points);
  const sides=trades.rows.filter(t=>t.manager===name).sort((a,b)=>b.year-a.year||b.transactionWeek-a.transactionWeek);
- host.innerHTML=performance+'<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
+ host.innerHTML='<div id="gm-history">'+performance+'</div>'+'<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
  legends.slice(0,5).map(s=>row('<a href="'+player(s.p.playerId)+'">'+esc(s.p.name)+'</a><small>'+s.starts+' starts</small>',n(s.points))).join('')+
  link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+
  '<h2>Draft history</h2><small>Available original draft receipts</small>'+
@@ -175,6 +211,17 @@ async function gm(host){
  }).join('')+
  link('../analytics/trade-museum.html?manager='+name,'Trade Museum')+link('../analytics/keeper-tracker.html?manager='+name,'Keeper rounds')+
  link('../analytics/manager-report-cards.html?manager='+name,'Manager report card');
+ if(seasons){
+  const panel=host.querySelector('#gm-history');
+  panel.onchange=e=>{
+   if(e.target.id!=='gm-period')return;
+   const value=e.target.value;
+   const url=new URL(location.href);url.searchParams.set('gmYear',value);
+   window.history.replaceState(null,'',url);
+   panel.innerHTML=gmPanel(seasons,careerPlayers.players,value);
+   panel.querySelector('select').focus({preventScroll:true});
+  };
+ }
 }
 function render(){
  const tab=tabs.find(t=>'#'+t.toLowerCase()===location.hash)??tabs[0];

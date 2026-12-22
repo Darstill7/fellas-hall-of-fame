@@ -1,4 +1,4 @@
-import {gmSeason} from '../assets/gm-performance.mjs';
+import {gmSeason,gmHistory,gmCareers} from '../assets/gm-performance.mjs';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {fellasLeague} from '../assets/league-config.mjs';
@@ -9,6 +9,21 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  const raw=readFileSync('assets/fellas-trade-museum-data.js','utf8');
  const trades=JSON.parse(raw.split('window.FELLAS_TRADE_MUSEUM=')[1].trim().replace(/;$/,''));
  const inputs={teams:fellasLeague.managers,draft:read('draft-receipts'),adds:read('acquisition-receipts'),ledger:read('player-starts'),schedule:read('matchups'),trades};
+ const players=JSON.parse(readFileSync('data/fellas-next-major-website-bundle-v1.json')).projections['fellas-central-player-career-preview-v1.json'].players;
+ const seasons=gmHistory(inputs,JSON.parse(readFileSync('data/v9_draft_engine.json')),players);
+ assert.equal(seasons.length,7);
+ assert.equal(gmCareers(seasons).length,12);
+ assert.equal(gmCareers(seasons,'Keepers').length,10);
+ for(const {year,weeks,league} of seasons){
+  assert.equal(league.length,10);
+  for(const r of league){
+   const games=inputs.schedule.games.filter(g=>g.year===year&&g.stage==='regular');
+   const points=games.reduce((sum,g)=>sum+(g.home===r.owner?g.homeScore:g.away===r.owner?g.awayScore:0),0);
+   assert.equal(Math.round(r.total*100),Math.round(points*100));
+   assert.equal(r.groups.reduce((sum,g)=>sum+g.count,0),9*weeks);
+   if(year<2025)assert.equal(r.groups[1].count,0);
+  }
+ }
  const league=gmSeason(inputs);
  assert.equal(league.length,10);
  assert.deepEqual(league.find(r=>r.owner==='Birch').groups.map(g=>g.rank),[2,10,4,5,undefined]);
@@ -69,6 +84,14 @@ try{
   await page.waitForURL(url=>url.searchParams.get('manager')==='Stilly'&&url.hash==='#gm');
   await page.waitForSelector('article details');
   assert.equal(await page.textContent('h1'),'Stilly');
+  await page.selectOption('#gm-period','2020');
+  assert.match(await page.textContent('#gm-performance'),/2020 regular season/);
+  assert.equal(await page.locator('.category-rank').count(),3);
+  await page.selectOption('#gm-period','career');
+  assert.equal(await page.locator('#gm-performance a[href*="gmYear=20"]').count(),7);
+  await page.locator('#gm-performance summary').first().click();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Career overflow');
+  await page.selectOption('#gm-period','2026');
   assert.equal(new URL(page.url()).hash,'#gm');
   console.log(width,'all chapters passed');
  }

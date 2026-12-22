@@ -1,10 +1,10 @@
 // A start is assigned once, using the most recent recorded acquisition by its starter.
-export function gmSeason({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=14}){
+export function gmSeason({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=2021?13:14}){
  const ensure=ok=>{if(!ok)throw Error('GM evidence does not reconcile')};
- ensure(ledger.coverage.year===year&&ledger.coverage.throughWeek===weeks&&ledger.coverage.currentComplete);
+ ensure(year<2026?ledger.coverage.years.includes(year):ledger.coverage.year===year&&ledger.coverage.throughWeek===weeks&&ledger.coverage.currentComplete);
  const coverage=adds.coverage.find(x=>x.year===year);
  const pickups=adds.rows.filter(x=>x.year===year);
- ensure(coverage?.throughWeek===weeks&&coverage.count===pickups.length);
+ ensure(coverage?.throughWeek>=weeks&&coverage.count===pickups.length);
  const events=new Map(),people=new Map(),slots=new Map(),seen=new Set(),starts=[];
  const record=(id,owner,source,week,date,trade)=>{
   const key=owner+'/'+id;
@@ -12,8 +12,9 @@ export function gmSeason({teams,draft,trades,adds,ledger,schedule,year=2026,week
   events.get(key).push({source,week,date,trade});
  };
  const picks=draft.rows.filter(p=>p.year===year&&p.provider==='sleeper');
- ensure(picks.length===150);
+ ensure(picks.length===150&&new Set(picks.map(p=>p.overall)).size===150);
  for(const p of picks){
+  if(!p.playerId)continue;
   people.set(p.playerId,{name:p.receipt.playerName||p.receipt.player,position:p.receipt.position});
   record(p.playerId,p.manager,p.keeper?'Keepers':'Draft',0,'');
  }
@@ -41,7 +42,7 @@ export function gmSeason({teams,draft,trades,adds,ledger,schedule,year=2026,week
   const owner=ledger.managers[m],slot=slots.get(owner+'/'+week),key=id+'/'+week;
   ensure(slot&&!seen.has(key)&&Number.isInteger(points));seen.add(key);
   slot.count++;slot.points+=points;
-  const routes=(events.get(owner+'/'+id)||[]).filter(e=>e.week<=week).sort((a,b)=>b.week-a.week||b.date.localeCompare(a.date));
+  const routes=(events.get(owner+'/'+id)||[]).filter(e=>e.week<week||(e.week===week&&e.source!=='Unassigned')).sort((a,b)=>b.week-a.week||b.date.localeCompare(a.date));
   const last=routes[0],ambiguous=last&&routes.some(e=>e.week===last.week&&e.date===last.date&&e.source!==last.source);
   const person=people.get(id);
   const source=!last||ambiguous?'Unassigned':last.source;
@@ -83,4 +84,53 @@ export function gmSeason({teams,draft,trades,adds,ledger,schedule,year=2026,week
   const z=sd?(r.delta-mean)/sd:0;
   return {...r,rank:output.findIndex(t=>t.delta===r.delta)+1,grade:z>=1?'A':z>=0.35?'B':z>=-0.35?'C':z>=-1?'D':'F'};
  });
+}
+
+function archivedPicks(year,board,players,ledger){
+ const aliases=new Map([['Washington Football Team','Washington Commanders'],['Will Fuller V','William Fuller'],['Robby Anderson','Robbie Chosen']]);
+ const normalize=s=>(aliases.get(s)||s).toLowerCase().replace(/\s+(jr\.?|sr\.?|iii|ii|iv|v)$/,'').replace(/[^a-z0-9]/g,'');
+ const index=new Map();
+ for(const p of players){
+  if(!ledger.starts[p.playerId]?.some(r=>r[0]===year))continue;
+  const key=p.position+'/'+normalize(p.name);
+  index.set(key,index.has(key)?null:String(p.playerId));
+ }
+ return board.filter(p=>p.year===year).map(p=>{
+  const manager=p.manager==='Tom'?'Thommy':p.manager==='EvansBrandon'?'Evans':p.manager;
+  const playerId=index.get(p.position+'/'+normalize(p.player));
+  return {...p,manager,playerId,provider:'sleeper',receipt:p};
+ });
+}
+
+export function gmHistory(inputs,board,players){
+ const seasons=[];
+ for(let year=2026;year>=2020;year--){
+  const teams=[...new Set(inputs.schedule.games.filter(g=>g.year===year&&g.stage==='regular').flatMap(g=>[g.home,g.away]))];
+  const draft=year>=2025?inputs.draft:{rows:archivedPicks(year,board,players,inputs.ledger)};
+  if(teams.length!==10||draft.rows.some(p=>p.year===year&&!teams.includes(p.manager)))throw Error('Unknown GM roster '+year);
+  const league=gmSeason({...inputs,year,teams,draft});
+  seasons.push({year,league,weeks:year<=2021?13:14});
+ }
+ return seasons;
+}
+
+export function gmCareers(seasons,source='Overall'){
+ const owners=new Set(seasons.flatMap(s=>s.league.map(r=>r.owner)));
+ const board=[];
+ for(const owner of owners){
+  let weeks=0,points=0,count=0,years=0;
+  for(const season of seasons){
+   const row=season.league.find(r=>r.owner===owner);
+   if(!row)continue;
+   const group=row.groups.find(g=>g.source===source);
+   if(source!=='Overall'&&!season.league.some(r=>r.groups.some(g=>g.source===source&&g.count)))continue;
+   weeks+=season.weeks;
+   years++;
+   points+=group?group.delta:row.delta;
+   count+=group?group.count:1;
+  }
+  if(count)board.push({owner,years,rate:points/weeks});
+ }
+ board.sort((a,b)=>b.rate-a.rate);
+ return board.map(r=>({...r,rank:1+board.filter(b=>Math.round(b.rate*100)>Math.round(r.rate*100)).length}));
 }
