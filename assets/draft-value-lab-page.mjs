@@ -21,7 +21,7 @@ const render=()=>{
 };
 (async()=>{
  try{
-  const [b,...inputs]=await Promise.all(['draftBoard2026','draftProduction','draftReceipts','playerStarts','trades'].map(loadLeagueData));
+  const [b,...inputs]=await Promise.all([loadLeagueData('draftBoard2026'),loadLeagueData('draftProduction'),loadLeagueData('draftReceipts'),loadLeagueData('playerStarts'),loadLeagueData('trades')]);
   const v=draftReturns(...inputs);
   source=computeDraftValue(b,v);
   $('round-scope').textContent='Regular season through Week '+inputs[2].coverage.throughWeek+' · Only starts for the drafting manager count. Trade returns are shown in Draft History.';
