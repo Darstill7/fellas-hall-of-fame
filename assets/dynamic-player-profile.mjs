@@ -50,7 +50,7 @@ export function renderDynamicPlayerProfile(host,profile){
 
 export function validatePlayerCareer(data,certified){
  const c=data?.coverage;
- if(data?.schema!=='fellas-central-player-career-preview-v1'||data.status!=='development-preview-not-published'||!data.scope||!Array.isArray(data.players)||!data.players.length||c?.year!==certified.coverage.year||c.throughWeek!==certified.coverage.throughWeek||c.starterObservations!==9*c.acceptedLineups)throw Error('Invalid player career or coverage');
+ if(data?.schema!=='fellas-central-player-career-preview-v1'||data.status!=='development-preview-not-published'||!data.scope||!Array.isArray(data.players)||!data.players.length||c?.year!==certified.coverage.year||c.throughWeek!==certified.coverage.throughWeek||c.starterObservations+(c.emptySlots??0)!==9*c.acceptedLineups)throw Error('Invalid player career or coverage');
  const ids=new Set();let starts=0;
  for(const p of data.players){
   if(!p.playerId||ids.has(p.playerId)||!p.name||!Number.isInteger(p.starts)||p.starts<1||!Number.isFinite(p.points)||!Array.isArray(p.seasons)||!Array.isArray(p.managerProduction)||!Array.isArray(p.recent))throw Error('Invalid player career entry');

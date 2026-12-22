@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import {gmHistory,gmCareers} from '../assets/gm-performance.mjs';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
@@ -20,8 +21,23 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
    const games=inputs.schedule.games.filter(g=>g.year===year&&g.stage==='regular');
    const points=games.reduce((sum,g)=>sum+(g.home===r.owner?g.homeScore:g.away===r.owner?g.awayScore:0),0);
    assert.equal(Math.round(r.total*100),Math.round(points*100));
-   assert.equal(r.groups.reduce((sum,g)=>sum+g.count,0),9*weeks);
+   assert(r.groups.reduce((sum,g)=>sum+g.count,0)<=9*weeks);
    if(year<2025)assert.equal(r.groups[1].count,0);
+  }
+ }
+ execFileSync(process.execPath,['scripts/build-gm-supplement.mjs','--check']);
+ const coverage=inputs.ledger.coverage;
+ assert.equal(coverage.acceptedLineups,960);
+ assert.equal(coverage.emptySlots,8);
+ assert.equal(coverage.starterObservations,8632);
+ assert.equal(seasons[0].league.flatMap(r=>r.groups[4].rows.filter(s=>s.id)).length,0);
+ for(const s of seasons)for(const r of s.league){
+  const starts=r.groups.flatMap(g=>g.rows).filter(x=>x.id);
+  for(let w=1;w<=s.weeks;w++){
+   const rows=starts.filter(x=>x.week===w);
+   const game=inputs.schedule.games.find(g=>g.year===s.year&&g.stage==='regular'&&g.week===w&&[g.home,g.away].includes(r.owner));
+   assert(rows.length>0&&rows.length<=9);
+   assert.equal(rows.reduce((n,x)=>n+x.points,0),Math.round(100*(game.home===r.owner?game.homeScore:game.awayScore)));
   }
  }
  const league=seasons[0].league;
@@ -29,7 +45,7 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  assert.deepEqual(league.find(r=>r.owner==='Birch').groups.map(g=>g.rank),[2,7,8,7,undefined]);
  assert(league.every(r=>!r.groups.at(-1).rank));
  for(const r of league){
-  assert.equal(r.groups.reduce((n,g)=>n+g.count,0),126);
+  assert.equal(r.groups.reduce((n,g)=>n+g.count,0),r.owner==="Thommy"?124:126);
   const games=inputs.schedule.games.filter(g=>g.year===2026&&g.stage==='regular');
   const total=games.reduce((n,g)=>n+(g.home===r.owner?g.homeScore:g.away===r.owner?g.awayScore:0),0);
   assert.equal(Math.round(total*100),Math.round(r.total*100));
@@ -77,7 +93,7 @@ try{
      assert.match(await gm.locator('.stats b').first().textContent(),/^[ABCDF]$/);
      assert.equal(await gm.locator('summary .category-rank').count(),4);
      assert.equal(await gm.locator('a[href$="#gm"]').count(),10);
-     if(name==='Thommy')assert.match(await gm.textContent(),/87\.72 pts/);
+     if(name==='Thommy')assert.doesNotMatch(await gm.textContent(),/87\.72 pts/);
      if(name==='Stilly')assert(await gm.locator('a[href*="trade-museum.html"]').count()>0);
     }
     if(tab==='seasons'){
@@ -172,7 +188,7 @@ try{
   await page.fill('#pick-query','Jeremiyah Love');
   await page.locator('.pick-cost summary').click();
   await page.selectOption('.pick-cost select','12');
-  assert.match(await page.textContent('.pick-cost p'),/Surplus \+16\.38/);
+  assert.match(await page.textContent('.pick-cost p'),/Surplus \+16\.49/);
   await page.selectOption('#pick-owner','Stilly');
   await page.fill('#pick-query','Breece Hall');
   assert.match(await page.locator('#pick-list .pick-deal').textContent(),/JMid.*Package.*Chase/);

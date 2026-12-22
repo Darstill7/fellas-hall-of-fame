@@ -1,3 +1,4 @@
+import {supplementalAdds} from './gm-supplement.mjs';
 // A start is assigned once, using the most recent recorded acquisition by its starter.
 function prepare({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=2021?13:14}){
  const ensure=ok=>{if(!ok)throw Error('GM evidence does not reconcile')};
@@ -5,6 +6,7 @@ function prepare({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=
  const coverage=adds.coverage.find(x=>x.year===year);
  const pickups=adds.rows.filter(x=>x.year===year);
  ensure(coverage?.throughWeek>=weeks&&coverage.count===pickups.length);
+ for(const row of supplementalAdds)if(row.year===year&&row.receipt.week<=weeks&&!pickups.some(r=>r.receipt.id===row.receipt.id))pickups.push(row);
  const events=new Map(),people=new Map(),slots=new Map(),seen=new Set(),starts=[];
  const record=(id,owner,source,week,date,trade,tx=trade)=>{
   const key=owner+'/'+id;
@@ -51,7 +53,7 @@ function prepare({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=
  for(const s of slots.values()){
   ensure(s.count<=9);
   if(s.count===9)ensure(s.points===s.total);
-  else starts.push({owner:s.owner,week:s.week,source:'Unassigned',points:s.total-s.points,count:9-s.count,name:'Week '+s.week+' · lineup balance'});
+  else if(s.total!==s.points)starts.push({owner:s.owner,week:s.week,source:'Unassigned',points:s.total-s.points,count:9-s.count,name:'Week '+s.week+' · lineup balance'});
  }
  // Trace each start back to its acquisition. Every trade credit has an
  // equal debit, including intermediate owners when a player moves twice.
@@ -172,7 +174,11 @@ function archivedPicks(year,board,players,ledger){
  }
  return board.filter(p=>p.year===year).map(p=>{
   const manager=p.manager==='Tom'?'Thommy':p.manager==='EvansBrandon'?'Evans':p.manager;
-  const playerId=index.get(p.position+'/'+normalize(p.player));
+  let playerId=index.get(p.position+'/'+normalize(p.player));
+  if(!playerId&&p.reg_starts){
+   const matches=players.filter(x=>normalize(x.name)===normalize(p.player)&&ledger.starts[x.playerId]?.some(r=>r[0]===year&&ledger.managers[r[2]]===manager));
+   if(matches.length===1)playerId=matches[0].playerId;
+  }
   return {...p,manager,playerId,provider:'sleeper',receipt:p};
  });
 }
