@@ -108,5 +108,28 @@ try{
   assert.equal(await page.locator('.form-match strong').count(),5);
   await page.waitForLoadState('networkidle');
  }
+ for(const width of [375,1280]){
+  await page.setViewportSize({width,height:844});
+  const visit=async path=>{
+   await page.goto('http://127.0.0.1:8123/'+path,{waitUntil:'networkidle'});
+   await page.waitForSelector('.fellas-app-nav');
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path+' overflow '+width);
+  };
+  await visit('analytics/rivalry-war-room.html?a=Thommy&b=Stilly');
+  assert.equal(await page.inputValue('#a'),'Tom');
+  await page.locator('#swap').click();
+  assert.match(await page.getAttribute('#alink','href'),/manager=Stilly#rivals/);
+  await page.locator('#post-pair a[href*="year=2024"]').click();
+  await page.waitForSelector('#follow-team');
+  assert.equal(await page.inputValue('#follow-team'),'Stilly');
+  assert.equal(await page.locator('.match.final:visible').count(),1);
+  await page.selectOption('#follow-team','');
+  assert.equal(await page.locator('#playoff-view .match:visible').count(),5);
+  await page.waitForLoadState('networkidle');
+  await visit('hall/championship-stories.html?year=2024');
+  assert.equal(await page.inputValue('#finalist'),'Thommy');
+  await page.selectOption('#finalist','Stilly');
+  assert.equal(await page.locator('#final-years a[href*="year=2024"]').count(),1);
+ }
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

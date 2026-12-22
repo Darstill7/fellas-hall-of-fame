@@ -5,28 +5,37 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}.war{max-width:1050px;margin
 .war-compare,.war-scoreboard,.war-moments,.war-ledger,.war-related{border-top:1px solid #435d70;margin:27px 0 0;padding:23px 0 0}.war-section-number{font-size:11px;letter-spacing:.13em;color:#e9ca89;font-weight:900;margin-bottom:7px}.war :is(.war-compare,.war-scoreboard,.war-moments,.war-ledger,.war-related)>h2{font-size:clamp(22px,3.5vw,30px);line-height:1.25;margin:3px 0 13px}.war .controls{margin:15px 0 8px}.war-share{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.war-share button,.war-load-more{min-height:44px;border:1px solid #617a8c;color:#f4d592;background:#1a3443;border-radius:9px;padding:10px 15px;font:800 12px system-ui;cursor:pointer}.war-share button:hover,.war-load-more:hover{background:#2a4657}.war-status{padding:10px 13px;margin:10px 0;color:#c5d5e0;font-size:12px;background:#142c3a;border-radius:9px}.war-verdict{background:linear-gradient(135deg,#273b47,#102735);border:1px solid #a58856;border-radius:14px;padding:24px;margin:12px 0 14px;display:flex;flex-direction:column;gap:5px}.war-verdict strong{font-size:clamp(26px,4.8vw,43px);line-height:1.18;color:#f4d697}.war-verdict span{font-size:13px;color:#cbdbe4}.war .panels{margin-top:13px}.war .panels .panel h3{margin:9px 0;font-size:20px}.war .panel .action{display:inline-flex;min-height:44px;align-items:center}.war-moments>.muted,.war-ledger>.muted{line-height:1.6;font-size:13px;max-width:70ch}.war-ledger-count{font-size:13px;font-weight:850;color:#efcf8a}.war-game-list .game{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #3d5261;padding:14px 4px}.war-game-list .game>span:first-child{display:grid;gap:2px}.war-game-list .score{font-variant-numeric:tabular-nums;font-size:13px;text-align:right}.war-load-more{display:block;margin:15px auto}.war-load-more[hidden]{display:none}.war-related-links{display:flex;gap:10px;flex-wrap:wrap}.war-related-links a{display:inline-flex;align-items:center;min-height:44px}.war-methodology{margin:24px 0 0;padding:13px 18px;border:1px solid #435d70;border-radius:12px;background:#132a38}.war-methodology summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#f4d28b;font-weight:850}.war-methodology p{font-size:13px;line-height:1.7}.war-methodology a{color:#efd28f;font-weight:800}
 @media(max-width:600px){.war .controls{display:grid;grid-template-columns:1fr}.war-game-list .game{align-items:flex-start;flex-direction:column}.war-game-list .score{text-align:left}.war-share button{flex:1}.war .panels,.war .grid3{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><link rel="stylesheet" href="../assets/archive-density-v60.css"></head><body><a class="war-skip" href="#rivalry-main">Skip to rivalry comparison</a><header class="fellas-unified-nav"><a href="../index.html">THE FELLAS</a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../managers/">Managers</a><a href="../seasons/">History</a><a href="record-holders.html">Records</a><a href="trade-museum.html">Trades</a></nav></header><main class="war" id="rivalry-main">
+</style><link rel="stylesheet" href="../assets/archive-density-v60.css"></head><body data-history-view><a class="war-skip" href="#rivalry-main">Skip to rivalry comparison</a><header class="fellas-unified-nav"><a href="../index.html">THE FELLAS</a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../managers/">Managers</a><a href="../seasons/">History</a><a href="record-holders.html">Records</a><a href="trade-museum.html">Trades</a></nav></header><main class="war" id="rivalry-main">
 <nav class="war-crumbs" aria-label="Breadcrumbs"><a href="../index.html">Home</a><span>›</span><a href="rivalries.html">Rivalries</a><span>›</span><strong>Head-to-head explorer</strong></nav>
 <div class="ey">THE FELLAS / HISTORICAL RIVALRIES</div><h1>RIVALRY <span class="accent">WAR ROOM</span></h1><p class="muted war-deck">Pick two managers. The series leader comes first; landmark games and the full matchup archive are one step deeper.</p>
 <section class="war-compare" aria-labelledby="rivalry-choose-heading"><div class="war-section-number">01 / CHOOSE YOUR RIVALRY</div><h2 id="rivalry-choose-heading">Who's got the edge?</h2><div class="controls"><div><label for="a">First manager</label><select id="a"></select></div><div><label for="b">Second manager</label><select id="b"></select></div></div><div class="war-share"><button type="button" id="swap" class="war-swap">⇄ Swap managers</button><button type="button" id="share" class="war-copy">Copy matchup link</button></div><p id="alert" class="war-status" role="status" aria-live="polite">Loading verified historical meetings…</p></section>
 <section class="war-scoreboard" aria-labelledby="series-heading"><div class="war-section-number">02 / THE HEAD-TO-HEAD VERDICT</div><h2 id="series-heading">All-time regular-season series</h2><div class="war-verdict" id="verdict" aria-live="polite">Loading the verified series…</div><div class="panels"><section class="panel"><div class="ey">First manager</div><h3 id="an"></h3><div class="stat" id="aw"></div><div class="muted" id="ac"></div><a id="alink" class="action" href="../managers/">Explore franchise →</a></section><section class="panel"><div class="ey">Second manager</div><h3 id="bn"></h3><div class="stat" id="bw"></div><div class="muted" id="bc"></div><a id="blink" class="action" href="../managers/">Explore franchise →</a></section></div></section>
 <section class="war-moments" aria-labelledby="war-moments-heading"><div class="war-section-number">03 / THE GAMES THAT DEFINE IT</div><h2 id="war-moments-heading">Landmark meetings</h2><p class="muted">The closest finish, biggest victory, and most recent recorded meeting, drawn from the same archived ledger.</p><div class="grid3"><article class="panel"><div class="ey">Closest finish</div><div class="stat" id="close"></div><div class="tiny muted" id="closetext"></div></article><article class="panel"><div class="ey">Biggest win</div><div class="stat" id="big"></div><div class="tiny muted" id="bigtext"></div></article><article class="panel"><div class="ey">Most recent meeting</div><div class="stat" id="recent"></div><div class="tiny muted" id="recenttext"></div></article></div></section>
 <section class="war-ledger" id="rivalry-receipts" aria-labelledby="receipts-heading"><div class="war-section-number">04 / THE EVIDENCE</div><h2 id="receipts-heading">Every recorded meeting</h2><p class="muted">Browse the full regular-season ledger, newest first. The first five games appear immediately; the rest remain available below.</p><p class="war-ledger-count" id="total"></p><div id="games" class="panel war-game-list" aria-live="polite"></div><button id="moreGames" type="button" class="war-load-more" hidden>Show more meetings</button></section>
+<section class="post-pair"><h2>Playoff meetings</h2><p class="muted">Verified championship bracket games only. These scores are separate from the regular-season series.</p><div id="post-pair" aria-live="polite">Checking the archive…</div></section>
 <section class="war-related" aria-labelledby="war-related-heading"><div class="war-section-number">05 / GO DEEPER</div><h2 id="war-related-heading">Continue the rivalry</h2><div id="rivalrylink" class="war-related-links"><a class="action" href="rivalries.html">Full rivalry archive →</a></div></section>
 <details class="war-methodology"><summary>Historical coverage and scoring notes</summary><p>Regular-season head-to-head meetings are derived from the unified ESPN (2016–2019) and Sleeper (2020–2026) matchup ledger. The recovered data currently extends through <strong id="war-coverage">loading verified coverage…</strong>. Postseason and consolation games are excluded. Scores from the two fantasy-scoring eras are presented as archived rather than normalized.</p><a href="../data/fellas-central-matchups-v1.json">Read the source registry →</a></details>
-</main><script type="module">import {loadLeagueData} from '../assets/league-data.mjs';(async function(){
+</main><script type="module">import {loadLeagueData,loadPlayoffExplorer} from '../assets/league-data.mjs';(async function(){
 'use strict';
 const el=id=>document.getElementById(id);
 const names=['Stilly','JMid','Tom','Stew','Scott','Mitch','Tony','Stover','Kuhl','Birch'];
 const canonical=name=>name==='Tom'?'Thommy':name;
 const fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const safe=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"\'":'&#39;'}[ch]));
-const slug=name=>name.toLowerCase();
+const profile=n=>'../managers/profile.html?manager='+encodeURIComponent(canonical(n))+'#rivals';
+let brackets;
+function showPlayoffs(a,b){
+ const box=el('post-pair');
+ if(!brackets)return;
+ const games=brackets.flatMap(s=>s.matches.filter(g=>match(g,a,b)).map(g=>({...g,year:s.year}))).sort((x,y)=>y.year-x.year);
+ box.innerHTML=games.length?games.map(g=>'<a class="archive-step" href="playoff-history.html?year='+g.year+'&amp;team='+encodeURIComponent(canonical(a))+'"><span>'+g.year+' · '+safe(g.round)+'</span><b>'+safe(a)+' '+fmt(row(g).scoreA)+' – '+fmt(row(g).scoreB)+' '+safe(b)+' →</b></a>').join(''):'No verified playoff meetings for this pair.';
+}
 const qs=new URLSearchParams(location.search);
 let history=[],visible=5;
 for(const id of ['a','b'])el(id).innerHTML=names.map(n=>'<option value="'+safe(n)+'">'+safe(n)+'</option>').join('');
 function setRequested(){
-const reqA=qs.get('a'),reqB=qs.get('b');
+const read=k=>names.find(n=>[n,canonical(n)].some(x=>x.toLowerCase()===qs.get(k)?.toLowerCase()));
+const reqA=read('a'),reqB=read('b');
 el('a').value=names.includes(reqA)?reqA:'Stilly';
 el('b').value=names.includes(reqB)?reqB:'Tony';
 if(el('a').value===el('b').value)el('b').value=names.find(n=>n!==el('a').value);
@@ -50,9 +59,12 @@ const wins=games.filter(g=>g.winner===a).length,losses=games.filter(g=>g.winner=
 const leader=wins===losses?'Series tied':wins>losses?a+' leads the series':b+' leads the series';
 el('verdict').innerHTML='<strong>'+safe(leader)+'</strong><span>'+wins+'–'+losses+(ties?'–'+ties:'')+' from '+safe(a)+'’s perspective · '+games.length+' verified meetings</span>';
 el('an').textContent=a;el('bn').textContent=b;el('aw').textContent=wins+'–'+losses+(ties?'–'+ties:'');el('bw').textContent=losses+'–'+wins+(ties?'–'+ties:'');
-el('ac').textContent='Regular-season series · '+games.length+' meetings';
-el('bc').textContent='Regular-season series · '+games.length+' meetings';
-el('alink').href='../managers/'+slug(a)+'/';el('blink').href='../managers/'+slug(b)+'/';
+for(const id of ['a','b']){
+ const sum=games.reduce((total,g)=>total+g[id==='a'?'scoreA':'scoreB'],0);
+ el(id+'c').textContent=games.length?fmt(sum/games.length)+' pts/game':'No meetings';
+ el(id+'link').href=profile(id==='a'?a:b);
+}
+showPlayoffs(a,b);
 el('alert').textContent='Showing '+a+' vs '+b+' · '+games.length+' archived regular-season games';
 el('total').textContent=games.length+' games in the verified ledger';
 const closest=[...games].sort((x,y)=>x.margin-y.margin)[0],biggest=[...games].sort((x,y)=>y.margin-x.margin)[0],recent=games[0];
@@ -64,13 +76,17 @@ el('recent').textContent=recent?recent.year+' W'+recent.week:'—';
 el('recenttext').textContent=recent?recent.winner+' · '+fmt(recent.scoreA)+'–'+fmt(recent.scoreB):'No meetings recovered';
 el('games').innerHTML=games.length?games.slice(0,visible).map(g=>'<div class="game"><span><strong>'+g.year+' · Week '+g.week+'</strong><span class="tiny muted">'+safe(g.winner)+(g.tied?'':' won by '+fmt(g.margin))+'</span></span><span class="score">'+safe(a)+' '+fmt(g.scoreA)+' – '+fmt(g.scoreB)+' '+safe(b)+'</span></div>').join(''):'<p class="muted">No regular-season matchups have been recovered for this pairing.</p>';
 el('moreGames').hidden=games.length<=visible;el('moreGames').textContent='Show more meetings ('+(games.length-visible)+' remaining)';
-el('rivalrylink').innerHTML='<a class="action" href="rivalries.html">Full rivalry archive →</a><a class="action" href="../managers/'+slug(a)+'/">Explore '+safe(a)+' →</a><a class="action" href="../managers/'+slug(b)+'/">Explore '+safe(b)+' →</a>';
+el('rivalrylink').innerHTML='<a class="action" href="rivalries.html">Full rivalry archive →</a><a class="action" href="'+profile(a)+'">Explore '+safe(a)+' →</a><a class="action" href="'+profile(b)+'">Explore '+safe(b)+' →</a>';
 const url=new URL(location.href);url.searchParams.set('a',a);url.searchParams.set('b',b);historyReplace(url);
 }
 function historyReplace(url){window.history.replaceState(null,'',url)}
-for(const id of ['a','b'])el(id).addEventListener('change',()=>{visible=5;render()});
+for(const id of ['a','b'])el(id).addEventListener('change',()=>{
+ const other=el(id==='a'?'b':'a');
+ if(other.value===el(id).value)other.value=names.find(n=>n!==el(id).value);
+ visible=5;render()});
 el('swap').addEventListener('click',()=>{const a=el('a').value;el('a').value=el('b').value;el('b').value=a;visible=5;render()});
 el('moreGames').addEventListener('click',()=>{visible+=5;render()});
 el('share').addEventListener('click',async()=>{const label=el('share');try{await navigator.clipboard.writeText(location.href);label.textContent='Link copied';setTimeout(()=>label.textContent='Copy matchup link',1800)}catch(e){label.textContent='Copy the page URL from your browser'}});
+loadPlayoffExplorer().then(data=>{brackets=data.seasons;showPlayoffs(el('a').value,el('b').value)}).catch(()=>{el('post-pair').textContent='Playoff archive unavailable.'});
 try{const d=await loadLeagueData('matchups');history=Array.isArray(d.games)?d.games.filter(g=>g.stage==='regular'&&Number.isFinite(Number(g.homeScore))&&Number.isFinite(Number(g.awayScore))):[];const latest=history.reduce((a,g)=>!a||g.year>a.year||(g.year===a.year&&g.week>a.week)?g:a,null);el('war-coverage').textContent=latest?latest.year+' Week '+latest.week:'no verified games';render()}catch(e){el('war-coverage').textContent='coverage unavailable';el('alert').textContent='The historical matchup archive could not be loaded. Use the Rivalries directory instead.';el('verdict').textContent='Verified series unavailable';el('games').textContent='No results loaded.'}
 })();</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>

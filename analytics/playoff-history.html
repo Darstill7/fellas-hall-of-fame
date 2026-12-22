@@ -17,7 +17,7 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
 @media(max-width:700px){.wrap{padding:0 16px}.hero{padding:30px 0 22px}.controller{gap:8px}.era{flex-basis:100%;margin-left:0}.summary{padding:21px 0}.quick-stats{grid-template-columns:1fr;gap:8px}.quick-stat{padding:12px}.seed-list{grid-template-columns:repeat(2,minmax(0,1fr))}.round-grid{grid-template-columns:minmax(0,1fr)}.summary-top{grid-template-columns:minmax(0,1fr) 30px}.trophy{font-size:27px}}
 @media(max-width:365px){.seed-list{grid-template-columns:1fr}.controller select{min-width:0;flex:1}.controller button{padding-inline:9px}.mast nav{gap:4px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
+</style></head><body data-history-view>
 <a class="skip" href="#main-content">Skip to playoff history</a>
 <header class="mast"><div class="wrap"><a class="brand" href="../index.html">THE <span>FELLAS</span></a><nav aria-label="Main navigation"><a href="../hall/">Hall of Fame</a><a href="../managers/">Managers</a><a href="records.html">Record Book</a><a href="../seasons/">Seasons</a></nav></div></header>
 <main class="wrap" id="main-content">
@@ -35,12 +35,12 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
  let archive=[],current=2025;
  const title=round=>({opening:'Opening Round',semifinal:'Semifinals',final:'Championship'})[round];
  const nameLink=n=>['Stilly','Stew','Thommy','Stover','Birch','Tony','Mitch','Kuhl','JMid','Scott'].includes(n)
-  ?'../managers/'+(n==='Thommy'?'tom':n.toLowerCase())+'/':'../seasons/';
+  ?'../managers/profile.html?manager='+encodeURIComponent(n)+'#seasons':'../managers/record-books.html?manager='+encodeURIComponent(n);
  const matchCard=(m,round)=>'<article class="match'+(round==='final'?' final':'')+'" aria-label="'+esc(m.home)+' versus '+esc(m.away)+'">'+
   '<div class="match-week">Week '+esc(m.weeksCovered.join(' &amp; '))+(m.aggregate?' · Two-week aggregate':'')+'</div>'+
   [ ['home','homeScore','homeSeed'],['away','awayScore','awaySeed'] ].map(([team,score,seed])=>'<div class="competitor'+(m.winner===m[team]?' won':'')+'"><span class="team"><span class="seed">#'+esc(m[seed])+'</span><a class="team-name" href="'+nameLink(m[team])+'">'+esc(m[team])+'</a></span><span class="score">'+fmt(m[score])+'</span></div>').join('')+
-  '<div class="match-footer">'+esc(m.winner)+' advanced · '+fmt(m.margin)+'-point margin'+(m.seedUpset?' · Lower-seed upset':'')+'</div></article>';
- const render=year=>{
+  '<div class="match-footer">'+esc(m.winner)+(round==='final'?' won the title':' advanced')+' · '+fmt(m.margin)+'-point margin'+(m.seedUpset?' · Lower-seed upset':'')+'</div></article>';
+ const render=(year,requested='')=>{
   const s=archive.find(x=>x.year===year);if(!s)return;
   current=year;$('playoff-year').value=String(year);
   $('prev-year').disabled=year===2016;$('next-year').disabled=year===2025;
@@ -50,29 +50,49 @@ a{color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{ou
   const missing=s.coverage.missing.map(x=>'<p>'+esc(x)+'</p>').join('');
   const note=s.coverage.specialNote?'<div class="score-warning"><strong>Important scoring context:</strong> '+esc(s.coverage.specialNote)+'</div>':'';
   const uncertainty=missing?'<div class="score-warning"><strong>Partial score coverage.</strong> '+missing+' These matchups are not invented or assigned fabricated scores.</div>':'';
+  const final=s.matches.find(g=>g.round==='final');
+  const result=final?'<div class="archive-step"><a href="'+nameLink(final.home)+'">'+esc(final.home)+' '+fmt(final.homeScore)+'</a><a href="'+nameLink(final.away)+'">'+esc(final.away)+' '+fmt(final.awayScore)+'</a></div>':'';
   $('playoff-view').innerHTML='<section class="summary"><div class="summary-top"><div><div class="eyebrow">'+year+' championship · '+esc(s.provider)+'</div>'+
-   '<h2><span class="champion">'+esc(s.champion)+'</span> won the '+year+' Fellas title.</h2><p class="subtitle">Runner-up: '+esc(s.runnerUp)+' · '+esc(s.coverage.scoreFormat)+'</p></div><div class="trophy" aria-hidden="true">🏆</div></div>'+
+   '<h2><span class="champion">'+esc(s.champion)+'</span> won the '+year+' Fellas title.</h2><p class="subtitle">Runner-up: '+esc(s.runnerUp)+' · '+esc(s.coverage.scoreFormat)+'</p></div><div class="trophy" aria-hidden="true">🏆</div></div>'+result+
    '<div class="quick-stats"><div class="quick-stat"><small>Verified closest playoff matchup</small><strong>'+closest+'</strong><a href="#verified-rounds">Browse the rounds</a></div>'+
    '<div class="quick-stat"><small>Largest confirmed seed upset</small><strong>'+esc(biggest)+'</strong><a href="legendary-records.html">Explore legendary records</a></div>'+
    '<div class="quick-stat"><small>The championship story</small><strong>'+esc(s.champion)+' vs. '+esc(s.runnerUp)+'</strong><a href="../hall/championship-stories.html?year='+year+'">Read the full '+year+' season story →</a></div></div>'+note+uncertainty+'</section>'+
    '<section class="section-head"><h3>Bracket seeds &amp; byes</h3><p>Official championship-field seedings. A bye means advancing directly to the semifinals, not a played victory.</p></section>'+
    '<div class="seed-list">'+s.participants.map(t=>'<div class="seed-item"><strong>#'+t.seed+'</strong><span>'+esc(t.manager)+'</span>'+(t.bye?'<em>Bye</em>':'')+'</div>').join('')+'</div>'+
    '<section class="section-head" id="verified-rounds"><h3>Verified championship-bracket games</h3><p>Scores are shown exactly as archived, with the winner highlighted. Consolation results are excluded.</p></section>'+
+   '<label class="archive-control">Follow a team<select id="follow-team"><option value="">Full bracket</option>'+s.participants.map(t=>'<option>'+esc(t.manager)+'</option>').join('')+'</select></label><p role="status" id="team-path"></p>'+
    '<div class="round-grid">'+order.map(round=>'<section class="round" aria-label="'+title(round)+'"><h3>'+title(round)+'</h3>'+
     (s.matches.filter(x=>x.round===round).map(x=>matchCard(x,round)).join('')||'<p class="no-scores">'+(round==='opening'&&s.participants.length===4?'Four-team field: no opening round.':'No independently verified score available for this round.')+'</p>')+
     '</section>').join('')+'</div>';
-  history.replaceState(null,'','?year='+year);
+  const select=$('follow-team');
+  if(s.participants.some(t=>t.manager===requested))select.value=requested;
+  const follow=()=>{
+   const team=select.value;
+   const path=s.matches.filter(g=>g.home===team||g.away===team);
+   const wins=path.filter(g=>g.winner===team).length;
+   $('team-path').textContent=team?team+' · '+wins+'–'+(path.length-wins)+' in verified games'+(s.participants.find(t=>t.manager===team).bye?' · First-round bye':''):'';
+   document.querySelectorAll('#playoff-view .round').forEach((group,i)=>{
+    const games=s.matches.filter(g=>g.round===order[i]);
+    group.querySelectorAll('.match').forEach((card,j)=>card.hidden=!!team&&!path.includes(games[j]));
+    group.hidden=!!team&&games.length>0&&!games.some(g=>path.includes(g));
+   });
+   const url=new URL(location.href);
+   url.searchParams.set('year',year);
+   if(team)url.searchParams.set('team',team);else url.searchParams.delete('team');
+   history.replaceState(null,'',url);
+  };
+  select.onchange=follow;follow();
  };
  const init=async()=>{
   try{const {loadPlayoffExplorer}=await import('../assets/league-data.mjs');const data=await loadPlayoffExplorer();archive=data.seasons;
     if(archive.length!==10)throw Error('Incomplete archival set');
     $('playoff-year').innerHTML=archive.slice().reverse().map(s=>'<option value="'+s.year+'">'+s.year+' · '+esc(s.champion)+'</option>').join('');
-    const q=Number(new URLSearchParams(location.search).get('year'));render(archive.some(s=>s.year===q)?q:2025);
+    const q=Number(new URLSearchParams(location.search).get('year'));render(archive.some(s=>s.year===q)?q:2025,new URLSearchParams(location.search).get('team'));
     $('playoff-year').addEventListener('change',e=>render(Number(e.target.value)));
     $('prev-year').addEventListener('click',()=>render(Math.max(2016,current-1)));
     $('next-year').addEventListener('click',()=>render(Math.min(2025,current+1)));
-    addEventListener('popstate',()=>{const y=Number(new URLSearchParams(location.search).get('year'));if(archive.some(s=>s.year===y))render(y)});
+    addEventListener('popstate',()=>{const y=Number(new URLSearchParams(location.search).get('year'));if(archive.some(s=>s.year===y))render(y,new URLSearchParams(location.search).get('team'))});
    }catch(err){console.error(err);$('playoff-view').innerHTML='<p role="alert" class="score-warning">The verified playoff history could not be loaded. <a href="postseason-records.html">View the Postseason Record Book instead.</a></p>'}
  };init();
 })();
-</script></body></html>
+</script><script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>
