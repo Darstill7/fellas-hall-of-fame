@@ -118,11 +118,11 @@ function gmPanel(seasons,players,selected){
   return fold(categories[i]+(me?' <em>#'+me.rank+'</em>':''),me?signed(me.rate):'—',ranking);
  }).join('');
  return '<section id="gm-performance">'+selector+'<small>Sleeper era · '+rows.at(-1).year+'–'+rows[0].year+' · Regular season</small>'+
- stats([['Seasons',rows.length],['Career rank','#'+career.rank],['Surplus / game',signed(career.rate)]])+
- '<p>Best season by total surplus · '+best.year+' ('+signed(best.delta)+')</p>'+
- '<h3>Career rankings</h3><small>Surplus per team game. Open any row to compare managers.</small>'+comparisons+
+ stats([['Career grade',career.grade],['Career rank','#'+career.rank],['Surplus / game',signed(career.rate)]])+
+ '<p><strong>'+rows.length+' seasons</strong> · Best season by total surplus · '+best.year+' ('+signed(best.delta)+')</p>'+
+ '<h3>Career rankings</h3><small>Career grades compare GM surplus per team game across managers using the season bands. A starts at +1 standard deviation, B at +0.35, C at −0.35 and D at −1. Short careers can swing more. Open any row to compare managers.</small>'+comparisons+
  '<p class="sub">Each category uses all regular-season games during a manager’s eligible seasons, including weeks without starts. Keeper comparisons begin in 2025. Managers with no decisions in a category are unranked. Equal rates to two decimals share a rank.</p>'+
- '<h3>Season results</h3><small>Grade · League rank · Total points vs peers</small>'+years+'</section>';
+ '<p><a href="../analytics/draft-value-2.html">Draft Value 2.0 research →</a> · Separate from this GM grade</p><h3>Season results</h3><small>Grade · League rank · Total points vs peers</small>'+years+'</section>';
 }
 function gmOwner(r,period){
  const label='#'+r.rank+' · '+esc(r.owner);

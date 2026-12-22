@@ -1,0 +1,42 @@
+name: Draft Value 2026 weekly scoring
+on:
+  schedule:
+    - cron: '37 14 * 12,1 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/draft-value-2026.yml','scripts/stage-current-nfl-rankings.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: draft-value-2026
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Stage only completed NFL weeks for review
+        run: |
+          set -euo pipefail
+          if [[ $(date -u +%Y%m%d) > 20270131 ]]; then exit 0; fi
+          dir=$(mktemp -d)
+          node scripts/stage-current-nfl-rankings.mjs "$dir" --draft-extension
+          if [[ ! -f "$dir/current.candidate.json" ]]; then exit 0; fi
+          cp "$dir/current.candidate.json" data/fellas-draft-extension-2026.json
+          node scripts/test-draft-live.mjs
+          week=$(node -p "require('./data/fellas-draft-extension-2026.json').throughWeek")
+          branch="automation/draft-value-2026-w$week"
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/fellas-draft-extension-2026.json
+          git commit -m "Refresh provisional Draft Value through NFL Week $week"
+          git push origin "HEAD:refs/heads/$branch"

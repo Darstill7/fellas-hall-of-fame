@@ -42,12 +42,22 @@ function costs(rows){
  return blocks.flatMap(b=>Array(b.count).fill(cents(mean(b.values))));
 }
 const display=m=>({Tom:'Thommy',EvansBrandon:'Evans'})[m]||m;
+export function select2026(base,extension){
+ const n=extension.throughWeek>base.throughWeek?extension:base;
+ if(n.year!==2026||n.population!=='all-eligible-nfl-players'||n.scoring!=='half-ppr'||
+    !Number.isInteger(n.throughWeek)||n.throughWeek<14||n.throughWeek>18||
+    n.sources?.length!==n.throughWeek||!n.sources.every((r,i)=>r.week===i+1&&r.eligible>=200&&(i<14||r.defenses===32))||
+    n.complete!==(n.throughWeek===18))throw Error('Invalid 2026 coverage');
+ return n;
+}
 export function evaluate(nfl,board,draft,career,adds){
  const {names,picks}=match(board,draft,career,adds);
- const seasons=nfl.filter(n=>n.complete===true&&n.throughWeek===(n.year===2020?17:18)&&n.scoring==="half-ppr").map(({year,throughWeek,players,complete})=>{
+ const seasons=nfl.filter(n=>n.scoring==='half-ppr'&&(
+  (n.complete===true&&n.throughWeek===(n.year===2020?17:18))||
+  (n.year===2026&&n.complete===false&&Number.isInteger(n.throughWeek)&&n.throughWeek>=14&&n.throughWeek<18))).map(({year,throughWeek,players,complete})=>{
   const paid=picks.filter(p=>p.year===year);
   if(paid.length!==150||!throughWeek||new Set(players.map(p=>p.playerId)).size!==players.length)throw Error('Incomplete or duplicate data '+year);
-  const pool=players.filter(p=>positions.includes(p.position)&&Number.isFinite(p.points)).map(p=>({...p,scaled:cents(p.points*17/(throughWeek-1)),player:names.get(p.playerId)||'Sleeper #'+p.playerId}));
+  const pool=players.filter(p=>positions.includes(p.position)&&Number.isFinite(p.points)).map(p=>({...p,scaled:cents(year===2020?p.points*17/16:p.points),player:names.get(p.playerId)||'Sleeper #'+p.playerId}));
   const lines=positions.map(position=>{
    const depth=paid.filter(p=>p.position===position).length;
    const group=pool.filter(p=>p.position===position).sort((a,b)=>b.scaled-a.scaled);
@@ -76,12 +86,13 @@ export function evaluate(nfl,board,draft,career,adds){
  }
  for(const s of seasons){
   const sample=seasons.filter(o=>o!==s&&o.complete).flatMap(o=>o.rows.filter(p=>p.rank&&!p.keeper));
-  s.cost=costs(sample);
+  s.fraction=s.throughWeek&&!s.complete?s.throughWeek/18:1;
+  s.cost=costs(sample).map(v=>cents(v*s.fraction));
   s.history=s.cost.map((cost,i)=>({cost,rows:sample.filter(p=>p.round===i+1)}));
   for(const p of s.rows){
    p.cost=s.cost[p.round-1];
    p.delta=p.rank?cents(p.value-p.cost):null;
-   p.rating=grade(p.delta);
+   p.rating=p.delta===null?grade(null):grade(p.delta/s.fraction);
   }
  }
  return seasons;

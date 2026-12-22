@@ -212,5 +212,12 @@ export function gmCareers(seasons,source='Overall'){
   if(count)board.push({owner,years,rate:points/weeks});
  }
  board.sort((a,b)=>b.rate-a.rate);
- return board.map(r=>({...r,rank:1+board.filter(b=>Math.round(b.rate*100)>Math.round(r.rate*100)).length}));
+ // Apply the season grade bands to career surplus per team game.
+ const mean=board.reduce((sum,r)=>sum+r.rate,0)/board.length;
+ const sd=Math.sqrt(board.reduce((sum,r)=>sum+(r.rate-mean)**2,0)/board.length);
+ const letter=rate=>{
+  const z=sd?(rate-mean)/sd:0;
+  return z>=1?'A':z>=0.35?'B':z>=-0.35?'C':z>=-1?'D':'F';
+ };
+ return board.map(r=>({...r,grade:letter(r.rate),rank:1+board.filter(b=>Math.round(b.rate*100)>Math.round(r.rate*100)).length}));
 }

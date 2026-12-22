@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {fellasLeague} from '../assets/league-config.mjs';
 import {readFileSync} from 'node:fs';
+execFileSync(process.execPath,['scripts/test-draft-live.mjs']);
 const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
 {
  const read=k=>JSON.parse(readFileSync('data/fellas-central-'+k+'-v1.json'));
@@ -114,6 +115,7 @@ try{
   assert.match(await page.textContent('#gm-performance'),/2020 regular season/);
   assert.equal(await page.locator('.category-rank').count(),3);
   await page.selectOption('#gm-period','career');
+  assert.match(await page.innerText('#gm-performance'),/Career grade/);
   assert.equal(await page.locator('#gm-performance a[href*="gmYear=20"]').count(),7);
   await page.locator('#gm-performance summary').first().click();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Career overflow');
@@ -222,8 +224,9 @@ try{
   assert.match(await page.innerText('#list output'),/A/);
   await page.selectOption('#year','2026');
   assert.equal(await page.locator('#list details').count(),150);
-  assert.match(await page.innerText('#list'),/Pending/);
-  assert.equal(await page.locator('#teams tr').count(),0);
+  assert.match(await page.innerText('#list'),/Puka Nacua/);
+  assert.match(await page.innerText('#metrics'),/150\/150/);
+  assert.equal(await page.locator('#teams tbody tr').count(),10);
   assert.equal(await page.locator('#chart tbody tr').count(),15);
   await visit('analytics/rivalry-war-room.html?a=Thommy&b=Stilly');
   assert.equal(await page.inputValue('#a'),'Tom');
