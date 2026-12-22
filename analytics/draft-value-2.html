@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fellas Draft Value 2.0 · Research</title>
+<style>
+:root{color-scheme:dark;--line:#2c414f;--mint:#8fe1d1;--gold:#f2cd83;--dim:#afc2ce}
+*{box-sizing:border-box}
+body{margin:0;background:#09141d;color:#f9f4e9;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:30px 16px 140px}
+h1,h2{font:normal clamp(32px,6vw,52px)/1.1 Georgia,serif;margin:12px 0}
+h2{font-size:29px;margin-top:32px}
+a,summary::marker,.gold,label{color:var(--gold)}
+small,p,details div{color:var(--dim)}
+small{display:block;font-size:13px}
+p{margin:8px 0 16px}
+input,select,button{font:inherit;background:#122532;color:inherit;border:1px solid #456271;border-radius:9px;padding:9px;min-height:44px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{border:0;padding:0;background:none;color:var(--mint);text-align:left}
+:focus-visible{outline:3px solid var(--gold)}
+.flex,.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.filters>*{flex:1 1 125px;min-width:0}
+.filters input{flex:2 1 170px}
+.band{background:#102331;border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.band b{font-size:24px}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+details div{padding:8px 0}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--gold)}
+details[open]>summary:after{content:'−'}
+summary span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+summary span:last-child{text-align:right}
+.pos{color:var(--mint)}.neg{color:#ffa894}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:500}
+tr>:first-child{text-align:left;position:sticky;left:0;background:#09141d}
+td small{font-size:11px}
+.bar{background:linear-gradient(to right,#164343 var(--w),transparent var(--w))}
+@media(max-width:480px){table{font-size:13px}td,th{padding:7px 5px}.band b{font-size:20px}summary{font-size:14px}}
+</style></head>
+<body><main id="main">
+<div class="flex"><a href="drafts.html">‹ Draft archive</a><label>Season <select id="year"></select></label></div>
+<h1>Fellas Draft Value <span class="gold">2.0</span></h1>
+<small>RESEARCH · LIVE GM GRADES UNCHANGED</small>
+<div role="status" id="status">Loading completed seasons…</div>
+<section id="view" hidden>
+<div id="metrics"></div>
+<nav class="flex"><a href="#players">Picks</a><a href="#bench">Benchmarks</a><a href="#rules">Method</a></nav>
+<div id="teams"></div>
+<h2 id="players">Pick by pick</h2>
+<div class="filters">
+<input id="search" type="search" aria-label="Player name" placeholder="Find a player">
+<select id="manager" aria-label="Manager"></select>
+<select id="order" aria-label="View"></select>
+</div>
+<p id="count"></p><div id="list"></div>
+<h2 id="bench">What each round costs</h2>
+<p id="sample"></p>
+<div id="chart"></div>
+<h2 id="rules">How to read a grade</h2>
+<p>We use Sleeper half-PPR scoring for the entire NFL regular season, including bench weeks and production after a trade. Injuries reduce the total. We scale 2020 by 17/16 for the shorter schedule. Lineup decisions and trade returns stay separate.</p>
+<p>For each position, count the players drafted or kept. Average the next three season finishers at that position to estimate replacement. For example, with 15 QBs selected, use QB16–18. This measures roster demand and may differ from actual waiver availability.</p>
+<div id="depth"></div>
+<p>Subtract replacement from each player's total. Rank the full pool by that difference, including undrafted players. Ties share a rank. The top ten earn Round 1, the next ten earn Round 2, and ranks beyond 150 fall outside the draft.</p>
+<p>Cost is the average return above replacement of matched open picks in that round across other completed seasons. If a later round beats an earlier one, we pool those rounds by sample size until costs stop rising. Every slot in a round pays the same cost. Keepers pay their charged round.</p>
+<p>Surplus equals return above replacement minus cost. The research grades use provisional cutoffs. A starts at +50, B at +20, C at −20 and D at −50. Anything lower earns F. Missing matches stay ungraded. The historical comparison includes later seasons and measures outcomes with hindsight.</p>
+</section>
+</main><script type="module" src="../assets/draft-value-page.mjs"></script>
+<script type="module" src="../assets/app-shell-v34.mjs"></script></body></html>

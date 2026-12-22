@@ -4,6 +4,7 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
+ ...Object.fromEntries([2020,2021,2022,2023,2024,2025].map(year=>['draftScores'+year,'../data-integrity/nfl-season-scoring/'+year+'.json'])),
  titleStarts:'sleeper-title-starts-2020-2025.json',
  playerStarts:'fellas-central-player-starts-v1.json',
  rosterBudget:'fellas-central-roster-budget-2026.json',
