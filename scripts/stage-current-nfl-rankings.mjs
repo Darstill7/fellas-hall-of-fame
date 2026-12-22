@@ -6,13 +6,23 @@ import {createHash} from 'node:crypto';
 import {rankSeason,positions} from '../platform/nfl-season-rankings.mjs';
 const dir=process.argv[2];assert(dir);
 const approved=JSON.parse(await fs.readFile('data/fellas-central-certified-matchup-records-v1.json'));
-const {year,throughWeek}=approved.coverage;
+const {year}=approved.coverage;
+let {throughWeek}=approved.coverage;
+const research=process.argv[3]==='--draft-extension';
 assert.equal(year,2026);assert(Number.isInteger(throughWeek)&&throughWeek>=1&&throughWeek<=14);
 await fs.mkdir(dir,{recursive:true});
 async function get(url,name){const res=await fetch(url,{signal:AbortSignal.timeout(60000)});assert(res.ok,url+' HTTP '+res.status);const bytes=Buffer.from(await res.arrayBuffer());await fs.writeFile(path.join(dir,name),bytes);return {raw:JSON.parse(bytes),sha256:createHash('sha256').update(bytes).digest('hex')}}
 const identity=await get('https://api.sleeper.app/v1/players/nfl','identity.raw.json');
 const state=await get('https://api.sleeper.app/v1/state/nfl','state.raw.json');
-assert.equal(Number(state.raw.season),year);assert(Number(state.raw.week)>throughWeek,'Approved cutoff is not earlier than current NFL week');
+assert.equal(Number(state.raw.season),year);if(research){
+ assert.equal(throughWeek,14);
+ const week=Number(state.raw.week);
+ assert(Number.isInteger(week)&&week>=1);
+ throughWeek=state.raw.season_type==='post'?18:Math.min(18,week-1);
+ assert(['regular','post'].includes(state.raw.season_type));
+ const installed=JSON.parse(await fs.readFile('data/fellas-draft-extension-2026.json'));
+ if(throughWeek<=Math.max(14,installed.throughWeek))process.exit(0);
+}else assert(Number(state.raw.week)>throughWeek,'Approved cutoff is not earlier than current NFL week');
 const totals=new Map(),sources=[],coverageErrors=[],defenseParity=[],zeroDefense=[],offenseParity=[],zeroOffense=[],unresolvedOffense=[];
  // Candidate default scoring formula; accept only if every explicit defense total agrees.
  const defenseWeights={sack:1,int:2,fum_rec:2,def_st_fum_rec:1,safe:2,blk_kick:2,def_td:6,def_st_td:6,ff:1,def_st_ff:1,pts_allow_0:10,pts_allow_1_6:7,pts_allow_7_13:4,pts_allow_14_20:1,pts_allow_28_34:-1,pts_allow_35p:-4};
@@ -21,7 +31,16 @@ const totals=new Map(),sources=[],coverageErrors=[],defenseParity=[],zeroDefense
 // Candidate offensive default scoring. Verify against every explicit score before accepting omissions.
 const offenseWeights={pass_yd:0.04,pass_td:4,pass_int:-1,pass_2pt:2,rush_yd:0.1,rush_td:6,rush_2pt:2,rec:0.5,rec_yd:0.1,rec_td:6,rec_2pt:2,fum_lost:-2,fum_rec_td:6,st_td:6,st_ff:1,st_fum_rec:1};
 const offenseScore=r=>Math.round(Object.entries(offenseWeights).reduce((sum,[key,w])=>sum+(r[key]??0)*w,0)*100)/100;
-for(let week=1;week<=throughWeek;week++){
+let first=1;
+if(research){
+ const base=JSON.parse(await fs.readFile('data-integrity/nfl-season-scoring/2026.json'));
+ assert.equal(base.throughWeek,14);
+ rankSeason(base);
+ sources.push(...base.sources);
+ for(const p of base.players)totals.set(p.playerId,{playerId:p.playerId,position:p.position,cents:Math.round(100*p.points),games:p.games});
+ first=15;
+}
+for(let week=first;week<=throughWeek;week++){
  const url='https://api.sleeper.app/v1/stats/nfl/regular/'+year+'/'+week;
  const {raw,sha256}=await get(url,'week-'+week+'.raw.json');
  assert(raw&&typeof raw==='object'&&!Array.isArray(raw));
@@ -57,6 +76,7 @@ for(let week=1;week<=throughWeek;week++){
   coverageErrors.push({week,played:played.length,scored:defenses,omitted:omitted.map(([id,r])=>({id,stats:r}))});
  }
  console.log('DEFENSE COVERAGE '+JSON.stringify({week,played:played.length,scored:defenses,omitted:omitted.map(([id])=>id)}));
+ if(research)assert.equal(defenses,32,'Expected all teams after Week 14');
  assert(eligible>=200,'Incomplete eligible population '+week);
  sources.push({week,url,sha256,eligible,defenses});
 }
@@ -72,7 +92,7 @@ const mismatches=defenseParity.filter(r=>r.actual!==r.computed);
  await fs.writeFile(path.join(dir,'coverage-errors.json'),JSON.stringify(coverageErrors,null,2)+'\n');
 console.log('COVERAGE ERRORS '+JSON.stringify(coverageErrors));
 assert.equal(coverageErrors.length,0,'Unresolved defense scoring coverage; review all weeks before ranking');
-const receipt={schema:'fellas-nfl-season-scoring-v1',population:'all-eligible-nfl-players',scoring:'half-ppr',year,throughWeek,complete:false,source:'Sleeper weekly regular-season statistics; default half-PPR',sources,identitySha256:identity.sha256,players:[...totals.values()].map(({cents,...p})=>({...p,points:cents/100})).sort((a,b)=>a.playerId.localeCompare(b.playerId))};
+const receipt={schema:'fellas-nfl-season-scoring-v1',population:'all-eligible-nfl-players',scoring:'half-ppr',year,throughWeek,complete:research&&throughWeek===18,source:'Sleeper weekly regular-season statistics; default half-PPR',sources,identitySha256:identity.sha256,players:[...totals.values()].map(({cents,...p})=>({...p,points:cents/100})).sort((a,b)=>a.playerId.localeCompare(b.playerId))};
 const ranks=rankSeason(receipt);
 await fs.writeFile(path.join(dir,'current.candidate.json'),JSON.stringify(receipt,null,2)+'\n');
 await fs.writeFile(path.join(dir,'current.candidate-ranks.json'),JSON.stringify(ranks,null,2)+'\n');

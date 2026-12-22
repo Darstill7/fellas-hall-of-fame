@@ -118,11 +118,11 @@ function gmPanel(seasons,players,selected){
   return fold(categories[i]+(me?' <em>#'+me.rank+'</em>':''),me?signed(me.rate):'—',ranking);
  }).join('');
  return '<section id="gm-performance">'+selector+'<small>Sleeper era · '+rows.at(-1).year+'–'+rows[0].year+' · Regular season</small>'+
- stats([['Seasons',rows.length],['Career rank','#'+career.rank],['Surplus / game',signed(career.rate)]])+
- '<p>Best season by total surplus · '+best.year+' ('+signed(best.delta)+')</p>'+
- '<h3>Career rankings</h3><small>Surplus per team game. Open any row to compare managers.</small>'+comparisons+
+ stats([['Career grade',career.grade],['Career rank','#'+career.rank],['Surplus / game',signed(career.rate)]])+
+ '<p><strong>'+rows.length+' seasons</strong> · Best season by total surplus · '+best.year+' ('+signed(best.delta)+')</p>'+
+ '<h3>Career rankings</h3><small>Career grades compare GM surplus per team game across managers using the season bands. A starts at +1 standard deviation, B at +0.35, C at −0.35 and D at −1. Short careers can swing more. Open any row to compare managers.</small>'+comparisons+
  '<p class="sub">Each category uses all regular-season games during a manager’s eligible seasons, including weeks without starts. Keeper comparisons begin in 2025. Managers with no decisions in a category are unranked. Equal rates to two decimals share a rank.</p>'+
- '<h3>Season results</h3><small>Grade · League rank · Total points vs peers</small>'+years+'</section>';
+ '<p><a href="../analytics/draft-value-2.html">Draft Value 2.0 research →</a> · Separate from this GM grade</p><h3>Season results</h3><small>Grade · League rank · Total points vs peers</small>'+years+'</section>';
 }
 function gmOwner(r,period){
  const label='#'+r.rank+' · '+esc(r.owner);
@@ -141,7 +141,8 @@ function gmCard(league,players,year,weeks){
    const label=target?'<a href="'+esc(target)+'">'+title+' ›</a>':title;
    const prefix=p.round?'R'+p.round+' · '+esc(p.position):'W'+p.week;
    const context=p.trade?n(p.earned/100)+' in · '+n(p.cost)+' out':p.used+' starts · '+n(p.earned/100)+' vs '+n(p.cost);
-   return row(label+'<small>'+prefix+' · '+(p.unresolved?'Incomplete evidence':context)+'</small>',p.unresolved?'—':signed(p.delta));
+   const trace=p.trade?'<small>Received '+esc((p.incoming||[]).join(' + '))+' · Sent '+esc((p.outgoing||[]).join(' + '))+'</small><small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after resale</small>':p.round?'<small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after trade · Max loss '+n(p.cost)+'</small>':'';
+   return row(label+trace+'<small>'+prefix+' · '+(p.unresolved?'Incomplete evidence':context)+'</small>',p.unresolved?'—':signed(p.delta));
   }).join('');
   return fold(group.source+badge+'<small>'+group.items.length+' moves · '+n(group.points/100)+' team pts</small>',group.items.length?signed(group.delta):'—',breakdown||'<small>No moves recorded.</small>');
  }
@@ -149,6 +150,7 @@ function gmCard(league,players,year,weeks){
  const board=league.map(r=>row(gmOwner(r,year),signed(r.delta)+' · '+r.grade)).join('');
  return '<section id="gm-performance"><small>'+year+' regular season · Weeks 1–'+weeks+' · Model grade</small>'+
  stats([['Grade',item.grade],['League rank','#'+item.rank],['Surplus',signed(item.delta)]])+
+ '<p><strong>Draft + keepers · '+item.draftGrade+' · #'+item.draftRank+' · '+signed(item.draftNet)+'</strong><small>Subtotal only. Add trade and pickup surplus once for the GM total.</small></p>'+
  '<p>'+n(item.total)+' starter points. Open a category to see what each move returned against its cost.</p>'+
  item.groups.filter(g=>g.count||(g.source!=='Unassigned'&&(g.source!=='Keepers'||year>=2025))).map(detail).join('')+
  (unknown.count?'<p class="sub">Unassigned points count toward the team total. The archive lacks a clear acquisition or a complete lineup for these slots.</p>':'')+

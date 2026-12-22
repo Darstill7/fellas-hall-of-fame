@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {fellasLeague} from '../assets/league-config.mjs';
 import {readFileSync} from 'node:fs';
+execFileSync(process.execPath,['scripts/test-draft-live.mjs']);
 const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
 {
  const read=k=>JSON.parse(readFileSync('data/fellas-central-'+k+'-v1.json'));
@@ -13,6 +14,19 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  const players=JSON.parse(readFileSync('data/fellas-next-major-website-bundle-v1.json')).projections['fellas-central-player-career-preview-v1.json'].players;
  const seasons=gmHistory(inputs,JSON.parse(readFileSync('data/v9_draft_engine.json')),players);
  assert.equal(seasons.length,7);
+ const stilly2025=seasons.find(s=>s.year===2025).league.find(r=>r.owner==='Stilly');
+ assert.equal(stilly2025.draftRank,5);
+ assert.equal(stilly2025.draftNet.toFixed(2),'32.89');
+ const swap=stilly2025.groups[2].items.find(p=>p.trade==='1276026193660899328');
+ assert.equal(swap.direct,22780);
+ assert.equal(swap.sent,30210);
+ assert.equal(swap.earned,25550);
+ const purdy=stilly2025.groups[0].items.find(p=>p.name==='Brock Purdy');
+ assert(purdy.cost<15&&purdy.delta===-purdy.cost);
+ console.log('2025 verified',JSON.stringify([stilly2025.draftGrade,stilly2025.grade,stilly2025.rank,stilly2025.groups.map(g=>g.delta),purdy.cost,swap.earned,swap.sent]));
+ for(const s of seasons)for(const r of s.league){
+  assert(Math.abs(r.delta-r.draftNet-r.groups[2].delta-r.groups[3].delta)<1e-6);
+ }
  assert.equal(gmCareers(seasons).length,12);
  assert.equal(gmCareers(seasons,'Keepers').length,10);
  for(const {year,weeks,league} of seasons){
@@ -114,6 +128,7 @@ try{
   assert.match(await page.textContent('#gm-performance'),/2020 regular season/);
   assert.equal(await page.locator('.category-rank').count(),3);
   await page.selectOption('#gm-period','career');
+  assert.match(await page.innerText('#gm-performance'),/Career grade/);
   assert.equal(await page.locator('#gm-performance a[href*="gmYear=20"]').count(),7);
   await page.locator('#gm-performance summary').first().click();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Career overflow');
@@ -215,6 +230,11 @@ try{
    await page.waitForSelector('.fellas-app-nav');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path+' overflow '+width);
   };
+  await visit('analytics/draft-intelligence.html');
+  const notes=page.locator('#manager-evidence-rows > details').filter({hasText:'Stilly'});
+  await notes.locator('summary').first().click();
+  await notes.getByText('All pick costs',{exact:true}).click();
+  assert.match(await notes.innerText(),/Brock Purdy · 0.00 pts − 0.00 cost/);
   await visit('analytics/draft-value-2.html?year=2025&q=Puka');
   assert.match(await page.innerText('#list'),/R1 #7/);
   await page.locator('#list summary').first().click();
@@ -222,8 +242,9 @@ try{
   assert.match(await page.innerText('#list output'),/A/);
   await page.selectOption('#year','2026');
   assert.equal(await page.locator('#list details').count(),150);
-  assert.match(await page.innerText('#list'),/Pending/);
-  assert.equal(await page.locator('#teams tr').count(),0);
+  assert.match(await page.innerText('#list'),/Puka Nacua/);
+  assert.match(await page.innerText('#metrics'),/150\/150/);
+  assert.equal(await page.locator('#teams tbody tr').count(),10);
   assert.equal(await page.locator('#chart tbody tr').count(),15);
   await visit('analytics/rivalry-war-room.html?a=Thommy&b=Stilly');
   assert.equal(await page.inputValue('#a'),'Tom');
@@ -243,3 +264,4 @@ try{
  }
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
+

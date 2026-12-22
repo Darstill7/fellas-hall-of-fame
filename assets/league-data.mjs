@@ -4,7 +4,8 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
- ...Object.fromEntries([2020,2021,2022,2023,2024,2025].map(year=>['draftScores'+year,'../data-integrity/nfl-season-scoring/'+year+'.json'])),
+ ...Object.fromEntries([2020,2021,2022,2023,2024,2025,2026].map(year=>['draftScores'+year,'../data-integrity/nfl-season-scoring/'+year+'.json'])),
+ draftExtension:'fellas-draft-extension-2026.json',
  titleStarts:'sleeper-title-starts-2020-2025.json',
  playerStarts:'fellas-central-player-starts-v1.json',
  rosterBudget:'fellas-central-roster-budget-2026.json',
@@ -196,7 +197,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='currentRosters'?{cache:'no-cache'}:['playerStarts','rosterBudget','shitterBowl2026','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='draftExtension'?{cache:'no-store'}:key==='currentRosters'?{cache:'no-cache'}:['playerStarts','rosterBudget','shitterBowl2026','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
