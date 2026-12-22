@@ -15,7 +15,19 @@ try{
  }
  const receipts=db.prepare(`SELECT s.year,s.week,s.roster,s.player_id,s.points,i.manager,json_extract(s.payload,'$.name') AS name,json_extract(s.payload,'$.position') AS position FROM starter s JOIN identity i USING(year,roster) ORDER BY s.year,s.week,s.roster,s.player_id`).all();
  const lineups=new Map();for(const r of receipts){const k=[r.year,r.week,norm(r.manager)].join(':');if(!lineups.has(k))lineups.set(k,[]);lineups.get(k).push(r)}
- const accepted=[...lineups].filter(([k,a])=>official.has(k)&&a.length===9&&new Set(a.map(r=>r.player_id)).size===9&&a.every(r=>Number.isFinite(r.points)&&['QB','RB','WR','TE','DEF'].includes(r.position))&&a.filter(r=>r.position==='QB').length===1&&a.filter(r=>r.position==='DEF').length===1&&a.filter(r=>r.position==='RB').length>=2&&a.filter(r=>r.position==='WR').length>=2&&a.filter(r=>r.position==='TE').length>=1&&a.reduce((n,r)=>n+Math.round(r.points*100),0)===official.get(k));
+ const accepted=[...lineups].filter(([k])=>official.has(k));
+ for(const [key,rows] of accepted){
+  assert(rows.length>0&&rows.length<=9,key);
+  assert(rows.every(r=>r.player_id&&r.player_id!=='0'&&Number.isFinite(r.points)&&r.name&&r.position),key);
+  assert.equal(rows.reduce((sum,r)=>sum+Math.round(r.points*100),0),official.get(key),key);
+ }
+ const observed=accepted.reduce((sum,[,rows])=>sum+rows.length,0);
+ const emptySlots=accepted.length*9-observed;
+ for(const key of official.keys()){
+  const [year,week]=key.split(':').map(Number);
+  if(year>=2020&&year<=2026&&week<=(year<=2021?13:14)&&lineups.size&&year<latest.year)
+   assert(lineups.has(key),'Missing starter evidence '+key);
+ }
  const players=new Map(),seen=new Set();
  for(const [,a] of accepted)for(const r of a){
   const key=[r.year,r.week,r.player_id].join(':');assert(!seen.has(key),key);seen.add(key);
@@ -35,7 +47,7 @@ try{
   const seasonRankings=rankings.get(p.playerId==='OAK'?'LV':p.playerId)??[];
   return {playerId:p.playerId,name:p.name,position:p.position,...(seasonRankings.length?{seasonRankings:[...seasonRankings].sort((a,b)=>a.year-b.year)}:{}),starts:p.starts.length,points:p.starts.reduce((n,r)=>n+r.points,0)/100,seasons:[...seasons].map(([year,x])=>({year,starts:x.starts,points:x.points/100})),managerProduction:[...managers].map(([manager,x])=>({manager,starts:x.starts,points:x.points/100})),recent:p.starts.filter(r=>r.year===latest.year).map(r=>({...r,points:r.points/100}))};
  }).sort((a,b)=>a.playerId.localeCompare(b.playerId));
- assert.equal(out.reduce((n,p)=>n+p.starts,0),accepted.length*9);
+ assert.equal(out.reduce((n,p)=>n+p.starts,0),observed);
  const currentComplete=accepted.filter(([k])=>k.startsWith(latest.year+':'+latest.week+':')).length===10;
  // Remaining regular-season opportunities are a ceiling, never a forecast.
  const remaining=latest.year===fellasLeague.season?Math.max(0,fellasLeague.regularSeasonWeeks-latest.week):0;
@@ -47,7 +59,7 @@ try{
    assert(managers.includes(opponent)&&opponent!==r.manager);
    return [r.year,r.week,managers.indexOf(r.manager),managers.indexOf(opponent),r.points];
   });
-  const coverage={year:latest.year,throughWeek:latest.week,acceptedLineups:accepted.length,starterObservations:accepted.length*9,years:[...new Set(accepted.flatMap(([,a])=>a.map(r=>r.year)))].sort(),currentComplete,remainingRegularWeeks:remaining};
+  const coverage={year:latest.year,throughWeek:latest.week,acceptedLineups:accepted.length,starterObservations:observed,emptySlots,years:[...new Set(accepted.flatMap(([,a])=>a.map(r=>r.year)))].sort(),currentComplete,remainingRegularWeeks:remaining};
   process.stdout.write(JSON.stringify({schema:'fellas-central-player-starts-v1',coverage,managers,starts})+'\n');
- }else process.stdout.write(JSON.stringify({schema:'fellas-central-player-career-preview-v1',status:'development-preview-not-published',coverage:{year:latest.year,throughWeek:latest.week,acceptedLineups:accepted.length,starterObservations:accepted.length*9,years:[...new Set(accepted.flatMap(([,a])=>a.map(r=>r.year)))].sort(),currentComplete,remainingRegularWeeks:remaining},scope:'Observed score-reconciled regular-season starters only; incomplete historical coverage; manager production is not continuous ownership.',players:out},null,2)+'\n');
+ }else process.stdout.write(JSON.stringify({schema:'fellas-central-player-career-preview-v1',status:'development-preview-not-published',coverage:{year:latest.year,throughWeek:latest.week,acceptedLineups:accepted.length,starterObservations:observed,emptySlots,years:[...new Set(accepted.flatMap(([,a])=>a.map(r=>r.year)))].sort(),currentComplete,remainingRegularWeeks:remaining},scope:'Observed score-reconciled regular-season starters only; incomplete historical coverage; manager production is not continuous ownership.',players:out},null,2)+'\n');
 }finally{db.close()}

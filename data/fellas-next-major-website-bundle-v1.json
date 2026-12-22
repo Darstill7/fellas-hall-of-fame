@@ -20,8 +20,8 @@
       },
       {
         "name": "fellas-central-player-career-preview-v1.json",
-        "sha256": "69bf0113e1db5e11354e544ff2c0722992e12044c048ede95d11e7364da19b2a",
-        "bytes": 1377233
+        "sha256": "7958ec4ca7b0cd430403b386f60e527b30738ac1cae73b004f2066933218cc75",
+        "bytes": 1379195
       },
       {
         "name": "fellas-central-historical-research-preview-v1.json",
@@ -29801,8 +29801,9 @@
       "coverage": {
         "year": 2026,
         "throughWeek": 14,
-        "acceptedLineups": 951,
-        "starterObservations": 8559,
+        "acceptedLineups": 960,
+        "starterObservations": 8632,
+        "emptySlots": 8,
         "years": [
           2020,
           2021,
@@ -33913,13 +33914,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 17,
-          "points": 157.7,
+          "starts": 18,
+          "points": 168.8,
           "seasons": [
             {
               "year": 2024,
-              "starts": 8,
-              "points": 86.1
+              "starts": 9,
+              "points": 97.2
             },
             {
               "year": 2025,
@@ -33930,8 +33931,8 @@
           "managerProduction": [
             {
               "manager": "Stover",
-              "starts": 17,
-              "points": 157.7
+              "starts": 18,
+              "points": 168.8
             }
           ],
           "recent": []
@@ -33981,8 +33982,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 27,
-          "points": 328.2,
+          "starts": 28,
+          "points": 337.9,
           "seasons": [
             {
               "year": 2024,
@@ -33996,8 +33997,8 @@
             },
             {
               "year": 2026,
-              "starts": 12,
-              "points": 138
+              "starts": 13,
+              "points": 147.7
             }
           ],
           "managerProduction": [
@@ -34013,8 +34014,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 12,
-              "points": 138
+              "starts": 13,
+              "points": 147.7
             }
           ],
           "recent": [
@@ -34077,6 +34078,12 @@
               "week": 11,
               "manager": "Thommy",
               "points": 15
+            },
+            {
+              "year": 2026,
+              "week": 12,
+              "manager": "Thommy",
+              "points": 9.7
             },
             {
               "year": 2026,
@@ -36715,8 +36722,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 19,
-          "points": 221.2,
+          "starts": 20,
+          "points": 228.8,
           "seasons": [
             {
               "year": 2025,
@@ -36725,8 +36732,8 @@
             },
             {
               "year": 2026,
-              "starts": 9,
-              "points": 97.8
+              "starts": 10,
+              "points": 105.4
             }
           ],
           "managerProduction": [
@@ -36742,8 +36749,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 8,
-              "points": 91.8
+              "starts": 9,
+              "points": 99.4
             }
           ],
           "recent": [
@@ -36794,6 +36801,12 @@
               "week": 10,
               "manager": "Thommy",
               "points": 14.6
+            },
+            {
+              "year": 2026,
+              "week": 12,
+              "manager": "Thommy",
+              "points": 7.6
             },
             {
               "year": 2026,
@@ -37627,13 +37640,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 12,
-          "points": 123.5,
+          "starts": 14,
+          "points": 136.6,
           "seasons": [
             {
               "year": 2025,
-              "starts": 8,
-              "points": 98
+              "starts": 10,
+              "points": 111.1
             },
             {
               "year": 2026,
@@ -37642,6 +37655,11 @@
             }
           ],
           "managerProduction": [
+            {
+              "manager": "JMid",
+              "starts": 2,
+              "points": 13.1
+            },
             {
               "manager": "Stew",
               "starts": 8,
@@ -37679,6 +37697,28 @@
               "points": 4.3
             }
           ]
+        },
+        {
+          "playerId": "12530",
+          "name": "Travis Hunter",
+          "position": "DB",
+          "starts": 2,
+          "points": 10,
+          "seasons": [
+            {
+              "year": 2025,
+              "starts": 2,
+              "points": 10
+            }
+          ],
+          "managerProduction": [
+            {
+              "manager": "JMid",
+              "starts": 2,
+              "points": 10
+            }
+          ],
+          "recent": []
         },
         {
           "playerId": "12533",
@@ -38415,20 +38455,20 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 3,
-          "points": 39.5,
+          "starts": 4,
+          "points": 48.3,
           "seasons": [
             {
               "year": 2026,
-              "starts": 3,
-              "points": 39.5
+              "starts": 4,
+              "points": 48.3
             }
           ],
           "managerProduction": [
             {
               "manager": "Thommy",
-              "starts": 3,
-              "points": 39.5
+              "starts": 4,
+              "points": 48.3
             }
           ],
           "recent": [
@@ -38437,6 +38477,12 @@
               "week": 10,
               "manager": "Thommy",
               "points": 10.2
+            },
+            {
+              "year": 2026,
+              "week": 12,
+              "manager": "Thommy",
+              "points": 8.8
             },
             {
               "year": 2026,
@@ -39772,8 +39818,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 78,
-          "points": 1027.46,
+          "starts": 79,
+          "points": 1032.46,
           "seasons": [
             {
               "year": 2020,
@@ -39797,8 +39843,8 @@
             },
             {
               "year": 2024,
-              "starts": 12,
-              "points": 112.3
+              "starts": 13,
+              "points": 117.3
             },
             {
               "year": 2025,
@@ -39839,8 +39885,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 4,
-              "points": 29.9
+              "starts": 5,
+              "points": 34.9
             },
             {
               "manager": "Birch",
@@ -40451,13 +40497,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 15,
-          "points": 196.2,
+          "starts": 16,
+          "points": 207.3,
           "seasons": [
             {
               "year": 2021,
-              "starts": 8,
-              "points": 137.5
+              "starts": 9,
+              "points": 148.6
             },
             {
               "year": 2022,
@@ -40468,8 +40514,8 @@
           "managerProduction": [
             {
               "manager": "Tony",
-              "starts": 8,
-              "points": 137.5
+              "starts": 9,
+              "points": 148.6
             },
             {
               "manager": "Evans",
@@ -41974,8 +42020,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 74,
-          "points": 1167.2,
+          "starts": 75,
+          "points": 1177.4,
           "seasons": [
             {
               "year": 2020,
@@ -41999,8 +42045,8 @@
             },
             {
               "year": 2024,
-              "starts": 8,
-              "points": 93.9
+              "starts": 9,
+              "points": 104.1
             },
             {
               "year": 2025,
@@ -42041,8 +42087,8 @@
             },
             {
               "manager": "Stover",
-              "starts": 7,
-              "points": 85.5
+              "starts": 8,
+              "points": 95.7
             },
             {
               "manager": "Mitch",
@@ -43220,13 +43266,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 2,
-          "points": 16.72,
+          "starts": 3,
+          "points": 27.1,
           "seasons": [
             {
               "year": 2022,
-              "starts": 2,
-              "points": 16.72
+              "starts": 3,
+              "points": 27.1
             }
           ],
           "managerProduction": [
@@ -43237,8 +43283,8 @@
             },
             {
               "manager": "Evans",
-              "starts": 1,
-              "points": 13.86
+              "starts": 2,
+              "points": 24.24
             }
           ],
           "recent": []
@@ -43327,8 +43373,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 48,
-          "points": 504,
+          "starts": 49,
+          "points": 528.4,
           "seasons": [
             {
               "year": 2020,
@@ -43347,8 +43393,8 @@
             },
             {
               "year": 2023,
-              "starts": 8,
-              "points": 68.1
+              "starts": 9,
+              "points": 92.5
             },
             {
               "year": 2024,
@@ -43369,8 +43415,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 11,
-              "points": 97.6
+              "starts": 12,
+              "points": 122
             },
             {
               "manager": "Koble",
@@ -45490,8 +45536,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 35,
-          "points": 603.82,
+          "starts": 36,
+          "points": 618.64,
           "seasons": [
             {
               "year": 2020,
@@ -45520,8 +45566,8 @@
             },
             {
               "year": 2026,
-              "starts": 10,
-              "points": 181.08
+              "starts": 11,
+              "points": 195.9
             }
           ],
           "managerProduction": [
@@ -45542,8 +45588,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 17,
-              "points": 315.36
+              "starts": 18,
+              "points": 330.18
             },
             {
               "manager": "Kuhl",
@@ -45604,6 +45650,12 @@
               "week": 11,
               "manager": "Thommy",
               "points": 20.36
+            },
+            {
+              "year": 2026,
+              "week": 12,
+              "manager": "Thommy",
+              "points": 14.82
             },
             {
               "year": 2026,
@@ -45703,8 +45755,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 32,
-          "points": 435.66,
+          "starts": 33,
+          "points": 452.26,
           "seasons": [
             {
               "year": 2020,
@@ -45718,8 +45770,8 @@
             },
             {
               "year": 2022,
-              "starts": 7,
-              "points": 92.9
+              "starts": 8,
+              "points": 109.5
             },
             {
               "year": 2023,
@@ -45730,8 +45782,8 @@
           "managerProduction": [
             {
               "manager": "Evans",
-              "starts": 19,
-              "points": 253.2
+              "starts": 20,
+              "points": 269.8
             },
             {
               "manager": "Birch",
@@ -46578,8 +46630,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 27,
-          "points": 210.2,
+          "starts": 28,
+          "points": 211.6,
           "seasons": [
             {
               "year": 2020,
@@ -46598,8 +46650,8 @@
             },
             {
               "year": 2025,
-              "starts": 6,
-              "points": 52.4
+              "starts": 7,
+              "points": 53.8
             },
             {
               "year": 2026,
@@ -46625,8 +46677,8 @@
             },
             {
               "manager": "JMid",
-              "starts": 1,
-              "points": 1.9
+              "starts": 2,
+              "points": 3.3
             },
             {
               "manager": "Tony",
@@ -48629,20 +48681,20 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 4,
-          "points": 49.62,
+          "starts": 5,
+          "points": 68.58,
           "seasons": [
             {
               "year": 2023,
-              "starts": 4,
-              "points": 49.62
+              "starts": 5,
+              "points": 68.58
             }
           ],
           "managerProduction": [
             {
               "manager": "Thommy",
-              "starts": 4,
-              "points": 49.62
+              "starts": 5,
+              "points": 68.58
             }
           ],
           "recent": []
@@ -48731,8 +48783,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 50,
-          "points": 835.8,
+          "starts": 51,
+          "points": 845.2,
           "seasons": [
             {
               "year": 2020,
@@ -48741,8 +48793,8 @@
             },
             {
               "year": 2021,
-              "starts": 10,
-              "points": 193.6
+              "starts": 11,
+              "points": 203
             },
             {
               "year": 2022,
@@ -48773,8 +48825,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 6,
-              "points": 139.9
+              "starts": 7,
+              "points": 149.3
             },
             {
               "manager": "Stew",
@@ -49026,8 +49078,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 21,
-          "points": 233.6,
+          "starts": 22,
+          "points": 238.8,
           "seasons": [
             {
               "year": 2022,
@@ -49043,6 +49095,11 @@
               "year": 2024,
               "starts": 9,
               "points": 100.3
+            },
+            {
+              "year": 2025,
+              "starts": 1,
+              "points": 5.2
             }
           ],
           "managerProduction": [
@@ -49065,6 +49122,11 @@
               "manager": "Stew",
               "starts": 1,
               "points": 15.2
+            },
+            {
+              "manager": "JMid",
+              "starts": 1,
+              "points": 5.2
             }
           ],
           "recent": []
@@ -49441,8 +49503,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 66,
-          "points": 1006.1,
+          "starts": 68,
+          "points": 1017.1,
           "seasons": [
             {
               "year": 2020,
@@ -49456,8 +49518,8 @@
             },
             {
               "year": 2022,
-              "starts": 9,
-              "points": 123.8
+              "starts": 11,
+              "points": 134.8
             },
             {
               "year": 2023,
@@ -49493,8 +49555,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 1,
-              "points": 6.1
+              "starts": 2,
+              "points": 12.4
             },
             {
               "manager": "Tony",
@@ -49503,8 +49565,8 @@
             },
             {
               "manager": "Evans",
-              "starts": 7,
-              "points": 96.3
+              "starts": 8,
+              "points": 101
             },
             {
               "manager": "Birch",
@@ -52062,8 +52124,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 14,
-          "points": 150.1,
+          "starts": 15,
+          "points": 157.6,
           "seasons": [
             {
               "year": 2020,
@@ -52072,8 +52134,8 @@
             },
             {
               "year": 2021,
-              "starts": 1,
-              "points": 1.4
+              "starts": 2,
+              "points": 8.9
             },
             {
               "year": 2022,
@@ -52091,6 +52153,11 @@
               "manager": "Mitch",
               "starts": 3,
               "points": 36
+            },
+            {
+              "manager": "Tony",
+              "starts": 1,
+              "points": 7.5
             },
             {
               "manager": "Stew",
@@ -52589,8 +52656,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 63,
-          "points": 781.4,
+          "starts": 65,
+          "points": 812.2,
           "seasons": [
             {
               "year": 2020,
@@ -52604,8 +52671,8 @@
             },
             {
               "year": 2022,
-              "starts": 12,
-              "points": 168
+              "starts": 13,
+              "points": 175.5
             },
             {
               "year": 2023,
@@ -52614,8 +52681,8 @@
             },
             {
               "year": 2024,
-              "starts": 12,
-              "points": 143.7
+              "starts": 13,
+              "points": 167
             },
             {
               "year": 2025,
@@ -52641,13 +52708,13 @@
             },
             {
               "manager": "Evans",
-              "starts": 12,
-              "points": 168
+              "starts": 13,
+              "points": 175.5
             },
             {
               "manager": "Tony",
-              "starts": 12,
-              "points": 143.7
+              "starts": 13,
+              "points": 167
             },
             {
               "manager": "Stew",
@@ -52814,8 +52881,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 20,
-          "points": 369.62,
+          "starts": 21,
+          "points": 393.62,
           "seasons": [
             {
               "year": 2020,
@@ -52824,8 +52891,8 @@
             },
             {
               "year": 2021,
-              "starts": 10,
-              "points": 205.36
+              "starts": 11,
+              "points": 229.36
             },
             {
               "year": 2022,
@@ -52861,8 +52928,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 10,
-              "points": 205.36
+              "starts": 11,
+              "points": 229.36
             },
             {
               "manager": "Stilly",
@@ -53016,8 +53083,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 64,
-          "points": 784.9,
+          "starts": 65,
+          "points": 788.1,
           "seasons": [
             {
               "year": 2020,
@@ -53031,8 +53098,8 @@
             },
             {
               "year": 2022,
-              "starts": 10,
-              "points": 89.8
+              "starts": 11,
+              "points": 93
             },
             {
               "year": 2023,
@@ -53073,8 +53140,8 @@
             },
             {
               "manager": "Evans",
-              "starts": 10,
-              "points": 89.8
+              "starts": 11,
+              "points": 93
             },
             {
               "manager": "Mitch",
@@ -54260,8 +54327,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 68,
-          "points": 976.4,
+          "starts": 69,
+          "points": 1010.2,
           "seasons": [
             {
               "year": 2020,
@@ -54285,8 +54352,8 @@
             },
             {
               "year": 2024,
-              "starts": 12,
-              "points": 257.7
+              "starts": 13,
+              "points": 291.5
             },
             {
               "year": 2025,
@@ -54327,8 +54394,8 @@
             },
             {
               "manager": "Stover",
-              "starts": 35,
-              "points": 581.4
+              "starts": 36,
+              "points": 615.2
             }
           ],
           "recent": [
@@ -54510,8 +54577,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 74,
-          "points": 1467.9,
+          "starts": 75,
+          "points": 1507.32,
           "seasons": [
             {
               "year": 2020,
@@ -54525,8 +54592,8 @@
             },
             {
               "year": 2022,
-              "starts": 11,
-              "points": 194.66
+              "starts": 12,
+              "points": 234.08
             },
             {
               "year": 2023,
@@ -54567,8 +54634,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 11,
-              "points": 194.66
+              "starts": 12,
+              "points": 234.08
             },
             {
               "manager": "Stew",
@@ -57149,8 +57216,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 61,
-          "points": 579.6,
+          "starts": 62,
+          "points": 592.1,
           "seasons": [
             {
               "year": 2020,
@@ -57169,8 +57236,8 @@
             },
             {
               "year": 2023,
-              "starts": 9,
-              "points": 99.4
+              "starts": 10,
+              "points": 111.9
             },
             {
               "year": 2024,
@@ -57206,8 +57273,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 13,
-              "points": 132.8
+              "starts": 14,
+              "points": 145.3
             },
             {
               "manager": "Stew",
@@ -57858,8 +57925,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 41,
-          "points": 434.5,
+          "starts": 43,
+          "points": 450.7,
           "seasons": [
             {
               "year": 2021,
@@ -57883,8 +57950,8 @@
             },
             {
               "year": 2025,
-              "starts": 9,
-              "points": 99.5
+              "starts": 11,
+              "points": 115.7
             },
             {
               "year": 2026,
@@ -57905,8 +57972,8 @@
             },
             {
               "manager": "JMid",
-              "starts": 15,
-              "points": 198.6
+              "starts": 17,
+              "points": 214.8
             },
             {
               "manager": "Kuhl",
@@ -59829,8 +59896,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 54,
-          "points": 534.5,
+          "starts": 55,
+          "points": 536.8,
           "seasons": [
             {
               "year": 2020,
@@ -59851,6 +59918,11 @@
               "year": 2023,
               "starts": 13,
               "points": 154.4
+            },
+            {
+              "year": 2024,
+              "starts": 1,
+              "points": 2.3
             },
             {
               "year": 2025,
@@ -59891,8 +59963,8 @@
             },
             {
               "manager": "Stover",
-              "starts": 4,
-              "points": 40.4
+              "starts": 5,
+              "points": 42.7
             }
           ],
           "recent": [
@@ -60032,8 +60104,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 73,
-          "points": 925.3,
+          "starts": 74,
+          "points": 931.8,
           "seasons": [
             {
               "year": 2020,
@@ -60052,8 +60124,8 @@
             },
             {
               "year": 2023,
-              "starts": 11,
-              "points": 151.4
+              "starts": 12,
+              "points": 157.9
             },
             {
               "year": 2024,
@@ -60089,8 +60161,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 18,
-              "points": 233.6
+              "starts": 19,
+              "points": 240.1
             },
             {
               "manager": "Birch",
@@ -60562,8 +60634,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 73,
-          "points": 1138.8,
+          "starts": 76,
+          "points": 1177.9,
           "seasons": [
             {
               "year": 2020,
@@ -60577,8 +60649,8 @@
             },
             {
               "year": 2022,
-              "starts": 12,
-              "points": 251.6
+              "starts": 13,
+              "points": 262.8
             },
             {
               "year": 2023,
@@ -60592,8 +60664,8 @@
             },
             {
               "year": 2025,
-              "starts": 10,
-              "points": 163.4
+              "starts": 12,
+              "points": 191.3
             },
             {
               "year": 2026,
@@ -60614,8 +60686,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 12,
-              "points": 251.6
+              "starts": 13,
+              "points": 262.8
             },
             {
               "manager": "Stilly",
@@ -60629,8 +60701,8 @@
             },
             {
               "manager": "JMid",
-              "starts": 10,
-              "points": 163.4
+              "starts": 12,
+              "points": 191.3
             }
           ],
           "recent": [
@@ -62008,8 +62080,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 14,
-          "points": 99.8,
+          "starts": 15,
+          "points": 104.3,
           "seasons": [
             {
               "year": 2021,
@@ -62018,8 +62090,8 @@
             },
             {
               "year": 2022,
-              "starts": 8,
-              "points": 43.8
+              "starts": 9,
+              "points": 48.3
             },
             {
               "year": 2024,
@@ -62040,8 +62112,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 4,
-              "points": 29.6
+              "starts": 5,
+              "points": 34.1
             },
             {
               "manager": "Stew",
@@ -63558,8 +63630,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 13,
-          "points": 136.3,
+          "starts": 14,
+          "points": 156.2,
           "seasons": [
             {
               "year": 2020,
@@ -63568,8 +63640,8 @@
             },
             {
               "year": 2021,
-              "starts": 2,
-              "points": 43.9
+              "starts": 3,
+              "points": 63.8
             },
             {
               "year": 2023,
@@ -63590,8 +63662,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 2,
-              "points": 43.9
+              "starts": 3,
+              "points": 63.8
             },
             {
               "manager": "Stilly",
@@ -65182,8 +65254,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 44,
-          "points": 930.62,
+          "starts": 46,
+          "points": 946.48,
           "seasons": [
             {
               "year": 2020,
@@ -65212,8 +65284,8 @@
             },
             {
               "year": 2025,
-              "starts": 1,
-              "points": 23.36
+              "starts": 3,
+              "points": 39.22
             },
             {
               "year": 2026,
@@ -65249,8 +65321,8 @@
             },
             {
               "manager": "JMid",
-              "starts": 23,
-              "points": 528.44
+              "starts": 25,
+              "points": 544.3
             }
           ],
           "recent": [
@@ -65572,8 +65644,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 81,
-          "points": 1210.9,
+          "starts": 82,
+          "points": 1226.6,
           "seasons": [
             {
               "year": 2020,
@@ -65582,8 +65654,8 @@
             },
             {
               "year": 2021,
-              "starts": 10,
-              "points": 140
+              "starts": 11,
+              "points": 155.7
             },
             {
               "year": 2022,
@@ -65624,8 +65696,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 15,
-              "points": 213.8
+              "starts": 16,
+              "points": 229.5
             },
             {
               "manager": "Thommy",
@@ -65891,8 +65963,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 67,
-          "points": 887.9,
+          "starts": 68,
+          "points": 903.3,
           "seasons": [
             {
               "year": 2020,
@@ -65916,8 +65988,8 @@
             },
             {
               "year": 2024,
-              "starts": 9,
-              "points": 118.4
+              "starts": 10,
+              "points": 133.8
             },
             {
               "year": 2025,
@@ -65953,8 +66025,8 @@
             },
             {
               "manager": "Stover",
-              "starts": 9,
-              "points": 118.4
+              "starts": 10,
+              "points": 133.8
             },
             {
               "manager": "Stilly",
@@ -66657,8 +66729,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 59,
-          "points": 752.2,
+          "starts": 61,
+          "points": 765,
           "seasons": [
             {
               "year": 2020,
@@ -66672,8 +66744,8 @@
             },
             {
               "year": 2022,
-              "starts": 12,
-              "points": 136.3
+              "starts": 13,
+              "points": 149.1
             },
             {
               "year": 2023,
@@ -66692,7 +66764,7 @@
             },
             {
               "year": 2026,
-              "starts": 11,
+              "starts": 12,
               "points": 164.3
             }
           ],
@@ -66709,8 +66781,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 31,
-              "points": 445.5
+              "starts": 33,
+              "points": 458.3
             },
             {
               "manager": "Stilly",
@@ -66778,6 +66850,12 @@
               "week": 11,
               "manager": "Thommy",
               "points": 11.3
+            },
+            {
+              "year": 2026,
+              "week": 12,
+              "manager": "Thommy",
+              "points": 0
             },
             {
               "year": 2026,
@@ -66871,8 +66949,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 38,
-          "points": 448.3,
+          "starts": 39,
+          "points": 455.6,
           "seasons": [
             {
               "year": 2020,
@@ -66896,8 +66974,8 @@
             },
             {
               "year": 2024,
-              "starts": 5,
-              "points": 40.3
+              "starts": 6,
+              "points": 47.6
             }
           ],
           "managerProduction": [
@@ -66928,8 +67006,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 5,
-              "points": 40.3
+              "starts": 6,
+              "points": 47.6
             }
           ],
           "recent": []
@@ -67359,8 +67437,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 73,
-          "points": 1202.1,
+          "starts": 75,
+          "points": 1252.4,
           "seasons": [
             {
               "year": 2020,
@@ -67369,8 +67447,8 @@
             },
             {
               "year": 2021,
-              "starts": 12,
-              "points": 268.1
+              "starts": 13,
+              "points": 292.4
             },
             {
               "year": 2022,
@@ -67384,8 +67462,8 @@
             },
             {
               "year": 2024,
-              "starts": 9,
-              "points": 108.2
+              "starts": 10,
+              "points": 134.2
             },
             {
               "year": 2025,
@@ -67406,8 +67484,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 24,
-              "points": 432.9
+              "starts": 26,
+              "points": 483.2
             },
             {
               "manager": "Mitch",
@@ -68926,8 +69004,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 59,
-          "points": 1254.5,
+          "starts": 60,
+          "points": 1273.24,
           "seasons": [
             {
               "year": 2021,
@@ -68946,8 +69024,8 @@
             },
             {
               "year": 2024,
-              "starts": 12,
-              "points": 259.74
+              "starts": 13,
+              "points": 278.48
             },
             {
               "year": 2025,
@@ -68983,8 +69061,8 @@
             },
             {
               "manager": "Stover",
-              "starts": 25,
-              "points": 505.6
+              "starts": 26,
+              "points": 524.34
             },
             {
               "manager": "Kuhl",
@@ -69440,13 +69518,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 18,
-          "points": 115.6,
+          "starts": 19,
+          "points": 124.1,
           "seasons": [
             {
               "year": 2022,
-              "starts": 11,
-              "points": 86.5
+              "starts": 12,
+              "points": 95
             },
             {
               "year": 2023,
@@ -69462,8 +69540,8 @@
             },
             {
               "manager": "Evans",
-              "starts": 7,
-              "points": 61.7
+              "starts": 8,
+              "points": 70.2
             },
             {
               "manager": "Mitch",
@@ -70402,13 +70480,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 8,
-          "points": 111.9,
+          "starts": 9,
+          "points": 132,
           "seasons": [
             {
               "year": 2024,
-              "starts": 4,
-              "points": 65.9
+              "starts": 5,
+              "points": 86
             },
             {
               "year": 2025,
@@ -70424,8 +70502,8 @@
             },
             {
               "manager": "Stover",
-              "starts": 2,
-              "points": 13.6
+              "starts": 3,
+              "points": 33.7
             },
             {
               "manager": "Birch",
@@ -71373,8 +71451,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 53,
-          "points": 579.52,
+          "starts": 55,
+          "points": 594.22,
           "seasons": [
             {
               "year": 2021,
@@ -71388,8 +71466,8 @@
             },
             {
               "year": 2023,
-              "starts": 11,
-              "points": 125.8
+              "starts": 12,
+              "points": 132.7
             },
             {
               "year": 2024,
@@ -71403,8 +71481,8 @@
             },
             {
               "year": 2026,
-              "starts": 10,
-              "points": 70.3
+              "starts": 11,
+              "points": 78.1
             }
           ],
           "managerProduction": [
@@ -71415,8 +71493,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 17,
-              "points": 154.6
+              "starts": 19,
+              "points": 169.3
             },
             {
               "manager": "Stilly",
@@ -71483,6 +71561,12 @@
               "week": 11,
               "manager": "Thommy",
               "points": 7.6
+            },
+            {
+              "year": 2026,
+              "week": 12,
+              "manager": "Thommy",
+              "points": 7.8
             },
             {
               "year": 2026,
@@ -71678,8 +71762,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 45,
-          "points": 549.26,
+          "starts": 46,
+          "points": 560.86,
           "seasons": [
             {
               "year": 2021,
@@ -71688,8 +71772,8 @@
             },
             {
               "year": 2022,
-              "starts": 11,
-              "points": 125.36
+              "starts": 12,
+              "points": 136.96
             },
             {
               "year": 2023,
@@ -71715,8 +71799,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 3,
-              "points": 28.4
+              "starts": 4,
+              "points": 40
             },
             {
               "manager": "Stilly",
@@ -72004,8 +72088,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 60,
-          "points": 894.78,
+          "starts": 63,
+          "points": 952.98,
           "seasons": [
             {
               "year": 2022,
@@ -72019,13 +72103,13 @@
             },
             {
               "year": 2024,
-              "starts": 12,
-              "points": 168.68
+              "starts": 13,
+              "points": 185.68
             },
             {
               "year": 2025,
-              "starts": 11,
-              "points": 150.8
+              "starts": 13,
+              "points": 192
             },
             {
               "year": 2026,
@@ -72041,13 +72125,13 @@
             },
             {
               "manager": "Tony",
-              "starts": 12,
-              "points": 168.68
+              "starts": 13,
+              "points": 185.68
             },
             {
               "manager": "JMid",
-              "starts": 7,
-              "points": 108
+              "starts": 9,
+              "points": 149.2
             },
             {
               "manager": "Stilly",
@@ -72288,13 +72372,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 46,
-          "points": 267.9,
+          "starts": 47,
+          "points": 274.7,
           "seasons": [
             {
               "year": 2021,
-              "starts": 9,
-              "points": 52.4
+              "starts": 10,
+              "points": 59.2
             },
             {
               "year": 2022,
@@ -72330,8 +72414,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 14,
-              "points": 78.2
+              "starts": 15,
+              "points": 85
             },
             {
               "manager": "Stover",
@@ -73774,8 +73858,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 34,
-          "points": 556.6,
+          "starts": 36,
+          "points": 589.2,
           "seasons": [
             {
               "year": 2021,
@@ -73799,8 +73883,8 @@
             },
             {
               "year": 2025,
-              "starts": 2,
-              "points": 17
+              "starts": 4,
+              "points": 49.6
             },
             {
               "year": 2026,
@@ -73826,8 +73910,8 @@
             },
             {
               "manager": "JMid",
-              "starts": 2,
-              "points": 17
+              "starts": 4,
+              "points": 49.6
             }
           ],
           "recent": [
@@ -74653,8 +74737,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 45,
-          "points": 501.7,
+          "starts": 46,
+          "points": 540.7,
           "seasons": [
             {
               "year": 2022,
@@ -74678,8 +74762,8 @@
             },
             {
               "year": 2026,
-              "starts": 9,
-              "points": 88.9
+              "starts": 10,
+              "points": 127.9
             }
           ],
           "managerProduction": [
@@ -74700,8 +74784,8 @@
             },
             {
               "manager": "Thommy",
-              "starts": 9,
-              "points": 88.9
+              "starts": 10,
+              "points": 127.9
             }
           ],
           "recent": [
@@ -74746,6 +74830,12 @@
               "week": 9,
               "manager": "Thommy",
               "points": 13.3
+            },
+            {
+              "year": 2026,
+              "week": 12,
+              "manager": "Thommy",
+              "points": 39
             },
             {
               "year": 2026,
@@ -74845,13 +74935,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 7,
-          "points": 61.5,
+          "starts": 8,
+          "points": 71,
           "seasons": [
             {
               "year": 2022,
-              "starts": 5,
-              "points": 40.8
+              "starts": 6,
+              "points": 50.3
             },
             {
               "year": 2023,
@@ -74872,8 +74962,8 @@
             },
             {
               "manager": "Evans",
-              "starts": 3,
-              "points": 27.6
+              "starts": 4,
+              "points": 37.1
             },
             {
               "manager": "Mitch",
@@ -75204,13 +75294,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 47,
-          "points": 589.38,
+          "starts": 48,
+          "points": 602.28,
           "seasons": [
             {
               "year": 2022,
-              "starts": 2,
-              "points": 23.3
+              "starts": 3,
+              "points": 36.2
             },
             {
               "year": 2023,
@@ -75236,8 +75326,8 @@
           "managerProduction": [
             {
               "manager": "Thommy",
-              "starts": 2,
-              "points": 23.3
+              "starts": 3,
+              "points": 36.2
             },
             {
               "manager": "Birch",
@@ -76476,13 +76566,18 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 4,
-          "points": 43,
+          "starts": 5,
+          "points": 53,
           "seasons": [
             {
               "year": 2022,
               "starts": 1,
               "points": 16
+            },
+            {
+              "year": 2023,
+              "starts": 1,
+              "points": 10
             },
             {
               "year": 2026,
@@ -76495,6 +76590,11 @@
               "manager": "Stew",
               "starts": 2,
               "points": 21.3
+            },
+            {
+              "manager": "Thommy",
+              "starts": 1,
+              "points": 10
             },
             {
               "manager": "Stilly",
@@ -77492,13 +77592,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 10,
-          "points": 111.8,
+          "starts": 11,
+          "points": 122,
           "seasons": [
             {
               "year": 2023,
-              "starts": 6,
-              "points": 81.2
+              "starts": 7,
+              "points": 91.4
             },
             {
               "year": 2024,
@@ -77509,8 +77609,8 @@
           "managerProduction": [
             {
               "manager": "Thommy",
-              "starts": 6,
-              "points": 81.2
+              "starts": 7,
+              "points": 91.4
             },
             {
               "manager": "Tony",
@@ -80313,8 +80413,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 48,
-          "points": 972.5,
+          "starts": 49,
+          "points": 992.3,
           "seasons": [
             {
               "year": 2023,
@@ -80323,8 +80423,8 @@
             },
             {
               "year": 2024,
-              "starts": 12,
-              "points": 203
+              "starts": 13,
+              "points": 222.8
             },
             {
               "year": 2025,
@@ -80345,8 +80445,8 @@
             },
             {
               "manager": "Stover",
-              "starts": 12,
-              "points": 203
+              "starts": 13,
+              "points": 222.8
             },
             {
               "manager": "Stilly",
@@ -82502,13 +82602,13 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 18,
-          "points": 145.6,
+          "starts": 19,
+          "points": 172.2,
           "seasons": [
             {
               "year": 2023,
-              "starts": 5,
-              "points": 49.8
+              "starts": 6,
+              "points": 76.4
             },
             {
               "year": 2024,
@@ -82524,8 +82624,8 @@
           "managerProduction": [
             {
               "manager": "Thommy",
-              "starts": 7,
-              "points": 60.3
+              "starts": 8,
+              "points": 86.9
             },
             {
               "manager": "Kuhl",
@@ -83776,8 +83876,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 20,
-          "points": 308.02,
+          "starts": 21,
+          "points": 317.82,
           "seasons": [
             {
               "year": 2023,
@@ -83786,8 +83886,8 @@
             },
             {
               "year": 2024,
-              "starts": 10,
-              "points": 138.72
+              "starts": 11,
+              "points": 148.52
             },
             {
               "year": 2026,
@@ -83808,8 +83908,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 10,
-              "points": 138.72
+              "starts": 11,
+              "points": 148.52
             },
             {
               "manager": "Stilly",
@@ -83902,8 +84002,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 36,
-          "points": 430,
+          "starts": 37,
+          "points": 433.8,
           "seasons": [
             {
               "year": 2023,
@@ -83912,8 +84012,8 @@
             },
             {
               "year": 2024,
-              "starts": 12,
-              "points": 143.9
+              "starts": 13,
+              "points": 147.7
             },
             {
               "year": 2025,
@@ -83934,8 +84034,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 22,
-              "points": 233.8
+              "starts": 23,
+              "points": 237.6
             },
             {
               "manager": "Stew",
@@ -86255,8 +86355,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 18,
-          "points": 156,
+          "starts": 19,
+          "points": 164,
           "seasons": [
             {
               "year": 2023,
@@ -86270,8 +86370,8 @@
             },
             {
               "year": 2025,
-              "starts": 4,
-              "points": 42
+              "starts": 5,
+              "points": 50
             },
             {
               "year": 2026,
@@ -86306,14 +86406,14 @@
               "points": 20
             },
             {
+              "manager": "JMid",
+              "starts": 6,
+              "points": 35
+            },
+            {
               "manager": "Stilly",
               "starts": 2,
               "points": 12
-            },
-            {
-              "manager": "JMid",
-              "starts": 5,
-              "points": 27
             },
             {
               "manager": "Scott",
@@ -88257,8 +88357,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 28,
-          "points": 317,
+          "starts": 29,
+          "points": 324,
           "seasons": [
             {
               "year": 2020,
@@ -88272,8 +88372,8 @@
             },
             {
               "year": 2022,
-              "starts": 4,
-              "points": 39
+              "starts": 5,
+              "points": 46
             },
             {
               "year": 2023,
@@ -88299,8 +88399,8 @@
           "managerProduction": [
             {
               "manager": "Evans",
-              "starts": 2,
-              "points": 38
+              "starts": 3,
+              "points": 45
             },
             {
               "manager": "Stew",
@@ -88462,8 +88562,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 26,
-          "points": 263,
+          "starts": 27,
+          "points": 269,
           "seasons": [
             {
               "year": 2020,
@@ -88487,8 +88587,8 @@
             },
             {
               "year": 2025,
-              "starts": 3,
-              "points": 58
+              "starts": 4,
+              "points": 64
             },
             {
               "year": 2026,
@@ -88519,8 +88619,8 @@
             },
             {
               "manager": "JMid",
-              "starts": 1,
-              "points": 19
+              "starts": 2,
+              "points": 25
             },
             {
               "manager": "Kuhl",
@@ -89972,8 +90072,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 31,
-          "points": 323,
+          "starts": 32,
+          "points": 340,
           "seasons": [
             {
               "year": 2020,
@@ -89997,8 +90097,8 @@
             },
             {
               "year": 2024,
-              "starts": 3,
-              "points": 28
+              "starts": 4,
+              "points": 45
             },
             {
               "year": 2025,
@@ -90024,8 +90124,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 8,
-              "points": 105
+              "starts": 9,
+              "points": 122
             },
             {
               "manager": "Koble",
@@ -90445,8 +90545,8 @@
               "scoring": "half-ppr"
             }
           ],
-          "starts": 42,
-          "points": 361,
+          "starts": 43,
+          "points": 373,
           "seasons": [
             {
               "year": 2020,
@@ -90455,8 +90555,8 @@
             },
             {
               "year": 2021,
-              "starts": 9,
-              "points": 84
+              "starts": 10,
+              "points": 96
             },
             {
               "year": 2022,
@@ -90492,8 +90592,8 @@
             },
             {
               "manager": "Tony",
-              "starts": 9,
-              "points": 84
+              "starts": 10,
+              "points": 96
             },
             {
               "manager": "Koble",

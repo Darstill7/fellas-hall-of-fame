@@ -12,9 +12,8 @@ export function startIndex(career,ledger,archives,extension){
    if(owners.length!==1)continue;
    for(const team of teams){
     const match=matches.find(s=>s.manager===owners[0]&&s.week===team.week&&s.total===team.total);
-    if(!match||team.players.length!==9)continue;
-    const count=pos=>team.players.filter(p=>p[2]===pos).length;
-    if(count("QB")!==1||count("DEF")!==1||count("RB")<2||count("WR")<2||count("TE")<1||count("RB")+count("WR")+count("TE")!==7)continue;
+    if(!match||!team.players.length||team.players.length>9)continue;
+    if(new Set(team.players.map(p=>p[0])).size!==team.players.length||team.players.some(p=>!p[0]||p[0]==='0'||!Number.isFinite(p[3])))throw Error('Invalid starter rows');
     for(const [id,,,points] of team.players){
      const key=String(id);
      if(!index.has(key))index.set(key,[]);
