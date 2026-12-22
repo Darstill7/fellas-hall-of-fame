@@ -81,7 +81,14 @@ export async function mountRecordBookDiscovery(){
  const requested=normalizeManager(new URL(location.href).searchParams.get('manager')||'');
  if(fellasLeague.managers.includes(requested))select.value=requested;else if(!new URL(location.href).searchParams.has('manager')&&fellasLeague.managers.includes(preferred))select.value=preferred;
  const link=document.querySelector('#personal-record-entry-link');
- const sync=()=>{if(!link)return;const name=select.value;link.href='../managers/record-books.html'+(name?'?manager='+encodeURIComponent(name):'')+'#owned-records';link.textContent=name?'Records '+name+' owns →':'Open manager record book →'};
+ const profile=el('a','');profile.id='records-profile-return';link?.after(profile);
+ const sync=()=>{if(!link)return;const name=select.value;
+ const hub=document.querySelector('#premium-record-hub-link');
+ if(hub)hub.href='../labs/record-book-release-preview.html'+(name?'?manager='+encodeURIComponent(name):'');
+ profile.hidden=!name;
+ profile.href='../managers/profile.html?manager='+encodeURIComponent(name)+'#records';
+ profile.textContent=name?'View '+name+'’s profile →':'';
+ profile.style.cssText=name?'display:flex;align-items:center;min-height:44px;color:#84ded2;font-weight:650':'';link.href='../managers/record-books.html'+(name?'?manager='+encodeURIComponent(name):'')+'#owned-records';link.textContent=name?'Records '+name+' owns →':'Open manager record book →'};
  select.addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('manager',select.value);history.replaceState(null,'',url);sync();paintOwnership();paint();if(selectedKey)paintRanking(false)});
  personal?.insertBefore(label,link);personal?.insertBefore(select,link);sync();
  const search=el('input');search.id='rb30-search';search.type='search';search.placeholder='Try winning streak, scoring or rivalry';
