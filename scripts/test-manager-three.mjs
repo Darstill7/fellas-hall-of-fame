@@ -1,4 +1,4 @@
-import {gmSeason} from '../assets/gm-performance.mjs';
+import {gmHistory,gmCareers} from '../assets/gm-performance.mjs';
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {fellasLeague} from '../assets/league-config.mjs';
@@ -9,9 +9,24 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  const raw=readFileSync('assets/fellas-trade-museum-data.js','utf8');
  const trades=JSON.parse(raw.split('window.FELLAS_TRADE_MUSEUM=')[1].trim().replace(/;$/,''));
  const inputs={teams:fellasLeague.managers,draft:read('draft-receipts'),adds:read('acquisition-receipts'),ledger:read('player-starts'),schedule:read('matchups'),trades};
- const league=gmSeason(inputs);
+ const players=JSON.parse(readFileSync('data/fellas-next-major-website-bundle-v1.json')).projections['fellas-central-player-career-preview-v1.json'].players;
+ const seasons=gmHistory(inputs,JSON.parse(readFileSync('data/v9_draft_engine.json')),players);
+ assert.equal(seasons.length,7);
+ assert.equal(gmCareers(seasons).length,12);
+ assert.equal(gmCareers(seasons,'Keepers').length,10);
+ for(const {year,weeks,league} of seasons){
+  assert.equal(league.length,10);
+  for(const r of league){
+   const games=inputs.schedule.games.filter(g=>g.year===year&&g.stage==='regular');
+   const points=games.reduce((sum,g)=>sum+(g.home===r.owner?g.homeScore:g.away===r.owner?g.awayScore:0),0);
+   assert.equal(Math.round(r.total*100),Math.round(points*100));
+   assert.equal(r.groups.reduce((sum,g)=>sum+g.count,0),9*weeks);
+   if(year<2025)assert.equal(r.groups[1].count,0);
+  }
+ }
+ const league=seasons[0].league;
  assert.equal(league.length,10);
- assert.deepEqual(league.find(r=>r.owner==='Birch').groups.map(g=>g.rank),[2,10,4,5,undefined]);
+ assert.deepEqual(league.find(r=>r.owner==='Birch').groups.map(g=>g.rank),[2,7,8,7,undefined]);
  assert(league.every(r=>!r.groups.at(-1).rank));
  for(const r of league){
   assert.equal(r.groups.reduce((n,g)=>n+g.count,0),126);
@@ -25,7 +40,17 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  const duplicate=structuredClone(inputs.ledger);
  const rows=Object.values(duplicate.starts).find(a=>a.some(g=>g[0]===2026));
  rows.push(rows.find(g=>g[0]===2026));
- assert.throws(()=>gmSeason({...inputs,ledger:duplicate}));
+ assert.throws(()=>gmHistory({...inputs,ledger:duplicate},JSON.parse(readFileSync('data/v9_draft_engine.json')),players));
+ const picks=league.flatMap(t=>t.groups.slice(0,2).flatMap(g=>g.items));
+ const love=picks.find(p=>p.name==='Jeremiyah Love'),puka=picks.find(p=>p.name==='Puka Nacua');
+ assert(puka.used===7&&puka.delta<0&&love.delta<0&&love.earned/100>love.curve[11].cost);
+ assert(puka.cost>45+20);
+ assert(picks.some(p=>!p.used&&p.delta<0));
+ for(const pick of picks)assert(pick.curve.every((v,i,a)=>!i||v.cost<=a[i-1].cost));
+ for(const season of seasons){
+  const deals=season.league.flatMap(r=>r.groups[2].items);
+  assert.equal(deals.reduce((n,d)=>n+d.earned-d.sent,0),0);
+ }
 }
 const engine=process.argv[2]||'chromium';
 const browser=await ({chromium,webkit})[engine].launch(engine==='chromium' && process.env.FELLAS_LOCAL_CHROME?{executablePath:process.env.FELLAS_LOCAL_CHROME,args:['--no-sandbox','--disable-gpu']}:{});
@@ -69,6 +94,14 @@ try{
   await page.waitForURL(url=>url.searchParams.get('manager')==='Stilly'&&url.hash==='#gm');
   await page.waitForSelector('article details');
   assert.equal(await page.textContent('h1'),'Stilly');
+  await page.selectOption('#gm-period','2020');
+  assert.match(await page.textContent('#gm-performance'),/2020 regular season/);
+  assert.equal(await page.locator('.category-rank').count(),3);
+  await page.selectOption('#gm-period','career');
+  assert.equal(await page.locator('#gm-performance a[href*="gmYear=20"]').count(),7);
+  await page.locator('#gm-performance summary').first().click();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Career overflow');
+  await page.selectOption('#gm-period','2026');
   assert.equal(new URL(page.url()).hash,'#gm');
   console.log(width,'all chapters passed');
  }
@@ -135,6 +168,12 @@ try{
   assert.match(await page.locator('#pick-source').textContent(),/through Week 14/);
   assert.equal(await page.locator('#class-results tr').count(),150);
   assert.equal(await page.locator('#class-results tr:has(.pick-deal)').count(),25);
+  await page.selectOption('#pick-owner','JMid');
+  await page.fill('#pick-query','Jeremiyah Love');
+  await page.locator('.pick-cost summary').click();
+  await page.selectOption('.pick-cost select','12');
+  assert.match(await page.textContent('.pick-cost p'),/Surplus \+16\.38/);
+  await page.selectOption('#pick-owner','Stilly');
   await page.fill('#pick-query','Breece Hall');
   assert.match(await page.locator('#pick-list .pick-deal').textContent(),/JMid.*Package.*Chase/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Draft trade overflow');
