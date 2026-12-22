@@ -45,7 +45,7 @@ try{
     await page.waitForSelector('nav a[aria-current][href="#'+tab+'"]');
     await page.waitForSelector('article '+selector);
     if(tab==='gm'){
-     await page.waitForSelector('article a[href*="player-directory-preview"]');
+     await page.waitForSelector('article a[href*="player-directory-preview"]:visible');
      const gm=page.locator('#gm-performance');
      assert.match(await gm.locator('.stats b').first().textContent(),/^[ABCDF]$/);
      assert.equal(await gm.locator('a[href$="#gm"]').count(),10);
@@ -57,6 +57,7 @@ try{
      assert.match(await page.locator('article summary small').first().textContent(),/win pct/);
     }
     if(['seasons','rivals','gm'].includes(tab))await page.locator('article summary').first().click();
+    if(tab==='gm')assert(await page.locator('#gm-performance details[open] a[href*="player-directory-preview"]:visible').count()>0);
     assert.doesNotMatch(await page.innerText('article'),/NaN|undefined|Retry loading/);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' '+tab);
    }
