@@ -45,9 +45,9 @@ export function reports(archive,pilot){
  });
  return {...archive,seasonSummaries};
 }
-export async function loadReturns(){
+export async function loadReturns(source){
  const {loadLeagueData:data}=await import('./league-data.mjs');
- const [archive,pilot,board]=await Promise.all(['draftIntelligence','draftKeeperValue','draftProduction'].map(data));
+ const [archive,pilot,board]=await Promise.all([source??data('draftIntelligence'),data('draftKeeperValue'),data('draftProduction')]);
  const priced=pricePicks(pilot,board);
  const results=reports(archive,priced);
  const [{gmHistory},{fellasLeague},draft,trades,ledger,adds,schedule,career]=await Promise.all([

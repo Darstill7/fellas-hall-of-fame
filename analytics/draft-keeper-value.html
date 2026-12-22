@@ -86,6 +86,6 @@ const redrawKeepers=()=>{
 for(const id of ['draft-year','draft-manager','draft-position','draft-round'])$(id).addEventListener('change',redrawDraft);
 $('keeper-manager').addEventListener('change',redrawKeepers);
 const loadLeagueData=key=>import('../assets/league-data.mjs').then(m=>m.loadLeagueData(key));
-import('../assets/draft-slot-returns.mjs').then(m=>m.loadReturns()).then(({pilot:x})=>{data=x;redrawDraft();redrawKeepers()}).catch(err=>{console.error(err);$('draft-rows').innerHTML='<tr><td colspan="6">The verified value source is unavailable. Please use the Draft Engine.</td></tr>';$('keeper-rows').textContent='Keeper receipts unavailable.'});
+Promise.all([loadLeagueData('draftKeeperValue'),loadLeagueData('draftProduction'),import('../assets/draft-slot-returns.mjs')]).then(([pilot,board,m])=>m.pricePicks(pilot,board)).then(x=>{data=x;redrawDraft();redrawKeepers()}).catch(err=>{console.error(err);$('draft-rows').innerHTML='<tr><td colspan="6">The verified value source is unavailable. Please use the Draft Engine.</td></tr>';$('keeper-rows').textContent='Keeper receipts unavailable.'});
 })();
 </script></body></html>
