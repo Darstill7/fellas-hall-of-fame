@@ -8,7 +8,7 @@ export function sectionFor(path,hash=''){if(['','index.html','home-app-preview.h
 
 // Keep adjacent archives one tap apart, without replacing their filters or deep links.
 const chapters=[
- [['Managers','managers/'],['Report cards','analytics/manager-report-cards.html'],['Ratings','analytics/power-ratings.html'],['Rivalries','analytics/rivalries.html']],
+ [['Managers','managers/'],['Report cards','analytics/manager-report-cards.html'],['GM preview','analytics/gm-report.html'],['Ratings','analytics/power-ratings.html'],['Rivalries','analytics/rivalries.html']],
  [['Drafts','analytics/drafts.html'],['Value 2.0','analytics/draft-value-2.html'],['Analysis','analytics/draft-intelligence.html'],['Trades','analytics/trade-museum.html'],['Keepers','analytics/keeper-tracker.html'],['Offseason','analytics/offseason.html']],
  [['Records','analytics/records.html'],['Holders','analytics/record-holders.html'],['Managers','analytics/expanded-records.html'],['Players','labs/player-record-preview.html']],
  [['Seasons','seasons/'],['2026','seasons/2026.html'],['Origins','seasons/espn-origins.html'],['Schedule','analytics/schedule-matrix.html']],
@@ -38,6 +38,7 @@ function addChapters(path){
   }
   for(const a of menu.children){
    const target=new URL(a.dataset.route,root);
+   if(known&&a.dataset.route==='analytics/gm-report.html')target.hash='gm='+encodeURIComponent(owner);
    if(known&&['analytics/trade-museum.html','analytics/keeper-tracker.html','analytics/manager-report-cards.html'].includes(a.dataset.route))target.searchParams.set('manager',owner);
    a.href=target.href;
   }

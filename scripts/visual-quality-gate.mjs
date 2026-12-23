@@ -7,7 +7,7 @@ const root=process.cwd(),base='/fellas-hall-of-fame/';
 const slugs=['stilly','stew','tom','stover','birch','tony','mitch','kuhl','jmid','scott'];
 const productionApp=(await fs.readFile(path.join(root,'index.html'),'utf8')).includes('id="my-manager"');
 const classicRoute=productionApp?'home-classic.html':'';
-const routes=['',...(productionApp?[classicRoute]:[]),'managers/','analytics/manager-report-cards.html','analytics/manager-lineup-research.html','analytics/records.html','analytics/schedule-draw-all-play.html','analytics/regular-season-close-calls.html','analytics/scoring-consistency.html','analytics/postseason-moments.html',
+const routes=['','analytics/gm-report.html',...(productionApp?[classicRoute]:[]),'managers/','analytics/manager-report-cards.html','analytics/manager-lineup-research.html','analytics/records.html','analytics/schedule-draw-all-play.html','analytics/regular-season-close-calls.html','analytics/scoring-consistency.html','analytics/postseason-moments.html',
  'analytics/power-ratings.html','analytics/rivalries.html','analytics/playoff-history.html','hall/championship-stories.html','hall/playoff-heroes.html','analytics/draft-value-lab.html','analytics/draft-keeper-value.html','analytics/draft-intelligence.html','analytics/manager-draft-report-cards.html','analytics/draft-legends.html','analytics/keeper-tracker.html','analytics/legendary-records.html','analytics/manager-madden-cards.html','analytics/franchise-timeline.html','hall/','seasons/',
  'managers/record-books.html','analytics/record-holders.html',
  'analytics/record-stories.html?record=highest&rank=1&manager=Stew',
@@ -110,6 +110,9 @@ try{
         await nav.locator('[data-app-tab="more"]').click();
         await page.locator('#more .archive summary').waitFor({state:'visible'});
         const moreTitle=await page.locator('main h1').innerText();
+        const gmLink=page.locator('#more [data-gm-preview]');
+        if(!await gmLink.isVisible()||!(await gmLink.getAttribute('href'))?.startsWith('analytics/gm-report.html'))
+         findings.push(engine+' '+width+' missing GM preview link in More');
         await nav.locator('[data-app-tab="home"]').click();
         await page.locator('#my-manager').waitFor({state:'visible'});
         if(leagueTitle!=='League Center'||franchiseTitle!=='Franchise HQ'||moreTitle!=='Explore The Fellas')
@@ -1121,6 +1124,10 @@ try{
          throw Error('Four verified Stilly weekly second-highest score losses missing');
         const overflow=await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth));
         if(overflow>5)throw Error('Schedule Draw narrow viewport overflow '+overflow);
+       }
+       if(route==='analytics/gm-report.html'){
+        const {checkGMReport}=await import('./check-gm-report.mjs');
+        await checkGMReport(page,()=>page.screenshot({path:path.join(dir,'gm-profile.png'),animations:'disabled'}));
        }
        console.log('VISUAL '+engine+' '+width+' '+key+' overflow='+audit.horizontalOverflow+' heading='+JSON.stringify(audit.heading));
       }catch(error){

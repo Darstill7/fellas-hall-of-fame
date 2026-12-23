@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+export async function checkGMReport(page,capture){
+ const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'GM report overflows');
+ const click=selector=>page.locator(selector).first().click({timeout:5000});
+ await page.waitForSelector('#metric',{timeout:5000});
+ assert.equal(await page.locator('.open-profile').count(),10);
+ for(const [metric,winner] of [['draft','Mitch'],['trade','JMid'],['pickup','Stew'],['overall','Mitch']]){
+  await page.selectOption('#metric',metric);
+  assert.equal(await page.locator('.open-profile').first().getAttribute('data-manager'),winner);
+  await fits();
+ }
+ await page.selectOption('#metric','keeper');
+ await fits();
+ await click('[data-manager="Stilly"]');
+ assert.match(await page.locator('#card').innerText(),/7–7/);
+ await capture();
+ await click('.drill[data-filter="draft"]');
+ assert.equal(await page.locator('#receipts .move').count(),13);
+ for(const key of ['trade','draft','keeper','pickup']){
+  await click('#receipts [data-filter="'+key+'"]');
+  assert.ok(await page.locator('#receipts .move').count());
+  await fits();
+ }
+ await page.selectOption('#year','2025');
+ await page.selectOption('#profile-picker','Scott');
+ assert.match(await page.locator('#card').innerText(),/Champion/);
+ const historyLink=page.locator('#card .return-links a').first();
+ assert.equal(await historyLink.getAttribute('href'),'../managers/profile.html?manager=Scott&gmYear=2025#gm');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForSelector('#card');
+ assert.equal(await page.locator('#card h2').textContent(),'Scott');
+ assert.equal(await page.locator('#year').inputValue(),'2025');
+ for(const view of ['awards','records']){
+  await click('[data-view="'+view+'"]');
+  assert.equal(await page.locator('.cards article').count(),8);
+  await fits();
+  await click('.cards button');
+  assert.equal(await page.locator('#card h2').textContent(),'Mitch');
+ }
+ await click('[data-view="guide"]');
+ await fits();
+ await click('[data-view="board"]');
+ await page.selectOption('#metric','trade');
+ assert.equal(await page.locator('.leaders tr:last-child .ordinal').textContent(),'—');
+ await page.selectOption('#year','2026');
+ await fits();
+}
