@@ -4,6 +4,7 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
+ gmEvidenceV1:'fellas-gm-evidence-v1.json',
  ...Object.fromEntries([2020,2021,2022,2023,2024,2025,2026].map(year=>['draftScores'+year,'../data-integrity/nfl-season-scoring/'+year+'.json'])),
  draftExtension:'fellas-draft-extension-2026.json',
  titleStarts:'sleeper-title-starts-2020-2025.json',
@@ -139,6 +140,15 @@ export function loadTransactionReceiptEvidence(year,week){
 
 const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadLeagueData(key){
+ if(key==='gmGradesPreview'){
+  if(!pending.has(key)){
+   const inputs=['draftReceipts','acquisitionReceipts','trades','playerStarts','gmEvidenceV1'];
+   pending.set(key,Promise.all([import('./gm-grades-v1.mjs'),...inputs.map(loadLeagueData)])
+    .then(([engine,...values])=>engine.buildGMGrades(Object.fromEntries(inputs.map((k,i)=>[k,values[i]]))))
+    .catch(error=>{pending.delete(key);throw error}));
+  }
+  return pending.get(key);
+ }
  if(key==='playerPostseason'){
   if(!pending.has(key))pending.set(key,Promise.all([loadLeagueData('titleStarts'),loadLeagueData('playoffBrackets'),loadLeagueData('playerCareerPreview'),import('./player-playoffs.mjs')]).then(([source,brackets,career,m])=>m.postseasonIndex(source,brackets,career)).catch(e=>{pending.delete(key);throw e}));
   return pending.get(key);
