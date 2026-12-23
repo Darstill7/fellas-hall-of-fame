@@ -102,6 +102,8 @@ function recentResults(d,name){
  return fold;
 }
 function renderPersonal(d,race,name){
+ const report=document.querySelector('[data-gm-preview]');
+ if(report)report.href='analytics/gm-report.html'+(names.includes(name)?'#gm='+encodeURIComponent(name):'');
  const host=document.getElementById('my-team');host.replaceChildren();const compact=document.body.classList.contains('personal-v51');const p=buildPersonalDashboard(d,race,name);const clean=document.body.classList.contains('hq-v60');if(clean){const records=document.querySelector('[data-hq60-records]');if(records){records.href='analytics/records.html'+(name?'?manager='+encodeURIComponent(name):'');records.firstChild.textContent=name?'Records I own ':'Record Book ';}document.body.classList.toggle('hq60-has-team',!!p);}const hq=document.body.classList.contains('league-hq-v40');if(hq){renderHQBriefing(d,p);mountCompetitiveIntelligence(document.getElementById('hq40-competition'),d,race,name);mountHistoricalDiscovery(document.getElementById('hq40-history'),d,name)}if(!p){host.append(el('p','Choose your franchise to personalize this device. No account required.','source-note'));return}
  const postseason=d.week===fellasLeague.regularSeasonWeeks;
  const card=el('div',null,'personal-card'),top=el('div',null,'personal-top'),identity=el('div'),avatar=el('span',name.slice(0,2).toUpperCase(),'team-avatar');identity.append(el('strong',name),el('small',compact?'2026 season':'Franchise headquarters'));const form=el('div',null,'team-form');form.append(el('strong',record(p.team)),el('small',p.team.streak+' streak',p.team.streak[0]==='W'?'win':'loss'));top.append(avatar,identity,form);card.append(top);

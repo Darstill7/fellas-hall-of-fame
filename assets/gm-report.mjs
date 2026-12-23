@@ -63,12 +63,14 @@ function board(r){
  rank(t.context.overall.rank)+'</span><span class="name">'+safe(t.manager)+'</span><span class="score">'+t.overall.score.toFixed(2)+
  '</span><span class="mark">'+t.overall.letter+'</span></button>').join('')+'</div></aside>'+
  '<section id="card" tabindex="-1"><div class="panel"><div class="hero"><div class="split"><div><p class="eyebrow">'+r.year+
- ' &nbsp; / &nbsp; Manager report</p><h2>'+safe(r.manager)+'</h2></div><div class="big">'+r.overall.letter+'</div></div>'+
+ ' &nbsp; / &nbsp; Manager report</p><h2>'+safe(r.manager)+'</h2></div><div class="grade-summary"><div class="big">'+r.overall.letter+'</div><small>'+r.overall.score.toFixed(2)+' · '+gradeText(r.overall.letter)+'</small></div></div>'+
  (style?'<div class="flags">'+style+'</div>':'')+'<div class="stats">'+stats.map(([k,v])=>'<div><span class="kicker">'+k+'</span><strong>'+v+
  '</strong></div>').join('')+'</div><p class="note">'+context+'</p></div><div class="pad">'+table(r)+
  '<p class="note">Historical % shows the share of eligible 2025–26 grades at or below this score. YoY compares with the prior year.</p>'+
  '<p class="note">'+(r.trades?r.pricedTrades+' of '+r.trades+' trades fully priced. ':'')+'Through '+r.year+' · '+r.history.map(x=>x.year+' '+x.letter).join(' / ')+
  ' · Average '+r.average.toFixed(2)+'</p></div></div>'+
+ '<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
+ '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a></div>'+
  '<div class="choices">'+highlights(r,true)+highlights(r,false)+'</div><p class="note">Signed numbers estimate the contribution to GM score before category caps.</p>'+
  '<details class="panel pad"><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
 }
@@ -99,7 +101,7 @@ function render(){
 function read(){
  const params=new URLSearchParams(location.hash.slice(1));
  season=data.seasons.find(s=>s.year===+params.get('year'))||data.seasons.at(-1);
- manager=season.reports.find(r=>r.manager===params.get('gm'))?.manager||season.reports[0].manager;
+ manager=season.reports.find(r=>r.manager===(params.get('gm')==='Tom'?'Thommy':params.get('gm')))?.manager||season.reports[0].manager;
  view=['awards','guide','records'].includes(params.get('view'))?params.get('view'):'board';
  filter='all';
  render();

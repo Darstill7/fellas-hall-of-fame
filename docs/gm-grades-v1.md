@@ -35,6 +35,6 @@ Refresh the evidence together with any revised ownership, prices, keeper games o
 
 ## Report preview
 
-Serve the repository over HTTP and open `analytics/gm-report.html`. The report is intentionally unlisted during review. It combines the projection with the central season guide for standings, and uses verified season endings only for final placements. The Method tab documents scoring, awards and tendency thresholds. Records cover graded seasons only. The page does not alter any grade.
+Serve the repository over HTTP and open `analytics/gm-report.html`. The draft branch links the report from More → Manager analytics, related pages and each supported manager’s GM panel. The selected manager and supported seasons carry through to the report. The legacy profile grade and V1 preview remain separate. It combines the projection with the central season guide for standings, and uses verified season endings only for final placements. The Method tab documents scoring, awards and tendency thresholds. Records cover graded seasons only. The page does not alter any grade.
 
 Run `node scripts/test-gm-insights.mjs` alongside the grading regression suite. The visual gate covers the report in Chromium and WebKit.

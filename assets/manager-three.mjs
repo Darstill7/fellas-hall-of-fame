@@ -103,7 +103,11 @@ function gmPanel(seasons,players,selected){
  const mine=seasons.filter(s=>s.league.some(r=>r.owner===name));
  const season=mine.find(s=>String(s.year)===selected);
  const options=mine.map(s=>'<option value="'+s.year+'" '+(season===s?'selected':'')+'>'+s.year+'</option>').join('');
- const selector='<div class="name"><h2>GM performance</h2><select id="gm-period" aria-label="GM season">'+options+'<option value="career" '+(!season?'selected':'')+'>Career</option></select></div>';
+ const previewYear=season?.year??2026;
+ const preview=[2025,2026].includes(previewYear)&&fellasLeague.managers.includes(name)?
+  link('../analytics/gm-report.html#gm='+encodeURIComponent(name)+'&year='+previewYear,
+   'GM Report preview · '+previewYear+' grades and decisions'):'';
+ const selector='<div class="name"><h2>GM performance</h2><select id="gm-period" aria-label="GM season">'+options+'<option value="career" '+(!season?'selected':'')+'>Career</option></select></div>'+preview;
  if(season)return selector+gmCard(season.league,players,season.year,season.weeks);
  const signed=x=>(x>0?'+':'')+n(x);
  const categories=['Overall','Draft','Keepers','Trades','Pickups'];

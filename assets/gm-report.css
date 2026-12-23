@@ -94,3 +94,8 @@ td,th{padding:9px 2px}td{font-size:13px}
 .badge{font-size:11px;display:inline-block;margin-top:6px;border:1px solid var(--rule);border-radius:4px;padding:2px 7px;color:var(--soft)}
 #card{scroll-margin:12px}
 @media(max-width:580px){nav button,.filter button{min-height:44px}.rail .row{min-width:0}.rail .name{overflow-wrap:anywhere}.rail .list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grade-summary{text-align:right;max-width:48%}
+.grade-summary small{font-size:12px}
+.return-links{display:flex;gap:4px 22px;flex-wrap:wrap;margin-top:10px}
+.return-links a{display:flex;align-items:center;min-height:44px;color:var(--gold);font-size:14px}
+.return-links a:hover{text-decoration:underline}

@@ -110,6 +110,9 @@ try{
         await nav.locator('[data-app-tab="more"]').click();
         await page.locator('#more .archive summary').waitFor({state:'visible'});
         const moreTitle=await page.locator('main h1').innerText();
+        const gmLink=page.locator('#more [data-gm-preview]');
+        if(!await gmLink.isVisible()||!(await gmLink.getAttribute('href'))?.startsWith('analytics/gm-report.html'))
+         findings.push(engine+' '+width+' missing GM preview link in More');
         await nav.locator('[data-app-tab="home"]').click();
         await page.locator('#my-manager').waitFor({state:'visible'});
         if(leagueTitle!=='League Center'||franchiseTitle!=='Franchise HQ'||moreTitle!=='Explore The Fellas')

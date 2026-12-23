@@ -15,6 +15,12 @@ export async function checkGMReport(page){
  await page.selectOption('#year','2025');
  await click('[data-manager="Scott"]');
  assert.match(await page.locator('#card').innerText(),/Champion/);
+ const historyLink=page.locator('#card .return-links a').first();
+ assert.equal(await historyLink.getAttribute('href'),'../managers/profile.html?manager=Scott&gmYear=2025#gm');
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForSelector('#card');
+ assert.equal(await page.locator('#card h2').textContent(),'Scott');
+ assert.equal(await page.locator('#year').inputValue(),'2025');
  for(const view of ['awards','records']){
   await click('[data-view="'+view+'"]');
   assert.equal(await page.locator('.cards article').count(),8);
