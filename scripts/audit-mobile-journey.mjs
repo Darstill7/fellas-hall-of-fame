@@ -127,10 +127,20 @@ try{
      await page.waitForURL(u=>u.hash==='#my-team-section');
      await page.locator('body:not(.home-overview)').waitFor();
      await page.waitForFunction(()=>document.querySelector('#my-manager')?.value==='Stilly'&&document.querySelector('.personal-top')?.textContent.includes('Stilly'),null,{timeout:25000});
-     const profile=page.locator('#my-team a[href="managers/stilly/"]:visible, #my-team a[href="managers/stilly/?app=1"]:visible').first();
-     await profile.waitFor({state:'visible',timeout:25000}).catch(()=>{});
-     expect(await profile.isVisible(),'Production personalized team lacks visible franchise route',{engine,width});
-     if(await profile.isVisible()){await profile.click();await page.waitForLoadState('networkidle',{timeout:25000});expect(new URL(page.url()).pathname.endsWith('/managers/stilly/'),'Production personalized franchise tap failed',{engine,width})}
+     const profile=page.locator('#my-team a[href^="managers/profile.html?manager=Stilly"]:visible').first();
+     await profile.waitFor({state:'visible',timeout:25000});
+     await profile.click();
+     await page.waitForURL(u=>u.pathname.endsWith('/managers/profile.html')&&u.searchParams.get('manager')==='Stilly');
+     await page.locator('nav[aria-label="Profile chapters"] a[href="#gm"]').click();
+     await page.locator('#gm-period').selectOption('2025');
+     await page.locator('#gm-history a[href*="gm-report.html"]').click();
+     await page.locator('#card h2').waitFor({timeout:25000});
+     expect(await page.locator('#card h2').innerText()==='Stilly'&&await page.locator('#year').inputValue()==='2025',
+      'GM preview lost selected manager or season',{engine,width});
+     await page.locator('.return-links a').first().click();
+     await page.locator('#gm-period').waitFor({timeout:25000});
+     expect(new URL(page.url()).searchParams.get('manager')==='Stilly'&&await page.locator('#gm-period').inputValue()==='2025',
+      'Returning from GM report lost profile or season',{engine,width});
      await visit('home-classic.html');
     }
     const manager=page.locator('.home-franchise-links a[href="managers/stilly/"]');
