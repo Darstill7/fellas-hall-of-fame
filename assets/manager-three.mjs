@@ -99,7 +99,21 @@ async function rivals(host){
  (teams.includes(r.opponent)?link('../analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(r.opponent),'Compare with '+r.opponent)+link(route(r.opponent,'Rivals'),'View '+r.opponent+'’s rivals'):'')+log(meetings));
  }).join('');
 }
-function gmPanel(seasons,players,selected){
+function profileGrades(preview,year){
+ const report=preview?.seasons.find(s=>s.year===year)?.reports.find(r=>r.manager===name);
+ if(!report) return '';
+ const categories=[['draft','Draft'],['keeper','Keepers'],['trade','Trades'],['pickup','Pickups']];
+ const rank=1+preview.seasons.find(s=>s.year===year).reports.filter(r=>r.overall.score>report.overall.score).length;
+ return '<section class="gm-scorecard" aria-label="Season grades">'+
+  '<div class="gm-head"><div><small>'+year+' · GM Report preview</small><strong>Overall · #'+rank+'</strong></div>'+
+  '<b>'+report.overall.letter+' <small>'+report.overall.score.toFixed(2)+'</small></b></div>'+
+  '<div class="gm-categories">'+categories.map(([key,label])=>{
+   const grade=report[key];
+   return '<div><small>'+label+'</small><b>'+(grade?grade.letter:'—')+'</b><small>'+
+    (grade?grade.score.toFixed(2):'No trades')+'</small></div>';
+  }).join('')+'</div></section>';
+}
+function gmPanel(seasons,players,selected,grades){
  const mine=seasons.filter(s=>s.league.some(r=>r.owner===name));
  const season=mine.find(s=>String(s.year)===selected);
  const options=mine.map(s=>'<option value="'+s.year+'" '+(season===s?'selected':'')+'>'+s.year+'</option>').join('');
@@ -107,8 +121,13 @@ function gmPanel(seasons,players,selected){
  const preview=[2025,2026].includes(previewYear)&&fellasLeague.managers.includes(name)?
   link('../analytics/gm-report.html#gm='+encodeURIComponent(name)+'&year='+previewYear,
    'GM Report preview · '+previewYear+' grades and decisions'):'';
- const selector='<div class="name"><h2>GM performance</h2><select id="gm-period" aria-label="GM season">'+options+'<option value="career" '+(!season?'selected':'')+'>Career</option></select></div>'+preview;
- if(season)return selector+gmCard(season.league,players,season.year,season.weeks);
+ const heading='<div class="name"><h2>GM performance</h2><select id="gm-period" aria-label="GM season">'+options+'<option value="career" '+(!season?'selected':'')+'>Career</option></select></div>';
+ const selector=heading+preview;
+ if(season){
+  const summary=profileGrades(grades,season.year);
+  return heading+summary+preview+
+   (summary?'<h3>Lineup production</h3><small>This separate grade compares starter points with peers.</small>':'')+gmCard(season.league,players,season.year,season.weeks);
+ }
  const signed=x=>(x>0?'+':'')+n(x);
  const categories=['Overall','Draft','Keepers','Trades','Pickups'];
  const boards=categories.map(source=>gmCareers(seasons,source));
@@ -171,7 +190,7 @@ function gmCard(league,players,year,weeks){
 }
 async function gm(host){
  const [draft,trades,careerPlayers,receipts]=await Promise.all(['draftReceipts','tradeGrades','playerCareerPreview','trades'].map(data));
- let seasons;
+ let seasons,grades;
  let performance='<h2>2026 GM performance</h2><small>Grade unavailable while lineup totals are being verified.</small>';
  try{
   const [ledger,adds,schedule]=await Promise.all(['playerStarts','acquisitionReceipts','matchups'].map(data));
@@ -180,7 +199,9 @@ async function gm(host){
   const history=gmHistory(inputs,await data('draftProduction'),careerPlayers.players);
   const requested=new URL(location.href).searchParams.get('gmYear');
   const selected=requested==='career'||history.some(s=>String(s.year)===requested&&s.league.some(r=>r.owner===name))?requested:'2026';
-  performance=gmPanel(history,careerPlayers.players,selected);
+  // Keep the historical profile usable if the preview is unavailable.
+  grades=await data('gmGradesPreview').catch(()=>null);
+  performance=gmPanel(history,careerPlayers.players,selected,grades);
   seasons=history;
  }catch(err){console.warn('GM performance unavailable',err)}
  const deals=new Map(receipts.map(t=>[String(t.id),t]));
@@ -224,7 +245,7 @@ async function gm(host){
    const value=e.target.value;
    const url=new URL(location.href);url.searchParams.set('gmYear',value);
    window.history.replaceState(null,'',url);
-   panel.innerHTML=gmPanel(seasons,careerPlayers.players,value);
+   panel.innerHTML=gmPanel(seasons,careerPlayers.players,value,grades);
    panel.querySelector('select').focus({preventScroll:true});
   };
  }

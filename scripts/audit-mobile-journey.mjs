@@ -133,6 +133,9 @@ try{
      await page.waitForURL(u=>u.pathname.endsWith('/managers/profile.html')&&u.searchParams.get('manager')==='Stilly');
      await page.locator('nav[aria-label="Profile chapters"] a[href="#gm"]').click();
      await page.locator('#gm-period').selectOption('2025');
+     expect(await page.locator('.gm-categories b').count()===4&&
+      (await page.locator('.gm-head').innerText()).includes('75.91'),
+      'Missing Stilly 2025 individual grades',{engine,width});
      await page.locator('#gm-history a[href*="gm-report.html"]').click();
      await page.locator('#card h2').waitFor({timeout:25000});
      expect(await page.locator('#card h2').innerText()==='Stilly'&&await page.locator('#year').inputValue()==='2025',

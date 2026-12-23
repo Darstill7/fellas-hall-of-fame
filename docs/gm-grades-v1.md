@@ -38,3 +38,9 @@ Refresh the evidence together with any revised ownership, prices, keeper games o
 Serve the repository over HTTP and open `analytics/gm-report.html`. The draft branch links the report from More → Manager analytics, related pages and each supported manager’s GM panel. The selected manager and supported seasons carry through to the report. The legacy profile grade and V1 preview remain separate. It combines the projection with the central season guide for standings, and uses verified season endings only for final placements. The Method tab documents scoring, awards and tendency thresholds. Records cover graded seasons only. The page does not alter any grade.
 
 Run `node scripts/test-gm-insights.mjs` alongside the grading regression suite. The visual gate covers the report in Chromium and WebKit.
+
+## Rankings and profiles
+
+The Rankings view compares overall, draft, keeper, trade and pickup scores. On desktop each category heading sorts the table. On mobile the rank selector keeps the active grade, score and rank in one row. Managers without a trade appear unranked below scored managers. Profile links retain the season and ranking category. Select a category on the individual grade table to inspect the underlying decisions.
+
+The franchise GM panel shows the season grade and all four category grades for 2025 and 2026. Its older lineup production comparison remains separately labeled. Earlier seasons and career mode retain their existing calculations.

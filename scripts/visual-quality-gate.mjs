@@ -1127,7 +1127,7 @@ try{
        }
        if(route==='analytics/gm-report.html'){
         const {checkGMReport}=await import('./check-gm-report.mjs');
-        await checkGMReport(page);
+        await checkGMReport(page,()=>page.screenshot({path:path.join(dir,'gm-profile.png'),animations:'disabled'}));
        }
        console.log('VISUAL '+engine+' '+width+' '+key+' overflow='+audit.horizontalOverflow+' heading='+JSON.stringify(audit.heading));
       }catch(error){
