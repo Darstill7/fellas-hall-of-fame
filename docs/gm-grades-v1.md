@@ -32,3 +32,9 @@ Reports weight draft, keeper, trade and pickup 40/20/20/20. With no trades, divi
 ## Release limits
 
 Refresh the evidence together with any revised ownership, prices, keeper games or roster history. Count checks cannot detect every change to the underlying inputs. Reconcile new inputs with provider transactions before updating regression expectations. Earlier years lack equivalent keeper evidence. No weekly refresh, historical extrapolation or automatic publishing is enabled.
+
+## Report preview
+
+Serve the repository over HTTP and open `analytics/gm-report.html`. The report is intentionally unlisted during review. It combines the projection with the central season guide for standings, and uses verified season endings only for final placements. The Method tab documents scoring, awards and tendency thresholds. Records cover graded seasons only. The page does not alter any grade.
+
+Run `node scripts/test-gm-insights.mjs` alongside the grading regression suite. The visual gate covers the report in Chromium and WebKit.
