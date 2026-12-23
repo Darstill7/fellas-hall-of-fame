@@ -1,0 +1,53 @@
+name: Weekly GM grades
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/weekly-gm-grades.yml'
+      - 'assets/gm-*.mjs'
+      - 'assets/league-data.mjs'
+      - 'scripts/*gm*.mjs'
+      - 'scripts/fixtures/gm-*.json'
+      - 'data/fellas-gm-*.json'
+  schedule:
+    - cron: '30 11 * 9-12 2,3,4'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node scripts/test-gm-grades-v1.mjs
+          node scripts/test-gm-insights.mjs
+          node scripts/test-gm-weekly.mjs
+          node scripts/build-gm-weeks.mjs 2026 --check
+  refresh:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency: weekly-gm-refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-gm-weeks.mjs --live
+      - name: Commit only validated snapshots
+        run: |
+          git add -- data/fellas-gm-weeks-*.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh completed regular-season GM grades'
+          git push origin HEAD:main

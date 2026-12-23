@@ -309,3 +309,11 @@ export function loadManagerIdentity(){return identityPromise??=Promise.all([load
  });
  return {...metadata,seasons};
 }
+
+export function loadGMWeeks(year){
+ if(!Number.isInteger(year)||year<1000||year>9999)return Promise.reject(Error('Invalid GM season'));
+ return loadArchivedEvidence('gmWeeks:'+year,'data/fellas-gm-weeks-'+year+'.json',doc=>
+  doc?.schema==='fellas-gm-weekly-v1'&&doc.year===year&&Array.isArray(doc.weeks)&&
+  doc.weeks.length===doc.throughWeek&&doc.throughWeek>0&&doc.throughWeek<=doc.regularWeeks&&
+  doc.weeks.every((w,i)=>w.year===year&&w.week===i+1&&Array.isArray(w.reports)&&w.reports.length>0));
+}
