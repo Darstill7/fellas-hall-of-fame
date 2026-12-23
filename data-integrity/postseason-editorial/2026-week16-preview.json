@@ -1,0 +1,131 @@
+{
+  "schema": "fellas-postseason-editorial-evidence-v1",
+  "year": 2026,
+  "week": 16,
+  "league": "1340027406009761792",
+  "provider": "Sleeper",
+  "status": "preview",
+  "observedAt": "2026-12-23T15:48:01.259Z",
+  "regularSeasonCommit": "d62a4c785b758190f92b9a7f640d2b4318c0224b",
+  "evidence": [
+    {
+      "label": "Week 16 pairings",
+      "url": "https://api.sleeper.app/v1/league/1340027406009761792/matchups/16"
+    },
+    {
+      "label": "Confirmed bracket",
+      "url": "https://api.sleeper.app/v1/league/1340027406009761792/winners_bracket"
+    },
+    {
+      "label": "Final regular-season snapshot",
+      "url": "https://github.com/Darstill7/fellas-hall-of-fame/blob/d62a4c785b758190f92b9a7f640d2b4318c0224b/data/unified_record_book_2016_2026.json"
+    }
+  ],
+  "round": "semifinal",
+  "seeds": [
+    {
+      "seed": 1,
+      "manager": "Mitch"
+    },
+    {
+      "seed": 2,
+      "manager": "Stew"
+    },
+    {
+      "seed": 3,
+      "manager": "Tony"
+    },
+    {
+      "seed": 4,
+      "manager": "Birch"
+    },
+    {
+      "seed": 5,
+      "manager": "JMid"
+    },
+    {
+      "seed": 6,
+      "manager": "Stilly"
+    }
+  ],
+  "titleGames": [
+    {
+      "home": "Mitch",
+      "away": "JMid",
+      "homeScore": null,
+      "awayScore": null,
+      "winner": null
+    },
+    {
+      "home": "Stew",
+      "away": "Tony",
+      "homeScore": null,
+      "awayScore": null,
+      "winner": null
+    }
+  ],
+  "priorRounds": [
+    {
+      "week": 15,
+      "games": [
+        {
+          "home": "Stilly",
+          "away": "Tony",
+          "homeScore": 108.58,
+          "awayScore": 140.34,
+          "winner": "Tony"
+        },
+        {
+          "home": "JMid",
+          "away": "Birch",
+          "homeScore": 113.98,
+          "awayScore": 104.36,
+          "winner": "JMid"
+        }
+      ]
+    }
+  ],
+  "byes": [],
+  "shitterBowl": [
+    {
+      "manager": "Scott",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 143.8
+        }
+      ],
+      "cumulativePoints": 143.8
+    },
+    {
+      "manager": "Stover",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 104.6
+        }
+      ],
+      "cumulativePoints": 104.6
+    },
+    {
+      "manager": "Thommy",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 103.68
+        }
+      ],
+      "cumulativePoints": 103.68
+    },
+    {
+      "manager": "Kuhl",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 79.28
+        }
+      ],
+      "cumulativePoints": 79.28
+    }
+  ]
+}
