@@ -199,7 +199,7 @@ try{
  result.addEventListener('change',event=>{
   if(event.target.id==='period'){
    openView(view,manager,season.year,metric,Number(event.target.value));
-   $('#period').focus({preventScroll:true});
+   ($('#period')||$('#profile-picker')).focus({preventScroll:true});
   }
   if(event.target.id==='metric'){
    openView('board',manager,season.year,event.target.value);
