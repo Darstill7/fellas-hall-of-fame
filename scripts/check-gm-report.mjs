@@ -21,6 +21,17 @@ export async function checkGMReport(page,capture){
   assert.ok(await page.locator('#receipts .move').count());
   await fits();
  }
+ await page.selectOption('#year','2024');
+ assert.equal(await page.locator('.drill[data-filter="keeper"],#receipts [data-filter="keeper"]').count(),0);
+ await click('.drill[data-filter="draft"]');
+ assert.equal(await page.locator('#receipts .move').count(),15);
+ await fits();
+ await page.selectOption('#year','2020');
+ await click('[data-week="13"]');
+ assert.equal(await page.locator('[data-week="14"]').count(),0);
+ assert.match(await page.locator('#card').innerText(),/72.24/);
+ await fits();
+ await click('[data-week="0"]');
  await page.selectOption('#year','2025');
  await page.selectOption('#profile-picker','Scott');
  assert.match(await page.locator('#card').innerText(),/Champion/);

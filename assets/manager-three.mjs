@@ -107,7 +107,7 @@ function profileGrades(preview,year){
  return '<section class="gm-scorecard" aria-label="Season grades">'+
   '<div class="gm-head"><div><small>'+year+' · GM Report preview</small><strong>Overall · #'+rank+'</strong></div>'+
   '<b>'+report.overall.letter+' <small>'+report.overall.score.toFixed(2)+'</small></b></div>'+
-  '<div class="gm-categories">'+categories.map(([key,label])=>{
+  '<div class="gm-categories">'+categories.filter(([key])=>key!=='keeper'||report.keeper).map(([key,label])=>{
    const grade=report[key];
    return '<div><small>'+label+'</small><b>'+(grade?grade.letter:'—')+'</b><small>'+
     (grade?grade.score.toFixed(2):'No trades')+'</small></div>';
@@ -118,7 +118,7 @@ function gmPanel(seasons,players,selected,grades){
  const season=mine.find(s=>String(s.year)===selected);
  const options=mine.map(s=>'<option value="'+s.year+'" '+(season===s?'selected':'')+'>'+s.year+'</option>').join('');
  const previewYear=season?.year??2026;
- const preview=[2025,2026].includes(previewYear)&&fellasLeague.managers.includes(name)?
+ const preview=grades?.seasons.some(s=>s.year===previewYear&&s.reports.some(r=>r.manager===name))?
   link('../analytics/gm-report.html#gm='+encodeURIComponent(name)+'&year='+previewYear,
    'GM Report preview · '+previewYear+' grades and decisions'):'';
  const heading='<div class="name"><h2>GM performance</h2><select id="gm-period" aria-label="GM season">'+options+'<option value="career" '+(!season?'selected':'')+'>Career</option></select></div>';

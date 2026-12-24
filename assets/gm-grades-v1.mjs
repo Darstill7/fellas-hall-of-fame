@@ -208,5 +208,17 @@ export function buildGMGrades(inputs){
  const seasons=Object.keys(configs).map(Number).sort((a,b)=>a-b)
   .filter(year=>configs[year].expected)
   .map(year=>gradeSeason(inputs,year,configs[year].rules.weeks));
+ const archive=inputs.gmHistoryV1;
+ if(archive){
+  check(archive.schema==='fellas-gm-history-v1'&&archive.seasons.length===5,'invalid historical archive');
+  for(const [index,{year,picks,adds,trades,evidence}] of archive.seasons.entries()){
+   check(year===2020+index&&!configs[year]&&evidence.rules.keepersPerTeam===0,'invalid pre-keeper year');
+   seasons.push(gradeSeason({
+    draftReceipts:{rows:picks},acquisitionReceipts:{rows:adds},trades,completeFeed:true,
+    playerStarts:inputs.playerStarts,gmEvidenceV1:{...inputs.gmEvidenceV1,seasons:{[year]:evidence}}
+   },year,evidence.rules.weeks));
+  }
+  seasons.sort((a,b)=>a.year-b.year);
+ }
  return {schema:'fellas-gm-grades-v1',status:'preview',seasons};
 }

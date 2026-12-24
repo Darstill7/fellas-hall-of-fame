@@ -46,7 +46,7 @@ function table(r){
 }
 function receipts(r){
  const rows=r.moves.filter(e=>filter==='all'||e.source===filter);
- return '<div class="filter">'+Object.entries({all:'All',...metrics}).filter(([k])=>k!=='overall').map(([k,title])=>
+ return '<div class="filter">'+[['all','All'],...availableMetrics()].filter(([k])=>k!=='overall').map(([k,title])=>
  '<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+title+'</button>').join('')+'</div>'+
  (rows.map(move).join('')||'<p>No decisions in this category.</p>');
 }
@@ -136,7 +136,7 @@ function board(r){
  ' &nbsp; / &nbsp; Manager report</p><h2>'+safe(r.manager)+'</h2></div><div class="grade-summary"><div class="big">'+r.overall.letter+'</div><small>'+r.overall.score.toFixed(2)+' · '+gradeText(r.overall.letter)+'</small></div></div>'+
  (style?'<div class="flags">'+style+'</div>':'')+'<div class="stats">'+stats.map(([k,v])=>'<div><span class="kicker">'+k+'</span><strong>'+v+
  '</strong></div>').join('')+'</div><p class="note">'+context+'</p></div><div class="pad">'+table(r)+
- '<p class="note">Select a category to see its decisions. Historical % shows the share of eligible 2025–26 grades at or below this score. YoY compares with the prior year.</p>'+
+ '<p class="note">Select a category to see its decisions. Historical % shows the share of eligible grades since 2020 at or below this score. YoY compares with the prior year.</p>'+
  '<p class="note">'+(r.trades?r.pricedTrades+' of '+r.trades+' trades fully priced. ':'')+'Through '+r.year+' · '+r.history.map(x=>x.year+' '+x.letter).join(' / ')+
  ' · Average '+r.average.toFixed(2)+'</p></div></div>'+
  trend(r)+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
@@ -152,21 +152,23 @@ function cards(list){
 function guide(){
  return '<article class="method panel"><h2>How grades work</h2>'+
  '<h3>One score, four categories</h3><p>Draft 40%, keepers 20%, trades 20% and pickups 20%. With no trades the weights become 50%, 25% and 25%. Before 2025, keepers are excluded. Draft counts twice as much as each other eligible category. Grades use rounded scores, with A starting at 93, B at 83, C at 73 and D at 63. Each band includes plus and minus grades. Scores below 60 earn F.</p>'+
- '<h3>Ownership and value</h3><p>Starts count during each ownership period. Weekly value compares points to the lowest third of starters at the position. Defenses use the fifth and sixth scores. Draft cost falls by round. Unused, untraded picks in rounds 13–15 are protected. A trade closes the pick with half the remaining market adjustment. Three injury cases receive 10% loss relief.</p>'+
- '<h3>Keepers, trades and pickups</h3><p>Keepers combine market price, available production and starts. A reach beyond ten picks on the keeper-adjusted board costs half a unit per additional pick, capped at ten. Trades use production (70%) and available market comparisons (30%). Six deals lack full pricing. Pickups deduct about 0.27 value units per FAAB dollar.</p>'+
+ '<h3>Ownership and value</h3><p>Starts count during each ownership period. Weekly value compares points to the lowest third of starters at the position. Defenses use the fifth and sixth scores. Draft cost falls by round. Unused, untraded picks in rounds 13–15 are protected. A trade closes the pick with half the remaining market adjustment. Three documented cases in 2025–26 receive 10% loss relief.</p>'+
+ '<h3>Keepers, trades and pickups</h3><p>Keepers combine market price, available production and starts. A reach beyond ten picks on the keeper-adjusted board costs half a unit per additional pick, capped at ten. Trades use production (70%) and available market comparisons (30%). Unpriced trades retain the production component. Pickups deduct about 0.27 value units per FAAB dollar.</p>'+
  '<h3>Decision rankings</h3><p>Contributions use fixed category scales and weights before caps. They exclude baseline offsets. Trade contributions include priced resales. A draft steal adds at least one estimated GM point in rounds 11–15. Diamond in the Rough covers rounds 11–15. Highway Robbery uses the largest spread between fully priced trade sides, weighted 70% production and 30% market. Positive and negative decisions are shown separately.</p>'+
  '<h3>Manager tendencies</h3><p>Through the selected season, Architects score 83+ in every draft and Negotiators 80+ in trading every year, each requiring two years. Bargain Hunters earn three contribution points across at least five pickups costing $5 or less. Gunslingers make five trades and have decisions of at least +2 and −2. Loyalists hold at least 60% of ordinary picks through Week 14.</p>'+
- '<h3>Historical scope</h3><p>Records cover 2025 and 2026 only. Percentiles include ties and exclude ungraded years. A streak includes A− through A+. Unconfirmed playoff placements remain pending. Select an award or record to see that manager’s report.</p></article>';
+ '<h3>Historical scope</h3><p>Records begin in 2020. Before 2025, draft counts 50%, pickups 25% and trades 25%. Without trades the split is two thirds draft and one third pickups. Historical ADP and trade prices are unavailable for 2020–24. Those components stay neutral and no injury adjustments apply. Percentiles include ties and exclude ungraded years. A streak includes A− through A+. Unconfirmed playoff placements remain pending. Select an award or record to see that manager’s report.</p></article>';
 }
 function render(){
  const r=season.reports.find(x=>x.manager===manager);
  year.value=season.year;
  year.disabled=['records','guide'].includes(view);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
- result.innerHTML=view==='board'?leaderboard():view==='profile'?board(r):view==='guide'?guide():view==='records'?
- '<h2>Record book</h2><p class="note">2025–26 · Two graded seasons</p>'+cards(data.records):
+ const note=season.year<2025&&view!=='records'&&view!=='guide'?
+  '<p class="note">Pre-keeper season · Grades use lineup production, round cost and FAAB. No historical market prices or injury adjustments.</p>':'';
+ result.innerHTML=note+(view==='board'?leaderboard():view==='profile'?board(r):view==='guide'?guide():view==='records'?
+ '<h2>Record book</h2><p class="note">2020–26 · Seven graded seasons</p>'+cards(data.records):
  '<h2>'+season.year+' awards</h2><p class="note">'+season.coverage.unpriced.length+' of '+season.coverage.trades+
- ' deals lack full prices. Highway Robbery includes only fully priced deals.</p>'+cards(season.awards);
+ ' deals lack full prices. Highway Robbery includes only fully priced deals.</p>'+cards(season.awards));
 }
 function read(){
  const params=new URLSearchParams(location.hash.slice(1));
@@ -174,6 +176,7 @@ function read(){
  const chosen=season.reports.find(r=>r.manager===(params.get('gm')==='Tom'?'Thommy':params.get('gm')));
  manager=(chosen||season.reports[0]).manager;
  view=['board','profile','awards','guide','records'].includes(params.get('view'))?params.get('view'):chosen?'profile':'board';
+ if(view==='profile'&&params.has('gm')&&!chosen)view='board';
  metric=Object.hasOwn(metrics,params.get('rank'))?params.get('rank'):'overall';
  if(!availableMetrics().some(([k])=>k===metric))metric='overall';
  cutoff=timeline().find(w=>w.week===Number(params.get('week')))?.week||0;
