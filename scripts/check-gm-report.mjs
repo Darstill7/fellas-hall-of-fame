@@ -97,11 +97,25 @@ export async function checkGMReport(page,capture){
   assert.equal(await shared.inputValue('#career-sort'),'keeper');
   assert.equal(await shared.locator('.career-row').count(),12);
  }finally{await shared.close()}
+ const office=await page.context().newPage();
+ try{
+  await office.setViewportSize(page.viewportSize()||{width:390,height:844});
+  await office.goto(new URL('front-office.html',page.url()).href,{waitUntil:'domcontentloaded'});
+  await office.waitForSelector('.fellas-app-nav [data-app-tab="team"]',{timeout:5000});
+  assert.equal(await office.locator('.office-grid a').count(),11);
+  assert.ok(await office.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Front Office overflows');
+  assert.equal(await office.locator('.office-grid a').nth(1).getAttribute('href'),'gm-report.html#view=career');
+ }finally{await office.close()}
+ assert.equal(await page.locator('.fellas-app-nav [data-app-tab="team"]').count(),1);
  await click('.career-row summary');
  await fits();
  await click('.career-row[open] [data-year="2024"]');
  assert.equal(await page.inputValue('#year'),'2024');
  assert.equal(await page.locator('#card h2').textContent(),'Mitch');
+ await fits();
+ await page.goBack();
+ await page.waitForSelector('.career-row[open][data-owner="Mitch"]',{timeout:5000});
+ assert.equal(await page.inputValue('#career-sort'),'keeper');
  await fits();
  await click('[data-view="board"]');
  await page.selectOption('#year','2026');

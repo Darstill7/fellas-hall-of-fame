@@ -177,7 +177,7 @@ function career(){
    const s=h.find(x=>x.year===y);
    return '<i style="height:'+(s?Math.max(3,Math.round((s.overall.score-60)*.9)):1)+'px"></i>';
   }).join('');
-  return '<details class="career-row"><summary><span class="crank">'+(r.rank?rank(r.rank):'—')+
+  return '<details class="career-row" data-owner="'+safe(r.manager)+'"><summary><span class="crank">'+(r.rank?rank(r.rank):'—')+
    '</span><strong>'+safe(r.manager)+'</strong><span>'+ (r.counts[sort]??h.length)+'</span>'+
    '<span class="spark" aria-hidden="true">'+trend+'</span><span class="peak">'+value(v.best)+' <small>'+r.peaks.join(', ')+'</small></span>'+
    '<span class="recent">'+delta(v.change)+'</span><b class="cvalue">'+(sort==='change'?delta(r.score):value(r.score))+'</b><span class="chevron" aria-hidden="true">›</span></summary>'+
@@ -227,6 +227,10 @@ function read(){
  render();
 }
 function openView(v,m,y,k=metric,w=cutoff){
+ if(view==='career'){
+  const expanded=Array.from(result.querySelectorAll('.career-row[open]'),row=>row.dataset.owner);
+  history.replaceState({...history.state,expanded},'');
+ }
  history.pushState(null,'','#'+new URLSearchParams({view:v,gm:m,year:y,rank:k,...(w&&['profile','board'].includes(v)?{week:w}:{})}));
  read();
 }
@@ -240,7 +244,14 @@ try{
  }));
  year.innerHTML=data.seasons.map(s=>'<option>'+s.year+'</option>').join('');
  read();
- window.addEventListener('popstate',()=>{if(location.hash!=='#main-content') read()});
+ window.addEventListener('popstate',event=>{
+  if(location.hash==='#main-content')return;
+  read();
+  // Restore row heights before the browser restores the previous scroll position.
+  if(view==='career'&&Array.isArray(event.state?.expanded)){
+   for(const row of result.querySelectorAll('.career-row'))row.open=event.state.expanded.includes(row.dataset.owner);
+  }
+ });
  year.onchange=()=>openView(view,manager,year.value);
  result.addEventListener('change',event=>{
   if(event.target.id==='period'){
