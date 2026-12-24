@@ -95,6 +95,46 @@ try{
       await page.screenshot({path:path.join(out,'weekly-shitter-issue06-'+name+'.png'),fullPage:true});
       await page.screenshot({path:path.join(out,'weekly-shitter-issue06-first-screen-'+name+'.png')});
       console.log(name+' issue06',JSON.stringify(playoff));
+      const christmasResponse=await page.goto(url.replace('issue-02.html','issue-07.html'),{waitUntil:'networkidle'});
+      const christmas=await page.evaluate(()=>{
+        const nav=document.querySelector('details.edition-contents');
+        const closed=nav&&!nav.open;
+        if(nav)nav.open=true;
+        const links=[...document.querySelectorAll('.story-nav a')];
+        const detail={
+          title:document.querySelector('h1')?.innerText,
+          width:document.documentElement.scrollWidth,
+          viewport:innerWidth,
+          h1Count:document.querySelectorAll('h1').length,
+          closed,
+          links:links.length,
+          anchors:links.every(a=>document.getElementById(a.hash.slice(1))),
+          tapTargets:links.every(a=>{const r=a.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>=44}),
+          quotes:document.querySelectorAll('blockquote.christmas-quote cite').length,
+          picks:document.querySelectorAll('#lines ~ section.match-card .pick').length,
+          bowl:document.querySelectorAll('#bowl + p + .table-wrap tbody tr').length,
+          image:document.querySelector('.hero-figure img')?.naturalWidth===1200,
+          meta:document.querySelector('meta[property="og:image"]')?.content?.endsWith('issue-07-social.jpg'),
+          closing:document.querySelector('#closing')?.innerText,
+          buttons:[...document.querySelectorAll('.tools button')].every(b=>b.getBoundingClientRect().height>=40)
+        };
+        if(nav)nav.open=false;
+        return detail;
+      });
+      const christmasChecks=[
+        [christmasResponse?.status()===200,'article loads'],
+        [christmas.h1Count===1&&/Christmas/i.test(christmas.title||''),'Christmas headline'],
+        [christmas.width<=width+2,'no horizontal overflow'],
+        [christmas.closed&&christmas.links===9&&christmas.anchors&&christmas.tapTargets,'accessible section navigation'],
+        [christmas.quotes===10,'all ten attributed fictional quotes'],
+        [christmas.picks===5,'five sportsbook predictions'],
+        [christmas.bowl===4,'four Shitter Bowl participants'],
+        [christmas.image&&christmas.meta,'share image and metadata'],
+        [christmas.closing==='The Final Flush'&&christmas.buttons,'closing and usable share controls']
+      ];
+      for(const [ok,label] of christmasChecks)if(!ok)errors.push(name+' issue07: '+label+' '+JSON.stringify(christmas));
+      await page.screenshot({path:path.join(out,'weekly-shitter-issue07-'+name+'.png'),fullPage:true});
+      console.log(name+' issue07',JSON.stringify(christmas));
       await context.close();
       console.log(name,JSON.stringify(report));
     }finally{await browser.close();}
