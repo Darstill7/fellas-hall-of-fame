@@ -3,18 +3,38 @@
   "rounds": [
     {
       "week": 15,
-      "status": "preview",
+      "status": "final",
       "games": [
         {
           "home": "Stilly",
           "away": "Tony",
+          "homeScore": 108.58,
+          "awayScore": 140.34,
+          "winner": "Tony"
+        },
+        {
+          "home": "JMid",
+          "away": "Birch",
+          "homeScore": 113.98,
+          "awayScore": 104.36,
+          "winner": "JMid"
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "status": "preview",
+      "games": [
+        {
+          "home": "Mitch",
+          "away": "JMid",
           "homeScore": null,
           "awayScore": null,
           "winner": null
         },
         {
-          "home": "JMid",
-          "away": "Birch",
+          "home": "Stew",
+          "away": "Tony",
           "homeScore": null,
           "awayScore": null,
           "winner": null
@@ -22,28 +42,38 @@
       ]
     }
   ],
-  "throughWeek": null,
+  "throughWeek": 15,
   "rows": [
     {
-      "manager": "Stover",
-      "scores": [],
-      "total": null
-    },
-    {
-      "manager": "Scott",
-      "scores": [],
-      "total": null
+      "manager": "Kuhl",
+      "scores": [
+        79.28
+      ],
+      "total": 79.28
     },
     {
       "manager": "Thommy",
-      "scores": [],
-      "total": null
+      "scores": [
+        103.68
+      ],
+      "total": 103.68
     },
     {
-      "manager": "Kuhl",
-      "scores": [],
-      "total": null
+      "manager": "Stover",
+      "scores": [
+        104.6
+      ],
+      "total": 104.6
+    },
+    {
+      "manager": "Scott",
+      "scores": [
+        143.8
+      ],
+      "total": 143.8
     }
   ],
-  "lowest": []
+  "lowest": [
+    "Kuhl"
+  ]
 }
