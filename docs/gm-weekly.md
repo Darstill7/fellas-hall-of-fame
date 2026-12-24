@@ -2,7 +2,7 @@
 
 The 2026 replay covers 140 manager-weeks, 1,258 starts, 245 pickups and 13 trades. Week 14 reproduces all 50 published scores and letters. Four trades lack complete market prices and 11 draft selections lack ADP. The model leaves missing market information neutral.
 
-## Overall rank by week
+## 2026 overall rank by week
 
 | Manager | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | Final score |
 |:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -16,6 +16,23 @@ The 2026 replay covers 140 manager-weeks, 1,258 starts, 245 pickups and 13 trade
 | Thommy | 7 | 8 | 10 | 9 | 8 | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 8 | 8 | 76.45 |
 | Scott | 8 | 9 | 8 | 8 | 9 | 8 | 8 | 8 | 8 | 8 | 8 | 8 | 9 | 9 | 76.09 |
 | Kuhl | 6 | 7 | 9 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 69.5 |
+
+## 2025 overall rank by week
+
+The 2025 replay covers 1,260 starts, 209 pickups and eight trades. All 50 final grades match production.
+
+| Manager | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | Final score |
+|:--|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| Mitch | 8 | 6 | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 90.54 |
+| Scott | 6 | 5 | 4 | 3 | 7 | 6 | 4 | 2 | 4 | 5 | 2 | 2 | 2 | 2 | 83.82 |
+| Stew | 2 | 4 | 6 | 4 | 6 | 7 | 6 | 5 | 2 | 2 | 3 | 3 | 3 | 3 | 80.9 |
+| Tony | 4 | 1 | 1 | 1 | 2 | 2 | 2 | 3 | 3 | 4 | 4 | 5 | 4 | 4 | 80.68 |
+| Thommy | 5 | 3 | 5 | 6 | 5 | 3 | 3 | 4 | 5 | 3 | 5 | 4 | 5 | 5 | 80.56 |
+| Stover | 3 | 7 | 9 | 8 | 8 | 8 | 8 | 8 | 8 | 7 | 6 | 6 | 6 | 6 | 77.62 |
+| JMid | 7 | 8 | 7 | 7 | 4 | 5 | 7 | 7 | 7 | 8 | 8 | 9 | 8 | 7 | 76.75 |
+| Stilly | 1 | 2 | 3 | 5 | 3 | 4 | 5 | 6 | 6 | 6 | 7 | 7 | 7 | 8 | 75.91 |
+| Birch | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 9 | 9 | 9 | 9 | 8 | 9 | 9 | 74.88 |
+| Kuhl | 9 | 9 | 8 | 9 | 9 | 9 | 9 | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 74.65 |
 
 ## How to read the replay
 

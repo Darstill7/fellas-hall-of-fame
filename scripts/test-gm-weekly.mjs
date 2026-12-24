@@ -58,3 +58,20 @@ try{
  assert.deepEqual(await loadGMWeeks(2026),saved);
  await assert.rejects(loadGMWeeks('../invalid'));
 }finally{globalThis.fetch=original}
+
+const previous=read('scripts/fixtures/gm-2025-replay.json');
+const historical=read('data/fellas-gm-weeks-2025.json');
+const priorWeeks=replay(data,2025,previous);
+assert.deepEqual(validateHistory(2025,priorWeeks,historical,14),historical);
+const oldFinal=weeklyInputs(data,2025,previous,14);
+assert.deepEqual(oldFinal.gmEvidenceV1.seasons[2025].closed,data.gmEvidenceV1.seasons[2025].closed);
+const oldStarts=d=>Object.entries(d.starts).flatMap(([id,rows])=>rows.filter(r=>r[0]===2025)
+ .map(([,week,m,,points])=>[id,week,d.managers[m],points].join('/'))).sort();
+assert.deepEqual(oldStarts(oldFinal.playerStarts),oldStarts(central));
+const removed=structuredClone(previous.slice(0,9));
+const archived=removed.at(-1);
+archived.events=archived.events.filter(t=>t.id!=='1291491395206397952');
+assert.throws(()=>weeklyInputs(data,2025,removed,9),/Roster mismatch/);
+archived.games.find(g=>g.team===4).roster.push('11994');
+assert.deepEqual(replay(data,2025,removed),priorWeeks.slice(0,9));
+console.log('Verified 2025 published reports, 1,260 starts and Tuesday roster boundary');

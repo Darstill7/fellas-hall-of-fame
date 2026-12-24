@@ -44,4 +44,23 @@ export async function checkGMReport(page,capture){
  assert.equal(await page.locator('.leaders tr:last-child .ordinal').textContent(),'—');
  await page.selectOption('#year','2026');
  await fits();
+ await page.selectOption('#metric','overall');
+ await page.selectOption('#period','1');
+ assert.equal(await page.locator('.open-profile').first().getAttribute('data-manager'),'Tony');
+ await page.selectOption('#period','9');
+ await click('[data-manager="Stilly"]');
+ assert.match(await page.locator('#card').innerText(),/82.65/);
+ await fits();
+ await click('[data-week="14"]');
+ assert.match(await page.locator('#card').innerText(),/81.36/);
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForSelector('#card');
+ assert.equal(await page.inputValue('#period'),'14');
+ await page.selectOption('#year','2025');
+ assert.equal(await page.inputValue('#period'),'14');
+ await fits();
+ await click('[data-week="0"]');
+ await click('[data-view="board"]');
+ await page.selectOption('#year','2026');
+ await page.selectOption('#metric','trade');
 }

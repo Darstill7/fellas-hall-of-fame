@@ -124,7 +124,18 @@ export function weeklyInputs(inputs,year,weeks,through){
  }
  for(const game of weeks[through-1].games){
   const roster=[...owners].filter(([,x])=>x.team===game.team).map(([id])=>id).sort();
-  assert.deepEqual(roster,[...game.roster].sort(),'Roster mismatch in week '+through+', roster '+game.team);
+  // Sleeper can remove a bench player from the archived roster on Tuesday
+  // before it rolls the feed forward. Reconcile only a documented next-week
+  // drop. Ownership and scoring above still use the original cutoff.
+  const archived=new Set(game.roster);
+  for(const e of weeks[through-1].events){
+   if(weekOf(rules,e.time)!==through+1)continue;
+   for(const [id,team] of Object.entries(e.drops)){
+    if(team===game.team&&roster.includes(id)&&!game.starters.includes(id))archived.add(id);
+   }
+  }
+  assert.equal(game.roster.length,new Set(game.roster).size,'Duplicate roster player');
+  assert.deepEqual(roster,[...archived].sort(),'Roster mismatch in week '+through+', roster '+game.team);
  }
  for(const p of picks.filter(x=>x.keeper)){
   const id=p.playerId,end=evidence.closed['draft/'+id]?.[0]??through;

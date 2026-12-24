@@ -28,6 +28,7 @@ jobs:
           node scripts/test-gm-grades-v1.mjs
           node scripts/test-gm-insights.mjs
           node scripts/test-gm-weekly.mjs
+          node scripts/build-gm-weeks.mjs 2025 --check
           node scripts/build-gm-weeks.mjs 2026 --check
   refresh:
     needs: verify

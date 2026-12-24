@@ -1,4 +1,4 @@
-import {loadLeagueData} from './league-data.mjs';
+import {loadLeagueData,loadGMWeeks} from './league-data.mjs';
 import {buildInsights,metrics} from './gm-insights.mjs';
 
 const $=s=>document.querySelector(s);
@@ -50,8 +50,51 @@ function receipts(r){
  '<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+title+'</button>').join('')+'</div>'+
  (rows.map(move).join('')||'<p>No decisions in this category.</p>');
 }
+const historyByYear=new Map();
+let cutoff=0;
+const timeline=()=>historyByYear.get(season.year)?.weeks||[];
+const snapshot=()=>timeline()[cutoff-1];
+function periodPicker(){
+ if(!timeline().length)return '<p class="note">Weekly history unavailable. Showing season grades.</p>';
+ return '<div class="period"><label>Show<select id="period"><option value="0">Season report</option>'+
+ timeline().map(w=>'<option value="'+w.week+'" '+(w.week===cutoff?'selected':'')+'>Week '+w.week+'</option>').join('')+
+ '</select></label><span>'+ (snapshot()?snapshot().confidence+' · Through Week '+cutoff:'Full season')+'</span></div>';
+}
+function weekReport(row){
+ const prev=timeline()[cutoff-2]?.reports.find(t=>t.manager===row.manager);
+ const context={};
+ for(const key of Object.keys(metrics)){
+  if(row[key])context[key]={rank:row.ranks[key],change:prev?.[key]?row[key].score-prev[key].score:null};
+ }
+ return {...row,context};
+}
+function trend(r){
+ if(!timeline().length)return '';
+ const rows=timeline().map(w=>w.reports.find(x=>x.manager===r.manager));
+ const best=Math.min(...rows.map(t=>t.ranks.overall));
+ return '<section class="panel pad trend" aria-label="Weekly overall ranks"><div class="split"><h3>Overall rank</h3><strong>Best #'+best+'</strong></div>'+
+ '<div class="weeks">'+rows.map((t,i)=>{
+  const n=t.ranks.overall;
+  return '<button data-week="'+(i+1)+'" aria-pressed="'+(cutoff===i+1)+'" aria-label="Week '+(i+1)+', rank '+n+', score '+t.overall.score.toFixed(2)+'">'+
+  '<span>#'+n+'</span><i style="height:'+Math.round(52*(season.reports.length-n+1)/season.reports.length)+'px"></i><small>'+(i+1)+'</small></button>';
+ }).join('')+'</div><p class="note">Select a week to see cumulative grades through that week.</p></section>';
+}
+function weeklyCard(r){
+ const t=weekReport(snapshot().reports.find(x=>x.manager===r.manager));
+ return '<div class="profile-layout">'+profilePicker(r)+periodPicker()+
+ '<section id="card" tabindex="-1"><div class="panel"><div class="hero split"><div><p class="eyebrow">'+season.year+' · Week '+cutoff+
+ ' · #'+t.ranks.overall+'</p><h2>'+safe(r.manager)+'</h2></div><div class="grade-summary"><div class="big">'+t.overall.letter+
+ '</div><small>'+t.overall.score.toFixed(2)+' points</small></div></div><div class="pad"><table aria-label="Weekly grades">'+
+ '<thead><tr><th>Category</th><th>Grade</th><th>Score</th><th>Rank</th><th>Change</th></tr></thead><tbody>'+
+ Object.entries(metrics).map(([key,label])=>'<tr><td>'+label+'</td>'+(t[key]?'<td class="mark">'+t[key].letter+'</td><td>'+
+ t[key].score.toFixed(2)+'</td><td>#'+t.ranks[key]+'</td><td>'+delta(t.context[key].change)+'</td>':'<td colspan="4">No trades</td>')+'</tr>').join('')+
+ '</tbody></table><p class="note">Change compares scores with the previous week. '+t.pricedTrades+' of '+t.trades+
+ ' trades fully priced.</p></div></div>'+trend(r)+'<button class="drill" data-week="0">Full season and decisions ›</button></section></div>';
+}
+
 function leaderboard(){
- const ordered=[...season.reports].sort((a,b)=>(b[metric]?.score??-1)-(a[metric]?.score??-1));
+ const pool=snapshot()?snapshot().reports.map(weekReport):season.reports;
+ const ordered=[...pool].sort((a,b)=>(b[metric]?.score??-1)-(a[metric]?.score??-1));
  const eligible=ordered.filter(r=>r[metric]).length;
  const columns=Object.entries(metrics);
  const leaders=ordered.map(r=>{
@@ -64,12 +107,12 @@ function leaderboard(){
  }).join('');
  return '<section aria-label="Season leaderboards"><div class="split board-title"><h2>'+metrics[metric]+' rankings</h2>'+
   '<label>Rank by<select id="metric">'+columns.map(([k,title])=>'<option value="'+k+'" '+(k===metric?'selected':'')+'>'+title+'</option>').join('')+'</select></label></div>'+
-  '<p class="note instruction">Select a manager for grades and decisions.'+(eligible<ordered.length?' Managers with no trades are unranked.':'')+'</p>'+
+  periodPicker()+'<p class="note instruction">Select a manager for details.'+(eligible<ordered.length?' Managers with no trades are unranked.':'')+'</p>'+
   '<div class="panel"><table class="leaders"><caption class="sr">'+season.year+' '+metrics[metric]+' leaderboard</caption><thead><tr><th>Rank</th><th>Manager</th>'+
   columns.map(([k,title])=>'<th class="grade-cell '+(metric===k?'active':'')+'" '+(metric===k?'aria-sort="descending"':'')+'><button data-sort="'+k+'">'+title+
    (metric===k?' ↓':'')+'</button><span class="phone-grade">Grade</span></th>').join('')+
   '<th>Score</th><th class="change">Change</th></tr></thead><tbody>'+leaders+'</tbody></table></div>'+
-  '<p class="note">Rank and score follow the selected category. Change is the difference in points from last season. A dash means no comparable grade.</p></section>';
+  '<p class="note">Rank and score follow the selected category. Change is the difference in points from '+(cutoff?'the previous week':'last season')+'. A dash means no comparable grade.</p></section>';
 }
 function profilePicker(r){
  return '<div class="split profile-controls"><button data-view="board">‹ '+metrics[metric]+' rankings</button>'+
@@ -77,6 +120,7 @@ function profilePicker(r){
  '<option '+(t===r?'selected':'')+'>'+safe(t.manager)+'</option>').join('')+'</select></div>';
 }
 function board(r){
+ if(snapshot())return weeklyCard(r);
  const standing=r.context.overall.rank;
  const gap=standing-r.regular;
  const finish=r.finish===1?'Champion':r.finish?rank(r.finish):r.regular>6?'Missed playoffs':'Pending';
@@ -92,7 +136,7 @@ function board(r){
  '<p class="note">Select a category to see its decisions. Historical % shows the share of eligible 2025–26 grades at or below this score. YoY compares with the prior year.</p>'+
  '<p class="note">'+(r.trades?r.pricedTrades+' of '+r.trades+' trades fully priced. ':'')+'Through '+r.year+' · '+r.history.map(x=>x.year+' '+x.letter).join(' / ')+
  ' · Average '+r.average.toFixed(2)+'</p></div></div>'+
- '<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
+ trend(r)+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
  '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a></div>'+
  '<div class="choices">'+highlights(r,true)+highlights(r,false)+'</div><p class="note">Signed numbers estimate the contribution to GM score before category caps.</p>'+
  '<details class="panel pad"><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
@@ -128,20 +172,31 @@ function read(){
  manager=(chosen||season.reports[0]).manager;
  view=['board','profile','awards','guide','records'].includes(params.get('view'))?params.get('view'):chosen?'profile':'board';
  metric=Object.hasOwn(metrics,params.get('rank'))?params.get('rank'):'overall';
+ cutoff=timeline().find(w=>w.week===Number(params.get('week')))?.week||0;
  filter='all';
  render();
 }
-function openView(v,m,y,k=metric){
- history.pushState(null,'','#'+new URLSearchParams({view:v,gm:m,year:y,rank:k}));
+function openView(v,m,y,k=metric,w=cutoff){
+ history.pushState(null,'','#'+new URLSearchParams({view:v,gm:m,year:y,rank:k,...(w&&['profile','board'].includes(v)?{week:w}:{})}));
  read();
 }
 try{
  data=buildInsights(...await Promise.all(['gmGradesPreview','seasonGuide','seasonEndings','gmEvidenceV1'].map(loadLeagueData)));
+ await Promise.all(data.seasons.map(async s=>{
+  try{
+   const doc=await loadGMWeeks(s.year);
+   if(doc.weeks.every(w=>w.reports.length===s.reports.length&&s.reports.every(r=>w.reports.some(x=>x.manager===r.manager&&x.overall&&x.ranks?.overall))))historyByYear.set(s.year,doc);
+  }catch{ /* Annual reports remain available independently. */ }
+ }));
  year.innerHTML=data.seasons.map(s=>'<option>'+s.year+'</option>').join('');
  read();
  window.addEventListener('popstate',()=>{if(location.hash!=='#main-content') read()});
  year.onchange=()=>openView(view,manager,year.value);
  result.addEventListener('change',event=>{
+  if(event.target.id==='period'){
+   openView(view,manager,season.year,metric,Number(event.target.value));
+   $('#period').focus({preventScroll:true});
+  }
   if(event.target.id==='metric'){
    openView('board',manager,season.year,event.target.value);
    $('#metric').focus({preventScroll:true});
@@ -155,6 +210,11 @@ try{
   const b=event.target.closest('button');
   if(!b) return;
   const d=b.dataset;
+  if(d.week!==undefined){
+   openView('profile',manager,season.year,metric,Number(d.week));
+   $('#card').focus();
+   return;
+  }
   if(d.view){
    openView(d.view,manager,season.year);
    if(!b.closest('nav')){window.scrollTo(0,0);$('nav [data-view="board"]').focus({preventScroll:true})}
