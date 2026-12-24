@@ -1,0 +1,23 @@
+name: Verify GM history
+on:
+  pull_request:
+    paths: ['scripts/collect-gm-history.mjs', '.github/workflows/gm-history.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/collect-gm-history.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gm-history
+          path: gm-history-*.json
