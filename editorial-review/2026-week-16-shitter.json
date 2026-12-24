@@ -1,25 +1,29 @@
 {
   "year": 2026,
   "week": 16,
-  "status": "provisional-review-only",
-  "sourceCommit": "00ab166d67a72078e8e37f6c4ebe46c68c3ce433",
-  "evidenceCommit": null,
-  "sourceNote": "Pinned main lacks central Week 15 final and Week 16 preview receipts. Provider finals and pairings independently verified; separate data sync untouched. Do not publish until reconciled and approved.",
+  "status": "receipt-reconciled-review-only",
+  "sourceCommit": "d62a4c785b758190f92b9a7f640d2b4318c0224b",
+  "evidenceCommit": "dcff097b675223cbe4763cf696a4a33bf8480205",
+  "sourceNote": "The successful Dec. 24 postseason stage job created an immutable candidate directly on main 00ab166d67a72078e8e37f6c4ebe46c68c3ce433. Both receipts match fresh Flaim observations; the candidate has not yet been published by the separate scoring operator. Do not publish this editorial until scoring release and Commissioner approval.",
   "checked": [
     "Canonical labels and 2026 roster IDs cross-checked against identity registry, regular-season ledger score totals and provider standings",
     "All 10 Week 15 starter sums match reported totals",
     "Five Week 16 actual pairings",
     "Six Week 16 transactions and ten FAAB balances",
-    "Historical finals 2016\u20132025 and certified seed elimination and semifinal gap categories",
+    "Historical finals 2016–2025 and certified seed elimination and semifinal gap categories",
     "Official NFL schedule and Dec 23 injury updates",
-    "Published Week 15 picks 4\u20130 ATS and 2\u20132 totals",
+    "Published Week 15 picks 4–0 ATS and 2–2 totals",
     "Unique IDs, all section anchor targets, ten fictional quotes, archive entry and 1200x630 social metadata",
-    "CSS layout preview rendered via WeasyPrint at 320, 390, 768 and 1440 px; width media rules resolved for print renderer; reviewed cover and sections"
+    "CSS layout preview rendered via WeasyPrint at 320, 390, 768 and 1440 px; width media rules resolved for print renderer; reviewed cover and sections",
+    "Candidate changes exactly two new receipts plus regenerated Shitter Bowl projection; no older receipts altered",
+    "Both receipts validated with repository postseasonSections renderer and fresh provider pairings; Week 15 score and four cumulative scores matched",
+    "Prior revision browser gate passed mobile Chromium, WebKit and desktop; local headless Chromium passed widths 320/375/390/430/768/1280/1440",
+    "Current revision inserts verbatim canonical rendered bracket and consolation blocks into both issues without changing the editorial gate"
   ],
-  "predictionsMethod": "Season PF / 14 for baseline lines; round difference and total to nearest n+0.5. 60% season PPG and 40% W11\u201314 average; no player projections.",
+  "predictionsMethod": "Season PF / 14 for baseline lines; round difference and total to nearest n+0.5. 60% season PPG and 40% W11–14 average; no player projections.",
   "pending": [
-    "Central receipt",
-    "Actual interactive Chromium/WebKit mobile and desktop browser tests; chromium missing, official download returned HTTP 403",
+    "Separate scoring operator publishes and verifies candidate",
+    "Current revision CI and browser tests",
     "Commissioner approval"
   ],
   "scoringPairs": [
@@ -83,16 +87,16 @@
     ]
   ],
   "faab": {
-    "6": 20,
-    "4": 30,
-    "7": 81,
-    "10": 50,
-    "2": 0,
     "1": 0,
-    "8": 54,
-    "5": 32,
+    "2": 0,
     "3": 33,
-    "9": 56
+    "4": 30,
+    "5": 32,
+    "6": 20,
+    "7": 81,
+    "8": 54,
+    "9": 56,
+    "10": 50
   },
   "forecast": {
     "1": 106.70685714285715,
