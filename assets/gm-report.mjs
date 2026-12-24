@@ -1,3 +1,4 @@
+import {careerBoard,careerSorts} from './gm-careers.mjs';
 import {loadLeagueData,loadGMWeeks} from './league-data.mjs';
 import {buildInsights,metrics} from './gm-insights.mjs';
 
@@ -149,6 +150,48 @@ function cards(list){
  c.winners.map(x=>'<button data-year="'+x.year+'" data-manager="'+safe(x.manager)+'"><b>'+safe(x.manager)+
  ' ↗</b><small>'+x.year+' · '+safe(x.detail)+'</small></button>').join('')+'</article>').join('')+'</div>';
 }
+function career(){
+ const sort=Object.hasOwn(careerSorts,metric)?metric:'overall';
+ const rows=careerBoard(data.seasons,sort);
+ const years=data.seasons.map(s=>s.year);
+ const recent=years.at(-2)+'–'+years.at(-1);
+ const notes={
+  overall:'Each season counts equally. Select a manager for category averages and annual reports.',
+  total:'Sum of annual GM scores. Longer careers have more opportunities to add points.',
+  spread:'Lower is steadier. Population standard deviation of annual GM scores, in points. Requires two seasons.',
+  best:'Highest overall score in a single regular season.',
+  change:'Change in overall score from '+years.at(-2)+' to '+years.at(-1)+'. Both seasons required.',
+  keeper:'Only seasons with a keeper grade count. Keepers began in 2025.',
+  trade:'Only seasons in which the manager traded count.'
+ };
+ const value=x=>x==null?'—':x.toFixed(2);
+ const timeline=r=>years.map(y=>{
+  const s=r.history.find(h=>h.year===y);
+  if(!s)return '<span class="absent"><small>'+y+'</small>—</span>';
+  return '<button data-manager="'+safe(r.manager)+'" data-year="'+y+'" aria-label="'+safe(r.manager)+' '+y+', score '+value(s.overall.score)+', rank '+s.context.overall.rank+'">'+
+   '<small>'+y+'</small><b>'+value(s.overall.score)+'</b><span>#'+s.context.overall.rank+'</span></button>';
+ }).join('');
+ const content=rows.map(r=>{
+  const v=r.values,h=r.history;
+  const trend=years.map(y=>{
+   const s=h.find(x=>x.year===y);
+   return '<i style="height:'+(s?Math.max(3,Math.round((s.overall.score-60)*.9)):1)+'px"></i>';
+  }).join('');
+  return '<details class="career-row"><summary><span class="crank">'+(r.rank?rank(r.rank):'—')+
+   '</span><strong>'+safe(r.manager)+'</strong><span>'+ (r.counts[sort]??h.length)+'</span>'+
+   '<span class="spark" aria-hidden="true">'+trend+'</span><span class="peak">'+value(v.best)+' <small>'+r.peaks.join(', ')+'</small></span>'+
+   '<span class="recent">'+delta(v.change)+'</span><b class="cvalue">'+(sort==='change'?delta(r.score):value(r.score))+'</b><span class="chevron" aria-hidden="true">›</span></summary>'+
+   '<div class="career-body"><div class="career-averages">'+Object.entries(metrics).map(([key,label])=>
+    '<div><small>'+label+'</small><b>'+value(v[key])+'</b><small>'+r.counts[key]+' graded</small></div>').join('')+'</div>'+
+   '<p class="note">Total '+value(v.total)+' · Best '+value(v.best)+' ('+r.peaks.join(', ')+') · Std. dev. '+value(v.spread)+' · '+recent+' '+delta(v.change)+'</p>'+
+   '<div class="career-years">'+timeline(r)+'</div><p class="note">Select a season to open the full report. Ranks cover that season’s managers.</p></div></details>';
+ }).join('');
+ return '<section aria-label="Career rankings"><div class="split board-title"><div><p class="eyebrow">'+years[0]+'–'+years.at(-1)+' · '+rows.length+' managers</p><h2>Career rankings</h2></div>'+
+ '<label>Rank by<select id="career-sort">'+Object.entries(careerSorts).map(([k,label])=>'<option value="'+k+'" '+(k===sort?'selected':'')+'>'+label+'</option>').join('')+
+ '</select></label></div><p class="note instruction">'+(notes[sort]||'Average across seasons with a grade in this category.')+'</p>'+
+ '<div class="panel careers"><div class="career-head kicker"><span>Rank</span><span>Manager</span><span>Yrs</span><span class="spark">Trend</span><span class="peak">Best</span><span class="recent">Change</span><span>Score</span></div>'+content+
+ '</div><p class="note">Years count eligible seasons. Trends show annual overall scores from '+years[0]+' to '+years.at(-1)+'. Change compares '+recent+'. Missing grades are excluded. Before 2025, market prices and injury adjustments are unavailable.</p></section>';
+}
 function guide(){
  return '<article class="method panel"><h2>How grades work</h2>'+
  '<h3>One score, four categories</h3><p>Draft 40%, keepers 20%, trades 20% and pickups 20%. With no trades the weights become 50%, 25% and 25%. Before 2025, keepers are excluded. Draft counts twice as much as each other eligible category. Grades use rounded scores, with A starting at 93, B at 83, C at 73 and D at 63. Each band includes plus and minus grades. Scores below 60 earn F.</p>'+
@@ -161,11 +204,11 @@ function guide(){
 function render(){
  const r=season.reports.find(x=>x.manager===manager);
  year.value=season.year;
- year.disabled=['records','guide'].includes(view);
+ year.disabled=['records','guide','career'].includes(view);
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
- const note=season.year<2025&&view!=='records'&&view!=='guide'?
+ const note=season.year<2025&&!year.disabled?
   '<p class="note">Pre-keeper season · Grades use lineup production, round cost and FAAB. No historical market prices or injury adjustments.</p>':'';
- result.innerHTML=note+(view==='board'?leaderboard():view==='profile'?board(r):view==='guide'?guide():view==='records'?
+ result.innerHTML=note+(view==='career'?career():view==='board'?leaderboard():view==='profile'?board(r):view==='guide'?guide():view==='records'?
  '<h2>Record book</h2><p class="note">2020–26 · Seven graded seasons</p>'+cards(data.records):
  '<h2>'+season.year+' awards</h2><p class="note">'+season.coverage.unpriced.length+' of '+season.coverage.trades+
  ' deals lack full prices. Highway Robbery includes only fully priced deals.</p>'+cards(season.awards));
@@ -175,10 +218,10 @@ function read(){
  season=data.seasons.find(s=>s.year===+params.get('year'))||data.seasons.at(-1);
  const chosen=season.reports.find(r=>r.manager===(params.get('gm')==='Tom'?'Thommy':params.get('gm')));
  manager=(chosen||season.reports[0]).manager;
- view=['board','profile','awards','guide','records'].includes(params.get('view'))?params.get('view'):chosen?'profile':'board';
+ view=['board','profile','awards','guide','records','career'].includes(params.get('view'))?params.get('view'):chosen?'profile':'board';
  if(view==='profile'&&params.has('gm')&&!chosen)view='board';
- metric=Object.hasOwn(metrics,params.get('rank'))?params.get('rank'):'overall';
- if(!availableMetrics().some(([k])=>k===metric))metric='overall';
+ metric=Object.hasOwn(view==='career'?careerSorts:metrics,params.get('rank'))?params.get('rank'):'overall';
+ if(view!=='career'&&!availableMetrics().some(([k])=>k===metric))metric='overall';
  cutoff=timeline().find(w=>w.week===Number(params.get('week')))?.week||0;
  filter='all';
  render();
@@ -204,6 +247,10 @@ try{
    openView(view,manager,season.year,metric,Number(event.target.value));
    ($('#period')||$('#profile-picker')).focus({preventScroll:true});
   }
+  if(event.target.id==='career-sort'){
+   openView('career',manager,season.year,event.target.value,0);
+   $('#career-sort').focus({preventScroll:true});
+  }
   if(event.target.id==='metric'){
    openView('board',manager,season.year,event.target.value);
    $('#metric').focus({preventScroll:true});
@@ -223,7 +270,7 @@ try{
    return;
   }
   if(d.view){
-   openView(d.view,manager,season.year);
+   openView(d.view,manager,season.year,d.view==='career'||view==='career'?'overall':metric);
    if(!b.closest('nav')){window.scrollTo(0,0);$('nav [data-view="board"]').focus({preventScroll:true})}
   }
   if(d.sort){
