@@ -1,10 +1,10 @@
 {
   "year": 2026,
   "week": 16,
-  "status": "receipt-reconciled-review-only",
+  "status": "commissioner-approved-release-candidate",
   "sourceCommit": "d62a4c785b758190f92b9a7f640d2b4318c0224b",
   "evidenceCommit": "dcff097b675223cbe4763cf696a4a33bf8480205",
-  "sourceNote": "The successful Dec. 24 postseason stage job created an immutable candidate directly on main 00ab166d67a72078e8e37f6c4ebe46c68c3ce433. Both receipts match fresh Flaim observations; the candidate has not yet been published by the separate scoring operator. Do not publish this editorial until scoring release and Commissioner approval.",
+  "sourceNote": "The successful Dec. 24 postseason stage job created an immutable candidate directly on main 00ab166d67a72078e8e37f6c4ebe46c68c3ce433. Both receipts match fresh Flaim observations. Commissioner approved publication Dec. 24; release only after scoring PR #413 and its production parity checks succeed, and all editorial CI passes.",
   "checked": [
     "Canonical labels and 2026 roster IDs cross-checked against identity registry, regular-season ledger score totals and provider standings",
     "All 10 Week 15 starter sums match reported totals",
@@ -18,13 +18,13 @@
     "Candidate changes exactly two new receipts plus regenerated Shitter Bowl projection; no older receipts altered",
     "Both receipts validated with repository postseasonSections renderer and fresh provider pairings; Week 15 score and four cumulative scores matched",
     "Prior revision browser gate passed mobile Chromium, WebKit and desktop; local headless Chromium passed widths 320/375/390/430/768/1280/1440",
-    "Current revision inserts verbatim canonical rendered bracket and consolation blocks into both issues without changing the editorial gate"
+    "Current revision inserts verbatim canonical rendered bracket and consolation blocks into both issues without changing the editorial gate",
+    "Commissioner explicitly approved publication Dec. 24, 2026"
   ],
   "predictionsMethod": "Season PF / 14 for baseline lines; round difference and total to nearest n+0.5. 60% season PPG and 40% W11–14 average; no player projections.",
   "pending": [
-    "Separate scoring operator publishes and verifies candidate",
-    "Current revision CI and browser tests",
-    "Commissioner approval"
+    "Separate scoring operator publishes and verifies candidate (PR #413)",
+    "Final release revision CI and browser tests"
   ],
   "scoringPairs": [
     [
