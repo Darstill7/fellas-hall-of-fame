@@ -88,9 +88,15 @@ export async function checkGMReport(page,capture){
   await fits();
  }
  assert.equal(await page.locator('.career-row .crank').last().textContent(),'—');
- await page.reload({waitUntil:'domcontentloaded'});
- await page.waitForSelector('#career-sort',{timeout:5000});
- assert.equal(await page.inputValue('#career-sort'),'keeper');
+ // Exercise the shared career URL in a fresh tab, without reloading the
+ // long-running profile session twice on mobile WebKit.
+ const shared=await page.context().newPage();
+ try{
+  await shared.goto(page.url(),{waitUntil:'domcontentloaded',timeout:15000});
+  await shared.waitForSelector('#career-sort',{timeout:5000});
+  assert.equal(await shared.inputValue('#career-sort'),'keeper');
+  assert.equal(await shared.locator('.career-row').count(),12);
+ }finally{await shared.close()}
  await click('.career-row summary');
  await fits();
  await click('.career-row[open] [data-year="2024"]');
