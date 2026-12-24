@@ -9,7 +9,7 @@ const names=rows=>rows.map(r=>r.name).join(', ');
 // This compares decisions on one scale without refitting the entire league.
 function decisions(season,r,ref){
  const own=season.receipts.filter(e=>e.manager===r.manager);
- const weight=10/(r.trades?5:4);
+ const weight=10/(3+Number(Boolean(r.keeper))+Number(Boolean(r.trades)));
  const rows=own.filter(e=>e.source!=='trade').map(e=>{
   const sd=ref[{draft:'D',keeper:'K',pickup:'P'}[e.source]].sd;
   const impact=e.value*weight*(e.source==='draft'?2:1)/sd;

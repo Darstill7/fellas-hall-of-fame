@@ -38,7 +38,7 @@ function highlights(r,positive){
 }
 function table(r){
  return '<table aria-label="Category grades"><thead><tr><th>Category</th><th>Grade</th><th>Score</th><th>Rank</th><th>Hist.</th><th>YoY</th></tr></thead><tbody>'+
- Object.entries(metrics).map(([k,title])=>{
+ availableMetrics().map(([k,title])=>{
   const g=r[k],c=r.context[k];
   return '<tr><td><button class="drill" data-filter="'+(k==='overall'?'all':k)+'">'+title+' ›</button></td>'+(g?'<td class="mark" title="'+gradeText(g.letter)+'">'+g.letter+'</td><td>'+g.score.toFixed(2)+
    '</td><td>'+c.rank+'/'+c.count+'</td><td>'+c.percentile+'%</td><td>'+delta(c.change)+'</td>':'<td colspan="5">No trades</td>')+'</tr>';
@@ -86,17 +86,20 @@ function weeklyCard(r){
  ' · #'+t.ranks.overall+'</p><h2>'+safe(r.manager)+'</h2></div><div class="grade-summary"><div class="big">'+t.overall.letter+
  '</div><small>'+t.overall.score.toFixed(2)+' points</small></div></div><div class="pad"><table aria-label="Weekly grades">'+
  '<thead><tr><th>Category</th><th>Grade</th><th>Score</th><th>Rank</th><th>Change</th></tr></thead><tbody>'+
- Object.entries(metrics).map(([key,label])=>'<tr><td>'+label+'</td>'+(t[key]?'<td class="mark">'+t[key].letter+'</td><td>'+
+ availableMetrics().map(([key,label])=>'<tr><td>'+label+'</td>'+(t[key]?'<td class="mark">'+t[key].letter+'</td><td>'+
  t[key].score.toFixed(2)+'</td><td>#'+t.ranks[key]+'</td><td>'+delta(t.context[key].change)+'</td>':'<td colspan="4">No trades</td>')+'</tr>').join('')+
  '</tbody></table><p class="note">Change compares scores with the previous week. '+t.pricedTrades+' of '+t.trades+
  ' trades fully priced.</p></div></div>'+trend(r)+'<button class="drill" data-week="0">Full season and decisions ›</button></section></div>';
 }
 
+function availableMetrics(){
+ return Object.entries(metrics).filter(([key])=>key!=='keeper'||season.reports.some(r=>r.keeper));
+}
 function leaderboard(){
  const pool=snapshot()?snapshot().reports.map(weekReport):season.reports;
  const ordered=[...pool].sort((a,b)=>(b[metric]?.score??-1)-(a[metric]?.score??-1));
  const eligible=ordered.filter(r=>r[metric]).length;
- const columns=Object.entries(metrics);
+ const columns=availableMetrics();
  const leaders=ordered.map(r=>{
   const g=r[metric],c=r.context[metric];
   return '<tr'+(r.manager===manager?' class="selected"':'')+'><td class="ordinal">'+(c?rank(c.rank):'—')+
@@ -148,7 +151,7 @@ function cards(list){
 }
 function guide(){
  return '<article class="method panel"><h2>How grades work</h2>'+
- '<h3>One score, four categories</h3><p>Draft 40%, keepers 20%, trades 20% and pickups 20%. With no trades the weights become 50%, 25% and 25%. Grades use rounded scores, with A starting at 93, B at 83, C at 73 and D at 63. Each band includes plus and minus grades. Scores below 60 earn F.</p>'+
+ '<h3>One score, four categories</h3><p>Draft 40%, keepers 20%, trades 20% and pickups 20%. With no trades the weights become 50%, 25% and 25%. Before 2025, keepers are excluded. Draft counts twice as much as each other eligible category. Grades use rounded scores, with A starting at 93, B at 83, C at 73 and D at 63. Each band includes plus and minus grades. Scores below 60 earn F.</p>'+
  '<h3>Ownership and value</h3><p>Starts count during each ownership period. Weekly value compares points to the lowest third of starters at the position. Defenses use the fifth and sixth scores. Draft cost falls by round. Unused, untraded picks in rounds 13–15 are protected. A trade closes the pick with half the remaining market adjustment. Three injury cases receive 10% loss relief.</p>'+
  '<h3>Keepers, trades and pickups</h3><p>Keepers combine market price, available production and starts. A reach beyond ten picks on the keeper-adjusted board costs half a unit per additional pick, capped at ten. Trades use production (70%) and available market comparisons (30%). Six deals lack full pricing. Pickups deduct about 0.27 value units per FAAB dollar.</p>'+
  '<h3>Decision rankings</h3><p>Contributions use fixed category scales and weights before caps. They exclude baseline offsets. Trade contributions include priced resales. A draft steal adds at least one estimated GM point in rounds 11–15. Diamond in the Rough covers rounds 11–15. Highway Robbery uses the largest spread between fully priced trade sides, weighted 70% production and 30% market. Positive and negative decisions are shown separately.</p>'+
@@ -172,6 +175,7 @@ function read(){
  manager=(chosen||season.reports[0]).manager;
  view=['board','profile','awards','guide','records'].includes(params.get('view'))?params.get('view'):chosen?'profile':'board';
  metric=Object.hasOwn(metrics,params.get('rank'))?params.get('rank'):'overall';
+ if(!availableMetrics().some(([k])=>k===metric))metric='overall';
  cutoff=timeline().find(w=>w.week===Number(params.get('week')))?.week||0;
  filter='all';
  render();

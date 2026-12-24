@@ -45,3 +45,17 @@ Each column includes only completed games and transactions through that football
 - Only complete regular-season data passes. The newest open snapshot can receive corrections until the next cutoff. Older snapshots and the final are locked. Investigate discrepancies before replacing any locked data. A failed validation or rejected push leaves the previous hub data intact. Check the Actions run for diagnostics.
 - The job requires main to accept the repository workflow token for generated data commits. Website publication is separate. Read the snapshots with `loadGMWeeks(year)` in the hub loader.
 - For another year, provision the central draft receipts, roster IDs, rules including draft completion and first Tuesday, position map, market records, trades and injury evidence in the GM season configuration. Keep expected final totals absent until certified. Missing quotes receive no market credit. For offline replay supply a normalized annual fixture. Older seasons require independent ownership and scoring validation.
+
+## Earlier Sleeper seasons
+
+The commissioner confirmed that keepers began in 2025. Prior seasons use two parts draft, one part pickups and one part trades if applicable. No manager receives a keeper grade or rank. This rule was tested on a synthetic 13-week calendar. The historical seasons below have no published GM grades in this release.
+
+| Season | Sleeper draft ID | Regular weeks | Pick and roster matches | Hub starts |
+|---|---|---:|---:|---:|
+| 2020 | 561248176769576960 | 13 | 150 | 1,170 |
+| 2021 | 668633299786244097 | 13 | 150 | 1,170 |
+| 2022 | 857125408712310785 | 14 | 150 | 1,257 |
+| 2023 | 946275261279055873 | 14 | 150 | 1,259 |
+| 2024 | 1134248931308802049 | 14 | 150 | 1,258 |
+
+The audit compared Sleeper pick number and roster ID with the archived draft engine and counted unique drafted player IDs. Before grading, reconcile player identities, owner intervals, historical market inputs and scoring settings. The central draft receipt feed currently skips 2020–24.

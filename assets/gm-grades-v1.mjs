@@ -165,11 +165,11 @@ function report(manager,rows,receipts,reference,elapsed){
  function category(source,{mean,sd}){
   return scale((sum(own.filter(e=>e.source===source),e=>e.value)-elapsed*mean)/sd);
  }
- const draft=category('draft',reference.D),keeper=category('keeper',reference.K);
+ const draft=category('draft',reference.D),keeper=own.some(e=>e.source==='keeper')?category('keeper',reference.K):null;
  const pickup=category('pickup',reference.P);
- return {manager,draft:grade(draft),keeper:grade(keeper),pickup:grade(pickup),
+ return {manager,draft:grade(draft),keeper:keeper===null?null:grade(keeper),pickup:grade(pickup),
   trade:trading===null?null:grade(trading),pricedTrades:priced.length,trades:sides.length,
-  overall:grade((2*draft+keeper+pickup+(trading??0))/(sides.length?5:4))};
+  overall:grade((2*draft+(keeper??0)+pickup+(trading??0))/(3+Number(keeper!==null)+Number(trading!==null)))};
 }
 
 // Callers must supply an as-of ledger. No future starts or undated acquisitions.

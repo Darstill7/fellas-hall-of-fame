@@ -75,3 +75,17 @@ assert.throws(()=>weeklyInputs(data,2025,removed,9),/Roster mismatch/);
 archived.games.find(g=>g.team===4).roster.push('11994');
 assert.deepEqual(replay(data,2025,removed),priorWeeks.slice(0,9));
 console.log('Verified 2025 published reports, 1,260 starts and Tuesday roster boundary');
+
+// The league played without keepers through 2024. Exercise both denominator
+// paths on the synthetic 13-week calendar, with and without a trade.
+season.rules.keepersPerTeam=0;
+for(const p of next.draftReceipts.rows)if(p.year===2027)p.keeper=false;
+const noKeepers=replay(next,2027,short);
+assert(noKeepers[0].reports.some(r=>r.trade)&&noKeepers[0].reports.some(r=>!r.trade));
+for(const w of noKeepers)for(const r of w.reports){
+ assert.equal(r.keeper,null);
+ assert.equal(r.ranks.keeper,null);
+ const score=(2*r.draft.score+r.pickup.score+(r.trade?.score??0))/(r.trade?4:3);
+ assert(Math.abs(score-r.overall.score)<.011);
+}
+console.log('Verified pre-keeper weights with and without trades');
