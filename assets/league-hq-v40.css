@@ -308,3 +308,18 @@
  .hq-v70.home-overview #news .story.hangover{padding:24px}
  .hq-v70.home-overview #news .story.hangover strong{font-size:clamp(27px,2.6vw,36px)}
 }
+
+/* Shared playoff results on League HQ and Scores */
+body:not(.home-overview) .post-home{display:none}
+.post-board{margin:0 0 14px;min-width:0;font-variant-numeric:tabular-nums}
+.post-board h3,.post-board summary{font:700 14px/1.4 system-ui;color:var(--gold);margin:0;padding:10px 0}
+.post-board summary{cursor:pointer}
+.post-board a,.post-board button{display:inline-flex;align-items:center;min-height:44px}
+.post-board a:hover{text-decoration:underline}
+.post-game,.post-total,.post-links{display:flex;align-items:center;justify-content:space-between;gap:5px;border-bottom:1px solid var(--line);font-size:14px}
+.post-game a{flex:1;overflow-wrap:anywhere}
+.post-game a:last-child{justify-content:flex-end}
+.post-game strong{white-space:nowrap}
+.post-links a{color:var(--gold);font-size:13px;font-weight:650}
+.post-board button{margin-right:1rem}
+@media(max-width:360px){.post-game,.post-board h3{font-size:12px}}
