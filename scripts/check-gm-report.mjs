@@ -79,4 +79,31 @@ export async function checkGMReport(page,capture){
  await click('[data-view="board"]');
  await page.selectOption('#year','2026');
  await page.selectOption('#metric','trade');
+ await click('[data-view="career"]');
+ assert.equal(await page.locator('.career-row').count(),12);
+ assert.equal(await page.locator('.career-row strong').first().textContent(),'Mitch');
+ for(const [sort,leader] of [['total','Mitch'],['spread','Thommy'],['change','Birch'],['keeper','Mitch']]){
+  await page.selectOption('#career-sort',sort);
+  assert.equal(await page.locator('.career-row strong').first().textContent(),leader);
+  await fits();
+ }
+ assert.equal(await page.locator('.career-row .crank').last().textContent(),'—');
+ // Exercise the shared career URL in a fresh tab, without reloading the
+ // long-running profile session twice on mobile WebKit.
+ const shared=await page.context().newPage();
+ try{
+  await shared.goto(page.url(),{waitUntil:'domcontentloaded',timeout:15000});
+  await shared.waitForSelector('#career-sort',{timeout:5000});
+  assert.equal(await shared.inputValue('#career-sort'),'keeper');
+  assert.equal(await shared.locator('.career-row').count(),12);
+ }finally{await shared.close()}
+ await click('.career-row summary');
+ await fits();
+ await click('.career-row[open] [data-year="2024"]');
+ assert.equal(await page.inputValue('#year'),'2024');
+ assert.equal(await page.locator('#card h2').textContent(),'Mitch');
+ await fits();
+ await click('[data-view="board"]');
+ await page.selectOption('#year','2026');
+ await page.selectOption('#metric','trade');
 }

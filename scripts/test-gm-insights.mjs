@@ -40,3 +40,30 @@ const reports=copy[0].seasons[0].reports;
 reports[1].overall=reports[0].overall;
 assert.equal(buildInsights(...copy).seasons[0].awards[0].winners.length,2);
 console.log('GM insights passed: ranks, awards, records, ties, results and receipts');
+
+const {careerBoard,careerSorts}=await import('../assets/gm-careers.mjs');
+const career=careerBoard(result.seasons);
+assert.equal(career.length,12);
+assert.equal(career.reduce((n,r)=>n+r.counts.overall,0),70);
+for(const row of career){
+ const history=result.seasons.flatMap(s=>s.reports.filter(r=>r.manager===row.manager));
+ assert.equal(row.values.overall,history.at(-1).average);
+ assert.deepEqual(row.peaks,history.filter(r=>r.overall.score===row.values.best).map(r=>r.year));
+ for(const key of Object.keys(metrics)){
+  const grades=history.flatMap(r=>r[key]?[r[key].score]:[]);
+  assert.equal(row.counts[key],grades.length);
+  assert.equal(row.values[key],grades.length?Math.round(grades.reduce((a,x)=>a+Math.round(x*100),0)/grades.length)/100:null);
+ }
+}
+const sample=(year,a,b)=>({year,reports:[{manager:'A',overall:{score:a}},...(b==null?[]:[{manager:'B',overall:{score:b}}])]});
+const fixture=[sample(2024,70,80),sample(2022,90)];
+assert.deepEqual(careerBoard(fixture).map(r=>r.rank),[1,1]);
+assert.deepEqual(careerBoard(fixture,'spread').map(r=>r.score),[10,null]);
+assert.deepEqual(careerBoard(fixture,'change').map(r=>r.score),[null,null]);
+assert.throws(()=>careerBoard([...fixture,fixture[0]]),/Invalid annual/);
+for(const sort of Object.keys(careerSorts)){
+ const rows=careerBoard(result.seasons,sort);
+ assert.deepEqual(rows,careerBoard([...result.seasons].reverse(),sort));
+ for(const r of rows)assert.equal(r.rank,r.score==null?null:1+rows.filter(x=>x.score!=null&&(sort==='spread'?x.score<r.score:x.score>r.score)).length);
+}
+console.log('Career rankings verified for 12 managers and 70 reports');
