@@ -1,0 +1,109 @@
+{
+  "year": 2026,
+  "week": 16,
+  "status": "provisional-review-only",
+  "sourceCommit": "00ab166d67a72078e8e37f6c4ebe46c68c3ce433",
+  "evidenceCommit": null,
+  "sourceNote": "Pinned main lacks central Week 15 final and Week 16 preview receipts. Provider finals and pairings independently verified; separate data sync untouched. Do not publish until reconciled and approved.",
+  "checked": [
+    "Canonical labels and 2026 roster IDs cross-checked against identity registry, regular-season ledger score totals and provider standings",
+    "All 10 Week 15 starter sums match reported totals",
+    "Five Week 16 actual pairings",
+    "Six Week 16 transactions and ten FAAB balances",
+    "Historical finals 2016\u20132025 and certified seed elimination and semifinal gap categories",
+    "Official NFL schedule and Dec 23 injury updates",
+    "Published Week 15 picks 4\u20130 ATS and 2\u20132 totals",
+    "Unique IDs, all section anchor targets, ten fictional quotes, archive entry and 1200x630 social metadata",
+    "CSS layout preview rendered via WeasyPrint at 320, 390, 768 and 1440 px; width media rules resolved for print renderer; reviewed cover and sections"
+  ],
+  "predictionsMethod": "Season PF / 14 for baseline lines; round difference and total to nearest n+0.5. 60% season PPG and 40% W11\u201314 average; no player projections.",
+  "pending": [
+    "Central receipt",
+    "Actual interactive Chromium/WebKit mobile and desktop browser tests; chromium missing, official download returned HTTP 403",
+    "Commissioner approval"
+  ],
+  "scoringPairs": [
+    [
+      1,
+      108.58,
+      7,
+      140.34
+    ],
+    [
+      2,
+      113.98,
+      10,
+      104.36
+    ],
+    [
+      3,
+      103.68,
+      5,
+      143.8
+    ],
+    [
+      8,
+      104.6,
+      9,
+      79.28
+    ],
+    [
+      4,
+      111.9,
+      null,
+      null
+    ],
+    [
+      6,
+      107.04,
+      null,
+      null
+    ]
+  ],
+  "previewPairs": [
+    [
+      1,
+      10
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      5,
+      8
+    ]
+  ],
+  "faab": {
+    "6": 20,
+    "4": 30,
+    "7": 81,
+    "10": 50,
+    "2": 0,
+    "1": 0,
+    "8": 54,
+    "5": 32,
+    "3": 33,
+    "9": 56
+  },
+  "forecast": {
+    "1": 106.70685714285715,
+    "2": 109.58828571428572,
+    "3": 95.18971428571429,
+    "4": 129.666,
+    "5": 96.9662857142857,
+    "6": 127.08114285714285,
+    "7": 119.78942857142859,
+    "8": 110.59428571428572,
+    "9": 84.42771428571427,
+    "10": 113.92942857142856
+  }
+}
