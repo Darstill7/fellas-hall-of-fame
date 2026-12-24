@@ -8,6 +8,7 @@ import {renderFranchisePostseason} from './franchise-postseason.mjs';
 import {renderHQBriefing,enhanceHQFranchise} from './league-hq-v40.mjs';
 import {mountCompetitiveIntelligence} from './league-hq-competitive-v40.mjs';
 import {mountHistoricalDiscovery} from './league-hq-history-v40.mjs';
+import {publicationDay,rankStories,weekResults} from './league-center.mjs';
 const names=fellasLeague.managers;
 const norm=n=>normalizeManager(n);
 const cents=n=>Math.round(n*100);
@@ -36,8 +37,45 @@ const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDi
 const profileURL=name=>'managers/profile.html?manager='+encodeURIComponent(normalizeManager(name));
 const record=r=>r.w+'–'+r.l+(r.t?'–'+r.t:'');
 function render(d){document.getElementById('cutoff').textContent='Through Week '+d.week+' · 2026';const pulse=document.getElementById('pulse');pulse.replaceChildren();for(const [label,title,sub] of [['Standings leader',d.standings[0].name,record(d.standings[0])+' · '+d.standings[0].streak],['Weekly scoring king',d.leaders.map(r=>r.name).join(' / '),fmt(d.leaders[0].latest)+' PF']]){const card=el('div',null,'pulse-card');card.append(el('small',label),el('strong',title),el('b',sub));pulse.append(card)}
- const panel=document.getElementById('standings');panel.replaceChildren();const header=el('div',null,'standing head');for(const x of ['#','MANAGER','W–L','PF','RUN'])header.append(el('span',x));panel.append(header);for(const [i,r] of d.standings.entries()){const a=el('a',null,'standing home-franchise-link');a.href=profileURL(r.name);a.append(el('span',String(i+1),'rank'),el('strong',r.name),el('span',record(r)),el('span',fmt(r.pf)),el('span',r.streak,r.streak[0]==='W'?'win':r.streak[0]==='L'?'loss':''));panel.append(a)}
- const games=document.getElementById('matchups');games.replaceChildren();for(const g of d.latest){const row=el('div',null,'matchup');row.append(el('span',norm(g.home)),el('b',fmt(g.homeScore)+' – '+fmt(g.awayScore)),el('span',norm(g.away)));games.append(row)}}
+ const panel=document.getElementById('standings');panel.replaceChildren();const header=el('div',null,'standing head');for(const x of ['#','MANAGER','W–L','PF','RUN'])header.append(el('span',x));panel.append(header);for(const [i,r] of d.standings.entries()){const a=el('a',null,'standing home-franchise-link');a.href=profileURL(r.name);a.dataset.franchise=r.name;a.append(el('span',String(i+1),'rank'),el('strong',r.name),el('span',record(r)),el('span',fmt(r.pf)),el('span',r.streak,r.streak[0]==='W'?'win':r.streak[0]==='L'?'loss':''));panel.append(a)}
+ const games=document.getElementById('matchups');
+ const label=el('label','Browse regular season','score-week');
+ const picker=el('select');
+ for(let week=d.week;week>=1;week--){
+  const option=el('option','Week '+week);
+  option.value=String(week);
+  picker.append(option);
+ }
+ label.append(picker);
+ games.before(label);
+ games.setAttribute('aria-live','polite');
+ function draw(){
+  const week=Number(picker.value);
+  let matches;
+  try{matches=week===d.week?d.latest:weekResults(d.history,week)}
+  catch{games.replaceChildren(el('p','Results unavailable for this week. Choose another week.'));return}
+  const team=document.getElementById('my-manager')?.value;
+  games.replaceChildren();
+  for(const g of matches){
+   const row=el('div',null,'matchup');
+   const home=norm(g.home),away=norm(g.away);
+   row.dataset.pair=JSON.stringify([home,away]);
+   row.classList.toggle('my-franchise',[home,away].includes(team));
+   const link=name=>{
+    const a=el('a',name);
+    a.href=profileURL(name);
+    return a;
+   };
+   row.append(link(home),el('b',fmt(g.homeScore)+' – '+fmt(g.awayScore)),link(away));
+   games.append(row);
+  }
+ }
+ picker.addEventListener('change',()=>{
+  document.getElementById('matchups-heading').textContent='Week '+picker.value+' · Final';
+  draw();
+ });
+ draw();
+}
 
 function renderMedian(d){
  const host=document.getElementById('standings');if(!host||!d.median)return;
@@ -102,6 +140,10 @@ function recentResults(d,name){
  return fold;
 }
 function renderPersonal(d,race,name){
+ for(const row of document.querySelectorAll('#standings [data-franchise],#matchups [data-pair]')){
+  const selected=row.dataset.pair?JSON.parse(row.dataset.pair).includes(name):row.dataset.franchise===name;
+  row.classList.toggle('my-franchise',!!name&&selected);
+ }
  const report=document.querySelector('[data-gm-preview]');
  if(report)report.href='analytics/gm-report.html'+(names.includes(name)?'#gm='+encodeURIComponent(name):'');
  const host=document.getElementById('my-team');host.replaceChildren();const compact=document.body.classList.contains('personal-v51');const p=buildPersonalDashboard(d,race,name);const clean=document.body.classList.contains('hq-v60');if(clean){const records=document.querySelector('[data-hq60-records]');if(records){records.href='analytics/records.html'+(name?'?manager='+encodeURIComponent(name):'');records.firstChild.textContent=name?'Records I own ':'Record Book ';}document.body.classList.toggle('hq60-has-team',!!p);}const hq=document.body.classList.contains('league-hq-v40');if(hq){renderHQBriefing(d,p);mountCompetitiveIntelligence(document.getElementById('hq40-competition'),d,race,name);mountHistoricalDiscovery(document.getElementById('hq40-history'),d,name)}if(!p){host.append(el('p','Choose your franchise to personalize this device. No account required.','source-note'));return}
@@ -147,7 +189,7 @@ export async function refreshEditorialFeed(doc=document, fetcher=fetch){
   {key:'hangover',archive:'tuesday-hangover/',selector:'main section.game',link:'a[href]',title:'h2',meta:'.kicker',pattern:/^\d{4}-week-\d{1,2}\.html$/,label:'THE TUESDAY HANGOVER',cta:'Read the roast ↗'},
   {key:'shitter',archive:'weekly-shitter/',selector:'main a.story',link:null,title:'h3',meta:'.story-info .eyebrow',pattern:/^issue-\d+\.html$/,label:'THE WEEKLY SHITTER',cta:'Read the issue ↗'}
  ];
- await Promise.all(series.map(async s=>{
+ const stories=await Promise.all(series.map(async s=>{
   const card=doc.querySelector('[data-news="'+s.key+'"]');if(!card)return;
   try{
    const archiveURL=new URL(s.archive,doc.baseURI);
@@ -169,11 +211,19 @@ export async function refreshEditorialFeed(doc=document, fetcher=fetch){
    const make=(tag,value)=>{const e=doc.createElement(tag);e.textContent=value;return e};
    card.href=target.href;
    card.replaceChildren(make('small',s.label+' · '+meta),make('strong',title),make('b',s.cta));
+   return {card,day:publicationDay(meta)};
   }catch{
    // Fail closed: archive access remains available, but no unverified issue is promoted.
    card.href=s.archive;
    card.replaceChildren(...[['small',s.label],['strong','Browse published editions'],['b','Open archive ↗']].map(([tag,value])=>{const e=doc.createElement(tag);e.textContent=value;return e}));
   }
  }));
+ const lead=rankStories(stories);
+ const other=doc.querySelector('[data-news="hangover"]');
+ if(lead&&other&&lead.card!==other&&other.parentElement&&other.parentElement===lead.card.parentElement){
+  other.before(lead.card);
+  lead.card.classList.add('lead-story');
+  other.classList.add('secondary-story');
+ }
 }
 if(typeof document!=='undefined')void refreshEditorialFeed();
