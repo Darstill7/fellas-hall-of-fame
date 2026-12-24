@@ -134,6 +134,28 @@ export function weeklyInputs(inputs,year,weeks,through){
     if(team===game.team&&roster.includes(id)&&!game.starters.includes(id))archived.add(id);
    }
   }
+  // Older Sleeper snapshots sometimes retain locked starters after a
+  // Monday move, or include bench additions from the next waiver run.
+  // These adjustments affect only roster comparison, never the ledger.
+  if(year>=2020&&year<=2024){
+   for(const event of weeks[through-1].events){
+    const when=weekOf(rules,event.time);
+    if(when===through+1){
+     for(const [id,team] of Object.entries(event.adds)){
+      if(team===game.team&&!roster.includes(id)&&!game.starters.includes(id))archived.delete(id);
+     }
+    }
+    if(when!==through)continue;
+    const lockedTrade=event.type==='trade'&&Object.entries(event.drops).some(([id,team])=>
+     weeks[through-1].games.some(g=>g.team===team&&g.starters.includes(id)));
+    for(const [id,team] of Object.entries(event.drops)){
+     if(team===game.team&&!roster.includes(id)&&(game.starters.includes(id)||lockedTrade))archived.delete(id);
+    }
+    if(lockedTrade)for(const [id,team] of Object.entries(event.adds)){
+     if(team===game.team&&roster.includes(id)&&!game.starters.includes(id))archived.add(id);
+    }
+   }
+  }
   assert.equal(game.roster.length,new Set(game.roster).size,'Duplicate roster player');
   assert.deepEqual(roster,[...archived].sort(),'Roster mismatch in week '+through+', roster '+game.team);
  }

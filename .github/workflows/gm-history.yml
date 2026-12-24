@@ -1,7 +1,8 @@
 name: Verify GM history
 on:
+  workflow_dispatch:
   pull_request:
-    paths: ['scripts/collect-gm-history.mjs', '.github/workflows/gm-history.yml']
+    paths: ['scripts/*gm*.mjs', 'scripts/fixtures/gm-*.json', 'data/fellas-gm-*.json', 'data/fellas-central-player-starts-v1.json', 'assets/gm-*.mjs', '.github/workflows/gm-history.yml']
 permissions:
   contents: read
 jobs:
@@ -15,9 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node scripts/build-gm-history.mjs --check
       - run: node scripts/collect-gm-history.mjs
+        if: github.event_name == 'workflow_dispatch'
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with:
           name: gm-history
           path: gm-history-*.json

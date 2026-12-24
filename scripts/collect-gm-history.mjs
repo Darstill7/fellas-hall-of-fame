@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {sources,collect} from './build-gm-weeks.mjs';
 import {replay} from './gm-weekly.mjs';
-import {gzipSync} from 'node:zlib';
+
 import {setTimeout as delay} from 'node:timers/promises';
 const inputs=sources(),cache=new Map();
 async function get(path){
@@ -41,8 +41,6 @@ for(let year=2024;year>=2020;year--){
  }
  const json=JSON.stringify({picks,evidence,weeks,names});
  writeFileSync('gm-history-'+year+'.json',json);
- const encoded=gzipSync(json).toString('base64');
- for(const part of encoded.match(/.{1,3000}/g))console.log('GM_DATA_'+year+' '+part);
  console.log(year,replay(inputs,year,weeks).at(-1).coverage.starts);
  }catch(err){failures++;console.error(year,String(err).slice(0,600))}
 }

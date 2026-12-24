@@ -37,7 +37,8 @@ const expected={"2026": {"Mitch": ["A+", "A+", "B", "D", "B+", 88.11, 97.06],
  "Stilly": ["C−", "B", "C", "C+", "C", 75.91, 70.18],
  "Birch": ["B", "D", "C", "C−", "C", 74.88, 83.65],
  "Kuhl": ["C−", "D+", "B", "C+", "C", 74.65, 71.63]}};
-for(const season of result.seasons){
+assert.deepEqual(result.seasons.map(s=>s.year),[2020,2021,2022,2023,2024,2025,2026]);
+for(const season of result.seasons.slice(-2)){
  const {year,reports,coverage,receipts}=season;
  assert.equal(reports.length,10);
  assert.equal(coverage.unpriced.length,year===2025?2:4);
@@ -55,7 +56,7 @@ for(const season of result.seasons){
   for(const s of p.starts) assert.ok(s.week>=p.begin&&s.week<=p.end);
  }
 }
-const [past,current]=result.seasons;
+const [past,current]=result.seasons.slice(-2);
 assert.equal(past.receipts.filter(e=>e.relief).length,2);
 assert.equal(current.receipts.filter(e=>e.relief).length,1);
 const stafford=current.receipts.find(e=>e.source==='keeper'&&e.id==='421');

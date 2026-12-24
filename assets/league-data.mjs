@@ -4,6 +4,7 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
+ gmHistoryV1:'fellas-gm-history-v1.json',
  gmEvidenceV1:'fellas-gm-evidence-v1.json',
  ...Object.fromEntries([2020,2021,2022,2023,2024,2025,2026].map(year=>['draftScores'+year,'../data-integrity/nfl-season-scoring/'+year+'.json'])),
  draftExtension:'fellas-draft-extension-2026.json',
@@ -142,7 +143,7 @@ const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','pl
 export function loadLeagueData(key){
  if(key==='gmGradesPreview'){
   if(!pending.has(key)){
-   const inputs=['draftReceipts','acquisitionReceipts','trades','playerStarts','gmEvidenceV1'];
+   const inputs=['draftReceipts','acquisitionReceipts','trades','playerStarts','gmEvidenceV1','gmHistoryV1'];
    pending.set(key,Promise.all([import('./gm-grades-v1.mjs'),...inputs.map(loadLeagueData)])
     .then(([engine,...values])=>engine.buildGMGrades(Object.fromEntries(inputs.map((k,i)=>[k,values[i]]))))
     .catch(error=>{pending.delete(key);throw error}));
