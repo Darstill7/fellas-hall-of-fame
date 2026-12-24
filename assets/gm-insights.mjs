@@ -9,11 +9,11 @@ const names=rows=>rows.map(r=>r.name).join(', ');
 // This compares decisions on one scale without refitting the entire league.
 function decisions(season,r,ref){
  const own=season.receipts.filter(e=>e.manager===r.manager);
- const weight=10/(r.trades?5:4);
+ const weight=10/(3+Number(Boolean(r.keeper))+Number(Boolean(r.trades)));
  const rows=own.filter(e=>e.source!=='trade').map(e=>{
   const sd=ref[{draft:'D',keeper:'K',pickup:'P'}[e.source]].sd;
   const impact=e.value*weight*(e.source==='draft'?2:1)/sd;
-  return {...e,points:round(sum(e.starts,s=>s.points)),impact};
+  return {...e,seasonWeeks:season.weeks,points:round(sum(e.starts,s=>s.points)),impact};
  });
  for(const t of season.tradeSides.filter(t=>t.manager===r.manager)){
   const incoming=own.filter(e=>e.tx===t.id);
@@ -36,7 +36,7 @@ function tendencies(history){
  if(history.filter(r=>r.trade).length>=2&&history.every(r=>r.trade?.score>=80)) result.push('The Negotiator');
  if(cheap.length>=5&&sum(cheap,e=>e.impact)>=3) result.push('The Bargain Hunter');
  if(all.filter(e=>e.source==='trade').length>=5&&all.some(e=>e.impact>=2)&&all.some(e=>e.impact<=-2)) result.push('The Gunslinger');
- if(picks.length&&picks.filter(e=>!e.sale&&e.end===14).length/picks.length>=.6) result.push('The Loyalist');
+ if(picks.length&&picks.filter(e=>!e.sale&&e.end===e.seasonWeeks).length/picks.length>=.6) result.push('The Loyalist');
  return result;
 }
 
@@ -84,12 +84,12 @@ function highlights(reports,annual){
 }
 
 export function buildInsights(grades,guide,endings,model){
- const all=grades.seasons.flatMap(s=>s.reports.map(r=>({...r,year:s.year,moves:decisions(s,r,model.reference)})));
+ const all=grades.seasons.flatMap(s=>s.reports.map(r=>({...r,year:s.year,weeks:s.weeks,moves:decisions(s,r,model.reference)})));
  for(const r of all){
   const standings=guide[r.year].standings;
   const index=standings.findIndex(x=>x.name===r.manager);
   const team=standings[index];
-  if(!team||team.games!==14) throw Error('Incomplete GM standings');
+  if(!team||team.games!==r.weeks) throw Error('Incomplete GM standings');
   r.regular=index+1;
   r.record=[team.w,team.l,...(team.t?[team.t]:[])].join('–');
   r.finish=endings.managers[r.manager]?.find(x=>x.year===r.year)?.finalRank??null;

@@ -26,10 +26,17 @@ export async function checkGMReport(page,capture){
  assert.match(await page.locator('#card').innerText(),/Champion/);
  const historyLink=page.locator('#card .return-links a').first();
  assert.equal(await historyLink.getAttribute('href'),'../managers/profile.html?manager=Scott&gmYear=2025#gm');
+ // Reload the weekly profile once, then verify the annual view on the same page.
+ await click('[data-week="9"]');
+ const weekCard=await page.locator('#card').innerText();
  await page.reload({waitUntil:'domcontentloaded'});
  await page.waitForSelector('#card');
  assert.equal(await page.locator('#card h2').textContent(),'Scott');
  assert.equal(await page.locator('#year').inputValue(),'2025');
+ assert.equal(await page.inputValue('#period'),'9');
+ assert.equal(await page.locator('#card').innerText(),weekCard);
+ await page.selectOption('#period','0');
+ assert.match(await page.locator('#card').innerText(),/Champion/);
  for(const view of ['awards','records']){
   await click('[data-view="'+view+'"]');
   assert.equal(await page.locator('.cards article').count(),8);
@@ -44,4 +51,21 @@ export async function checkGMReport(page,capture){
  assert.equal(await page.locator('.leaders tr:last-child .ordinal').textContent(),'—');
  await page.selectOption('#year','2026');
  await fits();
+ await page.selectOption('#metric','overall');
+ await page.selectOption('#period','1');
+ assert.equal(await page.locator('.open-profile').first().getAttribute('data-manager'),'Tony');
+ await page.selectOption('#period','9');
+ await click('[data-manager="Stilly"]');
+ assert.match(await page.locator('#card').innerText(),/82.65/);
+ await fits();
+ await click('[data-week="14"]');
+ assert.match(await page.locator('#card').innerText(),/81.36/);
+ assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('week'),'14');
+ await page.selectOption('#year','2025');
+ assert.equal(await page.inputValue('#period'),'14');
+ await fits();
+ await click('[data-week="0"]');
+ await click('[data-view="board"]');
+ await page.selectOption('#year','2026');
+ await page.selectOption('#metric','trade');
 }

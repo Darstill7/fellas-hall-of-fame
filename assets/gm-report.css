@@ -151,3 +151,16 @@ td,th{padding:9px 2px}td{font-size:13px}
  .leaders th:first-child,.leaders td:first-child{width:15%}
  .open-profile span{display:none}
 }
+.period,.period label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.period{margin:12px 0 16px;color:var(--soft);font-size:13px}
+.period select{margin:0;min-height:44px;color:var(--ink);font-size:15px}
+.trend{margin-top:18px}
+.trend h3,.trend p{margin:0}
+.trend strong{font-size:14px;color:var(--gold)}
+.weeks{display:grid;grid-template-columns:repeat(14,1fr);margin:14px 0 8px}
+.weeks button{display:flex;align-items:center;justify-content:end;flex-direction:column;gap:4px;font-size:13px;padding:6px 0}
+.weeks i{background:#60978f;width:62%;max-width:32px;border-radius:3px 3px 0 0}
+.weeks small{color:var(--soft);font-size:12px}
+.weeks button[aria-pressed=true],.weeks button:hover{background:#263b46;color:var(--gold)}
+.weeks button[aria-pressed=true] i,.weeks button:hover i{background:var(--gold)}
+@media(max-width:580px){.weeks{grid-template-columns:repeat(7,1fr)}.period{gap:6px 12px}.weeks button{min-height:44px}}

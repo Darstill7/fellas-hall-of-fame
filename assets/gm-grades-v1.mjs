@@ -16,23 +16,23 @@ function benchmark(points,position){
  points.sort((a,b)=>a-b);
  if(position==='DEF'){
   // V1 averages the fifth and sixth scores even in a nine-defense week.
-  check(points.length===9||points.length===10,'defense coverage');
-  const middle=5;
-  return (points[middle-1]+points[middle])/2;
+  const middle=Math.ceil(points.length/2);
+  return (points[middle-1]+(points[middle]??points[middle-1]))/2;
  }
  const count=Math.ceil(points.length/3);
  return sum(points.slice(0,count),x=>x)/count;
 }
 
-function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts},evidence){
- const firstTuesday=Date.parse(year===2025?'2025-09-02':'2026-09-08');
+function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts,completeFeed},evidence,through){
+ const {firstTuesday:date,teams}=evidence.rules;
+ const firstTuesday=Date.parse(date);
  const fromDate=date=>Math.max(1,1+Math.floor((Date.parse(date)-firstTuesday)/604800000));
  const events=new Map(),routes=new Map(),weeks=new Map(),used=new Set();
  function add(source,tx,manager,player,extra={}){
   const id=player.id,key=tx+'/'+id;
   check(id&&manager&&!events.has(key),'duplicate or missing acquisition '+key);
-  const [end,sale]=evidence.closed[key]??[14,null];
-  check(Number.isInteger(end)&&end>=0&&end<=14,'invalid ownership week');
+  const [end,sale]=evidence.closed[key]??[through,null];
+  check(Number.isInteger(end)&&end>=0&&end<=through,'invalid ownership week');
   const row={source,tx,manager,id,name:player.name,begin:1,end,sale,starts:[],...extra};
   events.set(key,row);
   const route=manager+'/'+id;
@@ -41,9 +41,9 @@ function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts},e
   return row;
  }
  const picks=draftReceipts.rows.filter(p=>p.year===year&&p.provider==='sleeper');
- check(picks.length===150&&new Set(picks.map(p=>p.overall)).size===150,'incomplete draft');
+ check(picks.length===teams*evidence.rules.rounds&&new Set(picks.map(p=>p.overall)).size===picks.length,'incomplete draft');
  for(const p of picks){
-  check(p.round===Math.ceil(p.overall/10)&&p.overall>=1&&p.overall<=150,'invalid pick');
+  check(p.round===Math.ceil(p.overall/teams)&&p.overall>=1&&p.overall<=picks.length,'invalid pick');
   const adp=evidence.market[p.playerId];
   check((!p.keeper&&adp===null)||(Number.isFinite(adp)&&adp>0),'missing market record');
   add(p.keeper?'keeper':'draft','draft',p.manager,
@@ -51,7 +51,7 @@ function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts},e
    {pick:p.overall,round:p.round,adp:evidence.market[p.playerId]});
  }
  const adds=acquisitionReceipts.rows.filter(a=>a.year===year);
- for(const a of supplementalAdds) if(a.year===year&&!adds.some(b=>b.receipt.id===a.receipt.id)) adds.push(a);
+ if(!completeFeed) for(const a of supplementalAdds) if(a.year===year&&!adds.some(b=>b.receipt.id===a.receipt.id)) adds.push(a);
  for(const a of adds){
   if(evidence.excluded.includes(a.receipt.id)) continue;
   const bid=a.bid??0;
@@ -82,7 +82,7 @@ function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts},e
   if(y!==year) continue;
   const position=evidence.positions[id],manager=playerStarts.managers[m];
   const e=routes.get(manager+'/'+id)?.find(r=>r.begin<=w&&r.end>=w);
-  check(e&&position&&!seen.has(id+'/'+w)&&Number.isInteger(cents)&&w>=1&&w<=14,'unassigned or repeated start '+[year,id,w]);
+  check(e&&position&&!seen.has(id+'/'+w)&&Number.isInteger(cents)&&w>=1&&w<=through,'unassigned or repeated start '+[year,id,w]);
   seen.add(id+'/'+w);
   const key=w+'/'+position;
   if(!weeks.has(key)) weeks.set(key,[]);
@@ -102,18 +102,19 @@ function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts},e
  return {rows,deals,picks,starts:seen.size};
 }
 
-function market(slot,cost){
- if(slot>150) return 0;
- const x=Math.max(0,(slot-5.5)/10),i=Math.floor(x);
- return i>=14?cost[14]:cost[i]+(cost[i+1]-cost[i])*(x-i);
+function market(slot,cost,teams){
+ if(slot>cost.length*teams) return 0;
+ const x=Math.max(0,(slot-(teams+1)/2)/teams),i=Math.floor(x);
+ return i>=cost.length-1?cost.at(-1):cost[i]+(cost[i+1]-cost[i])*(x-i);
 }
 
 function pickValue(e,keepers,evidence,cost){
- const keeper=e.source==='keeper',capital=cost[e.round-1],w=e.end,share=w/14;
+ const {teams,weeks}=evidence.rules;
+ const keeper=e.source==='keeper',capital=cost[e.round-1],w=e.end,share=w/weeks;
  const confidence=[0,.4,.6,.75,.85,.95,.95][w]??1;
  const marketWeight=keeper ? .35 : .10;
- const price=e.adp&&evidence.positions[e.id]!=='DEF'?market(e.adp,cost):capital;
- const remaining=e.sale?(e.exitAdp?market(e.exitAdp,cost)-capital:0)*(keeper?1:.5):
+ const price=e.adp&&evidence.positions[e.id]!=='DEF'?market(e.adp,cost,teams):capital;
+ const remaining=e.sale?(e.exitAdp?market(e.exitAdp,cost,teams)-capital:0)*(keeper?1:.5):
   evidence.closed['draft/'+e.id]?-capital:0;
  e.marketValue=marketWeight*(price-capital);
  e.ownedValue=(1-marketWeight)*confidence*(e.lineup-capital*share);
@@ -125,10 +126,10 @@ function pickValue(e,keepers,evidence,cost){
   let slot=e.adp-others.filter(p=>p.adp<e.adp).length;
   for(const pick of others.map(p=>p.pick).sort((a,b)=>a-b)) if(pick<=slot) slot++;
   e.adjustedAdp=slot;
-  e.slotFee=Math.min(10,Math.max(0,(slot-e.pick-10)*.5));
+  e.slotFee=Math.min(10,Math.max(0,(slot-e.pick-teams)*.5));
   return value+.4*(e.performance-e.lineup)-e.slotFee;
  }
- if(e.round>=11) value=Math.max(value,-[8,5,3,1,0][e.round-11]);
+ if(e.round>=11) value=Math.max(value,-([8,5,3,1,0][e.round-11]??0));
  if(e.round>=13&&!e.starts.length&&!e.sale) value=0;
  const injury=evidence.injuries[e.id];
  e.relief=injury&&injury<=w&&value<0?-.10*value:0;
@@ -154,7 +155,7 @@ function tradeReceipts(deals,rows){
  return receipts;
 }
 
-function report(manager,rows,receipts,reference){
+function report(manager,rows,receipts,reference,elapsed){
  const own=rows.filter(e=>e.manager===manager),sides=receipts.filter(t=>t.manager===manager);
  const priced=sides.filter(t=>t.market!==null);
  const resales=own.filter(e=>e.source==='trade'&&e.exitPrice&&e.price);
@@ -162,40 +163,50 @@ function report(manager,rows,receipts,reference){
  const trading=sides.length?scale(.7*sum(sides,t=>t.production)/(sides.length+2)/.2+
   .3*(sum(priced,t=>t.market)+resale)/(priced.length+2)/.15):null;
  function category(source,{mean,sd}){
-  return scale((sum(own.filter(e=>e.source===source),e=>e.value)-mean)/sd);
+  return scale((sum(own.filter(e=>e.source===source),e=>e.value)-elapsed*mean)/sd);
  }
- const draft=category('draft',reference.D),keeper=category('keeper',reference.K);
+ const draft=category('draft',reference.D),keeper=own.some(e=>e.source==='keeper')?category('keeper',reference.K):null;
  const pickup=category('pickup',reference.P);
- return {manager,draft:grade(draft),keeper:grade(keeper),pickup:grade(pickup),
+ return {manager,draft:grade(draft),keeper:keeper===null?null:grade(keeper),pickup:grade(pickup),
   trade:trading===null?null:grade(trading),pricedTrades:priced.length,trades:sides.length,
-  overall:grade((2*draft+keeper+pickup+(trading??0))/(sides.length?5:4))};
+  overall:grade((2*draft+(keeper??0)+pickup+(trading??0))/(3+Number(keeper!==null)+Number(trading!==null)))};
 }
 
-export function buildGMGrades(inputs){
+// Callers must supply an as-of ledger. No future starts or undated acquisitions.
+export function gradeSeason(inputs,year,through){
  const model=inputs.gmEvidenceV1;
- check(model.roundCost.length===15&&model.roundCost.every(x=>Number.isFinite(x)&&x>0),'invalid cost curve');
+ const evidence=model.seasons[year];
+ const {weeks,teams,rounds,keepersPerTeam,firstTuesday}=evidence.rules;
+ check(Number.isInteger(weeks)&&weeks>0&&Number.isInteger(through)&&through>=1&&through<=weeks,'invalid cutoff');
+ check(Number.isFinite(Date.parse(firstTuesday))&&new Date(firstTuesday).getUTCDay()===2,'invalid calendar');
+ check(model.roundCost.length>=rounds&&model.roundCost.every(x=>Number.isFinite(x)&&x>0),'invalid cost curve');
  check(model.schema==='fellas-gm-evidence-v1','unknown evidence');
- const seasons=[2025,2026].map(year=>{
-  const evidence=model.seasons[year];
-  const {rows,deals,picks,starts}=assemble(year,inputs,evidence);
+
+  const {rows,deals,picks,starts}=assemble(year,inputs,evidence,through);
   const keepers=rows.filter(e=>e.source==='keeper');
   const managers=[...new Set(picks.map(p=>p.manager))];
   const pickups=rows.filter(e=>e.source==='pickup');
-  check(managers.length===10&&managers.every(m=>keepers.filter(k=>k.manager===m).length===2),'keeper coverage');
+  check(managers.length===teams&&managers.every(m=>keepers.filter(k=>k.manager===m).length===keepersPerTeam),'keeper coverage');
   check(rows.every(e=>managers.includes(e.manager)),'unknown manager');
   check(starts===evidence.expected.starts&&pickups.length===evidence.expected.pickups&&
    deals.length===evidence.expected.trades,'incomplete regular season');
   for(const e of rows){
    if(e.source==='pickup') e.value=e.lineup-.25*3725.94/3441*e.bid;
-   if(e.pick) e.value=pickValue(e,keepers,evidence,model.roundCost);
+   if(e.pick) e.value=pickValue(e,keepers,evidence,model.roundCost.slice(0,rounds));
   }
   const sides=tradeReceipts(deals,rows);
-  const reports=managers.map(m=>report(m,rows,sides,model.reference))
+  const reports=managers.map(m=>report(m,rows,sides,model.reference,through/weeks))
    .sort((a,b)=>b.overall.score-a.overall.score);
   const unpriced=[...new Set(sides.filter(s=>s.market===null).map(s=>s.id))];
-  return {year,reports,receipts:rows,tradeSides:sides,coverage:{starts,pickups:pickups.length,
+  return {year,weeks,through,reports,receipts:rows,tradeSides:sides,coverage:{starts,pickups:pickups.length,
    trades:deals.length,unpriced,missingAdp:rows.filter(e=>e.pick&&!e.adp).map(e=>e.id),
    injuryCases:Object.keys(evidence.injuries).length}};
- });
+}
+
+export function buildGMGrades(inputs){
+ const configs=inputs.gmEvidenceV1.seasons;
+ const seasons=Object.keys(configs).map(Number).sort((a,b)=>a-b)
+  .filter(year=>configs[year].expected)
+  .map(year=>gradeSeason(inputs,year,configs[year].rules.weeks));
  return {schema:'fellas-gm-grades-v1',status:'preview',seasons};
 }
