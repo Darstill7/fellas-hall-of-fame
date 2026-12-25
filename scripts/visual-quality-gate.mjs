@@ -926,7 +926,8 @@ try{
          await reader.locator('#manager-rows tr').first().waitFor({timeout:15000});
          await reader.waitForFunction(()=>document.querySelectorAll('#manager-rows tr').length===10,{timeout:15000});
          const firstGrade=await reader.locator('#manager-rows tr').first().innerText();
-         if(!firstGrade.includes('Mitch')||!firstGrade.includes('A')||!(await reader.locator('#manager-rows tr').nth(4).innerText()).includes('32.89'))
+         const fifthGrade=await reader.locator('#manager-rows tr').nth(4).innerText();
+         if(!firstGrade.includes('Mitch')||!firstGrade.includes('A')||!fifthGrade.includes('Stilly')||!fifthGrade.includes('98.06'))
           throw Error('Completed 2025 draft and keeper leaderboard mismatch');
          const evidence=reader.locator('#manager-evidence-rows');
          if(await evidence.locator(':scope > details').count()!==10)

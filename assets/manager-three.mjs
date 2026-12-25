@@ -196,8 +196,10 @@ function gmCard(league,players,year,weeks){
    const label=target?'<a href="'+esc(target)+'">'+title+' ›</a>':title;
    const prefix=p.round?'R'+p.round+' · '+esc(p.position):'W'+p.week;
    const context=p.trade?n(p.earned/100)+' in · '+n(p.cost)+' out':p.used+' starts · '+n(p.earned/100)+' vs '+n(p.cost);
-   const trace=p.trade?'<small>Received '+esc((p.incoming||[]).join(' + '))+' · Sent '+esc((p.outgoing||[]).join(' + '))+'</small><small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after resale</small>':p.round?'<small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after trade · Max loss '+n(p.cost)+'</small>':'';
-   return row(label+trace+'<small>'+prefix+' · '+(p.unresolved?'Incomplete evidence':context)+'</small>',p.unresolved?'—':signed(p.delta));
+   const protectedPick=p.round&&p.maxLoss===0&&!p.unresolved;
+   const cap=protectedPick?'Protected late pick · No loss':p.round?'Max loss '+n(p.maxLoss):'';
+   const trace=p.trade?'<small>Received '+esc((p.incoming||[]).join(' + '))+' · Sent '+esc((p.outgoing||[]).join(' + '))+'</small><small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after resale</small>':p.round?'<small>'+n((p.direct||0)/100)+' here · '+n((p.earned-(p.direct||0))/100)+' after trade · '+cap+'</small>':'';
+   return row(label+trace+'<small>'+prefix+' · '+(p.unresolved?'Incomplete evidence':protectedPick&&!p.used?'0 starts':context)+'</small>',p.unresolved?'—':signed(p.delta));
   }).join('');
   return fold(group.source+badge+'<small>'+group.items.length+' moves · '+n(group.points/100)+' team pts</small>',group.items.length?signed(group.delta):'—',breakdown||'<small>No moves recorded.</small>');
  }
@@ -211,7 +213,7 @@ function gmCard(league,players,year,weeks){
  (unknown.count?'<p class="sub">Unassigned points count toward the team total. The archive lacks a clear acquisition or a complete lineup for these slots.</p>':'')+
  fold('Compare all managers','Surplus',board)+
  fold('How the grade works','', 
- '<p>Draft picks and keepers pay the full cost of their round. Missed starts add zero. We use other 2020–2025 nonkeeper classes scaled to this season’s length. Each position average blends in ten picks at the round mean. Adjacent rounds are pooled if later picks would cost more.</p>'+
+ '<p>Round 15 picks cannot lose points. For rounds 11–14 the most you can lose is 8, 5, 3 or 1 point respectively. Unused, untraded picks in rounds 13–15 cost nothing. Keepers and earlier picks retain their full round cost. Positive returns still need to beat the original benchmark. We use other 2020–2025 nonkeeper classes scaled to this season’s length. Each position average blends in ten picks at the round mean. Adjacent rounds are pooled if later picks would cost more.</p>'+
  '<p>Pick value includes starts after a trade until a new pickup. Trades subtract the production sent away and add the return once per package. The same credit and debit cancel across successive deals. Future picks and traded FAAB are excluded. Trade Museum grades use a separate model.</p>'+
  '<p>Pickups pay the average return per remaining week at their position times weeks left, including the acquisition week. Paid and free moves are separated when at least ten comparable moves exist. Waiver dollars do not convert directly into points.</p>'+
  '<p>Draft attribution in 2020–2024 uses the archived board matched by player name, position and season. From 2025 we use original draft IDs. A verified start for a departing manager in trade week keeps its earlier source.</p><p>Each lineup slot counts once. We use the latest recorded move for that manager through game week. A pickup after a trade earns pickup credit. A player sent away keeps the points already scored here. </p>'+

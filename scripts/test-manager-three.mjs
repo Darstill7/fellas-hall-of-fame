@@ -1,3 +1,4 @@
+import './test-gm-late-picks.mjs';
 import {execFileSync} from 'node:child_process';
 import {gmHistory,gmCareers} from '../assets/gm-performance.mjs';
 import assert from 'node:assert/strict';
@@ -16,13 +17,16 @@ const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
  assert.equal(seasons.length,7);
  const stilly2025=seasons.find(s=>s.year===2025).league.find(r=>r.owner==='Stilly');
  assert.equal(stilly2025.draftRank,5);
- assert.equal(stilly2025.draftNet.toFixed(2),'32.89');
+ assert.equal(stilly2025.draftNet.toFixed(2),'98.06');
  const swap=stilly2025.groups[2].items.find(p=>p.trade==='1276026193660899328');
  assert.equal(swap.direct,22780);
  assert.equal(swap.sent,30210);
  assert.equal(swap.earned,25550);
  const purdy=stilly2025.groups[0].items.find(p=>p.name==='Brock Purdy');
- assert(purdy.cost<15&&purdy.delta===-purdy.cost);
+ assert.equal(purdy.round,15);
+ assert.equal(purdy.cost.toFixed(2),'7.02');
+ assert.equal(purdy.maxLoss,0);
+ assert.equal(purdy.delta,0);
  console.log('2025 verified',JSON.stringify([stilly2025.draftGrade,stilly2025.grade,stilly2025.rank,stilly2025.groups.map(g=>g.delta),purdy.cost,swap.earned,swap.sent]));
  for(const s of seasons)for(const r of s.league){
   assert(Math.abs(r.delta-r.draftNet-r.groups[2].delta-r.groups[3].delta)<1e-6);

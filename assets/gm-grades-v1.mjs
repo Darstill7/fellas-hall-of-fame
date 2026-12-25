@@ -1,3 +1,4 @@
+import {draftLossLimit} from './draft-loss-limit.mjs';
 import {supplementalAdds} from './gm-supplement.mjs';
 
 const sum=(rows,value)=>rows.reduce((s,r)=>s+value(r),0);
@@ -129,7 +130,7 @@ function pickValue(e,keepers,evidence,cost){
   e.slotFee=Math.min(10,Math.max(0,(slot-e.pick-teams)*.5));
   return value+.4*(e.performance-e.lineup)-e.slotFee;
  }
- if(e.round>=11) value=Math.max(value,-([8,5,3,1,0][e.round-11]??0));
+ if(e.round>=11)value=Math.max(value,0-draftLossLimit(e.round,e.starts.length,e.sale));
  if(e.round>=13&&!e.starts.length&&!e.sale) value=0;
  const injury=evidence.injuries[e.id];
  e.relief=injury&&injury<=w&&value<0?-.10*value:0;
