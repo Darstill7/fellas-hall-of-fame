@@ -56,6 +56,28 @@ async function postseason(slot,standings){
   slot.innerHTML=link('../analytics/playoff-race.html','Postseason update unavailable · Open playoffs');
  }
 }
+async function story(host){
+ const doc=await data('managerBiographies');
+ const entry=doc.managers[name==='Thommy'?'Tom':name];
+ if(!entry?.biography)throw Error('Missing career story');
+ const paragraphs=entry.biography.trim().split(/\n\s*\n/);
+ const minutes=Math.max(1,Math.ceil(entry.biography.trim().split(/\s+/).length/220));
+ const next=teams[(teams.indexOf(name)+1)%teams.length];
+ if(!host.isConnected)return;
+ host.innerHTML='<section class="profile-story" aria-labelledby="column-title">'+
+  '<small>The Fellas · Franchise stories · '+minutes+' min read</small>'+
+  '<h2 tabindex="-1" id="column-title">'+esc(entry.headline||name+'’s story')+'</h2>'+
+  '<div class="column-copy">'+paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+
+  '<div id="column-game"></div>'+link('#overview','Back to '+name+'’s overview')+
+  link(route(next,'Story'),'Read next · '+next)+'</section>';
+ document.title=(entry.headline||name)+' | The Fellas';
+ if(!history.state?.profileSource)host.querySelector('h2').focus({preventScroll:true});
+ if(entry.featuredGame){
+  const {year,week,opponent}=entry.featuredGame;
+  const game=(await games().catch(()=>[])).find(g=>g.year===year&&g.week===week&&g.opp===opponent);
+  if(game&&host.isConnected)host.querySelector('#column-game').innerHTML='<h3>From the game log</h3>'+log([game]);
+ }
+}
 async function overview(host){
  const a=latest,persona=managerPersonas[name];
  const standings=guide[a.year].standings;
@@ -67,7 +89,7 @@ async function overview(host){
  <div>${milestones()}${link('#records','Personal bests & records')}</div></div>
  <h2>Franchise story</h2><p>${esc(persona?.origin??'')}</p>
  ${titles.length?row('Championships',titles.join(' · ')):''}
- ${link(archive+'#franchise-story','Full career story')}`;
+ ${link('#story','Read '+name+'’s full story')}`;
  if(a.year===fellasLeague.season&&a.games===fellasLeague.regularSeasonWeeks)void postseason(host.querySelector('#profile-playoffs'),standings);
  const recent=(await games()).filter(g=>g.year===a.year).slice(0,5).reverse();
  host.querySelector('#recent').innerHTML='<h3>Recent form</h3><div class="form">'+recent.map(g=>`<a href="${gameHash(g)}" aria-label="Week ${g.week}, ${g.result} vs ${esc(g.opp)}"><span class="${g.result}">${g.result}<small>W${g.week}</small></span></a>`).join('')+'</div>'+log(recent.slice(-1));
@@ -139,6 +161,7 @@ function profileGrades(preview,year){
  return '<section class="gm-scorecard" aria-label="Season grades">'+
   '<div class="gm-head"><div><small>'+year+' · GM Report preview</small><strong>Overall · #'+rank+'</strong></div>'+
   '<b>'+report.overall.letter+' <small>'+report.overall.score.toFixed(2)+'</small></b></div>'+
+  '<small>Decision grades weigh draft picks, keepers, trades and pickups. The lineup breakdown below measures points.</small>'+
   '<div class="gm-categories">'+categories.filter(([key])=>key!=='keeper'||report.keeper).map(([key,label])=>{
    const grade=report[key];
    return '<div><small>'+label+'</small><b>'+(grade?grade.letter:'—')+'</b><small>'+
@@ -158,7 +181,7 @@ function gmPanel(seasons,players,selected,grades){
  if(season){
   const summary=profileGrades(grades,season.year);
   return heading+summary+preview+
-   (summary?'<h3>Lineup production</h3><small>This separate grade compares starter points with peers.</small>':'')+gmCard(season.league,players,season.year,season.weeks);
+   (summary?'<h3>Lineup production</h3><small>This grade compares starter points above cost with other managers. It does not change your GM Report grade.</small>':'')+gmCard(season.league,players,season.year,season.weeks);
  }
  const signed=x=>(x>0?'+':'')+n(x);
  const categories=['Overall','Draft','Keepers','Trades','Pickups'];
@@ -206,7 +229,7 @@ function gmCard(league,players,year,weeks){
  const unknown=item.groups.find(g=>g.source==='Unassigned');
  const board=league.map(r=>row(gmOwner(r,year),signed(r.delta)+' · '+r.grade)).join('');
  return '<section id="gm-performance"><small>'+year+' regular season · Weeks 1–'+weeks+' · Model grade</small>'+
- stats([['Grade',item.grade],['League rank','#'+item.rank],['Surplus',signed(item.delta)]])+
+ stats([['Lineup grade',item.grade],['League rank','#'+item.rank],['Surplus',signed(item.delta)]])+
  '<p><strong>Draft + keepers · '+item.draftGrade+' · #'+item.draftRank+' · '+signed(item.draftNet)+'</strong><small>Subtotal only. Add trade and pickup surplus once for the GM total.</small></p>'+
  '<p>'+n(item.total)+' starter points. Open a category to see what each move returned against its cost.</p>'+
  item.groups.filter(g=>g.count||(g.source!=='Unassigned'&&(g.source!=='Keepers'||year>=2025))).map(detail).join('')+
@@ -303,14 +326,17 @@ function restoreSource(host){
  a.scrollIntoView({block:'center'});
 }
 function render(){
+ const reading=location.hash==='#story';
+ $('#share').textContent=reading?'Share story':'Share profile';
  const tab=tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])??tabs[0];
  document.title=name+' · '+tab+' | The Fellas';
  $('nav').innerHTML=tabs.map(t=>`<a href="#${t.toLowerCase()}" ${t===tab?'aria-current="page"':''}>${t}</a>`).join('');
  const host=document.createElement('div');host.textContent='Loading…';article.replaceChildren(host);
- [overview,seasons,records,rivals,gm][tabs.indexOf(tab)](host).then(()=>restoreSource(host)).catch(e=>{
+ (reading?story:[overview,seasons,records,rivals,gm][tabs.indexOf(tab)])(host).then(()=>restoreSource(host)).catch(e=>{
   console.error(e);
   if(host.textContent==='Loading…')host.replaceChildren();
-  const retry=document.createElement('button');retry.textContent='Retry loading '+tab;retry.onclick=render;host.append(retry);
+  if(reading)host.innerHTML=link(archive+'#legacy-resume','Open the career story in the archive');
+  const retry=document.createElement('button');retry.textContent='Retry loading '+(reading?'story':tab);retry.onclick=render;host.append(retry);
  });
  window.scrollTo(0,0);
 }
@@ -325,11 +351,11 @@ async function start(){
  $('#identity').innerHTML=`<div class="name"><div><h1>${name}</h1><small>Member since ${m.firstSeason}</small></div>
  <select aria-label="Switch manager"><option disabled selected>Switch</option>${teams.map(t=>'<option>'+t+'</option>').join('')}</select></div>
  ${stats([['Career record',record(m.regular)],['Win pct.',pct(m.regular)],['Titles',titles.length]])}`;
- $('select').onchange=e=>location.assign(route(e.target.value,tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])||'Overview'));
+ $('select').onchange=e=>location.assign(route(e.target.value,location.hash==='#story'?'Story':tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])||'Overview'));
  $('#share').onclick=async e=>{
   const button=e.currentTarget;
   try{if(navigator.share)await navigator.share({title:document.title,url:location.href});
-   else{await navigator.clipboard.writeText(location.href);button.textContent='Link copied';setTimeout(()=>button.textContent='Share profile',2000)}}
+   else{await navigator.clipboard.writeText(location.href);button.textContent='Link copied';setTimeout(()=>button.textContent=location.hash==='#story'?'Share story':'Share profile',2000)}}
   catch(err){if(err.name!=='AbortError')prompt('Copy profile link',location.href)}
  };
  window.addEventListener('hashchange',render);render();

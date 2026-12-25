@@ -85,3 +85,14 @@ article>div>details>summary>span:first-child{flex:1}nav a:last-child{min-width:4
 .compare-game{display:block;min-height:44px}
 .compare-game small{color:var(--gold)}
 @media(max-width:380px){.game-link b,.season-game b{font-size:13px}}
+
+.profile-story{max-width:640px;margin:clamp(20px,4vw,36px) auto 28px}
+.profile-story>small{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--gold);letter-spacing:.07em}
+.profile-story h2{margin:12px 0 24px;font:700 clamp(32px,6vw,48px)/1.09 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;scroll-margin-top:74px}
+.profile-story h2:focus{outline:none}
+.column-copy{font:clamp(19px,2.3vw,22px)/1.58 Georgia,serif}
+.column-copy p{margin:0 0 1.1em}
+.column-copy p:first-child{font-size:1.09em}
+.column-copy:after{display:block;width:44px;height:3px;background:var(--gold);content:"";margin-bottom:24px}
+.profile-story .row{min-height:52px}
+.gm-head+small{margin:10px 0}
