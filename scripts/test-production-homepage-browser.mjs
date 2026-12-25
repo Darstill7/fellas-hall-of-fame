@@ -30,7 +30,7 @@ try{for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){cons
  await p.locator('#card h2').waitFor();
  assert.equal(await p.locator('#card h2').textContent(),'Stilly');
  assert.equal(await p.locator('#year').inputValue(),'2026');
- await p.goto(base);
+ await p.waitForLoadState("networkidle");await p.goto(base,{waitUntil:"networkidle"});
  await p.locator('a.search[href="analytics/find.html"]').click();
  await p.locator('#q').fill('Stilly vs Tony 2026 w14');
  await p.locator('#hits a').first().waitFor();
@@ -43,6 +43,7 @@ try{for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){cons
  await p.screenshot({path:out+'/'+engine+'-'+width+'-search.png'});
  await p.locator('#hits a').click();
  await p.locator('.selected-game[data-game="#seasons/2026/14"]').waitFor();
+ await p.waitForLoadState("networkidle");
  await p.goto(base+'analytics/find.html?in=Games');
  await p.locator('#next').click();
  assert.equal(await p.locator('#hits>*').count(),40);
