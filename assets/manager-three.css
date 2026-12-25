@@ -74,3 +74,14 @@ article>div>details>summary>span:first-child{flex:1}nav a:last-child{min-width:4
 .gm-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
 .gm-categories b{display:block;line-height:1.3;font-size:22px}
 @media(max-width:380px){.gm-scorecard{padding:10px}.gm-head>b small{display:block}.gm-categories{grid-template-columns:1fr 1fr;row-gap:10px}}
+
+.form a{flex:1;min-width:0;display:flex;color:var(--ink)}
+.form a span{display:block;min-height:44px}
+#profile-playoffs:not(:empty){margin-top:14px;border-block:1px solid var(--rule)}
+#profile-playoffs .row{border:0}
+.game-link b,.season-game b{color:var(--ink);font-variant-numeric:tabular-nums}
+.season-game{scroll-margin:80px 0 100px}
+.season-game.selected-game{background:#193648;box-shadow:inset 3px 0 var(--gold);padding-inline:10px}
+.compare-game{display:block;min-height:44px}
+.compare-game small{color:var(--gold)}
+@media(max-width:380px){.game-link b,.season-game b{font-size:13px}}

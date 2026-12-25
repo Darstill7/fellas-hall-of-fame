@@ -3,6 +3,7 @@ import {loadLeagueData as data} from './league-data.mjs';
 import {fellasLeague,managerSlug,normalizeManager} from './league-config.mjs';
 import {managerPersonas} from './manager-personas.mjs';
 
+import {gameHash,selectedGame,decisionURL,playoffSummary} from './profile-navigation.mjs';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const n=x=>x.toLocaleString('en-US',{maximumFractionDigits:2});
@@ -34,7 +35,27 @@ async function games(){
   return {...g,us,them,opp:home?g.away:g.home,result:us>them?'W':us<them?'L':'T'};
  }).sort((a,b)=>b.year-a.year||b.week-a.week);
 }
-const log=rows=>rows.map(g=>row(g.year+' · W'+g.week+'<small>vs '+esc(g.opp)+'</small>',g.result+' '+n(g.us)+'–'+n(g.them))).join('');
+const log=(rows,inSeason=false)=>rows.map(g=>{
+ const label=g.year+' · W'+g.week+'<small>vs '+esc(g.opp)+'</small>';
+ const result=g.result+' '+n(g.us)+'–'+n(g.them);
+ if(!inSeason)return '<a class="row game-link" href="'+gameHash(g)+'"><span>'+label+'</span><b>'+result+' ›</b></a>';
+ const url='../analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(g.opp);
+ const compare=teams.includes(g.opp)?'<a class="compare-game" href="'+esc(url)+'" aria-label="Compare with '+esc(g.opp)+'">'+label+'</a>':label;
+ return '<div class="season-game" data-game="'+gameHash(g)+'" tabindex="-1">'+row(compare,result)+'</div>';
+}).join('');
+function decisions(year){
+ const url=decisionURL(name,year);
+ return url?link(url,year+' GM grades & decisions · Preview'):'';
+}
+async function postseason(slot,standings){
+ try{
+  const board=await data('shitterBowl'+fellasLeague.season);
+  const [title,sub]=playoffSummary(board,standings.map(s=>s.name),name);
+  slot.innerHTML='<a class="row" href="../analytics/playoff-race.html?manager='+encodeURIComponent(name)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span><span>›</span></a>';
+ }catch{
+  slot.innerHTML=link('../analytics/playoff-race.html','Postseason update unavailable · Open playoffs');
+ }
+}
 async function overview(host){
  const a=latest,persona=managerPersonas[name];
  const standings=guide[a.year].standings;
@@ -42,13 +63,14 @@ async function overview(host){
  host.innerHTML=`<div class="columns"><div><h2>${a.year} regular season</h2>
  <small>${a.games} games · League average ${n(avg)} pts/game</small>
  ${stats([['Record',record(a)],['Pts/game',n(a.pf/a.games)],['Total points',n(a.pf)]])}
- <div id="recent"></div>${link('#seasons','Season history & lineups')}</div>
+ <div id="profile-playoffs"></div><div id="recent"></div>${link('#seasons','Season history & lineups')}${decisions(a.year)}</div>
  <div>${milestones()}${link('#records','Personal bests & records')}</div></div>
  <h2>Franchise story</h2><p>${esc(persona?.origin??'')}</p>
  ${titles.length?row('Championships',titles.join(' · ')):''}
  ${link(archive+'#franchise-story','Full career story')}`;
+ if(a.year===fellasLeague.season&&a.games===fellasLeague.regularSeasonWeeks)void postseason(host.querySelector('#profile-playoffs'),standings);
  const recent=(await games()).filter(g=>g.year===a.year).slice(0,5).reverse();
- host.querySelector('#recent').innerHTML='<h3>Recent form</h3><div class="form">'+recent.map(g=>`<span class="${g.result}">${g.result}<small>W${g.week}</small></span>`).join('')+'</div>'+log(recent.slice(-1));
+ host.querySelector('#recent').innerHTML='<h3>Recent form</h3><div class="form">'+recent.map(g=>`<a href="${gameHash(g)}" aria-label="Week ${g.week}, ${g.result} vs ${esc(g.opp)}"><span class="${g.result}">${g.result}<small>W${g.week}</small></span></a>`).join('')+'</div>'+log(recent.slice(-1));
 }
 function finishLabel(year,placements){
  const rank=placements?.seasons.find(s=>s.year===year)?.finishes.find(f=>f.manager===name)?.rank;
@@ -66,7 +88,7 @@ async function seasons(host){
  const avg=league.reduce((s,x)=>s+x.pf,0)/league.reduce((s,x)=>s+x.games,0);
  const score=y.pf/y.games;
  return fold(y.year+' · '+finishLabel(y.year,placements)+'<small>'+n(score)+' pts/game</small><span class="bar"><i style="width:'+score/peak*100+'%"></i></span>',record(y),
- meter('Scoring',n(score),score/Math.max(score,avg))+meter('League',n(avg),avg/Math.max(score,avg))+log(all.filter(g=>g.year===y.year)));
+ meter('Scoring',n(score),score/Math.max(score,avg))+meter('League',n(avg),avg/Math.max(score,avg))+decisions(y.year)+log(all.filter(g=>g.year===y.year),true));
  }).join('')+'<h2>Playoff lineups</h2><small>2020–25 winners’ bracket</small><div id="playoffs" class="block"></div>';
  host.querySelector('#metric').onchange=e=>{
   const wins=e.target.selectedIndex===1;
@@ -76,13 +98,23 @@ async function seasons(host){
    el.querySelector('.bar i').style.width=(wins?(y.w+y.t/2)/y.games:score/peak)*100+'%';
   });
  };
+ if(host.isConnected&&location.hash.startsWith('#seasons/')){
+  const game=selectedGame(location.hash,all);
+  const target=game&&host.querySelector('[data-game="'+gameHash(game)+'"]');
+  if(target){
+   target.closest('details').open=true;
+   target.classList.add('selected-game');
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'center'});
+  }else host.querySelector('h2').insertAdjacentHTML('afterend','<p>Game unavailable for this manager. Choose a season below.</p>');
+ }
  const slot=host.querySelector('#playoffs');
  try{await (await import('./player-archive.mjs')).franchisePlayoffs(slot,name)}
  catch{slot.textContent='Playoff lineups unavailable.'}
 }
 async function records(host){
  host.innerHTML='<h2>Personal bests</h2><small>Regular season</small>'+
- [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?row(label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small>',n(i?Math.abs(g.margin):g.points)+' pts'):'').join('')+milestones()+
+ [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?'<a class="row game-link" href="'+gameHash(g)+'"><span>'+label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small></span><b>'+n(i?Math.abs(g.margin):g.points)+' pts ›</b></a>':'').join('')+milestones()+
  '<h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'&from=profile#owned-records','Open personal record book');
  const [espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(['espnBrackets','sleeperBrackets','sleeperPlacements','placementReceipts','finalPlacements'].map(data));
  const {findOwnedRecords}=await import('./manager-record-ownership.mjs');
@@ -250,12 +282,30 @@ async function gm(host){
   };
  }
 }
+// Save the exact originating link, including repeated personal records for one game.
+article.addEventListener('click',event=>{
+ const a=event.target.closest('a[href^="#seasons/"]');
+ if(!a||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ const links=[...article.querySelectorAll('a[href^="#seasons/"]')];
+ const source={hash:location.hash,index:links.indexOf(a),target:a.hash};
+ history.replaceState({...history.state,profileSource:source},'');
+});
+function restoreSource(host){
+ const source=history.state?.profileSource;
+ if(!host.isConnected||!source||source.hash!==location.hash)return;
+ const a=host.querySelectorAll('a[href^="#seasons/"]')[source.index];
+ if(!a||a.hash!==source.target)return;
+ const fold=a.closest('details');
+ if(fold)fold.open=true;
+ a.focus({preventScroll:true});
+ a.scrollIntoView({block:'center'});
+}
 function render(){
- const tab=tabs.find(t=>'#'+t.toLowerCase()===location.hash)??tabs[0];
+ const tab=tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])??tabs[0];
  document.title=name+' · '+tab+' | The Fellas';
  $('nav').innerHTML=tabs.map(t=>`<a href="#${t.toLowerCase()}" ${t===tab?'aria-current="page"':''}>${t}</a>`).join('');
  const host=document.createElement('div');host.textContent='Loading…';article.replaceChildren(host);
- [overview,seasons,records,rivals,gm][tabs.indexOf(tab)](host).catch(e=>{
+ [overview,seasons,records,rivals,gm][tabs.indexOf(tab)](host).then(()=>restoreSource(host)).catch(e=>{
   console.error(e);
   if(host.textContent==='Loading…')host.replaceChildren();
   const retry=document.createElement('button');retry.textContent='Retry loading '+tab;retry.onclick=render;host.append(retry);
@@ -273,7 +323,7 @@ async function start(){
  $('#identity').innerHTML=`<div class="name"><div><h1>${name}</h1><small>Member since ${m.firstSeason}</small></div>
  <select aria-label="Switch manager"><option disabled selected>Switch</option>${teams.map(t=>'<option>'+t+'</option>').join('')}</select></div>
  ${stats([['Career record',record(m.regular)],['Win pct.',pct(m.regular)],['Titles',titles.length]])}`;
- $('select').onchange=e=>location.assign(route(e.target.value,location.hash.slice(1)||'Overview'));
+ $('select').onchange=e=>location.assign(route(e.target.value,tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])||'Overview'));
  $('#share').onclick=async e=>{
   const button=e.currentTarget;
   try{if(navigator.share)await navigator.share({title:document.title,url:location.href});
