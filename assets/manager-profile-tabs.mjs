@@ -794,11 +794,11 @@ function mountCareerExhibit(){
  // Preview the exact opening sentences of the verified editorial biography.
  loadLeagueData('managerBiographies')
   .then(data=>{
-   const bio=data.managers?.[profileName==='Tom'?'Tom':slug]?.biography;
+   const bio=data.managers?.[slug==='Thommy'?'Tom':slug]?.biography;
    if(typeof bio!=='string'||!bio.trim())return;
    const paragraph=bio.split(/\n\s*\n/)[0].trim();
-   const sentences=paragraph.match(/[^.!?]+[.!?]+(?=\s|$)/g);
-   intro.textContent=sentences?.length>=2?sentences.slice(0,2).join(' ').trim():paragraph;
+   intro.textContent=paragraph;
+   if(sourceIntro)sourceIntro.textContent=persona?.origin||paragraph;
   })
   .catch(()=>{/* Keep the source-backed franchise overview available offline. */});
 }
