@@ -1,3 +1,4 @@
+import {draftLossLimit} from './draft-loss-limit.mjs';
 import {supplementalAdds} from './gm-supplement.mjs';
 // A start is assigned once, using the most recent recorded acquisition by its starter.
 function prepare({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=2021?13:14}){
@@ -66,6 +67,8 @@ function prepare({teams,draft,trades,adds,ledger,schedule,year=2026,weeks=year<=
   add({source:'Pickups',owner:a.manager,id:p.id,name:p.name,position:p.position,week:a.receipt.week,
    date:a.receipt.date,bid:a.bid??0,remaining:weeks-a.receipt.week+1});
  const deals=trades.filter(t=>t.year===year&&t.week<=weeks);
+ const sold=new Set(deals.flatMap(t=>t.sides.flatMap(side=>side.outgoing.map(p=>side.manager+'/'+p.id))));
+ for(const d of decisions)if(d.source==='Draft')d.sold=sold.has(d.owner+'/'+d.id);
  for(const t of deals)for(const side of t.sides)if(side.incoming.length||side.outgoing.length)
   add({source:'Trades',owner:side.manager,trade:t.id,week:t.week,name:'With '+t.sides.filter(b=>b!==side).map(b=>b.manager).join(' & ')});
  for(const s of starts){
@@ -145,7 +148,9 @@ function gradeSeason({year,weeks,teams,starts,decisions},archive){
    const tier=peers.filter(a=>(a.bid>0)===(d.bid>0));
    d.cost=d.remaining*rate(tier.length>=10?tier:peers);
   }else d.cost=d.sent/100;
-  d.delta=d.unresolved?0:(d.round?Math.max(0,d.earned):d.earned)/100-d.cost;
+  const raw=(d.round?Math.max(0,d.earned):d.earned)/100-d.cost;
+  if(d.round)d.maxLoss=d.source==='Draft'?Math.min(d.cost,draftLossLimit(d.round,d.used,d.sold)):d.cost;
+  d.delta=d.unresolved?0:d.round?Math.max(raw,0-d.maxLoss):raw;
  }
  const output=teams.map(owner=>{
   const groups=['Draft','Keepers','Trades','Pickups','Unassigned'].map(source=>{
