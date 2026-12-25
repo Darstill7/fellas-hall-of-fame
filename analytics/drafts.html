@@ -285,7 +285,7 @@ details.year-block>summary::-webkit-details-marker{display:none}
 details.year-block[open]>summary{border-bottom:1px solid var(--line);background:#101e2a}
 details.year-block>.inside{padding:14px}
 @media(max-width:900px){.method-grid{grid-template-columns:1fr}.trade-side{grid-template-columns:1fr 1fr}.trade-side .assets{grid-column:1/-1}}
-</style><style>.fellas-review-notice{position:relative;z-index:100;box-sizing:border-box;text-align:center;background:#291f0d;border-bottom:1px solid #d7af55;color:#ffe7a6;padding:9px 14px;font:600 12px/1.5 system-ui,Arial,sans-serif}.fellas-review-notice a{color:#ffe7a6;text-decoration:underline;text-underline-offset:2px}</style><style>.pick-row .pick-deal{grid-column:2/-1;display:block;line-height:1.5;padding:7px 0;font-size:14px}.pick-deal small{display:block;color:#b4cad5;white-space:normal}.draft-table .pick-deal{display:block;min-width:12rem;color:#efc579}</style><style>.pick-cost{grid-column:1/-1;font-size:14px;min-width:0}.pick-cost summary{cursor:pointer;color:#efc579;min-height:34px;display:flex;align-items:center}.pick-cost select{margin-top:8px;padding:8px;background:#102433;border:1px solid #426173;color:#efc579;border-radius:8px;font:inherit;min-height:44px}</style></head><body><div id="fellas-stage13-audit" role="note" style="background:#322918;color:#fff2ce;border-bottom:1px solid #8a7445;padding:9px 20px;font:13px/1.5 system-ui,sans-serif;text-align:center">Some historical draft and trade comparisons are still being reviewed. <a style="color:#fff2ce;text-decoration:underline;font-weight:bold" href="../analytics/trades.html">See the latest trade results</a>.</div><div class="wrap">
+</style><style>.fellas-review-notice{position:relative;z-index:100;box-sizing:border-box;text-align:center;background:#291f0d;border-bottom:1px solid #d7af55;color:#ffe7a6;padding:9px 14px;font:600 12px/1.5 system-ui,Arial,sans-serif}.fellas-review-notice a{color:#ffe7a6;text-decoration:underline;text-underline-offset:2px}</style><style>.pick-row .pick-deal{grid-column:2/-1;display:block;line-height:1.5;padding:7px 0;font-size:14px}.pick-deal small{display:block;color:#b4cad5;white-space:normal}.draft-table .pick-deal{display:block;min-width:12rem;color:#efc579}#pick-summary a{display:inline-flex;align-items:center;min-height:44px;margin-inline:10px;color:#efc579}.pick-row .pick-deal{min-height:44px;overflow-wrap:anywhere}</style><style>.pick-cost{grid-column:1/-1;font-size:14px;min-width:0}.pick-cost summary{cursor:pointer;color:#efc579;min-height:34px;display:flex;align-items:center}.pick-cost select{margin-top:8px;padding:8px;background:#102433;border:1px solid #426173;color:#efc579;border-radius:8px;font:inherit;min-height:44px}</style></head><body><div id="fellas-stage13-audit" role="note" style="background:#322918;color:#fff2ce;border-bottom:1px solid #8a7445;padding:9px 20px;font:13px/1.5 system-ui,sans-serif;text-align:center">Some historical draft and trade comparisons are still being reviewed. <a style="color:#fff2ce;text-decoration:underline;font-weight:bold" href="../analytics/trades.html">See the latest trade results</a>.</div><div class="wrap">
 <div class="brandbar"><a class="brandmark" href="../index.html"><span class="brand-crest">F</span><span class="brand-copy"><strong>THE FELLAS</strong><small>Fantasy Football League · Est. 2016</small></span></a></div><nav class="nav"><a href="../index.html">Dashboard</a><a href="trades.html">Trade Engine</a><a href="drafts.html">Draft Engine</a><a href="draft-keeper-value.html">Draft Value · Week 8</a><a href="draft-value-lab.html">Round comparison</a><a href="rivalries.html">Rivalries</a><a href="../data-integrity/replay-booth.html">Replay Booth</a><a href="search.html">Search</a></nav><header class="top"><div><div class="eyebrow">The Fellas · Sleeper era</div><h1>Draft history</h1>
 <p>Find a pick by manager, player or position. Select a trade to see both sides and the full return.</p></div>
 <div class="callout"><div class="label">Coverage</div><div class="metric">1,050</div><b>draft selections audited</b><div class="muted">900 completed-season selections · 150 selections in 2026</div></div></header>
@@ -296,6 +296,7 @@ details.year-block>.inside{padding:14px}
   <label>Manager<select id="pick-owner"><option value="">All managers</option></select></label>
   <label>Position<select id="pick-pos"><option value="">All positions</option></select></label>
   <label>Player<input type="search" id="pick-query" placeholder="Search by name" autocomplete="off"></label>
+  <label>Pick type<select id="pick-type"><option value="">All picks</option><option value="kept">Keepers</option><option value="open">Nonkeepers</option><option value="traded">Traded by drafter</option></select></label>
   <button type="reset">Reset</button>
  </form>
  <p id="pick-source"></p>
@@ -317,6 +318,7 @@ details.year-block>.inside{padding:14px}
 <p>Saquon Barkley’s 2020 injury, Nick Chubb’s 2023 injury, and other unforeseeable outcomes can create an F in delivered utility without making the original draft decision foolish. That is why the site separates <b>utility outcome</b> from future process grades.</p></div></section><div class="footer">The Fellas · Draft History · actual Fellas starter points from Sleeper lineups. 2026 grades use completed regular-season starts only.</div></div><script type="module">import {linkTable} from '../assets/archive-player-links.mjs';linkTable(document).catch(()=>{});</script><script type="module" src="../assets/app-shell-v34.mjs"></script><script type="module">
 import {loadLeagueData as data} from '../assets/league-data.mjs';
 import {gmHistory} from '../assets/gm-performance.mjs';
+import {draftTradeLinks} from '../assets/draft-trade-links.mjs';
 import {draftReturns} from '../assets/draft-returns.mjs';
 import {normalizeManager,fellasLeague} from '../assets/league-config.mjs';
 const byId=id=>document.getElementById(id);
@@ -337,7 +339,9 @@ async function init(){
  options(owner,[...new Set(board.map(r=>clean(r.manager)))].sort(),clean(params.get('manager')||''));
  options(pos,[...new Set(board.map(r=>r.position))].sort(),params.get('pos'));
  query.value=params.get('q')||'';
- const values=new Map();let limit=15,starts,coverage,loading=true,results;
+ const type=byId('pick-type');
+ if(['kept','open','traded'].includes(params.get('type')))type.value=params.get('type');
+ const values=new Map();let limit=Math.min(150,Math.max(15,parseInt(params.get("shown"),10)||15)),starts,coverage,loading=true,results;
  const dealLink=d=>{
   const link=node('a','W'+d.week+' · '+d.partner+' · '+(d.package?'Package':'Trade')+' '+(d.grade||'ungraded')+(d.provisional?' (provisional)':'')+' ›','pick-deal');
   link.href=d.href;link.append(node('small','Received '+d.incoming));return link;
@@ -360,20 +364,27 @@ async function init(){
    document.querySelector('#draft-matrix tbody').append(tr);
   }
  }
- const ids=new Map();
+ let linked=new Map();
  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
  function draw(){
   const y=Number(year.value),key=match(query.value);
-  const rows=board.filter(r=>r.year===y&&(!owner.value||clean(r.manager)===owner.value)&&(!pos.value||r.position===pos.value)&&match(r.player).includes(key)).sort((a,b)=>a.overall-b.overall);
+  const seasonRows=board.filter(r=>r.year===y);
+  const complete=type.value!=='traded'||seasonRows.every(r=>linked.has(y+'-'+r.overall));
+  const rows=seasonRows.filter(r=>complete&&(!type.value||(type.value==='traded'?linked.get(y+'-'+r.overall).deals.length:type.value==='kept'?r.keeper:!r.keeper))&&(!owner.value||clean(r.manager)===owner.value)&&(!pos.value||r.position===pos.value)&&match(r.player).includes(key)).sort((a,b)=>a.overall-b.overall);
   const current=y===2026;
   byId('pick-source').textContent=current?(starts?'Regular season through Week '+coverage.throughWeek+' · Starts for the drafting manager, including any return to the team.':loading?'Loading regular-season starts…':'2026 draft order · Updated starter totals unavailable.'):'Regular season · Starter points credited to the original draft team.';
-  summary.replaceChildren(node('strong',rows.length?rows.length+(rows.length===1?' pick':' picks')+' · '+rows.filter(r=>r.keeper).length+' kept':'No picks match these filters.'));
-  if(fellasLeague.managers.includes(owner.value)){
-   const a=node('a',owner.value+'’s GM profile ›');a.href='../managers/profile.html?manager='+encodeURIComponent(owner.value)+'#gm';summary.append(a);
+  summary.replaceChildren(node('strong',!complete?(loading?'Checking trade receipts…':'Trade receipts unavailable for this season. Choose All picks.'):rows.length?rows.length+(rows.length===1?' pick':' picks')+' · '+rows.filter(r=>r.keeper).length+' kept':'No picks match these filters.'));
+  if(rows.length&&fellasLeague.managers.includes(owner.value)){
+   const a=node('a',owner.value+'’s GM profile ›');a.href='../managers/profile.html?manager='+encodeURIComponent(owner.value)+'&gmYear='+y+'#gm';summary.append(a);
+  }
+  if(owner.value&&rows.length){
+   const report=node('a',y+' GM decisions · Preview ›');
+   report.href='gm-report.html#'+new URLSearchParams({view:'profile',gm:owner.value,year:y});
+   summary.append(report);
   }
   list.replaceChildren();
   for(const r of rows.slice(0,limit)){
-   const name=clean(r.manager),id=ids.get(y+'-'+r.overall);
+   const name=clean(r.manager),receipt=linked.get(y+'-'+r.overall),id=receipt?.id;
    const outcome=current?results?.get(r.overall):null;
    const points=current?outcome?.reg_starter_points:r.reg_starter_points;
    const count=current?outcome?.reg_starts:r.reg_starts;
@@ -400,19 +411,20 @@ async function init(){
     };
     select.onchange();detail.append(select,result);row.append(pick,who,score,detail);
    }else row.append(pick,who,score);
-   if(outcome)row.append(...outcome.deals.map(dealLink));
+   const deals=outcome?.deals??receipt?.deals??[];
+   if(deals.length)row.append(...deals.map(dealLink));
    list.append(row);
   }
   more.hidden=limit>=rows.length;
  }
  function update(){
-  limit=15;draw();const url=new URL(location.href);
-  for(const [key,v] of [['year',year.value],['manager',owner.value],['pos',pos.value],['q',query.value.trim()]])if(v)url.searchParams.set(key,v);else url.searchParams.delete(key);
+  limit=15;draw();const url=new URL(location.href);url.searchParams.delete("shown");
+  for(const [key,v] of [['year',year.value],['manager',owner.value],['pos',pos.value],['type',type.value],['q',query.value.trim()]])if(v)url.searchParams.set(key,v);else url.searchParams.delete(key);
   history.replaceState(null,'',url);
  }
  form.oninput=update;form.onsubmit=e=>e.preventDefault();
- form.onreset=e=>{e.preventDefault();owner.value=pos.value=query.value='';update()};
- more.onclick=()=>{limit+=15;draw()};form.hidden=false;draw();
+ form.onreset=e=>{e.preventDefault();owner.value=pos.value=query.value=type.value='';update()};
+ more.onclick=()=>{limit+=15;draw();const url=new URL(location.href);url.searchParams.set('shown',limit);history.replaceState(history.state,'',url)};form.hidden=false;draw();
  try{
   const [draft,index,ledger,trades]=await Promise.all(['draftReceipts','playerStartIndex','playerStarts','trades'].map(data));
   const [adds,schedule,career]=await Promise.all(['acquisitionReceipts','matchups','playerCareerPreview'].map(data));
@@ -423,11 +435,8 @@ async function init(){
    const item=values.get('2026-'+p.overall);
    return {...p,grade:p.status==='OPEN'?'Draft':p.status,surplus:item.delta,value:item.earned/100};
   });
-  const receipts=new Map(draft.rows.filter(r=>r.provider==='sleeper').map(r=>[r.year+'-'+r.overall,r]));
-  for(const r of board){
-   const k=r.year+'-'+r.overall,receipt=receipts.get(k);
-   if(receipt&&clean(receipt.manager)===clean(r.manager)&&(receipt.receipt.playerName||receipt.receipt.player)===r.player)ids.set(k,String(receipt.playerId));
-  }
+  const history=await data('gmHistoryV1').catch(()=>null);
+  linked=draftTradeLinks(board,[...draft.rows,...(history?.seasons??[]).flatMap(s=>s.picks)],trades);
   starts=index;coverage=ledger.coverage;results=new Map(picks.map(p=>[p.overall,p]));
   loading=false;renderClass(picks);draw();
  }catch{loading=false;byId("class-status").textContent="2026 results unavailable";draw()}
