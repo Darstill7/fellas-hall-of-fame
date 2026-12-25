@@ -23,7 +23,7 @@ p,small{font-size:14px;color:#b6cbd8}#count{border-bottom:1px solid #476070;padd
 </style></head><body>
 <header><a href="../index.html"><b aria-hidden="true">F</b> THE FELLAS</a><a href="front-office.html">Front Office ›</a></header>
 <main id="finder"><h1><label for="q">Search the league</label></h1>
-<input type="search" id="q" placeholder="Manager, matchup, or tool" maxlength="100" autocomplete="off" aria-describedby="hint">
+<input type="search" disabled id="q" placeholder="Manager, matchup, or tool" maxlength="100" autocomplete="off" aria-describedby="hint">
 <p id="hint">Try “Stilly vs Tony”, “2026 Week 14” or “draft”. Games cover the regular season.</p>
 <div id="filters" role="group" aria-label="Search within"><button>All</button><button>Managers</button><button>Games</button><button>Tools &amp; stories</button></div>
 <p id="status" role="status">Loading game history…</p>
@@ -55,7 +55,7 @@ function change(){
  for(const [key,val] of [['q',input.value],['in',kind==='All'?'':kind]])val?url.searchParams.set(key,val):url.searchParams.delete(key);
  render();history.replaceState(null,'',url);
 }
-input.oninput=change;
+input.oninput=change;input.disabled=false;
 for(const b of buttons)b.onclick=()=>{kind=b.textContent;change()};
 get('next').onclick=()=>{const first=limit;limit+=20;render();const row=get('hits').children[first];row.tabIndex=-1;row.focus()};
 render();
