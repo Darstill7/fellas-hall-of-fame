@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Search the league · The Fellas</title>
+<link rel="stylesheet" href="../assets/app-shell-v34.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09141e;color:#faf6eb;font:16px/1.45 system-ui,sans-serif;color-scheme:dark}
+header,main#finder{width:min(92%,760px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #344958;min-height:64px}
+a{color:#f4c878;text-decoration:none}header a{display:flex;align-items:center;font-size:14px;font-weight:700;min-height:46px}
+header a:first-child{letter-spacing:.09em;color:white;gap:10px}
+header b{background:#f3c26e;color:#09141e;border-radius:8px;font:900 23px/36px system-ui;width:36px;text-align:center}
+h1{letter-spacing:-.045em;margin:24px 0 14px;font-size:clamp(26px,5vw,38px)}
+input,button{border-radius:9px;border:1px solid #4a6375;background:#112533;font:inherit;color:inherit;padding:10px 12px;min-height:44px}
+input{width:100%;font-size:17px;min-height:52px}input::placeholder{color:#adc1ce}
+#filters{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{cursor:pointer;font-size:14px;font-weight:650}button[aria-pressed=true]{background:#f3c26e;color:#09141e}
+:focus-visible{outline:3px solid #84ded2;outline-offset:2px}
+p,small{font-size:14px;color:#b6cbd8}#count{border-bottom:1px solid #476070;padding-bottom:10px;margin-bottom:0}
+#hits>*{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:11px 2px;color:#f7f4eb;border-bottom:1px solid #29404f;font-weight:650;flex-wrap:wrap}
+#hits a:hover{background:#132939}#hits small{font-weight:500}#hits a small{color:#f3c26e}
+#next{margin-top:16px;width:100%}footer{margin:26px 0 44px}footer a{display:inline-block;padding:12px 0}
+</style></head><body>
+<header><a href="../index.html"><b aria-hidden="true">F</b> THE FELLAS</a><a href="front-office.html">Front Office ›</a></header>
+<main id="finder"><h1><label for="q">Search the league</label></h1>
+<input type="search" disabled id="q" placeholder="Manager, matchup, or tool" maxlength="100" autocomplete="off" aria-describedby="hint">
+<p id="hint">Try “Stilly vs Tony”, “2026 Week 14” or “draft”. Games cover the regular season.</p>
+<div id="filters" role="group" aria-label="Search within"><button>All</button><button>Managers</button><button>Games</button><button>Tools &amp; stories</button></div>
+<p id="status" role="status">Loading game history…</p>
+<p id="count" aria-live="polite"></p><div id="hits"></div><button hidden id="next">Show more</button>
+<footer><a href="search.html">Search older page text ›</a><small> · Week 6 archive</small></footer>
+</main>
+<script type="module" src="../assets/app-shell-v34.mjs"></script>
+<script type="module">
+import {directory,gamesIndex,find} from '../assets/find-league.mjs';
+const get=id=>document.getElementById(id);
+const input=get('q'),buttons=[...get('filters').children],url=new URL(location.href);
+let rows=directory,kind=buttons.find(b=>b.textContent===url.searchParams.get('in'))?.textContent||'All',limit=20;
+input.value=(url.searchParams.get('q')||'').slice(0,100);
+function render(){
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.textContent===kind));
+ const list=find(rows,input.value,kind),hits=get('hits');
+ hits.replaceChildren();
+ get('count').textContent=list.length?list.length+' result'+(list.length===1?'':'s')+' · Showing '+Math.min(list.length,limit):'No results. Try fewer words or select All.';
+ for(const r of list.slice(0,limit)){
+  const item=document.createElement(r.href?'a':'div'),label=document.createElement('small');
+  if(r.href)item.href=r.href;
+  label.textContent=(r.detail||r.kind)+(r.href?' ›':'');
+  item.append(r.title,label);hits.append(item);
+ }
+ get('next').hidden=limit>=list.length;
+}
+function change(){
+ limit=20;
+ for(const [key,val] of [['q',input.value],['in',kind==='All'?'':kind]])val?url.searchParams.set(key,val):url.searchParams.delete(key);
+ render();history.replaceState(null,'',url);
+}
+input.oninput=change;input.disabled=false;
+for(const b of buttons)b.onclick=()=>{kind=b.textContent;change()};
+get('next').onclick=()=>{const first=limit;limit+=20;render();const row=get('hits').children[first];row.tabIndex=-1;row.focus()};
+render();
+try{
+ const {loadLeagueData}=await import('../assets/league-data.mjs');
+ rows=directory.concat(gamesIndex(await loadLeagueData('matchups')));
+ get('status').hidden=true;
+}catch{get('status').textContent='Game history unavailable. Managers and league tools are still searchable.'}
+render();
+</script></body></html>

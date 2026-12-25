@@ -1,4 +1,5 @@
 import './test-record-share-v51.mjs';
+import './test-find-league.mjs';
 import {chromium,webkit} from 'playwright';
 import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';
 const root=process.cwd(),prefix='/fellas-hall-of-fame/';
@@ -29,6 +30,25 @@ try{for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){cons
  await p.locator('#card h2').waitFor();
  assert.equal(await p.locator('#card h2').textContent(),'Stilly');
  assert.equal(await p.locator('#year').inputValue(),'2026');
+ await p.waitForLoadState("networkidle");await p.goto(base,{waitUntil:"networkidle"});
+ await p.locator('a.search[href="analytics/find.html"]').click();
+ await p.locator('#q').fill('Stilly vs Tony 2026 w14');
+ await p.locator('#hits a').first().waitFor();
+ assert.equal(await p.locator('#hits a').count(),1);
+ await p.reload();
+ await p.locator('#hits a').first().waitFor();
+ assert.equal(await p.locator('#q').inputValue(),'Stilly vs Tony 2026 w14');
+ assert.equal(await p.locator('.league-shortcuts').isVisible(),width>=1100);
+ assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await p.screenshot({path:out+'/'+engine+'-'+width+'-search.png'});
+ await p.locator('#hits a').click();
+ await p.locator('.selected-game[data-game="#seasons/2026/14"]').waitFor();
+ await p.waitForLoadState("networkidle");
+ await p.goto(base+'analytics/find.html?in=Games');
+ await p.locator('#next').click();
+ assert.equal(await p.locator('#hits>*').count(),40);
+ await p.locator('#q').fill('no-such-manager');
+ assert.equal(await p.locator('#hits>*').count(),0);
  await p.goto(base+'index.html#home-manager-title');await p.waitForURL('**/home-classic.html#home-manager-title');assert.equal(await p.locator('#home-manager-title').count(),1);
  await p.waitForLoadState('networkidle');assert.deepEqual(errors,[]);results.push({engine,width,status:'PASS'});await p.close();
  }}finally{await browser.close()}}}finally{server.close();await fs.writeFile(out+'/report.json',JSON.stringify(results,null,2))}

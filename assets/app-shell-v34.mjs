@@ -72,7 +72,7 @@ if(typeof document!=='undefined'){
   // The report already has its own six local tabs.
   if(relative!=='analytics/gm-report.html')addChapters(relative);
  }
- if(modern&&(isProductionHome||['analytics/front-office.html','analytics/gm-report.html'].includes(relative)))document.body.classList.add('fellas-desktop-shell');
+ if(modern&&(isProductionHome||['analytics/front-office.html','analytics/gm-report.html','analytics/find.html','analytics/records.html','analytics/record-holders.html','analytics/draft-intelligence.html','analytics/drafts.html','analytics/trade-museum.html'].includes(relative)))document.body.classList.add('fellas-desktop-shell');
  const nav=document.createElement('nav');nav.className='fellas-app-nav';nav.setAttribute('aria-label','Primary app navigation');
  const ns='http://www.w3.org/2000/svg';for(const [key,label,target,d] of (modern?primaryTabs:tabs)){const a=document.createElement('a');a.dataset.appTab=key;a.href=modern?new URL(target,root).href:target.startsWith('home-app-preview.html#')?(isHome?target.slice(target.indexOf('#')):new URL('home-app-preview.html'+target.slice(target.indexOf('#')),root).href):new URL(target,root).href;if(!modern&&!target.startsWith('home-app-preview.html#')){const u=new URL(a.href);u.searchParams.set('shell','preview');a.href=u.href}const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',d);svg.append(p);const span=document.createElement('span');span.textContent=label;a.append(svg,span);nav.append(a)}
  // Only the explicitly stored franchise preference travels between surfaces.
@@ -91,6 +91,20 @@ if(typeof document!=='undefined'){
  const syncTables=()=>{for(const el of tables){const overflow=el.scrollWidth>el.clientWidth+2;if(overflow&&!el.hasAttribute('tabindex')){el.tabIndex=0;owned.add(el)}else if(!overflow&&owned.has(el)){el.removeAttribute('tabindex');owned.delete(el)}if(!el.hasAttribute('aria-label')&&!el.hasAttribute('aria-labelledby')){const caption=el.querySelector('caption')?.textContent.trim();const heading=el.closest('section')?.querySelector('h2,h3')?.textContent.trim();el.setAttribute('aria-label',caption||heading||'Scrollable statistics table');if(!el.hasAttribute('role'))el.setAttribute('role','region')}}};
  syncTables();window.addEventListener('resize',syncTables,{passive:true});
  if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(syncTables);for(const el of tables){observer.observe(el);observer.observe(el.querySelector('table'))}}
+ }
+ // Leave primary tab order and the five phone targets intact.
+ if(modern&&document.body.classList.contains('fellas-desktop-shell')&&!isProductionHome){
+  const tools=document.createElement('nav');
+  tools.className='league-shortcuts';
+  tools.setAttribute('aria-label','Quick access');
+  for(const [label,path] of [['Search','analytics/find.html'],['Front Office','analytics/front-office.html'],['Scores','index.html#league-scores']]){
+   const a=document.createElement('a');
+   a.textContent=label;
+   a.href=new URL(path,root).href;
+   if(relative===path)a.setAttribute('aria-current','page');
+   tools.append(a);
+  }
+  document.body.append(tools);
  }
  const existing=document.querySelector('.bottom-nav');if(existing)existing.replaceWith(nav);else document.body.append(nav);
  const update=()=>{const current=modern?primarySectionFor(relative,location.hash):sectionFor(relative,location.hash);for(const a of nav.querySelectorAll('a')){if(a.dataset.appTab===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}};update();addEventListener('hashchange',update);
