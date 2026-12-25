@@ -37,6 +37,12 @@
         "points": 125.2,
         "par": 55.2,
         "confidence": "verified"
+      },
+      "headline": "The case against the Commissioner",
+      "featuredGame": {
+        "year": 2023,
+        "week": 10,
+        "opponent": "Mitch"
       }
     },
     "JMid": {
@@ -76,6 +82,12 @@
         "points": 91,
         "par": 50.99,
         "confidence": "verified"
+      },
+      "headline": "The day Ja’Marr Chase came through for his old boss",
+      "featuredGame": {
+        "year": 2026,
+        "week": 12,
+        "opponent": "Stilly"
       }
     },
     "Tom": {
@@ -114,6 +126,12 @@
         "points": 97.1,
         "par": 64.49,
         "confidence": "verified"
+      },
+      "headline": "When Thommy owned the league",
+      "featuredGame": {
+        "year": 2019,
+        "week": 6,
+        "opponent": "Birch"
       }
     },
     "Stew": {
@@ -152,6 +170,12 @@
         "points": 106,
         "par": 61.77,
         "confidence": "verified"
+      },
+      "headline": "The schedule maker owes Stew a beer",
+      "featuredGame": {
+        "year": 2025,
+        "week": 10,
+        "opponent": "Mitch"
       }
     },
     "Scott": {
@@ -180,6 +204,12 @@
         "points": 52.3,
         "par": 42.77,
         "confidence": "verified"
+      },
+      "headline": "Two playoff wins by 141.80 points. Any questions?",
+      "featuredGame": {
+        "year": 2026,
+        "week": 2,
+        "opponent": "Tony"
       }
     },
     "Mitch": {
@@ -217,6 +247,12 @@
         "points": 138.5,
         "par": 96.22,
         "confidence": "verified"
+      },
+      "headline": "The championship column I can’t publish",
+      "featuredGame": {
+        "year": 2025,
+        "week": 2,
+        "opponent": "Tony"
       }
     },
     "Tony": {
@@ -255,6 +291,12 @@
         "points": 202.6,
         "par": 141.68,
         "confidence": "verified"
+      },
+      "headline": "Tony got to beat the Commissioner twice",
+      "featuredGame": {
+        "year": 2026,
+        "week": 14,
+        "opponent": "Stilly"
       }
     },
     "Stover": {
@@ -291,6 +333,12 @@
         "points": 117,
         "par": 83.83,
         "confidence": "verified"
+      },
+      "headline": "Gurt scored 163.98. Guess who lost.",
+      "featuredGame": {
+        "year": 2026,
+        "week": 10,
+        "opponent": "Birch"
       }
     },
     "Kuhl": {
@@ -331,6 +379,12 @@
         "points": 103.9,
         "par": 72.25,
         "confidence": "verified"
+      },
+      "headline": "Please disregard the obituary",
+      "featuredGame": {
+        "year": 2026,
+        "week": 13,
+        "opponent": "Birch"
       }
     },
     "Birch": {
@@ -369,6 +423,12 @@
         "points": 177.62,
         "par": 90.05,
         "confidence": "verified"
+      },
+      "headline": "Where Birch found the five points",
+      "featuredGame": {
+        "year": 2019,
+        "week": 6,
+        "opponent": "Thommy"
       }
     }
   }

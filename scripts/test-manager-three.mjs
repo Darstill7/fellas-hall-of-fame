@@ -6,6 +6,7 @@ import {chromium,webkit} from 'playwright';
 import {fellasLeague} from '../assets/league-config.mjs';
 import {readFileSync} from 'node:fs';
 execFileSync(process.execPath,['scripts/test-draft-live.mjs']);
+const stories=JSON.parse(readFileSync('data/manager_biographies_awards.json')).managers;
 const career=JSON.parse(readFileSync('data/fellas-central-career-v1.json'));
 {
  const read=k=>JSON.parse(readFileSync('data/fellas-central-'+k+'-v1.json'));
@@ -101,6 +102,24 @@ try{
    assert.equal(await page.textContent('h1'),name);
    const m=career.managers.find(x=>x.manager===name);
    assert.equal(await page.locator('#identity .stats b').first().textContent(),[m.regular.w,m.regular.l,...(m.regular.t?[m.regular.t]:[])].join('–'));
+   const entry=stories[name==='Thommy'?'Tom':name];
+   await page.click('article a[href="#story"]');
+   await page.waitForSelector('#column-game a');
+   assert.equal(await page.textContent('#column-title'),entry.headline);
+   assert.deepEqual(await page.locator('.column-copy p').allTextContents(),entry.biography.trim().split(/\n\s*\n/));
+   assert.equal(await page.textContent('#share'),'Share story');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' story overflow');
+   const {year,week,opponent}=entry.featuredGame;
+   assert.equal(await page.getAttribute('#column-game a','href'),'#seasons/'+year+'/'+week);
+   assert.ok((await page.textContent('#column-game')).includes(opponent));
+   if(name==='Stilly'){
+    await page.click('#column-game a');
+    await page.waitForSelector('.selected-game[data-game="#seasons/'+year+'/'+week+'"]');
+    await page.goBack();
+    await page.waitForSelector('#column-game a:focus');
+   }
+   await page.click('article a[href="#overview"]');
+   await page.waitForSelector('.form');
    for(const [tab,selector] of Object.entries({overview:'.form',seasons:'.pa-stats',records:'#owned>*',rivals:'details',gm:'details'})){
     await page.click('nav a[href="#'+tab+'"]');
     await page.waitForSelector('nav a[aria-current][href="#'+tab+'"]');
