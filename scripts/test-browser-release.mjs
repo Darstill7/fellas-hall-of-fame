@@ -608,11 +608,16 @@ try{
       errors.push(width+' '+route+' direct career biography entry missing');
      else{
       await bioEntry.click();
-      await page.waitForFunction(()=>document.querySelectorAll('#legacy-resume .career-bio-prose p').length===3,null,{timeout:8000}).catch(()=>{});
-      if(await page.locator('#legacy-resume .career-bio-prose p').count()!==3||
+      const bioKey=await page.locator('#legacy-resume').getAttribute('data-legacy-resume');
+      const published=JSON.parse(await fs.readFile(path.join(root,'data/manager_biographies_awards.json'),'utf8'));
+      const expectedProse=published.managers[bioKey].biography.trim().split(/\n\s*\n/);
+      const prose=page.locator('#legacy-resume .career-bio-prose p');
+      await prose.first().waitFor({state:'visible',timeout:8000}).catch(()=>{});
+      if(expectedProse.length<3||JSON.stringify(await prose.allTextContents())!==JSON.stringify(expectedProse)||
+         !await prose.last().isVisible()||
          !await page.locator('#legacy-resume').isVisible()||
          !await page.locator('.profile-focus-toolbar').isVisible())
-       errors.push(width+' '+route+' career story failed to open as three readable paragraphs');
+       errors.push(width+' '+route+' career story did not show every published paragraph in order');
       if(!await page.locator('#legacy-resume').evaluate(el=>el.classList.contains('profile-biography-focus'))||
          await page.locator('#legacy-resume > .stats').isVisible())
        errors.push(width+' '+route+' biography focus still exposes the unrelated résumé stat tiles');
