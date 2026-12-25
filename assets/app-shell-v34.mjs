@@ -48,6 +48,13 @@ function addChapters(path){
   if(href===here)a.setAttribute('aria-current','page');
   menu.append(a);
  }
+ if(group===chapters[1]){
+  const office=document.createElement('a');
+  office.className='franchise-return';
+  office.href=new URL('analytics/front-office.html',root).href;
+  office.textContent='← Front Office';
+  bar.append(office);
+ }
  bar.append(back,menu);start.before(bar);sync();
  picker?.addEventListener('change',sync);
  window.addEventListener('pageshow',sync);
@@ -62,9 +69,10 @@ if(typeof document!=='undefined'){
  if(modern){
   const view=isProductionHome?'league':relative==='managers/profile.html'?'profile':/^(analytics|managers|seasons|labs|hall|rivalries)\//.test(relative)?'archive':'';
   if(view)document.body.dataset.view=view;
-  addChapters(relative);
+  // The report already has its own six local tabs.
+  if(relative!=='analytics/gm-report.html')addChapters(relative);
  }
- if(modern&&isProductionHome)document.body.classList.add('fellas-desktop-shell');
+ if(modern&&(isProductionHome||['analytics/front-office.html','analytics/gm-report.html'].includes(relative)))document.body.classList.add('fellas-desktop-shell');
  const nav=document.createElement('nav');nav.className='fellas-app-nav';nav.setAttribute('aria-label','Primary app navigation');
  const ns='http://www.w3.org/2000/svg';for(const [key,label,target,d] of (modern?primaryTabs:tabs)){const a=document.createElement('a');a.dataset.appTab=key;a.href=modern?new URL(target,root).href:target.startsWith('home-app-preview.html#')?(isHome?target.slice(target.indexOf('#')):new URL('home-app-preview.html'+target.slice(target.indexOf('#')),root).href):new URL(target,root).href;if(!modern&&!target.startsWith('home-app-preview.html#')){const u=new URL(a.href);u.searchParams.set('shell','preview');a.href=u.href}const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',d);svg.append(p);const span=document.createElement('span');span.textContent=label;a.append(svg,span);nav.append(a)}
  // Only the explicitly stored franchise preference travels between surfaces.

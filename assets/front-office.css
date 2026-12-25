@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0b1721;color:#f8f6ed;font:16px/1.45 system-ui,sans-serif;color-scheme:dark}
+header,main{width:min(92%,1120px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #344958;min-height:64px}
+header a{display:flex;align-items:center;min-height:44px;font-weight:700;color:#f1c679;font-size:14px}
+header a:first-child{letter-spacing:.1em;color:#faf7ee}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #f1c679;outline-offset:2px}
+.office-skip:not(:focus){position:absolute;clip-path:inset(100%)}
+h1{margin:24px 0}
+.office-grid{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(100%,276px),1fr))}
+.office-grid h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:0;padding-bottom:10px;border-bottom:2px solid #dcb56d}
+.office-grid small{font:500 12px system-ui;color:#efcb86}
+.office-grid a{display:grid;grid-template-columns:1fr auto;column-gap:8px;padding:14px 0;border-bottom:1px solid #324553}
+.office-grid a:after{content:'›';grid-column:2;grid-row:1/3;align-self:center;color:#efcb86;font-size:20px}
+.office-grid span{grid-column:1;color:#b9ccd8;font-size:14px}
+.office-grid a:hover strong,header a:hover{text-decoration:underline;color:#efcb86}
