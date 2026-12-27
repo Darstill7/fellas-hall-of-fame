@@ -151,7 +151,7 @@ try{
   await page.waitForURL(url=>url.searchParams.get('manager')==='Stilly'&&url.hash==='#gm');
   await page.waitForSelector('article details');
   assert.equal(await page.textContent('h1'),'Stilly');
-  const adams=page.locator('.gm-pick').filter({hasText:'Davante Adams'});
+  const adams=page.locator('.gm-pick').filter({has:page.getByRole('link',{name:'Davante Adams',exact:true})});
   await adams.locator('summary').click();
   for(const phrase of ['WR6 through Week 4','64.00 points in 4 starts','+0.95 GM points','Trade graded separately'])
    assert.ok((await adams.innerText()).includes(phrase),phrase);
