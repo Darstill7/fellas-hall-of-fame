@@ -58,6 +58,7 @@ try {
  $('season-record-manager').addEventListener('change',renderSeasonRecords);
  renderSeasonRecords();
  if(!weekly.length)throw Error('No complete canonical weekly ratings available');
+ $('ratings-coverage').textContent='Overall ratings through Week '+weekly.at(-1).week+'.';
  $('week').innerHTML=weekly.slice().reverse().map((w,i)=>'<option value="'+w.week+'">Week '+w.week+(i===0?' (latest verified)':'')+'</option>').join('');
  const managerOptions=ratings.filter(r=>active.has(r.name));
  for(const id of ['compare-a','compare-b'])$(''+id).innerHTML=managerOptions.map(r=>'<option value="'+esc(r.name)+'">'+esc(r.name)+'</option>').join('');

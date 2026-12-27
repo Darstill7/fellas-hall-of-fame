@@ -143,6 +143,8 @@ function renderExplorer(data){
 }
 try{
  const data=await loadLeagueData('expandedRecords');
+ const coverage=document.getElementById('expanded-coverage');
+ if(coverage&&data.scope)coverage.textContent=data.scope+'.';
  // Keep the first screen resilient: finishing receipt failure must not block every record.
  try{
   const official=await loadLeagueData('finalPlacements');
