@@ -11,7 +11,7 @@ try{for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){cons
  const p=await browser.newPage({viewport:{width,height:844}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto(base);await p.locator('.hq40-briefing-item').first().waitFor();assert.equal(await p.locator('.standing:not(.head)').first().isVisible(),false);
  assert.equal(await p.locator('.standing:not(.head)').count(),10);assert.equal(await p.locator('.matchup').count(),5);assert.equal(await p.locator('.preview-note').count(),0);
- assert.equal(await p.locator('.fellas-app-nav a').count(),5);await p.locator('body.fellas-desktop-shell').waitFor();assert.ok(await p.locator('.fellas-app-nav').evaluate((n,w)=>{const b=n.getBoundingClientRect();return w>=1100?b.left===0&&b.top===0&&b.right<=document.querySelector('main').getBoundingClientRect().left:b.bottom>=innerHeight-2},width));assert.equal(await p.locator('.fellas-app-nav [aria-current]').getAttribute('data-app-tab'),'home');
+ assert.equal(await p.locator('.fellas-app-nav a').count(),5);await p.waitForFunction(()=>getComputedStyle(document.querySelector('.fellas-v31-masthead')).position==='sticky');assert.ok(await p.locator('.fellas-app-nav').evaluate((n,w)=>{const b=n.getBoundingClientRect(),m=n.closest('.fellas-v31-masthead').getBoundingClientRect();return w>=760?b.top>=m.top&&b.bottom<=m.bottom+2&&b.left>=m.left&&b.right<=m.right:b.bottom>=innerHeight-2},width));assert.equal(await p.locator('.fellas-app-nav [aria-current]').getAttribute('data-app-tab'),'home');
  await p.locator('.fellas-app-nav a[data-app-tab="team"]').click();await p.waitForURL(u=>u.hash==='#my-team-section');
  for(const name of ['Birch','JMid','Kuhl','Mitch','Scott','Stew','Stover','Thommy','Tony','Stilly']){await p.locator('#my-manager').selectOption(name);await p.locator('.personal-card').waitFor();assert.match(await p.locator('.personal-top').innerText(),new RegExp(name));assert.equal(await p.locator('.personal-card').count(),1);const roster=p.locator('.personal-roster');assert.equal(await roster.getAttribute('data-manager'),name);assert.match(await roster.locator('summary').innerText(),/optional snapshot/);assert.equal(await p.locator('#my-team').evaluate(e=>e.lastElementChild.classList.contains('personal-roster')),true,'Optional roster must follow franchise insights');const post=p.locator('#my-team .postseason-detail');await post.locator('a').waitFor();assert.equal(await post.locator('a').getAttribute('href'),'analytics/playoff-race.html?manager='+encodeURIComponent(name));assert.match(await post.innerText(),/Regular-season seed/);await roster.locator('summary').click();await roster.locator('.roster-group').first().waitFor({timeout:15000});assert.equal(await roster.locator('.roster-group').first().locator('.roster-row').count(),9);assert.match(await roster.innerText(),/Read-only snapshot, not live/);await roster.locator('summary').click();assert.equal(await p.locator('.personal-activity-fold').count(),1);assert.equal(await p.locator('.personal-activity-fold').evaluate(e=>e.open),false);}
  assert.ok(await p.locator('#my-manager').evaluate(e=>e.getBoundingClientRect().height>=44));await p.locator('.personal-activity-fold summary').click();assert.ok(await p.locator('.personal-activity .activity-item').first().isVisible());await p.locator('.personal-activity-fold summary').click();await p.locator('.personal-card').waitFor();assert.match(await p.locator('.personal-card').innerText(),/Stilly/);
@@ -31,14 +31,14 @@ try{for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){cons
  assert.equal(await p.locator('#card h2').textContent(),'Stilly');
  assert.equal(await p.locator('#year').inputValue(),'2026');
  await p.waitForLoadState("networkidle");await p.goto(base,{waitUntil:"networkidle"});
- await p.locator('a.search[href="analytics/find.html"]').click();
+ await p.getByRole('link',{name:'Search the league',exact:true}).click();
  await p.locator('#q').fill('Stilly vs Tony 2026 w14');
  await p.locator('#hits a').first().waitFor();
  assert.equal(await p.locator('#hits a').count(),1);
  await p.reload();
  await p.locator('#hits a').first().waitFor();
  assert.equal(await p.locator('#q').inputValue(),'Stilly vs Tony 2026 w14');
- assert.equal(await p.locator('.league-shortcuts').isVisible(),width>=1100);
+ assert.equal(await p.locator('.league-shortcuts').isVisible(),false);assert(await p.locator('.fellas-v31-masthead .fellas-app-nav').isVisible());
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await p.screenshot({path:out+'/'+engine+'-'+width+'-search.png'});
  await p.locator('#hits a').click();
