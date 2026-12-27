@@ -117,6 +117,8 @@ function pickValue(e,keepers,evidence,cost){
  const price=e.adp&&evidence.positions[e.id]!=='DEF'?market(e.adp,cost,teams):capital;
  const remaining=e.sale?(e.exitAdp?market(e.exitAdp,cost,teams)-capital:0)*(keeper?1:.5):
   evidence.closed['draft/'+e.id]?-capital:0;
+ e.target=capital*share;
+ e.capital=capital;
  e.marketValue=marketWeight*(price-capital);
  e.ownedValue=(1-marketWeight)*confidence*(e.lineup-capital*share);
  e.exitValue=(1-marketWeight)*(1-share)*remaining;
@@ -194,6 +196,19 @@ export function gradeSeason(inputs,year,through){
   for(const e of rows){
    if(e.source==='pickup') e.value=e.lineup-.25*3725.94/3441*e.bid;
    if(e.pick) e.value=pickValue(e,keepers,evidence,model.roundCost.slice(0,rounds));
+  }
+  // Sum only starter points earned by the ownership cutoff. Ties share rank.
+  for(const e of rows.filter(x=>x.pick)){
+   const pos=evidence.positions[e.id];
+   if(!pos)continue;
+   e.position=pos;
+   e.draftRank=1+picks.filter(p=>p.overall<e.pick&&evidence.positions[p.playerId]===pos).length;
+   if(!e.starts.length)continue;
+   const scores=new Map();
+   for(const row of rows)if(evidence.positions[row.id]===pos)
+    for(const start of row.starts)if(start.week<=e.end)
+     scores.set(row.id,(scores.get(row.id)??0)+Math.round(start.points*100));
+   e.starterRank=1+[...scores.values()].filter(v=>v>scores.get(e.id)).length;
   }
   const sides=tradeReceipts(deals,rows);
   const reports=managers.map(m=>report(m,rows,sides,model.reference,through/weeks))

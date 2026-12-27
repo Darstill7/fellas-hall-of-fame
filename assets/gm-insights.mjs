@@ -7,7 +7,7 @@ const names=rows=>rows.map(r=>r.name).join(', ');
 
 // Contributions use the engine's fixed denominators before category caps.
 // This compares decisions on one scale without refitting the entire league.
-function decisions(season,r,ref){
+export function decisions(season,r,ref){
  const own=season.receipts.filter(e=>e.manager===r.manager);
  const weight=10/(3+Number(Boolean(r.keeper))+Number(Boolean(r.trades)));
  const rows=own.filter(e=>e.source!=='trade').map(e=>{
@@ -24,6 +24,8 @@ function decisions(season,r,ref){
    receivedValue:sum(incoming,e=>e.lineup),
    sentValue:sum(season.receipts.filter(e=>e.tx===t.id&&outgoing.some(o=>o.id===e.id)),e=>e.lineup)});
  }
+ for(const pick of rows.filter(e=>e.pick&&e.sale))
+  pick.deal=rows.find(t=>t.source==='trade'&&t.id===pick.sale);
  return rows.sort(descending);
 }
 

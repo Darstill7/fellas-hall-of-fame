@@ -1,10 +1,11 @@
+import {why,signed} from './gm-pick-explainer.mjs';
 import {careerBoard,careerSorts} from './gm-careers.mjs';
 import {loadLeagueData,loadGMWeeks} from './league-data.mjs';
 import {buildInsights,metrics} from './gm-insights.mjs';
 
 const $=s=>document.querySelector(s);
 const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const signed=n=>(n>0?'+':'')+n.toFixed(2);
+
 const delta=n=>n==null?'—':'<span class="'+(n>0?'positive':n<0?'negative':'')+'">'+signed(n)+'</span>';
 const rank=n=>'#'+n;
 let data,season,manager,view,filter,metric;
@@ -30,7 +31,7 @@ function move(e){
  if(e.relief) detail+=' · Injury relief +'+e.relief.toFixed(2);
  if(e.sale) detail+=e.end?' · Traded after '+e.end+' weeks':' · Traded preseason';
  return '<div class="move"><div class="split"><b>'+safe(e.name)+'</b><strong>'+delta(e.impact)+'</strong></div><small>'+
-  (trade?'Trade':metrics[e.source]+' · '+label)+' · '+detail+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+'</div>';
+  (trade?'Trade':metrics[e.source]+' · '+label)+' · '+detail+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+why(e)+'</div>';
 }
 function highlights(r,positive){
  const moves=(positive?r.moves:[...r.moves].reverse()).filter(e=>positive?e.impact>0:e.impact<0).slice(0,3);
@@ -295,7 +296,7 @@ try{
   }
   if(d.filter){
    filter=d.filter;
-   const detail=$('#card details');
+   const detail=$('#receipts').closest('details');
    detail.open=true;
    $('#receipts').innerHTML=receipts(season.reports.find(r=>r.manager===manager));
    $('#receipts [aria-pressed=true]').focus({preventScroll:true});

@@ -16,6 +16,9 @@ export async function checkGMReport(page,capture){
  await capture();
  await click('.drill[data-filter="draft"]');
  assert.equal(await page.locator('#receipts .move').count(),13);
+ assert.equal(await page.locator('#receipts .pick-why').count(),13);
+ await page.locator('#receipts .pick-why summary').first().click();
+ await fits();
  for(const key of ['trade','draft','keeper','pickup']){
   await click('#receipts [data-filter="'+key+'"]');
   assert.ok(await page.locator('#receipts .move').count());
