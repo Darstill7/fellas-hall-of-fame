@@ -126,6 +126,9 @@ try{
     await page.waitForSelector('article '+selector);
     if(tab==='gm'){
      await page.waitForSelector('article a[href*="player-directory-preview"]:visible');
+     assert.equal(await page.locator('.gm-pick .pick-why').count(),15);
+     assert.equal(await page.locator('.gm-research[open]').count(),0);
+     await page.locator('.gm-research > summary').click();
      const gm=page.locator('#gm-performance');
      assert.match(await gm.locator('.stats b').first().textContent(),/^[ABCDF]$/);
      assert.equal(await gm.locator('summary .category-rank').count(),4);
@@ -137,7 +140,8 @@ try{
      await page.selectOption('#metric',{index:1});
      assert.match(await page.locator('article summary small').first().textContent(),/win pct/);
     }
-    if(['seasons','rivals','gm'].includes(tab))await page.locator('article summary').first().click();
+    if(tab==='gm')await page.locator('#gm-performance summary').first().click();
+    if(['seasons','rivals'].includes(tab))await page.locator('article summary').first().click();
     if(tab==='gm')assert(await page.locator('#gm-performance details[open] a[href*="player-directory-preview"]:visible').count()>0);
     assert.doesNotMatch(await page.innerText('article'),/NaN|undefined|Retry loading/);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+width+' '+tab);
@@ -147,12 +151,17 @@ try{
   await page.waitForURL(url=>url.searchParams.get('manager')==='Stilly'&&url.hash==='#gm');
   await page.waitForSelector('article details');
   assert.equal(await page.textContent('h1'),'Stilly');
+  const adams=page.locator('.gm-pick').filter({has:page.getByRole('link',{name:'Davante Adams',exact:true})});
+  await adams.locator('summary').click();
+  for(const phrase of ['WR6 through Week 4','64.00 points in 4 starts','+0.95 GM points','Trade graded separately'])
+   assert.ok((await adams.innerText()).includes(phrase),phrase);
+  assert.match(await page.locator('.gm-pick').filter({hasText:'Bo Nix'}).innerText(),/0\.00/);
   await page.selectOption('#gm-period','2020');
   assert.match(await page.textContent('#gm-performance'),/2020 regular season/);
   assert.equal(await page.locator('.category-rank').count(),3);
   await page.selectOption('#gm-period','career');
   assert.match(await page.innerText('#gm-performance'),/Career grade/);
-  assert.equal(await page.locator('#gm-performance a[href*="gmYear=20"]').count(),7);
+  assert.equal(await page.locator('#gm-performance > a[href*="gmYear=20"]').count(),7);
   await page.locator('#gm-performance summary').first().click();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Career overflow');
   await page.selectOption('#gm-period','2026');
