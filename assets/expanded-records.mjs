@@ -143,8 +143,8 @@ function renderExplorer(data){
 }
 try{
  const data=await loadLeagueData('expandedRecords');
- const coverage=document.getElementById('expanded-coverage');
- if(coverage&&data.scope)coverage.textContent=data.scope+'.';
+ if(data.version!==1||data.categoryCount!==data.categories.length||!canonical.every(n=>data.signatures?.[n]))throw Error('Expanded record data invalid');
+ for(const id of ['expanded-coverage','expanded-intro-coverage','expanded-footer-coverage']){const node=document.getElementById(id);if(node)node.textContent=data.scope?data.scope+'.':'Archive coverage not specified.';}
  // Keep the first screen resilient: finishing receipt failure must not block every record.
  try{
   const official=await loadLeagueData('finalPlacements');
@@ -160,9 +160,9 @@ try{
    }
   }
  }catch(error){console.warn("Official podium-year evidence unavailable",error)};
- if(data.version!==1||data.categoryCount!==data.categories.length||!canonical.every(n=>data.signatures?.[n]))throw Error("Expanded record data invalid");
  renderHub(data);renderProfile(data);renderManagerBook(data);renderExplorer(data);
 }catch(error){
+ for(const id of ["expanded-coverage","expanded-intro-coverage","expanded-footer-coverage"]){const node=document.getElementById(id);if(node)node.textContent="Verified archive coverage unavailable.";}
  for(const id of ["manager-record-portfolio","expanded-records-teaser","expanded-manager-records","expanded-records-explorer"]){
   const el=document.getElementById(id);if(el)el.textContent="Expanded records are temporarily unavailable. Existing verified records remain accessible.";
  }

@@ -1,0 +1,81 @@
+import {chromium,webkit} from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import path from 'node:path';
+const root=process.cwd(),prefix='/fellas-hall-of-fame/',out='/tmp/fellas-design-v31';
+const engine=process.argv[2],runner={chromium,webkit}[engine];assert(runner,'Choose chromium or webkit');
+await fs.mkdir(out,{recursive:true});
+const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp'};
+const server=http.createServer(async(req,res)=>{
+ try{let p=new URL(req.url,'http://localhost').pathname;if(!p.startsWith(prefix))throw Error('outside');p=decodeURIComponent(p.slice(prefix.length));if(!p||p.endsWith('/'))p+='index.html';const file=path.resolve(root,p);if(!file.startsWith(root+path.sep))throw Error('outside');const content=await fs.readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(content)}catch{res.writeHead(404);res.end()}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+server.address().port+prefix;
+const browser=await runner.launch({headless:true});const results=[],failures=[];
+const routes=[
+ ['','home'],['managers/profile.html?manager=Stilly','team'],
+ ['analytics/records.html','records'],['analytics/gm-report.html#gm=Stilly','more'],
+ ['analytics/trade-museum.html?manager=Stilly','more'],['managers/','league'],
+ ['seasons/','league'],['analytics/power-ratings.html','more'],
+ ['analytics/front-office.html','more'],['analytics/find.html','more'],
+ ['seasons/unified-record-book.html','records']
+];
+try{
+ for(const width of [320,390,768,1280]){
+  const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'}),page=await context.newPage();
+  for(const [route,active] of (width===320||width===768?routes.slice(0,2):routes)){
+   const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
+   try{
+    await page.goto(base+route,{waitUntil:'domcontentloaded'});const mast=page.locator('.fellas-v31-masthead');
+    await mast.waitFor({timeout:15000});
+    await page.locator('body.fellas-design-v31 link[href*="fellas-design-v31.css"],head link[href*="fellas-design-v31.css"]').first().waitFor({state:'attached'});
+    // Wait for the stylesheet to apply instead of measuring its insertion frame.
+    await page.waitForFunction(()=>getComputedStyle(document.querySelector('.fellas-v31-masthead')).position==='sticky');
+    const nav=mast.locator('.fellas-app-nav');
+    assert.deepEqual(await nav.locator('a').allTextContents(),['Home','My Team','League','Legacy','More']);
+    assert.equal(await nav.locator('[aria-current="page"]').getAttribute('data-app-tab'),active);
+    const metric=await page.evaluate(()=>{const n=document.querySelector('.fellas-v31-masthead .fellas-app-nav'),m=document.querySelector('.fellas-v31-masthead'),s=document.querySelector('[data-fellas-v31-retired-header]'),a=[...n.querySelectorAll('a')].map(e=>{const r=e.getBoundingClientRect();return {height:r.height,width:r.width}}),r=n.getBoundingClientRect(),h=m.getBoundingClientRect();return {position:getComputedStyle(n).position,navBottom:r.bottom,navTop:r.top,mastBottom:h.bottom,viewport:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,retired:s?getComputedStyle(s).display:null,targets:a}});
+    assert(metric.targets.every(t=>t.height>=44&&t.width>=44),'Small nav targets '+JSON.stringify(metric));
+    assert(metric.scroll<=metric.viewport+5,'Document overflow '+JSON.stringify(metric));
+    assert.equal(metric.retired,'none','Duplicate legacy header exposed');
+    if(width<760){assert.equal(metric.position,'fixed');assert(Math.abs(metric.navBottom-metric.height)<=2,'Mobile nav not at bottom')}
+    else{assert.equal(metric.position,'static');assert(metric.navTop>=0&&metric.navBottom<=metric.mastBottom+2,'Desktop nav outside masthead')}
+    const fold=page.locator('.fellas-v31-page-links');if(await fold.count()){
+     assert(!await fold.evaluate(e=>e.open),'Page links not collapsed');
+     const summary=fold.locator('summary');await summary.click();assert(await fold.locator('nav a').first().isVisible());await summary.press('Escape');assert(!await fold.evaluate(e=>e.open),'Escape did not close links');
+    }
+    if(route===''){
+     await page.locator('.hq40-briefing-item').first().waitFor({timeout:20000});
+     const covers=page.locator('#news .fellas-v31-story-cover');
+     await covers.first().waitFor({timeout:20000});
+     assert(await covers.first().evaluate(e=>e.complete&&e.naturalWidth>0||!e.complete),'Lead cover broken');
+     await nav.locator('[data-app-tab=league]').click();
+     assert.equal(await page.locator('.standing:not(.head)').count(),10);
+     await nav.locator('[data-app-tab=more]').click();
+     assert(await page.locator('#more a[href="analytics/front-office.html"]').isVisible());
+     await nav.locator('[data-app-tab=home]').click();
+    }
+    if(route==='analytics/power-ratings.html'){
+     await page.locator('[data-rating-manager]').first().waitFor({timeout:20000});
+     const guide=JSON.parse(await fs.readFile('data/fellas-central-season-guide-v1.json','utf8'));const latest=Math.max(...Object.keys(guide).map(Number));
+     const weeks=guide[latest].standings.map(x=>x.games);
+     assert.equal(await page.locator('#rating-coverage-week').textContent(),weeks.every(x=>x===weeks[0])?'Week '+weeks[0]:'Mixed coverage');
+    }
+    if(route==='seasons/unified-record-book.html'){
+     await page.waitForFunction(()=>document.querySelector('#unified-coverage')?.textContent.includes('Verified regular season through Week'));
+    }
+    assert.deepEqual(errors,[]);results.push({width,route,...metric});
+    await page.screenshot({path:out+'/'+engine+'-'+width+'-'+(route||'home').replace(/[^a-z0-9]+/gi,'-')+'.png',animations:'disabled'});
+   }catch(err){failures.push({width,route,error:String(err)});await page.screenshot({path:out+'/'+engine+'-'+width+'-FAIL-'+(route||'home').replace(/[^a-z0-9]+/gi,'-')+'.png',timeout:5000}).catch(()=>{});}
+   finally{page.off('pageerror',listener)}
+  }
+  // Actual clean-URL navigation, not just unit tests on the alias helper.
+  if(width===390){
+   for(const [source,target] of [['home/index.html?entry=alias#news','index.html?entry=alias#news'],['seasons/2025/?entry=alias#standings','seasons/2025.html?entry=alias#standings'],['rivalries/stilly-vs-jmid/?entry=alias#main-content','rivalries/stilly-vs-jmid.html?entry=alias#main-content']]){
+    try{await page.goto(base+source,{waitUntil:'domcontentloaded'});await page.waitForURL(base+target,{timeout:20000});results.push({width,source,target});}catch(err){failures.push({width,source,error:String(err)})}
+   }
+  }
+  await context.close();
+ }
+}finally{await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));await fs.writeFile(out+'/'+engine+'-report.json',JSON.stringify({engine,results,failures},null,2))}
+assert.equal(failures.length,0,JSON.stringify(failures));console.log('PASS: Fellas 3.1 responsive shell and canonical URL journeys',engine,results.length);

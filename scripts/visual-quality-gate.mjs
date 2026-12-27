@@ -912,10 +912,11 @@ try{
          await checkPage.goto(baseUrl+route,{waitUntil:'domcontentloaded',timeout:15000});
          await checkPage.locator('.record-category-shortcuts').waitFor({state:'attached',timeout:15000});
          const positions=await checkPage.evaluate(()=>({
-          header:getComputedStyle(document.querySelector('body.records-premium>header.nav')).position,
+          header:getComputedStyle(document.querySelector('.fellas-v31-masthead')).position,
+          fallback:getComputedStyle(document.querySelector('body.records-premium>header.nav')).display,
           filters:getComputedStyle(document.querySelector('.record-category-shortcuts')).position
          }));
-         if(positions.header!=='sticky'||['sticky','fixed'].includes(positions.filters))
+         if(positions.header!=='sticky'||positions.fallback!=='none'||['sticky','fixed'].includes(positions.filters))
           throw Error('Record Book should keep only its main header sticky: '+JSON.stringify(positions));
         }finally{await checkPage.close();}
        }

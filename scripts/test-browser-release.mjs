@@ -1499,16 +1499,14 @@ try{
     if(await cards.count()!==10)errors.push(width+' managers directory needs exactly 10 profile links');
     if(await page.locator('details.manager-nav-more a[href="../analytics/records.html"]').count()!==0)
      errors.push(width+' manager directory repeats the primary Records link inside More');
-    const extra=width<650?page.locator('header details.compact-secondary-nav'):page.locator('details.manager-nav-more');
+    const extra=page.locator('details.fellas-v31-page-links');
     if(await extra.count()!==1||await extra.evaluate(el=>el.open))
      errors.push(width+' managers navigation extras should start collapsed');
     await extra.locator(':scope > summary').click();
-    if(!await extra.locator('a[href="../analytics/trade-museum.html"]').isVisible())
-     errors.push(width+' managers extra destinations not reachable');
-    if(width<650){
-     for(const href of ['../analytics/records.html','../analytics/power-ratings.html','../seasons/','../analytics/keeper-tracker.html','../analytics/keeper-decision-research.html'])
-      if(!await extra.locator('a[href="'+href+'"]').isVisible())
-       errors.push(width+' manager directory compact navigation lost '+href);
+    for(const href of ['../analytics/trade-museum.html','../analytics/records.html','../analytics/power-ratings.html','../seasons/','../analytics/keeper-tracker.html','../analytics/keeper-decision-research.html']){
+     const target=new URL(href,page.url()).href;
+     if(!await extra.locator('a[href="'+target+'"]').isVisible())
+      errors.push(width+' manager directory related navigation lost '+href);
     }
     const input=page.locator('#manager-name-search');
     await input.fill('stover');
@@ -1628,13 +1626,10 @@ try{
      errors.push(width+' historical spread deep-link parameters not honored');
    }
    if(route==='analytics/records.html'){
-    const mobileRecordMenu=page.locator('header details.compact-secondary-nav');
-    if(width<650){
-     if(await mobileRecordMenu.count()!==1||!await mobileRecordMenu.isVisible())
-      errors.push(width+' record book compact mobile navigation missing');
-     else await mobileRecordMenu.locator(':scope > summary').click();
-    }
-    const managersLink=width<650?mobileRecordMenu.locator('nav a[href="../managers/"]'):page.locator('header .navlinks a[href="../managers/"]');
+    const pageLinks=page.locator('details.fellas-v31-page-links');
+    if(await pageLinks.count()!==1||!await pageLinks.isVisible())errors.push(width+' record book related navigation missing');
+    else await pageLinks.locator(':scope > summary').click();
+    const managersLink=pageLinks.locator('nav a[href="'+new URL('../managers/',page.url()).href+'"]');
     if(await managersLink.count()!==1||!await managersLink.isVisible())
      errors.push(width+' record book Managers navigation must point to current directory');
     const coverage=page.locator('main .hero details.records-coverage');
@@ -1814,7 +1809,7 @@ try{
       if(await primary.locator('a[href="'+href+'"]').count()!==1)
        errors.push(width+' Power Ratings missing primary destination '+href);
      }
-     const tinyTargets=await primary.locator('a').evaluateAll(links=>links.filter(link=>getComputedStyle(link).display!=='none'&&link.getBoundingClientRect().height<40).map(link=>link.textContent.trim()));
+     const tinyTargets=await page.locator('.fellas-v31-masthead .fellas-app-nav a').evaluateAll(links=>links.filter(link=>link.getBoundingClientRect().height<44).map(link=>link.textContent.trim()));
      if(tinyTargets.length)errors.push(width+' Power Ratings links too small to tap: '+tinyTargets.join(', '));
     }
     const cards=await page.locator('[data-rating-manager]').count();
