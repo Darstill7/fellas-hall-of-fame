@@ -48,12 +48,26 @@ try{
      await page.locator('.hq40-briefing-item').first().waitFor({timeout:20000});
      const covers=page.locator('#news .fellas-v31-story-cover');
      await covers.first().waitFor({timeout:20000});
-     assert(await covers.first().evaluate(e=>e.complete&&e.naturalWidth>0||!e.complete),'Lead cover broken');
+     await page.waitForFunction(()=>{const e=document.querySelector('#news .fellas-v31-story-cover');return e?.complete&&e.naturalWidth>0},{},{timeout:20000});
      await nav.locator('[data-app-tab=league]').click();
+     await page.locator('body.league-view .standing:not(.head)').first().waitFor({state:'visible'});
      assert.equal(await page.locator('.standing:not(.head)').count(),10);
      await nav.locator('[data-app-tab=more]').click();
-     assert(await page.locator('#more a[href="analytics/front-office.html"]').isVisible());
+     await page.locator('body.more-view #more a[href="analytics/front-office.html"]').waitFor({state:'visible'});
      await nav.locator('[data-app-tab=home]').click();
+     await page.locator('body.home-overview .hq40-briefing-item').first().waitFor({state:'visible'});
+    }
+    if(route.startsWith('managers/profile.html')){
+     const chapters=page.locator('nav[aria-label="Profile chapters"]');
+     await page.locator('.form').waitFor({state:'visible',timeout:20000});
+     assert.deepEqual(await chapters.locator('a').allTextContents(),['Overview','Seasons','Records','Rivals','GM']);
+     assert.deepEqual(await nav.locator('a').allTextContents(),['Home','My Team','League','Legacy','More']);
+     await chapters.getByRole('link',{name:'Records',exact:true}).click();
+     await page.getByRole('heading',{name:'Personal bests',exact:true}).waitFor({state:'visible'});
+     assert.equal(await chapters.locator('[aria-current=page]').textContent(),'Records');
+     assert.equal(await nav.locator('[aria-current=page]').getAttribute('data-app-tab'),'team');
+     await chapters.getByRole('link',{name:'Overview',exact:true}).click();
+     await page.locator('.form').waitFor({state:'visible'});
     }
     if(route==='analytics/power-ratings.html'){
      await page.locator('[data-rating-manager]').first().waitFor({timeout:20000});
@@ -66,13 +80,13 @@ try{
     }
     assert.deepEqual(errors,[]);results.push({width,route,...metric});
     await page.screenshot({path:out+'/'+engine+'-'+width+'-'+(route||'home').replace(/[^a-z0-9]+/gi,'-')+'.png',animations:'disabled'});
-   }catch(err){failures.push({width,route,error:String(err)});await page.screenshot({path:out+'/'+engine+'-'+width+'-FAIL-'+(route||'home').replace(/[^a-z0-9]+/gi,'-')+'.png',timeout:5000}).catch(()=>{});}
+   }catch(err){failures.push({width,route,error:err.stack||String(err)});await page.screenshot({path:out+'/'+engine+'-'+width+'-FAIL-'+(route||'home').replace(/[^a-z0-9]+/gi,'-')+'.png',timeout:5000}).catch(()=>{});}
    finally{page.off('pageerror',listener)}
   }
   // Actual clean-URL navigation, not just unit tests on the alias helper.
   if(width===390){
    for(const [source,target] of [['home/index.html?entry=alias#news','index.html?entry=alias#news'],['seasons/2025/?entry=alias#standings','seasons/2025.html?entry=alias#standings'],['rivalries/stilly-vs-jmid/?entry=alias#main-content','rivalries/stilly-vs-jmid.html?entry=alias#main-content']]){
-    try{await page.goto(base+source,{waitUntil:'domcontentloaded'});await page.waitForURL(base+target,{timeout:20000});results.push({width,source,target});}catch(err){failures.push({width,source,error:String(err)})}
+    try{await page.goto(base+source,{waitUntil:'domcontentloaded'});await page.waitForURL(base+target,{timeout:20000});results.push({width,source,target});}catch(err){failures.push({width,source,error:err.stack||String(err)})}
    }
   }
   await context.close();
