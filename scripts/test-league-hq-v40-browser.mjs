@@ -54,7 +54,7 @@ try{
      assert(b,'Navigation absent');
      const v=page.viewportSize();
      assert(b.x>=-2&&b.y>=-2&&b.x+b.width<=v.width+2&&b.y+b.height<=v.height+2,'Navigation outside viewport');
-     if(width>=1100){assert(b.x<=2&&b.y<=2,'Desktop navigation not anchored at upper left')}
+     if(width>=760){const mast=await page.locator('.fellas-v31-masthead').boundingBox();assert(mast&&Math.abs(mast.y)<=2&&b.y>=mast.y&&b.y+b.height<=mast.y+mast.height+2&&b.x>=mast.x&&b.x+b.width<=mast.x+mast.width+2,'Desktop navigation not contained in sticky masthead')}
      else assert(Math.abs(b.y+b.height-v.height)<=2,'Mobile navigation not anchored to bottom');
      const hit=await nav.locator('a[aria-current]').evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});
      assert(hit,'Active navigation target obstructed');

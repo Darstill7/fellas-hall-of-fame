@@ -19,5 +19,8 @@ assert(js.includes('requestedManager==="Thommy"?"Tom":"Stilly"'),'Thommy identit
 assert(js.includes('manager.addEventListener("change"'),'Manager picker must trigger an updated portfolio');
 assert(js.includes('managerLeagueHolders(data,selectedManager)'),'Portfolio must use verified rankings');
 assert(js.includes('group.addEventListener("change"')&&js.includes('category.addEventListener("change"'),'Expanded Lab filters must remain usable');
-assert(html.includes('2026 through Week 8'),'Archived 2026 coverage must be transparent');
+const snapshot=JSON.parse(read('data/expanded_records_verified_v1.json'));
+assert(snapshot.scope?.includes('regular-season matchups')&&snapshot.scope.includes('final placements'),'Archive must declare its coverage and placement limits');
+assert(html.includes('id="expanded-intro-coverage"')&&html.includes('id="expanded-footer-coverage"'),'Archive coverage must remain visible in the intro and footer');
+assert(js.includes("node.textContent=data.scope?data.scope+'.':'Archive coverage not specified.'")&&js.includes('Verified archive coverage unavailable.'),'Archive coverage must come directly from the verified source and fail visibly');
 console.log('PASS: manager portfolio leads, manager deep links hydrate, lab filters and source limits remain intact');
