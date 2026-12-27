@@ -1,3 +1,4 @@
+import './check-site-integrity.mjs';
 import './test-gm-late-picks.mjs';
 import {execFileSync} from 'node:child_process';
 import {gmHistory,gmCareers} from '../assets/gm-performance.mjs';
