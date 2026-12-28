@@ -19,6 +19,26 @@ for(const [week,id,type,status,,teams] of transactions.rows){
  assert(week>=9&&week<=throughWeek&&status==='complete');
  if(type==='trade')assert.deepEqual(trades.filter(t=>t.id===id).map(t=>t.manager).sort(),teams.map(t=>owners.get(t)).sort());
 }
+const original=JSON.parse(fs.readFileSync('data-integrity/keeper-2026-transaction-source-v1.json')).rows;
+for(const t of original.filter(t=>t.week>=9&&t.week<=throughWeek)){
+ const receipt=transactions.rows.find(row=>row[1]===t.id);
+ assert(receipt,'Missing transaction '+t.id);
+ assert.deepEqual([...receipt[5]].sort(),[...t.teamIds].sort());
+ assert.deepEqual([...receipt[6]].sort(),[...t.adds].sort());
+ assert.deepEqual([...receipt[7]].sort(),[...t.drops].sort());
+}
+const {supplementalAdds}=await import('../assets/gm-supplement.mjs');
+const bids=hub('waiver-receipts').rows;
+for(const [,id,type,,,teams,added,,bid] of transactions.rows){
+ if(type!=='waiver')continue;
+ const source=bids.find(x=>x.receipt.id===id);
+ const supplemental=supplementalAdds.find(x=>x.receipt.id===id);
+ assert.equal(source?source.receipt.bid:supplemental?.bid,bid,'Bid mismatch '+id);
+ if(!source){
+  assert.equal(String(supplemental.roster),teams[0]);
+  assert(added.includes(supplemental.receipt.players[0].id));
+ }
+}
 const weeks=[];
 for(let week=1;week<=throughWeek;week++){
  const doc=read((week>8?'lineups/':'')+'sleeper_roster_snapshots_'+season+'_week'+week);

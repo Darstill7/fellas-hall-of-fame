@@ -274,7 +274,7 @@ if(!lineupPage.includes('value="all"')||!lineupPage.includes('Completed seasons 
 if(!lineupSource.includes("if(!name)throw Error('Unmapped historical owner"))throw Error('Historical manager mapping must fail closed');
 console.log('Six-season canonical manager lineup coverage UI PASS');
 
-const lineupExclusions=fs.readFileSync('assets/manager-lineup-research-page.mjs','utf8');
+const lineupExclusions=fs.readFileSync('assets/manager-lineup-research-page.mjs','utf8')+fs.readFileSync('assets/lineup-review.mjs','utf8');
 for(const reason of ['Duplicate player IDs','Nonstandard starter position','Starter-score mismatch','No feasible lineup under assumed slots','Optimizer below observed score'])if(!lineupExclusions.includes(reason))throw Error('Lineup exclusion reason missing '+reason);
 if(!lineupExclusions.includes('exclusionReasons.set'))throw Error('Lineup research exclusions must be aggregated');
 console.log('Lineup research exclusion reason disclosures PASS');

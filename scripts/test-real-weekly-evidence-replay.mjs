@@ -72,7 +72,8 @@ try{
  const installed='data/fellas-next-major-website-bundle-v1.json';
  const hasResearch=fs.existsSync(path.join(root,installed));
  if(hasResearch)outputs.push(installed);
- assert.equal(outputs.length,hasResearch?24:23);
+ assert.equal(outputs.length,hasResearch?25:24);
+ assert(outputs.includes('data/fellas-central-owner-v1.json'),'Missing shared owner projection');
  assert(outputs.includes('data/fellas-central-player-starts-v1.json'),'Player starts must participate in replay parity');
  if(hasResearch)assert(fs.existsSync(path.join(tmp,installed)),'Installed bundle missing from replay fixture');
  assert(outputs.includes('data/fellas-central-certified-matchup-records-v1.json'),'Certified records must participate in real weekly replay parity');
