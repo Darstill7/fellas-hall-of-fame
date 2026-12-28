@@ -900,14 +900,14 @@ try{
     if(await page.locator('#season').inputValue()!=='2026')
      errors.push(width+' Start/Sit page did not default to 2026');
     const firstManager=await managerRows.first().innerText();
-    if(completedWeek===8&&(!firstManager.includes('Stilly')||!firstManager.includes('92.4%')))
-     errors.push(width+' Start/Sit Week 8 ranking/benchmark mismatch');
+    if(!firstManager.includes('Stew')||!firstManager.includes('91.2%'))
+     errors.push(width+' Start/Sit Week 14 ranking/benchmark mismatch');
     // The simplified Start/Sit page puts research details behind user-opened panels.
     await page.locator('details.detail-panel').first().locator('summary').click();
-    await page.locator('#weekly-detail summary').click();
+    await page.locator('#weekly-detail > summary').click();
     const stillyDetail=await page.locator('#detail-summary').innerText();
-    if(completedWeek===8&&!stillyDetail.includes('92.4%'))
-     errors.push(width+' Start/Sit Week 8 Stilly weekly summary mismatch');
+    if(!stillyDetail.includes('91.1%')||!stillyDetail.includes('3 of 7'))
+     errors.push(width+' Start/Sit Week 14 Stilly weekly summary mismatch');
     if(await page.locator('#weekly-results tr').count()!==completedWeek)
      errors.push(width+' Start/Sit weekly detail does not match completed-week count');
     const swap=page.locator('#week-2026-12 .swap');
@@ -919,7 +919,7 @@ try{
     if(!(await page.locator('#week-2026-12').innerText()).includes('Vacant starting slot'))
      errors.push(width+' incomplete lineup should stay excluded');
     await page.locator('#detail-manager').selectOption('2026|Kuhl');
-    if((completedWeek===8&&!((await page.locator('#detail-summary').innerText()).includes('83.1%')))||
+    if((!((await page.locator('#detail-summary').innerText()).includes('83.7%')))||
        !((await page.locator('#career-summary').innerText()).includes('Kuhl')))
      errors.push(width+' Start/Sit manager change failed to update weekly and career views');
     await page.goto(baseUrl+'analytics/manager-lineup-research.html?season=career&manager=Stilly',
