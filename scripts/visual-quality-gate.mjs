@@ -868,7 +868,7 @@ try{
          await visitor.evaluate(()=>window.scrollTo(0,1400));
          if(await visitor.evaluate(()=>window.scrollY)<250)
           throw Error('Manager profile did not provide enough reading content to test scroll restoration');
-         await visitor.locator('header.nav a.brand').click();
+         await visitor.locator('.fellas-v31-masthead .fellas-v31-brand').click();
          await visitor.waitForURL(url=>url.pathname.endsWith('/index.html'),{timeout:12000});
          await openStilly();
          await visitor.waitForTimeout(1050); // Recheck after delayed profile data and scroll restoration.
@@ -885,7 +885,7 @@ try{
          await checkPage.goto(baseUrl+route,{waitUntil:'domcontentloaded',timeout:15000});
          await checkPage.locator('nav.profile-tabs').waitFor({state:'attached',timeout:15000});
          const state=await checkPage.evaluate(()=>{
-          const header=document.querySelector('header.nav'),tabs=document.querySelector('nav.profile-tabs');
+          const header=document.querySelector('.fellas-v31-masthead'),tabs=document.querySelector('nav.profile-tabs');
           return {header:header?getComputedStyle(header).position:null,tabs:tabs?getComputedStyle(tabs).position:null};
          });
          if(state.header!=='sticky'||state.tabs==='sticky'||state.tabs==='fixed')
@@ -912,10 +912,11 @@ try{
          await checkPage.goto(baseUrl+route,{waitUntil:'domcontentloaded',timeout:15000});
          await checkPage.locator('.record-category-shortcuts').waitFor({state:'attached',timeout:15000});
          const positions=await checkPage.evaluate(()=>({
-          header:getComputedStyle(document.querySelector('body.records-premium>header.nav')).position,
+          header:getComputedStyle(document.querySelector('.fellas-v31-masthead')).position,
+          fallback:getComputedStyle(document.querySelector('body.records-premium>header.nav')).display,
           filters:getComputedStyle(document.querySelector('.record-category-shortcuts')).position
          }));
-         if(positions.header!=='sticky'||['sticky','fixed'].includes(positions.filters))
+         if(positions.header!=='sticky'||positions.fallback!=='none'||['sticky','fixed'].includes(positions.filters))
           throw Error('Record Book should keep only its main header sticky: '+JSON.stringify(positions));
         }finally{await checkPage.close();}
        }

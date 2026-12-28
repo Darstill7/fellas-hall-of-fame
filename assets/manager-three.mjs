@@ -360,7 +360,7 @@ function render(){
  $('#share').textContent=reading?'Share story':'Share profile';
  const tab=tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])??tabs[0];
  document.title=name+' · '+tab+' | The Fellas';
- $('nav').innerHTML=tabs.map(t=>`<a href="#${t.toLowerCase()}" ${t===tab?'aria-current="page"':''}>${t}</a>`).join('');
+ $('nav[aria-label="Profile chapters"]').innerHTML=tabs.map(t=>`<a href="#${t.toLowerCase()}" ${t===tab?'aria-current="page"':''}>${t}</a>`).join('');
  const host=document.createElement('div');host.textContent='Loading…';article.replaceChildren(host);
  (reading?story:[overview,seasons,records,rivals,gm][tabs.indexOf(tab)])(host).then(()=>restoreSource(host)).catch(e=>{
   console.error(e);
@@ -381,7 +381,7 @@ async function start(){
  $('#identity').innerHTML=`<div class="name"><div><h1>${name}</h1><small>Member since ${m.firstSeason}</small></div>
  <select aria-label="Switch manager"><option disabled selected>Switch</option>${teams.map(t=>'<option>'+t+'</option>').join('')}</select></div>
  ${stats([['Career record',record(m.regular)],['Win pct.',pct(m.regular)],['Titles',titles.length]])}`;
- $('select').onchange=e=>location.assign(route(e.target.value,location.hash==='#story'?'Story':tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])||'Overview'));
+ $('#identity select').onchange=e=>location.assign(route(e.target.value,location.hash==='#story'?'Story':tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])||'Overview'));
  $('#share').onclick=async e=>{
   const button=e.currentTarget;
   try{if(navigator.share)await navigator.share({title:document.title,url:location.href});

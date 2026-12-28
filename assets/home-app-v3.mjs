@@ -185,6 +185,24 @@ if(typeof document!=='undefined'){if(document.body.classList.contains('personal-
 
 
  // Public archive indexes are the publication boundary. Never enumerate draft files.
+export function resolvePublishedCover(raw,archiveURL,articleURL){
+ if(!raw)return null;
+ try{
+  const url=new URL(raw,articleURL),archive=new URL(archiveURL);
+  // Published article metadata uses the production host; translate only the
+  // known Pages origin/path to this exact same local archive for CI and preview.
+  const production=new URL('https://darstill7.github.io/fellas-hall-of-fame/');
+  if(url.origin===production.origin&&url.pathname.startsWith(production.pathname)){
+   const suffix=url.pathname.slice(production.pathname.length);
+   if(!suffix.startsWith(archive.pathname.split('/').filter(Boolean).at(-1)+'/assets/'))return null;
+   const local=new URL('assets/'+suffix.split('/assets/')[1],archive);
+   if(local.origin!==archive.origin||!local.pathname.startsWith(archive.pathname+'assets/'))return null;
+   return local.href;
+  }
+  if(url.origin!==archive.origin||!url.pathname.startsWith(archive.pathname+'assets/'))return null;
+  return url.href;
+ }catch{return null}
+}
 export async function refreshEditorialFeed(doc=document, fetcher=fetch){
  const series=[
   {key:'hangover',archive:'tuesday-hangover/',selector:'main section.game',link:'a[href]',title:'h2',meta:'.kicker',pattern:/^\d{4}-week-\d{1,2}\.html$/,label:'THE TUESDAY HANGOVER',cta:'Read the roast ↗'},
@@ -212,7 +230,8 @@ export async function refreshEditorialFeed(doc=document, fetcher=fetch){
    const make=(tag,value)=>{const e=doc.createElement(tag);e.textContent=value;return e};
    card.href=target.href;
    card.replaceChildren(make('small',s.label+' · '+meta),make('strong',title),make('b',s.cta));
-   return {card,day:publicationDay(meta)};
+   const cover=resolvePublishedCover(entry?.querySelector('img')?.getAttribute('src')||articleDoc.querySelector('meta[property="og:image"]')?.getAttribute('content'),archiveURL,target);
+   return {card,cover,day:publicationDay(meta)};
   }catch{
    // Fail closed: archive access remains available, but no unverified issue is promoted.
    card.href=s.archive;
@@ -223,8 +242,12 @@ export async function refreshEditorialFeed(doc=document, fetcher=fetch){
  const other=doc.querySelector('[data-news="hangover"]');
  if(lead&&other&&lead.card!==other&&other.parentElement&&other.parentElement===lead.card.parentElement){
   other.before(lead.card);
-  lead.card.classList.add('lead-story');
   other.classList.add('secondary-story');
+ }
+ if(lead){
+  lead.card.classList.add('lead-story');
+  const secondary=stories.find(s=>s&&s.card!==lead.card);secondary?.card.classList.add('secondary-story');
+  if(lead.cover&&doc.body.classList.contains('league-hq-v40')){const image=doc.createElement('img');image.className='fellas-v31-story-cover';image.src=lead.cover;image.alt='';image.width=1200;image.height=630;image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});lead.card.prepend(image)}
  }
 }
 if(typeof document!=='undefined')void refreshEditorialFeed();

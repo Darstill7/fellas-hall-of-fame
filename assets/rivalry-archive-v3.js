@@ -5,6 +5,14 @@ const canonical=n=>n==='Tom'?'Thommy':n;
 const display=n=>n==='Thommy'?'Tom':n;
 const path=location.pathname;
 const scriptURL=document.currentScript.src;
+// Folder aliases were generated from older snapshots. Canonical flat routes own
+// the template and data, and retain incoming query and fragment state.
+if(document.body.dataset.rivalryPair && /\/rivalries\/[a-z0-9]+-vs-[a-z0-9]+\/(?:index\.html)?$/.test(path)){
+ import(new URL('fellas-design-v31.mjs',scriptURL).href).then(({canonicalAliasURL})=>{
+  const target=canonicalAliasURL(location.href);if(target)location.replace(target.href);
+ }).catch(()=>{const hero=document.querySelector('.rival-hero');if(hero)hero.textContent='Open the canonical matchup or reload to verify the latest rivalry results.';});
+ return;
+}
 if(document.body.dataset.rivalryPair)import(new URL('app-shell-v34.mjs',scriptURL).href);
 const compare=(a,b)=>depth+'analytics/rivalry-war-room.html?'+new URLSearchParams({a,b});
 const loadLeagueData=key=>import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadLeagueData(key));

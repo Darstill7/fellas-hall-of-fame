@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-universal-navigation.mjs
+      - run: node scripts/test-design-v31.mjs
       - run: node scripts/test-hq-v60.mjs
       - run: node scripts/test-franchise-v60.mjs
       - run: node scripts/test-archive-density-v60.mjs
@@ -47,10 +48,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: node scripts/test-design-v31-browser.mjs ${{ matrix.engine }}
       - run: node scripts/test-experience-v60-browser.mjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: experience-v60-${{ matrix.engine }}
-          path: /tmp/fellas-experience-v60/
+          path: |
+            /tmp/fellas-experience-v60/
+            /tmp/fellas-design-v31/
           if-no-files-found: warn

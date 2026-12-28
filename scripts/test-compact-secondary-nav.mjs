@@ -66,6 +66,27 @@ try{
     try{
      for(const [route,label,destinations] of targets){
       await page.goto(base+route,{waitUntil:'domcontentloaded'});
+      const modern=['managers/','analytics/records.html','managers/record-books.html'].includes(route);
+      if(modern){
+       const mast=page.locator('.fellas-v31-masthead');
+       await mast.waitFor({state:'visible'});
+       const fold=page.locator('.fellas-v31-page-links'),summary=fold.locator(':scope > summary');
+       if(await fold.evaluate(el=>el.open))errs.push(name+' '+width+' '+route+' related menu should start collapsed');
+       if((await summary.boundingBox())?.height<44)errs.push(name+' '+width+' '+route+' related menu <44px');
+       await summary.click();
+       const norm=href=>{const u=new URL(href,page.url());u.hash='';u.pathname=u.pathname.replace(/\/index\.html$/,'/');return u.href};
+       const links=page.locator('.fellas-v31-masthead a,.fellas-v31-page-links a');
+       const listed=await links.evaluateAll(es=>es.map(e=>e.href));
+       for(const dest of destinations)if(!listed.some(h=>norm(h)===norm(dest)))errs.push(name+' '+width+' '+route+' related navigation lost '+dest);
+       for(const link of await fold.locator('nav a').all()){
+        const box=await link.boundingBox();if(!box||box.height<44||box.width<44)errs.push(name+' '+width+' '+route+' related nav link too small');
+       }
+       await summary.press('Escape');if(await fold.evaluate(el=>el.open))errs.push(name+' '+width+' '+route+' related menu failed Escape dismissal');
+       if(await page.locator('header[data-fellas-v31-retired-header]').isVisible())errs.push(name+' '+width+' '+route+' duplicate site header visible');
+       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+       if(overflow>6)errs.push(name+' '+width+' '+route+' horizontal overflow '+overflow+'px');
+       continue;
+      }
       const compact=page.locator('header details.compact-secondary-nav');
       const visible=await compact.isVisible();
       if(visible!==(width<650))errs.push(name+' '+width+' '+route+' unexpected disclosure visibility '+visible);
