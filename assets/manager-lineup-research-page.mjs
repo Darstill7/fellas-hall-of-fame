@@ -57,6 +57,7 @@ async function load(){
  if(years.includes(2026)){
   const {year,throughWeek:count}=archive.coverage;
   if(year!==2026||!Number.isInteger(count)||count<8||count>14)throw Error('Invalid starter archive coverage');
+  if(count>=9&&Date.now()<Date.parse('2026-11-10T06:00:00Z'))throw Error('Week 9 is not final before November 10');
   current2026Weeks=count;
   $('season').querySelector('option[value="2026"]').textContent='2026 (Weeks 1–'+count+')';
   $('current-coverage').textContent='through Week '+count;
