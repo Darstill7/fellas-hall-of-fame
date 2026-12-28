@@ -1,3 +1,4 @@
+import {tradeMatrixLabel,tradeMatrixLink} from './gm-trade-matrix.mjs';
 import {decisionPoints,signedGradePoints,decisionStanding} from './gm-decision-display.mjs';
 export const signed=signedGradePoints;
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -31,6 +32,5 @@ export function why(e){
    (decisionStanding(e)?decisionStanding(e)+'. ':'')+'Decision points use 10× overall grade impact, before category caps and shared offsets.')+
   (t?line('Trade graded separately.','Sent '+safe(t.gave)+'. Received '+safe(t.name)+
    '. Subsequent points above baseline were '+signed(t.receivedValue)+' in and '+signed(t.sentValue)+' out. Production carries 70% and market value carries 30%. The whole deal contributes '+
-   decisionPoints(t.impact)+' decision points in Trades (overall grade impact '+signed(t.impact)+'). <a href="../analytics/trade-museum.html?manager='+encodeURIComponent(e.manager)+
-   '&amp;trade='+encodeURIComponent(t.id)+'">View trade</a>'):'')+'</details>';
+   decisionPoints(t.impact)+' decision points in Trades (overall grade impact '+signed(t.impact)+'). Trade Matrix: '+safe(tradeMatrixLabel(t))+'. '+tradeMatrixLink(t,'View trade')):'')+'</details>';
 }

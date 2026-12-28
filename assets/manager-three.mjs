@@ -1,3 +1,4 @@
+import {tradeMatrixIndex,tradeDecisionMarkup,compareTradeMatrixDecisions} from './gm-trade-matrix.mjs';
 import {rankedSeasonDecisions} from './gm-insights.mjs';
 import {decisionPoints,decisionStanding,DECISION_SCALE_NOTE} from './gm-decision-display.mjs';
 import {careerBoard} from './gm-careers.mjs';
@@ -161,11 +162,14 @@ function draftGrades(grades,year){
  const season=grades?.seasons.find(s=>s.year===year);
  const report=season?.reports.find(r=>r.manager===name);
  if(!report)return '';
- const picks=rankedSeasonDecisions(season,grades.reference).get(name).filter(e=>e.pick).sort((a,b)=>a.pick-b.pick);
+ const moves=rankedSeasonDecisions(season,grades.reference,grades.tradeMatrix).get(name);
+ const picks=moves.filter(e=>e.pick).sort((a,b)=>a.pick-b.pick);
+ const trades=moves.filter(e=>e.source==='trade').sort(compareTradeMatrixDecisions);
  return '<h3>Draft picks and keepers</h3><small>'+DECISION_SCALE_NOTE+' Player ranks use Fellas starter points through the last week owned. Trades are scored separately.</small>'+
  picks.map(e=>'<div class="gm-pick">'+row('<a href="'+player(e.id)+'">'+esc(e.name)+'</a><small>R'+e.round+
   (e.source==='keeper'?' · Keeper':'')+' · '+standing(e)+(e.sale?' · Traded':'')+'</small><small>'+
-  e.starts.length+' starts here · '+n(e.points)+' pts</small><small>'+decisionStanding(e)+'</small>', '<span class="gm-decision-number '+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</span><small>Decision pts</small><small>Overall '+gmPoints(e.impact)+'</small>')+why(e)+'</div>').join('');
+  e.starts.length+' starts here · '+n(e.points)+' pts</small><small>'+decisionStanding(e)+'</small>', '<span class="gm-decision-number '+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</span><small>Decision pts</small><small>Overall '+gmPoints(e.impact)+'</small>')+why(e)+'</div>').join('')+
+ (trades.length?'<h3>Trade decisions</h3><small>Trade Matrix grades · GM impact shown separately</small>'+trades.map(tradeDecisionMarkup).join(''):'');
 }
 function research(content){
  return '<details class="gm-research"><summary>Lineup points · supporting research</summary>'+
@@ -278,7 +282,7 @@ async function gm(host){
   const inputs={teams,draft,trades:receipts,ledger,adds,schedule};
 
   grades=await Promise.all([data('gmGradesPreview'),data('gmEvidenceV1')])
-   .then(([g,m])=>({...g,reference:m.reference})).catch(()=>null);
+   .then(([g,m])=>({...g,reference:m.reference,tradeMatrix:tradeMatrixIndex(trades)})).catch(()=>null);
   let history;
   try{history=gmHistory(inputs,await data('draftProduction'),careerPlayers.players)}
   catch(error){

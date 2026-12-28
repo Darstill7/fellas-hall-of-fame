@@ -1,3 +1,4 @@
+import {tradeMatrixIndex} from './gm-trade-matrix.mjs';
 import {decisionPoints} from './gm-decision-display.mjs';
 export const metrics={overall:'Overall',draft:'Draft',keeper:'Keepers',trade:'Trades',pickup:'Pickups'};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
@@ -8,7 +9,7 @@ const names=rows=>rows.map(r=>r.name).join(', ');
 
 // Contributions use the engine's fixed denominators before category caps.
 // This compares decisions on one scale without refitting the entire league.
-export function decisions(season,r,ref){
+export function decisions(season,r,ref,matrix=null){
  const own=season.receipts.filter(e=>e.manager===r.manager);
  const weight=10/(3+Number(Boolean(r.keeper))+Number(Boolean(r.trades)));
  const rows=own.filter(e=>e.source!=='trade').map(e=>{
@@ -22,7 +23,7 @@ export function decisions(season,r,ref){
   const outgoing=own.filter(e=>e.sale===t.id);
   const resale=sum(incoming.filter(e=>e.price&&e.exitPrice),e=>(e.exitPrice-e.price)/(e.exitPrice+e.price));
   const impact=weight*(.7*t.production/(r.trades+2)/.2+.3*((t.market??0)+resale)/(r.pricedTrades+2)/.15);
-  rows.push({...t,source:'trade',impact,categoryImpact:impact*10/weight,name:names(incoming),gave:names(outgoing),
+  rows.push({...t,source:'trade',matrix:matrix?.lookup(season.year,t.id,t.manager)??null,impact,categoryImpact:impact*10/weight,name:names(incoming),gave:names(outgoing),
    receivedValue:sum(incoming,e=>e.lineup),
    sentValue:sum(season.receipts.filter(e=>e.tx===t.id&&outgoing.some(o=>o.id===e.id)),e=>e.lineup)});
  }
@@ -32,8 +33,8 @@ export function decisions(season,r,ref){
 }
 
 // Pool each category across the entire season, ranking the original full-precision impact.
-export function rankedSeasonDecisions(season,ref){
- const byManager=new Map(season.reports.map(r=>[r.manager,decisions(season,r,ref)]));
+export function rankedSeasonDecisions(season,ref,matrix=null){
+ const byManager=new Map(season.reports.map(r=>[r.manager,decisions(season,r,ref,matrix)]));
  const all=[...byManager.values()].flat();
  for(const source of Object.keys(metrics).filter(k=>k!=='overall')){
   const pool=all.filter(e=>e.source===source).sort(descending);
@@ -101,8 +102,9 @@ function highlights(reports,annual){
  return cards;
 }
 
-export function buildInsights(grades,guide,endings,model){
- const all=grades.seasons.flatMap(s=>{const ranked=rankedSeasonDecisions(s,model.reference);return s.reports.map(r=>({...r,year:s.year,weeks:s.weeks,moves:ranked.get(r.manager)}))});
+export function buildInsights(grades,guide,endings,model,projection=null){
+ const matrix=tradeMatrixIndex(projection);
+ const all=grades.seasons.flatMap(s=>{const ranked=rankedSeasonDecisions(s,model.reference,matrix);return s.reports.map(r=>({...r,year:s.year,weeks:s.weeks,moves:ranked.get(r.manager)}))});
  for(const r of all){
   const standings=guide[r.year].standings;
   const index=standings.findIndex(x=>x.name===r.manager);

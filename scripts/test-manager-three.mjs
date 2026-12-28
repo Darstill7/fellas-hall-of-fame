@@ -157,7 +157,12 @@ try{
   await adams.locator('summary').click();
   for(const phrase of ['WR6 through Week 4','64.00 points in 4 starts','+9.5 decision points','Overall grade impact +0.95','Draft category impact +2.37','Draft rank #27 of 130','Trade graded separately'])
    assert.ok((await adams.innerText()).includes(phrase),phrase);
+  const linkedDeal=page.locator('#gm-history [data-trade-decision="1413584172332654592"]');
+  assert.equal(await linkedDeal.locator('.gm-trade-grade strong').textContent(),'B+');
+  assert.match(await linkedDeal.innerText(),/89\.65\/100.*Provisional/s);
+  assert.match(await linkedDeal.locator('.gm-trade-link').getAttribute('href'),/manager=Stilly&trade=1413584172332654592$/);
   assert.match(await page.locator('.gm-pick').filter({hasText:'Bo Nix'}).innerText(),/0\.00/);
+
   await page.selectOption('#gm-period','2020');
   assert.match(await page.textContent('#gm-performance'),/2020 regular season/);
   assert.equal(await page.locator('.category-rank').count(),3);

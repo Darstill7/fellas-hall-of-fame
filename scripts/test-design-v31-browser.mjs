@@ -91,6 +91,19 @@ try{
      await pick.locator('summary').click();
      assert.match(await pick.innerText(),/Draft category impact \+2\.37/);
      assert.equal(await page.locator('.grade-summary .big').textContent(),'B−');
+     await page.locator('#receipts button[data-filter=trade]').click();
+     assert.equal(await page.locator('#receipts [data-trade-decision]').first().getAttribute('data-trade-decision'),'1413584172332654592');
+     const chase=page.locator('#receipts [data-trade-decision="1413584172332654592"]');
+     assert.equal(await chase.locator('.gm-trade-grade strong').textContent(),'B+');
+     assert.match(await chase.innerText(),/89\.65\/100.*Provisional.*GM decision points 0\.0/s);
+     await chase.locator('.gm-trade-link').click();
+     await page.locator('#detail[open] .tm-side[data-owner=Stilly] .tm-grade-label').waitFor();
+     assert.match(await page.locator('#detail .tm-side[data-owner=Stilly] .tm-grade-label').first().innerText(),/B\+ · 89\.65\/100 · Provisional/);
+     await page.locator('#detail .tm-side[data-owner=Stilly]').getByRole('link',{name:'View this GM trade decision'}).click();
+     await page.locator('#receipts [data-trade-decision="1413584172332654592"]').waitFor();
+     assert.equal(await page.locator('#receipts button[data-filter=trade]').getAttribute('aria-pressed'),'true');
+     assert.equal(await page.locator('#receipts [data-trade-decision="1413584172332654592"] .gm-trade-grade strong').textContent(),'B+');
+
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+5));
     }
     if(route==='managers/stilly/'||route==='managers/tom/'){
