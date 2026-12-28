@@ -163,3 +163,33 @@ body.fellas-design-v31.home-overview #news .story.secondary-story{border:0;borde
 /* Local sticky tabs sit below the common masthead, not behind it. */
 body.fellas-design-v31 nav[aria-label="Profile chapters"],body.fellas-design-v31 .book-chapters:not([hidden]){top:calc(64px + env(safe-area-inset-top,0px));scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
 body.fellas-design-v31 .book-chapters~section{scroll-margin-top:calc(132px + env(safe-area-inset-top,0px))}
+
+/* Leave the entire return target below the sticky brand row, including on iOS. */
+body.fellas-design-v31 .record-recovery-strip{top:calc(66px + env(safe-area-inset-top,0px))}
+body.fellas-design-v31 .record-recovery-strip.is-visible{background:transparent;box-shadow:none}
+body.fellas-design-v31 .fellas-v31-franchise{
+ display:flex;align-items:center;gap:clamp(14px,4vw,28px);max-width:1140px;margin:auto;
+ padding:0 16px;border-block:1px solid var(--fellas31-line);box-sizing:border-box
+}
+body.fellas-design-v31 .fellas-v31-franchise a{
+ display:inline-flex;align-items:center;min-height:44px;font:650 14px/1.35 system-ui,sans-serif;
+ color:var(--fellas31-gold);text-decoration:none
+}
+body.fellas-design-v31 .fellas-v31-franchise a:is(:focus-visible,:hover){text-decoration:underline}
+body.fellas-design-v31.premium-franchise :is(.manager-home-hub-tile,.profile-madden,.gm47-directory details){
+ border-radius:12px;box-shadow:none
+}
+body.fellas-design-v31 .report-top-nav:not(:has([data-report-return-profile])){display:none}
+body.fellas-design-v31 :is(.report-top-nav,.manager-home-hub-grid) a{min-height:44px;box-sizing:border-box}
+body.fellas-design-v31 .gm-pick{border-bottom:1px solid var(--fellas31-line);padding:10px 0}
+body.fellas-design-v31 .gm-pick>.row{border-bottom:0;align-items:flex-start;padding-bottom:0}
+body.fellas-design-v31 .gm-pick>.row>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+body.fellas-design-v31 .pick-why{margin:0;border:0;padding:0;background:none}
+body.fellas-design-v31 .pick-why>summary{
+ display:list-item;min-height:44px;padding:11px 0;box-sizing:border-box;cursor:pointer;
+ color:var(--fellas31-gold);font:650 14px/1.5 system-ui,sans-serif
+}
+body.fellas-design-v31 .pick-why[open]{padding:0 12px 4px;background:var(--fellas31-panel);border-radius:8px}
+body.fellas-design-v31 .pick-why p{font:400 15px/1.55 system-ui,sans-serif;max-width:68ch;color:var(--fellas31-text);margin:0 0 12px;overflow-wrap:anywhere}
+body.fellas-design-v31 .pick-why strong{font-weight:750}
+body.fellas-design-v31 :where(main,article) :target{scroll-margin-top:140px}

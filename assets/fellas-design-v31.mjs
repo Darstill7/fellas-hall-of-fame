@@ -1,7 +1,13 @@
 // Approved Fellas 3.1 product shell. Existing page data and local navigation stay owned
 // by their original modules. Legacy navigation is folded only on verified header layouts.
+import {fellasLeague,managerSlug} from './league-config.mjs';
+const owners=new Map(fellasLeague.managers.map(name=>['managers/'+managerSlug(name)+'/index.html',name]));
 const root=new URL('../',import.meta.url);
 const ROUTES={
+  ...Object.fromEntries([...owners.keys()].map(route=>[route,'header.nav'])),
+  ...Object.fromEntries(Array.from({length:7},(_,i)=>['seasons/'+(2020+i)+'.html','nav.nav'])),
+  'analytics/rivalries.html':'nav.nav',
+  'analytics/manager-report-cards.html':'nav.report-top-nav',
   'index.html':'header',
   'managers/profile.html':'header',
   'analytics/front-office.html':'header',
@@ -72,7 +78,8 @@ export function mountDesignShell(doc,nav,path){
  const route=normalizeShellRoute(path);
  // Stage the approved experience on inspected core headers first. Other page
  // families keep their proven v34 shell until the next template migration.
- if(!Object.hasOwn(ROUTES,route)||doc.querySelector('.fellas-v31-masthead'))return;
+ const pair=/^rivalries\/[a-z0-9]+-vs-[a-z0-9]+\.html$/.test(route)&&doc.body.hasAttribute('data-rivalry-pair');
+ if(!pair&&!Object.hasOwn(ROUTES,route)||doc.querySelector('.fellas-v31-masthead'))return;
  doc.body.classList.add('fellas-design-v31');
  doc.body.dataset.designRoute=route;
  // Style loads after the established surface CSS; don't touch old preview shell.
@@ -93,9 +100,28 @@ export function mountDesignShell(doc,nav,path){
  // for archives where the page heading is a header and must never be retired.
  const first=[...doc.body.children].find(n=>!n.matches('a.skip,a.fellas-skip,a.skip-link,a.audit-skip,script,style'));
  if(first)first.before(mast);else doc.body.prepend(mast);
- const source=ROUTES[route]?doc.querySelector(ROUTES[route]):null;
+ const source=doc.querySelector(pair?'nav.nav':ROUTES[route]);
  if(source&&!source.querySelector('h1,h2,form,input,select,button,[role=status]')){
-  const links=routeLinks(doc,source,nav);
+  const report=route==='analytics/manager-report-cards.html';
+  const originals=[source];
+  if(pair||route==='analytics/rivalries.html'||/^seasons\/20\d\d\.html$/.test(route)){
+   originals.push(...doc.querySelectorAll('details.mobile-menu,.mobile-dock'));
+  }
+  const group=el(doc,'div');
+  for(const menu of originals){
+   for(const a of menu.querySelectorAll('a[href]:not([data-report-return-profile]):not([data-report-all-managers])'))group.append(a.cloneNode(true));
+  }
+  const links=routeLinks(doc,group,nav);
+  const owner=owners.get(route);
+  if(owner){
+   const quick=el(doc,'div','fellas-v31-franchise');
+   const manager=encodeURIComponent(owner);
+   quick.append(link(doc,'Profile','managers/profile.html?manager='+manager+'#overview'),
+    link(doc,'GM grades','managers/profile.html?manager='+manager+'#gm'),
+    link(doc,'Career story','managers/profile.html?manager='+manager+'#story'));
+   quick.setAttribute('role','navigation');quick.setAttribute('aria-label',owner+' shortcuts');
+   mast.after(quick);
+  }
   // Research/preview status is meaningful. Preserve it independently of the masthead.
   if(route==='analytics/gm-report.html'){
    const status=source.querySelector('.tag')?.textContent.trim();
@@ -108,8 +134,9 @@ export function mountDesignShell(doc,nav,path){
    menu.append(...links);fold.append(summary,menu);mast.after(fold);
    fold.addEventListener('keydown',e=>{if(e.key==='Escape'&&fold.open){fold.open=false;summary.focus()}});
   }
-  source.setAttribute('data-fellas-v31-retired-header','');
-  source.hidden=true;
+  // The report loader adds contextual return links asynchronously.
+  const retired=report?source.querySelectorAll('a:not([data-report-return-profile]):not([data-report-all-managers])'):originals;
+  for(const old of retired){old.setAttribute('data-fellas-v31-retired-header','');old.hidden=true}
  }
  // Existing skip targets and page-level tabs/filters remain unchanged. The
  // masthead provides search and front office links on every enrolled route.

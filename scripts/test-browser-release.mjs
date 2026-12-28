@@ -154,23 +154,12 @@ try{
       '../../managers/record-books.html?manager='+encodeURIComponent(slug==='tom'?'Thommy':slug==='jmid'?'JMid':slug[0].toUpperCase()+slug.slice(1))+'#career-first','../../seasons/2026.html'];
      if(JSON.stringify(destinations)!==JSON.stringify(expected))
       errors.push(width+' '+route+' manager primary navigation must match five key sections');
-     const mobileMenu=page.locator('header.nav details.fellas-mobile-site-menu');
-     if(await mobileMenu.count()!==1)
-      errors.push(width+' '+route+' manager missing site navigation disclosure');
-     else if(width===390){
-      if(!await mobileMenu.isVisible()||
-         await page.locator('header.nav nav.navlinks[aria-label="Main"]').isVisible())
-       errors.push(width+' '+route+' mobile manager navigation is too crowded');
-      await mobileMenu.locator(':scope > summary').click();
-      const mobileHrefs=await mobileMenu.locator('nav a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
-      if(JSON.stringify(mobileHrefs)!==JSON.stringify(expected)||
-         !await mobileMenu.locator('nav a').first().isVisible())
-       errors.push(width+' '+route+' mobile manager menu has missing destinations');
-      await mobileMenu.locator(':scope > summary').press('Escape');
-      if(await mobileMenu.evaluate(el=>el.open))
-       errors.push(width+' '+route+' mobile manager menu does not close with Escape');
-     }else if(await mobileMenu.isVisible())
-      errors.push(width+' '+route+' mobile-only manager menu exposed on desktop');
+     const mobileMenu=page.locator('.fellas-v31-page-links');
+     await mobileMenu.locator('summary').click();
+     const available=await page.locator('.fellas-v31-page-links nav a:visible,.fellas-v31-masthead a:visible').evaluateAll(nodes=>nodes.map(a=>a.href));
+     if(expected.some(h=>!available.includes(new URL(h.endsWith("/index.html")?h+"#main":h,page.url()).href)))errors.push(width+' '+route+' missing visible franchise destination');
+     await mobileMenu.locator('summary').press('Escape');
+     if(await mobileMenu.evaluate(el=>el.open))errors.push(width+' '+route+' related links did not close');
     }
    }
    if(state.body<80)errors.push(width+' '+route+' blank or very little content');
@@ -1913,12 +1902,11 @@ try{
      if(JSON.stringify(actual)!==JSON.stringify(expectedLinks))
       errors.push(width+' '+route+' rivalry navigation destinations inconsistent');
      if(width===390){
-      const menu=page.locator('details.mobile-menu');
-      await menu.locator(':scope > summary').click();
-      const links=await menu.locator('.menu-grid a').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')));
-      if(JSON.stringify(links)!==JSON.stringify(expectedLinks))
-       errors.push(width+' '+route+' mobile rivalry menu differs from desktop');
-      await menu.locator(':scope > summary').click();
+      const menu=page.locator('.fellas-v31-page-links');
+      await menu.locator('summary').click();
+      const links=await page.locator('.fellas-v31-page-links nav a:visible,.fellas-v31-masthead a:visible').evaluateAll(nodes=>nodes.map(a=>a.href));
+      if(expectedLinks.some(h=>!links.includes(new URL(h.endsWith("/index.html")?h+"#main":h,page.url()).href)))errors.push(width+' '+route+' missing mobile rivalry destination');
+      await menu.locator('summary').click();
      }
     }
    }
@@ -2567,7 +2555,7 @@ try{
      const nav=page.locator('#profile-navigation');
      if(!await nav.isVisible())errors.push(width+' '+slug+' section navigation unavailable');
      const positioning=await nav.evaluate(el=>getComputedStyle(el).position);
-     const siteHeader=page.locator('header.nav');
+     const siteHeader=page.locator('.fellas-v31-masthead');
      const sitePosition=await siteHeader.evaluate(el=>getComputedStyle(el).position);
      if(sitePosition!=='sticky')errors.push(width+' '+slug+' primary site header not sticky on mobile');
      if(positioning==='sticky'||positioning==='fixed')

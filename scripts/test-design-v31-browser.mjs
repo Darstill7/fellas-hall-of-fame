@@ -18,7 +18,11 @@ const routes=[
  ['analytics/trade-museum.html?manager=Stilly','more'],['managers/','league'],
  ['seasons/','league'],['analytics/power-ratings.html','more'],
  ['analytics/front-office.html','more'],['analytics/find.html','more'],
- ['seasons/unified-record-book.html','records']
+ ['seasons/unified-record-book.html','records'],
+ ['managers/stilly/','team'],['managers/tom/','team'],
+ ['analytics/manager-report-cards.html?manager=Stilly','more'],
+ ['rivalries/stilly-vs-jmid.html','league'],['analytics/rivalries.html','league'],
+ ['seasons/2025.html','league'],['seasons/2026.html','league']
 ];
 try{
  for(const width of [320,390,768,1280]){
@@ -68,6 +72,17 @@ try{
      assert.equal(await nav.locator('[aria-current=page]').getAttribute('data-app-tab'),'team');
      await chapters.getByRole('link',{name:'Overview',exact:true}).click();
      await page.locator('.form').waitFor({state:'visible'});
+    }
+    if(route==='managers/stilly/'||route==='managers/tom/'){
+     const owner=route.includes('tom/')?'Thommy':'Stilly';
+     await page.locator('.profile-madden-header').waitFor({state:'visible',timeout:15000});
+     const quick=page.locator('.fellas-v31-franchise a');
+     assert.deepEqual(await quick.evaluateAll(as=>as.map(a=>a.hash)),['#overview','#gm','#story']);
+     for(const a of await quick.all())assert.equal(new URL(await a.getAttribute('href')).searchParams.get('manager'),owner);
+    }
+    if(route.startsWith('analytics/manager-report-cards.html')){
+     await page.locator('[data-report-return-profile]').waitFor({state:'visible',timeout:15000});
+     await page.locator('[data-report-all-managers]').waitFor({state:'visible',timeout:15000});
     }
     if(route==='analytics/power-ratings.html'){
      await page.locator('[data-rating-manager]').first().waitFor({timeout:20000});
