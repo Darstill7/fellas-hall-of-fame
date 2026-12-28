@@ -193,3 +193,15 @@ body.fellas-design-v31 .pick-why[open]{padding:0 12px 4px;background:var(--fella
 body.fellas-design-v31 .pick-why p{font:400 15px/1.55 system-ui,sans-serif;max-width:68ch;color:var(--fellas31-text);margin:0 0 12px;overflow-wrap:anywhere}
 body.fellas-design-v31 .pick-why strong{font-weight:750}
 body.fellas-design-v31 :where(main,article) :target{scroll-margin-top:140px}
+
+/* Publication titles and research contexts remain in the reading flow. */
+body.fellas-design-v31:is([data-design-route^="weekly-shitter/"],[data-design-route^="tuesday-hangover/"]) header{position:static}
+body.fellas-design-v31[data-design-route^="labs/"] header:has(.research-nav){position:static}
+body.fellas-design-v31 .research-nav a{display:inline-flex;align-items:center;min-height:44px}
+body.fellas-design-v31 :is(.reading-nav,.season-era-links,.record-jump-nav){scroll-margin-top:76px}
+/* The legacy crest repeats the global home link. Keep archive status labels. */
+body.fellas-design-v31 .brandbar>.brandmark{display:none!important}
+body.fellas-design-v31 .brandbar:has(>.brandmark:only-child){display:none!important}
+body.fellas-design-v31 .brandbar:has(>.live-chip){min-height:0;padding:6px 0;border:0;background:none}
+body.fellas-design-v31.premium-franchise main>.hero::before{content:none!important;display:none!important}
+body.fellas-design-v31 .fellas-v31-page-links>summary:focus:not(:focus-visible){outline:none}

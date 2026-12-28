@@ -2746,23 +2746,16 @@ try{
     if(!links)errors.push(width+' record holder links broken');
    }
    if(route==='managers/record-books.html'){
-    const primary=width<650?page.locator('header details.compact-secondary-nav'):page.locator('header nav.records-primary-nav');
-    if(await primary.count()!==1)
-     errors.push(width+' Manager Record Books primary navigation missing');
-    else{
-     if(width<650){
-      if(await primary.evaluate(el=>el.open))errors.push(width+' Manager Record Books compact navigation must start collapsed');
-      await primary.locator(':scope > summary').click();
-     }
-     for(const href of ['../index.html','../managers/','../analytics/records.html','../analytics/record-holders.html','../analytics/manager-report-cards.html']){
-      if(await primary.locator('a[href="'+href+'"]').count()!==1)
-       errors.push(width+' Manager Record Books missing destination '+href);
-      else if(width<650&&!await primary.locator('a[href="'+href+'"]').isVisible())
-       errors.push(width+' Manager Record Books compact destination inaccessible '+href);
-     }
-     const tinyTargets=await primary.locator('a').evaluateAll(links=>links.filter(link=>{const r=link.getBoundingClientRect();return r.width>0&&r.height>0&&r.height<44}).map(link=>link.textContent.trim()));
-     if(tinyTargets.length)errors.push(width+' Manager Record Books links too small to tap: '+tinyTargets.join(', '));
+    const menu=page.locator('.fellas-v31-page-links');
+    if(await menu.evaluate(el=>el.open))errors.push(width+' Manager Record Books navigation should start collapsed');
+    await menu.locator('summary').click();
+    const visibleLinks=page.locator('.fellas-v31-masthead a:visible,.fellas-v31-page-links a:visible');
+    const destinations=await visibleLinks.evaluateAll(as=>as.map(a=>new URL(a.href).pathname));
+    for(const href of ['../index.html','../managers/','../analytics/records.html','../analytics/record-holders.html','../analytics/manager-report-cards.html']){
+     if(!destinations.includes(new URL(href,page.url()).pathname))errors.push(width+' Manager Record Books missing destination '+href);
     }
+    if(!await visibleLinks.evaluateAll(as=>as.every(a=>a.getBoundingClientRect().height>=44)))errors.push(width+' small record book links');
+    await menu.locator('summary').press('Escape');
     const recordJump=page.locator('nav.record-jump-nav');
     const targets=['#owned-records','#career-first','#notable-matchups','#expanded-manager-records','#certified-manager-portfolio','#postseason-manager-panel','#opponents','#seasons'];
     // Personal record sections load from canonical JSON after the static nav

@@ -22,12 +22,17 @@ const routes=[
  ['managers/stilly/','team'],['managers/tom/','team'],
  ['analytics/manager-report-cards.html?manager=Stilly','more'],
  ['rivalries/stilly-vs-jmid.html','league'],['analytics/rivalries.html','league'],
- ['seasons/2025.html','league'],['seasons/2026.html','league']
+ ['seasons/2025.html','league'],['seasons/2026.html','league'],
+ ['managers/record-books.html?manager=Stilly','records'],['analytics/expanded-records.html','records'],
+ ['analytics/draft-intelligence.html','more'],['analytics/keeper-tracker.html','more'],
+ ['analytics/rivalry-war-room.html?a=Stilly&b=Tony','league'],['analytics/playoff-race.html','league'],
+ ['hall/players.html','records'],['labs/record-book-release-preview.html','records'],
+ ['labs/player-directory-preview.html','records',true],['weekly-shitter/','home',true],['tuesday-hangover/','home',true]
 ];
 try{
  for(const width of [320,390,768,1280]){
   const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'}),page=await context.newPage();
-  for(const [route,active] of (width===320||width===768?routes.slice(0,2):routes)){
+  for(const [route,active,keepHeading] of (width===320||width===768?routes.slice(0,2):routes)){
    const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
    try{
     await page.goto(base+route,{waitUntil:'domcontentloaded'});const mast=page.locator('.fellas-v31-masthead');
@@ -41,7 +46,10 @@ try{
     const metric=await page.evaluate(()=>{const n=document.querySelector('.fellas-v31-masthead .fellas-app-nav'),m=document.querySelector('.fellas-v31-masthead'),s=document.querySelector('[data-fellas-v31-retired-header]'),a=[...n.querySelectorAll('a')].map(e=>{const r=e.getBoundingClientRect();return {height:r.height,width:r.width}}),r=n.getBoundingClientRect(),h=m.getBoundingClientRect();return {position:getComputedStyle(n).position,navBottom:r.bottom,navTop:r.top,mastBottom:h.bottom,viewport:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,retired:s?getComputedStyle(s).display:null,targets:a}});
     assert(metric.targets.every(t=>t.height>=44&&t.width>=44),'Small nav targets '+JSON.stringify(metric));
     assert(metric.scroll<=metric.viewport+5,'Document overflow '+JSON.stringify(metric));
-    assert.equal(metric.retired,'none','Duplicate legacy header exposed');
+    if(keepHeading){
+     assert.equal(metric.retired,null,'Local heading was retired');
+     assert(await page.locator('header').first().isVisible(),'Publication or research title missing');
+    }else assert.equal(metric.retired,'none','Duplicate legacy header exposed');
     if(width<760){assert.equal(metric.position,'fixed');assert(Math.abs(metric.navBottom-metric.height)<=2,'Mobile nav not at bottom')}
     else{assert.equal(metric.position,'static');assert(metric.navTop>=0&&metric.navBottom<=metric.mastBottom+2,'Desktop nav outside masthead')}
     const fold=page.locator('.fellas-v31-page-links');if(await fold.count()){

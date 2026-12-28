@@ -66,7 +66,7 @@ try{
     try{
      for(const [route,label,destinations] of targets){
       await page.goto(base+route,{waitUntil:'domcontentloaded'});
-      const modern=route==='managers/'||route==='analytics/records.html';
+      const modern=['managers/','analytics/records.html','managers/record-books.html'].includes(route);
       if(modern){
        const mast=page.locator('.fellas-v31-masthead');
        await mast.waitFor({state:'visible'});

@@ -4,6 +4,31 @@ import {fellasLeague,managerSlug} from './league-config.mjs';
 const owners=new Map(fellasLeague.managers.map(name=>['managers/'+managerSlug(name)+'/index.html',name]));
 const root=new URL('../',import.meta.url);
 const ROUTES={
+  'managers/record-books.html':'header',
+  'seasons/espn-origins.html':'header',
+  'hall/players.html':'nav.nav',
+  'hall/championship-stories.html':'header.top',
+  'analytics/playoff-history.html':'header.mast',
+  'analytics/record-stories.html':'header.mast',
+  'analytics/rivalry-war-room.html':'header.fellas-unified-nav',
+  'analytics/expanded-records.html':'nav[aria-label="Primary navigation"]',
+  'analytics/playoff-race.html':'nav.nav',
+  'analytics/sportscenter.html':'nav.nav',
+  'analytics/drafts.html':'nav.nav',
+  'analytics/draft-intelligence.html':'header',
+  'analytics/draft-value-lab.html':'header.mast',
+  'analytics/keeper-tracker.html':'header',
+  'analytics/schedule-matrix.html':'header',
+  'analytics/offseason.html':'header',
+  'labs/record-book-release-preview.html':'header.masthead',
+  // Keep research headings, disclosures, issue titles and local jump links.
+  'labs/scoped-record-preview.html':null,
+  'labs/player-directory-preview.html':null,
+  'labs/player-record-preview.html':null,
+  'labs/historical-research-preview.html':null,
+  'analytics/draft-value-2.html':null,
+  'tuesday-hangover/index.html':null,
+  'weekly-shitter/index.html':null,
   ...Object.fromEntries([...owners.keys()].map(route=>[route,'header.nav'])),
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['seasons/'+(2020+i)+'.html','nav.nav'])),
   'analytics/rivalries.html':'nav.nav',
@@ -98,13 +123,14 @@ export function mountDesignShell(doc,nav,path){
  inner.append(brand,nav,actions);mast.append(inner);
  // Keep a keyboard skip link first. Inserting before the old header also works
  // for archives where the page heading is a header and must never be retired.
- const first=[...doc.body.children].find(n=>!n.matches('a.skip,a.fellas-skip,a.skip-link,a.audit-skip,script,style'));
+ const first=[...doc.body.children].find(n=>!n.matches('a.skip,a.fellas-skip,a.skip-link,a.audit-skip,a.museum-skip,script,style'));
  if(first)first.before(mast);else doc.body.prepend(mast);
- const source=doc.querySelector(pair?'nav.nav':ROUTES[route]);
+ const selector=pair?'nav.nav':ROUTES[route];
+ const source=selector?doc.querySelector(selector):null;
  if(source&&!source.querySelector('h1,h2,form,input,select,button,[role=status]')){
   const report=route==='analytics/manager-report-cards.html';
   const originals=[source];
-  if(pair||route==='analytics/rivalries.html'||/^seasons\/20\d\d\.html$/.test(route)){
+  if(pair||['analytics/rivalries.html','analytics/drafts.html','hall/players.html'].includes(route)||/^seasons\/20\d\d\.html$/.test(route)){
    originals.push(...doc.querySelectorAll('details.mobile-menu,.mobile-dock'));
   }
   const group=el(doc,'div');

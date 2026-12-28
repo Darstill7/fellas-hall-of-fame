@@ -11,4 +11,7 @@ Reference: December 27, 2026, approved private 3.1 design boards.
 - Ratings/expanded record/unified record coverage reflects the loaded data. Historical schedule swap genuinely ends W7; label this as an archive rather than falsely updating the cutoff.
 
 ## Release contract
-Do not alter grade formulas, source records, transaction data, weekly publication schedules, share metadata or historic page content as part of the visual migration. All workflows and browser checks must pass before release. Browser tests at 320/390/768/1280px cover representative mobile/tablet/desktop screens and exact links. Future batches should migrate the 10 franchise archives, all rivalry templates, season detail, research, player profiles and editorials without removing bookmarks or data features.
+Do not alter grade formulas, source records, transaction data, weekly publication schedules, share metadata or historic page content as part of the visual migration. All workflows and browser checks must pass before release. Browser tests at 320/390/768/1280px cover representative mobile/tablet/desktop screens and exact links.
+
+## Franchise, archive and research migration
+The shared masthead now includes the ten franchise archives, manager report cards, rivalry finder and individual pairs, seven season detail pages, manager records, research collections, player directory, draft and keeper tools, and both column indexes. Franchise shortcuts use the league manager mapping. Keep the local controls, column titles, and research scope disclosures. Legacy pages outside the shared app shell and individual editorial issues remain separate.
