@@ -7,7 +7,7 @@ const {games}=file('fellas-central-matchups-v1');
 const owners=['','Stilly','JMid','Thommy','Stew','Scott','Mitch','Tony','Stover','Kuhl','Birch'];
 let count=0,empty=0,occupied=0;
 for(let w=1;w<=14;w++){
- const doc=file('sleeper_roster_snapshots_2026_week'+w);
+ const doc=file((w>8?'lineups/':'')+'sleeper_roster_snapshots_2026_week'+w);
  assert.equal(doc.week,w);
  assert.equal(new Set(doc.rosters.map(t=>t.teamId)).size,10);
  for(const r of doc.rosters){
