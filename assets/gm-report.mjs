@@ -16,7 +16,7 @@ function pickupReceipt(e){
  if(e.source!=='pickup')return '';
  const claim=claimIndex.get(season.year+'/'+e.tx);
  const verified=claim?.managers.includes(e.manager)&&claim.receipt.playerIds.includes(e.id)&&claim.receipt.bid===e.bid;
- return '<details class="pick-why"><summary>Acquisition receipt</summary><p>'+safe(e.acquired)+' · '+safe(e.manager)+' · '+(verified?'Verified winning waiver bid $'+e.bid:e.acquisitionType==='waiver'?'Archived waiver acquisition':'Free-agent addition')+'</p><p>Transaction '+safe(e.tx)+'</p><p>'+signed(e.lineup)+' lineup value · '+signed(e.value-e.lineup)+' FAAB adjustment · '+signed(e.value)+' net value</p></details>';
+ return '<details class="pick-why"><summary>Acquisition receipt</summary><p>'+safe(e.acquired??'Date unavailable')+' · '+safe(e.manager)+' · '+(verified?'Verified winning waiver bid $'+e.bid:e.acquisitionType==='waiver'?'Archived waiver acquisition':e.acquisitionType==='add'?'Free-agent addition':'Acquisition type unavailable')+'</p><p>Transaction '+safe(e.tx)+'</p><p>'+signed(e.lineup)+' lineup value · '+signed(e.value-e.lineup)+' FAAB adjustment · '+signed(e.value)+' net value</p></details>';
 }
 const year=$('#year'),result=$('#result');
 const gradeText=l=>({'A+':'Elite',A:'Exceptional','A−':'Excellent','B+':'Very good',B:'Good','B−':'Above average',
@@ -32,7 +32,7 @@ function move(e){
  else tags.push(Math.abs(e.impact)<.005?'Met expectations':e.impact>0?'Value gained':'Value lost');
  if(e.relief) tags.push('Injury impacted');
  if(e.sale) tags.push('Traded away');
- let label=e.pick?'Round '+e.round+' · Pick '+e.pick:e.source==='pickup'?(e.acquisitionType==='waiver'?'Waiver · $'+e.bid+' FAAB':'Free agent')+' · '+safe(e.acquired):'Trade';
+ let label=e.pick?'Round '+e.round+' · Pick '+e.pick:e.source==='pickup'?(e.acquisitionType==='waiver'?'Waiver · $'+e.bid+' FAAB':e.acquisitionType==='add'?'Free agent':'Archived pickup · $'+e.bid)+(e.acquired?' · '+safe(e.acquired):''):'Trade';
  let detail=e.starts.length+' starts · '+e.points.toFixed(2)+' points · '+signed(e.lineup)+' vs. baseline';
  if(e.pick) detail+=' · ADP '+(e.adp??'unavailable');
  if(e.source==='keeper') detail+=' · Adjusted '+e.adjustedAdp+' · Slot fee '+e.slotFee+' · Available value '+signed(e.performance);

@@ -57,7 +57,7 @@ function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts,co
   if(evidence.excluded.includes(a.receipt.id)) continue;
   const bid=a.bid??0;
   check(Number.isInteger(bid)&&bid>=0&&a.receipt.players.length===1,'invalid acquisition');
-  add('pickup',a.receipt.id,a.manager,a.receipt.players[0],{bid,begin:fromDate(a.receipt.date),acquisitionType:a.receipt.type,acquired:a.receipt.date});
+  add('pickup',a.receipt.id,a.manager,a.receipt.players[0],{bid,begin:fromDate(a.receipt.date),acquisitionType:a.receipt.type,acquired:a.receipt.recordedDate??(a.receipt.type?a.receipt.date:null)});
  }
  const deals=trades.filter(t=>t.year===year);
  for(const t of deals) for(const side of t.sides) for(const p of side.incoming){
@@ -242,7 +242,11 @@ export function buildGMGrades(inputs){
   for(const [index,{year,picks,adds,trades,evidence}] of archive.seasons.entries()){
    check(year===2020+index&&!configs[year]&&evidence.rules.keepersPerTeam===0,'invalid pre-keeper year');
    seasons.push(gradeSeason({
-    draftReceipts:{rows:picks},acquisitionReceipts:{rows:adds},trades,completeFeed:true,
+    draftReceipts:{rows:picks},acquisitionReceipts:{rows:adds.map(a=>{
+     // Retain the engine's ownership dates. Use the original transaction for display.
+     const archived=inputs.acquisitionReceipts.rows.find(b=>b.year===year&&b.manager===a.manager&&b.receipt.id===a.receipt.id&&b.receipt.players.some(p=>p.id===a.receipt.players[0].id));
+     return archived?{...a,receipt:{...a.receipt,type:archived.receipt.type,recordedDate:archived.receipt.date}}:a;
+    })},trades,completeFeed:true,
     playerStarts:inputs.playerStarts,tradeGrades:inputs.tradeGrades,gmEvidenceV1:{...inputs.gmEvidenceV1,seasons:{[year]:evidence}}
    },year,evidence.rules.weeks));
   }
