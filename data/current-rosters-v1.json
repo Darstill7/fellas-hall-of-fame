@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "source": "Sleeper via Flaim",
+  "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-21T12:21:20Z",
+  "collectedAt": "2026-12-28T20:16:01.517Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -21,7 +21,7 @@
       "manager": "Stilly",
       "rosterId": 1,
       "teamName": "Harry Woody",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "11566",
@@ -72,19 +72,13 @@
           "team": "ARI"
         },
         {
-          "id": "GB",
-          "name": "Green Bay Packers",
+          "id": "HOU",
+          "name": "Houston Texans",
           "position": "DEF",
-          "team": "GB"
+          "team": "HOU"
         }
       ],
       "bench": [
-        {
-          "id": "12472",
-          "name": "Raheim Sanders",
-          "position": "RB",
-          "team": "CLE"
-        },
         {
           "id": "12474",
           "name": "Woody Marks",
@@ -96,6 +90,12 @@
           "name": "Ollie Gordon II",
           "position": "RB",
           "team": "MIA"
+        },
+        {
+          "id": "13269",
+          "name": "Fernando Mendoza",
+          "position": "QB",
+          "team": "LV"
         },
         {
           "id": "13281",
@@ -110,10 +110,10 @@
           "team": "JAX"
         },
         {
-          "id": "HOU",
-          "name": "Houston Texans",
+          "id": "GB",
+          "name": "Green Bay Packers",
           "position": "DEF",
-          "team": "HOU"
+          "team": "GB"
         }
       ],
       "reserve": [],
@@ -123,13 +123,13 @@
       "manager": "JMid",
       "rosterId": 2,
       "teamName": "Tony Pollard Fan Club",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
-          "id": "8183",
-          "name": "Brock Purdy",
+          "id": "6770",
+          "name": "Joe Burrow",
           "position": "QB",
-          "team": "SF"
+          "team": "CIN"
         },
         {
           "id": "5967",
@@ -138,10 +138,10 @@
           "team": "TEN"
         },
         {
-          "id": "9753",
-          "name": "Zach Charbonnet",
+          "id": "8154",
+          "name": "Brian Robinson Jr.",
           "position": "RB",
-          "team": "SEA"
+          "team": "ATL"
         },
         {
           "id": "8167",
@@ -162,10 +162,10 @@
           "team": "SF"
         },
         {
-          "id": "8155",
-          "name": "Breece Hall",
-          "position": "RB",
-          "team": "NYJ"
+          "id": "12499",
+          "name": "Elic Ayomanor",
+          "position": "WR",
+          "team": "TEN"
         },
         {
           "id": "12506",
@@ -194,28 +194,28 @@
           "team": "PHI"
         },
         {
-          "id": "13317",
-          "name": "Ted Hurst III",
-          "position": "WR",
-          "team": "TB"
-        },
-        {
-          "id": "13337",
-          "name": "Emmett Johnson",
-          "position": "RB",
-          "team": "KC"
-        },
-        {
-          "id": "6770",
-          "name": "Joe Burrow",
-          "position": "QB",
-          "team": "CIN"
-        },
-        {
           "id": "8111",
           "name": "Cade Otton",
           "position": "TE",
           "team": "TB"
+        },
+        {
+          "id": "8155",
+          "name": "Breece Hall",
+          "position": "RB",
+          "team": "NYJ"
+        },
+        {
+          "id": "8183",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "team": "SF"
+        },
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "team": "SEA"
         }
       ],
       "reserve": [
@@ -232,7 +232,7 @@
       "manager": "Thommy",
       "rosterId": 3,
       "teamName": "Green Bowl Packers",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "3163",
@@ -341,7 +341,7 @@
       "manager": "Stew",
       "rosterId": 4,
       "teamName": "Worst Team on Paper!",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "6804",
@@ -350,40 +350,16 @@
           "team": "GB"
         },
         {
-          "id": "8151",
-          "name": "Kenneth Walker III",
-          "position": "RB",
-          "team": "KC"
-        },
-        {
           "id": "9221",
           "name": "Jahmyr Gibbs",
           "position": "RB",
           "team": "DET"
         },
         {
-          "id": "7569",
-          "name": "Nico Collins",
-          "position": "WR",
-          "team": "HOU"
-        },
-        {
-          "id": "12501",
-          "name": "Matthew Golden",
-          "position": "WR",
-          "team": "GB"
-        },
-        {
-          "id": "8210",
-          "name": "Chig Okonkwo",
-          "position": "TE",
-          "team": "WAS"
-        },
-        {
-          "id": "13345",
-          "name": "Jonah Coleman",
+          "id": "8151",
+          "name": "Kenneth Walker III",
           "position": "RB",
-          "team": "DEN"
+          "team": "KC"
         },
         {
           "id": "9997",
@@ -392,10 +368,34 @@
           "team": "BAL"
         },
         {
-          "id": "CIN",
-          "name": "Cincinnati Bengals",
+          "id": "12501",
+          "name": "Matthew Golden",
+          "position": "WR",
+          "team": "GB"
+        },
+        {
+          "id": "12502",
+          "name": "Gunnar Helm",
+          "position": "TE",
+          "team": "TEN"
+        },
+        {
+          "id": "12490",
+          "name": "Bhayshul Tuten",
+          "position": "RB",
+          "team": "JAX"
+        },
+        {
+          "id": "13345",
+          "name": "Jonah Coleman",
+          "position": "RB",
+          "team": "DEN"
+        },
+        {
+          "id": "NO",
+          "name": "New Orleans Saints",
           "position": "DEF",
-          "team": "CIN"
+          "team": "NO"
         }
       ],
       "bench": [
@@ -406,10 +406,10 @@
           "team": "NO"
         },
         {
-          "id": "12490",
-          "name": "Bhayshul Tuten",
+          "id": "13287",
+          "name": "Jeremiyah Love",
           "position": "RB",
-          "team": "JAX"
+          "team": "ARI"
         },
         {
           "id": "4147",
@@ -418,33 +418,32 @@
           "team": "CIN"
         },
         {
-          "id": "9482",
-          "name": "Michael Mayer",
-          "position": "TE",
-          "team": "LV"
+          "id": "7569",
+          "name": "Nico Collins",
+          "position": "WR",
+          "team": "HOU"
         },
         {
           "id": "9758",
           "name": "C.J. Stroud",
           "position": "QB",
           "team": "HOU"
-        }
-      ],
-      "reserve": [
+        },
         {
-          "id": "13287",
-          "name": "Jeremiyah Love",
-          "position": "RB",
-          "team": "ARI"
+          "id": "CIN",
+          "name": "Cincinnati Bengals",
+          "position": "DEF",
+          "team": "CIN"
         }
       ],
+      "reserve": [],
       "taxi": []
     },
     {
       "manager": "Scott",
       "rosterId": 5,
       "teamName": "Team Sheffla",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "11557",
@@ -546,7 +545,7 @@
       "manager": "Mitch",
       "rosterId": 6,
       "teamName": "Suck My Njigba",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "4984",
@@ -585,16 +584,16 @@
           "team": "NYG"
         },
         {
-          "id": "8112",
-          "name": "Drake London",
+          "id": "9487",
+          "name": "Parker Washington",
           "position": "WR",
-          "team": "ATL"
+          "team": "JAX"
         },
         {
-          "id": "11646",
-          "name": "Jalen Coker",
-          "position": "WR",
-          "team": "CAR"
+          "id": "12518",
+          "name": "Tyler Warren",
+          "position": "TE",
+          "team": "IND"
         },
         {
           "id": "MIN",
@@ -611,22 +610,22 @@
           "team": "TB"
         },
         {
-          "id": "12469",
-          "name": "Dylan Sampson",
-          "position": "RB",
-          "team": "CLE"
+          "id": "11646",
+          "name": "Jalen Coker",
+          "position": "WR",
+          "team": "CAR"
         },
         {
-          "id": "12518",
-          "name": "Tyler Warren",
-          "position": "TE",
-          "team": "IND"
+          "id": "13670",
+          "name": "Harrison Wallace III",
+          "position": "WR",
+          "team": "ARI"
         },
         {
-          "id": "12787",
-          "name": "Josh Williams",
+          "id": "4018",
+          "name": "Joe Mixon",
           "position": "RB",
-          "team": "TB"
+          "team": "SEA"
         },
         {
           "id": "5995",
@@ -635,10 +634,10 @@
           "team": "BAL"
         },
         {
-          "id": "9487",
-          "name": "Parker Washington",
+          "id": "8112",
+          "name": "Drake London",
           "position": "WR",
-          "team": "JAX"
+          "team": "ATL"
         }
       ],
       "reserve": [
@@ -655,7 +654,7 @@
       "manager": "Tony",
       "rosterId": 7,
       "teamName": "Bowers Castle",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "11560",
@@ -706,10 +705,10 @@
           "team": "LAC"
         },
         {
-          "id": "KC",
-          "name": "Kansas City Chiefs",
+          "id": "CAR",
+          "name": "Carolina Panthers",
           "position": "DEF",
-          "team": "KC"
+          "team": "CAR"
         }
       ],
       "bench": [
@@ -738,16 +737,16 @@
           "team": "DAL"
         },
         {
-          "id": "7600",
-          "name": "Pat Freiermuth",
-          "position": "TE",
-          "team": "PIT"
-        },
-        {
           "id": "CLE",
           "name": "Cleveland Browns",
           "position": "DEF",
           "team": "CLE"
+        },
+        {
+          "id": "KC",
+          "name": "Kansas City Chiefs",
+          "position": "DEF",
+          "team": "KC"
         }
       ],
       "reserve": [],
@@ -757,7 +756,7 @@
       "manager": "Stover",
       "rosterId": 8,
       "teamName": "Gurt",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "7523",
@@ -859,7 +858,7 @@
       "manager": "Kuhl",
       "rosterId": 9,
       "teamName": "Kirko Chains",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "1166",
@@ -874,10 +873,10 @@
           "team": "PIT"
         },
         {
-          "id": "4866",
-          "name": "Saquon Barkley",
+          "id": "7543",
+          "name": "Travis Etienne Jr.",
           "position": "RB",
-          "team": "PHI"
+          "team": "NO"
         },
         {
           "id": "11635",
@@ -886,10 +885,10 @@
           "team": "LAC"
         },
         {
-          "id": "12718",
-          "name": "Konata Mumpfield",
+          "id": "9500",
+          "name": "Josh Downs",
           "position": "WR",
-          "team": "LAR"
+          "team": "KC"
         },
         {
           "id": "4993",
@@ -898,10 +897,10 @@
           "team": "CIN"
         },
         {
-          "id": "7543",
-          "name": "Travis Etienne Jr.",
-          "position": "RB",
-          "team": "NO"
+          "id": "13296",
+          "name": "Caleb Douglas",
+          "position": "WR",
+          "team": "MIA"
         },
         {
           "id": "12534",
@@ -924,22 +923,22 @@
           "team": "NE"
         },
         {
-          "id": "12522",
-          "name": "Cam Ward",
-          "position": "QB",
-          "team": "TEN"
-        },
-        {
-          "id": "2505",
-          "name": "Darren Waller",
+          "id": "3214",
+          "name": "Hunter Henry",
           "position": "TE",
-          "team": "CAR"
+          "team": "NE"
         },
         {
-          "id": "9500",
-          "name": "Josh Downs",
-          "position": "WR",
-          "team": "KC"
+          "id": "4866",
+          "name": "Saquon Barkley",
+          "position": "RB",
+          "team": "PHI"
+        },
+        {
+          "id": "9225",
+          "name": "Tank Bigsby",
+          "position": "RB",
+          "team": "PHI"
         },
         {
           "id": "DEN",
@@ -968,7 +967,7 @@
       "manager": "Birch",
       "rosterId": 10,
       "teamName": "Nacua Matata",
-      "startersWeek": 15,
+      "startersWeek": 16,
       "starters": [
         {
           "id": "4046",

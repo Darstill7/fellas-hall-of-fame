@@ -22,7 +22,7 @@ export function buildEvidenceSnapshots({placements,acquisitions,pickupSeasons=nu
   faabSeasonMap.get(season.manager).push(season);
  }
  if(faab&&faab.status!=='provider_observed_no_skill_grade')throw Error('FAAB source is not provider-observed research');
- if(keeperResearch.season!==2025||(keeper2026&&(keeper2026.season!==2026||keeper2026.throughWeek!==8))||startSit.season!==2026||startSit.throughWeek!==8)
+ if(keeperResearch.season!==2025||(keeper2026&&(keeper2026.season!==2026||keeper2026.throughWeek!==startSit.throughWeek))||startSit.season!==2026||!Number.isInteger(startSit.throughWeek)||startSit.throughWeek<8||startSit.throughWeek>14)
   throw Error('Descriptive keeper and lineup source periods changed');
  for(const name of ACTIVE_MANAGERS){
   const f=finish.get(name),a=pickups.get(name),k=keepers.get(name),current=currentKeepers.get(name),h=accuracy.get(name),bid=faabMap.get(name),lineup=lineupMap.get(name);
@@ -90,8 +90,8 @@ export function buildEvidenceSnapshots({placements,acquisitions,pickupSeasons=nu
      averageHindsightGap:lineup.averageHindsightGap,
      seasons:lineupHistory.managerSeasons.filter(s=>s.manager===name).sort((a,b)=>a.year-b.year),
      gradeStatus:'not-rated'}:null,
-   startSit:{season:2026,throughWeek:8,accuracyPercent:h.accuracyPercent,
-     gradeStatus:'not-rated',basis:'Sleeper UI screenshot'},
+   startSit:{season:2026,throughWeek:startSit.throughWeek,accuracyPercent:h.accuracyPercent,
+     gradeStatus:'not-rated',basis:startSit.schema==='fellas-owner-hub-v1'?'Weekly lineup archive':'Sleeper UI screenshot'},
    drafts:{documentedSeasonCount:draftYears.length,years:draftYears,
      gradeStatus:'provisional-only'},
    warnings:['A measured result is not a verified decision-skill grade',

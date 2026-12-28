@@ -1,8 +1,8 @@
 {
-  "source": "Sleeper via Flaim. Explicit transaction windows 1–15, standings and draft.",
+  "source": "Sleeper API roster balances and postseason transactions with reviewed draft and regular season evidence",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-21T12:21:20Z",
+  "collectedAt": "2026-12-28T20:16:01.517Z",
   "draft": {
     "id": "1340027406018150400",
     "type": "snake",
@@ -26,7 +26,8 @@
     14,
     37,
     25,
-    9
+    15,
+    8
   ],
   "balances": [
     {
@@ -35,7 +36,7 @@
     },
     {
       "roster": 2,
-      "remaining": 24
+      "remaining": 0
     },
     {
       "roster": 3,
@@ -43,7 +44,7 @@
     },
     {
       "roster": 4,
-      "remaining": 65
+      "remaining": 30
     },
     {
       "roster": 5,
@@ -63,7 +64,7 @@
     },
     {
       "roster": 9,
-      "remaining": 68
+      "remaining": 56
     },
     {
       "roster": 10,

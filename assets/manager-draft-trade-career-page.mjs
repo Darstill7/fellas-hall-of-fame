@@ -33,7 +33,7 @@ export async function mountDraftTradeCareer(host,manager){
   ]);
   if(source.status!=='research_only_no_draft_or_trade_skill_grades'||
      source.seasonCutoff?.year!==2026||
-     source.seasonCutoff?.throughWeek!==8||
+     !Number.isInteger(source.seasonCutoff.throughWeek)||source.seasonCutoff.throughWeek<1||source.seasonCutoff.throughWeek>14||
      !Array.isArray(trade.sides)||
      espnBoard.coverage?.totalSelections!==598||espnBoard.coverage?.unresolvedSelections!==0||
      !espnBoard.seasons?.['2018']?.playerPicks)
@@ -53,7 +53,7 @@ export async function mountDraftTradeCareer(host,manager){
   lead.append(elt('p','career-transaction-description',
    'Follow documented draft selections, trades and keeper history through the available evidence. Pick a research topic to examine individual receipts.'));
   const scope=elt('p','career-transaction-scope',
-   'RESEARCH COVERAGE · Draft and trade source summary through 2026 Week 8. Completed trade examples below stop at 2025. Observed transactions are not skill grades.');
+   'RESEARCH COVERAGE · Draft and trade source summary through 2026 Week '+source.seasonCutoff.throughWeek+'. Completed trade examples below stop at 2025. Observed transactions are not skill grades.');
   lead.append(scope);
   box.append(lead);
   const metricLabel=elt('p','career-transaction-section-label','01 / VERIFIED ACTIVITY');

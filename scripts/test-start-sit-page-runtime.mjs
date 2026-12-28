@@ -10,8 +10,8 @@ const importLine="import {validateLineupCoverage} from './lineup-history-coverag
 assert.ok(source.includes(importLine),'Historical lineup source validator must remain imported');
 const loaderImport="import {loadLeagueData,loadWeeklyRosterEvidence} from './league-data.mjs';";
 assert.ok(source.includes(loaderImport),'Shared evidence loader must remain imported');
-import {reviewSwap} from '../assets/lineup-review.mjs';
-const code=source.replace("import {reviewSwap} from './lineup-review.mjs';",'').replace(importLine,'').replace(loaderImport,'');
+import {reviewSwap,evaluate} from '../assets/lineup-review.mjs';
+const code=source.replace("import {reviewSwap,evaluate} from './lineup-review.mjs';",'').replace(importLine,'').replace(loaderImport,'');
 const loaderSource=fs.readFileSync('assets/league-data.mjs','utf8');
 assert.ok(loaderSource.includes('export function loadWeeklyRosterEvidence(year,week)'));
 
@@ -65,7 +65,7 @@ async function runQuery(query){
 const loaderCode=loaderSource.replace(/^import .*;$/gm,'').replace(/export (async )?function /g,(_,a)=>(a??'')+'function ').replaceAll('import.meta.url','"https://fellas.invalid/assets/league-data.mjs"');
 const loaderContext={fetch:url=>fetchMock(new URL(url).pathname.slice(1)),URL,Map,Set,Promise,Object,Array,Number,Error,JSON};
 vm.runInNewContext(loaderCode+'\n;globalThis.api={loadLeagueData,loadWeeklyRosterEvidence};',loaderContext);
-const context={reviewSwap,document,fetch:fetchMock,...loaderContext.api,location:{search:requested.search},
+const context={reviewSwap,evaluate,document,fetch:fetchMock,...loaderContext.api,location:{search:requested.search},
    URLSearchParams,Date,Number,Map,Set,Array,String,Math,console:{error(e){throw e;}}};
  // Capture the actual async page-load promise rather than relying on
  // a fixed count of event-loop turns (which can make CI flaky).

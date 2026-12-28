@@ -1,0 +1,665 @@
+{
+  "draftTrade": [
+    {
+      "manager": "Birch",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 5,
+          "player": "James Cook"
+        },
+        {
+          "round": 2,
+          "overall": 16,
+          "player": "Derrick Henry"
+        },
+        {
+          "round": 3,
+          "overall": 25,
+          "player": "Trey McBride"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "JMid",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 17,
+          "player": "Kenneth Walker"
+        },
+        {
+          "round": 3,
+          "overall": 24,
+          "player": "Jeremiyah Love"
+        },
+        {
+          "round": 4,
+          "overall": 37,
+          "player": "Terry McLaurin"
+        }
+      ],
+      "trades": {
+        "representedEvents": 3,
+        "fullyRepresentedEvents": 3,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Kuhl",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 3,
+          "player": "Saquon Barkley"
+        },
+        {
+          "round": 2,
+          "overall": 18,
+          "player": "A.J. Brown"
+        },
+        {
+          "round": 4,
+          "overall": 38,
+          "player": "Travis Etienne"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Mitch",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 2,
+          "player": "Jonathan Taylor"
+        },
+        {
+          "round": 2,
+          "overall": 19,
+          "player": "Drake London"
+        },
+        {
+          "round": 3,
+          "overall": 22,
+          "player": "Josh Allen"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Scott",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 12,
+          "player": "Ashton Jeanty"
+        },
+        {
+          "round": 3,
+          "overall": 29,
+          "player": "David Montgomery"
+        },
+        {
+          "round": 4,
+          "overall": 32,
+          "player": "Colston Loveland"
+        }
+      ],
+      "trades": {
+        "representedEvents": 1,
+        "fullyRepresentedEvents": 1,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Stew",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 11,
+          "player": "Chase Brown"
+        },
+        {
+          "round": 3,
+          "overall": 30,
+          "player": "Garrett Wilson"
+        },
+        {
+          "round": 4,
+          "overall": 31,
+          "player": "Zay Flowers"
+        }
+      ],
+      "trades": {
+        "representedEvents": 7,
+        "fullyRepresentedEvents": 7,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Stilly",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 13,
+          "player": "CeeDee Lamb"
+        },
+        {
+          "round": 3,
+          "overall": 28,
+          "player": "Josh Jacobs"
+        },
+        {
+          "round": 4,
+          "overall": 33,
+          "player": "Breece Hall"
+        }
+      ],
+      "trades": {
+        "representedEvents": 3,
+        "fullyRepresentedEvents": 3,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Stover",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 1,
+          "player": "Christian McCaffrey"
+        },
+        {
+          "round": 2,
+          "overall": 20,
+          "player": "Kyren Williams"
+        },
+        {
+          "round": 3,
+          "overall": 21,
+          "player": "George Pickens"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Thommy",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 14,
+          "player": "De'Von Achane"
+        },
+        {
+          "round": 3,
+          "overall": 27,
+          "player": "Malik Nabers"
+        },
+        {
+          "round": 4,
+          "overall": 34,
+          "player": "Jaylen Waddle"
+        }
+      ],
+      "trades": {
+        "representedEvents": 3,
+        "fullyRepresentedEvents": 3,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Tony",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 6,
+          "player": "Justin Jefferson"
+        },
+        {
+          "round": 2,
+          "overall": 15,
+          "player": "Omarion Hampton"
+        },
+        {
+          "round": 3,
+          "overall": 26,
+          "player": "Chris Olave"
+        }
+      ],
+      "trades": {
+        "representedEvents": 1,
+        "fullyRepresentedEvents": 1,
+        "partialEvents": 0
+      }
+    }
+  ],
+  "schema": "fellas-owner-hub-v1",
+  "season": 2026,
+  "throughWeek": 14,
+  "rows": [
+    {
+      "manager": "Birch",
+      "record": "8–6",
+      "accuracyPercent": 88.8,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Rashee Rice",
+          "playerId": "10229",
+          "round": 5,
+          "position": "WR",
+          "starts": 11,
+          "startedPoints": 87.8,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        },
+        {
+          "name": "Cam Skattebo",
+          "playerId": "12481",
+          "round": 10,
+          "position": "RB",
+          "starts": 9,
+          "startedPoints": 80.1,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 167.9,
+      "regularVsStarterMedian": -48.65,
+      "verifiedOriginalManagerStarts": 20,
+      "nominalDraftCapital": 46.43,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "JMid",
+      "record": "8–6",
+      "accuracyPercent": 90.7,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Ja'Marr Chase",
+          "playerId": "7564",
+          "round": 1,
+          "position": "WR",
+          "starts": 4,
+          "startedPoints": 49.7,
+          "transferredDuringSeason": true,
+          "tradeIds": []
+        },
+        {
+          "name": "Rome Odunze",
+          "playerId": "11620",
+          "round": 6,
+          "position": "WR",
+          "starts": 1,
+          "startedPoints": 7.2,
+          "transferredDuringSeason": true,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 56.9,
+      "regularVsStarterMedian": 8.55,
+      "verifiedOriginalManagerStarts": 5,
+      "nominalDraftCapital": 17.86,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Kuhl",
+      "record": "1–13",
+      "accuracyPercent": 83.7,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Nico Collins",
+          "playerId": "7569",
+          "round": 3,
+          "position": "WR",
+          "starts": 6,
+          "startedPoints": 79.6,
+          "transferredDuringSeason": true,
+          "tradeIds": [
+            "1427488044335788032"
+          ]
+        },
+        {
+          "name": "Drake Maye",
+          "playerId": "11564",
+          "round": 14,
+          "position": "QB",
+          "starts": 4,
+          "startedPoints": 23.62,
+          "transferredDuringSeason": true,
+          "tradeIds": [
+            "1427488044335788032"
+          ]
+        }
+      ],
+      "regularStartedPoints": 103.22,
+      "regularVsStarterMedian": -26.3,
+      "verifiedOriginalManagerStarts": 10,
+      "nominalDraftCapital": 53.57,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Mitch",
+      "record": "11–3",
+      "accuracyPercent": 87.5,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Jaxon Smith-Njigba",
+          "playerId": "9488",
+          "round": 7,
+          "position": "WR",
+          "starts": 13,
+          "startedPoints": 295.76,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        },
+        {
+          "name": "Tyler Warren",
+          "playerId": "12518",
+          "round": 8,
+          "position": "TE",
+          "starts": 7,
+          "startedPoints": 65.1,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 360.86,
+      "regularVsStarterMedian": 177.96,
+      "verifiedOriginalManagerStarts": 20,
+      "nominalDraftCapital": 46.43,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Scott",
+      "record": "4–10",
+      "accuracyPercent": 84.2,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Bijan Robinson",
+          "playerId": "9509",
+          "round": 1,
+          "position": "RB",
+          "starts": 13,
+          "startedPoints": 227.6,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        },
+        {
+          "name": "Ladd McConkey",
+          "playerId": "11635",
+          "round": 8,
+          "position": "WR",
+          "starts": 0,
+          "startedPoints": 0,
+          "transferredDuringSeason": true,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 227.6,
+      "regularVsStarterMedian": 72.8,
+      "verifiedOriginalManagerStarts": 13,
+      "nominalDraftCapital": 25,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Stew",
+      "record": "11–3",
+      "accuracyPercent": 91.2,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Jahmyr Gibbs",
+          "playerId": "9221",
+          "round": 1,
+          "position": "RB",
+          "starts": 12,
+          "startedPoints": 328.4,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        },
+        {
+          "name": "Emeka Egbuka",
+          "playerId": "12514",
+          "round": 6,
+          "position": "WR",
+          "starts": 0,
+          "startedPoints": 0,
+          "transferredDuringSeason": true,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 328.4,
+      "regularVsStarterMedian": 180,
+      "verifiedOriginalManagerStarts": 12,
+      "nominalDraftCapital": 17.86,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Stilly",
+      "record": "7–7",
+      "accuracyPercent": 91.1,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Amon-Ra St. Brown",
+          "playerId": "7547",
+          "round": 1,
+          "position": "WR",
+          "starts": 9,
+          "startedPoints": 150.9,
+          "transferredDuringSeason": true,
+          "tradeIds": [
+            "1428887570439245824"
+          ]
+        },
+        {
+          "name": "Jayden Daniels",
+          "playerId": "11566",
+          "round": 12,
+          "position": "QB",
+          "starts": 10,
+          "startedPoints": 157.52,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 308.42,
+      "regularVsStarterMedian": 38.95,
+      "verifiedOriginalManagerStarts": 19,
+      "nominalDraftCapital": 39.29,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Stover",
+      "record": "7–7",
+      "accuracyPercent": 86.6,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "DeVonta Smith",
+          "playerId": "7525",
+          "round": 5,
+          "position": "WR",
+          "starts": 7,
+          "startedPoints": 99.1,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        },
+        {
+          "name": "Matthew Stafford",
+          "playerId": "421",
+          "round": 9,
+          "position": "QB",
+          "starts": 3,
+          "startedPoints": 37.48,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 136.58,
+      "regularVsStarterMedian": 14.02,
+      "verifiedOriginalManagerStarts": 10,
+      "nominalDraftCapital": 42.86,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Thommy",
+      "record": "3–11",
+      "accuracyPercent": 90.3,
+      "compared": 13,
+      "keepers": [
+        {
+          "name": "Puka Nacua",
+          "playerId": "9493",
+          "round": 1,
+          "position": "WR",
+          "starts": 7,
+          "startedPoints": 140.6,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        },
+        {
+          "name": "Tee Higgins",
+          "playerId": "6801",
+          "round": 5,
+          "position": "WR",
+          "starts": 12,
+          "startedPoints": 164.3,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 304.9,
+      "regularVsStarterMedian": 114.55,
+      "verifiedOriginalManagerStarts": 19,
+      "nominalDraftCapital": 14.29,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    },
+    {
+      "manager": "Tony",
+      "record": "10–4",
+      "accuracyPercent": 89.9,
+      "compared": 14,
+      "keepers": [
+        {
+          "name": "Brock Bowers",
+          "playerId": "11604",
+          "round": 7,
+          "position": "TE",
+          "starts": 9,
+          "startedPoints": 131.8,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        },
+        {
+          "name": "Javonte Williams",
+          "playerId": "7588",
+          "round": 10,
+          "position": "RB",
+          "starts": 13,
+          "startedPoints": 212.3,
+          "transferredDuringSeason": false,
+          "tradeIds": []
+        }
+      ],
+      "regularStartedPoints": 344.1,
+      "regularVsStarterMedian": 117.9,
+      "verifiedOriginalManagerStarts": 22,
+      "nominalDraftCapital": 53.57,
+      "officialKeeperDecisionGrade": null,
+      "researchScore": null,
+      "championshipStarterPoints": null
+    }
+  ]
+}

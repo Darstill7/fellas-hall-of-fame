@@ -4,6 +4,7 @@ import {buildBiographyEvidence} from './biography-evidence.mjs';
 // Single logical entry point for published league datasets. Physical files remain
 // independently versionable; no provider requests or research fallbacks at runtime.
 const sources=Object.freeze({
+ ownerHub:'fellas-central-owner-v1.json',
  gmHistoryV1:'fellas-gm-history-v1.json',
  gmEvidenceV1:'fellas-gm-evidence-v1.json',
  ...Object.fromEntries([2020,2021,2022,2023,2024,2025,2026].map(year=>['draftScores'+year,'../data-integrity/nfl-season-scoring/'+year+'.json'])),
@@ -143,6 +144,13 @@ export function loadTransactionReceiptEvidence(year,week){
 
 const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadLeagueData(key){
+ if(key==='keeperResearch2026'||key==='startSitResearch'){
+  return loadLeagueData('ownerHub').then(doc=>{
+   if(doc.schema!=='fellas-owner-hub-v1'||doc.season!==2026||doc.rows.length!==10||new Set(doc.rows.map(x=>x.manager)).size!==10||!Number.isInteger(doc.throughWeek))throw Error('Invalid owner coverage');
+   if(key==='startSitResearch')return {...doc,data:doc.rows};
+   return {...doc,schema:'fellas-2026-keeper-website-research-v1',status:'in_progress_2026_week1_to_week'+doc.throughWeek+'_no_completed_season_score'};
+  });
+ }
  if(key==='gmGradesPreview'){
   if(!pending.has(key)){
    const inputs=['draftReceipts','acquisitionReceipts','trades','playerStarts','gmEvidenceV1','gmHistoryV1','tradeGrades'];
@@ -210,7 +218,7 @@ export function loadLeagueData(key){
  if(!Object.hasOwn(sources,key))return Promise.reject(Error('Unknown league dataset: '+key));
  if(pending.has(key))return pending.get(key);
  const url=new URL('../data/'+sources[key],import.meta.url);
- const request=fetch(url,key==='draftExtension'||key==='tradeGrades'?{cache:'no-store'}:key==='currentRosters'?{cache:'no-cache'}:['playerStarts','rosterBudget','shitterBowl2026','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
+ const request=fetch(url,key==='ownerHub'||key==='draftExtension'||key==='tradeGrades'?{cache:'no-store'}:key==='currentRosters'?{cache:'no-cache'}:['playerStarts','rosterBudget','shitterBowl2026','matchups','expandedRecords','certifiedMatchupRecords','scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview','careerRecords','careerDetail','acquisitionSeasons','championshipStories','weeklyMatchups','seasonGuide','careerCore','ratingLuckEvidence','seasonEndings','espnBrackets','sleeperBrackets','legacyTradeResearch','waiverAwardEvidence','playoffRace','recordWatch','playoffBrackets','draftBoard2026','draftProduction','keeperTracker','keeperRules','draftIntelligence','draftKeeperValue','keeperOwnership','trades','managerBiographies','tradeRankingResearch','tradeLineage','tradePARPreview','managerDefiningMoments','managerDistinctAcquisitions','keeperResearch2026','postseasonMomentReceipts','statisticalAwards','placementReceipts','sleeperPlacements','archivedAnnualAwards','draftReceipts','acquisitionReceipts','keeperSelections','keeperLiveAcquisitions'].includes(key)?{cache:'no-store'}:undefined).then(r=>{
   if(!r.ok)throw Error('League dataset unavailable: '+key+' ('+r.status+')');
   if(key==='trades')return r.text().then(raw=>{
    const prefix='/* Generated from the central Fellas database; do not edit. */\nwindow.FELLAS_TRADE_MUSEUM=';
@@ -222,6 +230,11 @@ export function loadLeagueData(key){
   return r.json();
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
+  if(key==='managerDraftTradeEvidence')return loadLeagueData('ownerHub').then(owner=>{
+   if(owner.draftTrade?.length!==10||owner.season!==data.seasonCutoff.year)throw Error('Invalid draft and trade coverage');
+   return {...data,seasonCutoff:{year:owner.season,throughWeek:owner.throughWeek},
+    rows:[...data.rows.filter(r=>r.year!==owner.season),...owner.draftTrade]};
+  });
   if(key==='rosterBudget'){
    if(data.season!==2026||!Number.isFinite(Date.parse(data.observedAt))||
     !Number.isInteger(data.budget)||data.rows?.length!==10||!Array.isArray(data.additions)||

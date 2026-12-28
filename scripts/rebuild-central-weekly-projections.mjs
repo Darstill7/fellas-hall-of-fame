@@ -16,6 +16,7 @@ const researchBundle='data/fellas-next-major-website-bundle-v1.json';
 // Initial publication is never triggered by ordinary weekly matchup approval.
 const researchEnabled=fs.existsSync(researchBundle);
 const startPath='data/fellas-central-player-starts-v1.json';
+published.push('data/fellas-central-owner-v1.json');
 if(researchEnabled)published.push(researchBundle,startPath);
 const previous=check?null:new Map(published.map(path=>[path,fs.existsSync(path)?fs.readFileSync(path):null]));
 try{
@@ -67,6 +68,7 @@ if(researchEnabled){
  assert(fs.readFileSync(startPath).equals(log),'Player starts differ from central starter evidence');
  run('scripts/build-player-start-log.mjs',['--check']);
 }
+run('scripts/build-owner-hub.mjs',check?['--check']:[]);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const source=read('data/unified_record_book_2016_2026.json'),projection=read('data/fellas-central-matchups-v1.json');
 const rows=d=>d.games.filter(g=>g.year===2026&&g.stage==='regular');

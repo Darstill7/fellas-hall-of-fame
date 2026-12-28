@@ -209,7 +209,7 @@ try{
     if(!((await rows.first().innerText()).includes('Thommy')))errors.push(width+' keeper championship sort failed');
     const sourceGrade=await page.evaluate(async()=>{const r=await fetch(new URL('../data/keeper_2025_website_research_v1.json',location.href));const j=await r.json();return j.rows.every(x=>x.officialKeeperDecisionGrade===null)});
     if(!sourceGrade)errors.push(width+' research page leaked official keeper grades');
-    const keeperLatestWeek=await page.evaluate(async()=>{const r=await fetch(new URL('../data/keeper_2026_website_research_v1.json',location.href));return (await r.json()).throughWeek});
+    const keeperLatestWeek=await page.evaluate(async()=>{const r=await fetch(new URL('../data/fellas-central-owner-v1.json',location.href));return (await r.json()).throughWeek});
     if(!Number.isInteger(keeperLatestWeek)||keeperLatestWeek<8||keeperLatestWeek>14)errors.push(width+' 2026 latest keeper week invalid');
     await page.locator('#keeper-year').selectOption('2026');
     if(await rows.count()!==10)errors.push(width+' 2026 keeper research expected 10 managers');
@@ -234,7 +234,7 @@ try{
        !((await page.locator('#keeper-profile-context').innerText()).includes('No completed-season score')))
      errors.push(width+' deep-linked keeper manager summary missing return path or provisional status');
     const noPartialGrade=await page.evaluate(async()=>{
-     const r=await fetch(new URL('../data/keeper_2026_website_research_v1.json',location.href));
+     const r=await fetch(new URL('../data/fellas-central-owner-v1.json',location.href));
      const j=await r.json();
      return j.rows.length===10&&j.rows.every(m=>m.researchScore===null&&m.officialKeeperDecisionGrade===null);
     });
@@ -824,7 +824,7 @@ try{
           !((await currentYear.innerText()).includes('Trades ·'))||
           !((await currentYear.innerText()).includes('not trade wins or losses')))
         errors.push(width+' '+route+' draft or trade event incorrectly scored');
-       if(!text.includes('Current W–L not shown; archived record stops before Week 8'))
+       if(!text.includes('Regular season · '))
         errors.push(width+' '+route+' 2026 timeline leaked outdated Week 7 W–L');
        const tradeLinks=await timeline.locator('.profile-season-trade-link[href*="manager-trade-intelligence.html"]').evaluateAll(nodes=>
         nodes.map(node=>{const url=new URL(node.href);return {
@@ -1062,7 +1062,7 @@ try{
        n.querySelectorAll('.report-fact').length===3&&
        n.textContent.includes('Career top-three finishes')&&
        n.textContent.includes('Recorded pickups later started')&&
-       n.textContent.includes('2026 W8 start/sit accuracy')));
+       n.textContent.includes('2026 W14 start/sit accuracy')));
      if(!accurate)errors.push(width+' missing factual evidence or incorrect report card tile count');
      if(await factMethods.evaluateAll(nodes=>nodes.some(n=>n.open)))
       errors.push(width+' evidence methodology should remain collapsed by default');

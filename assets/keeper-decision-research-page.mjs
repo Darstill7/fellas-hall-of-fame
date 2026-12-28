@@ -92,7 +92,7 @@ try{
   const rankKey=isComplete?'researchScore':'regularStartedPoints';
   const rank=[...managers].sort((a,b)=>b[rankKey]-a[rankKey]).map(x=>x.manager);
   target.innerHTML=list.map(m=>{
-   const keeperNames=m.keepers.map(k=>esc(k.name)+' <span class="sub">(R'+k.round+' · '+esc(k.position)+(isComplete?'':' · '+k.starts+' starts, '+pts(k.startedPoints)+' pts')+')</span>').join(' · ');
+   const keeperNames=m.keepers.map(k=>esc(k.name)+' <span class="sub">(R'+k.round+' · '+esc(k.position)+(isComplete?'':' · '+k.starts+' starts, '+pts(k.startedPoints)+' pts')+')</span>'+(k.tradeIds??[]).map(id=>'<a href="trade-museum.html?trade='+encodeURIComponent(id)+'"> · Trade Matrix ›</a>').join('')).join(' · ');
    const drops=isComplete&&m.verifiedDrops.length?'<span class="badge">Keeper released</span>':'';
    const detail=isComplete?
     '<div class="detail-grid">'+component('Weekly starter context',m.components.observedProduction)+component('Nominal draft capital',m.components.nominalDraftCapital)+component('Championship contribution',m.components.championshipContribution)+'</div>'+

@@ -1,6 +1,18 @@
 (()=>{'use strict';
 const scriptURL=document.currentScript.src;const loadLeagueData=key=>import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadLeagueData(key));const targets=[...document.querySelectorAll('[data-canonical-manager-record]')];
 if(!targets.length)return;
+const legacy=location.pathname.match(/\/managers\/([a-z]+)\.html$/);
+const kicker=document.querySelector('.page-kicker');
+if(legacy&&kicker){
+ const link=document.createElement('a');
+ link.href='./'+legacy[1]+'/';
+ link.textContent='Open current profile ›';
+ kicker.replaceChildren(document.createTextNode('Franchise archive · Dated notes below '),link);
+ loadLeagueData('ownerHub').then(hub=>{
+  const row=hub.rows.find(r=>r.manager===targets[0].dataset.canonicalManagerRecord);
+  if(row)kicker.firstChild.textContent='Franchise archive · '+hub.season+' W'+hub.throughWeek+' · '+row.record+' ';
+ }).catch(()=>{ /* The archive and profile link remain available. */ });
+}
 Promise.all([loadLeagueData('careerCore'),import(new URL('league-data.mjs',scriptURL).href).then(m=>m.loadManagerIdentity())])
 .then(([data,identity])=>{
  for(const node of targets){
