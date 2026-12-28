@@ -18,6 +18,7 @@ const gradeText=l=>({'A+':'Elite',A:'Exceptional','A−':'Excellent','B+':'Very 
 function move(e){
  if(e.source==='trade')return '<div class="move">'+tradeDecisionMarkup(e)+'</div>';
  const tags=[];
+ const sourceLink=e.pick?'<a class="decision-source" href="drafts.html?'+new URLSearchParams({year:season.year,manager:e.manager,q:e.name,type:e.source==='keeper'?'kept':'open'}).toString().replaceAll('&','&amp;')+'">View '+(e.source==='keeper'?'keeper selection':'draft pick')+' ›</a>':' ';
  if(e.source==='draft'&&e.round>=11&&e.impact>=1) tags.push('Draft steal');
  else if(e.source==='draft'&&e.round>=13&&!e.starts.length&&!e.sale) tags.push('Protected late pick');
  else tags.push(Math.abs(e.impact)<.005?'Met expectations':e.impact>0?'Value gained':'Value lost');
@@ -31,7 +32,7 @@ function move(e){
  if(e.relief) detail+=' · Injury relief +'+e.relief.toFixed(2);
  if(e.sale) detail+=e.end?' · Traded after '+e.end+' weeks':' · Traded preseason';
  return '<div class="move"><div class="split"><b>'+safe(e.name)+'</b><div class="move-decision"><strong class="'+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</strong><small>Decision pts</small></div></div><small>'+
-  (metrics[e.source]+' · '+label)+' · '+detail+'</small><small>'+decisionStanding(e)+' · Overall grade impact '+signed(e.impact)+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+why(e)+'</div>';
+  (metrics[e.source]+' · '+label)+' · '+detail+'</small><small>'+decisionStanding(e)+' · Overall grade impact '+signed(e.impact)+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+why(e)+sourceLink+'</div>';
 }
 function highlights(r,positive){
  const moves=(positive?r.moves:[...r.moves].reverse()).filter(e=>positive?e.impact>0:e.impact<0).slice(0,3);
@@ -43,7 +44,7 @@ function table(r){
  availableMetrics().map(([k,title])=>{
   const g=r[k],c=r.context[k];
   return '<tr><td><button class="drill" data-filter="'+(k==='overall'?'all':k)+'">'+title+' ›</button></td>'+(g?'<td class="mark" title="'+gradeText(g.letter)+'">'+g.letter+'</td><td>'+g.score.toFixed(2)+
-   '</td><td>'+c.rank+'/'+c.count+'</td><td>'+c.percentile+'%</td><td>'+delta(c.change)+'</td>':'<td colspan="5">No trades</td>')+'</tr>';
+   '</td><td><button class="rank-link" data-sort="'+k+'" aria-label="View '+title+' owner rankings">'+c.rank+'/'+c.count+' ›</button></td><td>'+c.percentile+'%</td><td>'+delta(c.change)+'</td>':'<td colspan="5">No trades</td>')+'</tr>';
  }).join('')+'</tbody></table>';
 }
 function receipts(r){
@@ -71,17 +72,6 @@ function weekReport(row){
  }
  return {...row,context};
 }
-function trend(r){
- if(!timeline().length)return '';
- const rows=timeline().map(w=>w.reports.find(x=>x.manager===r.manager));
- const best=Math.min(...rows.map(t=>t.ranks.overall));
- return '<section class="panel pad trend" aria-label="Weekly overall ranks"><div class="split"><h3>Overall rank</h3><strong>Best #'+best+'</strong></div>'+
- '<div class="weeks">'+rows.map((t,i)=>{
-  const n=t.ranks.overall;
-  return '<button data-week="'+(i+1)+'" aria-pressed="'+(cutoff===i+1)+'" aria-label="Week '+(i+1)+', rank '+n+', score '+t.overall.score.toFixed(2)+'">'+
-  '<span>#'+n+'</span><i style="height:'+Math.round(52*(season.reports.length-n+1)/season.reports.length)+'px"></i><small>'+(i+1)+'</small></button>';
- }).join('')+'</div><p class="note">Select a week to see cumulative grades through that week.</p></section>';
-}
 function weeklyCard(r){
  const t=weekReport(snapshot().reports.find(x=>x.manager===r.manager));
  return '<div class="profile-layout">'+profilePicker(r)+periodPicker()+
@@ -90,13 +80,27 @@ function weeklyCard(r){
  '</div><small>'+t.overall.score.toFixed(2)+' points</small></div></div><div class="pad"><table aria-label="Weekly grades">'+
  '<thead><tr><th>Category</th><th>Grade</th><th>Score</th><th>Rank</th><th>Change</th></tr></thead><tbody>'+
  availableMetrics().map(([key,label])=>'<tr><td>'+label+'</td>'+(t[key]?'<td class="mark">'+t[key].letter+'</td><td>'+
- t[key].score.toFixed(2)+'</td><td>#'+t.ranks[key]+'</td><td>'+delta(t.context[key].change)+'</td>':'<td colspan="4">No trades</td>')+'</tr>').join('')+
+ t[key].score.toFixed(2)+'</td><td><button class="rank-link" data-sort="'+key+'" aria-label="View '+label+' owner rankings">#'+t.ranks[key]+' ›</button></td><td>'+delta(t.context[key].change)+'</td>':'<td colspan="4">No trades</td>')+'</tr>').join('')+
  '</tbody></table><p class="note">Change compares scores with the previous week. '+t.pricedTrades+' of '+t.trades+
- ' trades fully priced.</p></div></div>'+trend(r)+'<button class="drill" data-week="0">Full season and decisions ›</button></section></div>';
+ ' trades fully priced.</p></div></div>'+ownerLeaderboard()+'<button class="drill" data-week="0">Full season and decisions ›</button></section></div>';
 }
 
 function availableMetrics(){
  return Object.entries(metrics).filter(([key])=>key!=='keeper'||season.reports.some(r=>r.keeper));
+}
+function categoryTabs(control){
+ return '<div class="owner-category-tabs" role="group" aria-label="Rank owners by">'+availableMetrics().map(([k,title])=>
+  '<button '+control+'="'+k+'" aria-pressed="'+(metric===k)+'">'+title+'</button>').join('')+'</div>';
+}
+function ownerLeaderboard(){
+ const pool=snapshot()?snapshot().reports.map(weekReport):season.reports;
+ const rows=[...pool].sort((a,b)=>(b[metric]?.score??-1)-(a[metric]?.score??-1)||a.manager.localeCompare(b.manager));
+ return '<section class="panel pad owner-comparison" aria-label="Owner leaderboards"><div class="split"><h3>Owner leaderboards</h3>'+
+ '<button class="drill" data-view="board">Full rankings ›</button></div>'+categoryTabs('data-compare')+
+ '<table class="owner-table"><caption class="sr">'+season.year+' '+metrics[metric]+' owner leaderboard</caption><thead><tr><th>Rank</th><th>Owner</th><th>Grade</th><th>Score</th></tr></thead><tbody>'+
+ rows.map(r=>{const g=r[metric],c=r.context[metric];return '<tr'+(r.manager===manager?' class="selected" aria-current="true"':'')+'><td>'+(g?'#'+c.rank:'—')+
+ '</td><th scope="row"><button class="open-profile" data-manager="'+safe(r.manager)+'">'+safe(r.manager)+' ›</button></th><td class="mark">'+(g?g.letter:'—')+'</td><td>'+(g?g.score.toFixed(2):'—')+'</td></tr>'}).join('')+
+ '</tbody></table><p class="note">'+(cutoff?'Through Week '+cutoff:'Season report')+' · '+rows.filter(r=>r[metric]).length+' of '+rows.length+' owners graded.</p></section>';
 }
 function leaderboard(){
  const pool=snapshot()?snapshot().reports.map(weekReport):season.reports;
@@ -111,9 +115,9 @@ function leaderboard(){
     (r[k]?'<span class="letter" data-tier="'+r[k].letter[0]+'">'+r[k].letter+'</span>':'<span aria-label="No trades">—</span>')+'</td>').join('')+
    '<td class="points">'+(g?g.score.toFixed(2):'—')+'</td><td class="change">'+delta(c?.change)+'</td></tr>';
  }).join('');
- return '<section aria-label="Season leaderboards"><div class="split board-title"><h2>'+metrics[metric]+' rankings</h2>'+
+ return '<section aria-label="Season leaderboards"><div class="split board-title"><h2>Owner leaderboards</h2>'+
   '<label>Rank by<select id="metric">'+columns.map(([k,title])=>'<option value="'+k+'" '+(k===metric?'selected':'')+'>'+title+'</option>').join('')+'</select></label></div>'+
-  periodPicker()+'<p class="note instruction">Select a manager for details.'+(eligible<ordered.length?' Managers with no trades are unranked.':'')+'</p>'+
+  categoryTabs('data-sort')+periodPicker()+'<p class="note instruction">Ranked by '+metrics[metric]+'. Select an owner for details.'+(eligible<ordered.length?' Managers with no trades are unranked.':'')+'</p>'+
   '<div class="panel"><table class="leaders"><caption class="sr">'+season.year+' '+metrics[metric]+' leaderboard</caption><thead><tr><th>Rank</th><th>Manager</th>'+
   columns.map(([k,title])=>'<th class="grade-cell '+(metric===k?'active':'')+'" '+(metric===k?'aria-sort="descending"':'')+'><button data-sort="'+k+'">'+title+
    (metric===k?' ↓':'')+'</button><span class="phone-grade">Grade</span></th>').join('')+
@@ -121,7 +125,7 @@ function leaderboard(){
   '<p class="note">Rank and score follow the selected category. Change is the difference in points from '+(cutoff?'the previous week':'last season')+'. A dash means no comparable grade.</p></section>';
 }
 function profilePicker(r){
- return '<div class="split profile-controls"><button data-view="board">‹ '+metrics[metric]+' rankings</button>'+
+ return '<div class="split profile-controls"><button data-view="board">‹ Owner leaderboards</button>'+
  '<select id="profile-picker" aria-label="Manager">'+[...season.reports].sort((a,b)=>a.manager.localeCompare(b.manager)).map(t=>
  '<option '+(t===r?'selected':'')+'>'+safe(t.manager)+'</option>').join('')+'</select></div>';
 }
@@ -134,15 +138,15 @@ function board(r){
  const stats=[['GM rank',rank(standing)],['Record',r.record],['Regular season',rank(r.regular)],['Postseason',finish]];
  const context=gap===0?'Regular-season finish matched GM rank.':'Finished '+Math.abs(gap)+' place'+(Math.abs(gap)===1?'':'s')+
    (gap>0?' above':' below')+' GM rank in the regular season.';
- return '<div class="profile-layout">'+profilePicker(r)+
+ return '<div class="profile-layout">'+profilePicker(r)+periodPicker()+
  '<section id="card" tabindex="-1"><div class="panel"><div class="hero"><div class="split"><div><p class="eyebrow">'+r.year+
  ' &nbsp; / &nbsp; Manager report</p><h2>'+safe(r.manager)+'</h2></div><div class="grade-summary"><div class="big">'+r.overall.letter+'</div><small>'+r.overall.score.toFixed(2)+' · '+gradeText(r.overall.letter)+'</small></div></div>'+
  (style?'<div class="flags">'+style+'</div>':'')+'<div class="stats">'+stats.map(([k,v])=>'<div><span class="kicker">'+k+'</span><strong>'+v+
  '</strong></div>').join('')+'</div><p class="note">'+context+'</p></div><div class="pad">'+table(r)+
- '<p class="note">Select a category to see its decisions. Historical % shows the share of eligible grades since 2020 at or below this score. YoY compares with the prior year.</p>'+
+ '<p class="note">Select a category for its decisions or its rank for the owner leaderboard. Historical % shows the share of eligible grades since 2020 at or below this score. YoY compares with the prior year.</p>'+
  '<p class="note">'+(r.trades?r.pricedTrades+' of '+r.trades+' trades fully priced. ':'')+'Through '+r.year+' · '+r.history.map(x=>x.year+' '+x.letter).join(' / ')+
  ' · Average '+r.average.toFixed(2)+'</p></div></div>'+
- trend(r)+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
+ ownerLeaderboard()+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
  '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a></div>'+
  '<div class="choices">'+highlights(r,true)+highlights(r,false)+'</div><p class="note">'+DECISION_SCALE_NOTE+'</p>'+
  '<details class="panel pad"'+(filter!=='all'?' open':'')+'><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
@@ -287,6 +291,14 @@ try{
   if(d.view){
    openView(d.view,manager,season.year,d.view==='career'||view==='career'?'overall':metric);
    if(!b.closest('nav')){window.scrollTo(0,0);$('nav [data-view="board"]').focus({preventScroll:true})}
+  }
+  if(d.compare&&availableMetrics().some(([k])=>k===d.compare)){
+   metric=d.compare;
+   const params=new URLSearchParams(location.hash.slice(1));params.set('rank',metric);
+   history.replaceState(history.state,'','#'+params);
+   const host=$('.owner-comparison');host.outerHTML=ownerLeaderboard();
+   $('.owner-comparison [data-compare="'+metric+'"]').focus({preventScroll:true});
+   return;
   }
   if(d.sort){
    openView('board',manager,season.year,d.sort);
