@@ -129,7 +129,9 @@ function loadArchivedEvidence(key,file,validate){
 export function loadWeeklyRosterEvidence(year,week){
  if(!Number.isInteger(year)||year<2020||year>2026||!Number.isInteger(week)||week<1||week>(year<=2021?13:14))return Promise.reject(Error('Invalid regular-season roster evidence scope'));
  const name=year===2025&&(week===1||week===7)?'war_rosters_2025_week'+week+'.json':'sleeper_roster_snapshots_'+year+'_week'+week+'.json';
- return loadArchivedEvidence('weeklyRoster:'+year+':'+week,'data/'+name,doc=>{
+ // Later game snapshots have verified box scores but no matching full keeper transfer archive.
+ const directory=year===2026&&week>8?'data/lineups/':'data/';
+ return loadArchivedEvidence('weeklyRoster:'+year+':'+week,directory+name,doc=>{
   const rows=Array.isArray(doc)?doc:doc?.rosters;
   return Array.isArray(rows)&&rows.length===10&&rows.every(r=>Array.isArray(r.starters)&&Array.isArray(r.bench));
  });
