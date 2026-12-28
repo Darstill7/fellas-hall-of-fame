@@ -11,6 +11,13 @@ const safe=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const delta=n=>n==null?'—':'<span class="'+(n>0?'positive':n<0?'negative':'')+'">'+signed(n)+'</span>';
 const rank=n=>'#'+n;
 let data,season,manager,view,filter,metric;
+const claimIndex=new Map();
+function pickupReceipt(e){
+ if(e.source!=='pickup')return '';
+ const claim=claimIndex.get(season.year+'/'+e.tx);
+ const verified=claim?.managers.includes(e.manager)&&claim.receipt.playerIds.includes(e.id)&&claim.receipt.bid===e.bid;
+ return '<details class="pick-why"><summary>Acquisition receipt</summary><p>'+safe(e.acquired)+' · '+safe(e.manager)+' · '+(verified?'Verified winning waiver bid $'+e.bid:e.acquisitionType==='waiver'?'Archived waiver acquisition':'Free-agent addition')+'</p><p>Transaction '+safe(e.tx)+'</p><p>'+signed(e.lineup)+' lineup value · '+signed(e.value-e.lineup)+' FAAB adjustment · '+signed(e.value)+' net value</p></details>';
+}
 const year=$('#year'),result=$('#result');
 const gradeText=l=>({'A+':'Elite',A:'Exceptional','A−':'Excellent','B+':'Very good',B:'Good','B−':'Above average',
  'C+':'Slightly above average',C:'Average','C−':'Below average','D+':'Below expectations',D:'Poor','D−':'Very poor',F:'Disastrous'})[l];
@@ -18,21 +25,22 @@ const gradeText=l=>({'A+':'Elite',A:'Exceptional','A−':'Excellent','B+':'Very 
 function move(e){
  if(e.source==='trade')return '<div class="move">'+tradeDecisionMarkup(e)+'</div>';
  const tags=[];
+ const person=e.starts.length?'<a class="decision-source" href="../labs/player-directory-preview.html?player='+encodeURIComponent(e.id)+'">Player history ›</a>':'';
  const sourceLink=e.pick?'<a class="decision-source" href="drafts.html?'+new URLSearchParams({year:season.year,manager:e.manager,q:e.name,type:e.source==='keeper'?'kept':'open'}).toString().replaceAll('&','&amp;')+'">View '+(e.source==='keeper'?'keeper selection':'draft pick')+' ›</a>':' ';
  if(e.source==='draft'&&e.round>=11&&e.impact>=1) tags.push('Draft steal');
  else if(e.source==='draft'&&e.round>=13&&!e.starts.length&&!e.sale) tags.push('Protected late pick');
  else tags.push(Math.abs(e.impact)<.005?'Met expectations':e.impact>0?'Value gained':'Value lost');
  if(e.relief) tags.push('Injury impacted');
  if(e.sale) tags.push('Traded away');
- let label=e.pick?'Round '+e.round+' · Pick '+e.pick:e.source==='pickup'?'$'+e.bid+' FAAB':'Trade';
+ let label=e.pick?'Round '+e.round+' · Pick '+e.pick:e.source==='pickup'?(e.acquisitionType==='waiver'?'Waiver · $'+e.bid+' FAAB':'Free agent')+' · '+safe(e.acquired):'Trade';
  let detail=e.starts.length+' starts · '+e.points.toFixed(2)+' points · '+signed(e.lineup)+' vs. baseline';
  if(e.pick) detail+=' · ADP '+(e.adp??'unavailable');
  if(e.source==='keeper') detail+=' · Adjusted '+e.adjustedAdp+' · Slot fee '+e.slotFee+' · Available value '+signed(e.performance);
 
  if(e.relief) detail+=' · Injury relief +'+e.relief.toFixed(2);
  if(e.sale) detail+=e.end?' · Traded after '+e.end+' weeks':' · Traded preseason';
- return '<div class="move"><div class="split"><b>'+safe(e.name)+'</b><div class="move-decision"><strong class="'+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</strong><small>Decision pts</small></div></div><small>'+
-  (metrics[e.source]+' · '+label)+' · '+detail+'</small><small>'+decisionStanding(e)+' · Overall grade impact '+signed(e.impact)+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+why(e)+sourceLink+'</div>';
+ return '<div class="move" data-decision="'+safe(e.tx+'/'+e.id)+'"><div class="split"><b>'+safe(e.name)+'</b><div class="move-decision"><strong class="'+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</strong><small>Decision pts</small></div></div><small>'+
+  (metrics[e.source]+' · '+label)+' · '+detail+'</small><small>'+decisionStanding(e)+' · Overall grade impact '+signed(e.impact)+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+why(e)+pickupReceipt(e)+sourceLink+person+(e.source==='keeper'&&season.year===2026?'<a class="decision-source" href="keeper-tracker.html?manager='+encodeURIComponent(e.manager)+'">Keeper tracker ›</a>':'')+'</div>';
 }
 function highlights(r,positive){
  const moves=(positive?r.moves:[...r.moves].reverse()).filter(e=>positive?e.impact>0:e.impact<0).slice(0,3);
@@ -44,7 +52,7 @@ function table(r){
  availableMetrics().map(([k,title])=>{
   const g=r[k],c=r.context[k];
   return '<tr><td><button class="drill" data-filter="'+(k==='overall'?'all':k)+'">'+title+' ›</button></td>'+(g?'<td class="mark" title="'+gradeText(g.letter)+'">'+g.letter+'</td><td>'+g.score.toFixed(2)+
-   '</td><td><button class="rank-link" data-sort="'+k+'" aria-label="View '+title+' owner rankings">'+c.rank+'/'+c.count+' ›</button></td><td>'+c.percentile+'%</td><td>'+delta(c.change)+'</td>':'<td colspan="5">No trades</td>')+'</tr>';
+   '</td><td><button class="rank-link" data-sort="'+k+'" aria-label="View '+title+' owner rankings">'+c.rank+'/'+c.count+' ›</button></td><td>'+c.percentile+'%</td><td>'+delta(c.change)+'</td>':'<td colspan="5">No graded trades</td>')+'</tr>';
  }).join('')+'</tbody></table>';
 }
 function receipts(r){
@@ -62,7 +70,7 @@ function periodPicker(){
  if(!timeline().length)return '<p class="note">Weekly history unavailable. Showing season grades.</p>';
  return '<div class="period"><label>Show<select id="period"><option value="0">Season report</option>'+
  timeline().map(w=>'<option value="'+w.week+'" '+(w.week===cutoff?'selected':'')+'>Week '+w.week+'</option>').join('')+
- '</select></label><span>'+ (snapshot()?snapshot().confidence+' · Through Week '+cutoff:'Full season')+'</span></div>';
+ '</select></label><span>'+ (snapshot()?snapshot().confidence+' · Through Week '+cutoff+' · Archived projection using production and market estimates. Season reports use the Trade Matrix.':'Full season')+'</span></div>';
 }
 function weekReport(row){
  const prev=timeline()[cutoff-2]?.reports.find(t=>t.manager===row.manager);
@@ -117,7 +125,7 @@ function leaderboard(){
  }).join('');
  return '<section aria-label="Season leaderboards"><div class="split board-title"><h2>Owner leaderboards</h2>'+
   '<label>Rank by<select id="metric">'+columns.map(([k,title])=>'<option value="'+k+'" '+(k===metric?'selected':'')+'>'+title+'</option>').join('')+'</select></label></div>'+
-  categoryTabs('data-sort')+periodPicker()+'<p class="note instruction">Ranked by '+metrics[metric]+'. Select an owner for details.'+(eligible<ordered.length?' Managers with no trades are unranked.':'')+'</p>'+
+  categoryTabs('data-sort')+periodPicker()+'<p class="note instruction">Ranked by '+metrics[metric]+'. Select an owner for details.'+(eligible<ordered.length?' Owners without graded trades are unranked.':'')+'</p>'+
   '<div class="panel"><table class="leaders"><caption class="sr">'+season.year+' '+metrics[metric]+' leaderboard</caption><thead><tr><th>Rank</th><th>Manager</th>'+
   columns.map(([k,title])=>'<th class="grade-cell '+(metric===k?'active':'')+'" '+(metric===k?'aria-sort="descending"':'')+'><button data-sort="'+k+'">'+title+
    (metric===k?' ↓':'')+'</button><span class="phone-grade">Grade</span></th>').join('')+
@@ -144,7 +152,7 @@ function board(r){
  (style?'<div class="flags">'+style+'</div>':'')+'<div class="stats">'+stats.map(([k,v])=>'<div><span class="kicker">'+k+'</span><strong>'+v+
  '</strong></div>').join('')+'</div><p class="note">'+context+'</p></div><div class="pad">'+table(r)+
  '<p class="note">Select a category for its decisions or its rank for the owner leaderboard. Historical % shows the share of eligible grades since 2020 at or below this score. YoY compares with the prior year.</p>'+
- '<p class="note">'+(r.trades?r.pricedTrades+' of '+r.trades+' trades fully priced. ':'')+'Through '+r.year+' · '+r.history.map(x=>x.year+' '+x.letter).join(' / ')+
+ '<p class="note">'+(r.trades?r.matrixCount+' of '+r.trades+' trades graded by the Trade Matrix. ':'')+'Through '+r.year+' · '+r.history.map(x=>x.year+' '+x.letter).join(' / ')+
  ' · Average '+r.average.toFixed(2)+'</p></div></div>'+
  ownerLeaderboard()+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
  '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a></div>'+
@@ -153,7 +161,7 @@ function board(r){
 }
 function cards(list){
  return '<div class="cards">'+list.map(c=>'<article class="panel"><p class="eyebrow">'+safe(c.title)+'</p>'+
- c.winners.map(x=>'<button data-year="'+x.year+'" data-manager="'+safe(x.manager)+'"><b>'+safe(x.manager)+
+ c.winners.map(x=>'<button data-year="'+x.year+'" data-manager="'+safe(x.manager)+'"'+(x.source?' data-receipt="'+safe(x.source==='trade'?x.id:x.tx+'/'+x.id)+'"':'')+'><b>'+safe(x.manager)+
  ' ↗</b><small>'+x.year+' · '+safe(x.detail)+'</small></button>').join('')+'</article>').join('')+'</div>';
 }
 function career(){
@@ -202,8 +210,8 @@ function guide(){
  return '<article class="method panel"><h2>How grades work</h2>'+
  '<h3>One score, four categories</h3><p>Draft 40%, keepers 20%, trades 20% and pickups 20%. With no trades the weights become 50%, 25% and 25%. Before 2025, keepers are excluded. Draft counts twice as much as each other eligible category. Grades use rounded scores, with A starting at 93, B at 83, C at 73 and D at 63. Each band includes plus and minus grades. Scores below 60 earn F.</p>'+
  '<h3>Ownership and value</h3><p>Starts count during each ownership period. Weekly value compares points to the lowest third of starters at the position. Defenses use the fifth and sixth scores. Draft cost falls by round. A nonkeeper pick in round 15 cannot hurt your grade. Round 11 through 14 losses are capped at 8, 5, 3 and 1 value points respectively before weighting. Unused, untraded picks in rounds 13–15 are protected. A trade closes the pick with half the remaining market adjustment. Three documented cases in 2025–26 receive 10% loss relief.</p>'+
- '<h3>Keepers, trades and pickups</h3><p>Keepers combine market price, available production and starts. A reach beyond ten picks on the keeper-adjusted board costs half a unit per additional pick, capped at ten. GM trade contributions use production (70%) and available market comparisons (30%). Unpriced trades retain the production component. The Trade Matrix is the source for individual deal grades; those grades also consider additional evidence and are shown separately from the GM contribution. Pickups deduct about 0.27 value units per FAAB dollar.</p>'+
- '<h3>Decision rankings</h3><p>'+DECISION_SCALE_NOTE+' Contributions exclude baseline offsets. Trade contributions include priced resales. A draft steal adds at least 10 decision points in rounds 11–15. Diamond in the Rough covers rounds 11–15. Highway Robbery uses the largest spread between fully priced trade sides, weighted 70% production and 30% market. Positive and negative decisions are shown separately.</p>'+
+ '<h3>Keepers, trades and pickups</h3><p>Keepers combine market price, available production and starts. A reach beyond ten picks on the keeper-adjusted board costs half a unit per additional pick, capped at ten. The season trade score averages your graded Trade Matrix sides. Each deal’s contribution is its difference from 80 divided by the number of graded deals and multiplied by the category weight. Scenario-only trades are excluded. Weekly projections retain their original production and market estimates to avoid using later results. Pickups deduct about 0.27 value units per FAAB dollar.</p>'+
+ '<h3>Decision rankings</h3><p>'+DECISION_SCALE_NOTE+' Contributions exclude baseline offsets. Trade contributions use the Matrix score relative to 80. A draft steal adds at least 10 decision points in rounds 11–15. Diamond in the Rough covers rounds 11–15. Highway Robbery uses the largest gap between graded Trade Matrix sides. Positive and negative decisions are shown separately.</p>'+
  '<h3>Manager tendencies</h3><p>Through the selected season, Architects score 83+ in every draft and Negotiators 80+ in trading every year, each requiring two years. Bargain Hunters earn 30 decision points across at least five pickups costing $5 or less. Gunslingers make five trades and have decisions of at least +20 and −20. Loyalists hold at least 60% of ordinary picks through Week 14.</p>'+
  '<h3>Historical scope</h3><p>Records begin in 2020. Before 2025, draft counts 50%, pickups 25% and trades 25%. Without trades the split is two thirds draft and one third pickups. Historical ADP and trade prices are unavailable for 2020–24. Those components stay neutral and no injury adjustments apply. Percentiles include ties and exclude ungraded years. A streak includes A− through A+. Unconfirmed playoff placements remain pending. Select an award or record to see that manager’s report.</p></article>';
 }
@@ -217,7 +225,7 @@ function render(){
  result.innerHTML=note+(view==='career'?career():view==='board'?leaderboard():view==='profile'?board(r):view==='guide'?guide():view==='records'?
  '<h2>Record book</h2><p class="note">2020–26 · Seven graded seasons. '+DECISION_SCALE_NOTE+'</p>'+cards(data.records):
  '<h2>'+season.year+' awards</h2><p class="note">'+season.coverage.unpriced.length+' of '+season.coverage.trades+
- ' deals lack full prices. Highway Robbery includes only fully priced deals. '+DECISION_SCALE_NOTE+'</p>'+cards(season.awards));
+ ' deals lack full prices. Highway Robbery compares graded Trade Matrix sides. '+DECISION_SCALE_NOTE+'</p>'+cards(season.awards));
 }
 function read(){
  const params=new URLSearchParams(location.hash.slice(1));
@@ -230,8 +238,10 @@ function read(){
  if(view!=='career'&&!availableMetrics().some(([k])=>k===metric))metric='overall';
  cutoff=timeline().find(w=>w.week===Number(params.get('week')))?.week||0;
  const deal=view==='profile'&&!cutoff&&chosen?.moves.find(e=>e.source==='trade'&&e.id===params.get('trade'));
- filter=deal?'trade':'all';
+ const receipt=view==='profile'&&!cutoff&&chosen?.moves.find(e=>e.source!=='trade'&&e.tx+'/'+e.id===params.get('decision'));
+ filter=deal?'trade':receipt?.source||'all';
  render();
+ if(receipt){const el=[...$('#receipts').querySelectorAll('[data-decision]')].find(n=>n.dataset.decision===params.get('decision'));if(el){const why=el.querySelector('details');if(why)why.open=true;el.tabIndex=-1;requestAnimationFrame(()=>{el.focus({preventScroll:true});el.scrollIntoView({block:'center'})})}}
  if(deal){const card=[...$('#receipts').querySelectorAll('[data-trade-decision]')].find(el=>el.dataset.tradeDecision===deal.id);if(card)requestAnimationFrame(()=>card.scrollIntoView({block:'center'}));}
 }
 function openView(v,m,y,k=metric,w=cutoff){
@@ -243,7 +253,9 @@ function openView(v,m,y,k=metric,w=cutoff){
  read();
 }
 try{
+ const claims=loadLeagueData('waiverReceipts').catch(()=>null);
  data=buildInsights(...await Promise.all([...['gmGradesPreview','seasonGuide','seasonEndings','gmEvidenceV1'].map(loadLeagueData),loadLeagueData('tradeGrades').catch(()=>null)]));
+ for(const c of (await claims)?.rows??[])if(c.receipt.status==='complete')claimIndex.set(c.year+'/'+c.receipt.id,c);
  await Promise.all(data.seasons.map(async s=>{
   try{
    const doc=await loadGMWeeks(s.year);
@@ -303,6 +315,9 @@ try{
   if(d.sort){
    openView('board',manager,season.year,d.sort);
    $('[data-sort="'+metric+'"]').focus({preventScroll:true});
+  }
+  if(d.manager&&d.receipt){
+   history.pushState(null,'','#'+new URLSearchParams({gm:d.manager,year:d.year,[d.receipt.includes('/')?'decision':'trade']:d.receipt}));read();return;
   }
   if(d.manager){
    openView('profile',d.manager,d.year||season.year);

@@ -47,8 +47,8 @@ export function tradeDecisionMarkup(e){
   '<small>Sent: '+esc(e.gave||'No player sent')+'</small>'+
   '<small class="gm-trade-status">'+esc(status)+(r?.provisional?' · Through Week '+r.throughWeek:'')+'</small>'+
   (peers.length?'<small>Other '+(peers.length===1?'side':'sides')+': '+peers.map(p=>esc(p.manager)+' '+esc(p.candidate?.grade??'Scenario only')).join(' · ')+'</small>':'')+
-  '<div class="gm-trade-impact"><small>GM decision points <b>'+decisionPoints(e.impact)+'</b> · Overall grade impact '+signedGradePoints(e.impact)+'</small>'+
-  '<small>'+esc(decisionStanding(e).replace(/^Trade rank/,'GM impact rank'))+'</small></div>'+
+  (e.matrixScore===null?'<small>Excluded from the GM grade</small>':'<div class="gm-trade-impact"><small>GM decision points <b>'+decisionPoints(e.impact)+'</b> · Overall grade impact '+signedGradePoints(e.impact)+'</small>'+
+  '<small>'+esc(decisionStanding(e).replace(/^Trade rank/,'GM impact rank'))+'</small></div>')+
   (r?'<details class="gm-trade-explanation"><summary>Why this trade grade?</summary><p>'+esc(r.explanation)+'</p></details>':'')+
   tradeMatrixLink(e)+'</div>';
 }

@@ -314,7 +314,8 @@ async function gm(host){
   return s?[{...s,p}]:[];
  }).sort((a,b)=>b.points-a.points);
  const sides=trades.rows.filter(t=>t.manager===name).sort((a,b)=>b.year-a.year||b.transactionWeek-a.transactionWeek);
- host.innerHTML='<div id="gm-history">'+performance+'</div>'+'<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
+ host.innerHTML='<div id="gm-history">'+performance+'</div>'+'<h2>Lineup efficiency</h2><div id="gm-lineup-coverage"></div>'+
+ '<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
  legends.slice(0,5).map(s=>row('<a href="'+player(s.p.playerId)+'">'+esc(s.p.name)+'</a><small>'+s.starts+' starts</small>',n(s.points))).join('')+
  link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+
  '<h2>Draft history</h2><small>Available original draft receipts</small>'+
@@ -333,6 +334,11 @@ async function gm(host){
  }).join('')+
  link('../analytics/trade-museum.html?manager='+name,'Trade Museum')+link('../analytics/keeper-tracker.html?manager='+name,'Keeper rounds')+
  link('../analytics/manager-report-cards.html?manager='+name,'Manager report card');
+ const lineupHost=host.querySelector('#gm-lineup-coverage');
+ data('lineupHistory').then(doc=>{
+  const r=doc.managers.find(x=>x.manager===name);
+  if(r&&Number.isFinite(r.averageHindsightAccuracy))lineupHost.innerHTML=row('Hindsight efficiency · 2020–25',n(r.averageHindsightAccuracy)+'%')+'<small>'+r.comparableWeeks+' of '+r.observedWeeks+' weeks comparable. Pregame availability is incomplete. Excluded from GM grades.</small>';
+ }).catch(()=>{}).finally(()=>{lineupHost.innerHTML+=link('../analytics/manager-lineup-research.html?season=career&manager='+encodeURIComponent(name),'Start/Sit history')});
  if(seasons){
   const panel=host.querySelector('#gm-history');
   panel.onchange=e=>{

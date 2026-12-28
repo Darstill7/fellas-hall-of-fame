@@ -30,8 +30,8 @@ export async function checkGMReport(page,capture){
  assert.equal(await page.locator('#receipts .move').count(),15);
  await fits();
  await page.selectOption('#year','2020');
- await click('[data-week="13"]');
- assert.equal(await page.locator('[data-week="14"]').count(),0);
+ await page.selectOption('#period','13');
+ assert.equal(await page.locator('#period option[value="14"]').count(),0);
  assert.match(await page.locator('#card').innerText(),/72.24/);
  await fits();
  await click('[data-week="0"]');
@@ -41,7 +41,7 @@ export async function checkGMReport(page,capture){
  const historyLink=page.locator('#card .return-links a').first();
  assert.equal(await historyLink.getAttribute('href'),'../managers/profile.html?manager=Scott&gmYear=2025#gm');
  // Reload the weekly profile once, then verify the annual view on the same page.
- await click('[data-week="9"]');
+ await page.selectOption('#period','9');
  const weekCard=await page.locator('#card').innerText();
  await page.reload({waitUntil:'domcontentloaded'});
  await page.waitForSelector('#card');
@@ -72,7 +72,7 @@ export async function checkGMReport(page,capture){
  await click('[data-manager="Stilly"]');
  assert.match(await page.locator('#card').innerText(),/82.65/);
  await fits();
- await click('[data-week="14"]');
+ await page.selectOption('#period','14');
  assert.match(await page.locator('#card').innerText(),/81.36/);
  assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('week'),'14');
  await page.selectOption('#year','2025');
@@ -85,7 +85,7 @@ export async function checkGMReport(page,capture){
  await click('[data-view="career"]');
  assert.equal(await page.locator('.career-row').count(),12);
  assert.equal(await page.locator('.career-row strong').first().textContent(),'Mitch');
- for(const [sort,leader] of [['total','Mitch'],['spread','Thommy'],['change','Birch'],['keeper','Mitch']]){
+ for(const [sort,leader] of [['total','Mitch'],['spread','Tony'],['change','Birch'],['keeper','Mitch']]){
   await page.selectOption('#career-sort',sort);
   assert.equal(await page.locator('.career-row strong').first().textContent(),leader);
   await fits();

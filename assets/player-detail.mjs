@@ -46,9 +46,9 @@ function log(section,rows){
 export function eventsFor(id,drafts,adds,trades){
  const events=[];
  for(const d of drafts.rows)if(d.provider==='sleeper'&&String(d.playerId)===id)
-  events.push({date:String(d.year),kind:d.keeper?'Kept':'Drafted',label:'Round '+d.round+' · Pick '+d.overall,owner:d.manager});
+  events.push({decision:'draft/'+id,year:d.year,date:String(d.year),kind:d.keeper?'Kept':'Drafted',label:'Round '+d.round+' · Pick '+d.overall,owner:d.manager});
  for(const a of adds.rows)if(a.receipt.players?.some(p=>String(p.id)===id))
-  events.push({date:a.receipt.date,kind:a.receipt.type==='waiver'?'Waivers':'Added',label:'Week '+a.receipt.week+(a.bid!=null?' · $'+a.bid:''),owner:a.manager});
+  events.push({decision:a.receipt.id+'/'+id,year:a.year,date:a.receipt.date,kind:a.receipt.type==='waiver'?'Waivers':'Added',label:'Week '+a.receipt.week+(a.bid!=null?' · $'+a.bid:''),owner:a.manager});
  for(const t of trades)for(const side of t.sides)if(side.source_status==='VERIFIED_SOURCE'&&side.incoming?.some(p=>String(p.id)===id)){
   const from=t.sides.filter(s=>s.outgoing?.some(p=>String(p.id)===id));
   events.push({date:t.date,kind:'Traded',label:from.length===1?'From '+from[0].manager:'Trade receipt',owner:side.manager,trade:t.id});
@@ -58,6 +58,9 @@ export function eventsFor(id,drafts,adds,trades){
 async function historyPanel(section,id){
  const [drafts,adds,trades]=await Promise.all(['draftReceipts','acquisitionReceipts','trades'].map(loadLeagueData));
  const events=eventsFor(id,drafts,adds,trades);
+ const eligible=new Set();
+ const gm=await loadLeagueData('gmGradesPreview').catch(()=>null);
+ for(const s of gm?.seasons??[])for(const r of s.receipts)if(String(r.id)===id&&r.source!=='trade')eligible.add([s.year,r.manager,r.tx+'/'+id].join('|'));
  section.append(node('p','Sleeper drafts and keepers from '+drafts.rows.filter(d=>d.provider==='sleeper').map(d=>d.year).filter((y,i,a)=>a.indexOf(y)===i).join(' and ')+'. Recorded pickups and trades may leave gaps between owners.','player-context'));
  const list=node('ol',null,'pp-history');section.append(list);
  const paint=kind=>{
@@ -65,6 +68,7 @@ async function historyPanel(section,id){
   for(const e of events.filter(e=>!kind||e.kind===kind)){
    const row=node('li'),action=node('div');action.append(node('strong',e.kind+' · '),manager(e.owner));
    action.append(e.trade?link(e.label+' ↗','../analytics/trade-museum.html?trade='+encodeURIComponent(e.trade)):node('small',e.label));
+   if(e.decision&&eligible.has([e.year,e.owner,e.decision].join('|')))action.append(link(' · GM decision ›','../analytics/gm-report.html#'+new URLSearchParams({gm:e.owner,year:e.year,decision:e.decision})));
    row.append(node('time',e.date),action);list.append(row);
   }
   if(!list.children.length)list.append(node('li','No matching receipts.'));

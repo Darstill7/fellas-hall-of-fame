@@ -9,7 +9,8 @@ import {why} from '../assets/gm-pick-explainer.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../data/'+f+'.json',import.meta.url)));
 const gmEvidenceV1=read('fellas-gm-evidence-v1');
 const trades=JSON.parse(fs.readFileSync(new URL('../assets/fellas-trade-museum-data.js',import.meta.url),'utf8').split('window.FELLAS_TRADE_MUSEUM=')[1].trim().replace(/;$/,''));
-const grades=buildGMGrades({gmEvidenceV1,gmHistoryV1:read('fellas-gm-history-v1'),draftReceipts:read('fellas-central-draft-receipts-v1'),acquisitionReceipts:read('fellas-central-acquisition-receipts-v1'),playerStarts:read('fellas-central-player-starts-v1'),trades});
+const inputs={gmEvidenceV1,gmHistoryV1:read('fellas-gm-history-v1'),draftReceipts:read('fellas-central-draft-receipts-v1'),acquisitionReceipts:read('fellas-central-acquisition-receipts-v1'),playerStarts:read('fellas-central-player-starts-v1'),trades};
+const grades=buildGMGrades(inputs);
 const snapshot=JSON.stringify(grades);
 assert.equal(decisionPoints(0),'0.0');assert.equal(decisionPoints(-0.0001),'0.0');assert.equal(decisionPoints(-1.60840532),'−16.1');
 const matrix=validateTradeGrades(read('fellas-central-trade-grades-v1'));
@@ -70,3 +71,34 @@ assert.equal(matrixIndex.lookup(2026,'1413584172332654592','Evans'),null);
 console.log('PASS: all',matched.size,'Trade Matrix sides linked,',withheld,'scenario-only sides preserved.');
 assert.equal(JSON.stringify(grades),snapshot,'The display and ranking layer must not mutate any underlying grade or receipt');
 console.log('PASS:',count,'decisions across seven seasons; 10× display scale, full-precision category ranks, unchanged underlying grades and receipts.');
+const unified=buildGMGrades({...inputs,tradeGrades:matrix});
+for(const season of unified.seasons){
+ const decisionsByOwner=rankedSeasonDecisions(season,gmEvidenceV1.reference,matrixIndex);
+ for(const r of season.reports){
+  const sides=matrix.rows.filter(m=>m.year===season.year&&m.manager===r.manager&&m.candidate);
+  const expected=matrix.seasonManagers.find(m=>m.year===season.year&&m.manager===r.manager);
+  assert.equal(r.trade?.score??null,expected?.mean??null);
+  assert.equal(r.matrixCount,sides.length);
+  const moves=decisionsByOwner.get(r.manager).filter(e=>e.source==='trade');
+  assert.equal(moves.filter(e=>e.decisionRank).length,sides.length);
+  const raw=moves.reduce((n,e)=>n+e.categoryImpact,0);
+  if(sides.length)assert(Math.abs(raw+80-r.trade.score)<.0051);
+  if(r.manager==='Stilly'&&season.year===2026){
+   console.log('2026 Stilly',r,moves.map(m=>[m.name,decisionPoints(m.impact)]));
+   assert.equal(r.trade.score,83.49);
+  }
+ }
+}
+import {careerBoard} from '../assets/gm-careers.mjs';
+import {buildInsights} from '../assets/gm-insights.mjs';
+const insights=buildInsights(unified,read('fellas-central-season-guide-v1'),read('manager_verified_season_endings_v1'),gmEvidenceV1,matrix);
+
+assert.equal(careerBoard(insights.seasons,'spread')[0].manager,'Tony');
+const stilly=insights.seasons.at(-1).reports.find(r=>r.manager==='Stilly');
+assert.equal(stilly.context.trade.rank,4);
+assert.equal(stilly.overall.score,82.04);
+assert.equal(read('fellas-gm-weeks-2026').weeks.at(-1).reports.find(r=>r.manager==='Stilly').overall.score,81.36);
+for(const award of [...insights.records,...insights.seasons.flatMap(s=>s.awards)])for(const w of award.winners){
+ if(w.source)assert(insights.seasons.find(s=>s.year===w.year).reports.find(r=>r.manager===w.manager).moves.some(e=>e.source===w.source&&e.tx===w.tx&&e.id===w.id));
+}
+console.log('PASS: season Matrix grades, career ranks, archived weekly scores and award decision links.');

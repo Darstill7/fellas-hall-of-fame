@@ -57,7 +57,7 @@ function assemble(year,{draftReceipts,acquisitionReceipts,trades,playerStarts,co
   if(evidence.excluded.includes(a.receipt.id)) continue;
   const bid=a.bid??0;
   check(Number.isInteger(bid)&&bid>=0&&a.receipt.players.length===1,'invalid acquisition');
-  add('pickup',a.receipt.id,a.manager,a.receipt.players[0],{bid,begin:fromDate(a.receipt.date)});
+  add('pickup',a.receipt.id,a.manager,a.receipt.players[0],{bid,begin:fromDate(a.receipt.date),acquisitionType:a.receipt.type,acquired:a.receipt.date});
  }
  const deals=trades.filter(t=>t.year===year);
  for(const t of deals) for(const side of t.sides) for(const p of side.incoming){
@@ -158,19 +158,20 @@ function tradeReceipts(deals,rows){
  return receipts;
 }
 
-function report(manager,rows,receipts,reference,elapsed){
+function report(manager,rows,receipts,reference,elapsed,matrix){
  const own=rows.filter(e=>e.manager===manager),sides=receipts.filter(t=>t.manager===manager);
  const priced=sides.filter(t=>t.market!==null);
  const resales=own.filter(e=>e.source==='trade'&&e.exitPrice&&e.price);
  const resale=sum(resales,e=>(e.exitPrice-e.price)/(e.exitPrice+e.price));
- const trading=sides.length?scale(.7*sum(sides,t=>t.production)/(sides.length+2)/.2+
+ const evaluated=sides.filter(s=>Number.isFinite(s.matrixScore));
+ const trading=matrix?(evaluated.length?sum(evaluated,t=>t.matrixScore)/evaluated.length:null):sides.length?scale(.7*sum(sides,t=>t.production)/(sides.length+2)/.2+
   .3*(sum(priced,t=>t.market)+resale)/(priced.length+2)/.15):null;
  function category(source,{mean,sd}){
   return scale((sum(own.filter(e=>e.source===source),e=>e.value)-elapsed*mean)/sd);
  }
  const draft=category('draft',reference.D),keeper=own.some(e=>e.source==='keeper')?category('keeper',reference.K):null;
  const pickup=category('pickup',reference.P);
- return {manager,draft:grade(draft),keeper:keeper===null?null:grade(keeper),pickup:grade(pickup),
+ return {manager,...(matrix?{matrixCount:evaluated.length}:{}),draft:grade(draft),keeper:keeper===null?null:grade(keeper),pickup:grade(pickup),
   trade:trading===null?null:grade(trading),pricedTrades:priced.length,trades:sides.length,
   overall:grade((2*draft+(keeper??0)+pickup+(trading??0))/(3+Number(keeper!==null)+Number(trading!==null)))};
 }
@@ -211,7 +212,18 @@ export function gradeSeason(inputs,year,through){
    e.starterRank=1+[...scores.values()].filter(v=>v>scores.get(e.id)).length;
   }
   const sides=tradeReceipts(deals,rows);
-  const reports=managers.map(m=>report(m,rows,sides,model.reference,through/weeks))
+  // Only a completed season can use season-end Matrix evidence.
+  const matrix=through===weeks&&inputs.tradeGrades;
+  if(matrix){
+   const records=matrix.rows.filter(r=>r.year===year);
+   check(records.length===sides.length,'Trade Matrix coverage mismatch');
+   for(const side of sides){
+    const matches=records.filter(r=>r.manager===side.manager&&r.id===side.id);
+    check(matches.length===1&&matches[0].throughWeek===through,'Trade Matrix side or cutoff mismatch');
+    side.matrixScore=matches[0].candidate?.score??null;
+   }
+  }
+  const reports=managers.map(m=>report(m,rows,sides,model.reference,through/weeks,matrix))
    .sort((a,b)=>b.overall.score-a.overall.score);
   const unpriced=[...new Set(sides.filter(s=>s.market===null).map(s=>s.id))];
   return {year,weeks,through,reports,receipts:rows,tradeSides:sides,coverage:{starts,pickups:pickups.length,
@@ -231,7 +243,7 @@ export function buildGMGrades(inputs){
    check(year===2020+index&&!configs[year]&&evidence.rules.keepersPerTeam===0,'invalid pre-keeper year');
    seasons.push(gradeSeason({
     draftReceipts:{rows:picks},acquisitionReceipts:{rows:adds},trades,completeFeed:true,
-    playerStarts:inputs.playerStarts,gmEvidenceV1:{...inputs.gmEvidenceV1,seasons:{[year]:evidence}}
+    playerStarts:inputs.playerStarts,tradeGrades:inputs.tradeGrades,gmEvidenceV1:{...inputs.gmEvidenceV1,seasons:{[year]:evidence}}
    },year,evidence.rules.weeks));
   }
   seasons.sort((a,b)=>a.year-b.year);

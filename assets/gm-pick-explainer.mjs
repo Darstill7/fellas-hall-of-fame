@@ -31,6 +31,5 @@ export function why(e){
   line(decisionPoints(e.impact)+' decision points.','Overall grade impact '+signed(e.impact)+' · '+(keeper?'Keeper':'Draft')+' category impact '+signed(e.categoryImpact)+'. '+
    (decisionStanding(e)?decisionStanding(e)+'. ':'')+'Decision points use 10× overall grade impact, before category caps and shared offsets.')+
   (t?line('Trade graded separately.','Sent '+safe(t.gave)+'. Received '+safe(t.name)+
-   '. Subsequent points above baseline were '+signed(t.receivedValue)+' in and '+signed(t.sentValue)+' out. Production carries 70% and market value carries 30%. The whole deal contributes '+
-   decisionPoints(t.impact)+' decision points in Trades (overall grade impact '+signed(t.impact)+'). Trade Matrix: '+safe(tradeMatrixLabel(t))+'. '+tradeMatrixLink(t,'View trade')):'')+'</details>';
+   '. Subsequent points above baseline were '+signed(t.receivedValue)+' in and '+signed(t.sentValue)+' out. '+(t.matrixScore===null?'This scenario is excluded from GM scoring.': 'The whole deal contributes '+decisionPoints(t.impact)+' decision points in Trades (overall grade impact '+signed(t.impact)+').')+' Trade Matrix: '+safe(tradeMatrixLabel(t))+'. '+tradeMatrixLink(t,'View trade')):'')+'</details>';
 }

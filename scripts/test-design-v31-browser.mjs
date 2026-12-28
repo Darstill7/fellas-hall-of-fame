@@ -95,7 +95,7 @@ try{
       assert.equal(await compare.locator('tbody tr:first-child td:first-child').textContent(),'#1');
      }
      await compare.locator('[data-compare=trade]').click();
-     assert.equal(await compare.locator('tbody tr[aria-current=true] td:last-child').textContent(),'80.05');
+     assert.equal(await compare.locator('tbody tr[aria-current=true] td:last-child').textContent(),'83.49');
      await page.locator('#period').selectOption('9');
      assert.match(await compare.innerText(),/Through Week 9/);
      assert.equal(await page.locator('.trend, .weeks').count(),0);
@@ -111,7 +111,7 @@ try{
      await pick.waitFor({state:'visible'});
      assert.equal(await pick.locator('.move-decision strong').textContent(),'+9.5');
      assert.match(await pick.innerText(),/Draft rank #27 of 130.*Overall grade impact \+0\.95/s);
-     const draftLink=new URL(await pick.locator('.decision-source').getAttribute('href'),page.url());
+     const draftLink=new URL(await pick.locator('.decision-source[href*="drafts.html"]').getAttribute('href'),page.url());
      assert.equal(draftLink.searchParams.get('year'),'2026');
      assert.equal(draftLink.searchParams.get('manager'),'Stilly');
      assert.equal(draftLink.searchParams.get('q'),'Davante Adams');
@@ -122,7 +122,7 @@ try{
      assert.equal(await page.locator('#receipts [data-trade-decision]').first().getAttribute('data-trade-decision'),'1413584172332654592');
      const chase=page.locator('#receipts [data-trade-decision="1413584172332654592"]');
      assert.equal(await chase.locator('.gm-trade-grade strong').textContent(),'B+');
-     assert.match(await chase.innerText(),/89\.65\/100.*Provisional.*GM decision points 0\.0/s);
+     assert.match(await chase.innerText(),/89\.65\/100.*Provisional.*GM decision points \+6\.4/s);
      await chase.locator('.gm-trade-link').click();
      await page.locator('#detail[open] .tm-side[data-owner=Stilly] .tm-grade-label').waitFor();
      assert.match(await page.locator('#detail .tm-side[data-owner=Stilly] .tm-grade-label').first().innerText(),/B\+ · 89\.65\/100 · Provisional/);
