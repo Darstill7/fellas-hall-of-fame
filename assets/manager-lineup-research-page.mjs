@@ -60,7 +60,7 @@ async function load(){
   if(count>=9&&Date.now()<Date.parse('2026-11-10T06:00:00Z'))throw Error('Week 9 is not final before November 10');
   current2026Weeks=count;
   $('season').querySelector('option[value="2026"]').textContent='2026 (Weeks 1–'+count+')';
-  $('current-coverage').textContent='through Week '+count;
+  $('current-coverage').textContent='through completed Week '+count;
  }
  const fetched=await Promise.all(years.flatMap(year=>Array.from({length:yearWeeks(year)},(_,i)=>{const week=i+1;return loadWeeklyRosterEvidence(year,week).then(doc=>({year,week,doc}))})));
  if(requestId!==activeLoad)return;
@@ -144,7 +144,8 @@ async function load(){
      player('Started',out,0)+player('Bench',add,1)+
      '<p>With this swap <b>'+fmt(o.actual+r.gain)+'</b> · Best full lineup '+fmt(o.optimal)+'</p></details>';
    }
-   return '<tr id="week-'+o.year+'-'+o.week+'"><th scope="row">'+title+'<small>'+game+'</small></th>'+
+   const cls=o===best?'best':o===worst?'worst':'';
+   return '<tr class="'+cls+'" id="week-'+o.year+'-'+o.week+'"><th scope="row">'+title+'<small>'+game+'</small></th>'+
     '<td class="metric">'+(o.accuracy===null?'N/A':o.accuracy.toFixed(1)+'%')+'</td><td>'+proof+'</td></tr>';
   }).join('');
   const label=o=>(['all','career'].includes(selected)?o.year+' ':'')+'Week '+o.week+' ('+o.accuracy.toFixed(1)+'%)';

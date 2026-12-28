@@ -10,7 +10,7 @@ assert.ok(shared.includes('week>(year<=2021?13:14)'));
 assert.ok(client.includes('loadWeeklyRosterEvidence(year,week)'));
 const generator=fs.readFileSync('scripts/analyze-2026-start-sit-hindsight.mjs','utf8');
 const report=fs.readFileSync('analytics/manager-report-cards.html','utf8');
-for(const s of ['Start/Sit Accuracy</th>','2026 (Weeks 1–8)','manager-lineup-research-page.mjs',
+for(const s of ['Start/Sit Accuracy</th>','2026 (Weeks 1–14)','manager-lineup-research-page.mjs',
  'id="detail-manager"','id="weekly-results"','id="detail-summary"','id="current-coverage"',
  'value="career"','id="career-results"','id="career-summary"'])
  assert.ok(html.includes(s),'Start/Sit research UI missing '+s);
@@ -24,11 +24,11 @@ for(const s of ['function yearWeeks(year){return year<=2021?13:year===2026?curre
  'currentTeamManagers','stat.accuracySum+=result.accuracy','map.set(key,stat)',
  'stilly.accuracySum/current2026Weeks','kuhl.accuracySum/current2026Weeks',"toFixed(1)+'%'"])
  assert.ok(client.includes(s),'Start/Sit browser computation or UI missing '+s);
-for(const field of ['current2026Weeks=count',"loadLeagueData('keeperResearch2026')",
+for(const field of ['current2026Weeks=count',"['playerStarts','matchups'].map(loadLeagueData)",
  'detailSelect.onchange=()=>{drawWeekly();drawProgression();}','stat.observations.push',
  "$('current-coverage').textContent='through completed Week '+count",
  "const best=comparable.length?","const worst=comparable.length?",
- "selected==='2026'?bv-av","class=\"'+cls+'\"","detailSelect.replaceChildren()"])
+ "return bv-av","class=\"'+cls+'\"","detailSelect.replaceChildren()"])
  assert.ok(client.includes(field),'Start/Sit weekly detail or dynamic coverage missing: '+field);
 for(const statement of ["const pageParams=new URLSearchParams(location.search)",
  "const requestedManager=pageParams.get('manager')",
@@ -152,4 +152,4 @@ assert.equal(roster8.week,8);
 assert.equal(roster8.rosters.length,10);
 assert.deepEqual(roster8.rosters.map(r=>Number(r.teamId)).sort((a,b)=>a-b),
  Array.from({length:10},(_,i)=>i+1));
-console.log('Start/Sit page integration PASS: eight completed weeks, ten teams, Sleeper UI parity guards, no official skill grade');
+console.log('Start/Sit page integration PASS: 14 completed weeks, ten teams, Sleeper UI parity guards, no official skill grade');

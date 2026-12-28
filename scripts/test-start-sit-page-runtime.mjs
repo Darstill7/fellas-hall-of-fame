@@ -10,11 +10,12 @@ const importLine="import {validateLineupCoverage} from './lineup-history-coverag
 assert.ok(source.includes(importLine),'Historical lineup source validator must remain imported');
 const loaderImport="import {loadLeagueData,loadWeeklyRosterEvidence} from './league-data.mjs';";
 assert.ok(source.includes(loaderImport),'Shared evidence loader must remain imported');
-const code=source.replace(importLine,'').replace(loaderImport,'');
+import {reviewSwap} from '../assets/lineup-review.mjs';
+const code=source.replace("import {reviewSwap} from './lineup-review.mjs';",'').replace(importLine,'').replace(loaderImport,'');
 const loaderSource=fs.readFileSync('assets/league-data.mjs','utf8');
 assert.ok(loaderSource.includes('export function loadWeeklyRosterEvidence(year,week)'));
 
-const completedWeek=JSON.parse(fs.readFileSync('data/keeper_2026_website_research_v1.json','utf8')).throughWeek;
+const completedWeek=JSON.parse(fs.readFileSync('data/fellas-central-player-starts-v1.json','utf8')).coverage.throughWeek;
 assert.ok(Number.isInteger(completedWeek)&&completedWeek>=8&&completedWeek<=14);
 
 function optionList(){const list=[];list.find=undefined;return list;}
@@ -43,7 +44,7 @@ async function runQuery(query){
  season.options=[
   Object.assign(element(),{value:'career',textContent:'Career progression (2020–2026)'}),
   Object.assign(element(),{value:'all',textContent:'All completed seasons'}),
-  Object.assign(element(),{value:'2026',textContent:'2026 (Weeks 1–8)'}),
+  Object.assign(element(),{value:'2026',textContent:'2026 (Weeks 1–14)'}),
   ...[2025,2024,2023,2022,2021,2020].map(y=>Object.assign(element(),{value:String(y),textContent:String(y)}))
  ];
  const document={getElementById:id=>{assert.ok(nodes.has(id),'Unknown DOM element: '+id);return nodes.get(id);},
@@ -64,7 +65,7 @@ async function runQuery(query){
 const loaderCode=loaderSource.replace(/^import .*;$/gm,'').replace(/export (async )?function /g,(_,a)=>(a??'')+'function ').replaceAll('import.meta.url','"https://fellas.invalid/assets/league-data.mjs"');
 const loaderContext={fetch:url=>fetchMock(new URL(url).pathname.slice(1)),URL,Map,Set,Promise,Object,Array,Number,Error,JSON};
 vm.runInNewContext(loaderCode+'\n;globalThis.api={loadLeagueData,loadWeeklyRosterEvidence};',loaderContext);
-const context={document,fetch:fetchMock,...loaderContext.api,location:{search:requested.search},
+const context={reviewSwap,document,fetch:fetchMock,...loaderContext.api,location:{search:requested.search},
    URLSearchParams,Date,Number,Map,Set,Array,String,Math,console:{error(e){throw e;}}};
  // Capture the actual async page-load promise rather than relying on
  // a fixed count of event-loop turns (which can make CI flaky).
@@ -93,19 +94,11 @@ const context={document,fetch:fetchMock,...loaderContext.api,location:{search:re
  assert.equal((nodes.get('weekly-results').innerHTML.match(/<tr class=/g)??[]).length,completedWeek);
  const summary=nodes.get('results').innerHTML;
  assert.equal((summary.match(/<tr>/g)??[]).length,10);
- if(completedWeek===8){
-  // Archive-derived reconstruction, one decimal. Sleeper UI independently
-  // corroborates Stilly and Kuhl; the remaining eight are internal parity.
-  const expected=[
-   ['Stilly','92.4%'],['Stew','92.0%'],['Tony','88.9%'],
-   ['Thommy','88.2%'],['JMid','88.1%'],['Stover','87.8%'],
-   ['Mitch','87.2%'],['Birch','85.8%'],['Scott','85.3%'],
-   ['Kuhl','83.1%']
-  ];
-  const rendered=[...summary.matchAll(/<tr><th scope="row">([^<]+)<\/th>.*?<td class="metric">([0-9.]+%)<\/td>/g)]
-   .map(m=>[m[1],m[2]]);
-  assert.deepEqual(rendered,expected,'Archived 2026 ten-manager accuracy/order regression');
- }
+ assert.equal(completedWeek,14);
+ const expected=[['Stew','91.2%'],['Stilly','91.1%'],['JMid','90.7%'],['Thommy','90.3%'],
+  ['Tony','89.9%'],['Birch','88.8%'],['Mitch','87.5%'],['Stover','86.6%'],['Scott','84.2%'],['Kuhl','83.7%']];
+ const rendered=[...summary.matchAll(/data-review="([^"]+)".*?<td class="metric">([0-9.]+%)<\/td>/g)].map(m=>[m[1],m[2]]);
+ assert.deepEqual(rendered,expected,'Archived 2026 ten-manager accuracy/order regression');
  assert.ok(summary.indexOf('Stilly')<summary.indexOf('Kuhl'),'Leaderboard sorting reversed');
  if(completedWeek===8)assert.ok(summary.includes('92.4%')&&summary.includes('83.1%'));
  else assert.ok(summary.includes('Stilly')&&summary.includes('Kuhl'));
@@ -125,7 +118,7 @@ const context={document,fetch:fetchMock,...loaderContext.api,location:{search:re
  assert.equal(nodes.get('season').value,'career');
  assert.equal(nodes.get('detail-manager').value,'Stilly');
  assert.ok(nodes.get('career-summary').textContent.includes('recency-weighted observed efficiency'));
- assert.ok(nodes.get('career-results').innerHTML.includes('2026 (ongoing)'));
+ assert.ok(nodes.get('career-results').innerHTML.includes('<th scope="row">2026</th>'));
  assert.ok(nodes.get('career-results').innerHTML.includes('2020'));
  assert.ok(status.includes('2020–2026'),status);
 }
@@ -143,7 +136,7 @@ const context={document,fetch:fetchMock,...loaderContext.api,location:{search:re
  await nodes.get('season').onchange();
  assert.equal(nodes.get('detail-manager').value,'2025|Kuhl',
   'Season switch should retain the chosen manager');
- assert.ok(nodes.get('weekly-results').innerHTML.includes('Week 14</th>'),
+ assert.ok(nodes.get('weekly-results').innerHTML.includes('Week 14<small>'),
   '2025 must show 14 regular-season weeks');
  blocked.add('data/sleeper_roster_snapshots_2022_week1.json');
  nodes.get('season').value='2022';
@@ -162,9 +155,9 @@ for(const [year,manager,week] of [[2022,'Thommy',3],[2022,'Evans',13],[2023,'Tho
  [2024,'Tony',3],[2024,'Stover',11]]){
  const {nodes,status}=await runQuery('?season='+year+'&manager='+manager);
  const rows=nodes.get('weekly-results').innerHTML;
- assert.ok(rows.includes('Week '+week+'</th>')&&rows.includes('Vacant starting slot'),
+ assert.ok(rows.includes('Week '+week+'<small>')&&rows.includes('Vacant starting slot'),
   'Missing historical empty starter exclusion: '+year+'/'+week+'/'+manager);
  assert.ok(status.includes('Vacant starting slot'),
   'Missing source-exclusion accounting '+year+'/'+week);
 }
-console.log('Start/Sit runtime integration PASS: 2026 leaderboard, 8-week scoring lock, career view, manager deep links');
+console.log('Start/Sit runtime integration PASS: 2026 leaderboard, 14-week scoring coverage, career view, manager deep links');
