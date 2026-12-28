@@ -211,3 +211,5 @@ td,th{padding:9px 2px}td{font-size:13px}
  nav[aria-label="GM report"]{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
  nav[aria-label="GM report"] button{text-align:center;min-height:44px;padding:8px 0}
 }
+
+.move-decision{text-align:right;flex:none}.move .move-decision strong{font-size:20px;font-variant-numeric:tabular-nums}.move .move-decision small{margin:0;white-space:nowrap;font-size:11px}
