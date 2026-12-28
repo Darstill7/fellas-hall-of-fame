@@ -1,3 +1,4 @@
+import {reviewSwap} from './lineup-review.mjs';
 import {loadLeagueData,loadWeeklyRosterEvidence} from './league-data.mjs';
 import {validateLineupCoverage} from './lineup-history-coverage.mjs';
 const $=id=>document.getElementById(id);
@@ -51,16 +52,14 @@ async function load(){
  for(const id of ['results','detail-summary','weekly-results','career-summary','career-results'])
   $(id).textContent='';
  $('detail-manager').replaceChildren();const years=selected==='career'?[2020,2021,2022,2023,2024,2025,2026]:selected==='all'?[2020,2021,2022,2023,2024,2025]:[Number(selected)];$('status').textContent='Checking '+(selected==='career'?'2020–2026':selected==='all'?'2020–2025':selected)+' evidence…';$('results').textContent='';try{
+ const [archive,matchups]=await Promise.all(['playerStarts','matchups'].map(loadLeagueData));
+ if(requestId!==activeLoad)return;
  if(years.includes(2026)){
-  const metadata=await loadLeagueData('keeperResearch2026');
-  const count=Number(metadata.throughWeek);
-  if(metadata.season!==2026||!Number.isInteger(count)||count<8||count>14)
-   throw Error('Invalid 2026 completed-week coverage');
-  if(count>=9&&Date.now()<Date.parse('2026-11-10T06:00:00Z'))
-   throw Error('Week 9 is not final before November 10');
+  const {year,throughWeek:count}=archive.coverage;
+  if(year!==2026||!Number.isInteger(count)||count<8||count>14)throw Error('Invalid starter archive coverage');
   current2026Weeks=count;
   $('season').querySelector('option[value="2026"]').textContent='2026 (Weeks 1–'+count+')';
-  $('current-coverage').textContent='through completed Week '+count;
+  $('current-coverage').textContent='through Week '+count;
  }
  const fetched=await Promise.all(years.flatMap(year=>Array.from({length:yearWeeks(year)},(_,i)=>{const week=i+1;return loadWeeklyRosterEvidence(year,week).then(doc=>({year,week,doc}))})));
  if(requestId!==activeLoad)return;
@@ -85,7 +84,8 @@ async function load(){
    if(result.gap!==null){
     stat.comparable++;stat.gap+=result.gap;
     if(Number.isFinite(result.accuracy)){stat.accuracySum+=result.accuracy;stat.accuracyCount++;}
-    stat.observations.push({year,week,accuracy:result.accuracy,actual:r.points,optimal:r.points+result.gap,gap:result.gap,reason:null});
+    const review=reviewSwap(r,year,week,name,archive.starts,matchups.games);
+    stat.observations.push({review,year,week,accuracy:result.accuracy,actual:r.points,optimal:r.points+result.gap,gap:result.gap,reason:null});
    }else{
     exclusionReasons.set(result.reason,(exclusionReasons.get(result.reason)||0)+1);
     stat.observations.push({year,week,accuracy:null,actual:null,optimal:null,gap:null,reason:result.reason});
@@ -103,11 +103,11 @@ async function load(){
  const names=[...map.values()].sort((a,b)=>{
   const av=a.accuracyCount?a.accuracySum/a.accuracyCount:-Infinity;
   const bv=b.accuracyCount?b.accuracySum/b.accuracyCount:-Infinity;
-  return selected==='2026'?bv-av||a.name.localeCompare(b.name):a.name.localeCompare(b.name);
+  return bv-av||a.name.localeCompare(b.name);
  });
  const detailSelect=$('detail-manager');
  const requestedManager=pageParams.get('manager');
- const prior=detailSelect.value;
+ const prior=null;
  detailSelect.replaceChildren();
  for(const stat of names){
   const option=document.createElement('option');
@@ -127,17 +127,27 @@ async function load(){
   const comparable=entries.filter(o=>Number.isFinite(o.accuracy));
   const best=comparable.length?[...comparable].sort((a,b)=>b.accuracy-a.accuracy||a.year-b.year||a.week-b.week)[0]:null;
   const worst=comparable.length?[...comparable].sort((a,b)=>a.accuracy-b.accuracy||a.year-b.year||a.week-b.week)[0]:null;
-  const fmt=x=>Number.isFinite(x)?x.toFixed(2):'N/A';
+  const fmt=x=>x.toFixed(2);
+  const flips=entries.filter(o=>o.review?.flip).length;
+  const losses=entries.filter(o=>o.review?.against!=null&&o.actual<o.review.against).length;
+  const prior=rows=>rows.length?rows.map(r=>'W'+r.week+' '+fmt(r.points)).join(' · '):'No earlier Fellas starts this season';
   $('weekly-results').innerHTML=entries.map(o=>{
-   const key=o.year+'|'+o.week;
-   const bestKey=best?.year+'|'+best?.week,worstKey=worst?.year+'|'+worst?.week;
-   const cls=key===bestKey?'best':key===worstKey?'worst':'';
-   return '<tr class="'+cls+'"><th scope="row">'+(['all','career'].includes(selected)?o.year+' · ':'')+'Week '+o.week+'</th>'+
-    '<td class="metric">'+(o.accuracy===null?'N/A':o.accuracy.toFixed(1)+'%')+'</td>'+
-    '<td>'+(o.reason?esc(o.reason):'Comparable archived lineup')+'</td></tr>';
+   const r=o.review;
+   const title=(['all','career'].includes(selected)?o.year+' · ':'')+'Week '+o.week;
+   const game=r?.opponent?' vs '+esc(r.opponent)+' · '+fmt(o.actual)+'–'+fmt(r.against):'';
+   let proof=esc(o.reason||'No higher-scoring single swap');
+   if(r?.best){
+    const {out,add}=r.best;
+    const player=(label,p,i)=>'<p>'+label+' <b>'+esc(p.name)+'</b> · '+esc(p.position)+' · '+fmt(p.points)+'</p><small>'+prior(r.prior[i])+'</small>';
+    proof='<details class="swap"><summary>+'+fmt(r.gain)+(r.flip?' · Loss to win':r.tie?' · Loss to tie':' · Best swap')+'</summary>'+
+     player('Started',out,0)+player('Bench',add,1)+
+     '<p>With this swap <b>'+fmt(o.actual+r.gain)+'</b> · Best full lineup '+fmt(o.optimal)+'</p></details>';
+   }
+   return '<tr id="week-'+o.year+'-'+o.week+'"><th scope="row">'+title+'<small>'+game+'</small></th>'+
+    '<td class="metric">'+(o.accuracy===null?'N/A':o.accuracy.toFixed(1)+'%')+'</td><td>'+proof+'</td></tr>';
   }).join('');
   const label=o=>(['all','career'].includes(selected)?o.year+' ':'')+'Week '+o.week+' ('+o.accuracy.toFixed(1)+'%)';
-  $('detail-summary').textContent=stat.name+' · '+stat.comparable+'/'+stat.weeks+
+  $('detail-summary').textContent=stat.name+' · One swap could have reversed '+flips+' of '+losses+' verified losses. '+stat.comparable+'/'+stat.weeks+
    ' research-comparable weeks · average '+(stat.accuracyCount?(stat.accuracySum/stat.accuracyCount).toFixed(1)+'%':'N/A')+
    ' · best '+(best?label(best):'N/A')+' · worst '+(worst?label(worst):'N/A')+
    '. These are observed hindsight results, not certified start/sit skill.';
@@ -169,7 +179,7 @@ async function load(){
   const weightSum=usable.reduce((n,x)=>n+x.weight,0);
   const career=weightSum>0?usable.reduce((n,x)=>n+x.mean*x.weight,0)/weightSum:null;
   $('career-results').innerHTML=seasons.map(x=>'<tr><th scope="row">'+x.year+
-   (x.year===2026?' (ongoing)':'')+'</th><td>'+x.valid+'/'+x.total+
+   (x.year===2026?'':'')+'</th><td>'+x.valid+'/'+x.total+
    '</td><td class="metric">'+(x.mean===null?'N/A':x.mean.toFixed(1)+'%')+
    '</td><td class="metric">'+(x.avgGap===null?'N/A':x.avgGap.toFixed(2))+
    '</td><td class="metric">'+(weightSum?((x.weight/weightSum)*100).toFixed(1)+'%':'N/A')+
@@ -179,7 +189,22 @@ async function load(){
    ' · half-life '+halfLife+' seasons · coverage-adjusted · no certified skill grade.';
  }
  detailSelect.onchange=()=>{drawWeekly();drawProgression();};
- drawWeekly();drawProgression();$('results').innerHTML=names.map(x=>'<tr><th scope="row">'+esc(x.name)+'</th><td>'+x.comparable+'/'+x.weeks+'</td><td class="metric">'+(x.accuracyCount?(x.accuracySum/x.accuracyCount).toFixed(1)+'%':'N/A')+'</td></tr>').join('');
+ drawWeekly();drawProgression();$('results').innerHTML=names.map(x=>'<tr><th scope="row"><button type="button" data-review="'+esc(x.name)+'">'+esc(x.name)+' ›</button></th><td>'+x.comparable+'/'+x.weeks+'</td><td class="metric">'+(x.accuracyCount?(x.accuracySum/x.accuracyCount).toFixed(1)+'%':'N/A')+'</td></tr>').join('');
+ function openReview(week){
+  $('weekly-detail').open=true;
+  const row=$('week-'+selected+'-'+week);
+  const swap=row?.querySelector('details');
+  if(swap)swap.open=true;
+  (row||$('weekly-detail')).scrollIntoView({block:row?'center':'start'});
+ }
+ $('results').onclick=e=>{
+  const name=e.target.dataset.review;
+  if(!name)return;
+  detailSelect.value=[...detailSelect.options].find(o=>o.textContent===name).value;
+  detailSelect.onchange();
+  openReview(null);
+ };
+ if(requestId===1&&pageParams.has('review')&&names.some(x=>x.name===requestedManager))openReview(Number(pageParams.get('week')));
  $('status').textContent=(selected==='career'?'2020–2026':selected==='all'?'2020–2025':selected)+' · '+observations+' archived team-weeks · '+names.reduce((n,x)=>n+x.comparable,0)+' research-comparable · '+names.reduce((n,x)=>n+x.weeks-x.comparable,0)+' excluded. Exclusions by cause: '+([ ...exclusionReasons.entries()].map(([reason,n])=>reason+' '+n).join('; ')||'none')+'. These are hindsight observations, not start/sit skill ratings.';
  }catch(e){if(requestId!==activeLoad)return;
   for(const id of ['results','detail-summary','weekly-results','career-summary','career-results'])$(id).textContent='';

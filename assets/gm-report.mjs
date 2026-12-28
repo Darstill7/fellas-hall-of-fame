@@ -80,6 +80,9 @@ function weekReport(row){
  }
  return {...row,context};
 }
+function lineupLink(r,week){
+ return '<a href="manager-lineup-research.html?season='+season.year+'&amp;manager='+encodeURIComponent(r.manager)+'&amp;review=1'+(week?'&amp;week='+week:'')+'">Start/sit review ↗</a>';
+}
 function weeklyCard(r){
  const t=weekReport(snapshot().reports.find(x=>x.manager===r.manager));
  return '<div class="profile-layout">'+profilePicker(r)+periodPicker()+
@@ -90,7 +93,7 @@ function weeklyCard(r){
  availableMetrics().map(([key,label])=>'<tr><td>'+label+'</td>'+(t[key]?'<td class="mark">'+t[key].letter+'</td><td>'+
  t[key].score.toFixed(2)+'</td><td><button class="rank-link" data-sort="'+key+'" aria-label="View '+label+' owner rankings">#'+t.ranks[key]+' ›</button></td><td>'+delta(t.context[key].change)+'</td>':'<td colspan="4">No trades</td>')+'</tr>').join('')+
  '</tbody></table><p class="note">Change compares scores with the previous week. '+t.pricedTrades+' of '+t.trades+
- ' trades fully priced.</p></div></div>'+ownerLeaderboard()+'<button class="drill" data-week="0">Full season and decisions ›</button></section></div>';
+ ' trades fully priced.</p></div></div>'+ownerLeaderboard()+'<div class="return-links">'+lineupLink(r,cutoff)+'</div><button class="drill" data-week="0">Full season and decisions ›</button></section></div>';
 }
 
 function availableMetrics(){
@@ -155,7 +158,7 @@ function board(r){
  '<p class="note">'+(r.trades?r.matrixCount+' of '+r.trades+' trades graded by the Trade Matrix. ':'')+'Through '+r.year+' · '+r.history.map(x=>x.year+' '+x.letter).join(' / ')+
  ' · Average '+r.average.toFixed(2)+'</p></div></div>'+
  ownerLeaderboard()+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
- '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a></div>'+
+ '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a>'+lineupLink(r)+'</div>'+
  '<div class="choices">'+highlights(r,true)+highlights(r,false)+'</div><p class="note">'+DECISION_SCALE_NOTE+'</p>'+
  '<details class="panel pad"'+(filter!=='all'?' open':'')+'><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
 }

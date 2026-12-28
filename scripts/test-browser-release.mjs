@@ -887,11 +887,11 @@ try{
    if(route==='analytics/manager-lineup-research.html'){
     // Run full DOM, fetch, event and responsive checks in both browser engines.
     const completedWeek=await page.evaluate(async()=>{
-     const response=await fetch(new URL('../data/keeper_2026_website_research_v1.json',location.href));
+     const response=await fetch(new URL('../data/fellas-central-player-starts-v1.json',location.href));
      if(!response.ok)throw Error('Missing completed-week metadata');
-     return (await response.json()).throughWeek;
+     return (await response.json()).coverage.throughWeek;
     });
-    if(!Number.isInteger(completedWeek)||completedWeek<8||completedWeek>14)
+    if(!Number.isInteger(completedWeek)||completedWeek!==14)
      errors.push(width+' Start/Sit completed-week metadata invalid');
 
     const managerRows=page.locator('#results tr');
@@ -910,6 +910,14 @@ try{
      errors.push(width+' Start/Sit Week 8 Stilly weekly summary mismatch');
     if(await page.locator('#weekly-results tr').count()!==completedWeek)
      errors.push(width+' Start/Sit weekly detail does not match completed-week count');
+    const swap=page.locator('#week-2026-12 .swap');
+    await swap.locator('summary').click();
+    const swapText=await swap.innerText();
+    if(!['14.10','Loss to win','Chase','Allgeier'].every(x=>swapText.includes(x)))
+     errors.push(width+' missing Stilly Week 12 single-swap evidence');
+    await page.locator('[data-review="Thommy"]').click();
+    if(!(await page.locator('#week-2026-12').innerText()).includes('Vacant starting slot'))
+     errors.push(width+' incomplete lineup should stay excluded');
     await page.locator('#detail-manager').selectOption('2026|Kuhl');
     if((completedWeek===8&&!((await page.locator('#detail-summary').innerText()).includes('83.1%')))||
        !((await page.locator('#career-summary').innerText()).includes('Kuhl')))
