@@ -29,7 +29,7 @@ export async function mountManagerSeasonEvidence(host,manager){
      acquisitions.status!=='observational_not_skill_rating'||
      acquisitions.incompleteYear!==2026||
      draftTrade.status!=='research_only_no_draft_or_trade_skill_grades'||
-     draftTrade.seasonCutoff?.throughWeek!==keeper2026.throughWeek||
+     !Number.isInteger(draftTrade.seasonCutoff?.throughWeek)||draftTrade.seasonCutoff.throughWeek>keeper2026.throughWeek||
      !Array.isArray(draftTrade.rows)||
      keeper2025.season!==2025||keeper2026.season!==2026||
      !Number.isInteger(keeper2026.throughWeek)||keeper2026.throughWeek<8||
@@ -76,7 +76,7 @@ export async function mountManagerSeasonEvidence(host,manager){
    const facts=make('p','profile-season-evidence-facts');
    if(year!==2026&&record.regular&&record.regular!=='N/A')
     facts.append(make('span',null,'Regular season '+record.regular));
-   if(year===2026)facts.append(make('span',null,'Current W–L not shown; archived record stops before Week 8'));
+   if(year===2026)facts.append(make('span',null,'Regular season · '+keeperRows.get(year).record));
    const acquired=pickups.get(year);
    if(acquired){
     if(!validCount(acquired.distinctPlayerAdds)||!validCount(acquired.withLaterRecordedStarts)||
@@ -122,7 +122,7 @@ export async function mountManagerSeasonEvidence(host,manager){
       ' · '+(year===2018?picked:'earliest non-keeper picks: '+(picked||'Not recorded'))));
    if(evidence.unresolvedNames&&year>=2020)
     draft.append(make('p','muted',evidence.unresolvedNames+' draft player name(s) unresolved in the existing research'));
-   draft.append(make('p',null,'Trades · '+evidence.trades.representedEvents+
+   draft.append(make('p',null,'Trades · '+(year===2026?'archive through Week '+draftTrade.seasonCutoff.throughWeek+' · ':'')+evidence.trades.representedEvents+
     ' qualifying source-backed event(s)'+
     (evidence.trades.partialEvents?' · '+evidence.trades.partialEvents+' partly represented':'')+
     ' · not trade wins or losses'));

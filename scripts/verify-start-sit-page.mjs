@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const html=fs.readFileSync('analytics/manager-lineup-research.html','utf8');
-const client=fs.readFileSync('assets/manager-lineup-research-page.mjs','utf8');
+const client=fs.readFileSync('assets/manager-lineup-research-page.mjs','utf8')+fs.readFileSync('assets/lineup-review.mjs','utf8');
 const shared=fs.readFileSync('assets/league-data.mjs','utf8');
 assert.ok(shared.includes("keeperResearch2026:'keeper_2026_website_research_v1.json'"));
 assert.ok(shared.includes('week>(year<=2021?13:14)'));

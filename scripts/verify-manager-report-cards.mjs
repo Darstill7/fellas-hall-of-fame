@@ -183,6 +183,7 @@ if(!Number.isInteger(completed2026)||completed2026<8||completed2026>14||
 if(completed2026===8&&(!lineup2026.includes("'92.4'")||!lineup2026.includes("'83.1'")))
  throw Error('Frozen Sleeper Week 8 screenshot benchmarks missing');
 await import('./test-lineup-review.mjs');
+await import('./check-hub.mjs');
 const scott2026=JSON.parse(fs.readFileSync('data-integrity/2026-week7-scott-score-discrepancy.json','utf8'));
 if(scott2026.status!=='resolved_provider_confirmed_canonical_corrected'||scott2026.rosterPoints!==scott2026.canonicalMatchupPoints)throw Error('Unexpected Scott source reconciliation status');
 console.log('2026 Start/Sit research disclosure and reconciled score PASS');
