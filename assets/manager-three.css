@@ -96,3 +96,5 @@ article>div>details>summary>span:first-child{flex:1}nav a:last-child{min-width:4
 .column-copy:after{display:block;width:44px;height:3px;background:var(--gold);content:"";margin-bottom:24px}
 .profile-story .row{min-height:52px}
 .gm-head+small{margin:10px 0}
+
+.gm-pick .gm-decision-number{font-size:20px;font-variant-numeric:tabular-nums}.gm-pick .gm-decision-number.positive{color:var(--mint)}.gm-pick .gm-decision-number.negative{color:#ffa78f}.gm-pick .row>b small{font-size:11px;white-space:nowrap}

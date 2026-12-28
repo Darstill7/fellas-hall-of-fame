@@ -1,4 +1,5 @@
-export const signed=v=>Math.abs(v)<.005?'0.00':(v>0?'+':'')+v.toFixed(2);
+import {decisionPoints,signedGradePoints,decisionStanding} from './gm-decision-display.mjs';
+export const signed=signedGradePoints;
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function standing(e){
  return e.starterRank?safe(e.position)+e.starterRank+' through Week '+e.end:'No ranked starts';
@@ -26,10 +27,10 @@ export function why(e){
    (keeper?' Keeper adjustment '+signed(extra)+' includes a '+e.slotFee.toFixed(2)+' slot fee.':
     Math.abs(extra)>.004?' Protection adjustment '+signed(extra)+'.':'')+
    (e.relief?' Injury relief '+signed(e.relief)+'.':' No injury adjustment.')+' Total '+signed(e.value)+'.')+
-  line(signed(e.impact)+' GM points.','Estimated contribution after applying the '+(keeper?'keeper':'draft')+
-   ' scale and category weight, before category caps and shared offsets.')+
+  line(decisionPoints(e.impact)+' decision points.','Overall grade impact '+signed(e.impact)+' · '+(keeper?'Keeper':'Draft')+' category impact '+signed(e.categoryImpact)+'. '+
+   (decisionStanding(e)?decisionStanding(e)+'. ':'')+'Decision points use 10× overall grade impact, before category caps and shared offsets.')+
   (t?line('Trade graded separately.','Sent '+safe(t.gave)+'. Received '+safe(t.name)+
    '. Subsequent points above baseline were '+signed(t.receivedValue)+' in and '+signed(t.sentValue)+' out. Production carries 70% and market value carries 30%. The whole deal contributes '+
-   signed(t.impact)+' GM points in Trades. <a href="../analytics/trade-museum.html?manager='+encodeURIComponent(e.manager)+
+   decisionPoints(t.impact)+' decision points in Trades (overall grade impact '+signed(t.impact)+'). <a href="../analytics/trade-museum.html?manager='+encodeURIComponent(e.manager)+
    '&amp;trade='+encodeURIComponent(t.id)+'">View trade</a>'):'')+'</details>';
 }

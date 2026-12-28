@@ -1,3 +1,4 @@
+import {decisionPoints} from './gm-decision-display.mjs';
 export const metrics={overall:'Overall',draft:'Draft',keeper:'Keepers',trade:'Trades',pickup:'Pickups'};
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const mean=(a,f)=>sum(a,f)/a.length;
@@ -12,15 +13,16 @@ export function decisions(season,r,ref){
  const weight=10/(3+Number(Boolean(r.keeper))+Number(Boolean(r.trades)));
  const rows=own.filter(e=>e.source!=='trade').map(e=>{
   const sd=ref[{draft:'D',keeper:'K',pickup:'P'}[e.source]].sd;
+  const categoryImpact=10*e.value/sd;
   const impact=e.value*weight*(e.source==='draft'?2:1)/sd;
-  return {...e,seasonWeeks:season.weeks,points:round(sum(e.starts,s=>s.points)),impact};
+  return {...e,seasonWeeks:season.weeks,points:round(sum(e.starts,s=>s.points)),impact,categoryImpact};
  });
  for(const t of season.tradeSides.filter(t=>t.manager===r.manager)){
   const incoming=own.filter(e=>e.tx===t.id);
   const outgoing=own.filter(e=>e.sale===t.id);
   const resale=sum(incoming.filter(e=>e.price&&e.exitPrice),e=>(e.exitPrice-e.price)/(e.exitPrice+e.price));
   const impact=weight*(.7*t.production/(r.trades+2)/.2+.3*((t.market??0)+resale)/(r.pricedTrades+2)/.15);
-  rows.push({...t,source:'trade',impact,name:names(incoming),gave:names(outgoing),
+  rows.push({...t,source:'trade',impact,categoryImpact:impact*10/weight,name:names(incoming),gave:names(outgoing),
    receivedValue:sum(incoming,e=>e.lineup),
    sentValue:sum(season.receipts.filter(e=>e.tx===t.id&&outgoing.some(o=>o.id===e.id)),e=>e.lineup)});
  }
@@ -29,6 +31,20 @@ export function decisions(season,r,ref){
  return rows.sort(descending);
 }
 
+// Pool each category across the entire season, ranking the original full-precision impact.
+export function rankedSeasonDecisions(season,ref){
+ const byManager=new Map(season.reports.map(r=>[r.manager,decisions(season,r,ref)]));
+ const all=[...byManager.values()].flat();
+ for(const source of Object.keys(metrics).filter(k=>k!=='overall')){
+  const pool=all.filter(e=>e.source===source).sort(descending);
+  let rank=0,previous;
+  pool.forEach((e,i)=>{
+   if(i===0||e.impact!==previous)rank=i+1;
+   e.decisionRank=rank;e.decisionCount=pool.length;previous=e.impact;
+  });
+ }
+ return byManager;
+}
 function tendencies(history){
  const all=history.flatMap(r=>r.moves);
  const picks=all.filter(e=>e.source==='draft');
@@ -54,7 +70,7 @@ function highlights(reports,annual){
  const category=(title,k,low=false)=>add(title,reports.filter(r=>r[k]),r=>r[k].score,
   r=>r[k].letter+' · '+r[k].score.toFixed(2),low);
  const moves=reports.flatMap(r=>r.moves.map(e=>({...e,year:r.year})));
- const top=(title,filter,low=false)=>add(title,moves.filter(filter),e=>e.impact,e=>e.name+' · '+(e.impact>0?'+':'')+e.impact.toFixed(2),low);
+ const top=(title,filter,low=false)=>add(title,moves.filter(filter),e=>e.impact,e=>e.name+' · '+decisionPoints(e.impact)+' decision pts',low);
  category(annual?'Executive of the Year':'Highest GM score','overall');
  category(annual?'Draft Architect':'Best draft class','draft');
  if(annual){
@@ -86,7 +102,7 @@ function highlights(reports,annual){
 }
 
 export function buildInsights(grades,guide,endings,model){
- const all=grades.seasons.flatMap(s=>s.reports.map(r=>({...r,year:s.year,weeks:s.weeks,moves:decisions(s,r,model.reference)})));
+ const all=grades.seasons.flatMap(s=>{const ranked=rankedSeasonDecisions(s,model.reference);return s.reports.map(r=>({...r,year:s.year,weeks:s.weeks,moves:ranked.get(r.manager)}))});
  for(const r of all){
   const standings=guide[r.year].standings;
   const index=standings.findIndex(x=>x.name===r.manager);

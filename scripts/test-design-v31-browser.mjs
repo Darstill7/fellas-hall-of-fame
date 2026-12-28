@@ -81,6 +81,18 @@ try{
      await chapters.getByRole('link',{name:'Overview',exact:true}).click();
      await page.locator('.form').waitFor({state:'visible'});
     }
+    if(route==='analytics/gm-report.html#gm=Stilly'){
+     await page.locator('#card h2').waitFor({state:'visible',timeout:20000});
+     await page.locator('details:has(#receipts) > summary').click();
+     const pick=page.locator('#receipts .move').filter({has:page.locator('b',{hasText:/^Davante Adams$/})});
+     await pick.waitFor({state:'visible'});
+     assert.equal(await pick.locator('.move-decision strong').textContent(),'+9.5');
+     assert.match(await pick.innerText(),/Draft rank #27 of 130.*Overall grade impact \+0\.95/s);
+     await pick.locator('summary').click();
+     assert.match(await pick.innerText(),/Draft category impact \+2\.37/);
+     assert.equal(await page.locator('.grade-summary .big').textContent(),'B−');
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+5));
+    }
     if(route==='managers/stilly/'||route==='managers/tom/'){
      const owner=route.includes('tom/')?'Thommy':'Stilly';
      await page.locator('.profile-madden-header').waitFor({state:'visible',timeout:15000});

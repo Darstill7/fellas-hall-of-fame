@@ -153,8 +153,9 @@ try{
   await page.waitForSelector('article details');
   assert.equal(await page.textContent('h1'),'Stilly');
   const adams=page.locator('.gm-pick').filter({has:page.getByRole('link',{name:'Davante Adams',exact:true})});
+  assert.equal(await adams.locator('.gm-decision-number').textContent(),'+9.5');
   await adams.locator('summary').click();
-  for(const phrase of ['WR6 through Week 4','64.00 points in 4 starts','+0.95 GM points','Trade graded separately'])
+  for(const phrase of ['WR6 through Week 4','64.00 points in 4 starts','+9.5 decision points','Overall grade impact +0.95','Draft category impact +2.37','Draft rank #27 of 130','Trade graded separately'])
    assert.ok((await adams.innerText()).includes(phrase),phrase);
   assert.match(await page.locator('.gm-pick').filter({hasText:'Bo Nix'}).innerText(),/0\.00/);
   await page.selectOption('#gm-period','2020');

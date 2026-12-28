@@ -1,4 +1,5 @@
-import {decisions as gmDecisions} from './gm-insights.mjs';
+import {rankedSeasonDecisions} from './gm-insights.mjs';
+import {decisionPoints,decisionStanding,DECISION_SCALE_NOTE} from './gm-decision-display.mjs';
 import {careerBoard} from './gm-careers.mjs';
 import {why,standing,signed as gmPoints} from './gm-pick-explainer.mjs';
 import {gmHistory,gmCareers} from './gm-performance.mjs';
@@ -160,11 +161,11 @@ function draftGrades(grades,year){
  const season=grades?.seasons.find(s=>s.year===year);
  const report=season?.reports.find(r=>r.manager===name);
  if(!report)return '';
- const picks=gmDecisions(season,report,grades.reference).filter(e=>e.pick).sort((a,b)=>a.pick-b.pick);
- return '<h3>Draft picks and keepers</h3><small>Estimated GM points before caps. Ranks use Fellas starter points through the last week owned. Trades are scored separately.</small>'+
+ const picks=rankedSeasonDecisions(season,grades.reference).get(name).filter(e=>e.pick).sort((a,b)=>a.pick-b.pick);
+ return '<h3>Draft picks and keepers</h3><small>'+DECISION_SCALE_NOTE+' Player ranks use Fellas starter points through the last week owned. Trades are scored separately.</small>'+
  picks.map(e=>'<div class="gm-pick">'+row('<a href="'+player(e.id)+'">'+esc(e.name)+'</a><small>R'+e.round+
   (e.source==='keeper'?' · Keeper':'')+' · '+standing(e)+(e.sale?' · Traded':'')+'</small><small>'+
-  e.starts.length+' starts here · '+n(e.points)+' pts</small>',gmPoints(e.impact))+why(e)+'</div>').join('');
+  e.starts.length+' starts here · '+n(e.points)+' pts</small><small>'+decisionStanding(e)+'</small>', '<span class="gm-decision-number '+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</span><small>Decision pts</small><small>Overall '+gmPoints(e.impact)+'</small>')+why(e)+'</div>').join('');
 }
 function research(content){
  return '<details class="gm-research"><summary>Lineup points · supporting research</summary>'+
