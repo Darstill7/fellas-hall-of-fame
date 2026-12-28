@@ -230,6 +230,11 @@ export function loadLeagueData(key){
   return r.json();
  }).then(data=>{
   if(!data||typeof data!=='object')throw Error('Invalid league dataset: '+key);
+  if(key==='managerDraftTradeEvidence')return loadLeagueData('ownerHub').then(owner=>{
+   if(owner.draftTrade?.length!==10||owner.season!==data.seasonCutoff.year)throw Error('Invalid draft and trade coverage');
+   return {...data,seasonCutoff:{year:owner.season,throughWeek:owner.throughWeek},
+    rows:[...data.rows.filter(r=>r.year!==owner.season),...owner.draftTrade]};
+  });
   if(key==='rosterBudget'){
    if(data.season!==2026||!Number.isFinite(Date.parse(data.observedAt))||
     !Number.isInteger(data.budget)||data.rows?.length!==10||!Array.isArray(data.additions)||

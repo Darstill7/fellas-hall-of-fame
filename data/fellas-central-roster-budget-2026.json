@@ -1,10 +1,10 @@
 {
   "season": 2026,
-  "observedAt": "2026-12-21T12:21:20Z",
-  "throughWeek": 15,
+  "observedAt": "2026-12-28T20:16:01.517Z",
+  "throughWeek": 16,
   "budget": 100,
   "players": 155,
-  "transactions": 413,
+  "transactions": 427,
   "rows": [
     {
       "manager": "Stilly",
@@ -18,10 +18,10 @@
     {
       "manager": "JMid",
       "rosterId": 2,
-      "spent": 76,
+      "spent": 100,
       "netTrade": 0,
-      "remaining": 24,
-      "won": 19,
+      "remaining": 0,
+      "won": 21,
       "failed": 17
     },
     {
@@ -36,10 +36,10 @@
     {
       "manager": "Stew",
       "rosterId": 4,
-      "spent": 37,
+      "spent": 72,
       "netTrade": 2,
-      "remaining": 65,
-      "won": 16,
+      "remaining": 30,
+      "won": 18,
       "failed": 30
     },
     {
@@ -57,7 +57,7 @@
       "spent": 78,
       "netTrade": -2,
       "remaining": 20,
-      "won": 13,
+      "won": 14,
       "failed": 6
     },
     {
@@ -81,11 +81,11 @@
     {
       "manager": "Kuhl",
       "rosterId": 9,
-      "spent": 32,
+      "spent": 44,
       "netTrade": 0,
-      "remaining": 68,
-      "won": 13,
-      "failed": 10
+      "remaining": 56,
+      "won": 16,
+      "failed": 11
     },
     {
       "manager": "Birch",
@@ -320,88 +320,22 @@
     },
     {
       "year": 2026,
-      "roster": "1",
-      "manager": "Stilly",
-      "bid": null,
+      "roster": "6",
+      "manager": "Mitch",
+      "bid": 20,
       "receipt": {
-        "id": "1439860059495481344",
-        "date": "2026-12-19",
-        "week": 15,
-        "type": "add",
-        "teamIds": [
-          "1"
-        ],
-        "players": [
-          {
-            "id": "12472",
-            "name": "Raheim Sanders",
-            "position": "RB"
-          }
-        ]
-      }
-    },
-    {
-      "year": 2026,
-      "roster": "10",
-      "manager": "Birch",
-      "bid": null,
-      "receipt": {
-        "id": "1439427854830940162",
-        "date": "2026-12-17",
-        "week": 15,
-        "type": "add",
-        "teamIds": [
-          "10"
-        ],
-        "players": [
-          {
-            "id": "13276",
-            "name": "Omar Cooper Jr.",
-            "position": "WR"
-          }
-        ]
-      }
-    },
-    {
-      "year": 2026,
-      "roster": "10",
-      "manager": "Birch",
-      "bid": null,
-      "receipt": {
-        "id": "1439005418884956160",
-        "date": "2026-12-16",
-        "week": 15,
-        "type": "add",
-        "teamIds": [
-          "10"
-        ],
-        "players": [
-          {
-            "id": "WAS",
-            "name": "Washington Commanders",
-            "position": "DEF"
-          }
-        ]
-      }
-    },
-    {
-      "year": 2026,
-      "roster": "1",
-      "manager": "Stilly",
-      "bid": 0,
-      "receipt": {
-        "id": "1438932925117652992",
+        "id": "1438918273553924097",
         "date": "2026-12-16",
         "week": 15,
         "type": "waiver",
         "teamIds": [
-          "1"
+          "6"
         ],
         "players": [
           {
-            "id": "GB",
-            "name": "Green Bay Packers",
-            "position": "DEF"
+            "id": "12787",
+            "name": "Josh Williams",
+            "position": "RB"
           }
         ]
       }
@@ -410,9 +344,9 @@
       "year": 2026,
       "roster": "2",
       "manager": "JMid",
-      "bid": 0,
+      "bid": 1,
       "receipt": {
-        "id": "1438923199352950784",
+        "id": "1438922985393123329",
         "date": "2026-12-16",
         "week": 15,
         "type": "waiver",
@@ -421,9 +355,9 @@
         ],
         "players": [
           {
-            "id": "8111",
-            "name": "Cade Otton",
-            "position": "TE"
+            "id": "13317",
+            "name": "Ted Hurst III",
+            "position": "WR"
           }
         ]
       }
@@ -454,9 +388,9 @@
       "year": 2026,
       "roster": "2",
       "manager": "JMid",
-      "bid": 1,
+      "bid": 0,
       "receipt": {
-        "id": "1438922985393123329",
+        "id": "1438923199352950784",
         "date": "2026-12-16",
         "week": 15,
         "type": "waiver",
@@ -465,9 +399,251 @@
         ],
         "players": [
           {
-            "id": "13317",
-            "name": "Ted Hurst III",
+            "id": "8111",
+            "name": "Cade Otton",
+            "position": "TE"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "1",
+      "manager": "Stilly",
+      "bid": 0,
+      "receipt": {
+        "id": "1438932925117652992",
+        "date": "2026-12-16",
+        "week": 15,
+        "type": "waiver",
+        "teamIds": [
+          "1"
+        ],
+        "players": [
+          {
+            "id": "GB",
+            "name": "Green Bay Packers",
+            "position": "DEF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "10",
+      "manager": "Birch",
+      "bid": null,
+      "receipt": {
+        "id": "1439005418884956160",
+        "date": "2026-12-16",
+        "week": 15,
+        "type": "add",
+        "teamIds": [
+          "10"
+        ],
+        "players": [
+          {
+            "id": "WAS",
+            "name": "Washington Commanders",
+            "position": "DEF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "10",
+      "manager": "Birch",
+      "bid": null,
+      "receipt": {
+        "id": "1439427854830940162",
+        "date": "2026-12-17",
+        "week": 15,
+        "type": "add",
+        "teamIds": [
+          "10"
+        ],
+        "players": [
+          {
+            "id": "13276",
+            "name": "Omar Cooper Jr.",
             "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "1",
+      "manager": "Stilly",
+      "bid": null,
+      "receipt": {
+        "id": "1439860059495481344",
+        "date": "2026-12-19",
+        "week": 15,
+        "type": "add",
+        "teamIds": [
+          "1"
+        ],
+        "players": [
+          {
+            "id": "12472",
+            "name": "Raheim Sanders",
+            "position": "RB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "9",
+      "manager": "Kuhl",
+      "bid": 5,
+      "receipt": {
+        "id": "1441183226163912704",
+        "date": "2026-12-23",
+        "week": 15,
+        "type": "waiver",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "3214",
+            "name": "Hunter Henry",
+            "position": "TE"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "9",
+      "manager": "Kuhl",
+      "bid": 4,
+      "receipt": {
+        "id": "1441183411896078336",
+        "date": "2026-12-23",
+        "week": 15,
+        "type": "waiver",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "13296",
+            "name": "Caleb Douglas",
+            "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "9",
+      "manager": "Kuhl",
+      "bid": 3,
+      "receipt": {
+        "id": "1441183744701534208",
+        "date": "2026-12-23",
+        "week": 15,
+        "type": "waiver",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "9225",
+            "name": "Tank Bigsby",
+            "position": "RB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "2",
+      "manager": "JMid",
+      "bid": 0,
+      "receipt": {
+        "id": "1441278631954378752",
+        "date": "2026-12-23",
+        "week": 15,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "8154",
+            "name": "Brian Robinson Jr.",
+            "position": "RB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "2",
+      "manager": "JMid",
+      "bid": 24,
+      "receipt": {
+        "id": "1441278720617758720",
+        "date": "2026-12-23",
+        "week": 15,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "12499",
+            "name": "Elic Ayomanor",
+            "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "4",
+      "manager": "Stew",
+      "bid": 35,
+      "receipt": {
+        "id": "1441457996180762624",
+        "date": "2026-12-23",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "4"
+        ],
+        "players": [
+          {
+            "id": "NO",
+            "name": "New Orleans Saints",
+            "position": "DEF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "4",
+      "manager": "Stew",
+      "bid": 0,
+      "receipt": {
+        "id": "1441461175849070592",
+        "date": "2026-12-23",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "4"
+        ],
+        "players": [
+          {
+            "id": "12502",
+            "name": "Gunnar Helm",
+            "position": "TE"
           }
         ]
       }
@@ -476,20 +652,86 @@
       "year": 2026,
       "roster": "6",
       "manager": "Mitch",
-      "bid": 20,
+      "bid": 0,
       "receipt": {
-        "id": "1438918273553924097",
-        "date": "2026-12-16",
-        "week": 15,
+        "id": "1441486322995826688",
+        "date": "2026-12-23",
+        "week": 16,
         "type": "waiver",
         "teamIds": [
           "6"
         ],
         "players": [
           {
-            "id": "12787",
-            "name": "Josh Williams",
+            "id": "13670",
+            "name": "Harrison Wallace III",
+            "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "7",
+      "manager": "Tony",
+      "bid": null,
+      "receipt": {
+        "id": "1441559741410082816",
+        "date": "2026-12-23",
+        "week": 16,
+        "type": "add",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "CAR",
+            "name": "Carolina Panthers",
+            "position": "DEF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "6",
+      "manager": "Mitch",
+      "bid": null,
+      "receipt": {
+        "id": "1442203071659651072",
+        "date": "2026-12-25",
+        "week": 16,
+        "type": "add",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "4018",
+            "name": "Joe Mixon",
             "position": "RB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "1",
+      "manager": "Stilly",
+      "bid": null,
+      "receipt": {
+        "id": "1442340697628745728",
+        "date": "2026-12-26",
+        "week": 16,
+        "type": "add",
+        "teamIds": [
+          "1"
+        ],
+        "players": [
+          {
+            "id": "13269",
+            "name": "Fernando Mendoza",
+            "position": "QB"
           }
         ]
       }

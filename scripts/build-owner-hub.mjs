@@ -89,7 +89,19 @@ const rows=[...owners.values()].map(manager=>{
  return {manager,record:[wins,schedule.length-wins-ties,...(ties?[ties]:[])].join('–'),accuracyPercent:+(scores.reduce((s,x)=>s+x.accuracy,0)/scores.length).toFixed(1),compared:scores.length,keepers:retained,
  regularStartedPoints:round(retained.reduce((s,x)=>s+x.startedPoints,0)),regularVsStarterMedian:round(delta),verifiedOriginalManagerStarts:retained.reduce((s,x)=>s+x.starts,0),nominalDraftCapital:capital.find(r=>r.manager===manager).nominalDraftCapital,officialKeeperDecisionGrade:null,researchScore:null,championshipStarterPoints:null};
 });
-const output={schema:'fellas-owner-hub-v1',season,throughWeek,rows};
+const draftTrade=rows.map(({manager})=>{
+ const own=picks.filter(p=>p.manager===manager).sort((a,b)=>a.overall-b.overall);
+ assert.equal(own.length,15);
+ const events=trades.filter(t=>t.manager===manager);
+ const complete=events.filter(e=>trades.some(t=>t.id===e.id&&t.manager!==manager));
+ assert.equal(events.length,new Set(events.map(t=>t.id)).size);
+ assert(events.every(t=>t.throughWeek===throughWeek));
+ return {manager,year:season,platform:'Sleeper',recordedSelections:own.length,
+  recordedKeeperSelections:own.filter(p=>p.keeper).length,unresolvedNames:own.filter(p=>!p.receipt.player).length,
+  earlySelections:own.filter(p=>!p.keeper).slice(0,3).map(p=>({round:p.round,overall:p.overall,player:p.receipt.player})),
+  trades:{representedEvents:events.length,fullyRepresentedEvents:complete.length,partialEvents:events.length-complete.length}};
+});
+const output={draftTrade,schema:'fellas-owner-hub-v1',season,throughWeek,rows};
 const path='data/fellas-central-owner-v1.json';
 if(process.argv.includes('--check'))assert.deepEqual(JSON.parse(fs.readFileSync(path)),output);
 else fs.writeFileSync(path,JSON.stringify(output,null,2)+'\n');

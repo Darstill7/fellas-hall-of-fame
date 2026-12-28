@@ -1,4 +1,306 @@
 {
+  "draftTrade": [
+    {
+      "manager": "Birch",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 5,
+          "player": "James Cook"
+        },
+        {
+          "round": 2,
+          "overall": 16,
+          "player": "Derrick Henry"
+        },
+        {
+          "round": 3,
+          "overall": 25,
+          "player": "Trey McBride"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "JMid",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 17,
+          "player": "Kenneth Walker"
+        },
+        {
+          "round": 3,
+          "overall": 24,
+          "player": "Jeremiyah Love"
+        },
+        {
+          "round": 4,
+          "overall": 37,
+          "player": "Terry McLaurin"
+        }
+      ],
+      "trades": {
+        "representedEvents": 3,
+        "fullyRepresentedEvents": 3,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Kuhl",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 3,
+          "player": "Saquon Barkley"
+        },
+        {
+          "round": 2,
+          "overall": 18,
+          "player": "A.J. Brown"
+        },
+        {
+          "round": 4,
+          "overall": 38,
+          "player": "Travis Etienne"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Mitch",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 2,
+          "player": "Jonathan Taylor"
+        },
+        {
+          "round": 2,
+          "overall": 19,
+          "player": "Drake London"
+        },
+        {
+          "round": 3,
+          "overall": 22,
+          "player": "Josh Allen"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Scott",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 12,
+          "player": "Ashton Jeanty"
+        },
+        {
+          "round": 3,
+          "overall": 29,
+          "player": "David Montgomery"
+        },
+        {
+          "round": 4,
+          "overall": 32,
+          "player": "Colston Loveland"
+        }
+      ],
+      "trades": {
+        "representedEvents": 1,
+        "fullyRepresentedEvents": 1,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Stew",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 11,
+          "player": "Chase Brown"
+        },
+        {
+          "round": 3,
+          "overall": 30,
+          "player": "Garrett Wilson"
+        },
+        {
+          "round": 4,
+          "overall": 31,
+          "player": "Zay Flowers"
+        }
+      ],
+      "trades": {
+        "representedEvents": 7,
+        "fullyRepresentedEvents": 7,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Stilly",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 13,
+          "player": "CeeDee Lamb"
+        },
+        {
+          "round": 3,
+          "overall": 28,
+          "player": "Josh Jacobs"
+        },
+        {
+          "round": 4,
+          "overall": 33,
+          "player": "Breece Hall"
+        }
+      ],
+      "trades": {
+        "representedEvents": 3,
+        "fullyRepresentedEvents": 3,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Stover",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 1,
+          "player": "Christian McCaffrey"
+        },
+        {
+          "round": 2,
+          "overall": 20,
+          "player": "Kyren Williams"
+        },
+        {
+          "round": 3,
+          "overall": 21,
+          "player": "George Pickens"
+        }
+      ],
+      "trades": {
+        "representedEvents": 2,
+        "fullyRepresentedEvents": 2,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Thommy",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 2,
+          "overall": 14,
+          "player": "De'Von Achane"
+        },
+        {
+          "round": 3,
+          "overall": 27,
+          "player": "Malik Nabers"
+        },
+        {
+          "round": 4,
+          "overall": 34,
+          "player": "Jaylen Waddle"
+        }
+      ],
+      "trades": {
+        "representedEvents": 3,
+        "fullyRepresentedEvents": 3,
+        "partialEvents": 0
+      }
+    },
+    {
+      "manager": "Tony",
+      "year": 2026,
+      "platform": "Sleeper",
+      "recordedSelections": 15,
+      "recordedKeeperSelections": 2,
+      "unresolvedNames": 0,
+      "earlySelections": [
+        {
+          "round": 1,
+          "overall": 6,
+          "player": "Justin Jefferson"
+        },
+        {
+          "round": 2,
+          "overall": 15,
+          "player": "Omarion Hampton"
+        },
+        {
+          "round": 3,
+          "overall": 26,
+          "player": "Chris Olave"
+        }
+      ],
+      "trades": {
+        "representedEvents": 1,
+        "fullyRepresentedEvents": 1,
+        "partialEvents": 0
+      }
+    }
+  ],
   "schema": "fellas-owner-hub-v1",
   "season": 2026,
   "throughWeek": 14,
