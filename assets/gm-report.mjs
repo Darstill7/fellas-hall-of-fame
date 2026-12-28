@@ -1,3 +1,4 @@
+import {tradeDecisionMarkup,compareTradeMatrixDecisions} from './gm-trade-matrix.mjs';
 import {decisionPoints,decisionStanding,DECISION_SCALE_NOTE} from './gm-decision-display.mjs';
 import {why,signed} from './gm-pick-explainer.mjs';
 import {careerBoard,careerSorts} from './gm-careers.mjs';
@@ -15,7 +16,7 @@ const gradeText=l=>({'A+':'Elite',A:'Exceptional','A−':'Excellent','B+':'Very 
  'C+':'Slightly above average',C:'Average','C−':'Below average','D+':'Below expectations',D:'Poor','D−':'Very poor',F:'Disastrous'})[l];
 
 function move(e){
- const trade=e.source==='trade';
+ if(e.source==='trade')return '<div class="move">'+tradeDecisionMarkup(e)+'</div>';
  const tags=[];
  if(e.source==='draft'&&e.round>=11&&e.impact>=1) tags.push('Draft steal');
  else if(e.source==='draft'&&e.round>=13&&!e.starts.length&&!e.sale) tags.push('Protected late pick');
@@ -23,16 +24,14 @@ function move(e){
  if(e.relief) tags.push('Injury impacted');
  if(e.sale) tags.push('Traded away');
  let label=e.pick?'Round '+e.round+' · Pick '+e.pick:e.source==='pickup'?'$'+e.bid+' FAAB':'Trade';
- let detail=trade?'Gave up '+safe(e.gave)+'. Lineup value received '+signed(e.receivedValue)+
-  ', sent '+signed(e.sentValue)+'. '+(e.market===null?'Incomplete prices': 'Market balance '+signed(e.market)):
-  e.starts.length+' starts · '+e.points.toFixed(2)+' points · '+signed(e.lineup)+' vs. baseline';
+ let detail=e.starts.length+' starts · '+e.points.toFixed(2)+' points · '+signed(e.lineup)+' vs. baseline';
  if(e.pick) detail+=' · ADP '+(e.adp??'unavailable');
  if(e.source==='keeper') detail+=' · Adjusted '+e.adjustedAdp+' · Slot fee '+e.slotFee+' · Available value '+signed(e.performance);
 
  if(e.relief) detail+=' · Injury relief +'+e.relief.toFixed(2);
  if(e.sale) detail+=e.end?' · Traded after '+e.end+' weeks':' · Traded preseason';
  return '<div class="move"><div class="split"><b>'+safe(e.name)+'</b><div class="move-decision"><strong class="'+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</strong><small>Decision pts</small></div></div><small>'+
-  (trade?'Trade':metrics[e.source]+' · '+label)+' · '+detail+'</small><small>'+decisionStanding(e)+' · Overall grade impact '+signed(e.impact)+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+why(e)+'</div>';
+  (metrics[e.source]+' · '+label)+' · '+detail+'</small><small>'+decisionStanding(e)+' · Overall grade impact '+signed(e.impact)+'</small>'+tags.map(t=>'<span class="badge">'+t+'</span>').join(' ')+why(e)+'</div>';
 }
 function highlights(r,positive){
  const moves=(positive?r.moves:[...r.moves].reverse()).filter(e=>positive?e.impact>0:e.impact<0).slice(0,3);
@@ -49,9 +48,10 @@ function table(r){
 }
 function receipts(r){
  const rows=r.moves.filter(e=>filter==='all'||e.source===filter);
+ if(filter==='trade')rows.sort(compareTradeMatrixDecisions);
  return '<div class="filter">'+[['all','All'],...availableMetrics()].filter(([k])=>k!=='overall').map(([k,title])=>
  '<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+title+'</button>').join('')+'</div>'+
- (rows.map(move).join('')||'<p>No decisions in this category.</p>');
+ (filter==='trade'?'<p class="note">Sorted by Trade Matrix grade. GM decision points measure the deal’s separate contribution to the season grade.</p>':'')+(rows.map(move).join('')||'<p>No decisions in this category.</p>');
 }
 const historyByYear=new Map();
 let cutoff=0;
@@ -145,7 +145,7 @@ function board(r){
  trend(r)+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
  '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a></div>'+
  '<div class="choices">'+highlights(r,true)+highlights(r,false)+'</div><p class="note">'+DECISION_SCALE_NOTE+'</p>'+
- '<details class="panel pad"><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
+ '<details class="panel pad"'+(filter!=='all'?' open':'')+'><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
 }
 function cards(list){
  return '<div class="cards">'+list.map(c=>'<article class="panel"><p class="eyebrow">'+safe(c.title)+'</p>'+
@@ -198,7 +198,7 @@ function guide(){
  return '<article class="method panel"><h2>How grades work</h2>'+
  '<h3>One score, four categories</h3><p>Draft 40%, keepers 20%, trades 20% and pickups 20%. With no trades the weights become 50%, 25% and 25%. Before 2025, keepers are excluded. Draft counts twice as much as each other eligible category. Grades use rounded scores, with A starting at 93, B at 83, C at 73 and D at 63. Each band includes plus and minus grades. Scores below 60 earn F.</p>'+
  '<h3>Ownership and value</h3><p>Starts count during each ownership period. Weekly value compares points to the lowest third of starters at the position. Defenses use the fifth and sixth scores. Draft cost falls by round. A nonkeeper pick in round 15 cannot hurt your grade. Round 11 through 14 losses are capped at 8, 5, 3 and 1 value points respectively before weighting. Unused, untraded picks in rounds 13–15 are protected. A trade closes the pick with half the remaining market adjustment. Three documented cases in 2025–26 receive 10% loss relief.</p>'+
- '<h3>Keepers, trades and pickups</h3><p>Keepers combine market price, available production and starts. A reach beyond ten picks on the keeper-adjusted board costs half a unit per additional pick, capped at ten. Trades use production (70%) and available market comparisons (30%). Unpriced trades retain the production component. Pickups deduct about 0.27 value units per FAAB dollar.</p>'+
+ '<h3>Keepers, trades and pickups</h3><p>Keepers combine market price, available production and starts. A reach beyond ten picks on the keeper-adjusted board costs half a unit per additional pick, capped at ten. GM trade contributions use production (70%) and available market comparisons (30%). Unpriced trades retain the production component. The Trade Matrix is the source for individual deal grades; those grades also consider additional evidence and are shown separately from the GM contribution. Pickups deduct about 0.27 value units per FAAB dollar.</p>'+
  '<h3>Decision rankings</h3><p>'+DECISION_SCALE_NOTE+' Contributions exclude baseline offsets. Trade contributions include priced resales. A draft steal adds at least 10 decision points in rounds 11–15. Diamond in the Rough covers rounds 11–15. Highway Robbery uses the largest spread between fully priced trade sides, weighted 70% production and 30% market. Positive and negative decisions are shown separately.</p>'+
  '<h3>Manager tendencies</h3><p>Through the selected season, Architects score 83+ in every draft and Negotiators 80+ in trading every year, each requiring two years. Bargain Hunters earn 30 decision points across at least five pickups costing $5 or less. Gunslingers make five trades and have decisions of at least +20 and −20. Loyalists hold at least 60% of ordinary picks through Week 14.</p>'+
  '<h3>Historical scope</h3><p>Records begin in 2020. Before 2025, draft counts 50%, pickups 25% and trades 25%. Without trades the split is two thirds draft and one third pickups. Historical ADP and trade prices are unavailable for 2020–24. Those components stay neutral and no injury adjustments apply. Percentiles include ties and exclude ungraded years. A streak includes A− through A+. Unconfirmed playoff placements remain pending. Select an award or record to see that manager’s report.</p></article>';
@@ -225,8 +225,10 @@ function read(){
  metric=Object.hasOwn(view==='career'?careerSorts:metrics,params.get('rank'))?params.get('rank'):'overall';
  if(view!=='career'&&!availableMetrics().some(([k])=>k===metric))metric='overall';
  cutoff=timeline().find(w=>w.week===Number(params.get('week')))?.week||0;
- filter='all';
+ const deal=view==='profile'&&!cutoff&&chosen?.moves.find(e=>e.source==='trade'&&e.id===params.get('trade'));
+ filter=deal?'trade':'all';
  render();
+ if(deal){const card=[...$('#receipts').querySelectorAll('[data-trade-decision]')].find(el=>el.dataset.tradeDecision===deal.id);if(card)requestAnimationFrame(()=>card.scrollIntoView({block:'center'}));}
 }
 function openView(v,m,y,k=metric,w=cutoff){
  if(view==='career'){
@@ -237,7 +239,7 @@ function openView(v,m,y,k=metric,w=cutoff){
  read();
 }
 try{
- data=buildInsights(...await Promise.all(['gmGradesPreview','seasonGuide','seasonEndings','gmEvidenceV1'].map(loadLeagueData)));
+ data=buildInsights(...await Promise.all([...['gmGradesPreview','seasonGuide','seasonEndings','gmEvidenceV1'].map(loadLeagueData),loadLeagueData('tradeGrades').catch(()=>null)]));
  await Promise.all(data.seasons.map(async s=>{
   try{
    const doc=await loadGMWeeks(s.year);

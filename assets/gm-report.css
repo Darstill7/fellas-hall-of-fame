@@ -213,3 +213,5 @@ td,th{padding:9px 2px}td{font-size:13px}
 }
 
 .move-decision{text-align:right;flex:none}.move .move-decision strong{font-size:20px;font-variant-numeric:tabular-nums}.move .move-decision small{margin:0;white-space:nowrap;font-size:11px}
+
+.gm-trade-decision{min-width:0;overflow-wrap:anywhere}.gm-trade-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.gm-trade-heading>div:first-child{min-width:0}.gm-trade-grade{text-align:right;flex:0 0 auto;max-width:46%}.gm-trade-grade strong{color:var(--gold);font-size:23px;white-space:normal}.gm-trade-decision small{display:block;line-height:1.45}.gm-trade-impact{margin-top:8px}.gm-trade-explanation{margin:4px 0}.gm-trade-explanation p{font-size:13px;color:var(--soft)}.gm-trade-link{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-weight:650;font-size:13px}

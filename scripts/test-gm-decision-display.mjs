@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import {buildGMGrades} from '../assets/gm-grades-v1.mjs';
 import {decisions,rankedSeasonDecisions} from '../assets/gm-insights.mjs';
 import {decisionPoints,decisionStanding,signedGradePoints} from '../assets/gm-decision-display.mjs';
+import {tradeMatrixIndex,tradeDecisionMarkup,tradeMatrixLabel,compareTradeMatrixDecisions} from '../assets/gm-trade-matrix.mjs';
+import {validateTradeGrades} from '../assets/trade-grade-release.mjs';
 import {why} from '../assets/gm-pick-explainer.mjs';
 const read=f=>JSON.parse(fs.readFileSync(new URL('../data/'+f+'.json',import.meta.url)));
 const gmEvidenceV1=read('fellas-gm-evidence-v1');
@@ -10,9 +12,12 @@ const trades=JSON.parse(fs.readFileSync(new URL('../assets/fellas-trade-museum-d
 const grades=buildGMGrades({gmEvidenceV1,gmHistoryV1:read('fellas-gm-history-v1'),draftReceipts:read('fellas-central-draft-receipts-v1'),acquisitionReceipts:read('fellas-central-acquisition-receipts-v1'),playerStarts:read('fellas-central-player-starts-v1'),trades});
 const snapshot=JSON.stringify(grades);
 assert.equal(decisionPoints(0),'0.0');assert.equal(decisionPoints(-0.0001),'0.0');assert.equal(decisionPoints(-1.60840532),'−16.1');
+const matrix=validateTradeGrades(read('fellas-central-trade-grades-v1'));
+const matrixIndex=tradeMatrixIndex(matrix);
+const matched=new Set();let withheld=0;
 let count=0;
 for(const s of grades.seasons){
- const ranked=rankedSeasonDecisions(s,gmEvidenceV1.reference);
+ const ranked=rankedSeasonDecisions(s,gmEvidenceV1.reference,matrixIndex);
  const pool=[...ranked.values()].flat();
  for(const r of s.reports){
   const original=decisions(s,r,gmEvidenceV1.reference);
@@ -23,6 +28,19 @@ for(const s of grades.seasons){
   assert.equal(e.decisionRank,1+peers.filter(p=>p.impact>e.impact).length);
   assert.equal(e.decisionCount,peers.length);
   assert(Math.abs(Number(decisionPoints(e.impact).replace('−','-'))-e.impact*10)<=.05000001);
+  if(e.source==='trade'){
+   const m=matrix.rows.find(r=>r.id===e.id&&r.manager===e.manager&&r.year===s.year);
+   assert(m,'Every GM trade must have a canonical Matrix side');
+   assert.equal(e.matrix.side,m);
+   assert.deepEqual(e.matrix.peers,matrix.rows.filter(r=>r.year===s.year&&r.id===e.id&&r.manager!==e.manager));
+   matched.add(m);
+   const html=tradeDecisionMarkup(e);
+   assert(html.includes('trade='+e.id));
+   assert(html.includes('manager='+encodeURIComponent(e.manager)));
+   assert(html.includes(m.classification));
+   if(m.candidate){assert.equal(tradeMatrixLabel(e),m.candidate.grade+' · '+m.candidate.score.toFixed(2)+'/100');assert(html.includes(m.candidate.score.toFixed(2)+'/100'))}
+   else{withheld++;assert(html.includes('Scenario only'))}
+  }
   count++;
  }
  if(s.year===2026){
@@ -33,9 +51,22 @@ for(const s of grades.seasons){
   assert.equal(decisionStanding(adams),'Draft rank #27 of 130');
   assert.match(why(adams),/\+9\.5 decision points.*Overall grade impact \+0\.95.*Draft category impact \+2\.37/s);
   assert.equal(s.reports.find(r=>r.manager==='Stilly').overall.score,81.36);
+  assert.match(why(adams),/Trade Matrix: B\+ · 89\.65\/100/);
+  const own=ranked.get('Stilly').filter(e=>e.source==='trade');
+  assert.deepEqual([...own].sort(compareTradeMatrixDecisions).map(e=>e.id),['1413584172332654592','1428887570439245824','1399889389147979776']);
+  const byId=id=>own.find(e=>e.id===id);
+  assert.equal(tradeMatrixLabel(byId('1413584172332654592')),'B+ · 89.65/100');
+  assert.equal(tradeMatrixLabel(byId('1428887570439245824')),'B+ · 88.58/100');
+  assert.equal(tradeMatrixLabel(byId('1399889389147979776')),'C- · 72.23/100');
+  assert.match(tradeDecisionMarkup({...byId('1413584172332654592'),matrix:null}),/Trade Matrix grade unavailable/);
   const nix=ranked.get('Stilly').find(e=>e.name==='Bo Nix'&&e.source==='draft');
   assert.equal(decisionPoints(nix.impact),'0.0');
  }
 }
+assert.equal(matched.size,matrix.rows.length,'Every Matrix side must have its GM counterpart');
+assert.equal(withheld,matrix.summary.withheld);
+assert.equal(matrixIndex.lookup(2025,'1413584172332654592','Stilly'),null);
+assert.equal(matrixIndex.lookup(2026,'1413584172332654592','Evans'),null);
+console.log('PASS: all',matched.size,'Trade Matrix sides linked,',withheld,'scenario-only sides preserved.');
 assert.equal(JSON.stringify(grades),snapshot,'The display and ranking layer must not mutate any underlying grade or receipt');
 console.log('PASS:',count,'decisions across seven seasons; 10× display scale, full-precision category ranks, unchanged underlying grades and receipts.');
