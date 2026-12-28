@@ -7,7 +7,23 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
+export const ownerPaths=[
+ 'data/fellas-central-owner-v1.json',
+ 'data/current-rosters-v1.json',
+ 'data/fellas-central-roster-budget-2026.json',
+ 'analytics/manager-report-cards.html',
+ 'analytics/keeper-decision-research.html',
+ 'analytics/manager-lineup-research.html',
+ 'assets/manager-report-card-page.mjs',
+ 'assets/manager-report-card.mjs',
+ 'assets/report-card-central-evidence.mjs',
+ 'assets/manager-season-history.js',
+ 'assets/keeper-decision-research-page.mjs',
+ 'assets/manager-lineup-research-page.mjs',
+ 'assets/lineup-review.mjs',
+];
 export const checkedPaths=[
+ ...ownerPaths,
  'index.html',
  'analytics/playoff-race.html',
  'assets/shitter-bowl-2026.mjs',
