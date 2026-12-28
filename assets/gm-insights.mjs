@@ -11,7 +11,7 @@ const names=rows=>rows.map(r=>r.name).join(', ');
 // This compares decisions on one scale without refitting the entire league.
 export function decisions(season,r,ref,matrix=null){
  const own=season.receipts.filter(e=>e.manager===r.manager);
- const weight=10/(3+Number(Boolean(r.keeper))+Number(Boolean(r.trades)));
+ const weight=10/(3+Number(Boolean(r.keeper))+Number(Boolean(r.trade)));
  const rows=own.filter(e=>e.source!=='trade').map(e=>{
   const sd=ref[{draft:'D',keeper:'K',pickup:'P'}[e.source]].sd;
   const categoryImpact=10*e.value/sd;
@@ -22,7 +22,7 @@ export function decisions(season,r,ref,matrix=null){
   const incoming=own.filter(e=>e.tx===t.id);
   const outgoing=own.filter(e=>e.sale===t.id);
   const resale=sum(incoming.filter(e=>e.price&&e.exitPrice),e=>(e.exitPrice-e.price)/(e.exitPrice+e.price));
-  const impact=weight*(.7*t.production/(r.trades+2)/.2+.3*((t.market??0)+resale)/(r.pricedTrades+2)/.15);
+  const impact=r.matrixCount!==undefined?(t.matrixScore==null?0:(t.matrixScore-80)*weight/(10*r.matrixCount)):weight*(.7*t.production/(r.trades+2)/.2+.3*((t.market??0)+resale)/(r.pricedTrades+2)/.15);
   rows.push({...t,source:'trade',matrix:matrix?.lookup(season.year,t.id,t.manager)??null,impact,categoryImpact:impact*10/weight,name:names(incoming),gave:names(outgoing),
    receivedValue:sum(incoming,e=>e.lineup),
    sentValue:sum(season.receipts.filter(e=>e.tx===t.id&&outgoing.some(o=>o.id===e.id)),e=>e.lineup)});
@@ -37,7 +37,7 @@ export function rankedSeasonDecisions(season,ref,matrix=null){
  const byManager=new Map(season.reports.map(r=>[r.manager,decisions(season,r,ref,matrix)]));
  const all=[...byManager.values()].flat();
  for(const source of Object.keys(metrics).filter(k=>k!=='overall')){
-  const pool=all.filter(e=>e.source===source).sort(descending);
+  const pool=all.filter(e=>e.source===source&&e.matrixScore!==null).sort(descending);
   let rank=0,previous;
   pool.forEach((e,i)=>{
    if(i===0||e.impact!==previous)rank=i+1;
@@ -65,7 +65,7 @@ function highlights(reports,annual){
   if(!candidates.length) return;
   const best=(low?Math.min:Math.max)(...candidates.map(score));
   cards.push({title,winners:candidates.filter(x=>score(x)===best).map(x=>({
-   manager:x.manager,year:x.year,detail:detail(x)
+   manager:x.manager,year:x.year,detail:detail(x),source:x.source,id:x.id,tx:x.tx
   }))});
  }
  const category=(title,k,low=false)=>add(title,reports.filter(r=>r[k]),r=>r[k].score,
@@ -94,9 +94,8 @@ function highlights(reports,annual){
   }
   add('Longest A streak',streaks,x=>x.n,x=>metrics[x.k]+' · '+x.n+' season'+(x.n===1?'':'s'));
  }
- const deals=moves.filter(e=>e.source==='trade'&&e.market!==null);
- // Rank fully priced deals by best-to-worst side spread, independent of trade volume.
- const balance=e=>.7*e.production+.3*e.market;
+ const deals=moves.filter(e=>e.source==='trade'&&Number.isFinite(e.matrixScore)&&moves.some(p=>p.id===e.id&&p.manager!==e.manager&&Number.isFinite(p.matrixScore)));
+ const balance=e=>e.matrixScore;
  const spread=e=>balance(e)-Math.min(...deals.filter(o=>o.id===e.id).map(balance));
  add(annual?'Highway Robbery':'Most lopsided trade',deals,spread,e=>e.name+' for '+e.gave);
  return cards;

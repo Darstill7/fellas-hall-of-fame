@@ -69,15 +69,15 @@ function render(){
  const selected=$('manager').value,rows=records.filter(r=>selected==='all'||r.manager===selected);
  $('summary').textContent=rows.length+' manager'+(rows.length===1?'':'s')+' · '+rows.reduce((n,r)=>n+r.keepers.length,0)+' keeper selections';
  $('cards').innerHTML=rows.map(r=>'<section class="card"><h2>'+esc(r.manager)+'</h2>'+
- r.keepers.map(k=>'<div class="keeper"><div class="name">'+esc(k.name)+ownershipLabel(k,r.manager)+'<a class="keeper-trade-link" href="trade-museum.html?q='+encodeURIComponent(k.name)+'">Trade appearances →</a></div><div class="round"><strong>R'+k.round+'</strong><small>2026 round</small></div><div class="round"><strong>'+('R'+Math.max(1,k.round-1))+'</strong><small>2027 cost reference</small></div></div>').join('')+'</section>').join('');
+ r.keepers.map(k=>'<div class="keeper"><div class="name">'+esc(k.name)+ownershipLabel(k,r.manager)+(k.id?'<a class="keeper-trade-link" href="gm-report.html#gm='+encodeURIComponent(r.manager)+'&amp;year=2026&amp;decision=draft/'+encodeURIComponent(k.id)+'">Keeper grade ›</a>':'')+'<a class="keeper-trade-link" href="trade-museum.html?q='+encodeURIComponent(k.name)+'">Trade appearances →</a></div><div class="round"><strong>R'+k.round+'</strong><small>2026 round</small></div><div class="round"><strong>'+('R'+Math.max(1,k.round-1))+'</strong><small>2027 cost reference</small></div></div>').join('')+'</section>').join('');
 }
 Promise.all([
  loadLeagueData('keeperTracker'),
- loadLeagueData('keeperRules')
+ loadLeagueData('keeperRules'),loadLeagueData('keeperSelections').catch(()=>null)
 ])
- .then(([d,r])=>{
+ .then(([d,r,selections])=>{
   if(r.confirmed?.keepersPerTeam!==2||r.confirmed?.maxConsecutiveKeeperYears!==3||r.confirmed?.annualKeeperRoundEscalation!==-1||r.confirmed?.firstKeeperRoundForFreeAgentOrWaiverAcquisition!==9||r.confirmed?.keeperTenureResetWhenPlayerTradedToNewManager!==true||r.confirmed?.keeperDraftRoundCostContinuesAcrossTrade!==true)throw Error('Keeper rules mismatch');
-  records=(d.managers||[]).map(row=>({manager:row.manager,keepers:row.keepers.map(k=>({name:k.player,round:k.round2026}))})).sort((a,b)=>managers.indexOf(a.manager)-managers.indexOf(b.manager));
+  records=(d.managers||[]).map(row=>({manager:row.manager,keepers:row.keepers.map(k=>({name:k.player,round:k.round2026,id:selections?.rows.find(s=>s.year===d.season&&s.manager===row.manager&&s.round===k.round2026&&s.player===k.player)?.playerId}))})).sort((a,b)=>managers.indexOf(a.manager)-managers.indexOf(b.manager));
   if(d.season!==2026||records.length!==10||records.some(r=>r.keepers.length!==2||r.keepers.some(k=>!Number.isInteger(k.round)||k.round<1||!k.name)))throw Error('Incomplete keeper ledger');
   const choice=new URLSearchParams(location.search).get('manager');if(managers.includes(choice))$('manager').value=choice;
   $('status').textContent='';render();

@@ -176,18 +176,21 @@ function research(content){
  '<p>These figures compare starter points with full-season benchmarks. Draft totals include points scored for other managers after a trade. This comparison has no effect on GM Report grades.</p>'+content+'</details>';
 }
 function profileGrades(preview,year){
- const report=preview?.seasons.find(s=>s.year===year)?.reports.find(r=>r.manager===name);
+ const season=preview?.seasons.find(s=>s.year===year);
+ const report=season?.reports.find(r=>r.manager===name);
  if(!report) return '';
  const categories=[['draft','Draft'],['keeper','Keepers'],['trade','Trades'],['pickup','Pickups']];
- const rank=1+preview.seasons.find(s=>s.year===year).reports.filter(r=>r.overall.score>report.overall.score).length;
+ const rankFor=key=>report[key]?1+season.reports.filter(r=>r[key]?.score>report[key].score).length:null;
+ const rank=rankFor('overall');
+ const rankHref=key=>'../analytics/gm-report.html#'+new URLSearchParams({view:'board',rank:key,year,gm:name}).toString().replaceAll('&','&amp;');
  return '<section class="gm-scorecard" aria-label="Season grades">'+
-  '<div class="gm-head"><div><small>'+year+' · GM Report</small><strong>Overall · #'+rank+'</strong></div>'+
+  '<div class="gm-head"><div><small>'+year+' · GM Report</small><strong><a href="'+rankHref('overall')+'" aria-label="Overall owner leaderboard">Overall · #'+rank+' ›</a></strong></div>'+
   '<b>'+report.overall.letter+' <small>'+report.overall.score.toFixed(2)+'</small></b></div>'+
-  '<small>Decision grades weigh draft picks, keepers, trades and pickups. The lineup breakdown below measures points.</small>'+
+  '<small>Select a grade to see the league’s owner leaderboard.</small>'+
   '<div class="gm-categories">'+categories.filter(([key])=>key!=='keeper'||report.keeper).map(([key,label])=>{
    const grade=report[key];
-   return '<div><small>'+label+'</small><b>'+(grade?grade.letter:'—')+'</b><small>'+
-    (grade?grade.score.toFixed(2):'No trades')+'</small></div>';
+   return '<a href="'+rankHref(key)+'" aria-label="'+label+' owner leaderboard"><small>'+label+'</small><b>'+(grade?grade.letter:'—')+'</b><small>'+
+    (grade?grade.score.toFixed(2)+' · #'+rankFor(key):'No trades')+'</small></a>';
   }).join('')+'</div></section>';
 }
 function gmPanel(seasons,players,selected,grades){
@@ -311,7 +314,8 @@ async function gm(host){
   return s?[{...s,p}]:[];
  }).sort((a,b)=>b.points-a.points);
  const sides=trades.rows.filter(t=>t.manager===name).sort((a,b)=>b.year-a.year||b.transactionWeek-a.transactionWeek);
- host.innerHTML='<div id="gm-history">'+performance+'</div>'+'<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
+ host.innerHTML='<div id="gm-history">'+performance+'</div>'+'<h2>Lineup efficiency</h2><div id="gm-lineup-coverage"></div>'+
+ '<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
  legends.slice(0,5).map(s=>row('<a href="'+player(s.p.playerId)+'">'+esc(s.p.name)+'</a><small>'+s.starts+' starts</small>',n(s.points))).join('')+
  link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+
  '<h2>Draft history</h2><small>Available original draft receipts</small>'+
@@ -330,6 +334,11 @@ async function gm(host){
  }).join('')+
  link('../analytics/trade-museum.html?manager='+name,'Trade Museum')+link('../analytics/keeper-tracker.html?manager='+name,'Keeper rounds')+
  link('../analytics/manager-report-cards.html?manager='+name,'Manager report card');
+ const lineupHost=host.querySelector('#gm-lineup-coverage');
+ data('lineupHistory').then(doc=>{
+  const r=doc.managers.find(x=>x.manager===name);
+  if(r&&Number.isFinite(r.averageHindsightAccuracy))lineupHost.innerHTML=row('Hindsight efficiency · 2020–25',n(r.averageHindsightAccuracy)+'%')+'<small>'+r.comparableWeeks+' of '+r.observedWeeks+' weeks comparable. Pregame availability is incomplete. Excluded from GM grades.</small>';
+ }).catch(()=>{}).finally(()=>{lineupHost.innerHTML+=link('../analytics/manager-lineup-research.html?season=career&manager='+encodeURIComponent(name),'Start/Sit history')});
  if(seasons){
   const panel=host.querySelector('#gm-history');
   panel.onchange=e=>{

@@ -157,6 +157,13 @@ try{
   await adams.locator('summary').click();
   for(const phrase of ['WR6 through Week 4','64.00 points in 4 starts','+9.5 decision points','Overall grade impact +0.95','Draft category impact +2.37','Draft rank #27 of 130','Trade graded separately'])
    assert.ok((await adams.innerText()).includes(phrase),phrase);
+  const rankLinks=page.locator('.gm-scorecard a[href*="view=board"]');
+  assert.equal(await rankLinks.count(),5);
+  for(const key of ['overall','draft','keeper','trade','pickup']){
+   const rankLink=page.locator('.gm-scorecard a[href*="rank='+key+'"]');
+   const params=new URLSearchParams((await rankLink.getAttribute('href')).split('#')[1]);
+   assert.equal(params.get('year'),'2026');assert.equal(params.get('gm'),'Stilly');assert.equal(params.get('rank'),key);
+  }
   const linkedDeal=page.locator('#gm-history [data-trade-decision="1413584172332654592"]');
   assert.equal(await linkedDeal.locator('.gm-trade-grade strong').textContent(),'B+');
   assert.match(await linkedDeal.innerText(),/89\.65\/100.*Provisional/s);

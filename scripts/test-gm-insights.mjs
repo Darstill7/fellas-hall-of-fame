@@ -8,12 +8,12 @@ globalThis.fetch=async url=>{
  assert.equal(url.protocol,'file:');
  return new Response(await readFile(url));
 };
-const inputs=await Promise.all(['gmGradesPreview','seasonGuide','seasonEndings','gmEvidenceV1'].map(loadLeagueData));
+const inputs=await Promise.all(['gmGradesPreview','seasonGuide','seasonEndings','gmEvidenceV1','tradeGrades'].map(loadLeagueData));
 globalThis.fetch=fetchBefore;
 const result=buildInsights(...inputs);
 const [past,current]=result.seasons.slice(-2);
 for(const season of result.seasons){
- assert.equal(season.awards.length,season.year<2025?6:8);
+ assert.equal(season.awards.length,season.year<2025?7:8);
  for(const r of season.reports){
   assert.equal(r.history.length,result.seasons.filter(s=>s.year<=r.year&&s.reports.some(x=>x.manager===r.manager)).length);
   assert.equal(r.moves.filter(x=>x.source==='trade').length,r.trades);
@@ -32,7 +32,7 @@ assert.equal(result.records.length,8);
 assert.equal(past.reports.find(x=>x.manager==='Scott').finish,1);
 assert.equal(past.reports.find(x=>x.manager==='Scott').trade,null);
 const stilly=current.reports.find(x=>x.manager==='Stilly');
-assert.deepEqual([stilly.regular,stilly.record,stilly.finish,stilly.context.overall.change],[6,'7–7',null,5.45]);
+assert.deepEqual([stilly.regular,stilly.record,stilly.finish,stilly.context.overall.change],[6,'7–7',null,5.71]);
 assert.equal(result.records.find(x=>x.title==='Most improved GM').winners[0].manager,'Stover');
 assert.ok(result.records.find(x=>x.title==='Longest A streak').winners.some(x=>x.manager==='Mitch'));
 const copy=structuredClone(inputs);
