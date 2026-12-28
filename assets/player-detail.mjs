@@ -59,22 +59,35 @@ async function historyPanel(section,id){
  const [drafts,adds,trades]=await Promise.all(['draftReceipts','acquisitionReceipts','trades'].map(loadLeagueData));
  const events=eventsFor(id,drafts,adds,trades);
  const eligible=new Set();
- const gm=await loadLeagueData('gmGradesPreview').catch(()=>null);
- for(const s of gm?.seasons??[])for(const r of s.receipts)if(String(r.id)===id&&r.source!=='trade')eligible.add([s.year,r.manager,r.tx+'/'+id].join('|'));
+ const actions=new Map();
+ function showDecision(e,action){
+  if(e.decision&&eligible.has([e.year,e.owner,e.decision].join('|')))action.append(link(' · GM decision ›','../analytics/gm-report.html#'+new URLSearchParams({gm:e.owner,year:e.year,decision:e.decision})));
+ }
  section.append(node('p','Sleeper drafts and keepers from '+drafts.rows.filter(d=>d.provider==='sleeper').map(d=>d.year).filter((y,i,a)=>a.indexOf(y)===i).join(' and ')+'. Recorded pickups and trades may leave gaps between owners.','player-context'));
  const list=node('ol',null,'pp-history');section.append(list);
  const paint=kind=>{
-  list.replaceChildren();
+  actions.clear();list.replaceChildren();
   for(const e of events.filter(e=>!kind||e.kind===kind)){
    const row=node('li'),action=node('div');action.append(node('strong',e.kind+' · '),manager(e.owner));
    action.append(e.trade?link(e.label+' ↗','../analytics/trade-museum.html?trade='+encodeURIComponent(e.trade)):node('small',e.label));
-   if(e.decision&&eligible.has([e.year,e.owner,e.decision].join('|')))action.append(link(' · GM decision ›','../analytics/gm-report.html#'+new URLSearchParams({gm:e.owner,year:e.year,decision:e.decision})));
+   actions.set(e,action);showDecision(e,action);
    row.append(node('time',e.date),action);list.append(row);
   }
   if(!list.children.length)list.append(node('li','No matching receipts.'));
  };
  if(events.length>5){const filter=select('Activity',[['','All activity'],...[...new Set(events.map(e=>e.kind))].map(x=>[x,x])]);filter.input.onchange=()=>paint(filter.input.value);list.before(filter.field)}
  paint('');
+ if(!events.some(e=>e.decision))return;
+ // Only fetch the full league grading inputs when someone reads roster history.
+ const observer=new IntersectionObserver(async entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  observer.disconnect();
+  const gm=await loadLeagueData('gmGradesPreview').catch(()=>null);
+  if(!gm||!section.isConnected)return;
+  for(const s of gm.seasons)for(const r of s.receipts)if(String(r.id)===id&&r.source!=='trade')eligible.add([s.year,r.manager,r.tx+'/'+id].join('|'));
+  actions.forEach((action,e)=>showDecision(e,action));
+ });
+ observer.observe(list);
 }
 function jump(target){
  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
