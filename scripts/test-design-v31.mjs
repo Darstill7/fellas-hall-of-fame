@@ -31,5 +31,9 @@ assert.equal(resolvePublishedCover('https://other.test/assets/cover.jpg',archive
 assert.equal(resolvePublishedCover('../assets/cover.jpg',archive,article),null);
 assert.equal(resolvePublishedCover('https://darstill7.github.io/fellas-hall-of-fame/tuesday-hangover/assets/a.jpg',archive,article),null);
 for(const p of ['analytics/power-ratings.html','analytics/expanded-records.html','seasons/unified-record-book.html'])assert(!/through Week [78]|THROUGH WEEK [78]/i.test(fs.readFileSync(p,'utf8')),p+' stale live coverage label');
-assert.match(fs.readFileSync('seasons/all-time-schedule-swap.html','utf8'),/Archived schedule-swap research.*not a live-season result/);
+const scheduleLab=fs.readFileSync('seasons/all-time-schedule-swap.html','utf8');
+assert.ok(scheduleLab.includes("loadLeagueData('scheduleIntelligence')"));
+assert.ok(scheduleLab.includes('compareSchedules(data,p.value,o.value)'));
+assert.ok(scheduleLab.includes('data.years[x].throughWeek'));
+assert.doesNotMatch(scheduleLab,/historicalScheduleSwap|Week 7 of 2026/);
 console.log('PASS: 53 canonical alias destinations, state preservation, trusted editorial covers and source-driven coverage labels.');
