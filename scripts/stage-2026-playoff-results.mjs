@@ -59,6 +59,7 @@ export function stage({week,state,league,matchups,bracket,preview,observedAt}){
  d.evidence=[{label:'NFL week',url:root+'state/nfl'},{label:'Completed scoring window',url:url+'/matchups/'+week},
   {label:'Winners bracket',url:url+'/winners_bracket'},...preview.evidence];
  for(const name of d.byes)assert(rows.get(name)?.matchup_id==null,'Bye team has a matchup');
+ const pending=[];
  for(const game of d.titleGames){
   const a=rows.get(game.home),b=rows.get(game.away);
   assert(a&&b&&Number.isInteger(a.matchup_id)&&a.matchup_id===b.matchup_id,'Pairing differs from preview');
@@ -70,13 +71,19 @@ export function stage({week,state,league,matchups,bracket,preview,observedAt}){
   const matches=bracket.filter(r=>r.r===week-14&&
     [r.t1,r.t2].includes(a.roster_id)&&[r.t1,r.t2].includes(b.roster_id));
   assert.equal(matches.length,1,'Missing or ambiguous bracket pairing');
-  assert.equal(rosterNames.get(matches[0].w),game.winner,'Unconfirmed bracket winner');
+  const {w,l}=matches[0];
+  const winner=game.winner===game.home?a.roster_id:b.roster_id;
+  const loser=winner===a.roster_id?b.roster_id:a.roster_id;
+  if(l!=null)assert.equal(String(l),String(loser),'Contradictory bracket loser');
+  if(w==null)pending.push(game.home+' vs '+game.away);
+  else assert.equal(String(w),String(winner),'Unconfirmed bracket winner');
  }
  for(const row of d.shitterBowl){
   row.weeks.push({week,points:points(row.manager)});
   row.cumulativePoints=row.weeks.reduce((sum,w)=>sum+cents(w.points),0)/100;
  }
  validatePostseasonEvidence(d);
+ if(pending.length)throw Object.assign(Error('Unconfirmed bracket winner, Week '+week+' '+pending.join(', ')),{code:'PENDING_WINNER'});
  return {status:'REVIEW_REQUIRED',observedProviderWeek:state.week,candidate:d};
 }
 

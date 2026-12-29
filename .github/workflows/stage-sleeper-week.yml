@@ -29,6 +29,20 @@ jobs:
       - name: Stage complete next week (skip expected not-yet-final cases)
         id: stage
         run: |
+          closed=$(node --input-type=module <<'JS'
+          import {regularSeasonClosed} from './scripts/regular-season-boundary.mjs';
+          import fs from 'node:fs';
+          const ledger=JSON.parse(fs.readFileSync('data/unified_record_book_2016_2026.json'));
+          console.log(regularSeasonClosed(ledger.games));
+          JS
+          )
+          if [ "$closed" = true ]; then
+            echo 'All 14 regular-season weeks verified. Playoffs use the postseason collector.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          elif [ "$closed" != false ]; then
+            exit 1
+          fi
           if node scripts/stage-sleeper-week.mjs > /tmp/sleeper-stage.log 2>&1; then
             cat /tmp/sleeper-stage.log
             echo 'ready=true' >> "$GITHUB_OUTPUT"

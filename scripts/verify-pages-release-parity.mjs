@@ -8,6 +8,9 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
 export const ownerPaths=[
+ 'analytics/franchise-encyclopedia.html',
+ 'assets/franchise-research.mjs',
+ 'data/keeper_ownership_snapshot_2026_v1.json',
  'analytics/what-if.html',
  'analytics/schedule-matrix.html',
  'seasons/all-time-schedule-swap.html',

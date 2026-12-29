@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {regularSeasonClosed} from './regular-season-boundary.mjs';
+const rows=JSON.parse(fs.readFileSync('data/unified_record_book_2016_2026.json')).games.filter(g=>g.year===2026&&g.stage==='regular');
+assert(regularSeasonClosed(rows));
+assert(!regularSeasonClosed(rows.filter(g=>g.week<14)));
+assert.throws(()=>regularSeasonClosed(rows.slice(1)));
+assert.throws(()=>regularSeasonClosed([{...rows[0],home:rows[0].away},...rows.slice(1)]));
+assert.throws(()=>regularSeasonClosed([{...rows[0],homeScore:null},...rows.slice(1)]));
+assert.throws(()=>regularSeasonClosed([...rows,{...rows[0],week:15}]));
+console.log('Verified regular season closure and partial, duplicate, missing and extra game cases');
