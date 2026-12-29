@@ -1,0 +1,75 @@
+{
+  "year": 2026,
+  "week": 16,
+  "publication": "Tuesday Hangover",
+  "status": "commissioner-approved-editorial-review-central-receipt-pending",
+  "sourceCommit": "d62a4c785b758190f92b9a7f640d2b4318c0224b",
+  "evidenceCommit": null,
+  "sourceNote": "Sleeper via Flaim reported all five matchups final. Central Week 16 receipt missing on main; do not publish any article until separate verified data release and production parity complete. Commissioner authorized one-time release without re-enabling periodic automation.",
+  "checked": [
+    "Provider results and starter scores independently retrieved",
+    "Historical championship-bracket archive, Week 6 rematches and final regular-season snapshot",
+    "Thursday picks 3–2 ATS, 3–2 totals",
+    "HTML static checks: no duplicate IDs, all local anchors resolve, two fictional quotes, score arithmetic verified",
+    "Social JPEG 1200×630 and 245791 bytes"
+  ],
+  "pending": [
+    "One-time successful central collector stage on current main; verified candidate data PR and parity",
+    "Canonical evidence rendering and editorial archive entry",
+    "Actual browser tests and full CI on final release candidate"
+  ],
+  "scores": {
+    "Mitch": 144.94,
+    "JMid": 104.64,
+    "Tony": 116.2,
+    "Stew": 108.5,
+    "Stilly": 100.92,
+    "Birch": 78.94,
+    "Scott": 87.6,
+    "Stover": 61.34,
+    "Thommy": 69.4,
+    "Kuhl": 83.94
+  },
+  "shitterBowl": {
+    "Kuhl": 163.22,
+    "Stover": 165.94,
+    "Thommy": 173.08,
+    "Scott": 231.4
+  },
+  "copy": {
+    "title": "Two Funerals and a Championship",
+    "dek": "Stew won ten straight. JMid dug himself out of 1–5. Neither managed to survive Christmas.",
+    "lead": [
+      "I hope Stew and JMid enjoyed their Christmas, because I sure as hell enjoyed mine.",
+      "Not as much as Mitch and Tony did, obviously. But if my reward for finishing fifth is getting to sit here and write about what happened to these two, I suppose the season wasn’t a complete waste.",
+      "The championship preview is Thursday. Today, we have two bodies to identify."
+    ],
+    "stew": [
+      "Remember when we were all wondering whether Stew was ever going to lose again? Turns out we just needed to wait until it would do the most damage.",
+      "Eleven wins, ten in a row, a career-best 1,783.88 regular-season points and a first-round bye. The poor bastard spent nearly three months convincing us that Worst Team on Paper! was a joke. Then he played exactly one postseason matchup.",
+      "He even drew Tony, a man he had beaten by 39.72 in October. If somebody had handed Stew that matchup when the playoffs began, he’d have been delighted. I’m delighted too, but for considerably different reasons.",
+      "Before we go any further, I owe the New Orleans Saints defense an apology. Not Stew. The Saints. We spent Thursday laughing at the $35 waiver claim, and they gave him thirteen perfectly respectable points. Tony got twenty out of Carolina for free. The entire difference was seven points, and Stew lost by 7.70. He can’t even blame the receipt.",
+      "Gunnar Helm gave him 1.20. He was a $0 claim, so at least one of Stew’s purchases performed in line with its price.",
+      "What really gets me is his postseason record. In 2019 he beat Mitch by 79.42 in the semifinals and proceeded to lose the championship by 4.72. In 2022 he returned to the final and produced 48.16 points. This year, you have to admire the efficiency: he’s managed to disappoint himself a full week earlier.",
+      "Both of Stew’s career championship-bracket victories came against Mitch. Every other manager he has faced in the title bracket has beaten him. This week he got Tony. For once, the historical data was trying to help you, Stew.",
+      "I’ve spent more time than I care to admit looking at his historical results. Three top-two seeded teams. Two trips to the championship. Eleven seasons. Zero trophies. The league has practically given him tenure at this point, but unfortunately for Stew, tenure does not come with a ring."
+    ],
+    "stewQuote": "“We’re exploring whether the first-round bye can be extended through the entire postseason. We’ve been excellent in games we haven’t actually had to play.”",
+    "jmid": [
+      "I will give JMid credit for the turnaround. At 1–5, I had mentally filed his season under offseason business. He went 7–1 over the final eight regular-season games and beat Birch in the quarterfinal. He earned his spot. There is no need to rewrite that just because the ending was fucking awful.",
+      "In his first meeting with Mitch in October, he lost by 40.04. Ten weeks later, after all that trading, lineup tinkering and genuine progress, he lost the rematch by 40.30.",
+      "An entire season of self-improvement, and the man got a quarter of a point worse.",
+      "To be fair to JMid, Joe Burrow, Garrett Wilson and Tony Pollard combined for 61.58. They weren’t the problem. It was everyone else who was apparently still at the family Christmas party. George Kittle contributed 3.70, Brian Robinson 4.20 and Elic Ayomanor 5.70.",
+      "Then there’s Mitch’s lineup: five players over twenty. Take away Josh Allen’s 26.14 and Justin Jefferson’s 8.90, purely for the sake of this little exercise, and Mitch still wins 109.90–104.64. I’m sorry, JMid. I was curious. I wish I hadn’t checked.",
+      "In 2024, he lost his semifinal to Thommy by 2.30. You can spend an entire offseason replaying a loss like that in your head. This one should save him some time. There wasn’t much left to replay.",
+      "Two opening-round wins in three seasons. Two semifinal losses. No championship appearances. I’m not ready to call him the next Stew yet. I’m just saying that if you’re Stew, it must be a relief to see the league developing some young talent in your particular specialty."
+    ],
+    "jmidQuote": "“After 2024, we made it a priority not to lose another close semifinal. The boys executed the plan.”",
+    "commissioner": "The Commissioner beat Birch 100.92–78.94 and secured fifth place. I have asked the league historians to record this in the smallest font available.",
+    "bowl": "Kuhl actually outscored both Gurt and Thommy this week. The man went 1–13 and still might hand someone else the trophy nobody wants. Gurt is 2.72 points clear of him, Thommy is only 9.86 clear. Scott, meanwhile, has banked 231.40. One more week, gentlemen. Set your fucking lineups.",
+    "records": "Stew’s 79.42-point semifinal victory over Mitch in 2019 remains the largest verified single-week semifinal margin in the completed 2016–2025 championship-bracket archive. This year he recorded his first semifinal loss. JMid’s 40.30-point defeat does not break that margin record; it does mean Mitch beat him by forty-plus points twice in the same season.",
+    "picks": "The Christmas paper backed Mitch to advance and backed Stew in the other semifinal. One of those predictions made me look very smart. The other one made me look like Stew. Against the spread, the paper went 3–2; on totals, 3–2. Fair enough. See you Thursday.",
+    "close": "Congratulations to Mitch and Tony. You get the full championship treatment on Thursday. For now, let me thank Stew and JMid for taking what could have been an extremely boring Tuesday and making it into something worth reading. I couldn’t have done it without you. Unfortunately, you couldn’t do it either.",
+    "teaser": "Two funerals. Zero sympathy. Stew’s ten-game streak is dead. JMid’s comeback ended with another forty-point beating. The obituaries are in."
+  }
+}
