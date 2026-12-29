@@ -143,7 +143,7 @@ try{
  if(ranked.length){
   for(const width of [390,1280]){
    const page=await browser.newPage({viewport:{width,height:900}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(base+'analytics/draft-intelligence.html');
+   await page.goto(base+'analytics/draft-intelligence.html?year=2025');
    const draft=page.locator('#steal-rows small a[href*="player-directory-preview.html"]').first();await draft.waitFor();
    const named=page.locator('#steal-rows strong a').first();
    assert.equal(await named.getAttribute('href'),await draft.getAttribute('href'));

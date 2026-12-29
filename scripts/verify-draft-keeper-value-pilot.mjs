@@ -66,10 +66,11 @@ assert.equal(woody.starts,3);assert.ok(tol(woody.startedPoints,25.9)&&tol(woody.
 assert.ok(tol(woody.peerMedianStartedPoints,0)&&tol(woody.pointsAbovePeerMedian,25.9));
 const page=fs.readFileSync('analytics/draft-keeper-value.html','utf8');
 const hub=fs.readFileSync('assets/league-data.mjs','utf8');
-assert.ok(page.includes("loadLeagueData('draftKeeperValue')")&&hub.includes("draftKeeperValue:'draft_keeper_value_pilot_2025_2026w8_v1.json'"),'Value page must load audited source through shared data access');
+const adapter=fs.readFileSync('assets/draft-slot-returns.mjs','utf8');
+assert.ok(page.includes('m.loadResearch()')&&adapter.includes("data('draftKeeperValue')")&&adapter.includes('regularResearch(board,draft,ledger,trades,owner)')&&hub.includes("draftKeeperValue:'draft_keeper_value_pilot_2025_2026w8_v1.json'"),'Value page must load audited source through shared data access');
 assert.ok(page.includes('Keeper decision grade: not yet verified'),'Research grade disclaimer required');
 assert.ok(page.includes('Bench points')||page.includes('bench scoring'),'Bench scoring exclusion required');
-assert.ok(page.includes('Round 13'),'Woody benchmark must be prominent');
+assert.ok(page.includes("p.player==='Woody Marks'")&&page.includes('pick.round')&&page.includes('pick.startedPoints')&&woody.round===13,'Woody benchmark must be prominent');
 assert.ok(page.includes('id="manager-value-ranking"')&&page.includes('Manager Draft Value per Pick')&&
  page.includes('const updateManagerRanking=year=>')&&page.includes('data-value-manager'),
  'Interactive ten-manager value-per-pick ranking is missing');
@@ -164,7 +165,7 @@ assert.equal(report.keeperResearch.roundSlotProxyStatus,'descriptive_only_not_de
 
 const researchPage=fs.readFileSync('analytics/draft-intelligence.html','utf8');
 assert.ok(researchPage.includes("loadLeagueData('draftIntelligence')")&&hub.includes("draftIntelligence:'draft_intelligence_research_2025_2026w8_v1.json'"));
-assert.ok(researchPage.includes('Keeper value vs. keeper decisions')&&researchPage.includes('no final grades')||researchPage.includes('No 2026 grades before season end.'));
+assert.ok(researchPage.includes('Keeper value vs. keeper decisions')&&researchPage.includes('Not official keeper decision grades')&&researchPage.includes('2026 regular season')&&!researchPage.includes('Week 8'));
 assert.ok(fs.readFileSync('analytics/draft-value-lab.html','utf8').includes('draft-intelligence.html'));
 assert.ok(fs.readFileSync('analytics/draft-keeper-value.html','utf8').includes('draft-intelligence.html'));
 console.log('DRAFT + KEEPER PILOT VERIFIED: 260 nonkeeper draft receipts (2025/2026), 20 keeper observations, 2026 Week 7–8 original-team starts, source-backed value and no fabricated keeper grade.');

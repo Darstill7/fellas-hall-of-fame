@@ -24,3 +24,21 @@ for(const m of current.managerGrades){
  assert.equal(m.byRound.length,13);
 }
 console.log('Verified regular-season draft and keeper research');
+
+import {loadLeagueData} from '../assets/league-data.mjs';
+import {compareSchedules} from '../assets/schedule-comparison.mjs';
+const data=await loadLeagueData('scheduleIntelligence');
+const names=new Set(Object.values(data.years).flatMap(y=>y.teams));
+let comparisons=0;
+for(const manager of names)for(const opponent of names){
+ for(const row of compareSchedules(data,manager,opponent)){
+  const season=data.years[row.year];
+  const cell=season.matrix.find(r=>r.team===manager&&r.schedule===opponent);
+  assert.equal(row.details.length,cell.games);
+  assert.deepEqual([row.altW,row.altL,row.altT],[cell.w,cell.l,cell.t]);
+  if(manager===opponent)assert.equal(row.change,0);
+  comparisons++;
+ }
+}
+assert.equal(compareSchedules(data,'Stilly','Stew').find(r=>r.year===current.year).details.length,current.throughWeek);
+console.log('Verified',comparisons,'schedule comparisons');

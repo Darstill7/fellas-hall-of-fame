@@ -35,5 +35,14 @@ for(const engine of [chromium,webkit]){
    }
    assert.deepEqual(errors,[]);
   }
+  await page.goto('http://127.0.0.1:8181/analytics/schedule-matrix.html');
+  await page.waitForSelector('#matrix td');
+  assert.equal(await page.locator('#year').inputValue(),'2026');
+  await page.goto('http://127.0.0.1:8181/analytics/what-if.html');
+  await page.waitForSelector('#years td');
+  await page.goto('http://127.0.0.1:8181/seasons/all-time-schedule-swap.html');
+  await page.selectOption('#season','2026');
+  assert.equal(await page.locator('#cards strong').last().textContent(),'14');
+  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 }

@@ -8,6 +8,12 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
 export const ownerPaths=[
+ 'analytics/what-if.html',
+ 'analytics/schedule-matrix.html',
+ 'seasons/all-time-schedule-swap.html',
+ 'assets/alternate-history-what-if.js',
+ 'assets/schedule-matrix.js',
+ 'assets/schedule-comparison.mjs',
  'analytics/draft-keeper-value.html',
  'analytics/draft-legends.html',
  'analytics/manager-draft-report-cards.html',
