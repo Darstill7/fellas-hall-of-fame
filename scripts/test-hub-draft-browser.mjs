@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+import fs from 'node:fs';
+import {loadResearch} from '../assets/draft-slot-returns.mjs';
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async url=>new Response(fs.readFileSync(url));
+const {archive,pilot}=await loadResearch();
+globalThis.fetch=originalFetch;
+const leader=archive.seasonSummaries.find(s=>s.year===2026).managerGrades[0].pointsAbovePeerMedian.toFixed(2);
+const example=pilot.draftPicks.find(p=>p.year===2026&&p.player==='Woody Marks').startedPoints.toFixed(2);
+for(const engine of [chromium,webkit]){
+ const browser=await engine.launch();
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  for(const [route,selector,needle] of [
+   ['draft-intelligence','#manager-rows',leader],
+   ['draft-legends','#legend-cards','Round'],
+   ['manager-draft-report-cards','#cards',leader],
+   ['draft-keeper-value','#pick-feature',example]
+  ]){
+   console.log(engine.name(),route);
+   await page.goto('http://127.0.0.1:8181/analytics/'+route+'.html');
+   const panel=page.locator(selector);
+   await page.waitForFunction(([s,t])=>document.querySelector(s)?.textContent.includes(t),[selector,needle],{timeout:15000});
+   assert.doesNotMatch(await panel.textContent(),/undefined|NaN|Week 8/);
+   const toggle=page.locator('button[data-year="2025"]');
+   if(await toggle.count()){
+    const original=await panel.textContent();
+    await toggle.click();
+    assert.notEqual(await panel.textContent(),original);
+    await page.locator('button[data-year="2026"]').click();
+    assert((await panel.textContent()).includes(needle));
+   }
+   assert.deepEqual(errors,[]);
+  }
+ }finally{await browser.close()}
+}

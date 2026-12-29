@@ -8,6 +8,14 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
 export const ownerPaths=[
+ 'analytics/draft-keeper-value.html',
+ 'analytics/draft-legends.html',
+ 'analytics/manager-draft-report-cards.html',
+ 'assets/draft-research.mjs',
+ 'assets/draft-slot-returns.mjs',
+ 'assets/draft-returns.mjs',
+ 'data/fellas-central-draft-receipts-v1.json',
+ 'data/fellas-central-player-starts-v1.json',
  'data/fellas-central-owner-v1.json',
  'data/current-rosters-v1.json',
  'data/fellas-central-roster-budget-2026.json',
