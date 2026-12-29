@@ -35,6 +35,18 @@ for(const engine of [chromium,webkit]){
    }
    assert.deepEqual(errors,[]);
   }
+  await page.goto('http://127.0.0.1:8181/analytics/franchise-encyclopedia.html?manager=Tom');
+  await page.waitForSelector('#players tr');
+  assert.equal(await page.locator('#manager').inputValue(),'Thommy');
+  assert.equal(await page.locator('#manager option').count(),10);
+  for(const manager of await page.locator('#manager option').allTextContents()){
+   await page.selectOption('#manager',manager);
+   assert.equal(await page.locator('#players tr a').count(),10);
+   assert.equal(await page.locator('#rush article').count(),4);
+   assert((await page.locator('#profile').getAttribute('href')).includes('manager='+manager));
+   assert((await page.locator('#transactions a[href*="trade-museum.html"]').count())>0);
+   assert.doesNotMatch(await page.locator('main').textContent(),/NaN|undefined|through Week 6/);
+  }
   await page.goto('http://127.0.0.1:8181/analytics/schedule-matrix.html');
   await page.waitForSelector('#matrix td');
   assert.equal(await page.locator('#year').inputValue(),'2026');

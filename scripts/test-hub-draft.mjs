@@ -42,3 +42,20 @@ for(const manager of names)for(const opponent of names){
 }
 assert.equal(compareSchedules(data,'Stilly','Stew').find(r=>r.year===current.year).details.length,current.throughWeek);
 console.log('Verified',comparisons,'schedule comparisons');
+
+import {franchiseResearch} from '../assets/franchise-research.mjs';
+const research=await franchiseResearch();
+const career=await loadLeagueData('playerCareerPreview');
+const sides=(await loadLeagueData('tradeGrades')).rows;
+assert.equal(research.coverage.throughWeek,current.throughWeek);
+assert.equal(Object.keys(research.managers).length,10);
+for(const [name,team] of Object.entries(research.managers)){
+ const totals=career.players.flatMap(p=>p.managerProduction.filter(r=>r.manager===name));
+ assert.equal(team.playerCount,totals.length);
+ assert.deepEqual(team.playerHistory.map(p=>p.starterPoints),totals.map(p=>p.points).sort((a,b)=>b-a).slice(0,10));
+ const scores=sides.filter(r=>r.manager===name&&r.candidate).map(r=>r.candidate.score);
+ assert.equal(team.bestTradeCandidate.candidate.score,Math.max(...scores));
+ if(scores.length>1)assert.equal(team.worstTradeCandidate.candidate.score,Math.min(...scores));
+ assert.equal(team.bestWaiverCandidate.manager,name);
+}
+console.log('Verified player totals, pickups and Matrix leaders for ten franchises');

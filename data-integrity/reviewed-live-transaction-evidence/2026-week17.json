@@ -1,0 +1,23 @@
+{
+  "schema": "fellas-live-transaction-observation-v1",
+  "league": "1340027406009761792",
+  "year": 2026,
+  "week": 17,
+  "observedAt": "2026-12-29T21:13:25.392Z",
+  "finalizedScoringThroughWeek": 14,
+  "source": "Sleeper explicit postseason transaction window",
+  "providerRowCount": 0,
+  "pendingRowCount": 0,
+  "transactionWindow": {
+    "week": 17,
+    "count": 0,
+    "ok": true
+  },
+  "completedTransactions": [],
+  "waiverReceipts": [],
+  "acquisitionWeek": {
+    "week": 17,
+    "tx": []
+  },
+  "rawTransactions": []
+}

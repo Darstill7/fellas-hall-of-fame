@@ -25,7 +25,8 @@ windows[week]??=[];
 const snapshot={teams,windows,week};
 const at=new Date(Date.parse(proof.collectedAt)+7*86400000).toISOString();
 // This fixture exercises a normal waiver. A keeper transfer is a separate review event.
-const protectedIds=new Set(read('data-integrity/keeper-2026-transaction-source-v1.json').rows.map(k=>k.playerId));
+const protectedIds=new Set(read('data/keeper_ownership_snapshot_2026_v1.json').rows.map(k=>k.playerId));
+assert.equal(protectedIds.size,20);assert([...protectedIds].every(id=>typeof id==='string'&&id.length));
 const eligible=r=>r.players.find(id=>!protectedIds.has(id)&&![...r.starters,...r.reserve,...r.taxi].includes(id));
 const t=teams.find(r=>r.used<100&&eligible(r));
 assert(t,'Need a funded team with a nonkeeper bench player for the waiver fixture');
