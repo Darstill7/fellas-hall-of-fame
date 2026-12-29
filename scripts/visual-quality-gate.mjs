@@ -252,10 +252,10 @@ try{
          first:document.querySelector('#draft-rows tr')?.textContent,
          note:document.querySelector('#draft-coverage')?.textContent
         }));
-        if(pick.count<5||pick.keeperCount!==20||!pick.note?.includes('Week 8'))
+        if(pick.count!==130||pick.keeperCount!==20||!pick.note?.includes('Completed 2026 regular season'))
          findings.push(engine+' '+width+' draft/keeper research loading or coverage failure '+JSON.stringify(pick));
         const managerRanking=await page.locator('#manager-value-ranking .manager-value-row').evaluateAll(rows=>rows.map(x=>({name:x.querySelector('.manager-name')?.textContent,height:x.getBoundingClientRect().height})));
-        if(managerRanking.length!==10||managerRanking[0]?.name!=='Mitch'||managerRanking.some(x=>x.height<44))
+        if(managerRanking.length!==10||managerRanking[0]?.name!=='Birch'||managerRanking.some(x=>x.height<44))
          findings.push(engine+' '+width+' manager Value Points per Pick ranking incomplete or touch targets too small '+JSON.stringify(managerRanking));
         await page.locator('#manager-value-ranking [data-value-manager="Mitch"]').click();
         if(await page.locator('#draft-manager').inputValue()!=='Mitch')
@@ -263,7 +263,7 @@ try{
         await page.locator('#draft-manager').selectOption('Stilly');
         await page.locator('#draft-position').selectOption('RB');
         const woody=await page.locator('#draft-rows').textContent();
-        if(!woody.includes('Woody Marks')||!woody.includes('25.90')||!woody.includes('Round 13'))
+        if(!woody.includes('Woody Marks')||!woody.includes('47.80')||!woody.includes('Round 13'))
          findings.push(engine+' '+width+' Woody Marks 2026 verified pick value missing');
         await page.locator('#keeper-manager').selectOption('Stilly');
         const keeper=await page.locator('#keeper-rows').textContent();
@@ -923,7 +923,7 @@ try{
        if(width===390&&route==='analytics/draft-intelligence.html'){
         const reader=await context.newPage();
         try{
-         await reader.goto(baseUrl+route,{waitUntil:'domcontentloaded',timeout:15000});
+         await reader.goto(baseUrl+route+'?year=2025',{waitUntil:'domcontentloaded',timeout:15000});
          await reader.locator('#manager-rows tr').first().waitFor({timeout:15000});
          await reader.waitForFunction(()=>document.querySelectorAll('#manager-rows tr').length===10,{timeout:15000});
          const firstGrade=await reader.locator('#manager-rows tr').first().innerText();
@@ -939,11 +939,11 @@ try{
          if(!stillyEvidence.includes('Stilly')||!stillyEvidence.includes('D\'Andre Swift'))
           throw Error('Manager pick-level evidence missing the sourced 2025 Stilly examples');
          await reader.locator('button[data-year="2026"]').click();
-         await reader.waitForFunction(()=>document.querySelector('#manager-rows tr')?.textContent?.includes('Mitch'),{timeout:10000});
-         if(!await reader.locator('#manager-rows').innerText().then(t=>t.includes('Pending')))
-          throw Error('Incomplete 2026 season must not show final manager draft grades');
-         const woody=await reader.locator('#woody-feature').innerText();
-         if(!woody.includes('Woody Marks')||!woody.includes('25.90')||!woody.includes('Round 13'))
+         const leader=await reader.locator('#manager-rows tr').first().textContent();
+         if(!leader.includes('Birch')||!leader.includes('700.87')||!leader.includes('See GM'))
+          throw Error('Regular-season return leader or GM reference missing');
+         const woody=await reader.locator('#steal-rows tr').filter({hasText:'Woody Marks'}).textContent();
+         if(!woody.includes('47.80')||!woody.includes('13')||!woody.includes('Stilly'))
           throw Error('Woody Marks verified late-round research missing');
          if(await reader.locator('#keeper-rows tr').count()!==10)
           throw Error('Keeper opportunity-cost research must cover ten managers');
@@ -955,6 +955,7 @@ try{
        }
        if(route==='analytics/draft-legends.html'){
         await page.waitForFunction(()=>document.querySelectorAll('#legend-cards .feature').length>0,{timeout:12000});
+        await page.locator('button[data-year="2025"]').click();
         const year2025=await page.locator('#legends-heading').innerText();
         const text2025=await page.locator('#legend-cards').innerText();
         const keeper=await page.locator('#keeper-status').innerText();
@@ -967,10 +968,10 @@ try{
         const steals2025=await page.locator('#steals-body tr').count();
         if(steals2025<3)throw Error('Verified 2025 late-round steals missing');
         await page.locator('button[data-year="2026"]').click();
-        if(!await page.locator('#legends-heading').innerText().then(t=>t.includes('W8')))
-          throw Error('2026 draft legends must be provisional');
+        if(!await page.locator('#legends-heading').textContent().then(t=>t.includes('2026 Draft Legends')))
+          throw Error('2026 regular-season legends missing');
         const stealRows2026=await page.locator('#steals-body tr').count();
-        if(stealRows2026<3)throw Error('Verified provisional 2026 steals missing');
+        if(stealRows2026<3)throw Error('Verified regular-season 2026 steals missing');
         if(!await page.locator('#steals-body').innerText().then(t=>t.includes('Woody Marks')))
           throw Error('Woody Marks source-backed Round 13 feature missing');
         if(!await page.locator('#miss-cards .feature').count())
@@ -997,8 +998,9 @@ try{
           }finally{await focused.close();}
          }
         }
-        if(!await page.locator('#cards .section-label').allTextContents().then(a=>a.some(t=>/2026\s*[—–-]\s*provisional\s+through\s+Week\s*8/i.test(t))))
-          throw Error('Incomplete 2026 draft season must remain provisional');
+        if(await page.locator('#cards .section-label').filter({hasText:'2026 regular season'}).count()!==10||
+           await page.locator('#cards a[href*="gmYear=2026"]').count()!==10)
+          throw Error('Each manager needs regular-season results and a GM link');
        }
        if(route==='hall/playoff-heroes.html'){
         await page.waitForFunction(()=>document.querySelectorAll('#hero-grid .hero-card').length===3,{timeout:12000});
