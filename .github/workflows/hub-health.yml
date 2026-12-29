@@ -21,6 +21,10 @@ jobs:
       - run: node scripts/check-hub-boundary.mjs
         env:
           HUB_BASE: ${{ github.event.pull_request.base.sha }}
+      - run: node scripts/test-season-boundary.mjs
+      - run: node scripts/build-2026-shitter-bowl.mjs --check
+      - run: node scripts/build-roster-budget-2026.mjs --check
+      - run: node scripts/test-roster-refresh.mjs
       - run: node scripts/test-hub-draft.mjs
       - run: node scripts/check-hub.mjs --inventory
       - run: node scripts/build-commissioner-health.mjs

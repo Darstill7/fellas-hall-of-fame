@@ -84,7 +84,13 @@ export async function plan(get,readReceipt,now){
    assert(!saved,'Clock precedes published result');
    return {status:'NOT_FINAL',changes};
   }
-  const result=stage({week:w,state,league,bracket,matchups:rows,preview,observedAt:now}).candidate;
+  let result;
+  try{
+   result=stage({week:w,state,league,bracket,matchups:rows,preview,observedAt:now}).candidate;
+  }catch(error){
+   if(saved||error.code!=='PENDING_WINNER')throw error;
+   return {status:'BRACKET_PENDING',week:w,reason:error.message,changes:[]};
+  }
   const summary=validate(result);
   if(w===17)assert.equal(summary.lowestCumulative.length,1,'Tied Shitter Bowl requires a ruling');
   if(saved){
@@ -110,6 +116,11 @@ export async function sync({probe=false,check=false}={}){
  };
  const now=new Date().toISOString();
  const batch=await plan(get,load,now);
+ if(batch.status==='BRACKET_PENDING'){
+  if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Publication held\n'+batch.reason+'\n');
+  console.warn(batch.reason);
+  assert(!check,'Cannot certify a candidate with pending winners');
+ }
  if(check)assert(!batch.changes.length,'Candidate no longer covers current results');
  const files=batch.changes.map(d=>path(d.week,d.status));
  if(files.length&&!probe){

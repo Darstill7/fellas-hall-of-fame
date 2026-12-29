@@ -1,7 +1,7 @@
 name: Fellas postseason sync 2026
 on:
   schedule:
-    - cron: '12 8,9,14 * 12,1 *'
+    - cron: '12 8,9,14,19,23 * 12,1 *'
   workflow_dispatch:
   pull_request:
     paths:
@@ -40,8 +40,11 @@ jobs:
         if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'automation/postseason-2026-')
         run: node scripts/sync-postseason-2026.mjs --check
       - name: Rehearse the installed collector without writes
-        if: github.event_name == 'pull_request' && github.head_ref == 'development/weekly-postseason-sync'
-        run: node scripts/sync-postseason-2026.mjs --probe
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'automation/postseason-2026-') && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == 'main'
+        run: |
+          if [[ $(date -u +%Y%m%d) < 20270116 ]]; then
+            node scripts/sync-postseason-2026.mjs --probe
+          fi
   stage:
     needs: verify
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
