@@ -17,7 +17,7 @@ export function slotLimits(board,weeks){
 }
 const cents=v=>Math.round(100*v)/100;
 export function pricePicks(pilot,board){
- const limits={2025:slotLimits(board,14),2026:slotLimits(board,8)};
+ const limits={2025:slotLimits(board,14),2026:slotLimits(board,pilot.throughWeek??8)};
  return {...pilot,draftPicks:pilot.draftPicks.map(p=>{
   if(p.keeper)return p;
   const limit=limits[p.year][p.round-1];
@@ -45,11 +45,23 @@ export function reports(archive,pilot){
  });
  return {...archive,seasonSummaries};
 }
+export async function loadResearch(source){
+ const {loadLeagueData:data}=await import('./league-data.mjs');
+ const [{regularResearch},history,legacy,board,draft,ledger,trades,owner]=await Promise.all([
+  import('./draft-research.mjs'),source??data('draftIntelligence'),data('draftKeeperValue'),
+  ...['draftProduction','draftReceipts','playerStarts','trades','ownerHub'].map(data)
+ ]);
+ const current=regularResearch(board,draft,ledger,trades,owner);
+ const pilot=pricePicks({throughWeek:owner.throughWeek,keeperObservations2026:current.keeperObservations2026,
+  draftPicks:[...legacy.draftPicks.filter(p=>p.year===2025),...current.draftPicks]},board);
+ const archive=reports({archive2020to2024:history.archive2020to2024,espnArchive2016to2019:history.espnArchive2016to2019,
+  keeperResearch:{season2025:history.keeperResearch.season2025,season2026:current.keepers},
+  seasonSummaries:[history.seasonSummaries.find(s=>s.year===2025),current.summary]},pilot);
+ return {archive,pilot,board};
+}
 export async function loadReturns(source){
  const {loadLeagueData:data}=await import('./league-data.mjs');
- const [archive,pilot,board]=await Promise.all([source??data('draftIntelligence'),data('draftKeeperValue'),data('draftProduction')]);
- const priced=pricePicks(pilot,board);
- const results=reports(archive,priced);
+ const {archive:results,pilot:priced,board}=await loadResearch(source);
  const [{gmHistory},{fellasLeague},draft,trades,ledger,adds,schedule,career]=await Promise.all([
   import('./gm-performance.mjs'),import('./league-config.mjs'),
   ...['draftReceipts','trades','playerStarts','acquisitionReceipts','matchups','playerCareerPreview'].map(data)

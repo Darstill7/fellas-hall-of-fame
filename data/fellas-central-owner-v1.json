@@ -318,6 +318,8 @@
           "position": "WR",
           "starts": 11,
           "startedPoints": 87.8,
+          "positionalStarterMedianPoints": 107.35,
+          "pointsAbovePositionalMedian": -19.55,
           "transferredDuringSeason": false,
           "tradeIds": []
         },
@@ -328,6 +330,8 @@
           "position": "RB",
           "starts": 9,
           "startedPoints": 80.1,
+          "positionalStarterMedianPoints": 109.2,
+          "pointsAbovePositionalMedian": -29.1,
           "transferredDuringSeason": false,
           "tradeIds": []
         }
@@ -353,6 +357,8 @@
           "position": "WR",
           "starts": 4,
           "startedPoints": 49.7,
+          "positionalStarterMedianPoints": 39.55,
+          "pointsAbovePositionalMedian": 10.15,
           "transferredDuringSeason": true,
           "tradeIds": []
         },
@@ -363,6 +369,8 @@
           "position": "WR",
           "starts": 1,
           "startedPoints": 7.2,
+          "positionalStarterMedianPoints": 8.8,
+          "pointsAbovePositionalMedian": -1.6,
           "transferredDuringSeason": true,
           "tradeIds": []
         }
@@ -388,6 +396,8 @@
           "position": "WR",
           "starts": 6,
           "startedPoints": 79.6,
+          "positionalStarterMedianPoints": 58.5,
+          "pointsAbovePositionalMedian": 21.1,
           "transferredDuringSeason": true,
           "tradeIds": [
             "1427488044335788032"
@@ -400,6 +410,8 @@
           "position": "QB",
           "starts": 4,
           "startedPoints": 23.62,
+          "positionalStarterMedianPoints": 71.02,
+          "pointsAbovePositionalMedian": -47.4,
           "transferredDuringSeason": true,
           "tradeIds": [
             "1427488044335788032"
@@ -427,6 +439,8 @@
           "position": "WR",
           "starts": 13,
           "startedPoints": 295.76,
+          "positionalStarterMedianPoints": 130.2,
+          "pointsAbovePositionalMedian": 165.56,
           "transferredDuringSeason": false,
           "tradeIds": []
         },
@@ -437,6 +451,8 @@
           "position": "TE",
           "starts": 7,
           "startedPoints": 65.1,
+          "positionalStarterMedianPoints": 52.7,
+          "pointsAbovePositionalMedian": 12.4,
           "transferredDuringSeason": false,
           "tradeIds": []
         }
@@ -462,6 +478,8 @@
           "position": "RB",
           "starts": 13,
           "startedPoints": 227.6,
+          "positionalStarterMedianPoints": 154.8,
+          "pointsAbovePositionalMedian": 72.8,
           "transferredDuringSeason": false,
           "tradeIds": []
         },
@@ -472,6 +490,8 @@
           "position": "WR",
           "starts": 0,
           "startedPoints": 0,
+          "positionalStarterMedianPoints": 0,
+          "pointsAbovePositionalMedian": 0,
           "transferredDuringSeason": true,
           "tradeIds": []
         }
@@ -497,6 +517,8 @@
           "position": "RB",
           "starts": 12,
           "startedPoints": 328.4,
+          "positionalStarterMedianPoints": 148.4,
+          "pointsAbovePositionalMedian": 180,
           "transferredDuringSeason": false,
           "tradeIds": []
         },
@@ -507,6 +529,8 @@
           "position": "WR",
           "starts": 0,
           "startedPoints": 0,
+          "positionalStarterMedianPoints": 0,
+          "pointsAbovePositionalMedian": 0,
           "transferredDuringSeason": true,
           "tradeIds": []
         }
@@ -532,6 +556,8 @@
           "position": "WR",
           "starts": 9,
           "startedPoints": 150.9,
+          "positionalStarterMedianPoints": 89.9,
+          "pointsAbovePositionalMedian": 61,
           "transferredDuringSeason": true,
           "tradeIds": [
             "1428887570439245824"
@@ -544,6 +570,8 @@
           "position": "QB",
           "starts": 10,
           "startedPoints": 157.52,
+          "positionalStarterMedianPoints": 179.57,
+          "pointsAbovePositionalMedian": -22.05,
           "transferredDuringSeason": false,
           "tradeIds": []
         }
@@ -569,6 +597,8 @@
           "position": "WR",
           "starts": 7,
           "startedPoints": 99.1,
+          "positionalStarterMedianPoints": 67.45,
+          "pointsAbovePositionalMedian": 31.65,
           "transferredDuringSeason": false,
           "tradeIds": []
         },
@@ -579,6 +609,8 @@
           "position": "QB",
           "starts": 3,
           "startedPoints": 37.48,
+          "positionalStarterMedianPoints": 55.11,
+          "pointsAbovePositionalMedian": -17.63,
           "transferredDuringSeason": false,
           "tradeIds": []
         }
@@ -604,6 +636,8 @@
           "position": "WR",
           "starts": 7,
           "startedPoints": 140.6,
+          "positionalStarterMedianPoints": 69.8,
+          "pointsAbovePositionalMedian": 70.8,
           "transferredDuringSeason": false,
           "tradeIds": []
         },
@@ -614,6 +648,8 @@
           "position": "WR",
           "starts": 12,
           "startedPoints": 164.3,
+          "positionalStarterMedianPoints": 120.55,
+          "pointsAbovePositionalMedian": 43.75,
           "transferredDuringSeason": false,
           "tradeIds": []
         }
@@ -639,6 +675,8 @@
           "position": "TE",
           "starts": 9,
           "startedPoints": 131.8,
+          "positionalStarterMedianPoints": 68.7,
+          "pointsAbovePositionalMedian": 63.1,
           "transferredDuringSeason": false,
           "tradeIds": []
         },
@@ -649,6 +687,8 @@
           "position": "RB",
           "starts": 13,
           "startedPoints": 212.3,
+          "positionalStarterMedianPoints": 157.5,
+          "pointsAbovePositionalMedian": 54.8,
           "transferredDuringSeason": false,
           "tradeIds": []
         }
