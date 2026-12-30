@@ -3,21 +3,56 @@
   "league": "1340027406009761792",
   "year": 2026,
   "week": 17,
-  "observedAt": "2026-12-29T21:13:25.392Z",
+  "observedAt": "2026-12-30T17:14:45.491Z",
   "finalizedScoringThroughWeek": 14,
   "source": "Sleeper explicit postseason transaction window",
-  "providerRowCount": 0,
+  "providerRowCount": 1,
   "pendingRowCount": 0,
   "transactionWindow": {
     "week": 17,
-    "count": 0,
+    "count": 1,
     "ok": true
   },
-  "completedTransactions": [],
+  "completedTransactions": [
+    {
+      "id": "1444038478416351232",
+      "type": "add",
+      "date": "2026-12-30",
+      "timestamp": 1798648111493,
+      "week": 17,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [],
+      "drops": [
+        "2449"
+      ],
+      "sides": null
+    }
+  ],
   "waiverReceipts": [],
   "acquisitionWeek": {
     "week": 17,
     "tx": []
   },
-  "rawTransactions": []
+  "rawTransactions": [
+    {
+      "transaction_id": "1444038478416351232",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 17,
+      "created": 1798648111493,
+      "status_updated": 1798648111493,
+      "roster_ids": [
+        7
+      ],
+      "adds": null,
+      "drops": {
+        "2449": 7
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    }
+  ]
 }

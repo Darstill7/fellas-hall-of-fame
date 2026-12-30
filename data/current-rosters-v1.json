@@ -3,7 +3,7 @@
   "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-30T03:05:11.872Z",
+  "collectedAt": "2026-12-30T17:14:45.491Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -24,10 +24,10 @@
       "startersWeek": 17,
       "starters": [
         {
-          "id": "11566",
-          "name": "Jayden Daniels",
+          "id": "13269",
+          "name": "Fernando Mendoza",
           "position": "QB",
-          "team": "WAS"
+          "team": "LV"
         },
         {
           "id": "5850",
@@ -66,10 +66,10 @@
           "team": "DEN"
         },
         {
-          "id": "8132",
-          "name": "Tyler Allgeier",
+          "id": "12495",
+          "name": "Ollie Gordon II",
           "position": "RB",
-          "team": "ARI"
+          "team": "MIA"
         },
         {
           "id": "HOU",
@@ -80,28 +80,28 @@
       ],
       "bench": [
         {
+          "id": "11566",
+          "name": "Jayden Daniels",
+          "position": "QB",
+          "team": "WAS"
+        },
+        {
           "id": "12474",
           "name": "Woody Marks",
           "position": "RB",
           "team": "HOU"
         },
         {
-          "id": "12495",
-          "name": "Ollie Gordon II",
-          "position": "RB",
-          "team": "MIA"
-        },
-        {
-          "id": "13269",
-          "name": "Fernando Mendoza",
-          "position": "QB",
-          "team": "LV"
-        },
-        {
           "id": "13281",
           "name": "Jordyn Tyson",
           "position": "WR",
           "team": "NO"
+        },
+        {
+          "id": "8132",
+          "name": "Tyler Allgeier",
+          "position": "RB",
+          "team": "ARI"
         },
         {
           "id": "9480",
@@ -723,12 +723,6 @@
           "name": "Denzel Boston",
           "position": "WR",
           "team": "CLE"
-        },
-        {
-          "id": "2449",
-          "name": "Stefon Diggs",
-          "position": "WR",
-          "team": "WAS"
         },
         {
           "id": "KC",
