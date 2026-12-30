@@ -7,6 +7,15 @@ function references(source){
  for(const m of source.matchAll(/\bfetch\s*\(\s*['"\x60]([^'"\x60]+?\.(?:json|csv)(?:[?#][^'"\x60]*)?)['"\x60]/gi))refs.push(m[1]);
  return refs;
 }
+// Published editions cite immutable evidence in ordinary links. These links
+// open GitHub for the reader and never load data into the page.
+function consumerSource(file, source){
+ if(!file.endsWith('.html'))return source;
+ return source.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<a\s+[^>]*>/gi, tag=>{
+  if(!/^<a\s/i.test(tag))return tag;
+  return tag.replace(/\s+href=(["'])https:\/\/github\.com\/Darstill7\/fellas-hall-of-fame\/blob\/[a-f0-9]{40}\/data(?:-integrity)?\/[\w./-]+\.(?:json|csv)\1/i,'');
+ });
+}
 function added(before,after){
  const old=references(before);
  return references(after).filter(r=>{
@@ -21,6 +30,10 @@ assert(added('',"fetch('archive.csv')").length);
 assert(added('',"new URL('../data-integrity/score.json',import.meta.url)").length);
 assert.equal(added('',"loadLeagueData('playerStarts')").length,0);
 assert.equal(added("'data/file.json'","'data/file.json'").length,0);
+const citation='https://github.com/Darstill7/fellas-hall-of-fame/blob/'+'a'.repeat(40)+'/data/ledger.json';
+assert.equal(references(consumerSource('edition.html','<a href="'+citation+'">Evidence</a>')).length,0);
+assert(references(consumerSource('edition.html','<script>fetch("'+citation+'")</script>')).length);
+assert(references(consumerSource('edition.html','<a href="../data/ledger.json">Data</a>')).length);
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});
 const base=process.env.HUB_BASE;
 if(base){
@@ -31,7 +44,7 @@ if(base){
   const file=files[i+1];
   if(!/\.(?:html|m?js)$/i.test(file)||/^(scripts|tests|fixtures|vendor|data-integrity)\//.test(file)||file==='assets/league-data.mjs')continue;
   const before=files[i]==='A'?'':git('show',base+':'+file);
-  for(const ref of new Set(added(before,git('show','HEAD:'+file))))errors.push(file+' directly references '+ref);
+  for(const ref of new Set(added(consumerSource(file,before),consumerSource(file,git('show','HEAD:'+file)))))errors.push(file+' directly references '+ref);
  }
  assert(!errors.length,'Use assets/league-data.mjs for league data.\n'+errors.join('\n'));
 }
