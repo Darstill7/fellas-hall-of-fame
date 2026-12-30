@@ -81,12 +81,13 @@ export function refresh(first,second,players,at){
   assert.equal(r.league_id,league);
   assert(Number.isSafeInteger(r.used));
   proof.balances.find(b=>b.roster===t.rosterId).remaining=budget-r.used;
-  const assigned=[...r.starters,...r.reserve,...r.taxi];
+  const assigned=[...r.starters.filter(id=>id!=='0'),...r.reserve,...r.taxi];
   assert.equal(r.starters.length,9);
   assert.equal(new Set(assigned).size,assigned.length);
   assert(assigned.every(id=>id!=='0'&&r.players.includes(id)));
   t.startersWeek=week;
-  for(const key of ['starters','reserve','taxi'])t[key]=r[key].map(describe);
+  t.starters=r.starters.map(id=>id==='0'?{id,name:'Empty slot',position:null,team:null}:describe(id));
+  for(const key of ['reserve','taxi'])t[key]=r[key].map(describe);
   t.bench=r.players.filter(id=>!assigned.includes(id)).map(describe);
  }
  proof.collectedAt=roster.collectedAt=at;
