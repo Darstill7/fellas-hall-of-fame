@@ -83,7 +83,7 @@ for(const t of current.teams){
  assert.equal(t.manager,rosterNames.get(t.rosterId));
  assert.equal(t.startersWeek,proof.counts.length);
  assert.equal(t.starters.length,9);
- for(const p of [...t.starters,...t.bench,...t.reserve,...t.taxi]){
+ for(const p of [...t.starters.filter(player=>player.id!=='0'),...t.bench,...t.reserve,...t.taxi]){
   assert(!seen.has(p.id));seen.add(p.id);
   assert.equal(owners.get(p.id),t.rosterId,'Ownership mismatch for '+p.id);
  }

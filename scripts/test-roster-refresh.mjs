@@ -12,7 +12,7 @@ const teams=roster.teams.map(t=>{
  const ids=k=>t[k].map(p=>{players[p.id]={...p,full_name:p.name};return p.id});
  const starters=ids('starters'),reserve=ids('reserve'),taxi=ids('taxi');
  return {league_id:roster.leagueId,roster_id:t.rosterId,starters,reserve,taxi,
- players:[...starters,...reserve,...taxi,...ids('bench')],used:100-proof.balances.find(b=>b.roster===t.rosterId).remaining};
+ players:[...starters.filter(id=>id!=='0'),...reserve,...taxi,...ids('bench')],used:100-proof.balances.find(b=>b.roster===t.rosterId).remaining};
 });
 const windows={};
 for(let w=15;w<=proof.counts.length;w++){
@@ -43,7 +43,9 @@ const expected=defense.full_name;
 defense.last_name=defense.parts.join(' ');
 delete defense.full_name;
 const build=x=>refresh(x,x,players,at);
+t.starters[7]='0';
 const result=build(snapshot)['data/current-rosters-v1.json'];
+assert.equal(result.teams.find(r=>r.rosterId===t.roster_id).starters[7].id,'0');
 assert(result.teams.some(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].some(p=>p.name===expected)));
 assert.throws(()=>refresh(snapshot,{},players,at),/changed during/);
 for(const mutate of [
@@ -51,7 +53,8 @@ for(const mutate of [
  x=>x.windows[15].shift(),
  x=>x.windows[15][0].status='failed',
  x=>x.teams.pop(),
- x=>x.teams[0].starters[0]='0'
+ x=>x.teams[0].starters[0]='unowned',
+ x=>x.teams[0].reserve.push('0')
 ]){
  const x=structuredClone(snapshot);mutate(x);assert.throws(()=>build(x));
 }
