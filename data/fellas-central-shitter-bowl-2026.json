@@ -23,17 +23,30 @@
     },
     {
       "week": 16,
-      "status": "preview",
+      "status": "final",
       "games": [
         {
           "home": "Mitch",
           "away": "JMid",
-          "homeScore": null,
-          "awayScore": null,
-          "winner": null
+          "homeScore": 144.94,
+          "awayScore": 104.64,
+          "winner": "Mitch"
         },
         {
           "home": "Stew",
+          "away": "Tony",
+          "homeScore": 108.5,
+          "awayScore": 116.2,
+          "winner": "Tony"
+        }
+      ]
+    },
+    {
+      "week": 17,
+      "status": "preview",
+      "games": [
+        {
+          "home": "Mitch",
           "away": "Tony",
           "homeScore": null,
           "awayScore": null,
@@ -42,35 +55,39 @@
       ]
     }
   ],
-  "throughWeek": 15,
+  "throughWeek": 16,
   "rows": [
     {
       "manager": "Kuhl",
       "scores": [
-        79.28
+        79.28,
+        83.94
       ],
-      "total": 79.28
-    },
-    {
-      "manager": "Thommy",
-      "scores": [
-        103.68
-      ],
-      "total": 103.68
+      "total": 163.22
     },
     {
       "manager": "Stover",
       "scores": [
-        104.6
+        104.6,
+        61.34
       ],
-      "total": 104.6
+      "total": 165.94
+    },
+    {
+      "manager": "Thommy",
+      "scores": [
+        103.68,
+        69.4
+      ],
+      "total": 173.08
     },
     {
       "manager": "Scott",
       "scores": [
-        143.8
+        143.8,
+        87.6
       ],
-      "total": 143.8
+      "total": 231.4
     }
   ],
   "lowest": [
