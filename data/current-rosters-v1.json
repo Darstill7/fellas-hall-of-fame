@@ -3,7 +3,7 @@
   "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-29T21:13:25.392Z",
+  "collectedAt": "2026-12-30T03:05:11.872Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -138,10 +138,10 @@
           "team": "TEN"
         },
         {
-          "id": "8154",
-          "name": "Brian Robinson Jr.",
+          "id": "9753",
+          "name": "Zach Charbonnet",
           "position": "RB",
-          "team": "ATL"
+          "team": "SEA"
         },
         {
           "id": "8167",
@@ -200,6 +200,12 @@
           "team": "TB"
         },
         {
+          "id": "8154",
+          "name": "Brian Robinson Jr.",
+          "position": "RB",
+          "team": "ATL"
+        },
+        {
           "id": "8155",
           "name": "Breece Hall",
           "position": "RB",
@@ -210,12 +216,6 @@
           "name": "Brock Purdy",
           "position": "QB",
           "team": "SF"
-        },
-        {
-          "id": "9753",
-          "name": "Zach Charbonnet",
-          "position": "RB",
-          "team": "SEA"
         }
       ],
       "reserve": [

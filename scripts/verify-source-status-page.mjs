@@ -7,7 +7,20 @@ const ledger=JSON.parse(readFileSync(new URL('../data/unified_record_book_2016_2
 for(const id of ['content','approved-week','source-date','game-count','regular-scope','source-load-status']) {
  assert.ok(html.includes('id="'+id+'"'),'Missing status page landmark: '+id);
 }
-assert.ok(html.includes("fetch('../data/unified_record_book_2016_2026.json',{cache:'no-store'})"),'Status page must use deployed canonical source file');
+assert.ok(html.includes("loadLeagueData('sourceLedger')"),'Status page must use the canonical hub loader');
+const {loadLeagueData}=await import('../assets/league-data.mjs');
+const savedFetch=globalThis.fetch;
+let calls=0;
+try{
+ globalThis.fetch=async (url,options)=>{
+  calls++;
+  assert.equal(url.href,new URL('../data/unified_record_book_2016_2026.json',import.meta.url).href);
+  assert.equal(options.cache,'no-store');
+  return new Response(readFileSync(url));
+ };
+ assert.deepEqual(await loadLeagueData('sourceLedger'),ledger);
+ assert.equal(calls,1);
+}finally{globalThis.fetch=savedFetch;}
 assert.ok(html.includes("g.year===2026&&g.stage==='regular'"),'Do not count playoffs as regular-season games');
 assert.ok(html.includes("weeks.every((w,i)=>w===i+1&&completeWeek(w))"),'Through-week reporting must reject non-contiguous or incomplete weeks');
 assert.ok(html.includes("games.length===5&&participants.length===10"),'Each approved ten-team league week needs exactly five complete games');

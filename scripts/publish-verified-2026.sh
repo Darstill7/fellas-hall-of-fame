@@ -14,6 +14,7 @@ fi
 [[ $state == VERIFIED ]]
 node scripts/test-verified-release.mjs
 node scripts/test-season-boundary.mjs
+node scripts/verify-source-status-page.mjs
 node scripts/build-roster-budget-2026.mjs --check
 node scripts/build-2026-shitter-bowl.mjs --check
 node scripts/verify-2026-season-close.mjs
@@ -34,7 +35,8 @@ fi
 source_branch=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.source.branch')
 [[ $source_branch == main ]]
 git -c user.name=github-actions[bot] -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish verified 2026 $mode data"
-export PAGES_DEPLOY_SHA=$(git rev-parse HEAD)
+PAGES_DEPLOY_SHA=$(git rev-parse HEAD)
+export PAGES_DEPLOY_SHA
 git push origin HEAD:refs/heads/main
 echo "Committed $mode update $PAGES_DEPLOY_SHA. Checking publication." >> "$GITHUB_STEP_SUMMARY"
 # A workflow-token push may not start a Pages build.

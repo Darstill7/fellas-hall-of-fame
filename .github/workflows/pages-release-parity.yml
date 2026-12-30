@@ -13,6 +13,9 @@ on:
       - 'assets/record-discovery.css'
       - 'analytics/draft-intelligence.html'
       - 'analytics/trade-museum.html'
+      - 'analytics/trade-museum-review.html'
+      - 'data-integrity/source-status.html'
+      - 'assets/league-data.mjs'
       - 'data/fellas-next-major-website-bundle-v1.json'
       - 'data-integrity/trade-grading-v2/**'
   push:
