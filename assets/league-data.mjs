@@ -168,6 +168,18 @@ export function loadLeagueData(key){
    return {...doc,schema:'fellas-2026-keeper-website-research-v1',status:'in_progress_2026_week1_to_week'+doc.throughWeek+'_no_completed_season_score'};
   });
  }
+ if(key==='playerDraftHistory'){
+  return Promise.all(['draftReceipts','gmHistoryV1'].map(loadLeagueData)).then(([current,history])=>{
+   const rows=current.rows.filter(r=>r.provider==='sleeper');
+   const years=new Set(rows.map(r=>r.year));
+   for(const season of history.seasons){
+    if(years.has(season.year))continue;
+    if(season.picks.some(p=>p.year!==season.year||p.provider!=='sleeper'||!p.playerId))throw Error('Invalid historical pick');
+    rows.push(...season.picks);
+   }
+   return {rows:rows.sort((a,b)=>a.year-b.year||a.overall-b.overall)};
+  });
+ }
  if(key==='gmGradesPreview'){
   if(!pending.has(key)){
    const inputs=['draftReceipts','acquisitionReceipts','trades','playerStarts','gmEvidenceV1','gmHistoryV1','tradeGrades'];

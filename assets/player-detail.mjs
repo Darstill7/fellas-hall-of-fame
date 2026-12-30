@@ -56,20 +56,20 @@ export function eventsFor(id,drafts,adds,trades){
  return events.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
 async function historyPanel(section,id){
- const [drafts,adds,trades]=await Promise.all(['draftReceipts','acquisitionReceipts','trades'].map(loadLeagueData));
+ const [drafts,adds,trades]=await Promise.all(['playerDraftHistory','acquisitionReceipts','trades'].map(loadLeagueData));
  const events=eventsFor(id,drafts,adds,trades);
  const eligible=new Set();
  const actions=new Map();
  function showDecision(e,action){
   if(e.decision&&eligible.has([e.year,e.owner,e.decision].join('|')))action.append(link(' · GM decision ›','../analytics/gm-report.html#'+new URLSearchParams({gm:e.owner,year:e.year,decision:e.decision})));
  }
- section.append(node('p','Sleeper drafts and keepers from '+drafts.rows.filter(d=>d.provider==='sleeper').map(d=>d.year).filter((y,i,a)=>a.indexOf(y)===i).join(' and ')+'. Recorded pickups and trades may leave gaps between owners.','player-context'));
+ section.append(node('p','Sleeper drafts and keepers from '+drafts.rows.filter(d=>d.provider==='sleeper').map(d=>d.year).filter((y,i,a)=>a.indexOf(y)===i).join(', ')+'. Recorded pickups and trades may leave gaps between owners.','player-context'));
  const list=node('ol',null,'pp-history');section.append(list);
  const paint=kind=>{
   actions.clear();list.replaceChildren();
   for(const e of events.filter(e=>!kind||e.kind===kind)){
    const row=node('li'),action=node('div');action.append(node('strong',e.kind+' · '),manager(e.owner));
-   action.append(e.trade?link(e.label+' ↗','../analytics/trade-museum.html?trade='+encodeURIComponent(e.trade)):node('small',e.label));
+   action.append(e.trade?link(e.label+' ↗','../analytics/trade-museum.html?manager='+encodeURIComponent(e.owner)+'&trade='+encodeURIComponent(e.trade)):node('small',e.label));
    actions.set(e,action);showDecision(e,action);
    row.append(node('time',e.date),action);list.append(row);
   }

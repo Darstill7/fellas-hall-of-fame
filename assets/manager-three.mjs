@@ -1,3 +1,4 @@
+import {compareSeason} from './season-comparison.mjs';
 import {tradeMatrixIndex,tradeDecisionMarkup,compareTradeMatrixDecisions} from './gm-trade-matrix.mjs';
 import {rankedSeasonDecisions} from './gm-insights.mjs';
 import {decisionPoints,decisionStanding,DECISION_SCALE_NOTE} from './gm-decision-display.mjs';
@@ -105,8 +106,25 @@ function finishLabel(year,placements){
  if(rank)return rank+({2:'nd',3:'rd'}[rank]||'th')+' place';
  return year===latest.year && !guide[year].champion?'In progress':'Finish unavailable';
 }
+function medianPanel(season,ledger){
+ try{
+  const {rows,thresholds}=compareSeason(season,ledger.games);
+  const score=r=>record({w:r.combinedW,l:r.combinedL,t:r.combinedT});
+  const mine=rows.find(r=>r.name===name);
+  const rank=r=>rows.findIndex(x=>2*x.combinedW+x.combinedT===2*r.combinedW+r.combinedT&&x.pf===r.pf)+1;
+  const table=rows.map(r=>{
+   const label='#'+rank(r)+' '+esc(r.name);
+   const person=teams.includes(r.name)&&r.name!==name?'<a href="'+route(r.name,'Seasons')+'">'+label+'</a>':label;
+   return row(person+'<small>Actual '+record(r)+' · Median '+record({w:r.medianW,l:r.medianL,t:r.medianT})+'</small>',score(r));
+  }).join('');
+  return fold('What if we played the median?',score(mine),
+    '<p>Through Week '+thresholds.length+' · One extra game each week against the league median. Combined records use points for to break ties. Official results stay unchanged.</p>'+
+    table+fold('Weekly medians','',thresholds.map((v,i)=>row('Week '+(i+1),v.toFixed(3).replace(/0$/,''))).join(''))+
+    link('../analytics/schedule-matrix.html','Compare schedules'));
+ }catch{return '<p>Median comparison unavailable for this season.</p>'}
+}
 async function seasons(host){
- const [all,placements]=await Promise.all([games(),data('finalPlacements').catch(()=>null)]);
+ const [all,placements,ledger]=await Promise.all([games(),data('finalPlacements').catch(()=>null),data('matchups')]);
  const peak=Math.max(...years.map(y=>y.pf/y.games));
  host.innerHTML='<h2>Season history</h2><small>Final place and regular-season stats. Select a year for results.</small>'+
  '<label class="row">Compare seasons<select id="metric"><option>Pts/game</option><option>Win pct.</option></select></label>'+
@@ -115,7 +133,7 @@ async function seasons(host){
  const avg=league.reduce((s,x)=>s+x.pf,0)/league.reduce((s,x)=>s+x.games,0);
  const score=y.pf/y.games;
  return fold(y.year+' · '+finishLabel(y.year,placements)+'<small>'+n(score)+' pts/game</small><span class="bar"><i style="width:'+score/peak*100+'%"></i></span>',record(y),
- meter('Scoring',n(score),score/Math.max(score,avg))+meter('League',n(avg),avg/Math.max(score,avg))+decisions(y.year)+log(all.filter(g=>g.year===y.year),true));
+ meter('Scoring',n(score),score/Math.max(score,avg))+meter('League',n(avg),avg/Math.max(score,avg))+medianPanel(guide[y.year],ledger)+decisions(y.year)+log(all.filter(g=>g.year===y.year),true));
  }).join('')+'<h2>Playoff lineups</h2><small>2020–25 winners’ bracket</small><div id="playoffs" class="block"></div>';
  host.querySelector('#metric').onchange=e=>{
   const wins=e.target.selectedIndex===1;
