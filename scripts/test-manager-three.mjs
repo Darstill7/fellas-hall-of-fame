@@ -276,11 +276,13 @@ try{
    await page.waitForSelector('.fellas-app-nav');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),path+' overflow '+width);
   };
-  await visit('analytics/draft-intelligence.html');
-  const notes=page.locator('#manager-evidence-rows > details').filter({hasText:'Stilly'});
-  await notes.locator('summary').first().click();
-  await notes.getByText('All pick costs',{exact:true}).click();
-  assert.match(await notes.innerText(),/Brock Purdy · 0.00 pts − 0.00 cost/);
+  for(const [season,playerName] of [[2025,'Brock Purdy'],[2026,'Bo Nix']]){
+   await visit('analytics/draft-intelligence.html?year='+season);
+   const notes=page.locator('#manager-evidence-rows > details').filter({hasText:'Stilly'});
+   await notes.locator('summary').first().click();
+   await notes.getByText('All pick costs',{exact:true}).click();
+   assert((await notes.innerText()).includes('R15 · '+playerName+' · 0.00 pts − 0.00 cost'),season+' late QB cost');
+  }
   await visit('analytics/draft-value-2.html?year=2025&q=Puka');
   assert.match(await page.innerText('#list'),/R1 #7/);
   await page.locator('#list summary').first().click();

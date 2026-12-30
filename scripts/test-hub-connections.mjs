@@ -29,3 +29,15 @@ for(const p of drafts.rows){
  assert(season?.receipts.some(r=>r.manager===p.manager&&String(r.id)===String(p.playerId)&&r.tx==='draft'),key);
 }
 console.log(Object.keys(guide).length,'seasons,',seen.size,'picks and',matrix.rows.length,'trade sides reconciled');
+// Expand the computed dataset names used by the draft page and scoreboard.
+if(process.argv.includes('--inventory')){
+ const pages=JSON.parse(await readFile('hub-inventory.json','utf8'));
+ const seasons=gm.seasons.map(s=>s.year);
+ const keys=new Set(pages.flatMap(p=>p.keys).flatMap(key=>{
+  if(key==='draftScores')return seasons.map(year=>key+year);
+  if(key==='shitterBowl')return key+Math.max(...seasons);
+  return key;
+ }));
+ for(const key of keys)assert(await loadLeagueData(key)!=null,'Missing hub data for '+key);
+ console.log('Loaded',keys.size,'hub datasets');
+}
