@@ -13,18 +13,8 @@ import {publicationDay,rankStories,weekResults} from './league-center.mjs';
 const names=fellasLeague.managers;
 const norm=n=>normalizeManager(n);
 const cents=n=>Math.round(n*100);
-// Hypothetical extra weekly game against the midpoint of scores 5 and 6.
-export function buildMedianStandings(standings,by,week){
- const rows=standings.map(r=>({...r,medianW:0,medianL:0,medianT:0}));
- const thresholds=[];
- for(let i=0;i<week;i++){
-  const scores=rows.map(r=>cents(by.get(r.name)[i].pf)).sort((a,b)=>a-b);
-  if(scores.length!==10||scores.some(x=>!Number.isSafeInteger(x)))throw Error('Invalid median scores');
-  const twiceMedian=scores[4]+scores[5];thresholds.push(twiceMedian/200);
-  for(const r of rows){const score=2*cents(by.get(r.name)[i].pf);r[score>twiceMedian?'medianW':score<twiceMedian?'medianL':'medianT']++}
- }
- return {thresholds,rows:rows.map(r=>({...r,combinedW:r.w+r.medianW,combinedL:r.l+r.medianL,combinedT:(r.t??0)+r.medianT})).sort((a,b)=>(2*b.combinedW+b.combinedT)-(2*a.combinedW+a.combinedT)||b.pf-a.pf||a.name.localeCompare(b.name))};
-}
+import {buildMedianStandings} from './season-comparison.mjs';
+export {buildMedianStandings};
 export function buildHomeDashboard(guide,ledger){
  const s=guide['2026'],rows=s?.standings;if(!Array.isArray(rows)||rows.length!==10||new Set(rows.map(r=>r.name)).size!==10||rows.some(r=>!names.includes(r.name)))throw Error('Incomplete standings');
  const week=rows[0].games;if(!Number.isInteger(week)||week<1||week>14||rows.some(r=>r.games!==week))throw Error('Mixed week');
@@ -85,7 +75,7 @@ function renderMedian(d){
  const body=el('div');body.append(el('p','Unofficial simulation · Week '+d.week+' · '+(d.week*2)+' decisions per manager. One head-to-head and one median result each week; exact median ties count as ties.','source-note'));
  const table=el('table');table.style.width='100%';table.style.fontVariantNumeric='tabular-nums';table.setAttribute('aria-label','Hypothetical median scoring standings');
  const head=el('thead'),hr=el('tr');for(const label of ['Manager','Actual','Median','Combined']){const th=el('th',label);th.scope='col';hr.append(th)}head.append(hr);table.append(head);
- const tbody=el('tbody');for(const r of d.median.rows){const tr=el('tr'),th=el('th',r.name);th.scope='row';tr.append(th,el('td',record(r)),el('td',record({w:r.medianW,l:r.medianL,t:r.medianT})),el('td',record({w:r.combinedW,l:r.combinedL,t:r.combinedT})));tbody.append(tr)}table.append(tbody);body.append(table,el('p','Ranked by combined win percentage, then points for. Does not change official standings or playoff odds.','source-note'));disclosure.append(body);host.after(disclosure);
+ const tbody=el('tbody');for(const r of d.median.rows){const tr=el('tr'),th=el('th',r.name);th.scope='row';const profile=el('a',r.name);profile.href='managers/profile.html?manager='+encodeURIComponent(r.name)+'#seasons';th.replaceChildren(profile);tr.append(th,el('td',record(r)),el('td',record({w:r.medianW,l:r.medianL,t:r.medianT})),el('td',record({w:r.combinedW,l:r.combinedL,t:r.combinedT})));tbody.append(tr)}table.append(tbody);body.append(table,el('p','Ranked by combined win percentage, then points for. Does not change official standings or playoff odds.','source-note'));disclosure.append(body);host.after(disclosure);
 }
 
 // Local preference is not authentication or an ownership claim.
