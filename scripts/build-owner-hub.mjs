@@ -73,15 +73,15 @@ const rows=[...owners.values()].map(manager=>{
  const retained=selected.map(p=>{
   const draft=picks.find(d=>d.playerId===p.playerId&&d.keeper&&d.manager===manager);
   assert.equal(draft.round,p.round);
-  let points=0,count=0,transferred=false;
+  let points=0,count=0,baseline=0,transferred=false;
   for(const [i,w] of weeks.entries()){
    const player=own[i].starters.find(x=>x.id===p.playerId);
-   if(player){points+=player.points;count++;delta+=player.points-w.median(player.position)}
+   if(player){points+=player.points;count++;baseline+=w.median(player.position);delta+=player.points-w.median(player.position)}
    for(const [owner,r] of w.byOwner)if(owner!==manager&&[...r.starters,...r.bench].some(x=>x.id===p.playerId))transferred=true;
   }
   const tx=transactions.rows.filter(r=>r[2]==='trade'&&r[6].includes(p.playerId));
   for(const t of tx)assert(transferred&&trades.some(r=>r.id===t[1]&&r.manager===manager));
-  return {name:p.player,playerId:p.playerId,round:p.round,position:draft.receipt.position,starts:count,startedPoints:round(points),transferredDuringSeason:transferred,tradeIds:tx.map(t=>t[1])};
+  return {name:p.player,playerId:p.playerId,round:p.round,position:draft.receipt.position,starts:count,startedPoints:round(points),positionalStarterMedianPoints:round(baseline),pointsAbovePositionalMedian:round(points-baseline),transferredDuringSeason:transferred,tradeIds:tx.map(t=>t[1])};
  });
  const schedule=games.filter(g=>[g.home,g.away].includes(manager));
  const wins=schedule.filter(g=>g.winner===(g.home===manager?'HOME':'AWAY')).length;

@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/roster-refresh-2026.yml'
       - 'scripts/*roster-refresh.mjs'
+      - 'scripts/*verified-release.mjs'
+      - 'scripts/publish-verified-2026.sh'
       - 'scripts/build-roster-budget-2026.mjs'
       - 'scripts/transaction-window-evidence.mjs'
       - 'scripts/reconcile-live-transactions.mjs'
@@ -15,6 +17,8 @@ permissions:
   contents: read
 jobs:
   preview:
+    outputs:
+      ready: ${{ steps.stage.outputs.ready }}
     runs-on: ubuntu-24.04
     timeout-minutes: 6
     steps:
@@ -28,6 +32,7 @@ jobs:
         run: |
           node scripts/build-roster-budget-2026.mjs --check
           node scripts/test-roster-refresh.mjs
+          node scripts/test-verified-release.mjs
       - name: Rehearse against Sleeper in disposable checkout
         id: stage
         run: |
@@ -40,12 +45,38 @@ jobs:
           git add -- data/current-rosters-v1.json data/keeper_ownership_snapshot_2026_v1.json data-integrity/roster-faab-observation-2026.json data/fellas-central-roster-budget-2026.json data-integrity/reviewed-live-transaction-evidence/
           git diff --cached --binary > "$RUNNER_TEMP/roster-review.patch"
           echo "ready=true" >> "$GITHUB_OUTPUT"
-          echo "Review only. Base commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          bash scripts/publish-verified-2026.sh roster --rehearse
+          echo "Rehearsal base commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: steps.stage.outputs.ready == 'true' && github.event_name != 'pull_request'
+        if: steps.stage.outputs.ready == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         with:
           name: roster-review-${{ github.run_attempt }}
           path: ${{ runner.temp }}/roster-review.patch
           retention-days: 7
           if-no-files-found: error
+
+  publish:
+    needs: preview
+    if: >-
+      needs.preview.outputs.ready == 'true' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    concurrency: verified-data-main
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect again on the trusted base
+        run: |
+          node scripts/stage-roster-refresh.mjs
+          git add -- data/current-rosters-v1.json data/keeper_ownership_snapshot_2026_v1.json data-integrity/roster-faab-observation-2026.json data/fellas-central-roster-budget-2026.json data-integrity/reviewed-live-transaction-evidence/
+      - name: Publish reconciled rosters and balances
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-verified-2026.sh roster

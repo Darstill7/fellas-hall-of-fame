@@ -13,9 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/check-hub-boundary.mjs
+        env:
+          HUB_BASE: ${{ github.event.pull_request.base.sha }}
+      - run: node scripts/test-verified-release.mjs
+      - run: bash -n scripts/publish-verified-2026.sh
+      - run: node scripts/test-season-boundary.mjs
+      - run: node scripts/build-2026-shitter-bowl.mjs --check
+      - run: node scripts/build-roster-budget-2026.mjs --check
+      - run: node scripts/test-roster-refresh.mjs
+      - run: node scripts/test-hub-draft.mjs
       - run: node scripts/check-hub.mjs --inventory
       - run: node scripts/build-commissioner-health.mjs
       - run: node scripts/test-start-sit-page-runtime.mjs
@@ -23,3 +35,36 @@ jobs:
         with:
           name: site-dependencies
           path: hub-inventory.json
+
+  draft-browser:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: |
+          python3 -m http.server 8181 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          trap 'kill $!' EXIT
+          node scripts/test-hub-draft-browser.mjs
+  route-audit:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/check-hub.mjs --inventory
+      - run: node scripts/test-hub-connections.mjs --inventory
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: |
+          python3 -m http.server 8181 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
+          trap 'kill $!' EXIT
+          node scripts/audit-hub-routes.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hub-runtime
+          path: hub-runtime.json

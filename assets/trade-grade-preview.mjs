@@ -5,7 +5,7 @@ export function validatePreview(d){
 }
 export function selectPreview(d,{manager='all',year='all',search='',reviewOnly=false}={}){
  const q=search.trim().toLowerCase(),review=new Set(d.review.rows.filter(r=>r.requiresReview).map(r=>r.id+':'+r.manager));
- return d.rows.filter(r=>(manager==='all'||r.manager===manager)&&(year==='all'||String(r.year)===String(year))&&(!reviewOnly||review.has(r.id+':'+r.manager))&&[r.manager,r.id,r.explanation].join(' ').toLowerCase().includes(q));
+ return d.rows.filter(r=>(manager==='all'||r.manager===manager)&&(year==='all'||String(r.year)===String(year))&&(!reviewOnly||review.has(r.id+':'+r.manager))&&[r.manager,r.id,r.explanation,r.received,r.sent].join(' ').toLowerCase().includes(q));
 }
 export function groupPreview(rows){
  const grouped=new Map();for(const r of rows){if(!grouped.has(r.id))grouped.set(r.id,[]);grouped.get(r.id).push(r);}

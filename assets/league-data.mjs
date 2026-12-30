@@ -144,11 +144,40 @@ export function loadTransactionReceiptEvidence(year,week){
 
 const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadLeagueData(key){
+ if(key==='sourceLedger')return loadArchivedEvidence(key,'data/unified_record_book_2016_2026.json',
+  doc=>Array.isArray(doc?.games)&&typeof doc.coverage==='string'&&typeof doc.updated==='string');
+ if(key==='tradeReview'){
+  if(!pending.has(key))pending.set(key,Promise.all(['tradeGrades','trades'].map(loadLeagueData))
+   .then(([matrix,trades])=>{
+    const receipts=new Map(trades.map(t=>[t.id,t]));
+    const ratings=new Set(matrix.bangers.map(b=>b.id));
+    const rows=matrix.rows.map(row=>{
+     const deal=receipts.get(row.id);
+     const side=deal?.sides.find(s=>s.manager===row.manager);
+     if(!side||deal.year!==row.year||!ratings.has(row.id))throw Error('Unmatched Trade Matrix receipt');
+     return {...row,received:side.assets,sent:side.outgoingAssets};
+    });
+    return {...matrix,rows};
+   }).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='keeperResearch2026'||key==='startSitResearch'){
   return loadLeagueData('ownerHub').then(doc=>{
    if(doc.schema!=='fellas-owner-hub-v1'||doc.season!==2026||doc.rows.length!==10||new Set(doc.rows.map(x=>x.manager)).size!==10||!Number.isInteger(doc.throughWeek))throw Error('Invalid owner coverage');
    if(key==='startSitResearch')return {...doc,data:doc.rows};
    return {...doc,schema:'fellas-2026-keeper-website-research-v1',status:'in_progress_2026_week1_to_week'+doc.throughWeek+'_no_completed_season_score'};
+  });
+ }
+ if(key==='playerDraftHistory'){
+  return Promise.all(['draftReceipts','gmHistoryV1'].map(loadLeagueData)).then(([current,history])=>{
+   const rows=current.rows.filter(r=>r.provider==='sleeper');
+   const years=new Set(rows.map(r=>r.year));
+   for(const season of history.seasons){
+    if(years.has(season.year))continue;
+    if(season.picks.some(p=>p.year!==season.year||p.provider!=='sleeper'||!p.playerId))throw Error('Invalid historical pick');
+    rows.push(...season.picks);
+   }
+   return {rows:rows.sort((a,b)=>a.year-b.year||a.overall-b.overall)};
   });
  }
  if(key==='gmGradesPreview'){

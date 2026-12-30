@@ -3,14 +3,14 @@
   "league": "1340027406009761792",
   "year": 2026,
   "week": 16,
-  "observedAt": "2026-12-28T20:16:01.517Z",
+  "observedAt": "2026-12-29T21:13:25.392Z",
   "finalizedScoringThroughWeek": 14,
   "source": "Sleeper explicit postseason transaction window",
-  "providerRowCount": 8,
+  "providerRowCount": 10,
   "pendingRowCount": 0,
   "transactionWindow": {
     "week": 16,
-    "count": 8,
+    "count": 10,
     "ok": true
   },
   "completedTransactions": [
@@ -139,6 +139,36 @@
       ],
       "drops": [
         "12472"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1443689307834441728",
+      "type": "add",
+      "date": "2026-12-29",
+      "timestamp": 1798564862739,
+      "week": 16,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [],
+      "drops": [
+        "CAR"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1443689456421830656",
+      "type": "add",
+      "date": "2026-12-29",
+      "timestamp": 1798564898165,
+      "week": 16,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [],
+      "drops": [
+        "4018"
       ],
       "sides": null
     }
@@ -454,6 +484,42 @@
       },
       "drops": {
         "12472": 1
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443689307834441728",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 16,
+      "created": 1798564862739,
+      "status_updated": 1798564862739,
+      "roster_ids": [
+        7
+      ],
+      "adds": null,
+      "drops": {
+        "CAR": 7
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443689456421830656",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 16,
+      "created": 1798564898165,
+      "status_updated": 1798564898165,
+      "roster_ids": [
+        6
+      ],
+      "adds": null,
+      "drops": {
+        "4018": 6
       },
       "settings": null,
       "waiver_budget": [],

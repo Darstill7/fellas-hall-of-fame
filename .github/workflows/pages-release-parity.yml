@@ -13,6 +13,9 @@ on:
       - 'assets/record-discovery.css'
       - 'analytics/draft-intelligence.html'
       - 'analytics/trade-museum.html'
+      - 'analytics/trade-museum-review.html'
+      - 'data-integrity/source-status.html'
+      - 'assets/league-data.mjs'
       - 'data/fellas-next-major-website-bundle-v1.json'
       - 'data-integrity/trade-grading-v2/**'
   push:
@@ -106,7 +109,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          expected="${{ github.event_name == 'push' && github.sha || github.event.workflow_run.head_sha }}"
+          expected="${{ github.event_name != 'workflow_run' && github.sha || github.event.workflow_run.head_sha }}"
           current="$(git ls-remote https://github.com/${{ github.repository }}.git refs/heads/main | cut -f1)"
           if [[ ! "$current" =~ ^[0-9a-f]{40}$ ]]; then
             echo 'Could not resolve canonical main SHA' >&2
@@ -121,6 +124,6 @@ jobs:
       - name: Verify deployed asset byte parity — fail on persistent mismatch
         if: steps.main_head.outputs.is_current == 'true'
         env:
-          PAGES_DEPLOY_SHA: ${{ github.event_name == 'push' && github.sha || github.event.workflow_run.head_sha }}
+          PAGES_DEPLOY_SHA: ${{ github.event_name != 'workflow_run' && github.sha || github.event.workflow_run.head_sha }}
           PAGES_BASE_URL: https://darstill7.github.io/fellas-hall-of-fame/
         run: node scripts/verify-pages-release-parity.mjs

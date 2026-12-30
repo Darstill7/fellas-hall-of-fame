@@ -1,0 +1,159 @@
+{
+  "schema": "fellas-postseason-editorial-evidence-v1",
+  "year": 2026,
+  "week": 17,
+  "league": "1340027406009761792",
+  "provider": "Sleeper",
+  "status": "preview",
+  "observedAt": "2026-12-30T14:31:41.601Z",
+  "regularSeasonCommit": "d62a4c785b758190f92b9a7f640d2b4318c0224b",
+  "evidence": [
+    {
+      "label": "Week 17 pairings",
+      "url": "https://api.sleeper.app/v1/league/1340027406009761792/matchups/17"
+    },
+    {
+      "label": "Confirmed bracket",
+      "url": "https://api.sleeper.app/v1/league/1340027406009761792/winners_bracket"
+    },
+    {
+      "label": "Final regular-season snapshot",
+      "url": "https://github.com/Darstill7/fellas-hall-of-fame/blob/d62a4c785b758190f92b9a7f640d2b4318c0224b/data/unified_record_book_2016_2026.json"
+    }
+  ],
+  "round": "final",
+  "seeds": [
+    {
+      "seed": 1,
+      "manager": "Mitch"
+    },
+    {
+      "seed": 2,
+      "manager": "Stew"
+    },
+    {
+      "seed": 3,
+      "manager": "Tony"
+    },
+    {
+      "seed": 4,
+      "manager": "Birch"
+    },
+    {
+      "seed": 5,
+      "manager": "JMid"
+    },
+    {
+      "seed": 6,
+      "manager": "Stilly"
+    }
+  ],
+  "titleGames": [
+    {
+      "home": "Mitch",
+      "away": "Tony",
+      "homeScore": null,
+      "awayScore": null,
+      "winner": null
+    }
+  ],
+  "priorRounds": [
+    {
+      "week": 15,
+      "games": [
+        {
+          "home": "Stilly",
+          "away": "Tony",
+          "homeScore": 108.58,
+          "awayScore": 140.34,
+          "winner": "Tony"
+        },
+        {
+          "home": "JMid",
+          "away": "Birch",
+          "homeScore": 113.98,
+          "awayScore": 104.36,
+          "winner": "JMid"
+        }
+      ]
+    },
+    {
+      "week": 16,
+      "games": [
+        {
+          "home": "Mitch",
+          "away": "JMid",
+          "homeScore": 144.94,
+          "awayScore": 104.64,
+          "winner": "Mitch"
+        },
+        {
+          "home": "Stew",
+          "away": "Tony",
+          "homeScore": 108.5,
+          "awayScore": 116.2,
+          "winner": "Tony"
+        }
+      ]
+    }
+  ],
+  "byes": [],
+  "shitterBowl": [
+    {
+      "manager": "Scott",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 143.8
+        },
+        {
+          "week": 16,
+          "points": 87.6
+        }
+      ],
+      "cumulativePoints": 231.4
+    },
+    {
+      "manager": "Stover",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 104.6
+        },
+        {
+          "week": 16,
+          "points": 61.34
+        }
+      ],
+      "cumulativePoints": 165.94
+    },
+    {
+      "manager": "Thommy",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 103.68
+        },
+        {
+          "week": 16,
+          "points": 69.4
+        }
+      ],
+      "cumulativePoints": 173.08
+    },
+    {
+      "manager": "Kuhl",
+      "weeks": [
+        {
+          "week": 15,
+          "points": 79.28
+        },
+        {
+          "week": 16,
+          "points": 83.94
+        }
+      ],
+      "cumulativePoints": 163.22
+    }
+  ]
+}

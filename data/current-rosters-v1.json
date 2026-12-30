@@ -3,7 +3,7 @@
   "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-28T20:16:01.517Z",
+  "collectedAt": "2026-12-30T03:05:11.872Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -21,7 +21,7 @@
       "manager": "Stilly",
       "rosterId": 1,
       "teamName": "Harry Woody",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "11566",
@@ -123,7 +123,7 @@
       "manager": "JMid",
       "rosterId": 2,
       "teamName": "Tony Pollard Fan Club",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "6770",
@@ -138,10 +138,10 @@
           "team": "TEN"
         },
         {
-          "id": "8154",
-          "name": "Brian Robinson Jr.",
+          "id": "9753",
+          "name": "Zach Charbonnet",
           "position": "RB",
-          "team": "ATL"
+          "team": "SEA"
         },
         {
           "id": "8167",
@@ -200,6 +200,12 @@
           "team": "TB"
         },
         {
+          "id": "8154",
+          "name": "Brian Robinson Jr.",
+          "position": "RB",
+          "team": "ATL"
+        },
+        {
           "id": "8155",
           "name": "Breece Hall",
           "position": "RB",
@@ -210,12 +216,6 @@
           "name": "Brock Purdy",
           "position": "QB",
           "team": "SF"
-        },
-        {
-          "id": "9753",
-          "name": "Zach Charbonnet",
-          "position": "RB",
-          "team": "SEA"
         }
       ],
       "reserve": [
@@ -232,7 +232,7 @@
       "manager": "Thommy",
       "rosterId": 3,
       "teamName": "Green Bowl Packers",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "3163",
@@ -341,7 +341,7 @@
       "manager": "Stew",
       "rosterId": 4,
       "teamName": "Worst Team on Paper!",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "6804",
@@ -443,7 +443,7 @@
       "manager": "Scott",
       "rosterId": 5,
       "teamName": "Team Sheffla",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "11557",
@@ -545,7 +545,7 @@
       "manager": "Mitch",
       "rosterId": 6,
       "teamName": "Suck My Njigba",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "4984",
@@ -622,12 +622,6 @@
           "team": "ARI"
         },
         {
-          "id": "4018",
-          "name": "Joe Mixon",
-          "position": "RB",
-          "team": "SEA"
-        },
-        {
           "id": "5995",
           "name": "Justice Hill",
           "position": "RB",
@@ -654,13 +648,13 @@
       "manager": "Tony",
       "rosterId": 7,
       "teamName": "Bowers Castle",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
-          "id": "11560",
-          "name": "Caleb Williams",
+          "id": "3294",
+          "name": "Dak Prescott",
           "position": "QB",
-          "team": "CHI"
+          "team": "DAL"
         },
         {
           "id": "6813",
@@ -705,10 +699,10 @@
           "team": "LAC"
         },
         {
-          "id": "CAR",
-          "name": "Carolina Panthers",
+          "id": "CLE",
+          "name": "Cleveland Browns",
           "position": "DEF",
-          "team": "CAR"
+          "team": "CLE"
         }
       ],
       "bench": [
@@ -717,6 +711,12 @@
           "name": "Emanuel Wilson",
           "position": "RB",
           "team": "SEA"
+        },
+        {
+          "id": "11560",
+          "name": "Caleb Williams",
+          "position": "QB",
+          "team": "CHI"
         },
         {
           "id": "13346",
@@ -729,18 +729,6 @@
           "name": "Stefon Diggs",
           "position": "WR",
           "team": "WAS"
-        },
-        {
-          "id": "3294",
-          "name": "Dak Prescott",
-          "position": "QB",
-          "team": "DAL"
-        },
-        {
-          "id": "CLE",
-          "name": "Cleveland Browns",
-          "position": "DEF",
-          "team": "CLE"
         },
         {
           "id": "KC",
@@ -756,7 +744,7 @@
       "manager": "Stover",
       "rosterId": 8,
       "teamName": "Gurt",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "7523",
@@ -858,7 +846,7 @@
       "manager": "Kuhl",
       "rosterId": 9,
       "teamName": "Kirko Chains",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "1166",
@@ -967,7 +955,7 @@
       "manager": "Birch",
       "rosterId": 10,
       "teamName": "Nacua Matata",
-      "startersWeek": 16,
+      "startersWeek": 17,
       "starters": [
         {
           "id": "4046",

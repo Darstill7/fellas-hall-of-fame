@@ -2,21 +2,20 @@
   "year": 2026,
   "week": 16,
   "publication": "Tuesday Hangover",
-  "status": "commissioner-approved-editorial-review-central-receipt-pending",
+  "status": "verified-scoring-editorial-release-candidate",
   "sourceCommit": "d62a4c785b758190f92b9a7f640d2b4318c0224b",
-  "evidenceCommit": null,
-  "sourceNote": "Sleeper via Flaim reported all five matchups final. Central Week 16 receipt missing on main; do not publish any article until separate verified data release and production parity complete. Commissioner authorized one-time release without re-enabling periodic automation.",
+  "evidenceCommit": "667cdc9410c8ca63a124208bb012cde6c369431c",
+  "sourceNote": "The Week 16 final evidence on main matches the public Pages copy byte for byte. All ten scores match the Sleeper Week 16 matchup response.",
   "checked": [
     "Provider results and starter scores independently retrieved",
     "Historical championship-bracket archive, Week 6 rematches and final regular-season snapshot",
     "Thursday picks 3–2 ATS, 3–2 totals",
     "HTML static checks: no duplicate IDs, all local anchors resolve, two fictional quotes, score arithmetic verified",
-    "Social JPEG 1200×630 and 245791 bytes"
+    "Social JPEG 1200×630 and 245791 bytes",
+    "Week 16 final evidence on main and production matched the published Sleeper results."
   ],
   "pending": [
-    "One-time successful central collector stage on current main; verified candidate data PR and parity",
-    "Canonical evidence rendering and editorial archive entry",
-    "Actual browser tests and full CI on final release candidate"
+    "Final publication checks on release candidate"
   ],
   "scores": {
     "Mitch": 144.94,
@@ -41,7 +40,7 @@
     "dek": "Stew won ten straight. JMid dug himself out of 1–5. Neither managed to survive Christmas.",
     "lead": [
       "I hope Stew and JMid enjoyed their Christmas, because I sure as hell enjoyed mine.",
-      "Not as much as Mitch and Tony did, obviously. But if my reward for finishing fifth is getting to sit here and write about what happened to these two, I suppose the season wasn’t a complete waste.",
+      "Not as much as Mitch and Tony did, obviously. The Commissioner finished fifth, which leaves this paper free to spend the week on what happened to these two.",
       "The championship preview is Thursday. Today, we have two bodies to identify."
     ],
     "stew": [

@@ -74,9 +74,8 @@ details{border:1px solid var(--border);padding:12px 17px;border-radius:12px;marg
 (async()=>{
  const status=document.getElementById('source-load-status');
  try{
-  const response=await fetch('../data/unified_record_book_2016_2026.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Canonical file unavailable');
-  const d=await response.json();
+  const {loadLeagueData}=await import('../assets/league-data.mjs');
+  const d=await loadLeagueData('sourceLedger');
   if(!Array.isArray(d.games)||typeof d.coverage!=='string'||typeof d.updated!=='string')throw Error('Invalid canonical format');
   const matches=d.games.filter(g=>g.year===2026&&g.stage==='regular'&&Number.isFinite(g.homeScore)&&Number.isFinite(g.awayScore));
   const weeks=[...new Set(matches.map(g=>g.week).filter(w=>Number.isInteger(w)&&w>=1&&w<=18))].sort((a,b)=>a-b);
