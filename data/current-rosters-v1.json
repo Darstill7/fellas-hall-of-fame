@@ -3,7 +3,7 @@
   "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-30T17:14:45.491Z",
+  "collectedAt": "2026-12-30T23:51:33.817Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -188,16 +188,16 @@
           "team": "NO"
         },
         {
-          "id": "13294",
-          "name": "Makai Lemon",
+          "id": "12718",
+          "name": "Konata Mumpfield",
           "position": "WR",
-          "team": "PHI"
+          "team": "LAR"
         },
         {
-          "id": "8111",
-          "name": "Cade Otton",
+          "id": "7002",
+          "name": "Juwan Johnson",
           "position": "TE",
-          "team": "TB"
+          "team": "NO"
         },
         {
           "id": "8154",
@@ -616,6 +616,12 @@
           "team": "CAR"
         },
         {
+          "id": "11655",
+          "name": "Tyrone Tracy Jr.",
+          "position": "RB",
+          "team": "NYG"
+        },
+        {
           "id": "13670",
           "name": "Harrison Wallace III",
           "position": "WR",
@@ -699,10 +705,10 @@
           "team": "LAC"
         },
         {
-          "id": "CLE",
-          "name": "Cleveland Browns",
+          "id": "SF",
+          "name": "San Francisco 49ers",
           "position": "DEF",
-          "team": "CLE"
+          "team": "SF"
         }
       ],
       "bench": [
@@ -722,6 +728,18 @@
           "id": "13346",
           "name": "Denzel Boston",
           "position": "WR",
+          "team": "CLE"
+        },
+        {
+          "id": "BUF",
+          "name": "Buffalo Bills",
+          "position": "DEF",
+          "team": "BUF"
+        },
+        {
+          "id": "CLE",
+          "name": "Cleveland Browns",
+          "position": "DEF",
           "team": "CLE"
         },
         {
@@ -885,19 +903,25 @@
           "team": "MIA"
         },
         {
-          "id": "12534",
-          "name": "Kyle Monangai",
-          "position": "RB",
-          "team": "CHI"
+          "id": "0",
+          "name": "Empty slot",
+          "position": null,
+          "team": null
         },
         {
-          "id": "SEA",
-          "name": "Seattle Seahawks",
+          "id": "PIT",
+          "name": "Pittsburgh Steelers",
           "position": "DEF",
-          "team": "SEA"
+          "team": "PIT"
         }
       ],
       "bench": [
+        {
+          "id": "10232",
+          "name": "Michael Wilson",
+          "position": "WR",
+          "team": "ARI"
+        },
         {
           "id": "11564",
           "name": "Drake Maye",
@@ -905,10 +929,10 @@
           "team": "NE"
         },
         {
-          "id": "3214",
-          "name": "Hunter Henry",
-          "position": "TE",
-          "team": "NE"
+          "id": "12534",
+          "name": "Kyle Monangai",
+          "position": "RB",
+          "team": "CHI"
         },
         {
           "id": "4866",
@@ -917,22 +941,22 @@
           "team": "PHI"
         },
         {
-          "id": "9225",
-          "name": "Tank Bigsby",
+          "id": "8142",
+          "name": "Alec Pierce",
+          "position": "WR",
+          "team": "IND"
+        },
+        {
+          "id": "9226",
+          "name": "De'Von Achane",
           "position": "RB",
-          "team": "PHI"
+          "team": "MIA"
         },
         {
           "id": "DEN",
           "name": "Denver Broncos",
           "position": "DEF",
           "team": "DEN"
-        },
-        {
-          "id": "PIT",
-          "name": "Pittsburgh Steelers",
-          "position": "DEF",
-          "team": "PIT"
         }
       ],
       "reserve": [

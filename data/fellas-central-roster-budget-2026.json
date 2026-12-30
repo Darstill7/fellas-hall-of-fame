@@ -1,10 +1,10 @@
 {
   "season": 2026,
-  "observedAt": "2026-12-30T17:14:45.491Z",
+  "observedAt": "2026-12-30T23:51:33.817Z",
   "throughWeek": 17,
   "budget": 100,
-  "players": 152,
-  "transactions": 430,
+  "players": 155,
+  "transactions": 444,
   "rows": [
     {
       "manager": "Stilly",
@@ -21,8 +21,8 @@
       "spent": 100,
       "netTrade": 0,
       "remaining": 0,
-      "won": 21,
-      "failed": 17
+      "won": 23,
+      "failed": 18
     },
     {
       "manager": "Thommy",
@@ -54,19 +54,19 @@
     {
       "manager": "Mitch",
       "rosterId": 6,
-      "spent": 78,
+      "spent": 98,
       "netTrade": -2,
-      "remaining": 20,
-      "won": 14,
-      "failed": 6
+      "remaining": 0,
+      "won": 15,
+      "failed": 11
     },
     {
       "manager": "Tony",
       "rosterId": 7,
-      "spent": 19,
+      "spent": 71,
       "netTrade": 0,
-      "remaining": 81,
-      "won": 1,
+      "remaining": 29,
+      "won": 3,
       "failed": 4
     },
     {
@@ -732,6 +732,182 @@
             "id": "13269",
             "name": "Fernando Mendoza",
             "position": "QB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "6",
+      "manager": "Mitch",
+      "bid": 20,
+      "receipt": {
+        "id": "1443689586390765568",
+        "date": "2026-12-30",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "11655",
+            "name": "Tyrone Tracy Jr.",
+            "position": "RB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "2",
+      "manager": "JMid",
+      "bid": 0,
+      "receipt": {
+        "id": "1443807340150128640",
+        "date": "2026-12-30",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "12718",
+            "name": "Konata Mumpfield",
+            "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "2",
+      "manager": "JMid",
+      "bid": 0,
+      "receipt": {
+        "id": "1443807440633106432",
+        "date": "2026-12-30",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "7002",
+            "name": "Juwan Johnson",
+            "position": "TE"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "7",
+      "manager": "Tony",
+      "bid": 31,
+      "receipt": {
+        "id": "1444040887167377408",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "waiver",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "SF",
+            "name": "San Francisco 49ers",
+            "position": "DEF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "7",
+      "manager": "Tony",
+      "bid": 21,
+      "receipt": {
+        "id": "1444040928510623744",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "waiver",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "BUF",
+            "name": "Buffalo Bills",
+            "position": "DEF"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "9",
+      "manager": "Kuhl",
+      "bid": null,
+      "receipt": {
+        "id": "1444063614464950272",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "9226",
+            "name": "De'Von Achane",
+            "position": "RB"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "9",
+      "manager": "Kuhl",
+      "bid": null,
+      "receipt": {
+        "id": "1444063721746870272",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "8142",
+            "name": "Alec Pierce",
+            "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "9",
+      "manager": "Kuhl",
+      "bid": null,
+      "receipt": {
+        "id": "1444063979306516480",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "10232",
+            "name": "Michael Wilson",
+            "position": "WR"
           }
         ]
       }

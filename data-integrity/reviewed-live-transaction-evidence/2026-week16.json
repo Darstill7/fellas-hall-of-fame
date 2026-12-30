@@ -3,14 +3,14 @@
   "league": "1340027406009761792",
   "year": 2026,
   "week": 16,
-  "observedAt": "2026-12-29T21:13:25.392Z",
+  "observedAt": "2026-12-30T23:51:33.817Z",
   "finalizedScoringThroughWeek": 14,
   "source": "Sleeper explicit postseason transaction window",
-  "providerRowCount": 10,
+  "providerRowCount": 19,
   "pendingRowCount": 0,
   "transactionWindow": {
     "week": 16,
-    "count": 10,
+    "count": 19,
     "ok": true
   },
   "completedTransactions": [
@@ -171,6 +171,55 @@
         "4018"
       ],
       "sides": null
+    },
+    {
+      "id": "1443689586390765568",
+      "type": "waiver",
+      "date": "2026-12-30",
+      "timestamp": 1798653864564,
+      "week": 16,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [
+        "11655"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1443807340150128640",
+      "type": "waiver",
+      "date": "2026-12-30",
+      "timestamp": 1798653864564,
+      "week": 16,
+      "teamIds": [
+        "2"
+      ],
+      "adds": [
+        "12718"
+      ],
+      "drops": [
+        "13294"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1443807440633106432",
+      "type": "waiver",
+      "date": "2026-12-30",
+      "timestamp": 1798653864564,
+      "week": 16,
+      "teamIds": [
+        "2"
+      ],
+      "adds": [
+        "7002"
+      ],
+      "drops": [
+        "8111"
+      ],
+      "sides": null
     }
   ],
   "waiverReceipts": [
@@ -224,6 +273,159 @@
       "archiveType": "waiver",
       "rosterMatch": true,
       "playerMatch": true
+    },
+    {
+      "id": "1443689586390765568",
+      "week": 16,
+      "bid": 20,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "6"
+      ],
+      "playerIds": [
+        "11655"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1443689608855445504",
+      "week": 16,
+      "bid": 0,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "6"
+      ],
+      "playerIds": [
+        "12469"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
+    },
+    {
+      "id": "1443689690275270656",
+      "week": 16,
+      "bid": 0,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "6"
+      ],
+      "playerIds": [
+        "6806"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
+    },
+    {
+      "id": "1443689701608275968",
+      "week": 16,
+      "bid": 0,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "6"
+      ],
+      "playerIds": [
+        "12787"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
+    },
+    {
+      "id": "1443691417481265152",
+      "week": 16,
+      "bid": 20,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "6"
+      ],
+      "playerIds": [
+        "SF"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
+    },
+    {
+      "id": "1443691810953101312",
+      "week": 16,
+      "bid": 20,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "6"
+      ],
+      "playerIds": [
+        "BUF"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
+    },
+    {
+      "id": "1443807340150128640",
+      "week": 16,
+      "bid": 0,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "2"
+      ],
+      "playerIds": [
+        "12718"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1443807440633106432",
+      "week": 16,
+      "bid": 0,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "2"
+      ],
+      "playerIds": [
+        "7002"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1443807647798140928",
+      "week": 16,
+      "bid": 0,
+      "type": "waiver",
+      "status": "failed",
+      "rosterIds": [
+        "2"
+      ],
+      "playerIds": [
+        "SF"
+      ],
+      "archived": false,
+      "archiveType": null,
+      "rosterMatch": false,
+      "playerMatch": false
     }
   ],
   "acquisitionWeek": {
@@ -322,6 +524,54 @@
             "id": "13269",
             "name": "Fernando Mendoza",
             "position": "QB"
+          }
+        ]
+      },
+      {
+        "id": "1443689586390765568",
+        "date": "2026-12-30",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "11655",
+            "name": "Tyrone Tracy Jr.",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1443807340150128640",
+        "date": "2026-12-30",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "12718",
+            "name": "Konata Mumpfield",
+            "position": "WR"
+          }
+        ]
+      },
+      {
+        "id": "1443807440633106432",
+        "date": "2026-12-30",
+        "week": 16,
+        "type": "waiver",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "7002",
+            "name": "Juwan Johnson",
+            "position": "TE"
           }
         ]
       }
@@ -522,6 +772,205 @@
         "4018": 6
       },
       "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443689586390765568",
+      "status": "complete",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798564929153,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        6
+      ],
+      "adds": {
+        "11655": 6
+      },
+      "drops": null,
+      "settings": {
+        "priority": 2,
+        "seq": 4,
+        "waiver_bid": 20
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443689608855445504",
+      "status": "failed",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798564934509,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        6
+      ],
+      "adds": {
+        "12469": 6
+      },
+      "drops": null,
+      "settings": {
+        "priority": 5,
+        "seq": 8,
+        "waiver_bid": 0
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443689690275270656",
+      "status": "failed",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798564953921,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        6
+      ],
+      "adds": {
+        "6806": 6
+      },
+      "drops": null,
+      "settings": {
+        "priority": 3,
+        "seq": 6,
+        "waiver_bid": 0
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443689701608275968",
+      "status": "failed",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798564956623,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        6
+      ],
+      "adds": {
+        "12787": 6
+      },
+      "drops": null,
+      "settings": {
+        "priority": 4,
+        "seq": 7,
+        "waiver_bid": 0
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443691417481265152",
+      "status": "failed",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798565365719,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        6
+      ],
+      "adds": {
+        "SF": 6
+      },
+      "drops": null,
+      "settings": {
+        "priority": 0,
+        "seq": 2,
+        "waiver_bid": 20
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443691810953101312",
+      "status": "failed",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798565459529,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        6
+      ],
+      "adds": {
+        "BUF": 6
+      },
+      "drops": null,
+      "settings": {
+        "priority": 1,
+        "seq": 3,
+        "waiver_bid": 20
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443807340150128640",
+      "status": "complete",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798593003837,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        2
+      ],
+      "adds": {
+        "12718": 2
+      },
+      "drops": {
+        "13294": 2
+      },
+      "settings": {
+        "seq": 5,
+        "waiver_bid": 0
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443807440633106432",
+      "status": "complete",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798593027794,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        2
+      ],
+      "adds": {
+        "7002": 2
+      },
+      "drops": {
+        "8111": 2
+      },
+      "settings": {
+        "seq": 9,
+        "waiver_bid": 0
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1443807647798140928",
+      "status": "failed",
+      "type": "waiver",
+      "leg": 16,
+      "created": 1798593077186,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        2
+      ],
+      "adds": {
+        "SF": 2
+      },
+      "drops": null,
+      "settings": {
+        "seq": 10,
+        "waiver_bid": 0
+      },
       "waiver_budget": [],
       "draft_picks": []
     }

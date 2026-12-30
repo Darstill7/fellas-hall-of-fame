@@ -3,14 +3,14 @@
   "league": "1340027406009761792",
   "year": 2026,
   "week": 17,
-  "observedAt": "2026-12-30T17:14:45.491Z",
+  "observedAt": "2026-12-30T23:51:33.817Z",
   "finalizedScoringThroughWeek": 14,
   "source": "Sleeper explicit postseason transaction window",
-  "providerRowCount": 1,
+  "providerRowCount": 6,
   "pendingRowCount": 0,
   "transactionWindow": {
     "week": 17,
-    "count": 1,
+    "count": 6,
     "ok": true
   },
   "completedTransactions": [
@@ -28,12 +28,209 @@
         "2449"
       ],
       "sides": null
+    },
+    {
+      "id": "1444040887167377408",
+      "type": "waiver",
+      "date": "2026-12-30",
+      "timestamp": 1798653864564,
+      "week": 17,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "SF"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1444040928510623744",
+      "type": "waiver",
+      "date": "2026-12-30",
+      "timestamp": 1798653864564,
+      "week": 17,
+      "teamIds": [
+        "7"
+      ],
+      "adds": [
+        "BUF"
+      ],
+      "drops": [],
+      "sides": null
+    },
+    {
+      "id": "1444063614464950272",
+      "type": "add",
+      "date": "2026-12-30",
+      "timestamp": 1798654104394,
+      "week": 17,
+      "teamIds": [
+        "9"
+      ],
+      "adds": [
+        "9226"
+      ],
+      "drops": [
+        "9225"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1444063721746870272",
+      "type": "add",
+      "date": "2026-12-30",
+      "timestamp": 1798654129972,
+      "week": 17,
+      "teamIds": [
+        "9"
+      ],
+      "adds": [
+        "8142"
+      ],
+      "drops": [
+        "SEA"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1444063979306516480",
+      "type": "add",
+      "date": "2026-12-30",
+      "timestamp": 1798654191380,
+      "week": 17,
+      "teamIds": [
+        "9"
+      ],
+      "adds": [
+        "10232"
+      ],
+      "drops": [
+        "3214"
+      ],
+      "sides": null
     }
   ],
-  "waiverReceipts": [],
+  "waiverReceipts": [
+    {
+      "id": "1444040887167377408",
+      "week": 17,
+      "bid": 31,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "7"
+      ],
+      "playerIds": [
+        "SF"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    },
+    {
+      "id": "1444040928510623744",
+      "week": 17,
+      "bid": 21,
+      "type": "waiver",
+      "status": "complete",
+      "rosterIds": [
+        "7"
+      ],
+      "playerIds": [
+        "BUF"
+      ],
+      "archived": true,
+      "archiveType": "waiver",
+      "rosterMatch": true,
+      "playerMatch": true
+    }
+  ],
   "acquisitionWeek": {
     "week": 17,
-    "tx": []
+    "tx": [
+      {
+        "id": "1444040887167377408",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "waiver",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "SF",
+            "name": "San Francisco 49ers",
+            "position": "DEF"
+          }
+        ]
+      },
+      {
+        "id": "1444040928510623744",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "waiver",
+        "teamIds": [
+          "7"
+        ],
+        "players": [
+          {
+            "id": "BUF",
+            "name": "Buffalo Bills",
+            "position": "DEF"
+          }
+        ]
+      },
+      {
+        "id": "1444063614464950272",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "9226",
+            "name": "De'Von Achane",
+            "position": "RB"
+          }
+        ]
+      },
+      {
+        "id": "1444063721746870272",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "8142",
+            "name": "Alec Pierce",
+            "position": "WR"
+          }
+        ]
+      },
+      {
+        "id": "1444063979306516480",
+        "date": "2026-12-30",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "9"
+        ],
+        "players": [
+          {
+            "id": "10232",
+            "name": "Michael Wilson",
+            "position": "WR"
+          }
+        ]
+      }
+    ]
   },
   "rawTransactions": [
     {
@@ -49,6 +246,108 @@
       "adds": null,
       "drops": {
         "2449": 7
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1444040887167377408",
+      "status": "complete",
+      "type": "waiver",
+      "leg": 17,
+      "created": 1798648685784,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        7
+      ],
+      "adds": {
+        "SF": 7
+      },
+      "drops": null,
+      "settings": {
+        "seq": 0,
+        "waiver_bid": 31
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1444040928510623744",
+      "status": "complete",
+      "type": "waiver",
+      "leg": 17,
+      "created": 1798648695642,
+      "status_updated": 1798653864564,
+      "roster_ids": [
+        7
+      ],
+      "adds": {
+        "BUF": 7
+      },
+      "drops": null,
+      "settings": {
+        "seq": 1,
+        "waiver_bid": 21
+      },
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1444063614464950272",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 17,
+      "created": 1798654104394,
+      "status_updated": 1798654104394,
+      "roster_ids": [
+        9
+      ],
+      "adds": {
+        "9226": 9
+      },
+      "drops": {
+        "9225": 9
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1444063721746870272",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 17,
+      "created": 1798654129972,
+      "status_updated": 1798654129972,
+      "roster_ids": [
+        9
+      ],
+      "adds": {
+        "8142": 9
+      },
+      "drops": {
+        "SEA": 9
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1444063979306516480",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 17,
+      "created": 1798654191380,
+      "status_updated": 1798654191380,
+      "roster_ids": [
+        9
+      ],
+      "adds": {
+        "10232": 9
+      },
+      "drops": {
+        "3214": 9
       },
       "settings": null,
       "waiver_budget": [],
