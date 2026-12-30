@@ -53,3 +53,5 @@ const summary=['## Fellas data health','',pages.length+' HTML files scanned. Sta
 if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
 if(process.argv.includes('--inventory'))fs.writeFileSync('hub-inventory.json',JSON.stringify(pages,null,2));
 console.log(summary.slice(0,510));
+
+assert.deepEqual(pages.filter(p=>p.reads.length).map(p=>p.file),[],'Route page requests through league-data.mjs');

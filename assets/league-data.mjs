@@ -144,6 +144,23 @@ export function loadTransactionReceiptEvidence(year,week){
 
 const previewKeys=new Set(['scopedRecordPreview','historicalResearchPreview','playerRecordPreview','playerCareerPreview']);
 export function loadLeagueData(key){
+ if(key==='sourceLedger')return loadArchivedEvidence(key,'data/unified_record_book_2016_2026.json',
+  doc=>Array.isArray(doc?.games)&&typeof doc.coverage==='string'&&typeof doc.updated==='string');
+ if(key==='tradeReview'){
+  if(!pending.has(key))pending.set(key,Promise.all(['tradeGrades','trades'].map(loadLeagueData))
+   .then(([matrix,trades])=>{
+    const receipts=new Map(trades.map(t=>[t.id,t]));
+    const ratings=new Set(matrix.bangers.map(b=>b.id));
+    const rows=matrix.rows.map(row=>{
+     const deal=receipts.get(row.id);
+     const side=deal?.sides.find(s=>s.manager===row.manager);
+     if(!side||deal.year!==row.year||!ratings.has(row.id))throw Error('Unmatched Trade Matrix receipt');
+     return {...row,received:side.assets,sent:side.outgoingAssets};
+    });
+    return {...matrix,rows};
+   }).catch(e=>{pending.delete(key);throw e}));
+  return pending.get(key);
+ }
  if(key==='keeperResearch2026'||key==='startSitResearch'){
   return loadLeagueData('ownerHub').then(doc=>{
    if(doc.schema!=='fellas-owner-hub-v1'||doc.season!==2026||doc.rows.length!==10||new Set(doc.rows.map(x=>x.manager)).size!==10||!Number.isInteger(doc.throughWeek))throw Error('Invalid owner coverage');
