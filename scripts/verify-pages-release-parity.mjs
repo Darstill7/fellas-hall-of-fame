@@ -8,6 +8,11 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
 export const ownerPaths=[
+ 'analytics/find.html',
+ 'analytics/search.html',
+ 'analytics/search/index.html',
+ 'assets/find-league.mjs',
+ 'seasons/weekly-matchup-archive.html',
  'analytics/trade-museum-review.html',
  'assets/trade-grade-preview.mjs',
  'data-integrity/source-status.html',

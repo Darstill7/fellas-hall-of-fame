@@ -23,16 +23,16 @@ p,small{font-size:14px;color:#b6cbd8}#count{border-bottom:1px solid #476070;padd
 </style></head><body>
 <header><a href="../index.html"><b aria-hidden="true">F</b> THE FELLAS</a><a href="front-office.html">Front Office ›</a></header>
 <main id="finder"><h1><label for="q">Search the league</label></h1>
-<input type="search" disabled id="q" placeholder="Manager, matchup, or tool" maxlength="100" autocomplete="off" aria-describedby="hint">
-<p id="hint">Try “Stilly vs Tony”, “2026 Week 14” or “draft”. Games cover the regular season.</p>
-<div id="filters" role="group" aria-label="Search within"><button>All</button><button>Managers</button><button>Games</button><button>Tools &amp; stories</button></div>
-<p id="status" role="status">Loading game history…</p>
+<input type="search" disabled id="q" placeholder="Player, trade, manager or matchup" maxlength="100" autocomplete="off" aria-describedby="hint">
+<p id="hint">Try “Davante Adams”, “Stilly vs Tony” or “2026 Week 16”.</p>
+<div id="filters" role="group" aria-label="Search within"><button>All</button><button>Managers</button><button>Players</button><button>Trades</button><button>Games</button><button>Tools &amp; stories</button></div>
+<p id="status" role="status">Loading league history…</p>
 <p id="count" aria-live="polite"></p><div id="hits"></div><button hidden id="next">Show more</button>
 <footer><a href="search.html">Search older page text ›</a><small> · Week 6 archive</small></footer>
 </main>
 <script type="module" src="../assets/app-shell-v34.mjs"></script>
 <script type="module">
-import {directory,gamesIndex,find} from '../assets/find-league.mjs';
+import {directory,gamesIndex,archivedPlayoffs,playerIndex,tradesIndex,playoffIndex,find} from '../assets/find-league.mjs';
 const get=id=>document.getElementById(id);
 const input=get('q'),buttons=[...get('filters').children],url=new URL(location.href);
 let rows=directory,kind=buttons.find(b=>b.textContent===url.searchParams.get('in'))?.textContent||'All',limit=20;
@@ -59,10 +59,38 @@ input.oninput=change;input.disabled=false;
 for(const b of buttons)b.onclick=()=>{kind=b.textContent;change()};
 get('next').onclick=()=>{const first=limit;limit+=20;render();const row=get('hits').children[first];row.tabIndex=-1;row.focus()};
 render();
-try{
- const {loadLeagueData}=await import('../assets/league-data.mjs');
- rows=directory.concat(gamesIndex(await loadLeagueData('matchups')));
- get('status').hidden=true;
-}catch{get('status').textContent='Game history unavailable. Managers and league tools are still searchable.'}
+const {loadLeagueData}=await import('../assets/league-data.mjs');
+const sections=[
+ ['tradeReview',tradesIndex,'Trades'],
+ ['shitterBowl2026',playoffIndex,'Playoffs'],
+ ['matchups',ledger=>gamesIndex(ledger).concat(archivedPlayoffs(ledger)),'Game history']
+];
+const missing=[];
+await Promise.all(sections.map(async ([key,build,label],index)=>{
+ try{sections[index]=build(await loadLeagueData(key))}
+ catch{missing.push(label);sections[index]=[]}
+}));
+const base=directory.concat(...sections);
+rows=base;
+const status=get('status');
+function showStatus(){
+ status.hidden=!missing.length;
+ status.textContent=missing.length?missing.join(', ')+' unavailable. Other results are still searchable.':'';
+}
+showStatus();
 render();
+// Fetch the larger player archive only when someone searches by name or opens Players.
+let loading=false;
+async function players(){
+ if(loading||!(kind==='Players'||(kind==='All'&&input.value.trim())))return;
+ loading=true;
+ status.hidden=false;
+ status.textContent='Checking player histories…';
+ try{rows=directory.concat(playerIndex(await loadLeagueData('playerCareerPreview')),...sections)}
+ catch{missing.push('Players')}
+ showStatus();render();
+}
+input.addEventListener('input',players);
+for(const b of buttons)b.addEventListener('click',players);
+players();
 </script></body></html>
