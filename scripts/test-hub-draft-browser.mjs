@@ -14,6 +14,17 @@ for(const engine of [chromium,webkit]){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8181/analytics/trade-museum-review.html');
+  await page.waitForSelector('#results article');
+  await page.selectOption('#manager','Stilly');
+  await page.selectOption('#year','2026');
+  await page.fill('#search','Davante Adams');
+  assert.equal(await page.locator('#results article').count(),1);
+  assert.match(await page.locator('#results').innerText(),/Chase/);
+  assert.match(await page.locator('#results article a').getAttribute('href'),/trade-museum.html\?trade=\d+/);
+  await page.goto('http://127.0.0.1:8181/data-integrity/source-status.html');
+  await page.waitForFunction(()=>document.querySelector('#game-count')?.textContent==='70');
+  assert.equal(await page.locator('#approved-week').textContent(),'Weeks 1–14');
   for(const [route,selector,needle] of [
    ['draft-intelligence','#manager-rows',leader],
    ['draft-legends','#legend-cards','Round'],
