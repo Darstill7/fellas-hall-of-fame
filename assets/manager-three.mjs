@@ -143,7 +143,17 @@ async function seasons(host){
    el.querySelector('.bar i').style.width=(wins?(y.w+y.t/2)/y.games:score/peak)*100+'%';
   });
  };
- if(host.isConnected&&location.hash.startsWith('#seasons/')){
+ const seasonMatch=/^#seasons\/(\d{4})$/.exec(location.hash);
+ if(host.isConnected&&seasonMatch){
+  const index=years.findIndex(y=>String(y.year)===seasonMatch[1]);
+  const panel=host.querySelectorAll(':scope > details')[index];
+  if(panel){
+   panel.open=true;
+   const summary=panel.querySelector('summary');
+   summary.focus({preventScroll:true});
+   summary.scrollIntoView({block:'center'});
+  }else host.querySelector('h2').insertAdjacentHTML('afterend','<p>Season unavailable for this manager.</p>');
+ }else if(host.isConnected&&location.hash.startsWith('#seasons/')){
   const game=selectedGame(location.hash,all);
   const target=game&&host.querySelector('[data-game="'+gameHash(game)+'"]');
   if(target){

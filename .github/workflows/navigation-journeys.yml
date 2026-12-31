@@ -1,0 +1,27 @@
+name: Navigation journeys
+on:
+  pull_request:
+    paths:
+      - 'assets/app-shell-v34.*'
+      - 'assets/fellas-design-v31.*'
+      - 'assets/league-hq-v40.*'
+      - 'assets/manager-three.mjs'
+      - 'index.html'
+      - 'history.html'
+      - 'seasons/index.html'
+      - 'tests/navigation-journeys.py'
+      - '.github/workflows/navigation-journeys.yml'
+permissions:
+  contents: read
+jobs:
+  journeys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python tests/navigation-journeys.py

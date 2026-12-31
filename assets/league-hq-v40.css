@@ -240,7 +240,7 @@
 
 /* HQ v7: primary league tasks first; secondary analytics on demand. */
 .hq-v70 .league-local-nav,.hq-v70 .league-depth{display:none}
-.hq-v70.league-view .league-local-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);padding:0 0 5px;margin:0 0 4px}
+.hq-v70.league-view .league-local-nav{display:grid;grid-template-columns:1.25fr .85fr 1fr 1.2fr 1fr;gap:4px;border-bottom:1px solid var(--line);padding:0 0 5px;margin:0 0 4px}
 .hq-v70.league-view .league-local-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 3px;font-size:13px;font-weight:700;color:var(--muted);border-radius:7px}
 .hq-v70.league-view .league-local-nav a[aria-current=page]{color:var(--gold);background:#ffffff08}
 .hq-v70.league-view .league-local-nav a:hover{background:#ffffff0b;color:var(--text)}

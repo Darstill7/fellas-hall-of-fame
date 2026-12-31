@@ -4,6 +4,7 @@ import {fellasLeague,managerSlug} from './league-config.mjs';
 const owners=new Map(fellasLeague.managers.map(name=>['managers/'+managerSlug(name)+'/index.html',name]));
 const root=new URL('../',import.meta.url);
 const ROUTES={
+  'history.html':null,
   'managers/record-books.html':'header',
   'seasons/espn-origins.html':'header',
   'hall/players.html':'nav.nav',
@@ -116,9 +117,10 @@ export function mountDesignShell(doc,nav,path){
  brand.setAttribute('aria-label','The Fellas home');
  brand.append(el(doc,'span','fellas-v31-crest','F'),el(doc,'span','','THE FELLAS'));
  const actions=el(doc,'div','fellas-v31-actions');
- const office=link(doc,'Front Office','analytics/front-office.html','fellas-v31-office');
+ const office=link(doc,'Menu','index.html#more','fellas-v31-office');
  const search=link(doc,'','analytics/find.html','fellas-v31-search');
  search.setAttribute('aria-label','Search the league');search.append(icon(doc),el(doc,'span','','Search'));
+ if(route==='analytics/find.html')search.setAttribute('aria-current','page');
  actions.append(office,search);
  inner.append(brand,nav,actions);mast.append(inner);
  // Keep a keyboard skip link first. Inserting before the old header also works

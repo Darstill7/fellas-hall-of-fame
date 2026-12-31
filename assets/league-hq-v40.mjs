@@ -44,7 +44,7 @@ export function enhanceHQFranchise(card,p,d){
  const form=card.querySelector('.team-form');
  if(form){const code=p.team.streak?.[0],run=Number(p.team.streak?.slice(1));if(run>=1&&['W','L','T'].includes(code))form.append(el('small',run+' consecutive '+(code==='W'?'wins':code==='L'?'losses':'ties')+' · regular season','hq40-form-context'))}
  const links=el('div',null,'hq40-franchise-actions');
- for(const [label,href,detail] of [['Franchise HQ','#my-team-section','Season & outlook'],['My records','analytics/records.html?manager='+encodeURIComponent(p.team.name)+'&app=1','Legacy & milestones'],['Playoff race','analytics/playoff-race.html','Scenarios & seeding']]){
+ for(const [label,href,detail] of [['Franchise HQ','#my-team-section','Season & outlook'],['My GM grades','analytics/gm-report.html#view=profile&gm='+encodeURIComponent(p.team.name)+'&year='+fellasLeague.season,'Draft & trades'],['Playoffs','analytics/playoff-race.html?manager='+encodeURIComponent(p.team.name),'Bracket & results']]){
   const a=el('a');a.href=href;a.append(el('strong',label),el('small',detail));links.append(a);
  }
  card.querySelector('.personal-home-cta')?.replaceWith(links);
