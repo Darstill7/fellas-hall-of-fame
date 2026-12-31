@@ -336,3 +336,13 @@ body:not(.home-overview) .post-home{display:none}
 .post-links a{color:var(--gold);font-size:13px;font-weight:650}
 .post-board button{margin-right:1rem}
 @media(max-width:360px){.post-game,.post-board h3{font-size:12px}}
+.hq-v70.league-view #standings .seed-break{border-top:2px solid #526979}
+#standings [data-zone=bye] .rank,.seed-key span:first-child{color:#e8c37a;font-weight:750}
+#standings [data-zone=playoffs] .rank,.seed-key span:nth-child(2){color:#8fd4bf;font-weight:750}
+.seed-key{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:space-between;font-size:12px;color:#afbfcb;margin:12px 0 16px}
+.hq-v70.league-view #matchups{gap:10px;background:none;border:none;overflow:visible}
+.hq-v70.league-view #matchups .matchup{border:1px solid #30414e;border-radius:12px;padding:5px 12px;background:#14212c;row-gap:2px}
+#matchups .matchup a:nth-child(3){justify-content:flex-end}
+#matchups .matchup a.score-winner{color:#92dbc7;font-weight:750}
+#matchups .matchup a.score-starters{grid-column:1/-1;justify-content:center;font-size:13px;color:#e8c37a;border-top:1px solid #30414e}
+#matchups .matchup .matchup-series b{color:#f6f4ef}

@@ -28,7 +28,13 @@ const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDi
 const profileURL=name=>'managers/profile.html?manager='+encodeURIComponent(normalizeManager(name));
 const record=r=>r.w+'–'+r.l+(r.t?'–'+r.t:'');
 function render(d){document.getElementById('cutoff').textContent='Through Week '+d.week+' · 2026';const pulse=document.getElementById('pulse');pulse.replaceChildren();for(const [label,title,sub] of [['Standings leader',d.standings[0].name,record(d.standings[0])+' · '+d.standings[0].streak],['Weekly scoring king',d.leaders.map(r=>r.name).join(' / '),fmt(d.leaders[0].latest)+' PF']]){const card=el('div',null,'pulse-card');card.append(el('small',label),el('strong',title),el('b',sub));pulse.append(card)}
- const panel=document.getElementById('standings');panel.replaceChildren();const header=el('div',null,'standing head');for(const x of ['#','MANAGER','W–L','PF','RUN'])header.append(el('span',x));panel.append(header);for(const [i,r] of d.standings.entries()){const a=el('a',null,'standing home-franchise-link');a.href=profileURL(r.name);a.dataset.franchise=r.name;a.append(el('span',String(i+1),'rank'),el('strong',r.name),el('span',record(r)),el('span',fmt(r.pf)),el('span',r.streak,r.streak[0]==='W'?'win':r.streak[0]==='L'?'loss':''));panel.append(a)}
+ const panel=document.getElementById('standings');panel.replaceChildren();const header=el('div',null,'standing head');for(const x of ['#','MANAGER','W–L','PF','RUN'])header.append(el('span',x));panel.append(header);for(const [i,r] of d.standings.entries()){const a=el('a',null,'standing home-franchise-link');a.href=profileURL(r.name);a.dataset.franchise=r.name;
+ if(i===fellasLeague.playoffByes||i===fellasLeague.playoffTeams)a.classList.add('seed-break');
+ a.dataset.zone=i<fellasLeague.playoffByes?'bye':i<fellasLeague.playoffTeams?'playoffs':'outside';
+ a.append(el('span',String(i+1),'rank'),el('strong',r.name),el('span',record(r)),el('span',fmt(r.pf)),el('span',r.streak,r.streak[0]==='W'?'win':r.streak[0]==='L'?'loss':''));panel.append(a)}
+ const key=el('div',null,'seed-key');
+ key.append(el('span','1–'+fellasLeague.playoffByes+' · Bye'),el('span',(fellasLeague.playoffByes+1)+'–'+fellasLeague.playoffTeams+' · Playoffs'),el('span',(fellasLeague.playoffTeams+1)+'–'+d.standings.length+' · Out'));
+ panel.before(key);
  const games=document.getElementById('matchups');
  const label=el('label','Browse regular season','score-week');
  const picker=el('select');
@@ -63,7 +69,12 @@ function render(d){document.getElementById('cutoff').textContent='Through Week '
    series.style.justifyContent='center';
    series.append(el('b',fmt(g.homeScore)+' – '+fmt(g.awayScore)),el('small','Head-to-head ›'));
    series.setAttribute('aria-label',home+' vs '+away+' · '+series.firstChild.textContent+' · Head-to-head history');
-   row.append(link(home),series,link(away));
+   const homeLink=link(home),awayLink=link(away);
+   if(g.homeScore!==g.awayScore)(g.homeScore>g.awayScore?homeLink:awayLink).classList.add('score-winner');
+   const game=el('a','Starting lineups ›','score-starters');
+   game.href=profileURL(home)+'#seasons/'+fellasLeague.season+'/'+week;
+   game.setAttribute('aria-label',home+' vs '+away+' · Week '+week+' starting lineups');
+   row.append(homeLink,series,awayLink,game);
    games.append(row);
   }
  }

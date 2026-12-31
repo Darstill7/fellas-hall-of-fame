@@ -145,3 +145,9 @@ body.fellas-design-v31 nav[aria-label="Profile chapters"]{background:var(--fella
  .fr-chapter .fr-controls select{padding-inline:5px}
  .fr-chapter .fr-panel .stats small{font-size:11px}
 }
+.fr-result{display:inline-flex;min-height:44px;align-items:center}
+.fr-starters>div{display:grid;gap:14px;padding:10px 0}
+.fr-starters h3{font-size:15px;margin:4px 0}
+.fr-starters .row{min-height:44px;padding:6px 0}
+.fr-starters .row b{white-space:nowrap}
+@media(min-width:700px){.fr-starters>div{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -93,3 +93,10 @@ main .record-cover #personal-record-entry{background:radial-gradient(ellipse at 
  #record-book-v30-discovery .rb30-result span{grid-column:1;grid-row:3;font-size:13px}
  #record-book-v30-discovery .rb30-result b{grid-column:2;grid-row:1/4}
 }
+#record-book-v30-discovery .rb30-results{border-radius:12px;background:#101e29;padding:0 12px;border:1px solid #354858}
+#record-book-v30-discovery .rb30-result:first-child{border-top:none}
+#record-book-v30-discovery .rb30-result:not(.rb30-continuation) small{font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:6px 0}
+#record-book-v30-discovery .rb30-continuation small{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#record-book-v30-discovery .rb30-result b{font-size:16px}
+#record-book-v30-discovery .rb30-ranking-list .rb30-owner{display:inline-flex;align-items:center;min-height:44px;color:#e8c37a;text-underline-offset:3px}
+@media(max-width:380px){#record-book-v30-discovery .rb30-result b{font-size:13px}}

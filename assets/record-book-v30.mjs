@@ -48,7 +48,7 @@ export function recordEvidence(row,category){
  if(category.group==='Rivalries'&&fellasLeague.managers.includes(normalizeManager(e.opponent)))
   return ['rivalry-war-room.html?a='+encodeURIComponent(manager)+'&b='+encodeURIComponent(normalizeManager(e.opponent)),'Compare rivals'];
  if(category.group==='Season'&&Number.isInteger(e.year??row.year))
-  return [profile+'#seasons','Season history'];
+  return [profile+'#seasons/'+(e.year??row.year),'Season history'];
  return null;
 }
 export function categoryHref(row,manager=''){
@@ -145,7 +145,7 @@ export async function mountRecordBookDiscovery(){
   results.replaceChildren();
   status.textContent='Showing '+Math.min(limit,matching.length)+' of '+matching.length+' matching categories · '+rows.length+' in archive';
   more.hidden=matching.length<=limit;more.textContent='Show '+Math.min(8,Math.max(0,matching.length-limit))+' more categories';
-  for(const c of matching.slice(0,limit)){const a=el('a',null,'rb30-result');a.href=categoryHref(c,select.value);a.append(el('small',c.group),el('strong',c.label),el('span',c.holders.join(' · ')||'No holder'),el('b',c.mark+' ›'));a.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();selectedKey=c.key;returnFocus=c.key;remember();paintRanking(true)});a.dataset.category=c.key;results.append(a)}
+  for(const c of matching.slice(0,limit)){const a=el('a',null,'rb30-result');a.href=categoryHref(c,select.value);a.append(el('small',c.group),el('strong',c.label),el('span',c.holders.join(' · ')||'No holder'),el('b',c.mark+' ›'));a.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();selectedKey=c.key;returnFocus=c.key;remember();paintRanking(true)});a.dataset.category=c.key;if(results.lastElementChild?.firstElementChild?.textContent===c.group)a.classList.add('rb30-continuation');results.append(a)}
   if(!matching.length)results.append(el('p','No matching categories. Try another search or choose All categories.'));
  }
  function paintRanking(focus){
@@ -177,7 +177,11 @@ export async function mountRecordBookDiscovery(){
    ranking.append(mine);
   }
   const list=el('ol',null,'rb30-ranking-list');
-  for(const row of d.rows){const item=el('li');const copy=el('div');copy.append(el('strong',normalizeManager(row.manager)),el('small',archivedContext(row,c)));const evidence=recordEvidence(row,c);
+  for(const row of d.rows){const item=el('li');const copy=el('div'),owner=normalizeManager(row.manager),title=el('strong');
+   if(fellasLeague.managers.includes(owner)){
+    const profile=el('a',owner,'rb30-owner');profile.href='../managers/profile.html?manager='+encodeURIComponent(owner)+'#records';title.append(profile);
+   }else title.textContent=owner;
+   copy.append(title,el('small',archivedContext(row,c)));const evidence=recordEvidence(row,c);
    if(evidence){
     const source=el('a',evidence[1]+' ›','rb30-source');source.href=evidence[0];copy.append(source);
    }

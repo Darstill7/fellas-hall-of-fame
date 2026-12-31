@@ -30,3 +30,22 @@ for(const m of fellasLeague.managers){
 }
 assert.equal(eventsFor('1',{rows:[{playerId:'1',provider:'espn'}]},{rows:[]},[]).length,0);
 console.log({players:index.size,total,histories,managers:fellasLeague.managers.length});
+
+// Every linked game must account for the published score on both sides.
+const ledger=await loadLeagueData('matchups');
+const sums=new Map();
+for(const rows of index.values())for(const r of rows){
+ const key=[r.year,r.week,r.manager,r.opponent].join('/');
+ sums.set(key,(sums.get(key)??0)+Math.round(r.points*100));
+}
+let checked=0;
+for(const g of ledger.games.filter(g=>g.stage==='regular'&&g.year>=2020)){
+ for(const [team,opponent,score] of [[g.home,g.away,g.homeScore],[g.away,g.home,g.awayScore]]){
+  const key=[g.year,g.week,team,opponent].join('/');
+  assert.equal(sums.get(key),Math.round(score*100),key);
+  sums.delete(key);
+  checked++;
+ }
+}
+assert.equal(sums.size,0);
+console.log({verifiedLineups:checked});
