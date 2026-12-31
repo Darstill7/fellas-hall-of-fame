@@ -35,7 +35,14 @@ async function go(route){
 try{
  // 1. Homepage: real discovery path through the manager directory.
  await go('');
- if(await page.locator('#my-manager').count()){
+ await page.locator('#who:enabled').waitFor();
+ assert.match(await page.locator('h1').innerText(),/The Fellas Hall of Fame/);
+ assert.equal(await page.locator('#who option').count(),11);
+ assert.equal(await page.locator('.nav a').count(),5);
+ assert(await page.locator('.feature .action').evaluate(a=>a.getBoundingClientRect().bottom<innerHeight-65));
+ await page.locator('#dashboard-link').click();
+ await page.locator('#my-manager').waitFor();
+ {
   // League HQ intentionally hides standings on its default overview tab.
   await page.locator('.fellas-app-nav a[data-app-tab="league"]').click();
   await page.locator('.standing:not(.head)').first().waitFor({state:'visible'});
