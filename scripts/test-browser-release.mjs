@@ -58,7 +58,16 @@ try{
    page.on('response',res=>{if(res.status()>=400)failedRequests.push(res.status()+' '+res.url())});
    page.on('pageerror',e=>unexpected.push(e.message));
    try{
-   const response=await page.goto(baseUrl+route,{waitUntil:'networkidle',timeout:30000});
+   const response=await page.goto(baseUrl+(productionApp&&route===''?'legacy-home.html':route),{waitUntil:'networkidle',timeout:30000});
+   if(productionApp&&route===''){
+    await page.locator('#who:enabled').waitFor({timeout:15000});
+    if(await page.locator('#who option').count()!==11||await page.locator('.nav a').count()!==5||
+       !await page.locator('.feature .action').isVisible()||!await page.locator('.lead-story').isVisible()||
+       await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))
+     errors.push(width+' Hall of Fame homepage missing franchise, story, press or navigation, or overflowing');
+    await page.locator('#dashboard-link').click();
+    await page.waitForURL(u=>u.searchParams.get('view')==='dashboard',{waitUntil:'networkidle'});
+   }
    if(!response?.ok())errors.push(width+' '+route+' HTTP '+response?.status());
    await page.waitForTimeout(150);
    const state=await page.evaluate(()=>({body:document.body?.innerText?.length||0,scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
