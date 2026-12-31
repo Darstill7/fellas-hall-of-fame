@@ -102,3 +102,46 @@ article>div>details>summary>span:first-child{flex:1}nav a:last-child{min-width:4
 .gm-trade-decision{padding:12px 0;border-bottom:1px solid var(--rule,#2b404d);min-width:0;overflow-wrap:anywhere}.gm-trade-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.gm-trade-heading>div:first-child{min-width:0}.gm-trade-grade{text-align:right;flex:0 0 auto;max-width:46%}.gm-trade-grade strong{color:var(--gold,#efcb86);font-size:23px;white-space:normal}.gm-trade-decision small{display:block;line-height:1.45}.gm-trade-impact{margin-top:8px}.gm-trade-explanation{margin:4px 0}.gm-trade-explanation p{font-size:13px}.gm-trade-link{display:inline-flex;align-items:center;min-height:44px;color:var(--gold,#efcb86);font-weight:650;font-size:13px}
 
 .gm-categories a{display:block;min-height:44px;color:inherit;text-decoration:none;padding:3px 0}.gm-categories a:hover b,.gm-categories a:focus-visible b,.gm-head a{color:var(--gold)}.gm-categories a small{font-size:11px;white-space:normal}.gm-head a{text-decoration:none}
+
+/* Franchise chapters */
+body.fellas-design-v31 nav[aria-label="Profile chapters"]{background:var(--fellas31-bg,#0b141d)}
+.fr-chapter{margin-top:18px;--surface:#14212c;--edge:#30414e}
+.fr-chapter .columns{gap:18px}
+.fr-chapter .columns>div{min-width:0}
+.fr-chapter .fr-panel,.fr-chapter #profile-playoffs:not(:empty),.fr-chapter>details{
+ background:var(--surface);border:1px solid var(--edge);border-radius:13px;margin:0 0 18px;padding:15px;min-width:0
+}
+.fr-chapter h2{font:700 20px/1.25 system-ui;letter-spacing:-.025em;margin:0 0 6px}
+.fr-chapter .fr-panel>.row:last-child,.fr-chapter .fr-panel>.line:last-child,.fr-chapter #profile-playoffs .row{border-bottom:0;padding-bottom:3px}
+.fr-chapter .fr-panel>.row,.fr-chapter .line,.fr-chapter #owned .row{font-size:14px;gap:8px}
+.fr-chapter .fr-panel .stats b{font-size:clamp(17px,5vw,23px)}
+.fr-chapter .fr-panel .stats{grid-template-columns:1fr 1fr 1.2fr}
+.fr-chapter #recent h3{margin:16px 0 0;font-size:14px}
+.fr-chapter #recent .form{margin:8px 0 0}
+.fr-chapter .game-link b{white-space:nowrap;color:var(--ink)}
+.fr-chapter .fr-bests .game-link>span{font-weight:650;color:var(--ink)}
+.fr-chapter .fr-bests .game-link>b{color:var(--gold);font-size:16px}
+.fr-chapter .fr-story p{font-size:15px;line-height:1.6}
+.fr-chapter .fr-controls{display:flex;gap:10px;margin:12px 0 16px}
+.fr-chapter .fr-controls label{flex:1;min-width:0;display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted)}
+.fr-chapter .fr-controls select{width:100%;min-width:0;font:16px system-ui;color:var(--ink);padding-inline:9px}
+.fr-chapter>details{padding:0 14px;margin-bottom:9px;border-radius:10px}
+.fr-chapter>details>summary{border:0;scroll-margin-top:calc(128px + env(safe-area-inset-top,0px));padding:12px 0}
+.fr-chapter>details>summary>span:nth-child(2){font-weight:750;font-size:18px;white-space:nowrap}
+.fr-chapter>details[open]{border-color:#657e8d;padding-bottom:6px}
+.fr-chapter>details[open]>summary{border-bottom:1px solid #405766}
+.fr-chapter .fr-champion{color:var(--gold)}
+.fr-chapter .fr-record{display:block;padding:4px 9px;border-radius:6px;background:#233747;font-size:16px}
+.fr-chapter .fr-ahead{background:#183d39;color:#a3e3cf}
+.fr-chapter .fr-behind{background:#402e33;color:#ffc5b8}
+.fr-chapter .fr-year,.fr-chapter .fr-opponent{font-size:16px}
+.fr-chapter>details .row{font-size:14px}
+.fr-chapter>details>summary .bar{height:4px;margin-top:8px}
+.fr-chapter .fr-panel #playoffs{margin:0;padding:0;background:transparent}
+.fr-chapter>details+.fr-panel{margin-top:24px}
+@media(max-width:360px){
+ .fr-chapter .fr-panel,.fr-chapter>details{padding-inline:10px}
+ .fr-chapter .game-link b,.fr-chapter .fr-bests .game-link>b{font-size:13px}
+ .fr-chapter .fr-controls select{padding-inline:5px}
+ .fr-chapter .fr-panel .stats small{font-size:11px}
+}
