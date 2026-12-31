@@ -54,6 +54,8 @@ def run(browser, width):
         page.locator('.pp-history a[href*="trade-museum"]').first.click()
         expect(page.locator('#detailBody')).to_contain_text('Adams')
         expect(page.locator('#detailBody .tm-grade-label').first).to_be_visible()
+        page.locator('#detail #close').click()
+        expect(page.locator('#detail')).to_be_hidden()
         visit('League')
         page.locator('a.standing[data-franchise=Stilly]').click()
         expect(page.locator('h1')).to_have_text('Stilly')

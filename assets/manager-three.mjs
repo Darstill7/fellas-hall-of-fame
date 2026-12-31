@@ -241,9 +241,9 @@ function gmPanel(seasons,players,selected,grades){
  if(season){
   const summary=profileGrades(grades,season.year);
   const decisions=draftGrades(grades,season.year);
-  const jumps=[['.gm-pick','Pick decisions'],['.gm-research','Lineup evidence'],['#draft-receipts','Draft history']]
-   .filter(([target])=>target==='#draft-receipts'||(target==='.gm-pick'?decisions.includes('class="gm-pick"'):!season.researchMissing))
-   .map(([target,label])=>'<button type="button" style="min-height:44px" data-jump="'+target+'">'+label+'</button>').join(' ');
+  const jumps=[['.gm-pick','Pick decisions'],['.gm-trade-decision','Trade decisions'],['.gm-research','Lineup evidence'],['#draft-receipts','Draft history']]
+   .filter(([target])=>target==='#draft-receipts'||(target==='.gm-research'?!season.researchMissing:decisions.includes('class="'+target.slice(1)+'"')))
+   .map(([target,label])=>'<button type="button" style="min-height:44px;margin:2px" data-jump="'+target+'">'+label+'</button>').join(' ');
   return heading+summary+'<div>'+jumps+'</div>'+preview+decisions+
    (season.researchMissing?'':research(gmCard(season.league,players,season.year,season.weeks)));
  }
