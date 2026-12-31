@@ -107,7 +107,8 @@ try{
      await page.locator('main a[href*="analytics/records.html"]').first().click();
      await page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'));
      expect(new URL(page.url()).pathname.endsWith('/analytics/records.html'),'Production Records tap failed',{engine,width});
-     await page.locator('#rb30-manager').waitFor({state:'attached'});
+     await page.locator('#rb30-manager').waitFor({state:'visible'});
+     await page.waitForLoadState('networkidle',{timeout:25000});
      await visit('home-classic.html');
     }
     const menu=page.locator('details.mobile-menu>summary');
@@ -138,9 +139,20 @@ try{
      await page.waitForURL(u=>u.pathname.endsWith('/managers/profile.html')&&u.searchParams.get('manager')==='Stilly');
      await page.locator('nav[aria-label="Profile chapters"] a[href="#gm"]').click();
      await page.locator('#gm-period').selectOption('2025');
-     expect(await page.locator('.gm-categories b').count()===4&&
-      (await page.locator('.gm-head').innerText()).includes('75.91'),
-      'Missing Stilly 2025 individual grades',{engine,width});
+     const source=await page.evaluate(async()=>{
+      const {loadLeagueData}=await import('../assets/league-data.mjs');
+      const grades=await loadLeagueData('gmGradesPreview');
+      return grades.seasons.find(s=>Number(s.year)===2025).reports.find(r=>r.manager==='Stilly');
+     });
+     const score=source.overall.score.toFixed(2);
+     const displayed=await page.locator('.gm-head b small').innerText();
+     expect(displayed===score,'Stilly 2025 overall differs from grading engine',{engine,width,score,displayed});
+     const categories=await page.locator('.gm-categories a').evaluateAll(rows=>rows.map(row=>[row.querySelector('b').textContent,row.querySelector('small:last-child').textContent.split(' · ')[0]]));
+     expect(categories.length===4&&['draft','keeper','trade','pickup'].every((key,i)=>{
+      const grade=source[key];
+      return grade && categories[i][1]===grade.score.toFixed(2) &&
+       categories[i][0]===grade.letter;
+     }),'Stilly 2025 category grades differ from grading engine',{engine,width,categories});
      await page.locator('#gm-history a[href*="gm-report.html#gm=Stilly&year=2025"]').click();
      await page.locator('#card h2').waitFor({timeout:25000});
      expect(await page.locator('#card h2').innerText()==='Stilly'&&await page.locator('#year').inputValue()==='2025',
