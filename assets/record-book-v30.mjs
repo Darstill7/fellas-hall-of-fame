@@ -159,6 +159,12 @@ export async function mountRecordBookDiscovery(){
   if(d.first.length){
    const leader=el('div',null,'rb30-ranking-leader');leader.append(el('small',d.holders.length>1?'SHARED FIRST PLACE':'FIRST PLACE'),el('strong',formatMark(d.first[0].value,c.unit)),el('p',d.holders.join(' · ')));
    for(const row of d.first){leader.append(el('p',normalizeManager(row.manager)+' · '+archivedContext(row,c),'rb30-status'))}
+   if(c.group==='Single-game')for(const row of d.first){
+    const evidence=recordEvidence(row,c);
+    if(!evidence)continue;
+    const game=el('a','View '+normalizeManager(row.manager)+'’s game ›','rb30-more record-game');
+    game.href=evidence[0];leader.append(game);
+   }
    ranking.append(leader);
    const stories=d.first.map(row=>archivedStory(row,c)).filter(Boolean);
    if(stories.length){const story=el('aside',null,'rb30-story');story.append(el('small','THE STORY BEHIND THE MARK'));for(const line of [...new Set(stories)])story.append(el('p',line));ranking.append(story)}

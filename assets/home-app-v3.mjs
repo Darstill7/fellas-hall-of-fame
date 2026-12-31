@@ -57,7 +57,13 @@ function render(d){document.getElementById('cutoff').textContent='Through Week '
     a.href=profileURL(name);
     return a;
    };
-   row.append(link(home),el('b',fmt(g.homeScore)+' – '+fmt(g.awayScore)),link(away));
+   const series=el('a',null,'matchup-series');
+   series.href='analytics/rivalry-war-room.html?'+new URLSearchParams({a:home,b:away});
+   series.style.flexDirection='column';
+   series.style.justifyContent='center';
+   series.append(el('b',fmt(g.homeScore)+' – '+fmt(g.awayScore)),el('small','Head-to-head ›'));
+   series.setAttribute('aria-label',home+' vs '+away+' · '+series.firstChild.textContent+' · Head-to-head history');
+   row.append(link(home),series,link(away));
    games.append(row);
   }
  }

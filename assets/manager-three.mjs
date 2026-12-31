@@ -159,6 +159,8 @@ async function seasons(host){
   if(target){
    target.closest('details').open=true;
    target.classList.add('selected-game');
+   target.insertAdjacentHTML('beforeend',link('?manager='+encodeURIComponent(name),'View '+name+' profile')+
+    (teams.includes(game.opp)?link('?manager='+encodeURIComponent(game.opp)+gameHash(game),'View '+game.opp+' in this game'):'') );
    target.focus({preventScroll:true});
    target.scrollIntoView({block:'center'});
   }else host.querySelector('h2').insertAdjacentHTML('afterend','<p>Game unavailable for this manager. Choose a season below.</p>');
@@ -238,7 +240,11 @@ function gmPanel(seasons,players,selected,grades){
    h.year+' · '+h.overall.letter+' · '+h.overall.score.toFixed(2))).join(''):'');
  if(season){
   const summary=profileGrades(grades,season.year);
-  return heading+summary+preview+draftGrades(grades,season.year)+
+  const decisions=draftGrades(grades,season.year);
+  const jumps=[['.gm-pick','Pick decisions'],['.gm-research','Lineup evidence'],['#draft-receipts','Draft history']]
+   .filter(([target])=>target==='#draft-receipts'||(target==='.gm-pick'?decisions.includes('class="gm-pick"'):!season.researchMissing))
+   .map(([target,label])=>'<button type="button" style="min-height:44px" data-jump="'+target+'">'+label+'</button>').join(' ');
+  return heading+summary+'<div>'+jumps+'</div>'+preview+decisions+
    (season.researchMissing?'':research(gmCard(season.league,players,season.year,season.weeks)));
  }
  const signed=x=>(x>0?'+':'')+n(x);
@@ -341,16 +347,19 @@ async function gm(host){
   const s=p.managerProduction.find(x=>x.manager===name);
   return s?[{...s,p}]:[];
  }).sort((a,b)=>b.points-a.points);
+ const playerIds=new Set(careerPlayers.players.map(p=>String(p.playerId)));
  const sides=trades.rows.filter(t=>t.manager===name).sort((a,b)=>b.year-a.year||b.transactionWeek-a.transactionWeek);
  host.innerHTML='<div id="gm-history">'+performance+'</div>'+'<h2>Lineup efficiency</h2><div id="gm-lineup-coverage"></div>'+
  '<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
  legends.slice(0,5).map(s=>row('<a href="'+player(s.p.playerId)+'">'+esc(s.p.name)+'</a><small>'+s.starts+' starts</small>',n(s.points))).join('')+
  link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+
- '<h2>Draft history</h2><small>Available original draft receipts</small>'+
+ '<h2 id="draft-receipts">Draft history</h2><small>Available original draft receipts</small>'+
  [...draft.seasons].sort((a,b)=>b-a).map(y=>{
  const picks=draft.rows.filter(x=>x.year===y&&x.manager===name).sort((a,b)=>a.overall-b.overall);
  return picks.length?fold(y,picks.length+' picks',picks.map(x=>{
-  const pick=row('R'+x.round+' · #'+x.overall,esc(x.receipt.playerName||x.receipt.player||"Name unavailable")+(x.keeper?' · Kept':''));
+  const label=esc(x.receipt.playerName||x.receipt.player||'Name unavailable');
+  const title=x.playerId&&playerIds.has(String(x.playerId))?'<a class="draft-player" href="'+player(x.playerId)+'">'+label+' ›</a>':label;
+  const pick=row('R'+x.round+' · #'+x.overall,title+(x.keeper?' · Kept':''));
   const sent=receipts.filter(t=>t.year===y&&x.playerId&&t.sides.some(s=>s.manager===name&&s.outgoing?.some(a=>String(a.id)===String(x.playerId))));
   return pick+sent.map(t=>link('../analytics/trade-museum.html?manager='+encodeURIComponent(name)+'&trade='+encodeURIComponent(t.id),'Week '+t.week+' · Trade with '+t.sides.filter(s=>s.manager!==name).map(s=>s.manager).join(', '))).join('');
  }).join('')):'';
@@ -369,6 +378,21 @@ async function gm(host){
  }).catch(()=>{}).finally(()=>{lineupHost.innerHTML+=link('../analytics/manager-lineup-research.html?season=career&manager='+encodeURIComponent(name),'Start/Sit history')});
  if(seasons){
   const panel=host.querySelector('#gm-history');
+  panel.addEventListener('click',e=>{
+   const jump=e.target.closest('button[data-jump]');
+   if(!jump)return;
+   let target=host.querySelector(jump.dataset.jump);
+   if(!target)return;
+   if(target.id==='draft-receipts'){
+    const year=panel.querySelector('#gm-period').value;
+    const group=[...host.querySelectorAll(':scope > details')].find(d=>d.querySelector('summary span')?.textContent===year&&d.querySelector('.row'));
+    if(group)target=group;
+   }
+   if(target.tagName==='DETAILS'){target.open=true;target=target.querySelector('summary')}
+   target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'center'});
+  });
   panel.onchange=e=>{
    if(e.target.id!=='gm-period')return;
    const value=e.target.value;
