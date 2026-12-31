@@ -39,8 +39,19 @@ for(const s of grades.seasons){
    assert(html.includes('trade='+e.id));
    assert(html.includes('manager='+encodeURIComponent(e.manager)));
    assert(html.includes(m.classification));
+   for(const [side,names] of [['incoming',e.name],['outgoing',e.gave]]){
+    const packageMarkup=html.match(new RegExp('class="gm-trade-package '+side+'">([\\s\\S]*?)</div>'))[1];
+    for(const name of names.split(', ').filter(Boolean)){
+     const escaped=name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+     assert(packageMarkup.includes('<li>'+escaped+'</li>'),side+' '+name);
+    }
+   }
    if(m.candidate){assert.equal(tradeMatrixLabel(e),m.candidate.grade+' · '+m.candidate.score.toFixed(2)+'/100');assert(html.includes(m.candidate.score.toFixed(2)+'/100'))}
-   else{withheld++;assert(html.includes('Scenario only'))}
+   else{
+    withheld++;assert(html.includes('Scenario only'));
+    if(e.matrixScore===null){assert(html.includes('Excluded from the GM grade'));assert(!html.includes('data-metric="decision"'));}
+    if(m.cashScenario)assert(html.includes('$'+m.cashScenario.faab+' FAAB'));
+   }
   }
   count++;
  }
@@ -81,6 +92,11 @@ for(const season of unified.seasons){
   assert.equal(r.matrixCount,sides.length);
   const moves=decisionsByOwner.get(r.manager).filter(e=>e.source==='trade');
   assert.equal(moves.filter(e=>e.decisionRank).length,sides.length);
+  for(const e of moves.filter(e=>e.matrixScore===null)){
+   const html=tradeDecisionMarkup(e);
+   assert(html.includes('Excluded from the GM grade'));
+   assert(!html.includes('data-metric="decision"'));
+  }
   const raw=moves.reduce((n,e)=>n+e.categoryImpact,0);
   if(sides.length)assert(Math.abs(raw+80-r.trade.score)<.0051);
   if(r.manager==='Stilly'&&season.year===2026){

@@ -166,7 +166,13 @@ try{
   }
   const linkedDeal=page.locator('#gm-history [data-trade-decision="1413584172332654592"]');
   assert.equal(await linkedDeal.locator('.gm-trade-grade strong').textContent(),'B+');
-  assert.match(await linkedDeal.innerText(),/89\.65\/100.*Provisional/s);
+  assert.equal(await linkedDeal.locator('.gm-trade-score').textContent(),'89.65/100');
+  assert.equal(await linkedDeal.locator('.gm-trade-status').textContent(),'Provisional · Through Week 14');
+  assert.equal(await linkedDeal.locator('[data-metric=decision]').textContent(),'+6.4');
+  assert.equal(await linkedDeal.locator('[data-metric=overall]').textContent(),'+0.64');
+  assert.equal(await linkedDeal.locator('[data-metric=rank]').textContent(),'#4 of 26');
+  assert.deepEqual(await linkedDeal.locator('.incoming li').allTextContents(),['Devaughn Vele',"Ja'Marr Chase"]);
+  assert.deepEqual(await linkedDeal.locator('.outgoing li').allTextContents(),['Breece Hall','Davante Adams','George Kittle']);
   assert.match(await linkedDeal.locator('.gm-trade-link').getAttribute('href'),/manager=Stilly&trade=1413584172332654592$/);
   assert.match(await page.locator('.gm-pick').filter({hasText:'Bo Nix'}).innerText(),/0\.00/);
 

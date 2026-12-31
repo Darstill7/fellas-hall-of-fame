@@ -195,11 +195,13 @@ function draftGrades(grades,year){
  const moves=rankedSeasonDecisions(season,grades.reference,grades.tradeMatrix).get(name);
  const picks=moves.filter(e=>e.pick).sort((a,b)=>a.pick-b.pick);
  const trades=moves.filter(e=>e.source==='trade').sort(compareTradeMatrixDecisions);
- return '<h3>Draft picks and keepers</h3><small>'+DECISION_SCALE_NOTE+' Player ranks use Fellas starter points through the last week owned. Trades are scored separately.</small>'+
- picks.map(e=>'<div class="gm-pick">'+row('<a href="'+player(e.id)+'">'+esc(e.name)+'</a><small>R'+e.round+
+ return (picks.length?'<section class="gm-section gm-picks-section"><div class="gm-section-heading"><h3>Draft &amp; keepers</h3><small>'+picks.length+' decisions</small></div>'+
+ '<details class="gm-method"><summary>How decision points work</summary><p>'+DECISION_SCALE_NOTE+' Player ranks use Fellas starter points through the last week owned. Trades are scored separately.</p></details><div class="gm-pick-list">'+
+ picks.map(e=>'<div class="gm-pick">'+row('<a class="gm-pick-player" href="'+player(e.id)+'">'+esc(e.name)+'</a><small>R'+e.round+
   (e.source==='keeper'?' · Keeper':'')+' · '+standing(e)+(e.sale?' · Traded':'')+'</small><small>'+
-  e.starts.length+' starts here · '+n(e.points)+' pts</small><small>'+decisionStanding(e)+'</small>', '<span class="gm-decision-number '+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</span><small>Decision pts</small><small>Overall '+gmPoints(e.impact)+'</small>')+why(e)+'</div>').join('')+
- (trades.length?'<h3>Trade decisions</h3><small>Trade Matrix grades · GM impact shown separately</small>'+trades.map(tradeDecisionMarkup).join(''):'');
+  e.starts.length+' starts here · '+n(e.points)+' pts</small><small class="gm-pick-rank">'+decisionStanding(e)+'</small>', '<span class="gm-decision-number '+(e.impact>0?'positive':e.impact<0?'negative':'')+'">'+decisionPoints(e.impact)+'</span><small>Decision pts</small><small>Overall '+gmPoints(e.impact)+'</small>')+why(e)+'</div>').join('')+
+ '</div></section>':'')+
+ (trades.length?'<section class="gm-section gm-trades-section"><div class="gm-section-heading"><h3>Trade decisions</h3><small>'+trades.length+' deals</small></div><p class="gm-section-note">Sorted by Trade Matrix grade</p><div class="gm-trade-list">'+trades.map(tradeDecisionMarkup).join('')+'</div></section>':'');
 }
 function research(content){
  return '<details class="gm-research"><summary>Lineup points · supporting research</summary>'+
@@ -243,9 +245,9 @@ function gmPanel(seasons,players,selected,grades){
   const decisions=draftGrades(grades,season.year);
   const jumps=[['.gm-pick','Pick decisions'],['.gm-trade-decision','Trade decisions'],['.gm-research','Lineup evidence'],['#draft-receipts','Draft history']]
    .filter(([target])=>target==='#draft-receipts'||(target==='.gm-research'?!season.researchMissing:decisions.includes('class="'+target.slice(1)+'"')))
-   .map(([target,label])=>'<button type="button" style="min-height:44px;margin:2px" data-jump="'+target+'">'+label+'</button>').join(' ');
-  return heading+summary+'<div>'+jumps+'</div>'+preview+decisions+
-   (season.researchMissing?'':research(gmCard(season.league,players,season.year,season.weeks)));
+   .map(([target,label])=>'<button type="button" data-jump="'+target+'">'+label+' <span aria-hidden="true">↓</span></button>').join('');
+  return heading+summary+'<div class="gm-section-jumps" aria-label="Jump to GM section">'+jumps+'</div>'+preview+decisions+
+   (season.researchMissing?'':'<section class="gm-section gm-research-section">'+research(gmCard(season.league,players,season.year,season.weeks))+'</section>');
  }
  const signed=x=>(x>0?'+':'')+n(x);
  if(mine.some(s=>s.researchMissing))return selector;
@@ -349,11 +351,13 @@ async function gm(host){
  }).sort((a,b)=>b.points-a.points);
  const playerIds=new Set(careerPlayers.players.map(p=>String(p.playerId)));
  const sides=trades.rows.filter(t=>t.manager===name).sort((a,b)=>b.year-a.year||b.transactionWeek-a.transactionWeek);
- host.innerHTML='<div id="gm-history">'+performance+'</div>'+'<h2>Lineup efficiency</h2><div id="gm-lineup-coverage"></div>'+
- '<h2>Franchise leaders</h2><small>Recorded regular-season starter points · Sleeper era</small>'+
+ host.classList.add('gm-page');
+ host.innerHTML='<div id="gm-history">'+performance+'</div>'+
+ '<section class="gm-section gm-lineup-section"><div class="gm-section-heading"><h2>Lineup efficiency</h2></div><div id="gm-lineup-coverage"></div></section>'+
+ '<section class="gm-section gm-leaders-section"><div class="gm-section-heading"><h2>Franchise leaders</h2></div><small>Regular-season starter points · Sleeper era</small>'+
  legends.slice(0,5).map(s=>row('<a href="'+player(s.p.playerId)+'">'+esc(s.p.name)+'</a><small>'+s.starts+' starts</small>',n(s.points))).join('')+
- link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+
- '<h2 id="draft-receipts">Draft history</h2><small>Available original draft receipts</small>'+
+ link('../labs/player-directory-preview.html?manager='+name,'All franchise players')+'</section>'+
+ '<section class="gm-section gm-draft-archive"><div class="gm-section-heading"><h2 id="draft-receipts">Draft history</h2></div><small>Original draft receipts by season</small>'+
  [...draft.seasons].sort((a,b)=>b-a).map(y=>{
  const picks=draft.rows.filter(x=>x.year===y&&x.manager===name).sort((a,b)=>a.overall-b.overall);
  return picks.length?fold(y,picks.length+' picks',picks.map(x=>{
@@ -363,18 +367,18 @@ async function gm(host){
   const sent=receipts.filter(t=>t.year===y&&x.playerId&&t.sides.some(s=>s.manager===name&&s.outgoing?.some(a=>String(a.id)===String(x.playerId))));
   return pick+sent.map(t=>link('../analytics/trade-museum.html?manager='+encodeURIComponent(name)+'&trade='+encodeURIComponent(t.id),'Week '+t.week+' · Trade with '+t.sides.filter(s=>s.manager!==name).map(s=>s.manager).join(', '))).join('');
  }).join('')):'';
- }).join('')+link('../analytics/drafts.html?manager='+encodeURIComponent(name),'Complete draft archive')+
- '<h2>Trades</h2>'+'<small>'+sides.length+' deals · Model grades · Select a trade for details</small>'+
+ }).join('')+link('../analytics/drafts.html?manager='+encodeURIComponent(name),'Complete draft archive')+'</section>'+
+ '<section class="gm-section gm-trade-archive"><div class="gm-section-heading"><h2>Trade archive</h2><small>'+sides.length+' deals</small></div><small>Trade receipts and grades by season</small>'+
  [...new Set(sides.map(s=>s.year))].map((year,i)=>{
   const group=sides.filter(s=>s.year===year);
   return '<details'+(i?'':' open')+'><summary><span>'+year+'</span><span>'+group.length+(group.length===1?' deal':' deals')+'</span></summary>'+group.map(exchange).join('')+'</details>';
  }).join('')+
- link('../analytics/trade-museum.html?manager='+name,'Trade Museum')+link('../analytics/keeper-tracker.html?manager='+name,'Keeper rounds')+
- link('../analytics/manager-report-cards.html?manager='+name,'Manager report card');
+ link('../analytics/trade-museum.html?manager='+name,'Trade Museum')+'</section><section class="gm-section gm-related">'+link('../analytics/keeper-tracker.html?manager='+name,'Keeper rounds')+
+ link('../analytics/manager-report-cards.html?manager='+name,'Manager report card')+'</section>';
  const lineupHost=host.querySelector('#gm-lineup-coverage');
  data('lineupHistory').then(doc=>{
   const r=doc.managers.find(x=>x.manager===name);
-  if(r&&Number.isFinite(r.averageHindsightAccuracy))lineupHost.innerHTML=row('Hindsight efficiency · 2020–25',n(r.averageHindsightAccuracy)+'%')+'<small>'+r.comparableWeeks+' of '+r.observedWeeks+' weeks comparable. Pregame availability is incomplete. Excluded from GM grades.</small>';
+  if(r&&Number.isFinite(r.averageHindsightAccuracy))lineupHost.innerHTML='<div class="gm-efficiency"><div><strong>'+n(r.averageHindsightAccuracy)+'%</strong><small>Hindsight efficiency · 2020–25</small></div><progress value="'+r.averageHindsightAccuracy+'" max="100" aria-label="Hindsight efficiency"></progress></div><small>'+r.comparableWeeks+' of '+r.observedWeeks+' weeks comparable. Pregame availability is incomplete. Excluded from GM grades.</small>';
  }).catch(()=>{}).finally(()=>{lineupHost.innerHTML+=link('../analytics/manager-lineup-research.html?season=career&manager='+encodeURIComponent(name),'Start/Sit history')});
  if(seasons){
   const panel=host.querySelector('#gm-history');
@@ -385,7 +389,7 @@ async function gm(host){
    if(!target)return;
    if(target.id==='draft-receipts'){
     const year=panel.querySelector('#gm-period').value;
-    const group=[...host.querySelectorAll(':scope > details')].find(d=>d.querySelector('summary span')?.textContent===year&&d.querySelector('.row'));
+    const group=[...host.querySelectorAll('.gm-draft-archive > details')].find(d=>d.querySelector('summary span')?.textContent===year&&d.querySelector('.row'));
     if(group)target=group;
    }
    if(target.tagName==='DETAILS'){target.open=true;target=target.querySelector('summary')}
@@ -425,6 +429,7 @@ function render(){
  const reading=location.hash==='#story';
  $('#share').textContent=reading?'Share story':'Share profile';
  const tab=tabs.find(t=>'#'+t.toLowerCase()===location.hash.split('/')[0])??tabs[0];
+ document.body.classList.toggle('manager-gm-active',tab==='GM');
  document.title=name+' · '+tab+' | The Fellas';
  $('nav[aria-label="Profile chapters"]').innerHTML=tabs.map(t=>`<a href="#${t.toLowerCase()}" ${t===tab?'aria-current="page"':''}>${t}</a>`).join('');
  const host=document.createElement('div');host.textContent='Loading…';article.replaceChildren(host);

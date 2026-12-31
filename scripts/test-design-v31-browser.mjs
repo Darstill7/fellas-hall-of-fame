@@ -11,7 +11,7 @@ const server=http.createServer(async(req,res)=>{
  try{let p=new URL(req.url,'http://localhost').pathname;if(!p.startsWith(prefix))throw Error('outside');p=decodeURIComponent(p.slice(prefix.length));if(!p||p.endsWith('/'))p+='index.html';const file=path.resolve(root,p);if(!file.startsWith(root+path.sep))throw Error('outside');const content=await fs.readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(content)}catch{res.writeHead(404);res.end()}
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base='http://127.0.0.1:'+server.address().port+prefix;
-const browser=await runner.launch({headless:true});const results=[],failures=[];
+const browser=await runner.launch({headless:true,...(engine==='chromium'&&process.env.FELLAS_LOCAL_CHROME?{executablePath:process.env.FELLAS_LOCAL_CHROME,args:['--no-sandbox']}:{})});const results=[],failures=[];
 const routes=[
  ['','home'],['managers/profile.html?manager=Stilly','team'],
  ['analytics/records.html','records'],['analytics/gm-report.html#gm=Stilly','office'],
@@ -125,7 +125,17 @@ try{
      assert.equal(await page.locator('#receipts [data-trade-decision]').first().getAttribute('data-trade-decision'),'1413584172332654592');
      const chase=page.locator('#receipts [data-trade-decision="1413584172332654592"]');
      assert.equal(await chase.locator('.gm-trade-grade strong').textContent(),'B+');
-     assert.match(await chase.innerText(),/89\.65\/100.*Provisional.*GM decision points \+6\.4/s);
+     assert.equal(await chase.locator('.gm-trade-score').textContent(),'89.65/100');
+     assert.equal(await chase.locator('.gm-trade-status').textContent(),'Provisional · Through Week 14');
+     assert.equal(await chase.locator('[data-metric=decision]').textContent(),'+6.4');
+     assert.equal(await chase.locator('[data-metric=overall]').textContent(),'+0.64');
+     assert.equal(await chase.locator('[data-metric=rank]').textContent(),'#4 of 26');
+     assert.deepEqual(await chase.locator('.incoming li').allTextContents(),['Devaughn Vele',"Ja'Marr Chase"]);
+     assert.deepEqual(await chase.locator('.outgoing li').allTextContents(),['Breece Hall','Davante Adams','George Kittle']);
+     assert.match(await chase.locator('.gm-trade-peers').innerText(),/JMid B-/);
+     await chase.locator('.gm-trade-explanation summary').click();
+     assert(await chase.locator('.gm-trade-explanation[open] p').isVisible());
+     await chase.locator('.gm-trade-explanation summary').click();
      await chase.locator('.gm-trade-link').click();
      await page.locator('#detail[open] .tm-side[data-owner=Stilly] .tm-grade-label').waitFor();
      assert.match(await page.locator('#detail .tm-side[data-owner=Stilly] .tm-grade-label').first().innerText(),/B\+ · 89\.65\/100 · Provisional/);
