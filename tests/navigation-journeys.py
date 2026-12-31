@@ -112,10 +112,53 @@ def run(browser, width):
     expect(page.locator('.player-profile-hero h2').first).to_contain_text('Davante Adams')
     page.close()
 
+def legacy_home(browser, width):
+    page = browser.new_page(viewport={'width':width,'height':844})
+    errors=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    page.goto(base+'legacy-home.html')
+    who=page.locator('#who')
+    expect(who).to_be_enabled()
+    expect(who).to_have_value('')
+    expect(page.locator('.lead-story')).to_be_visible()
+    expect(page.locator('#quick a')).to_have_count(3)
+    managers=who.locator('option').all_text_contents()[1:]
+    assert len(managers)==10
+    for name in managers:
+        who.select_option(label=name)
+        expect(page.locator('#identity h1')).to_contain_text(name)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.locator('#quick a').evaluate_all('(links,n)=>links.every(a=>new URL(a.href).searchParams.get("manager")===n && a.offsetHeight>=44)',name)
+        first=page.locator('.action').get_attribute('href')
+        page.locator('#next').click()
+        assert page.locator('.action').get_attribute('href')!=first
+    who.select_option(label='Stilly')
+    chosen=page.locator('.action').get_attribute('href')
+    page.reload()
+    expect(who).to_have_value('Stilly')
+    expect(page.locator('.action')).to_have_attribute('href',chosen)
+    page.get_by_role('link',name='My records').click()
+    heading=page.locator('#owned-records h2')
+    expect(heading).to_contain_text('Records Stilly owns')
+    expect(page.locator('#owned-records .muted').first).to_contain_text('categories for first-place finishes')
+    page.wait_for_function("""() => {
+        const h=document.querySelector('#owned-records h2').getBoundingClientRect();
+        return h.top>110 && h.bottom<innerHeight-65;
+    }""", timeout=6000)
+    page.go_back()
+    expect(who).to_have_value('Stilly')
+    who.select_option(value='')
+    page.reload()
+    expect(who).to_be_enabled()
+    expect(who).to_have_value('')
+    assert not errors,errors
+    page.close()
+
 with sync_playwright() as pw:
     for engine in [pw.chromium, pw.webkit]:
         with engine.launch() as browser:
             for width in [320,390,760,1280]:
                 print(engine.name, width, flush=True)
+                legacy_home(browser,width)
                 run(browser,width)
 server.shutdown()
