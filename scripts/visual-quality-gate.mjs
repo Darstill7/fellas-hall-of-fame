@@ -873,7 +873,8 @@ try{
          if(await visitor.evaluate(()=>window.scrollY)<250)
           throw Error('Manager profile did not provide enough reading content to test scroll restoration');
          await visitor.locator('.fellas-v31-masthead .fellas-v31-brand').click();
-         await visitor.waitForURL(url=>url.pathname.endsWith('/index.html'),{timeout:12000});
+         await visitor.waitForURL(url=>url.pathname.endsWith('/legacy-home.html'),{timeout:12000});
+         await visitor.locator('#who:enabled').waitFor();
          await openStilly();
          await visitor.waitForTimeout(1050); // Recheck after delayed profile data and scroll restoration.
          const top=await visitor.evaluate(()=>window.scrollY);

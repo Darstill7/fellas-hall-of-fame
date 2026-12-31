@@ -97,6 +97,12 @@ try{
     }
     // Real tap: homepage mobile menu should expose canonical league records.
     await visit('');
+    await page.locator('#who:enabled').waitFor();
+    await page.locator('#quick a[href="analytics/records.html"]').click();
+    await page.locator('#rb30-manager').waitFor({state:'visible'});
+    await visit('');
+    await page.locator('#dashboard-link').click();
+    await page.locator('#my-manager').waitFor();
     const appHome=await page.locator('#my-manager').count()>0;
     if(appHome){
      const records=page.locator('.fellas-app-nav [data-app-tab="records"]');
@@ -126,6 +132,12 @@ try{
     }
     // Real tap from homepage to manager and personal record book.
     await visit('');
+    await page.locator('#who').selectOption('Stilly');
+    await page.locator('#quick a[href*="owned-records"]').click();
+    await page.locator('#owned-records h2').filter({hasText:'Stilly'}).waitFor();
+    await visit('');
+    await page.locator('#dashboard-link').click();
+    await page.locator('#my-manager').waitFor();
     if(appHome){
      await page.locator('#my-manager').selectOption('Stilly');
      await page.locator('.personal-card').waitFor({timeout:25000});
