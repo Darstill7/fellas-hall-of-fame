@@ -3,7 +3,7 @@
   "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-30T23:51:33.817Z",
+  "collectedAt": "2026-12-31T17:27:19.259Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -783,10 +783,10 @@
           "team": "TEN"
         },
         {
-          "id": "7525",
-          "name": "DeVonta Smith",
+          "id": "8134",
+          "name": "Khalil Shakir",
           "position": "WR",
-          "team": "PHI"
+          "team": "BUF"
         },
         {
           "id": "5844",
@@ -801,10 +801,10 @@
           "team": "CHI"
         },
         {
-          "id": "8150",
-          "name": "Kyren Williams",
-          "position": "RB",
-          "team": "LAR"
+          "id": "8137",
+          "name": "George Pickens",
+          "position": "WR",
+          "team": "DAL"
         },
         {
           "id": "BAL",
@@ -839,16 +839,16 @@
           "team": "JAX"
         },
         {
-          "id": "8134",
-          "name": "Khalil Shakir",
+          "id": "7525",
+          "name": "DeVonta Smith",
           "position": "WR",
-          "team": "BUF"
+          "team": "PHI"
         },
         {
-          "id": "8137",
-          "name": "George Pickens",
-          "position": "WR",
-          "team": "DAL"
+          "id": "8150",
+          "name": "Kyren Williams",
+          "position": "RB",
+          "team": "LAR"
         }
       ],
       "reserve": [],
