@@ -1,0 +1,50 @@
+/* Transaction surfaces shared by league browsing and filtered views. */
+body.trade-v60 .tm-wrap #results{gap:16px;border:0;grid-template-columns:minmax(0,1fr)}
+body.trade-v60 .tm-wrap #results .tm-card{border:1px solid #354858;border-radius:14px!important;background:#14212c!important;width:100%;overflow-wrap:anywhere}
+body.trade-v60 .tm-wrap #results .tm-card:hover{border-color:#e8c37a!important}
+#results .tm-mirror{grid-template-columns:repeat(2,minmax(0,1fr));gap:0!important}
+#results .tm-mirror .tm-package{display:flex;flex-direction:column;padding:10px 8px 0 0!important}
+#results .tm-mirror .tm-package+.tm-package{border-left:1px solid #405766!important;padding:10px 0 0 10px!important}
+#results .tm-mirror .exchange-owner{display:block}
+#results .tm-mirror .tm-grade-label{display:block;line-height:1.4}
+#results .tm-mirror .tm-grade-label strong{font-size:21px}
+body.trade-v60 #results .tm-mirror .tm-package-assets{display:block;margin:10px 0;font-size:14px;font-weight:650}
+#results .tm-mirror .tm-package-score{margin-top:auto;line-height:1.5}
+#results .tm-mirror .tm-package-score strong{font-size:15px;color:#f3f4f2}
+.tm-item{display:block;overflow-wrap:anywhere;line-height:1.4;margin:3px 0}
+#detail{width:min(810px,95vw);padding:14px;border-color:#405766}
+#detail .tm-close{top:-14px}
+#detail .tm-comparison{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;clear:both}
+#detail .tm-side{border:1px solid #354858;margin:0;padding:12px 12px 0;background:#14212c;min-width:0;border-radius:12px}
+#detail .tm-owner{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+#detail .tm-owner h3{font:700 18px/1.3 system-ui;margin:0}
+#detail .tm-owner h3 a{color:#f8f4e9;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#728897}
+#detail .tm-owner .tm-grade-label{font:500 11px/1.4 system-ui;color:#b9c9d3;text-align:right}
+#detail .tm-owner .tm-grade-label strong{font-size:22px;color:#e8c37a}
+#detail .tm-assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#0d1822;border:1px solid #30414e;border-radius:8px}
+#detail .tm-side .tm-asset{display:block;margin:0;padding:9px;min-width:0;font-size:13px}
+#detail .tm-side .tm-outgoing{border-left:1px solid #30414e}
+#detail .tm-side .tm-asset small{font-size:11px;letter-spacing:.035em;text-transform:uppercase}
+#detail .tm-asset .tm-item a{font-weight:600;min-height:34px;color:#f4f4ef;text-decoration-color:#577286;text-underline-offset:3px}
+#detail .tm-production{display:flex;align-items:center;gap:10px;margin:10px 0;font:500 12px/1.45 system-ui}
+#detail .tm-production strong{font:700 21px system-ui;font-variant-numeric:tabular-nums;color:#8fd4bf}
+#detail .tm-grade-detail,#detail .tm-sources{border-top:1px solid #354858;margin:0;padding:0;font:400 14px/1.5 system-ui;color:#b9c9d3}
+#detail summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650}
+#detail .tm-grade-detail summary{font-size:13px}
+#detail .tm-season-links{justify-content:space-between;border-top:1px solid #354858;gap:6px}
+#detail .tm-season-links a{font:650 13px system-ui}
+@media(min-width:780px){
+ #detail .tm-comparison[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ body.trade-v60 .tm-wrap #results{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+@media(max-width:360px){
+ #detail{padding:10px}
+ #detail .tm-side{padding-inline:8px}
+ #detail .tm-owner{flex-wrap:wrap}
+ #detail .tm-asset .tm-item a{font-size:12px}
+}
+@supports(grid-template-rows:subgrid){
+ #results .tm-mirror .tm-package{display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+}
+#detail .tm-side .tm-outgoing{border-top:0}
+#detail .tm-assets .tm-item a{min-height:44px}
