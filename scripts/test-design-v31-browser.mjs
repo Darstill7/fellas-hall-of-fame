@@ -35,7 +35,7 @@ try{
   for(const [route,active,keepHeading] of (width===320||width===768?routes.slice(0,2):routes)){
    const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
    try{
-    await page.goto(base+route,{waitUntil:'domcontentloaded'});const mast=page.locator('.fellas-v31-masthead');
+    await page.goto(base+(route||'?view=dashboard'),{waitUntil:'domcontentloaded'});const mast=page.locator('.fellas-v31-masthead');
     await mast.waitFor({timeout:15000});
     await page.locator('body.fellas-design-v31 link[href*="fellas-design-v31.css"],head link[href*="fellas-design-v31.css"]').first().waitFor({state:'attached'});
     // Wait for the stylesheet to apply instead of measuring its insertion frame.
@@ -70,6 +70,10 @@ try{
      await mast.locator('.fellas-v31-office').click();
      await page.locator('body.more-view #more a[href="analytics/front-office.html"]').waitFor({state:'visible'});
      await nav.locator('[data-app-tab=home]').click();
+        await page.locator('#who:enabled').waitFor();
+        await page.locator('.feature .action').waitFor();
+        await page.locator('#dashboard-link').click();
+        
      await page.locator('body.home-overview .hq40-briefing-item').first().waitFor({state:'visible'});
     }
     if(route.startsWith('managers/profile.html')){
