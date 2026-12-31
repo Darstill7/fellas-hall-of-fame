@@ -11,6 +11,8 @@ on:
       - 'assets/gm-report.mjs'
       - 'managers/profile.html'
       - 'analytics/gm-report.html'
+      - 'analytics/trade-museum.html'
+      - 'assets/trade-comparison.css'
       - 'tests/gm-layout.py'
       - 'index.html'
       - 'history.html'

@@ -32,6 +32,7 @@ const managers=new Set(archive.flatMap(t=>t.sides.map(s=>s.manager)));
 for(const manager of ['Evans','Koble'])assert(managers.has(manager),'Historical participant source must be audited: '+manager);
 assert(tradesHtml.includes("key==='evansbrandon'?'Evans':name"),'EvansBrandon must resolve to the canonical Evans record book');
 assert(tradesHtml.includes("return '../managers/record-books.html?manager='+encodeURIComponent(historical)"),'Former managers need permanent historical record books');
-assert(tradesHtml.includes('href="${managerPortfolioUrl(s.manager)}"'),'Individual trade cards must use the profile resolver');
+assert(tradesHtml.includes('href="${managerPortfolioUrl(s.manager,t.year)}"'),'Individual trade cards must use the profile resolver');
+assert(tradesHtml.includes("return '../managers/profile.html?manager='+encodeURIComponent(canonicalManager(name))+'&amp;gmYear='+encodeURIComponent(year)+'#gm'"),'Active manager links must preserve both identity and the season of the trade');
 assert(existsSync('managers/record-books.html'),'Verified historical manager records must be available');
 console.log('PASS: Playoff Race and Trade Museum use canonical journey destinations and keyboard skip links');
