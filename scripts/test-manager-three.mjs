@@ -193,7 +193,7 @@ try{
    await surface.goto('http://127.0.0.1:8123/'+route+(route==='managers/profile.html'?'?manager=Stilly':''));
    const nav=surface.locator('.fellas-app-nav');
    await nav.waitFor();
-   assert.deepEqual(await nav.locator('a span').allTextContents(),['Home','My Team','League','Legacy','More'],route);
+   assert.deepEqual(await nav.locator('a span').allTextContents(),['Home','My Team','League','Front Office','History'],route);
    assert.equal(await nav.locator('a[aria-current]').count(),1,route);
    assert(await surface.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' overflow on '+route);
    const chapters=surface.locator('.league-chapters');

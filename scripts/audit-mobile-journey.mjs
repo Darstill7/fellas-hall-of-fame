@@ -102,6 +102,10 @@ try{
      const records=page.locator('.fellas-app-nav [data-app-tab="records"]');
      expect(await records.count()===1,'Production homepage lacks league Records route',{engine,width});
      await records.click();await page.waitForLoadState('networkidle',{timeout:25000});
+     expect(new URL(page.url()).pathname.endsWith('/history.html'),'History tap failed',{engine,width});
+     await page.locator('main a#book').click();
+     await page.locator('main a[href*="analytics/records.html"]').first().click();
+     await page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'));
      expect(new URL(page.url()).pathname.endsWith('/analytics/records.html'),'Production Records tap failed',{engine,width});
      await visit('home-classic.html');
     }
@@ -136,7 +140,7 @@ try{
      expect(await page.locator('.gm-categories b').count()===4&&
       (await page.locator('.gm-head').innerText()).includes('75.91'),
       'Missing Stilly 2025 individual grades',{engine,width});
-     await page.locator('#gm-history a[href*="gm-report.html"]').click();
+     await page.locator('#gm-history a[href*="gm-report.html#gm=Stilly&year=2025"]').click();
      await page.locator('#card h2').waitFor({timeout:25000});
      expect(await page.locator('#card h2').innerText()==='Stilly'&&await page.locator('#year').inputValue()==='2025',
       'GM preview lost selected manager or season',{engine,width});

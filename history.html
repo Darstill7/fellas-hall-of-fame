@@ -14,7 +14,7 @@
 <div class="office-grid">
 <section>
 <h2>Records</h2>
-<a href="labs/record-book-release-preview.html"><strong>Record Book</strong><span>Search league and player records</span></a>
+<a id="book" href="labs/record-book-release-preview.html"><strong>Record Book</strong><span>Search league and player records</span></a>
 <a href="analytics/record-holders.html"><strong>Record holders</strong><span>Who owns the most league records?</span></a>
 <a href="managers/record-books.html#owned-records" id="personal"><strong>Personal records</strong><span>First-place finishes and personal bests</span></a>
 </section>
@@ -43,6 +43,10 @@ function syncManager(){
  try{manager=normalizeManager(localStorage.getItem(fellasLeague.preferenceKey))}catch{}
  if(fellasLeague.managers.includes(manager))url.searchParams.set('manager',manager);
  personal.href=url.href;
+ const book=document.querySelector("#book");
+ const archive=new URL(book.href);
+ archive.search=url.search;
+ book.href=archive.href;
 }
 syncManager();
 addEventListener('pageshow',syncManager);
