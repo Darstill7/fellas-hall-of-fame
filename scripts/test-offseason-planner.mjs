@@ -15,7 +15,10 @@ assert.deepEqual(planner.completeKeeperYears,[2025,2026]);
 for(const m of planner.managers){
  const counts=pairInventory(planner,m.manager);
  assert.equal(Object.values(counts).reduce((a,b)=>a+b),m.rows.length*(m.rows.length-1)/2);
- assert.equal(m.rows.length,roster.teams.find(r=>r.manager===m.manager).starters.length+roster.teams.find(r=>r.manager===m.manager).bench.length+roster.teams.find(r=>r.manager===m.manager).reserve.length+roster.teams.find(r=>r.manager===m.manager).taxi.length);
+ const team=roster.teams.find(r=>r.manager===m.manager);
+ const occupied=[...team.starters,...team.bench,...team.reserve,...team.taxi]
+  .filter(slot=>!(slot.id==='0'&&slot.name==='Empty slot'));
+ assert.deepEqual(m.rows.map(r=>r.playerId).sort(),occupied.map(r=>r.id).sort(),m.manager+' roster identity mismatch');
 }
 const m=planner.managers.find(r=>r.manager==='Stilly'),id=m.rows[0].playerId;
 assert.equal(assessOffseasonPair(planner,m.manager,[id,id]).status,'conflict');

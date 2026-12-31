@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>History · The Fellas</title>
+<link rel="stylesheet" href="assets/front-office.css">
+<link rel="stylesheet" href="assets/app-shell-v34.css">
+</head>
+<body>
+<a class="office-skip" href="#history">Skip to history</a>
+<main id="history">
+<h1>History</h1>
+<div class="office-grid">
+<section>
+<h2>Records</h2>
+<a id="book" href="labs/record-book-release-preview.html"><strong>Record Book</strong><span>Search league and player records</span></a>
+<a href="analytics/record-holders.html"><strong>Record holders</strong><span>Who owns the most league records?</span></a>
+<a href="managers/record-books.html#owned-records" id="personal"><strong>Personal records</strong><span>First-place finishes and personal bests</span></a>
+</section>
+<section>
+<h2>Seasons</h2>
+<a href="seasons/"><strong>Season archive</strong><span>Standings, results and draft classes</span></a>
+<a href="analytics/playoff-history.html"><strong>Playoff history</strong><span>Past brackets and postseason results</span></a>
+<a href="hall/championship-stories.html"><strong>Championship stories</strong><span>Follow each title run</span></a>
+</section>
+<section>
+<h2>Rivalries &amp; honors</h2>
+<a href="analytics/rivalry-war-room.html"><strong>Head-to-head</strong><span>Compare two managers and revisit their games</span></a>
+<a href="hall/"><strong>Hall of Fame</strong><span>Champions and league legends</span></a>
+<a href="hall/players.html"><strong>Player Hall</strong><span>Standout players in league history</span></a>
+</section>
+</div>
+</main>
+<script type="module" src="assets/app-shell-v34.mjs"></script>
+<script type="module">
+import {fellasLeague,normalizeManager} from './assets/league-config.mjs';
+const personal=document.querySelector('#personal');
+function syncManager(){
+ const url=new URL(personal.href);
+ url.searchParams.delete('manager');
+ let manager;
+ try{manager=normalizeManager(localStorage.getItem(fellasLeague.preferenceKey))}catch{}
+ if(fellasLeague.managers.includes(manager))url.searchParams.set('manager',manager);
+ personal.href=url.href;
+ const book=document.querySelector("#book");
+ const archive=new URL(book.href);
+ archive.search=url.search;
+ book.href=archive.href;
+}
+syncManager();
+addEventListener('pageshow',syncManager);
+addEventListener('storage',syncManager);
+</script>
+</body>
+</html>

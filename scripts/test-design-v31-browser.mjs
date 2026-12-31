@@ -14,20 +14,20 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base='htt
 const browser=await runner.launch({headless:true});const results=[],failures=[];
 const routes=[
  ['','home'],['managers/profile.html?manager=Stilly','team'],
- ['analytics/records.html','records'],['analytics/gm-report.html#gm=Stilly','more'],
- ['analytics/trade-museum.html?manager=Stilly','more'],['managers/','league'],
- ['seasons/','league'],['analytics/power-ratings.html','more'],
- ['analytics/front-office.html','more'],['analytics/find.html','more'],
+ ['analytics/records.html','records'],['analytics/gm-report.html#gm=Stilly','office'],
+ ['analytics/trade-museum.html?manager=Stilly','office'],['managers/','league'],
+ ['seasons/','records'],['analytics/power-ratings.html','league'],
+ ['analytics/front-office.html','office'],['analytics/find.html','search'],
  ['seasons/unified-record-book.html','records'],
  ['managers/stilly/','team'],['managers/tom/','team'],
- ['analytics/manager-report-cards.html?manager=Stilly','more'],
- ['rivalries/stilly-vs-jmid.html','league'],['analytics/rivalries.html','league'],
- ['seasons/2025.html','league'],['seasons/2026.html','league'],
+ ['analytics/manager-report-cards.html?manager=Stilly','league'],
+ ['rivalries/stilly-vs-jmid.html','records'],['analytics/rivalries.html','records'],
+ ['seasons/2025.html','records'],['seasons/2026.html','league'],
  ['managers/record-books.html?manager=Stilly','records'],['analytics/expanded-records.html','records'],
- ['analytics/draft-intelligence.html','more'],['analytics/keeper-tracker.html','more'],
- ['analytics/rivalry-war-room.html?a=Stilly&b=Tony','league'],['analytics/playoff-race.html','league'],
+ ['analytics/draft-intelligence.html','office'],['analytics/keeper-tracker.html','office'],
+ ['analytics/rivalry-war-room.html?a=Stilly&b=Tony','records'],['analytics/playoff-race.html','league'],
  ['hall/players.html','records'],['labs/record-book-release-preview.html','records'],
- ['labs/player-directory-preview.html','records',true],['weekly-shitter/','home',true],['tuesday-hangover/','home',true]
+ ['labs/player-directory-preview.html','league',true],['weekly-shitter/','home',true],['tuesday-hangover/','home',true]
 ];
 try{
  for(const width of [320,390,768,1280]){
@@ -41,8 +41,11 @@ try{
     // Wait for the stylesheet to apply instead of measuring its insertion frame.
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.fellas-v31-masthead')).position==='sticky');
     const nav=mast.locator('.fellas-app-nav');
-    assert.deepEqual(await nav.locator('a').allTextContents(),['Home','My Team','League','Legacy','More']);
-    assert.equal(await nav.locator('[aria-current="page"]').getAttribute('data-app-tab'),active);
+    assert.deepEqual(await nav.locator('a').allTextContents(),['Home','My Team','League','Front Office','History']);
+    if(active==='search'){
+     assert.equal(await mast.locator('.fellas-v31-search').getAttribute('aria-current'),'page');
+     assert.equal(await nav.locator('[aria-current]').count(),0);
+    }else assert.equal(await nav.locator('[aria-current="page"]').getAttribute('data-app-tab'),active);
     const metric=await page.evaluate(()=>{const n=document.querySelector('.fellas-v31-masthead .fellas-app-nav'),m=document.querySelector('.fellas-v31-masthead'),s=document.querySelector('[data-fellas-v31-retired-header]'),a=[...n.querySelectorAll('a')].map(e=>{const r=e.getBoundingClientRect();return {height:r.height,width:r.width}}),r=n.getBoundingClientRect(),h=m.getBoundingClientRect();return {position:getComputedStyle(n).position,navBottom:r.bottom,navTop:r.top,mastBottom:h.bottom,viewport:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth,retired:s?getComputedStyle(s).display:null,targets:a}});
     assert(metric.targets.every(t=>t.height>=44&&t.width>=44),'Small nav targets '+JSON.stringify(metric));
     assert(metric.scroll<=metric.viewport+5,'Document overflow '+JSON.stringify(metric));
@@ -64,7 +67,7 @@ try{
      await nav.locator('[data-app-tab=league]').click();
      await page.locator('body.league-view .standing:not(.head)').first().waitFor({state:'visible'});
      assert.equal(await page.locator('.standing:not(.head)').count(),10);
-     await nav.locator('[data-app-tab=more]').click();
+     await mast.locator('.fellas-v31-office').click();
      await page.locator('body.more-view #more a[href="analytics/front-office.html"]').waitFor({state:'visible'});
      await nav.locator('[data-app-tab=home]').click();
      await page.locator('body.home-overview .hq40-briefing-item').first().waitFor({state:'visible'});
@@ -73,7 +76,7 @@ try{
      const chapters=page.locator('nav[aria-label="Profile chapters"]');
      await page.locator('.form').waitFor({state:'visible',timeout:20000});
      assert.deepEqual(await chapters.locator('a').allTextContents(),['Overview','Seasons','Records','Rivals','GM']);
-     assert.deepEqual(await nav.locator('a').allTextContents(),['Home','My Team','League','Legacy','More']);
+     assert.deepEqual(await nav.locator('a').allTextContents(),['Home','My Team','League','Front Office','History']);
      await chapters.getByRole('link',{name:'Records',exact:true}).click();
      await page.getByRole('heading',{name:'Personal bests',exact:true}).waitFor({state:'visible'});
      assert.equal(await chapters.locator('[aria-current=page]').textContent(),'Records');

@@ -107,7 +107,7 @@ try{
         await nav.locator('[data-app-tab="team"]').click();
         await page.locator('#my-manager').waitFor({state:'visible'});
         const franchiseTitle=await page.locator('main h1').innerText();
-        await nav.locator('[data-app-tab="more"]').click();
+        await page.locator('.fellas-v31-actions a[href$="#more"]').click();
         await page.locator('#more .archive summary').waitFor({state:'visible'});
         const moreTitle=await page.locator('main h1').innerText();
         const gmLink=page.locator('#more [data-gm-preview]');
@@ -130,7 +130,7 @@ try{
           news:document.querySelectorAll('#news [data-news]').length
         }));
         if(app.title!=='League HQ'||app.managers!==11||app.standings!==10||app.games!==5||
-           JSON.stringify(app.nav)!==JSON.stringify(['home','team','league','records','more'])||
+           JSON.stringify(app.nav)!==JSON.stringify(['home','team','league','office','records'])||
            app.pickerTop>=app.height*.9||!app.archive||!app.watch||app.news!==2)
           findings.push(engine+' '+width+' '+key+' production dashboard first-screen failure '+JSON.stringify(app));
         await page.screenshot({path:path.join(output,engine+'-'+width+'-production-home.png')});

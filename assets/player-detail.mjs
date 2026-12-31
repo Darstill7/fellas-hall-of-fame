@@ -69,7 +69,7 @@ async function historyPanel(section,id){
   actions.clear();list.replaceChildren();
   for(const e of events.filter(e=>!kind||e.kind===kind)){
    const row=node('li'),action=node('div');action.append(node('strong',e.kind+' · '),manager(e.owner));
-   action.append(e.trade?link(e.label+' ↗','../analytics/trade-museum.html?manager='+encodeURIComponent(e.owner)+'&trade='+encodeURIComponent(e.trade)):node('small',e.label));
+   action.append(e.trade?link(e.label+' · Trade details & grades ›','../analytics/trade-museum.html?manager='+encodeURIComponent(e.owner)+'&trade='+encodeURIComponent(e.trade)):node('small',e.label));
    actions.set(e,action);showDecision(e,action);
    row.append(node('time',e.date),action);list.append(row);
   }

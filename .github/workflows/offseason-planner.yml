@@ -55,7 +55,7 @@ jobs:
                   assert 'sorted by round' in page.locator('#count').inner_text()
                   for team in roster['teams']:
                       page.select_option('#franchise',team['manager'])
-                      expected=sum(len(team[k]) for k in ['starters','bench','reserve','taxi'])
+                      expected=sum(1 for k in ['starters','bench','reserve','taxi'] for p in team[k] if not (p['id']=='0' and p['name']=='Empty slot'))
                       assert page.locator('#players .player').count()==expected
                       costs=[int(x[1:]) for x in page.locator('#players .cost').all_inner_texts() if x.startswith('R')]
                       assert costs==sorted(costs),team['manager']
