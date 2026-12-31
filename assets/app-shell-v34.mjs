@@ -91,13 +91,13 @@ if(typeof document!=='undefined'){
  const ns='http://www.w3.org/2000/svg';for(const [key,label,target,d] of (modern?primaryTabs:tabs)){const a=document.createElement('a');a.dataset.appTab=key;a.href=modern?new URL(target,root).href:target.startsWith('home-app-preview.html#')?(isHome?target.slice(target.indexOf('#')):new URL('home-app-preview.html'+target.slice(target.indexOf('#')),root).href):new URL(target,root).href;if(!modern&&!target.startsWith('home-app-preview.html#')){const u=new URL(a.href);u.searchParams.set('shell','preview');a.href=u.href}const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d',d);svg.append(p);const span=document.createElement('span');span.textContent=label;a.append(svg,span);nav.append(a)}
  // Keep the History destination stable across all pages.
  if(modern){
-  const menu=document.querySelector('.fellas-v31-office');
   const syncMenu=()=>{
+   const menu=document.querySelector('.fellas-v31-office');
    if(!menu)return;
    if(isProductionHome&&location.hash==='#more')menu.setAttribute('aria-current','page');
    else menu.removeAttribute('aria-current');
   };
-  syncMenu();
+  queueMicrotask(syncMenu);
   window.addEventListener('hashchange',syncMenu);
  }
  // Hide only explicitly identified duplicate global menus on mobile.

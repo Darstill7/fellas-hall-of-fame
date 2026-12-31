@@ -107,6 +107,7 @@ try{
      await page.locator('main a[href*="analytics/records.html"]').first().click();
      await page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'));
      expect(new URL(page.url()).pathname.endsWith('/analytics/records.html'),'Production Records tap failed',{engine,width});
+     await page.locator('#rb30-manager').waitFor({state:'attached'});
      await visit('home-classic.html');
     }
     const menu=page.locator('details.mobile-menu>summary');
