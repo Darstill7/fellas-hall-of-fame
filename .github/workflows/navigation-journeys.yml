@@ -6,6 +6,12 @@ on:
       - 'assets/fellas-design-v31.*'
       - 'assets/league-hq-v40.*'
       - 'assets/manager-three.mjs'
+      - 'assets/gm-decisions.css'
+      - 'assets/gm-trade-matrix.mjs'
+      - 'assets/gm-report.mjs'
+      - 'managers/profile.html'
+      - 'analytics/gm-report.html'
+      - 'tests/gm-layout.py'
       - 'index.html'
       - 'history.html'
       - 'seasons/index.html'
@@ -16,7 +22,7 @@ permissions:
 jobs:
   journeys:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -25,3 +31,10 @@ jobs:
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium webkit
       - run: python tests/navigation-journeys.py
+      - run: python tests/gm-layout.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gm-layout-browser-evidence
+          path: /tmp/fellas-gm-layout/
+          if-no-files-found: warn

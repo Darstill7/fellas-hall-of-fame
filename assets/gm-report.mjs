@@ -23,7 +23,7 @@ const gradeText=l=>({'A+':'Elite',A:'Exceptional','A−':'Excellent','B+':'Very 
  'C+':'Slightly above average',C:'Average','C−':'Below average','D+':'Below expectations',D:'Poor','D−':'Very poor',F:'Disastrous'})[l];
 
 function move(e){
- if(e.source==='trade')return '<div class="move">'+tradeDecisionMarkup(e)+'</div>';
+ if(e.source==='trade')return '<div class="move move--trade">'+tradeDecisionMarkup(e)+'</div>';
  const tags=[];
  const person=e.starts.length?'<a class="decision-source" href="../labs/player-directory-preview.html?player='+encodeURIComponent(e.id)+'">Player history ›</a>':'';
  const sourceLink=e.pick?'<a class="decision-source" href="drafts.html?'+new URLSearchParams({year:season.year,manager:e.manager,q:e.name,type:e.source==='keeper'?'kept':'open'}).toString().replaceAll('&','&amp;')+'">View '+(e.source==='keeper'?'keeper selection':'draft pick')+' ›</a>':' ';
@@ -58,9 +58,10 @@ function table(r){
 function receipts(r){
  const rows=r.moves.filter(e=>filter==='all'||e.source===filter);
  if(filter==='trade')rows.sort(compareTradeMatrixDecisions);
- return '<div class="filter">'+[['all','All'],...availableMetrics()].filter(([k])=>k!=='overall').map(([k,title])=>
+ return '<div class="filter gm-receipt-filter" aria-label="Decision category">'+[['all','All'],...availableMetrics()].filter(([k])=>k!=='overall').map(([k,title])=>
  '<button data-filter="'+k+'" aria-pressed="'+(filter===k)+'">'+title+'</button>').join('')+'</div>'+
- (filter==='trade'?'<p class="note">Sorted by Trade Matrix grade. GM decision points measure the deal’s separate contribution to the season grade.</p>':'')+(rows.map(move).join('')||'<p>No decisions in this category.</p>');
+ (filter==='trade'?'<p class="note gm-filter-note">'+rows.length+' deals · Sorted by Trade Matrix grade</p>':'')+
+ '<div class="gm-receipt-list">'+(rows.map(move).join('')||'<p>No decisions in this category.</p>')+'</div>';
 }
 const historyByYear=new Map();
 let cutoff=0;
@@ -160,7 +161,7 @@ function board(r){
  ownerLeaderboard()+'<div class="return-links"><a href="../managers/profile.html?manager='+encodeURIComponent(r.manager)+'&amp;gmYear='+r.year+'#gm">'+safe(r.manager)+'’s GM history ↗</a>'+
  '<a href="../analytics/manager-report-cards.html?manager='+encodeURIComponent(r.manager)+'">Historical report card ↗</a>'+lineupLink(r)+'</div>'+
  '<div class="choices">'+highlights(r,true)+highlights(r,false)+'</div><p class="note">'+DECISION_SCALE_NOTE+'</p>'+
- '<details class="panel pad"'+(filter!=='all'?' open':'')+'><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
+ '<details class="panel pad gm-receipt-panel"'+(filter!=='all'?' open':'')+'><summary>All decisions ('+r.moves.length+')</summary><div id="receipts">'+receipts(r)+'</div></details></section></div>';
 }
 function cards(list){
  return '<div class="cards">'+list.map(c=>'<article class="panel"><p class="eyebrow">'+safe(c.title)+'</p>'+
