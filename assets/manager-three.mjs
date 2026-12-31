@@ -57,7 +57,7 @@ async function postseason(slot,standings){
  try{
   const board=await data('shitterBowl'+fellasLeague.season);
   const [title,sub]=playoffSummary(board,standings.map(s=>s.name),name);
-  slot.innerHTML='<a class="row" href="../analytics/playoff-race.html?manager='+encodeURIComponent(name)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span><span>›</span></a>';
+  slot.innerHTML='<h2>Postseason</h2><a class="row" href="../analytics/playoff-race.html?manager='+encodeURIComponent(name)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></span><span>›</span></a>';
  }catch{
   slot.innerHTML=link('../analytics/playoff-race.html','Postseason update unavailable · Open playoffs');
  }
@@ -88,23 +88,23 @@ async function overview(host){
  const a=latest,persona=managerPersonas[name];
  const standings=guide[a.year].standings;
  const avg=standings.reduce((s,x)=>s+x.pf,0)/standings.reduce((s,x)=>s+x.games,0);
- host.innerHTML=`<div class="columns"><div><h2>${a.year} regular season</h2>
+ host.innerHTML=`<div class="columns"><div><section class="fr-panel fr-season"><h2>${a.year} regular season</h2>
  <small>${a.games} games · League average ${n(avg)} pts/game</small>
  ${stats([['Record',record(a)],['Pts/game',n(a.pf/a.games)],['Total points',n(a.pf)]])}
- <div id="profile-playoffs"></div><div id="recent"></div>${link('#seasons','Season history & lineups')}${decisions(a.year)}</div>
- <div>${milestones()}${link('#records','Personal bests & records')}</div></div>
- <h2>Franchise story</h2><p>${esc(persona?.origin??'')}</p>
+ <div id="recent"></div>${link('#seasons','Season history & lineups')}${decisions(a.year)}</section><div id="profile-playoffs"></div></div>
+ <div><section class="fr-panel">${milestones()}${link('#records','Personal bests & records')}</section>
+ <section class="fr-panel fr-story"><h2>Franchise story</h2><p>${esc(persona?.origin??'')}</p>
  ${titles.length?row('Championships',titles.join(' · ')):''}
- ${link('#story','Read '+name+'’s full story')}`;
+ ${link('#story','Read '+name+'’s full story')}</section></div></div>`;
  if(a.year===fellasLeague.season&&a.games===fellasLeague.regularSeasonWeeks)void postseason(host.querySelector('#profile-playoffs'),standings);
  const recent=(await games()).filter(g=>g.year===a.year).slice(0,5).reverse();
- host.querySelector('#recent').innerHTML='<h3>Recent form</h3><div class="form">'+recent.map(g=>`<a href="${gameHash(g)}" aria-label="Week ${g.week}, ${g.result} vs ${esc(g.opp)}"><span class="${g.result}">${g.result}<small>W${g.week}</small></span></a>`).join('')+'</div>'+log(recent.slice(-1));
+ host.querySelector('#recent').innerHTML='<h3>Recent games</h3><div class="form">'+recent.map(g=>`<a href="${gameHash(g)}" aria-label="Week ${g.week}, ${g.result} vs ${esc(g.opp)}"><span class="${g.result}">${g.result}<small>W${g.week}</small></span></a>`).join('')+'</div>'+log(recent.slice(-1));
 }
 function finishLabel(year,placements){
  const rank=placements?.seasons.find(s=>s.year===year)?.finishes.find(f=>f.manager===name)?.rank;
  if(rank===1 || titles.includes(year))return 'Champion';
  if(rank)return rank+({2:'nd',3:'rd'}[rank]||'th')+' place';
- return year===latest.year && !guide[year].champion?'In progress':'Finish unavailable';
+ return year===latest.year && !guide[year].champion?'Finish pending':'Finish unavailable';
 }
 function medianPanel(season,ledger){
  try{
@@ -123,18 +123,37 @@ function medianPanel(season,ledger){
     link('../analytics/schedule-matrix.html','Compare schedules'));
  }catch{return '<p>Median comparison unavailable for this season.</p>'}
 }
+function jumpMenu(label,values){
+ return '<label class="fr-jump">'+label+'<select><option value="">Choose…</option>'+
+  values.map((value,i)=>'<option value="'+i+'">'+esc(value)+'</option>').join('')+'</select></label>';
+}
+function bindJump(host){
+ const select=host.querySelector('.fr-jump select');
+ select.onchange=()=>{
+  if(!select.value)return;
+  const item=host.querySelectorAll(':scope > details')[Number(select.value)];
+  if(!item)return;
+  item.open=true;
+  const summary=item.querySelector('summary');
+  summary.focus({preventScroll:true});
+  summary.scrollIntoView({block:'start'});
+  select.value='';
+ };
+}
 async function seasons(host){
  const [all,placements,ledger]=await Promise.all([games(),data('finalPlacements').catch(()=>null),data('matchups')]);
  const peak=Math.max(...years.map(y=>y.pf/y.games));
- host.innerHTML='<h2>Season history</h2><small>Final place and regular-season stats. Select a year for results.</small>'+
- '<label class="row">Compare seasons<select id="metric"><option>Pts/game</option><option>Win pct.</option></select></label>'+
+ host.innerHTML='<h2>Season history</h2><small>Final finishes · Regular-season records</small><div class="fr-controls">'+jumpMenu('Season',years.map(y=>y.year))+
+ '<label>Compare by<select id="metric"><option>Pts/game</option><option>Win pct.</option></select></label></div>'+
  years.map(y=>{
  const league=guide[y.year].standings;
  const avg=league.reduce((s,x)=>s+x.pf,0)/league.reduce((s,x)=>s+x.games,0);
  const score=y.pf/y.games;
- return fold(y.year+' · '+finishLabel(y.year,placements)+'<small>'+n(score)+' pts/game</small><span class="bar"><i style="width:'+score/peak*100+'%"></i></span>',record(y),
+ const finish=finishLabel(y.year,placements);
+ return fold('<span class="fr-year'+(finish==='Champion'?' fr-champion':'')+'">'+y.year+' · '+finish+'</span><small>'+n(score)+' pts/game</small><span class="bar"><i style="width:'+score/peak*100+'%"></i></span>',record(y),
  meter('Scoring',n(score),score/Math.max(score,avg))+meter('League',n(avg),avg/Math.max(score,avg))+medianPanel(guide[y.year],ledger)+decisions(y.year)+log(all.filter(g=>g.year===y.year),true));
- }).join('')+'<h2>Playoff lineups</h2><small>2020–25 winners’ bracket</small><div id="playoffs" class="block"></div>';
+ }).join('')+'<section class="fr-panel"><h2>Playoff lineups</h2><small>2020–25 winners’ bracket</small><div id="playoffs" class="block"></div></section>';
+ bindJump(host);
  host.querySelector('#metric').onchange=e=>{
   const wins=e.target.selectedIndex===1;
   host.querySelectorAll(':scope > details').forEach((el,i)=>{
@@ -170,9 +189,9 @@ async function seasons(host){
  catch{slot.textContent='Playoff lineups unavailable.'}
 }
 async function records(host){
- host.innerHTML='<h2>Personal bests</h2><small>Regular season</small>'+
- [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?'<a class="row game-link" href="'+gameHash(g)+'"><span>'+label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small></span><b>'+n(i?Math.abs(g.margin):g.points)+' pts ›</b></a>':'').join('')+milestones()+
- '<h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'&from=profile#owned-records','Open personal record book');
+ host.innerHTML='<section class="fr-panel fr-bests"><h2>Personal bests</h2><small>Regular season</small>'+
+ [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?'<a class="row game-link" href="'+gameHash(g)+'"><span>'+label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small></span><b>'+n(i?Math.abs(g.margin):g.points)+' pts ›</b></a>':'').join('')+'</section><section class="fr-panel">'+milestones()+'</section>'+
+ '<section class="fr-panel"><h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'&from=profile#owned-records','Open personal record book')+'</section>';
  const [espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(['espnBrackets','sleeperBrackets','sleeperPlacements','placementReceipts','finalPlacements'].map(data));
  const {findOwnedRecords}=await import('./manager-record-ownership.mjs');
  const list=findOwnedRecords(career,guide,name,{espn,sleeper,placements,placementReceipts,allEra});
@@ -180,13 +199,15 @@ async function records(host){
 }
 async function rivals(host){
  const all=await games();
- host.innerHTML='<h2>Head to head</h2><small>Regular season · Most meetings first</small>'+m.headToHead.slice().sort((a,b)=>b.games-a.games).map(r=>{
+ const opponents=m.headToHead.slice().sort((a,b)=>b.games-a.games);
+ host.innerHTML='<h2>Head to head</h2><small>Regular season · Most meetings first</small><div class="fr-controls">'+jumpMenu('Opponent',opponents.map(r=>r.opponent))+'</div>'+opponents.map(r=>{
  const meetings=all.filter(g=>g.opp===r.opponent);
  const mean=key=>n(meetings.reduce((a,g)=>a+g[key],0)/meetings.length);
- return fold(esc(r.opponent)+'<small>'+r.games+' games · '+pct(r)+' win pct.</small>',record(r),
+ return fold('<span class="fr-opponent">'+esc(r.opponent)+'</span><small>'+r.games+' games · '+pct(r)+' win pct.</small>','<span class="fr-record '+(r.w>r.l?'fr-ahead':r.w<r.l?'fr-behind':'')+'">'+record(r)+'</span>',
  (meetings.length?row('Avg. points for / against',mean('us')+' / '+mean('them')):'')+
  (teams.includes(r.opponent)?link('../analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(r.opponent),'Compare with '+r.opponent)+link(route(r.opponent,'Rivals'),'View '+r.opponent+'’s rivals'):'')+log(meetings));
  }).join('');
+ bindJump(host);
 }
 function draftGrades(grades,year){
  const season=grades?.seasons.find(s=>s.year===year);
@@ -432,7 +453,9 @@ function render(){
  document.body.classList.toggle('manager-gm-active',tab==='GM');
  document.title=name+' · '+tab+' | The Fellas';
  $('nav[aria-label="Profile chapters"]').innerHTML=tabs.map(t=>`<a href="#${t.toLowerCase()}" ${t===tab?'aria-current="page"':''}>${t}</a>`).join('');
- const host=document.createElement('div');host.textContent='Loading…';article.replaceChildren(host);
+ const host=document.createElement('div');
+ if(!reading&&tab!=='GM')host.className='fr-chapter fr-'+tab.toLowerCase();
+ host.textContent='Loading…';article.replaceChildren(host);
  (reading?story:[overview,seasons,records,rivals,gm][tabs.indexOf(tab)])(host).then(()=>restoreSource(host)).catch(e=>{
   console.error(e);
   if(host.textContent==='Loading…')host.replaceChildren();
