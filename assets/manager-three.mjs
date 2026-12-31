@@ -47,7 +47,7 @@ const log=(rows,inSeason=false)=>rows.map(g=>{
  if(!inSeason)return '<a class="row game-link" href="'+gameHash(g)+'"><span>'+label+'</span><b>'+result+' ›</b></a>';
  const url='../analytics/rivalry-war-room.html?a='+encodeURIComponent(name)+'&b='+encodeURIComponent(g.opp);
  const compare=teams.includes(g.opp)?'<a class="compare-game" href="'+esc(url)+'" aria-label="Compare with '+esc(g.opp)+'">'+label+'</a>':label;
- return '<div class="season-game" data-game="'+gameHash(g)+'" tabindex="-1">'+row(compare,result)+'</div>';
+ return '<div class="season-game" data-game="'+gameHash(g)+'" tabindex="-1">'+row(compare,g.year>=2020?'<a class="fr-result" href="'+gameHash(g)+'" aria-label="Week '+g.week+' vs '+esc(g.opp)+' · '+result+' · Starting lineups">'+result+' ›</a>':result)+'</div>';
 }).join('');
 function decisions(year){
  const url=decisionURL(name,year);
@@ -140,6 +140,35 @@ function bindJump(host){
   select.value='';
  };
 }
+function showStarters(target,game){
+ if(game.year<2020)return;
+ const panel=document.createElement('details');
+ panel.className='fr-starters';
+ panel.innerHTML='<summary>Starting lineups</summary><div role="status">Loading starts…</div>';
+ target.append(panel);
+ panel.open=true;
+ target.querySelector(".fr-result").addEventListener("click",event=>{event.preventDefault();panel.open=!panel.open});
+ panel.addEventListener('toggle',async()=>{
+  if(!panel.open||panel.dataset.loaded)return;
+  panel.dataset.loaded='true';
+  const body=panel.querySelector('div');
+  try{
+   const [index,career]=await Promise.all([data('playerStartIndex'),data('playerCareerPreview')]);
+   const names=new Map(career.players.map(p=>[p.playerId,p.name]));
+   const sides=[[name,game.opp,game.us],[game.opp,name,game.them]];
+   const html=sides.map(([owner,opponent,total])=>{
+    const starts=[];
+    for(const [id,rows] of index){
+     const start=rows.find(r=>r.year===game.year&&r.week===game.week&&r.manager===owner&&r.opponent===opponent);
+     if(start)starts.push({id,points:start.points});
+    }
+    if(!starts.length||starts.reduce((v,r)=>v+Math.round(r.points*100),0)!==Math.round(total*100))throw Error('Unreconciled lineup');
+    return '<section><h3>'+esc(owner)+' · '+n(total)+'</h3>'+starts.sort((a,b)=>b.points-a.points).map(r=>'<a class="row" href="'+player(encodeURIComponent(r.id))+'"><span>'+esc(names.get(r.id))+'</span><b>'+n(r.points)+' ›</b></a>').join('')+'</section>';
+   });
+   body.innerHTML=html.join('');
+  }catch{body.textContent='Verified starting lineups unavailable for this game.'}
+ });
+}
 async function seasons(host){
  const [all,placements,ledger]=await Promise.all([games(),data('finalPlacements').catch(()=>null),data('matchups')]);
  const peak=Math.max(...years.map(y=>y.pf/y.games));
@@ -178,6 +207,7 @@ async function seasons(host){
   if(target){
    target.closest('details').open=true;
    target.classList.add('selected-game');
+   showStarters(target,game);
    target.insertAdjacentHTML('beforeend',link('?manager='+encodeURIComponent(name),'View '+name+' profile')+
     (teams.includes(game.opp)?link('?manager='+encodeURIComponent(game.opp)+gameHash(game),'View '+game.opp+' in this game'):'') );
    target.focus({preventScroll:true});

@@ -70,3 +70,36 @@
 .pp-goals p{margin:6px 0;font-size:14px}
 .pp-goals progress{width:100%;height:10px;accent-color:var(--aqua)}
 .pp-goals small{color:var(--muted);display:block;margin:10px 0 16px}
+
+/* Leave room for the site masthead and both rows of chapter controls. */
+body.fellas-design-v31 #player-directory .pp-nav{top:calc(64px + env(safe-area-inset-top,0px));background:#0b141e;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 3px}
+#player-directory .pp-nav button{padding:0 3px;text-align:center}
+#player-directory .pp-nav button:is(:focus-visible,:hover){color:var(--aqua)}
+#player-directory .dynamic-player-profile :is(section,.pp-goals,.player-profile-hero){scroll-margin-top:calc(166px + env(safe-area-inset-top,0px))}
+#player-directory .dynamic-player-profile>section,#player-directory .pp-goals{background:#14212c;border:1px solid #30414e;border-radius:13px;padding:14px;margin:18px 0;min-width:0}
+#player-directory .dynamic-player-profile>section>h3{margin:0 0 10px;font:700 20px/1.25 system-ui}
+#player-directory .pp-compare,#player-directory .pp-season-table{border-block:1px solid #3a4f60;margin-top:12px}
+#player-directory :is(.pp-compare,.pp-season-table) summary{cursor:pointer;min-height:46px;padding:12px 0;color:#edca86;font:650 14px/1.45 system-ui}
+#player-directory .pp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#player-directory .pp-pair label{display:grid;grid-template-columns:1fr;font-size:12px;min-width:0;margin:4px 0}
+#player-directory .pp-season-table section{margin:0;padding:0;border:0}
+#player-directory .pp-season-table h3{margin-top:4px;font-size:16px}
+#player-directory .pp-history li{position:relative;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px 0;border:0}
+#player-directory .pp-history time{font-size:12px;font-variant-numeric:tabular-nums}
+#player-directory .pp-history li>div{position:relative;border-left:1px solid #476073;padding-left:14px}
+#player-directory .pp-history li>div:before{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:#8fd4bf;left:-4.5px;top:7px}
+#player-directory .pp-history li[data-kind=Traded]>div:before{background:#e8c37a}
+#player-directory .pp-history .pp-event{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:14px}
+#player-directory .pp-event>:last-child{margin:0;font-size:14px}
+#player-directory .pp-history li>div>:is(small,a){display:block;margin:5px 0 0;font-size:13px;line-height:1.5}
+#player-directory .pp-history li>div>a{padding-block:8px}
+#player-directory .pp-match{color:#edca86;text-underline-offset:3px}
+#player-directory .player-production-table td a{display:inline-flex;align-items:center;min-height:44px}
+#player-directory .player-production-table td:has(a){padding-block:0}
+#player-directory .pp-extremes .pp-match{font-size:13px}
+@media(max-width:370px){
+ #player-directory .dynamic-player-profile>section{padding:10px}
+ #player-directory .pp-history li{grid-template-columns:76px minmax(0,1fr);gap:6px}
+ #player-directory .player-season-trend>label{grid-template-columns:1fr}
+ #player-directory .player-production-table :is(td,th){font-size:11px;overflow-wrap:anywhere}
+}
