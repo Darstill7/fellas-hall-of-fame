@@ -45,7 +45,7 @@ try{
   await page.locator('.fellas-app-nav a[data-app-tab="team"]').click();
   await page.locator('#my-manager').waitFor({state:'visible'});
   assert(await page.locator('#my-manager').evaluate(e=>e.getBoundingClientRect().top<innerHeight*.9),'Franchise selection buried below first screen');
-  await page.locator('.fellas-app-nav a[data-app-tab="more"]').click();
+  await page.locator('.fellas-v31-actions a[href$="#more"]').click();
   await page.locator('#more .archive summary').click();
   await page.locator('#more a[href="home-classic.html"]').click();
   await page.waitForURL('**/home-classic.html');
