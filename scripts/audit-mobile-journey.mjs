@@ -20,6 +20,17 @@ await fs.mkdir(dir,{recursive:true});
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port+prefix;
 const hard=[],soft=[],screens=[],steps=[];
+let cleanupTimedOut=false;
+async function closeBrowserResource(resource,label){
+ let timer;
+ try{
+  await Promise.race([resource.close(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' close exceeded 10 seconds')),10000)})]);
+ }catch(error){
+  cleanupTimedOut=true;
+  warn('Browser cleanup did not complete',{label,error:String(error)});
+  console.warn(label,String(error));
+ }finally{clearTimeout(timer)}
+}
 const fail=(msg,meta)=>hard.push({message:msg,...meta});
 const warn=(msg,meta)=>soft.push({message:msg,...meta});
 function expect(cond,msg,meta={}){if(!cond)fail(msg,meta)}
@@ -29,6 +40,7 @@ try{
   const browser=await runner.launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
   try{
    for(const width of [320,390,430]){
+    console.log('START',engine,width);
     const ctx=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});
     const page=await ctx.newPage(),badResponses=[],jsErrors=[];
     page.on('pageerror',e=>jsErrors.push({route:page.url(),message:e.message}));
@@ -74,6 +86,7 @@ try{
       screens.push(file);
      }
      steps.push({engine,width,route,title:status.title,scroll:status.scroll,viewport:status.viewport});
+     console.log('VISIT',engine,width,route||'/');
     }
     for(const route of routes)await visit(route);
     // Audit every active franchise, not just two representative managers.
@@ -214,14 +227,21 @@ try{
     if(tap.length)warn('Small high-priority touch targets',{engine,width,targets:tap});
     if(jsErrors.length)fail('Unhandled JavaScript error',{engine,width,messages:[...new Map(jsErrors.map(x=>[x.route+' '+x.message,x])).values()].slice(0,8)});
     if(badResponses.length)warn('HTTP errors for local assets',{engine,width,assets:[...new Set(badResponses)].slice(0,10)});
-    await ctx.close();
+    console.log('COMPLETE',engine,width,'failures so far',hard.length);
+    await closeBrowserResource(ctx,engine+' '+width+' context');
    }
-  }finally{await browser.close()}
+  }finally{await closeBrowserResource(browser,engine+' browser')}
  }
-}finally{await new Promise(done=>server.close(done))}
+}finally{server.closeAllConnections();await new Promise(done=>server.close(done))}
 const report={audit:'Fellas full mobile visitor journey',source:'GitHub checkout served at Pages-compatible local path',viewportWidths:[320,390,430],engines:['Chromium','WebKit'],routes,steps:steps.length,screenCaptures:screens,hardFailures:hard,advisories:soft,physicalIPhoneVerified:false,productionByteParityVerified:false};
 await fs.writeFile(path.join(dir,'report.json'),JSON.stringify(report,null,2)+'\n');
 await fs.writeFile(path.join(dir,'summary.md'),['# Fellas mobile visitor journey audit','','Automated local-source audit, not a physical-device or deployed-byte confirmation.','','- '+steps.length+' page/viewport observations','- '+screens.length+' first-screen captures','- '+hard.length+' functional or layout failures','- '+soft.length+' accessibility and HTTP advisories','',...hard.map(x=>'- FAIL: '+JSON.stringify(x)),...soft.map(x=>'- REVIEW: '+JSON.stringify(x))].join('\n')+'\n');
 console.log('Mobile audit: '+steps.length+' route observations, '+screens.length+' screenshots, '+hard.length+' failures, '+soft.length+' advisories');
 for(const finding of [...hard,...soft])console.log(JSON.stringify(finding));
 if(hard.length)process.exitCode=1;
+// If a browser disconnection stalled, all journey assertions above still ran.
+// The report and screenshots have already been written; do not leave CI waiting on the driver.
+if(cleanupTimedOut){
+ await Promise.all([process.stdout,process.stderr].map(stream=>new Promise(resolve=>stream.write('',resolve))));
+ process.exit(hard.length?1:0);
+}
