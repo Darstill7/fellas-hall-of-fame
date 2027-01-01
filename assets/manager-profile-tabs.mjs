@@ -204,9 +204,10 @@ async function mountProfileRecordOwnership(){
    const record=Array.isArray(annual)?annual.find(a=>a.year===2026):annual?.['2026'];
    return matches.length===1&&row.games===week&&record&&record.w===row.w&&record.l===row.l&&(record.t??0)===(row.t??0);
   }))throw Error('Record archive does not match current canonical standings');
-  const owned=findOwnedRecords(archive,guide,normalized,{espn,sleeper,placements,placementReceipts,allEra});
+  const league=await (await import('./unified-ownership-source.mjs')).loadUnifiedOwnership();
+  const owned=league.rows.find(r=>r.manager===normalized)?.records??[];
   result.textContent=owned.length
-   ?owned.length+' of '+recordCategoryLabels.length+' league records held'
+   ?owned.length+' of '+league.categoryCount+' league records held'
    :'No category leads yet · Explore personal bests';
  }catch(error){
   result.textContent='View personal bests and archived records';

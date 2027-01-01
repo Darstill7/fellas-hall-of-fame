@@ -23,7 +23,7 @@ try{
     const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
     const page=await ctx.newPage();let current=feed,requests=0;
     await page.route('**/data/certified-record-watch-feed-v1.json*',route=>{requests++;return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(current)});});
-    for(const [surface,url,selector,count] of [['home','index.html','#conditional-record-watch',3],['recordBook','analytics/records.html','#certified-record-watch',5],['playoff','analytics/playoff-race.html','#certified-record-watch',1],['manager','managers/stilly/','#gm452-achievements section',4]]){
+    for(const [surface,url,selector,count] of [['home','index.html?view=dashboard','#conditional-record-watch',3],['recordBook','analytics/records.html','#certified-record-watch',5],['playoff','analytics/playoff-race.html','#certified-record-watch',1],['manager','managers/stilly/','#gm452-achievements section',4]]){
      for(const [mode,data] of [['populated',feed],['empty',empty],['stale',stale]]){
       const meta={engine,width,surface,mode};try{
        current=data;const before=requests;
@@ -37,6 +37,12 @@ try{
         await host.locator('.record-watch-row').first().waitFor({timeout:15000});
         assert.equal(await host.locator('.record-watch-row').count(),count);
         assert(await host.isVisible());
+        if(surface!=='playoff'){
+         const record=host.locator('a[href*="record-holders.html?record=highest-score#selected-official-record"]');
+         await record.waitFor({timeout:8000});
+         assert.equal(await record.count(),1);
+         assert.equal(new URL(await record.evaluate(a=>a.href)).pathname,prefix+'analytics/record-holders.html');
+        }
         const text=await host.innerText();
         if(surface==='manager')assert(!text.includes('Birch · single season'));
         if(surface==='home')assert(!text.includes('rivalry meetings milestone'));

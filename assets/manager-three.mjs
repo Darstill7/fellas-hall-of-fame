@@ -222,10 +222,14 @@ async function records(host){
  host.innerHTML='<section class="fr-panel fr-bests"><h2>Personal bests</h2><small>Regular season</small>'+
  [['Highest score',m.bestWeek],['Biggest win',m.biggestWin],['Closest win',m.closestWin],['Closest loss',m.closestLoss]].map(([label,g],i)=>g?'<a class="row game-link" href="'+gameHash(g)+'"><span>'+label+'<small>'+g.year+' · W'+g.week+' vs '+esc(g.opponent)+'</small></span><b>'+n(i?Math.abs(g.margin):g.points)+' pts ›</b></a>':'').join('')+'</section><section class="fr-panel">'+milestones()+'</section>'+
  '<section class="fr-panel"><h2>League records</h2><div id="owned"></div>'+link('record-books.html?manager='+name+'&from=profile#owned-records','Open personal record book')+'</section>';
- const [espn,sleeper,placements,placementReceipts,allEra]=await Promise.all(['espnBrackets','sleeperBrackets','sleeperPlacements','placementReceipts','finalPlacements'].map(data));
- const {findOwnedRecords}=await import('./manager-record-ownership.mjs');
- const list=findOwnedRecords(career,guide,name,{espn,sleeper,placements,placementReceipts,allEra});
- host.querySelector('#owned').innerHTML=list.map(x=>row(esc(x.label)+(x.shared?' · shared':''),n(x.value)+' '+esc(x.unit??''))).join('')||'<p>No category leads yet.</p>';
+ const {loadUnifiedOwnership}=await import('./unified-ownership-source.mjs');
+ const league=await loadUnifiedOwnership();
+ const owner=league.rows.find(r=>r.manager===name);
+ const slot=host.querySelector('#owned');
+ if(!slot||!owner)return;
+ slot.innerHTML=row('Records held',owner.total+' of '+league.categoryCount)+row('Exclusive',owner.sole)+row('Shared',owner.shared)+
+  owner.records.slice(0,3).map(r=>link('../analytics/record-holders.html?record='+encodeURIComponent(r.id)+'#selected-official-record',r.title)).join('')+
+  link('../analytics/records.html?holder='+encodeURIComponent(name)+'#league-index','Browse all '+owner.total+' records');
 }
 async function rivals(host){
  const all=await games();

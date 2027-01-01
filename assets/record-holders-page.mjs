@@ -1,5 +1,7 @@
 import {loadLeagueData,loadManagerIdentity} from './league-data.mjs';
 import {findOwnedRecords,recordCategoryLabels,nextRecordChallenger} from './manager-record-ownership.mjs';
+import {loadIndex} from './league-record-mount.mjs';
+let leagueRows;
 let active=new Set(),currentManagers=[],currentSeason;
 const categories=recordCategoryLabels;
 const catalogGroups=['All','Single-game','Career','Season','Rivalries','Final standings'];
@@ -53,11 +55,12 @@ function renderManagerFinder(){
   if(tradeRevenge?.recordB?.holder===selected)collection.push({label:'Former-player playoff points from one direct trade · 2020–2025',group:'Postseason',value:tradeRevenge.recordB.points.toFixed(2)+' points · '+tradeRevenge.recordB.year,href:'#playoff-trade-revenge-records'});
  // A concept can appear in multiple historical catalogs; display a warning instead of adding counts.
  const sections=[['Expanded league records',expanded],['Established records',legacy],['Specialty historical collections',collection]];
- const count=collection.length+expanded.length+legacy.length;
- selectedLabel.textContent=selected+' · '+count+' first-place category entries';
+ 
+ selectedLabel.textContent=selected+' · '+(leagueRows?leagueRows.filter(c=>c.holders.includes(selected)).length+' league records':'Classic collections');
  results.replaceChildren();
- const warning=tag('p','These are first-place category entries, not '+count+' necessarily distinct records. Overlapping concepts across collections are retained for transparency. Ties share first place. Current-season ('+currentSeason+') watchlists are excluded.','muted');
- results.append(warning);
+ const warning=tag('a','Browse all records held by '+selected+' →','record-finder-more');
+ warning.href='records.html?holder='+encodeURIComponent(selected)+'#league-index';
+ results.append(warning,tag('p','Selected collections below may overlap.','muted'));
  const luck=scheduleLuckRows.find(r=>displayName(r.manager)===selected);
  for(const [heading,items] of sections){
   const section=tag('section',undefined,'record-finder-section');
@@ -87,8 +90,7 @@ function renderManagerFinder(){
  const more=tag('a','See '+selected+'’s full personal record book →','record-finder-more');
  more.href=target(selected);results.append(more);
 }
-// Compare canonical expanded-category *ownership* only. The 16 legacy and
-// specialty catalogs overlap with these records and must not be summed here.
+// Compare distinct definitions across collections.
 function renderManagerComparison(){
  if(!expandedData||!managerRows.length)return;
  const left=document.getElementById('record-compare-left');
@@ -106,8 +108,7 @@ function renderManagerComparison(){
   select.value=chosen;
  };
  populate(left,first);populate(right,second);
- const recordMap=name=>expandedData.categories.filter(c=>
-  c.leaders.some(record=>record.rank===1&&displayName(record.manager)===name));
+ const recordMap=name=>leagueRows.filter(c=>c.holders.includes(name));
  const draw=()=>{
   results.replaceChildren();
   if(!left.value||!right.value||left.value===right.value){
@@ -133,8 +134,7 @@ function renderManagerComparison(){
    if(!categoriesOwned.length)section.append(tag('p','No categories in this group.'));
    for(const category of categoriesOwned){
     const link=tag('a',category.label+' →');
-    link.href='expanded-records.html?group='+encodeURIComponent(category.group)+
-     '&category='+encodeURIComponent(category.key);
+    link.href=category.href;
     section.append(link);
    }
    board.append(section);
@@ -192,7 +192,10 @@ async function start(){
   for(const [name,records] of leadersByManager)if(!rows.some(row=>displayName(row.name)===name))rows.push({name,records:[],expandedRecords:records});
   rows.sort((a,b)=>b.expandedRecords.length-a.expandedRecords.length||b.records.length-a.records.length||a.name.localeCompare(b.name));
   if(currentManagers.some(n=>!rows.some(r=>r.name===n)))throw Error('Membership not reconciled with record archive');
-  managerRows=rows;expandedData=expanded;renderManagerFinder();renderManagerComparison();
+  managerRows=rows;expandedData=expanded;renderManagerFinder();
+  loadIndex().then(index=>{leagueRows=index;renderManagerFinder();renderManagerComparison()}).catch(()=>{
+   document.getElementById('record-compare-results').textContent='League comparison unavailable. Browse individual collections below.';
+  });
   loadLeagueData('scheduleLuck').then(data=>{const ranks=data.careerScheduleSurplusNormalized||[];scheduleLuckRows=ranks;const leader=ranks[0];if(leader&&leader.winSurplus>0)fortuneRecord=leader;renderManagerFinder()}).catch(()=>{fortuneRecord=null});
   loadLeagueData('championshipTradeAwards').then(data=>{const record=data.officialScopedRecord;if(data.schema==='fellas-championship-trade-awards-2020-2025-v1'&&data.status==='scoped_verifiable_awards_no_counterfactual_winners'&&typeof record?.holder==='string'&&record.holder.trim()&&Number.isFinite(record.value)&&Number.isInteger(record.year)&&typeof record.tradeId==='string'&&typeof record.scope==='string'){championshipTradeRecord=record;renderManagerFinder()}}).catch(()=>{championshipTradeRecord=null});
   loadLeagueData('tradeRevenge').then(data=>{if(data.schema==='fellas-playoff-trade-revenge-2020-2025-v1'&&data.status==='verified_matched_opponent_and_acquired_starter_scores_scoped'&&[data.recordA,data.recordB].every(record=>typeof record?.holder==='string'&&record.holder.trim()&&Number.isFinite(record.points)&&Number.isInteger(record.year))&&Array.isArray(data.recordA.tradeIds)&&data.recordA.tradeIds.length>0&&typeof data.recordB.tradeId==='string'){tradeRevenge=data;renderManagerFinder()}}).catch(()=>{tradeRevenge=null});

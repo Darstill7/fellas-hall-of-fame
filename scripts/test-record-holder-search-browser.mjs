@@ -49,7 +49,7 @@ try{
    await input.fill('Stew');
    const filteredCount=await page.locator('#expanded-record-categories>.category-card').count();
    if(filteredCount>categoryCount)errors.push(engine+': keyword search escaped active family filter');
-   // Side-by-side comparison uses the *same* 44-category owner receipts.
+   // Check all collections, including every classic evidence URL.
    const left=page.locator('#record-compare-left');
    const right=page.locator('#record-compare-right');
    await page.waitForFunction(()=>{
@@ -68,7 +68,17 @@ try{
       compare.visible[0]+compare.stats[1]!==compare.stats[0]||
       compare.visible[2]+compare.stats[1]!==compare.stats[2]||
       compare.visible[1]!==compare.stats[1]||
-      compare.evidence.some(h=>!h?.includes('expanded-records.html?group=')))
+      JSON.stringify(compare)!==JSON.stringify(await page.evaluate(async()=>{
+       const {loadUnifiedOwnership}=await import('../assets/unified-ownership-source.mjs');
+       const {loadLeagueData}=await import('../assets/league-data.mjs');
+       const data=await loadUnifiedOwnership(),classic=await loadLeagueData('expandedRecords');
+       const a=data.categories.filter(c=>c.holders.includes('Mitch')),b=data.categories.filter(c=>c.holders.includes('Stew'));
+       const groups=[a.filter(c=>!b.includes(c)),a.filter(c=>b.includes(c)),b.filter(c=>!a.includes(c))];
+       return {stats:[a.length,groups[1].length,b.length],visible:groups.map(g=>g.length),evidence:groups.flat().map(c=>{
+        const r=classic.categories.find(x=>x.key===c.id);
+        return r?'expanded-records.html?'+new URLSearchParams({group:r.group,category:r.key}):c.source==='recovered'?'records.html?certifiedRecord='+c.id+'#certified-matchup-discovery':'record-holders.html?record='+c.id+'#selected-official-record';
+       })};
+      })))
     errors.push(engine+': comparison tally or ranked evidence link mismatch '+JSON.stringify(compare));
    await right.selectOption('Mitch');
    if(!(await page.locator('#record-compare-results').innerText()).includes('Choose two different managers'))
@@ -79,6 +89,21 @@ try{
     inputHeight:document.querySelector('#record-category-query')?.getBoundingClientRect().height||0
    }));
    if(layout.overflow>3||layout.inputHeight<44)errors.push(engine+': mobile overflow or small input '+JSON.stringify(layout));
+   for(const route of [url,new URL('records.html',url).href]){
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    const index=page.locator('#league-index');
+    await index.getByText('154 of 154 league records',{exact:true}).waitFor();
+    await index.locator('[data-holder]').selectOption('Stilly');
+    await index.getByText('28 of 154 league records',{exact:true}).waitFor();
+    await index.locator('[data-more]').click();
+    if(await index.locator('[data-results] a').count()!==15)errors.push(engine+' pagination failed');
+    await index.locator('input').fill('zzmissingrecord');
+    if(await index.locator('[data-results] a').count())errors.push(engine+' unexpected matches');
+    await index.locator('[data-reset]').click();
+    await index.locator('[data-family]').selectOption('recovered');
+    await index.getByText('70 of 154 league records',{exact:true}).waitFor();
+    if(await index.evaluate(el=>el.scrollWidth>el.clientWidth+2))errors.push(engine+' catalog overflows');
+   }
    await page.close();
   }finally{await browser.close()}
  }

@@ -6,7 +6,7 @@ export async function mountUnifiedOwnership(root){
  if(!root)return;
  try{
  const data=await loadUnifiedOwnership();
- const status=make('p',data.categoryCount+' reconciled categories · through '+data.coverage.year+' Week '+data.coverage.throughWeek+' · preview, historical holder audit pending','muted');
+ const status=make('p',data.categoryCount+' reconciled categories · through '+data.coverage.year+' Week '+data.coverage.throughWeek,'muted');
  const nav=make('div',undefined,'record-family-nav');nav.setAttribute('role','group');nav.setAttribute('aria-label','Ownership leaderboard view');
  const output=make('div',undefined,'ownership-board');output.setAttribute('aria-live','polite');
  let mode='overall',expanded=false;
@@ -20,7 +20,14 @@ export async function mountUnifiedOwnership(root){
   if(Number.isFinite(selected.value))selectedPanel.append(make('strong',selected.value.toLocaleString('en-US',{maximumFractionDigits:2})+(selected.unit?' '+selected.unit:'')));
   if(selected.scope)selectedPanel.append(make('p',selected.scope,'muted'));
   const links={legendary:'legendary-records.html',postseason:'records.html#postseason-records',established:'records.html#postseason-records','weekly-specialist':'records.html#expanded-records',specialist:'record-holders.html#specialty-research'};
-  const a=make('a','Explore supporting collection →');a.href=links[selected.source]??'records.html';selectedPanel.append(a);
+  const a=make('a','Explore supporting collection →');
+  a.href=links[selected.source]??'records.html';
+  if(selected.source==='archive'||selected.source==='recovered'){
+   const {loadIndex}=await import('./league-record-mount.mjs');
+   const match=(await loadIndex()).find(c=>c.id===selected.id);
+   if(match){a.href=match.href;a.textContent='See ranking and evidence →'}
+  }
+  selectedPanel.append(a);
  }
  const buttons=Object.entries(modes).map(([key,label])=>{const button=make('button',label);button.type='button';button.addEventListener('click',()=>{mode=key;render()});nav.append(button);return [key,button]});
  const more=make('button','View all managers','ownership-more');more.type='button';more.addEventListener('click',()=>{expanded=!expanded;render();more.focus()});
@@ -35,7 +42,10 @@ export async function mountUnifiedOwnership(root){
  fill.style.width=(row.score/max*100)+'%';track.append(fill);track.setAttribute('aria-hidden','true');summary.append(identity,value,track);
  const records=row.records.filter(r=>mode==='overall'||(mode==='exclusive'?!r.shared:r.classification===mode));
  const list=make('ul',undefined,'ownership-records');
- for(const record of [...records].sort((a,b)=>a.title.localeCompare(b.title)))list.append(make('li',record.title+(record.shared?' · shared':'')));
+ for(const record of [...records].sort((a,b)=>a.title.localeCompare(b.title))){
+ const li=make('li'),a=make('a',record.title+(record.shared?' · shared':''));
+ a.href='?record='+encodeURIComponent(record.id)+'#selected-official-record';li.append(a);list.append(li);
+ }
  details.append(summary,make('p',row.sole+' exclusive · '+row.shared+' shared overall','muted'),records.length?list:make('p','No records in this view.','muted'));output.append(details);
  }
  more.textContent=expanded?'Show top six':'View all '+board.length+' managers';more.setAttribute('aria-expanded',String(expanded));
