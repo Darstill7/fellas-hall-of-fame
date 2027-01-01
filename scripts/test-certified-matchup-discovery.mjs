@@ -167,3 +167,20 @@ for(const r of classified.rows){
 assert.deepEqual(unifiedManagerOwnership(classified,'Tom'),unifiedManagerOwnership(classified,'Thommy'));
 assert.equal(unifiedManagerOwnership(classified,'Unknown manager'),null);
 console.log('PASS: manager ownership summaries match all league leaderboard rows');
+
+import {indexRecords,filterRecords} from '../assets/league-record-index.mjs';
+const index=indexRecords(classified,archive);
+assert.equal(index.length,154);
+assert.equal(filterRecords(index,'','','archive').length,44);
+assert.equal(filterRecords(index,'','','recovered').length,70);
+for(const row of classified.rows){
+ assert.deepEqual(filterRecords(index,'',row.manager).map(c=>c.id).sort(),row.records.map(r=>r.id).sort());
+}
+for(const c of index){
+ const target=new URL(c.href,'https://example.org/analytics/');
+ assert.equal([...target.searchParams.values()].at(-1),c.id);
+ assert(filterRecords(index,c.title).includes(c));
+ assert(c.family);
+}
+assert.equal(filterRecords(index,'notarecordzz').length,0);
+console.log('PASS: full catalog, filters, holder coverage and evidence routes');

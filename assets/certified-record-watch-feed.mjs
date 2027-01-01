@@ -32,5 +32,13 @@ export function renderRecordWatchFeed(host,items,{href='analytics/records.html'}
   const row=el('article','');row.className='record-watch-row';
   row.append(el('strong',e.owners.join(' & ')+' · '+e.id.replaceAll('-',' ')),el('p',e.type.replaceAll('-',' ')+' · '+(e.value??'')+(e.toTie>0?' · '+e.toTie+' to tie':'')),el('small',e.scope+' · through Week '+e.week));
   const link=el('a','Explore Record Book ›');link.href=href;row.append(link);host.append(row);
+  import('./unified-ownership-source.mjs').then(m=>m.loadUnifiedOwnership()).then(data=>{
+   if(data.coverage.year!==e.year||data.coverage.throughWeek!==e.week)return;
+   const record=data.categories.find(c=>c.id===e.id);
+   if(!record)return;
+   row.querySelector('strong').textContent=e.owners.join(' & ')+' · '+record.title;
+   link.href=new URL('record-holders.html?record='+encodeURIComponent(record.id)+'#selected-official-record',link.href).href;
+   link.textContent='See current holders ›';
+  }).catch(()=>{});
  }
 }

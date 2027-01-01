@@ -153,8 +153,13 @@ export async function mountRecordOwnership(){
    const manager=picker.value;
    const owned=findOwnedRecords(archive,guide,manager,postseason);
    root.replaceChildren();
-   const heading=document.createElement('h2');heading.textContent='Records '+manager+' owns · '+owned.length;root.append(heading);
-   const intro=document.createElement('p');intro.className='muted';intro.textContent='This section checks '+recordCategoryLabels.length+' categories for first-place finishes. Shared records are labeled.';root.append(intro);
+   const heading=document.createElement('h2');heading.textContent='Records '+manager+' owns';root.append(heading);
+   const all=document.createElement('a');all.href='#unified-manager-ownership';all.textContent='All collections →';root.append(all);
+   import('./unified-ownership-source.mjs').then(m=>m.loadUnifiedOwnership()).then(data=>{
+    const row=data.rows.find(r=>r.manager===(manager==='Tom'?'Thommy':manager));
+    if(row&&heading.isConnected){heading.textContent+=' · '+row.total;all.textContent='Explore all '+data.categoryCount+' categories · '+row.shared+' shared records →'}
+   }).catch(()=>{all.hidden=true});
+   const intro=document.createElement('p');intro.className='muted';intro.textContent='Established collection · This section checks '+recordCategoryLabels.length+' categories for first-place finishes. Shared records are labeled.';root.append(intro);
    if(!owned.length){
     const message=document.createElement('p');message.className='note';
     message.textContent='No league-leading record in these '+recordCategoryLabels.length+' verified categories yet. See personal records below for this manager’s biggest performances.';

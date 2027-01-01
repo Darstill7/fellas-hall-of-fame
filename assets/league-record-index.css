@@ -1,0 +1,10 @@
+#league-index{scroll-margin-top:110px;margin:18px 0;padding:clamp(12px,3vw,24px);background:#13212d;border:1px solid #354859;border-radius:14px;color:#fff}
+#league-index h2{font:700 23px/1.2 system-ui;margin:0 0 12px}
+#league-index :is(select,input,button){min-width:0;width:100%;box-sizing:border-box;background:#0c161f;border:1px solid #526473;color:#fff;border-radius:9px;font:16px system-ui;min-height:46px;padding:8px}
+#league-index .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#league-index a,#league-index [data-reset]{display:inline-flex;align-items:center;min-height:44px;color:#edc780;font:600 14px system-ui;text-decoration:none}
+#league-index [data-reset]{width:auto;border:0;background:none;cursor:pointer}
+#league-index nav,#league-index .count{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+#league-index [data-results] a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border-top:1px solid #354859;padding:10px 20px 10px 0;color:white;position:relative;font:15px/1.4 system-ui}
+#league-index [data-results] a:after{content:'›';position:absolute;right:2px;font-size:22px;color:#edc780}
+#league-index span{color:#bccdda;font:14px/1.5 system-ui}
