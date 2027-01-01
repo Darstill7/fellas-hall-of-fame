@@ -115,15 +115,23 @@ try{
        .catch(()=>fail('Back-to-top does not return to page beginning',{engine,width,route}));
      }
     }
+    async function waitForLeagueRecords(){
+     await page.locator('#rb30-manager').waitFor({state:'visible'});
+     // Expanded record panels depend on the verified placements receipt.
+     await page.locator('#expanded-records-teaser.records-lab').waitFor({state:'attached'});
+     await page.waitForLoadState('networkidle',{timeout:25000});
+    }
     // Real tap: homepage mobile menu should expose canonical league records.
     await visit('');
     await page.locator('#who:enabled').waitFor();
     console.log('LEAGUE RECORDS',engine,width);
     await Promise.all([page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'),{waitUntil:'domcontentloaded'}),page.locator('#quick a[href="analytics/records.html"]').click()]);
-    await page.locator('#rb30-manager').waitFor({state:'visible'});
+    await waitForLeagueRecords();
     await visit('');
     await page.locator('#dashboard-link').click();
     await page.locator('#my-manager').waitFor();
+    await page.locator('.fellas-app-nav [data-app-tab="records"]').waitFor();
+    await page.locator('.hq40-briefing-item').first().waitFor();
     const appHome=await page.locator('#my-manager').count()>0;
     if(appHome){
      const records=page.locator('.fellas-app-nav [data-app-tab="records"]');
@@ -135,8 +143,7 @@ try{
      await page.locator('main a.official-primary[href*="analytics/records.html"]').click();
      await page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'));
      expect(new URL(page.url()).pathname.endsWith('/analytics/records.html'),'Production Records tap failed',{engine,width});
-     await page.locator('#rb30-manager').waitFor({state:'visible'});
-     await page.waitForLoadState('networkidle',{timeout:25000});
+     await waitForLeagueRecords();
      await visit('home-classic.html');
     }
     const menu=page.locator('details.mobile-menu>summary');
@@ -150,6 +157,7 @@ try{
       await records.click();
       await page.waitForLoadState('networkidle',{timeout:25000});
       expect(new URL(page.url()).pathname.endsWith('/analytics/records.html'),'Mobile Records tap did not navigate to league-wide record book',{engine,width});
+      await waitForLeagueRecords();
      }
     }
     // Real tap from homepage to manager and personal record book.
