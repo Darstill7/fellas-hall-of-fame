@@ -184,3 +184,17 @@ for(const c of index){
 }
 assert.equal(filterRecords(index,'notarecordzz').length,0);
 console.log('PASS: full catalog, filters, holder coverage and evidence routes');
+
+import {watchedRecord} from '../assets/certified-record-watch-feed.mjs';
+const {year:watchYear,throughWeek:watchWeek}=classified.coverage;
+for(const [id,key] of [
+ ['weekly-highest-score','highest-score'],['weekly-lowest-score','lowest-score'],
+ ['weekly-highest-score-in-loss','highest-score-loss'],['weekly-lowest-score-in-win','lowest-score-win']
+]){
+ const event={id,year:watchYear,week:watchWeek};
+ assert.equal(watchedRecord(classified,event)?.id,key);
+ assert.equal(watchedRecord(classified,{...event,week:watchWeek-1}),undefined);
+ assert.equal(watchedRecord(classified,{...event,year:watchYear-1}),undefined);
+}
+assert.equal(watchedRecord(classified,{id:'unmapped',year:watchYear,week:watchWeek}),undefined);
+console.log('PASS: current scoring watches resolve to canonical records and stale links are excluded');

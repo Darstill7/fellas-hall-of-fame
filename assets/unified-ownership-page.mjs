@@ -20,7 +20,14 @@ export async function mountUnifiedOwnership(root){
   if(Number.isFinite(selected.value))selectedPanel.append(make('strong',selected.value.toLocaleString('en-US',{maximumFractionDigits:2})+(selected.unit?' '+selected.unit:'')));
   if(selected.scope)selectedPanel.append(make('p',selected.scope,'muted'));
   const links={legendary:'legendary-records.html',postseason:'records.html#postseason-records',established:'records.html#postseason-records','weekly-specialist':'records.html#expanded-records',specialist:'record-holders.html#specialty-research'};
-  const a=make('a','Explore supporting collection →');a.href=links[selected.source]??'records.html';selectedPanel.append(a);
+  const a=make('a','Explore supporting collection →');
+  a.href=links[selected.source]??'records.html';
+  if(selected.source==='archive'||selected.source==='recovered'){
+   const {loadIndex}=await import('./league-record-mount.mjs');
+   const match=(await loadIndex()).find(c=>c.id===selected.id);
+   if(match){a.href=match.href;a.textContent='See ranking and evidence →'}
+  }
+  selectedPanel.append(a);
  }
  const buttons=Object.entries(modes).map(([key,label])=>{const button=make('button',label);button.type='button';button.addEventListener('click',()=>{mode=key;render()});nav.append(button);return [key,button]});
  const more=make('button','View all managers','ownership-more');more.type='button';more.addEventListener('click',()=>{expanded=!expanded;render();more.focus()});
