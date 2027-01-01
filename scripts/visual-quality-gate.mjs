@@ -117,7 +117,9 @@ try{
         await page.locator('#who:enabled').waitFor();
         await page.locator('.feature .action').waitFor();
         await page.locator('#dashboard-link').click();
-        
+        await page.waitForURL(u=>u.searchParams.get('view')==='dashboard');
+        await page.locator('.hq40-briefing-item').first().waitFor({state:'visible'});
+        await page.locator('.fellas-app-nav').waitFor({state:'visible'});
         await page.locator('#my-manager').waitFor({state:'visible'});
         if(leagueTitle!=='League Center'||franchiseTitle!=='Franchise HQ'||moreTitle!=='Explore The Fellas')
          findings.push(engine+' '+width+' '+key+' HQ tab headings incorrect '+JSON.stringify({leagueTitle,franchiseTitle,moreTitle}));

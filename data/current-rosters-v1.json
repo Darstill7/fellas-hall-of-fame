@@ -3,7 +3,7 @@
   "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2026-12-31T17:27:19.259Z",
+  "collectedAt": "2026-12-31T23:50:52.306Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -162,10 +162,10 @@
           "team": "SF"
         },
         {
-          "id": "12499",
-          "name": "Elic Ayomanor",
+          "id": "12718",
+          "name": "Konata Mumpfield",
           "position": "WR",
-          "team": "TEN"
+          "team": "LAR"
         },
         {
           "id": "12506",
@@ -188,10 +188,10 @@
           "team": "NO"
         },
         {
-          "id": "12718",
-          "name": "Konata Mumpfield",
+          "id": "12499",
+          "name": "Elic Ayomanor",
           "position": "WR",
-          "team": "LAR"
+          "team": "TEN"
         },
         {
           "id": "7002",
