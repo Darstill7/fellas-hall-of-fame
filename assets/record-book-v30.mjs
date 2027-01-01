@@ -207,9 +207,20 @@ export async function mountRecordBookDiscovery(){
   const full=el('a','Open full category and source context →','rb30-more');full.href=categoryHref(c,select.value);ranking.append(full,el('p',archive.scope+' · Historical ranks may change after certification.','rb30-status'));
   if(focus){heading.focus({preventScroll:true});ranking.scrollIntoView({block:'start',behavior:'auto'})}
  }
+ let league;
+ import('./unified-ownership-source.mjs').then(m=>m.loadUnifiedOwnership()).then(data=>{
+  league=data;paintOwnership();
+ }).catch(()=>{league=null;paintOwnership()});
  function paintOwnership(){
   ownership.replaceChildren();
   if(!select.value){ownership.append(el('p','Choose a manager to view archived league rankings.','rb30-status'));return}
+  const owner=league?.rows.find(r=>r.manager===select.value);
+  if(owner){
+   const full=el('a',owner.total+' records held across '+league.categoryCount+' categories →','rb30-owner');
+   full.href='records.html?holder='+encodeURIComponent(owner.manager)+'#league-index';
+   ownership.append(full);
+  }
+  ownership.append(el('p','Classic collection · 44 categories','rb30-status'));
   if(!archive){ownership.append(el('p','Archived ownership unavailable until the category data loads.','rb30-status'));return}
   const d=managerArchivePortfolio(archive,select.value);
   const metrics=el('div',null,'rb30-metrics');
@@ -225,7 +236,7 @@ export async function mountRecordBookDiscovery(){
    a.append(copy,el('strong',format(c.marks[0].value,c.unit)));if(c.marks.length>1)copy.append(el('small',c.marks.length+' tied archived entries'));list.append(a);
   }
   if(!d.owned.length)ownership.append(el('p','No first-place categories in this archive snapshot. Other personal marks remain accessible.','rb30-status'));
-  else{const fold=el('details');fold.append(el('summary','Explore all '+d.owned.length+' first-place categories'),list);ownership.append(fold)}
+  else{const fold=el('details');fold.append(el('summary','Explore '+d.owned.length+' classic records'),list);ownership.append(fold)}
  }
  const resetSearch=()=>{limit=8;selectedKey='';ranking.hidden=true;paint()};
  holder.addEventListener('change',resetSearch);

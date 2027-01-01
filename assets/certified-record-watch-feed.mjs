@@ -24,6 +24,15 @@ export function selectRecordWatch(feed,{year,week,surface,manager=null}){
  const seen=new Set();
  return [...allowed].sort((a,b)=>priority[b.type]-priority[a.type]||a.eventId.localeCompare(b.eventId)).filter(e=>{if(seen.has(e.eventId))return false;seen.add(e.eventId);return true;}).slice(0,limits[surface]);
 }
+// Single regular-season game, raw cross-era points in both sources.
+const scoringIds=new Map([
+ ['weekly-highest-score','highest-score'],['weekly-lowest-score','lowest-score'],
+ ['weekly-highest-score-in-loss','highest-score-loss'],['weekly-lowest-score-in-win','lowest-score-win']
+]);
+export function watchedRecord(data,event){
+ if(data.coverage.year!==event.year||data.coverage.throughWeek!==event.week)return;
+ return data.categories.find(c=>c.id===(scoringIds.get(event.id)??event.id));
+}
 export function renderRecordWatchFeed(host,items,{href='analytics/records.html'}={}){
  if(!host)return;host.replaceChildren();host.hidden=!items.length;if(!items.length)return;
  const el=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
@@ -33,8 +42,7 @@ export function renderRecordWatchFeed(host,items,{href='analytics/records.html'}
   row.append(el('strong',e.owners.join(' & ')+' · '+e.id.replaceAll('-',' ')),el('p',e.type.replaceAll('-',' ')+' · '+(e.value??'')+(e.toTie>0?' · '+e.toTie+' to tie':'')),el('small',e.scope+' · through Week '+e.week));
   const link=el('a','Explore Record Book ›');link.href=href;row.append(link);host.append(row);
   import('./unified-ownership-source.mjs').then(m=>m.loadUnifiedOwnership()).then(data=>{
-   if(data.coverage.year!==e.year||data.coverage.throughWeek!==e.week)return;
-   const record=data.categories.find(c=>c.id===e.id);
+   const record=watchedRecord(data,e);
    if(!record)return;
    row.querySelector('strong').textContent=e.owners.join(' & ')+' · '+record.title;
    link.href=new URL('record-holders.html?record='+encodeURIComponent(record.id)+'#selected-official-record',link.href).href;
