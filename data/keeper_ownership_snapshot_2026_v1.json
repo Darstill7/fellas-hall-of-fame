@@ -2,7 +2,7 @@
   "schema": "fellas-keeper-ownership-snapshot-v1",
   "status": "dated_roster_snapshot_not_future_eligibility",
   "season": 2026,
-  "observedOn": "2026-12-31",
+  "observedOn": "2027-01-01",
   "providerSnapshot": {
     "type": "current",
     "startersWeek": 17,
