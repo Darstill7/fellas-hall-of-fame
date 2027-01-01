@@ -225,7 +225,7 @@ try{
   console.log(width,'all chapters passed');
  }
  // All production surfaces should retain the same five primary destinations.
- const routes=['analytics/record-stories.html',"managers/profile.html","analytics/drafts.html","analytics/draft-intelligence.html","analytics/keeper-tracker.html","analytics/offseason.html","analytics/manager-report-cards.html","analytics/rivalries.html","analytics/expanded-records.html","analytics/schedule-matrix.html","analytics/power-ratings.html","seasons/espn-origins.html","seasons/unified-record-book.html","hall/players.html","index.html","managers/index.html","analytics/records.html","managers/record-books.html?manager=Stilly","analytics/trade-museum.html","seasons/index.html","labs/player-directory-preview.html?player=4046","hall/index.html"];
+ const routes=['analytics/record-stories.html',"managers/profile.html","analytics/drafts.html","analytics/draft-intelligence.html","analytics/keeper-tracker.html","analytics/offseason.html","analytics/manager-report-cards.html","analytics/rivalries.html","analytics/expanded-records.html","analytics/schedule-matrix.html","analytics/power-ratings.html","seasons/espn-origins.html","seasons/unified-record-book.html","hall/players.html","index.html","index.html?view=dashboard","managers/index.html","analytics/records.html","managers/record-books.html?manager=Stilly","analytics/trade-museum.html","seasons/index.html","labs/player-directory-preview.html?player=4046","hall/index.html"];
  for(const width of [375,1280]){
   await page.setViewportSize({width,height:850});
   for(const route of routes){
@@ -233,9 +233,11 @@ try{
    surface.on('pageerror',e=>errors.push(route+' '+e.message));
    try{
    await surface.goto('http://127.0.0.1:8123/'+route+(route==='managers/profile.html'?'?manager=Stilly':''));
-   const nav=surface.locator('.fellas-app-nav');
+   const hallHome=route==='index.html';
+   if(hallHome)await surface.waitForURL(url=>url.pathname.endsWith('/legacy-home.html'));
+   const nav=surface.locator(hallHome?'nav.nav[aria-label="Main navigation"]':'.fellas-app-nav');
    await nav.waitFor();
-   assert.deepEqual(await nav.locator('a span').allTextContents(),['Home','My Team','League','Front Office','History'],route);
+   assert.deepEqual(await nav.locator(hallHome?'a':'a span').allTextContents(),['Home','My Team','League','Front Office','History'],route);
    assert.equal(await nav.locator('a[aria-current]').count(),1,route);
    assert(await surface.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' overflow on '+route);
    const chapters=surface.locator('.league-chapters');
@@ -244,6 +246,13 @@ try{
   }
  }
  await page.goto('http://127.0.0.1:8123/managers/profile.html?manager=Stilly#records');
+ await page.locator('#owned > *').first().waitFor();
+ const counts=await page.evaluate(async()=>{
+  const {loadUnifiedOwnership}=await import('/assets/unified-ownership-source.mjs');
+  const data=await loadUnifiedOwnership();
+  return [data.rows.find(r=>r.manager==='Stilly').total,data.categoryCount];
+ });
+ assert((await page.locator('#owned').innerText()).includes(counts.join(' of ')));
  await page.locator('article a[href*="record-books.html"]').click();
  await page.waitForLoadState('networkidle');
  await page.locator('#manager-destination a').first().click();
@@ -304,7 +313,7 @@ try{
   await page.goto('http://127.0.0.1:8123/analytics/draft-value-lab.html',{waitUntil:'networkidle'});
   assert.match(await page.textContent('#round-scope'),/Week 14/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Draft explorer overflow');
-  await page.goto('http://127.0.0.1:8123/index.html');
+  await page.goto('http://127.0.0.1:8123/index.html?view=dashboard');
   await page.locator('#my-manager').selectOption('Stilly');
   await page.locator('.form-strip summary').click();
   assert.equal(await page.locator('.form-marks b').count(),5);
