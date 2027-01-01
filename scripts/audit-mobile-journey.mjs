@@ -31,22 +31,29 @@ async function closeBrowserResource(resource,label){
   console.warn(label,String(error));
  }finally{clearTimeout(timer)}
 }
-const fail=(msg,meta)=>hard.push({message:msg,...meta});
+const fail=(msg,meta)=>{const finding={message:msg,...meta};hard.push(finding);console.error('FAIL',JSON.stringify(finding))};
 const warn=(msg,meta)=>soft.push({message:msg,...meta});
 function expect(cond,msg,meta={}){if(!cond)fail(msg,meta)}
 const routes=['','managers/','managers/stilly/','managers/tom/','managers/record-books.html?manager=Stilly#career-first','analytics/records.html','analytics/record-holders.html'];
 try{
  for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){
-  const browser=await runner.launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
-  try{
-   for(const width of [320,390,430]){
-    console.log('START',engine,width);
+  for(const width of [320,390,430]){
+   console.log('START',engine,width);
+   const browser=await runner.launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
+   try{
     const ctx=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});
     const page=await ctx.newPage(),badResponses=[],jsErrors=[];
+    page.setDefaultTimeout(15000);
+    page.setDefaultNavigationTimeout(25000);
     page.on('pageerror',e=>jsErrors.push({route:page.url(),message:e.message}));
     page.on('response',res=>{if(res.status()>=400&&res.url().startsWith(base))badResponses.push(res.status()+' '+res.url())});
     async function visit(route){
      const res=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});
+     if(route===''){
+      await page.waitForURL(u=>u.pathname.endsWith('/legacy-home.html'),{waitUntil:'domcontentloaded'});
+      await page.locator('#who:enabled').waitFor();
+      await page.locator('.feature .action').waitFor();
+     }
      await page.waitForLoadState('networkidle',{timeout:25000});
      if(/^managers\/(?!$)[^/]+\/$/.test(route)){
       await page.locator('.profile-madden-header').waitFor({timeout:25000}).catch(()=>fail('Manager career rating did not render',{engine,width,route}));
@@ -111,7 +118,8 @@ try{
     // Real tap: homepage mobile menu should expose canonical league records.
     await visit('');
     await page.locator('#who:enabled').waitFor();
-    await page.locator('#quick a[href="analytics/records.html"]').click();
+    console.log('LEAGUE RECORDS',engine,width);
+    await Promise.all([page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'),{waitUntil:'domcontentloaded'}),page.locator('#quick a[href="analytics/records.html"]').click()]);
     await page.locator('#rb30-manager').waitFor({state:'visible'});
     await visit('');
     await page.locator('#dashboard-link').click();
@@ -229,8 +237,8 @@ try{
     if(badResponses.length)warn('HTTP errors for local assets',{engine,width,assets:[...new Set(badResponses)].slice(0,10)});
     console.log('COMPLETE',engine,width,'failures so far',hard.length);
     await closeBrowserResource(ctx,engine+' '+width+' context');
-   }
-  }finally{await closeBrowserResource(browser,engine+' browser')}
+   }finally{await closeBrowserResource(browser,engine+' '+width+' browser')}
+  }
  }
 }finally{server.closeAllConnections();await new Promise(done=>server.close(done))}
 const report={audit:'Fellas full mobile visitor journey',source:'GitHub checkout served at Pages-compatible local path',viewportWidths:[320,390,430],engines:['Chromium','WebKit'],routes,steps:steps.length,screenCaptures:screens,hardFailures:hard,advisories:soft,physicalIPhoneVerified:false,productionByteParityVerified:false};
