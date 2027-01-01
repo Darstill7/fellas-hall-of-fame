@@ -48,7 +48,7 @@ try{
       page.on('pageerror',error=>runtime.push(error.message));
       page.on('response',response=>{if(response.status()>=400)runtime.push(response.status()+' '+response.url());});
       try{
-       const response=await page.goto(baseUrl+route,{waitUntil:'domcontentloaded',timeout:12000});
+       const response=await page.goto(baseUrl+(route||'?view=dashboard'),{waitUntil:'domcontentloaded',timeout:12000});
        if(!response?.ok())throw Error('HTTP '+response?.status());
        await page.waitForLoadState('networkidle',{timeout:4500}).catch(()=>{});
        await page.waitForTimeout(450);
@@ -114,6 +114,12 @@ try{
         if(!await gmLink.isVisible()||!(await gmLink.getAttribute('href'))?.startsWith('analytics/gm-report.html'))
          findings.push(engine+' '+width+' missing GM preview link in More');
         await nav.locator('[data-app-tab="home"]').click();
+        await page.locator('#who:enabled').waitFor();
+        await page.locator('.feature .action').waitFor();
+        await page.locator('#dashboard-link').click();
+        await page.waitForURL(u=>u.searchParams.get('view')==='dashboard');
+        await page.locator('.hq40-briefing-item').first().waitFor({state:'visible'});
+        await page.locator('.fellas-app-nav').waitFor({state:'visible'});
         await page.locator('#my-manager').waitFor({state:'visible'});
         if(leagueTitle!=='League Center'||franchiseTitle!=='Franchise HQ'||moreTitle!=='Explore The Fellas')
          findings.push(engine+' '+width+' '+key+' HQ tab headings incorrect '+JSON.stringify({leagueTitle,franchiseTitle,moreTitle}));
@@ -869,7 +875,8 @@ try{
          if(await visitor.evaluate(()=>window.scrollY)<250)
           throw Error('Manager profile did not provide enough reading content to test scroll restoration');
          await visitor.locator('.fellas-v31-masthead .fellas-v31-brand').click();
-         await visitor.waitForURL(url=>url.pathname.endsWith('/index.html'),{timeout:12000});
+         await visitor.waitForURL(url=>url.pathname.endsWith('/legacy-home.html'),{timeout:12000});
+         await visitor.locator('#who:enabled').waitFor();
          await openStilly();
          await visitor.waitForTimeout(1050); // Recheck after delayed profile data and scroll restoration.
          const top=await visitor.evaluate(()=>window.scrollY);

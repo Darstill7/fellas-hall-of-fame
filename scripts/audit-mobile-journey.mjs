@@ -20,21 +20,40 @@ await fs.mkdir(dir,{recursive:true});
 await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port+prefix;
 const hard=[],soft=[],screens=[],steps=[];
-const fail=(msg,meta)=>hard.push({message:msg,...meta});
+let cleanupTimedOut=false;
+async function closeBrowserResource(resource,label){
+ let timer;
+ try{
+  await Promise.race([resource.close(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' close exceeded 10 seconds')),10000)})]);
+ }catch(error){
+  cleanupTimedOut=true;
+  warn('Browser cleanup did not complete',{label,error:String(error)});
+  console.warn(label,String(error));
+ }finally{clearTimeout(timer)}
+}
+const fail=(msg,meta)=>{const finding={message:msg,...meta};hard.push(finding);console.error('FAIL',JSON.stringify(finding))};
 const warn=(msg,meta)=>soft.push({message:msg,...meta});
 function expect(cond,msg,meta={}){if(!cond)fail(msg,meta)}
 const routes=['','managers/','managers/stilly/','managers/tom/','managers/record-books.html?manager=Stilly#career-first','analytics/records.html','analytics/record-holders.html'];
 try{
  for(const [engine,runner] of [['chromium',chromium],['webkit',webkit]]){
-  const browser=await runner.launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
-  try{
-   for(const width of [320,390,430]){
+  for(const width of [320,390,430]){
+   console.log('START',engine,width);
+   const browser=await runner.launch({headless:true,...(engine==='chromium'?{args:['--no-sandbox']}:{})});
+   try{
     const ctx=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'});
     const page=await ctx.newPage(),badResponses=[],jsErrors=[];
+    page.setDefaultTimeout(15000);
+    page.setDefaultNavigationTimeout(25000);
     page.on('pageerror',e=>jsErrors.push({route:page.url(),message:e.message}));
     page.on('response',res=>{if(res.status()>=400&&res.url().startsWith(base))badResponses.push(res.status()+' '+res.url())});
     async function visit(route){
      const res=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});
+     if(route===''){
+      await page.waitForURL(u=>u.pathname.endsWith('/legacy-home.html'),{waitUntil:'domcontentloaded'});
+      await page.locator('#who:enabled').waitFor();
+      await page.locator('.feature .action').waitFor();
+     }
      await page.waitForLoadState('networkidle',{timeout:25000});
      if(/^managers\/(?!$)[^/]+\/$/.test(route)){
       await page.locator('.profile-madden-header').waitFor({timeout:25000}).catch(()=>fail('Manager career rating did not render',{engine,width,route}));
@@ -74,6 +93,7 @@ try{
       screens.push(file);
      }
      steps.push({engine,width,route,title:status.title,scroll:status.scroll,viewport:status.viewport});
+     console.log('VISIT',engine,width,route||'/');
     }
     for(const route of routes)await visit(route);
     // Audit every active franchise, not just two representative managers.
@@ -95,8 +115,23 @@ try{
        .catch(()=>fail('Back-to-top does not return to page beginning',{engine,width,route}));
      }
     }
+    async function waitForLeagueRecords(){
+     await page.locator('#rb30-manager').waitFor({state:'visible'});
+     // Expanded record panels depend on the verified placements receipt.
+     await page.locator('#expanded-records-teaser.records-lab').waitFor({state:'attached'});
+     await page.waitForLoadState('networkidle',{timeout:25000});
+    }
     // Real tap: homepage mobile menu should expose canonical league records.
     await visit('');
+    await page.locator('#who:enabled').waitFor();
+    console.log('LEAGUE RECORDS',engine,width);
+    await Promise.all([page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'),{waitUntil:'domcontentloaded'}),page.locator('#quick a[href="analytics/records.html"]').click()]);
+    await waitForLeagueRecords();
+    await visit('');
+    await page.locator('#dashboard-link').click();
+    await page.locator('#my-manager').waitFor();
+    await page.locator('.fellas-app-nav [data-app-tab="records"]').waitFor();
+    await page.locator('.hq40-briefing-item').first().waitFor();
     const appHome=await page.locator('#my-manager').count()>0;
     if(appHome){
      const records=page.locator('.fellas-app-nav [data-app-tab="records"]');
@@ -104,11 +139,11 @@ try{
      await records.click();await page.waitForLoadState('networkidle',{timeout:25000});
      expect(new URL(page.url()).pathname.endsWith('/history.html'),'History tap failed',{engine,width});
      await page.locator('main a#book').click();
-     await page.locator('main a[href*="analytics/records.html"]').first().click();
+     await page.waitForURL(u=>u.pathname.endsWith('/labs/record-book-release-preview.html'),{waitUntil:'networkidle'});
+     await page.locator('main a.official-primary[href*="analytics/records.html"]').click();
      await page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'));
      expect(new URL(page.url()).pathname.endsWith('/analytics/records.html'),'Production Records tap failed',{engine,width});
-     await page.locator('#rb30-manager').waitFor({state:'visible'});
-     await page.waitForLoadState('networkidle',{timeout:25000});
+     await waitForLeagueRecords();
      await visit('home-classic.html');
     }
     const menu=page.locator('details.mobile-menu>summary');
@@ -122,10 +157,17 @@ try{
       await records.click();
       await page.waitForLoadState('networkidle',{timeout:25000});
       expect(new URL(page.url()).pathname.endsWith('/analytics/records.html'),'Mobile Records tap did not navigate to league-wide record book',{engine,width});
+      await waitForLeagueRecords();
      }
     }
     // Real tap from homepage to manager and personal record book.
     await visit('');
+    await page.locator('#who').selectOption('Stilly');
+    await page.locator('#quick a[href*="owned-records"]').click();
+    await page.locator('#owned-records h2').filter({hasText:'Stilly'}).waitFor();
+    await visit('');
+    await page.locator('#dashboard-link').click();
+    await page.locator('#my-manager').waitFor();
     if(appHome){
      await page.locator('#my-manager').selectOption('Stilly');
      await page.locator('.personal-card').waitFor({timeout:25000});
@@ -201,14 +243,21 @@ try{
     if(tap.length)warn('Small high-priority touch targets',{engine,width,targets:tap});
     if(jsErrors.length)fail('Unhandled JavaScript error',{engine,width,messages:[...new Map(jsErrors.map(x=>[x.route+' '+x.message,x])).values()].slice(0,8)});
     if(badResponses.length)warn('HTTP errors for local assets',{engine,width,assets:[...new Set(badResponses)].slice(0,10)});
-    await ctx.close();
-   }
-  }finally{await browser.close()}
+    console.log('COMPLETE',engine,width,'failures so far',hard.length);
+    await closeBrowserResource(ctx,engine+' '+width+' context');
+   }finally{await closeBrowserResource(browser,engine+' '+width+' browser')}
+  }
  }
-}finally{await new Promise(done=>server.close(done))}
+}finally{server.closeAllConnections();await new Promise(done=>server.close(done))}
 const report={audit:'Fellas full mobile visitor journey',source:'GitHub checkout served at Pages-compatible local path',viewportWidths:[320,390,430],engines:['Chromium','WebKit'],routes,steps:steps.length,screenCaptures:screens,hardFailures:hard,advisories:soft,physicalIPhoneVerified:false,productionByteParityVerified:false};
 await fs.writeFile(path.join(dir,'report.json'),JSON.stringify(report,null,2)+'\n');
 await fs.writeFile(path.join(dir,'summary.md'),['# Fellas mobile visitor journey audit','','Automated local-source audit, not a physical-device or deployed-byte confirmation.','','- '+steps.length+' page/viewport observations','- '+screens.length+' first-screen captures','- '+hard.length+' functional or layout failures','- '+soft.length+' accessibility and HTTP advisories','',...hard.map(x=>'- FAIL: '+JSON.stringify(x)),...soft.map(x=>'- REVIEW: '+JSON.stringify(x))].join('\n')+'\n');
 console.log('Mobile audit: '+steps.length+' route observations, '+screens.length+' screenshots, '+hard.length+' failures, '+soft.length+' advisories');
 for(const finding of [...hard,...soft])console.log(JSON.stringify(finding));
 if(hard.length)process.exitCode=1;
+// If a browser disconnection stalled, all journey assertions above still ran.
+// The report and screenshots have already been written; do not leave CI waiting on the driver.
+if(cleanupTimedOut){
+ await Promise.all([process.stdout,process.stderr].map(stream=>new Promise(resolve=>stream.write('',resolve))));
+ process.exit(hard.length?1:0);
+}

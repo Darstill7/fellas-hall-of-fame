@@ -116,7 +116,8 @@ def legacy_home(browser, width):
     page = browser.new_page(viewport={'width':width,'height':844})
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
-    page.goto(base+'legacy-home.html')
+    page.goto(base)
+    page.wait_for_url('**/legacy-home.html')
     who=page.locator('#who')
     expect(who).to_be_enabled()
     expect(who).to_have_value('')

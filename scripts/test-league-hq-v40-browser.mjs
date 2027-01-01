@@ -16,7 +16,7 @@ try{
  try{for(const width of [320,390,430,1280]){
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));const meta={engine,width};
  try{
- await page.goto(url,{waitUntil:'domcontentloaded'});
+ await page.goto(url+'?view=dashboard',{waitUntil:'domcontentloaded'});
  await page.locator('.hq40-briefing-item:visible').first().waitFor({timeout:20000});
  assert.deepEqual(await page.locator('.fellas-app-nav a span').allTextContents(),['Home','My Team','League','Front Office','History']);
  const picker=page.locator('#my-manager');
@@ -72,8 +72,14 @@ try{
  await page.locator('[data-app-tab=team]').click();await page.locator('.hq40-recent-form').waitFor();assert(await page.locator('#hq40-history').isHidden());assert(await page.locator('#news').isHidden());assert.equal(await page.locator('[data-app-tab=team]').getAttribute('aria-current'),'page');await checkOverflow();await viewportEvidence('franchise');await page.screenshot({path:out+'/'+engine+'-'+width+'-franchise.png',fullPage:true});
  await page.locator('[data-app-tab=league]').click();await page.locator('body.league-standings-view').waitFor({timeout:5000});assert.equal(await page.locator('.league-depth').evaluate(e=>e.open),false);await page.locator('.league-depth > summary').click();await page.locator('#hq40-competition').waitFor();assert.equal(await page.locator('.hq40-seed').count(),10);assert.equal(await page.locator('.hq40-competition-row').count(),10);assert(await page.locator('#my-team-section').isHidden());await page.locator('#hq40-compare-sort').selectOption('allplay');await page.locator('.hq40-competition-row summary').first().click();assert(await page.locator('.hq40-competition-row[open]').count());await checkOverflow();await viewportEvidence('league');await page.screenshot({path:out+'/'+engine+'-'+width+'-league.png',fullPage:true});
  await page.locator('.fellas-v31-actions a[href$="#more"]').click();await page.locator('.more-groups').waitFor({state:'visible',timeout:5000});assert.equal(new URL(page.url()).hash,'#more');assert.equal(await page.locator('.fellas-v31-actions a[href$="#more"]').getAttribute('aria-current'),'page');assert(await page.locator('#hq40-competition').isHidden());await checkOverflow();
- await page.locator('[data-app-tab=records]').click();await page.locator('#personal[href*="manager=Stilly"]').waitFor();await page.locator('main a#book').click();await page.locator('a.official-primary').click();await page.locator('#rb30-manager').waitFor();assert.equal(await page.locator('#rb30-manager').inputValue(),'Stilly');assert.equal(await page.locator('[data-app-tab=records]').getAttribute('aria-current'),'page');
- await page.locator('[data-app-tab=home]').click();await page.locator('body.home-overview').waitFor();await page.locator('#hq40-briefing .hq40-briefing-item:visible').first().waitFor();assert.equal(await page.locator('#my-manager').inputValue(),'Stilly');assert.equal(await page.locator('[data-app-tab=home]').getAttribute('aria-current'),'page');assert(await page.locator('.hq60-has-team .hq40-briefing-item[data-briefing-id=rivalry]').count()===0||await page.locator('.hq60-has-team .hq40-briefing-item[data-briefing-id=rivalry]').isHidden(),'Duplicate rivalry teaser should remain hidden');
+ await page.locator('[data-app-tab=records]').click();await page.locator('#personal[href*="manager=Stilly"]').waitFor();await page.locator('main a#book').click();await page.waitForURL(u=>u.pathname.endsWith('/labs/record-book-release-preview.html'),{waitUntil:'networkidle'});
+ await page.locator('a.official-primary').click();
+ await page.waitForURL(u=>u.pathname.endsWith('/analytics/records.html'));await page.locator('#rb30-manager').waitFor();assert.equal(await page.locator('#rb30-manager').inputValue(),'Stilly');assert.equal(await page.locator('[data-app-tab=records]').getAttribute('aria-current'),'page');
+ await page.locator('[data-app-tab=home]').click();
+        await page.locator('#who:enabled').waitFor();
+        await page.locator('.feature .action').waitFor();
+        await page.locator('#dashboard-link').click();
+        await page.locator('body.home-overview').waitFor();await page.locator('#hq40-briefing .hq40-briefing-item:visible').first().waitFor();assert.equal(await page.locator('#my-manager').inputValue(),'Stilly');assert.equal(await page.locator('[data-app-tab=home]').getAttribute('aria-current'),'page');assert(await page.locator('.hq60-has-team .hq40-briefing-item[data-briefing-id=rivalry]').count()===0||await page.locator('.hq60-has-team .hq40-briefing-item[data-briefing-id=rivalry]').isHidden(),'Duplicate rivalry teaser should remain hidden');
  assert.deepEqual(errors,[]);results.push({...meta,mode:'normal',managerSelections:10});
  }catch(e){failures.push({...meta,mode:'normal',error:String(e)});await page.screenshot({path:out+'/'+engine+'-'+width+'-failure.png',fullPage:true}).catch(()=>{})}
  await ctx.close();
