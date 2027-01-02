@@ -2,7 +2,7 @@
   "source": "Sleeper API roster balances and postseason transactions with reviewed draft and regular season evidence",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2027-01-01T23:58:50.134Z",
+  "collectedAt": "2027-01-02T16:30:48.883Z",
   "draft": {
     "id": "1340027406018150400",
     "type": "snake",
@@ -28,7 +28,7 @@
     25,
     15,
     19,
-    6
+    8
   ],
   "balances": [
     {

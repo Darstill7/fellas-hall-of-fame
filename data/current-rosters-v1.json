@@ -3,7 +3,7 @@
   "source": "Sleeper API",
   "leagueId": "1340027406009761792",
   "season": 2026,
-  "collectedAt": "2027-01-01T23:58:50.134Z",
+  "collectedAt": "2027-01-02T16:30:48.883Z",
   "collectionType": "manual-current-roster",
   "slots": [
     "QB",
@@ -174,10 +174,10 @@
           "team": "CLE"
         },
         {
-          "id": "TB",
-          "name": "Tampa Bay Buccaneers",
+          "id": "LV",
+          "name": "Las Vegas Raiders",
           "position": "DEF",
-          "team": "TB"
+          "team": "LV"
         }
       ],
       "bench": [
@@ -604,12 +604,6 @@
       ],
       "bench": [
         {
-          "id": "11584",
-          "name": "Bucky Irving",
-          "position": "RB",
-          "team": "TB"
-        },
-        {
           "id": "11646",
           "name": "Jalen Coker",
           "position": "WR",
@@ -620,6 +614,12 @@
           "name": "Tyrone Tracy Jr.",
           "position": "RB",
           "team": "NYG"
+        },
+        {
+          "id": "13301",
+          "name": "Antonio Williams",
+          "position": "WR",
+          "team": "WAS"
         },
         {
           "id": "13670",

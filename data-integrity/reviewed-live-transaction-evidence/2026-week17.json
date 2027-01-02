@@ -3,14 +3,14 @@
   "league": "1340027406009761792",
   "year": 2026,
   "week": 17,
-  "observedAt": "2026-12-30T23:51:33.817Z",
+  "observedAt": "2027-01-02T16:30:48.883Z",
   "finalizedScoringThroughWeek": 14,
   "source": "Sleeper explicit postseason transaction window",
-  "providerRowCount": 6,
+  "providerRowCount": 8,
   "pendingRowCount": 0,
   "transactionWindow": {
     "week": 17,
-    "count": 6,
+    "count": 8,
     "ok": true
   },
   "completedTransactions": [
@@ -107,6 +107,40 @@
       ],
       "drops": [
         "3214"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1444962751549042688",
+      "type": "add",
+      "date": "2027-01-02",
+      "timestamp": 1798868475380,
+      "week": 17,
+      "teamIds": [
+        "6"
+      ],
+      "adds": [
+        "13301"
+      ],
+      "drops": [
+        "11584"
+      ],
+      "sides": null
+    },
+    {
+      "id": "1445079994446381056",
+      "type": "add",
+      "date": "2027-01-02",
+      "timestamp": 1798896428266,
+      "week": 17,
+      "teamIds": [
+        "2"
+      ],
+      "adds": [
+        "LV"
+      ],
+      "drops": [
+        "TB"
       ],
       "sides": null
     }
@@ -229,6 +263,38 @@
             "position": "WR"
           }
         ]
+      },
+      {
+        "id": "1444962751549042688",
+        "date": "2027-01-02",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "13301",
+            "name": "Antonio Williams",
+            "position": "WR"
+          }
+        ]
+      },
+      {
+        "id": "1445079994446381056",
+        "date": "2027-01-02",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "LV",
+            "name": "Las Vegas Raiders",
+            "position": "DEF"
+          }
+        ]
       }
     ]
   },
@@ -348,6 +414,46 @@
       },
       "drops": {
         "3214": 9
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1444962751549042688",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 17,
+      "created": 1798868475380,
+      "status_updated": 1798868475380,
+      "roster_ids": [
+        6
+      ],
+      "adds": {
+        "13301": 6
+      },
+      "drops": {
+        "11584": 6
+      },
+      "settings": null,
+      "waiver_budget": [],
+      "draft_picks": []
+    },
+    {
+      "transaction_id": "1445079994446381056",
+      "status": "complete",
+      "type": "free_agent",
+      "leg": 17,
+      "created": 1798896428266,
+      "status_updated": 1798896428266,
+      "roster_ids": [
+        2
+      ],
+      "adds": {
+        "LV": 2
+      },
+      "drops": {
+        "TB": 2
       },
       "settings": null,
       "waiver_budget": [],

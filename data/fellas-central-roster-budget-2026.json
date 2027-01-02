@@ -1,10 +1,10 @@
 {
   "season": 2026,
-  "observedAt": "2027-01-01T23:58:50.134Z",
+  "observedAt": "2027-01-02T16:30:48.883Z",
   "throughWeek": 17,
   "budget": 100,
   "players": 155,
-  "transactions": 444,
+  "transactions": 446,
   "rows": [
     {
       "manager": "Stilly",
@@ -908,6 +908,50 @@
             "id": "10232",
             "name": "Michael Wilson",
             "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "6",
+      "manager": "Mitch",
+      "bid": null,
+      "receipt": {
+        "id": "1444962751549042688",
+        "date": "2027-01-02",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "6"
+        ],
+        "players": [
+          {
+            "id": "13301",
+            "name": "Antonio Williams",
+            "position": "WR"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "roster": "2",
+      "manager": "JMid",
+      "bid": null,
+      "receipt": {
+        "id": "1445079994446381056",
+        "date": "2027-01-02",
+        "week": 17,
+        "type": "add",
+        "teamIds": [
+          "2"
+        ],
+        "players": [
+          {
+            "id": "LV",
+            "name": "Las Vegas Raiders",
+            "position": "DEF"
           }
         ]
       }
